@@ -170,3 +170,13 @@ testthat::test_that("grouped typed times retain their classes at the renderer bo
   testthat::expect_s3_class(vi_widget(z),"htmlwidget")
  }
 })
+
+
+testthat::test_that("hierarchy presentation distinguishes branches and preserves explicit native levels", {
+ p<-vi_prepare_hierarchy(data.frame(id=c("root","a","b"),parent=c(NA,"root","root"),value=c(10,4,6)),roots="root",additive=TRUE)
+ z<-vi_treemap(p,theme=vi_theme(palette=c("red","blue")))
+ testthat::expect_identical(vi_plot_option(z)$series[[1]]$levels[[3]]$color,c("red","blue"))
+ levels<-list(list(color=c("gold","navy")))
+ z<-vi_treemap(p,series_options=list(levels=levels))
+ testthat::expect_identical(vi_plot_option(z)$series[[1]]$levels,levels)
+})

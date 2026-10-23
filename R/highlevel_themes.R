@@ -92,6 +92,18 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
   # Data,axis domains,series identities and mandatory source/currentness are not theme fields.
   for(n in names(p$theme$options))option[[n]] <- if(is.list(option[[n]])&&is.list(p$theme$options[[n]])) .vi_object_merge(option[[n]],p$theme$options[[n]]) else p$theme$options[[n]]
   for(n in c("xAxis","yAxis"))if(!is.null(option[[n]]))option[[n]] <- lapply(option[[n]],function(a).vi_object_merge(a,p$theme$axis))
-  option$series <- lapply(option$series,function(a).vi_object_merge(.vi_object_merge(a,p$theme$series),p$series))
+  option$series <- lapply(option$series,function(a) {
+    # A supplied single root otherwise inherits one color through every partition.
+    # Native level colors distinguish branches; explicit user levels still win.
+    if(identical(a$type,"treemap")&&is.null(a$levels)) {
+      palette<-if(is.null(p$options$color))p$theme$options$color else p$options$color
+      a$levels<-list(list(itemStyle=list(borderWidth=0,gapWidth=3)),list(itemStyle=list(borderWidth=3,gapWidth=3,borderColor=p$theme$options$backgroundColor)),list(color=palette,itemStyle=list(borderWidth=3,gapWidth=3,borderColor=p$theme$options$backgroundColor)),list(colorSaturation=vi_array(c(.35,.65)),itemStyle=list(borderWidth=1,gapWidth=1,borderColor=p$theme$options$backgroundColor)))
+    }
+    a<-.vi_object_merge(.vi_object_merge(a,p$theme$series),p$series)
+    if(a$type%in%c("treemap","sunburst")) {
+      a$label<-.vi_object_merge(list(backgroundColor=p$theme$options$backgroundColor,padding=vi_array(c(2,3)),borderRadius=2),a$label)
+    }
+    a
+  })
   .vi_object_merge(option,p$options)
 }

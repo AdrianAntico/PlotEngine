@@ -25,11 +25,11 @@ examples <- list(
  network=vi_network(network,label="label",weight="flow",layout="none",x="x",y="y",title="Stable identities and supplied positions",theme=midnight),
  treemap=vi_treemap(hierarchy,label="label",title="Supplied additive allocation",theme=report),
  sunburst=vi_sunburst(hierarchy,label="label",title="Hierarchy as nested rings",theme=midnight),
- candlestick=vi_candlestick(prices,"day",title="Supplied OHLC · green rises, red falls",theme=report,series_options=list(itemStyle=list(color="#09846f",color0="#b33d53",borderColor="#09846f",borderColor0="#b33d53"))),
- funnel=vi_funnel(stages,"stage","volume",title="Supplied stage volumes · original order",theme=report),
- gauge=vi_gauge(indicator,"temperature",min=-40,max=60,label="label",title="Explicit indicator domain",theme=midnight,series_options=list(detail=list(formatter="{value} °C"))),
- heatmap=vi_heatmap(cells,"week","region","difference",domain=c(-3,4),colors=c("#1763b1","#f8fafc","#d87913"),title="Supplied cell differences · gaps retained",theme=report),
- grouped=vi_grouped(long,"week","value",type="line",title="Prepared long groups · no cross-group line",theme=report),
+ candlestick=vi_candlestick(prices,"day",title="Supplied OHLC / green rises, red falls",theme=report,series_options=list(itemStyle=list(color="#09846f",color0="#b33d53",borderColor="#09846f",borderColor0="#b33d53"))),
+ funnel=vi_funnel(stages,"stage","volume",title="Supplied stage volumes / original order",theme=report),
+ gauge=vi_gauge(indicator,"temperature",min=-40,max=60,label="label",title="Explicit indicator domain",theme=midnight,series_options=list(detail=list(formatter="{value} degC"))),
+ heatmap=vi_heatmap(cells,"week","region","difference",domain=c(-3,4),colors=c("#1763b1","#f8fafc","#d87913"),title="Supplied cell differences / gaps retained",theme=report),
+ grouped=vi_grouped(long,"week","value",type="line",title="Prepared long groups / no cross-group line",theme=report),
  mixed=vi_annotation(vi_reference(vi_compose(wide,"quarter",list(vi_series("actual","bar"),vi_series("planned","line"),vi_series("margin","area",axis=1L)),title="Reusable mixed components and two units",theme=report),100,series="actual",labels="Supplied target",options=list(lineStyle=list(color="#7654a7",type="dashed"))),"Q3",128,"Supplied peak",series="actual"),
  interval=vi_compose(forecast,"step",list(vi_series("estimate","line"),vi_series("observed","scatter")),intervals=list(vi_interval("estimate","prediction",connect=TRUE)),x_type="value",title="Supplied prediction interval with a gap",theme=report)
 )

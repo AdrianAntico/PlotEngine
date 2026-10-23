@@ -131,7 +131,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
     }
     nodes<-lapply(seq_len(nrow(n)),function(i){z<-list(id=n$id[[i]],name=labels[[i]]);if(f=="graph"){z$symbolSize<-p$node_size;if(p$layout=="none"){z$x<-n[[m$x]][[i]];z$y<-n[[m$y]][[i]]}};z})
     links<-lapply(seq_len(nrow(l)),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
-    base<-list(data=nodes,links=links,label=list(show=TRUE),top=130,bottom=55,left="12%",right="15%")
+    base<-list(data=nodes,links=links,label=list(show=TRUE,formatter=htmlwidgets::JS("function(p) { return p.data.name; }")),top=130,bottom=55,left="12%",right="15%")
     if(f=="graph"){base$layout<-p$layout;base$roam<-TRUE;base$edgeSymbol<-vi_array(c("none","arrow"));base$force<-list(repulsion=240,edgeLength=100);base$lineStyle<-list(curveness=.1)}
     else base$emphasis<-list(focus="adjacency")
     series<-.vi_family_series(f,p$series_options,base)
