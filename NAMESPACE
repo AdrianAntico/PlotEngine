@@ -73,3 +73,11 @@ export(vi_funnel)
 export(vi_gauge)
 export(vi_heatmap)
 export(vi_grouped)
+
+# Dots-owned additive data helpers0.2.0
+export(vi_group_statistics)
+export(vi_order_categories)
+export(vi_calendar_groups)
+export(vi_missing_indicators)
+export(vi_column_info)
+export(vi_prepare_series)
