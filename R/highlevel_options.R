@@ -232,7 +232,7 @@ vi_mark_line_options <- function(values, axis = c("y", "x"), labels = NULL, opti
   if (!is.null(labels) && (!is.character(labels) || length(labels) != length(values) || anyNA(labels)))
     stop("labels must be character and match reference values without recycling.", call. = FALSE)
   data <- lapply(seq_along(values), function(i) {
-    r <- setNames(list(values[[i]]), paste0(axis, "Axis"))
+    r <- list(values[[i]]); names(r) <- paste0(axis, "Axis")
     if (!is.null(labels)) r$name <- labels[[i]]
     r
   })
