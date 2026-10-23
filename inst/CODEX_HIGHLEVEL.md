@@ -44,3 +44,9 @@ Prepared scientific data must retain its full table-qualified metadata outside
 the widget and be revalidated through Dots' actual public API. The current native
 option helpers do not claim to provide that prepared wrapper. Rendered values
 alone are not a retained scientific result or an authority receipt.
+
+Known rendering integration blocker: [wire precision issue 1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
+On rendering base4595610, some finite double values change during default
+htmlwidgets serialization, including a maximum-double overflow. Common supplied
+values in representative browser checks are narrower evidence; full numerical
+fidelity and the shared milestone remain unqualified until Grok resolves this.

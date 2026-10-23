@@ -19444,5 +19444,15 @@
     "Scientific mathematics qualification",
     "Independent Product acceptance",
     "AnalyticsWorkstation migration"
+  ],
+  "known_integration_blockers": [
+    {
+      "id": "renderer-double-wire-precision",
+      "owner": "Grok rendering",
+      "source": "4595610c524d8bd354f89d92f2e9b795e3403941",
+      "issue": "https://github.com/AdrianAntico/VisualizationIntelligence/issues/1",
+      "status": "OPEN",
+      "scope": "Some finite double values do not survive default htmlwidgets numeric serialization; maximum finite double overflows on readback. Common-value browser subset remains narrower evidence."
+    }
   ]
 }
