@@ -26,5 +26,7 @@ An htmlwidget of type \code{visualizationintelligence}.
 A payload dataset is attached only when \code{option$dataset} is \code{NULL}.
 When both are set, this function stops and leaves the caller's lists
 unchanged. Event handlers stay on \code{x$controls} and are not written
-into the option.
+into the option. Finite doubles are serialized with 17 significant digits
+so the JSON number round-trips through JavaScript. \code{Inf}, \code{-Inf},
+and \code{NaN} stop the render. \code{NA} is transmitted as JSON null.
 }

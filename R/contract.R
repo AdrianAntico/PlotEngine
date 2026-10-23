@@ -1,4 +1,4 @@
-.vi_contract_version <- "0.1.0"
+.vi_contract_version <- "0.1.1"
 
 vi_reject_foreign <- function(x) {
   if (inherits(x, "echarts4r") || inherits(x, "echarty")) {

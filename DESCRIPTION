@@ -1,7 +1,7 @@
 Package: VisualizationIntelligence
 Type: Package
 Title: Faithful Low-Level Apache ECharts Binding
-Version: 0.1.0
+Version: 0.1.1
 Date: 2026-10-23
 Authors@R: person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph"))
 Description: Transmits native Apache ECharts option lists to a locally

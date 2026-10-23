@@ -1,3 +1,36 @@
+# 17 significant digits is the jsonlite maximum that round-trips binary64.
+# The default 16-digit spelling of double.xmax parses as Infinity.
+# POSIXct uses six fractional digits; instants below one microsecond can move.
+vi_json_args <- function() {
+  list(
+    digits = 17L,
+    use_signif = TRUE,
+    time_format = "%Y-%m-%dT%H:%M:%OS6Z"
+  )
+}
+
+vi_reject_nonfinite <- function(x) {
+  if (is.null(x) || inherits(x, "JS_EVAL") || is.function(x)) {
+    return(invisible(NULL))
+  }
+  if (is.atomic(x)) {
+    # is.numeric() is false for Date, POSIXct, difftime, and complex.
+    if (any(is.infinite(x) | is.nan(x))) {
+      stop(
+        "Inf, -Inf, and NaN cannot be JSON numbers. vi_render() leaves the caller data unchanged. NA is transmitted as null.",
+        call. = FALSE
+      )
+    }
+    return(invisible(NULL))
+  }
+  if (is.list(x)) {
+    for (child in x) {
+      vi_reject_nonfinite(child)
+    }
+  }
+  invisible(NULL)
+}
+
 vi_controls_for_widget <- function(controls) {
   controls <- vi_as_controls(controls)
   # The widget script reads registerTheme; the R field is register_theme.
@@ -33,7 +66,9 @@ vi_as_chart <- function(chart) {
 #' A payload dataset is attached only when \code{option$dataset} is \code{NULL}.
 #' When both are set, this function stops and leaves the caller's lists
 #' unchanged. Event handlers stay on \code{x$controls} and are not written
-#' into the option.
+#' into the option. Finite doubles are serialized with 17 significant digits
+#' so the JSON number round-trips through JavaScript. \code{Inf}, \code{-Inf},
+#' and \code{NaN} stop the render. \code{NA} is transmitted as JSON null.
 #'
 #' @param chart A \code{vi_chart()} value or a named ECharts option list.
 #' @param payload A \code{vi_payload()} value, or \code{NULL}.
@@ -51,12 +86,14 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   if (!is.null(payload)) {
     option <- vi_attach_payload(option, payload)
   }
+  controls <- vi_controls_for_widget(spec[["controls"]])
+  vi_reject_nonfinite(option)
+  vi_reject_nonfinite(controls)
+  data <- list(option = option, controls = controls)
+  attr(data, "TOJSON_ARGS") <- vi_json_args()
   htmlwidgets::createWidget(
     name = "visualizationintelligence",
-    x = list(
-      option = option,
-      controls = vi_controls_for_widget(spec[["controls"]])
-    ),
+    x = data,
     width = width,
     height = height,
     package = "VisualizationIntelligence",
