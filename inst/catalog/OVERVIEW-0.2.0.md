@@ -21,7 +21,7 @@ Native `vi_chart()` remains the option-level escape hatch. High-level options ma
 
 ## Evidence and current boundary
 
-Candidate-7: 81 installed tests /580 assertions, zero failures/errors/warnings. Fourteen saved examples and14 RDS readbacks rendered; processed tree mass, candle roles, stack results, typed-time values and binary64 controls checked. Final hierarchy presentation refinement and combined Grok renderer0.2 source still require qualification. Preserved timestamp text has six fractional digits; ECharts time coordinates use milliseconds. Date calendar strings follow the renderer/browser calendar interpretation.
+Candidate-9 at272523a: 84 installed tests /614 assertions, zero failures/errors/warnings. Fourteen saved examples and14 RDS readbacks rendered; processed tree mass, candle roles, stack results, typed-time values and binary64 controls checked. Graph/Sankey display labels, hierarchy palette/label visibility and dark gauge contrast repairs have browser evidence. R CMDcheck: zeroerrors,zerowarnings,oneinheritedLICENSE NOTE. Combined Grok renderer0.2 source and final exact-source replay still require qualification. Preserved timestamp text has six fractional digits; ECharts time coordinates use milliseconds. Date calendar strings follow the renderer/browser calendar interpretation.
 
 This is candidate engineering evidence. Canonical0.1.1 SHA `12acc158d7438e8b44752fded1aac3d43d4b7e0c` remains the rollback point until the complete integrated release passes governance. No Workstation code or AutoPlots dependency change is part of this release.
 

@@ -1,0 +1,361 @@
+{
+  "schema": "vi-maintained-task-benchmark-v1",
+  "version": "0.2.0",
+  "captured_utc": "2026-10-23T23:25:17.141033+00:00",
+  "status": "CANDIDATE_BOUNDED_ENGINEERING_OBSERVATIONS",
+  "source": "272523a4f50a832f37ed437a17b10550b08dfeeb",
+  "autoplots_sha": "fd94ec27898eaadb01b1351044cb1fab1591bae3",
+  "excluded": "R/PlotFunctions.R entirely; not read, parsed or called.",
+  "authentication": "Five initial maintained files have159 exact body/formals matches. Expanded maintained definitions include forecasting/unsupervised/Pareto/display/evidence helpers; one earlier duplicate unused theme-inference definition differs from the effective runtime definition. All benchmark entry points and inspected dependencies match.",
+  "claim_boundary": "No overall replacement, full-family parity, independent human preference, performance or canonical0.2 release claim. Maintained analytical conveniences not demonstrated here remain roadmap.",
+  "tasks": [
+    {
+      "id": "sankey",
+      "task": "Supplied directed acyclic flows",
+      "comparison": "ADDED_MAINTAINED_API_CONVENIENCE",
+      "autoplots": {
+        "required_configuration": "No dedicated maintained public constructor found in authenticated maintained chart/specialized/helper inventory. Users may author external echarts4r/native ECharts options themselves; engine support is not absent.",
+        "supported_customization": "External/native option access remains possible; no maintained high-level convenience benchmark is invented.",
+        "visual_quality": "No corresponding maintained high-level output to rate.",
+        "composition_flexibility": "External/native composition possible; not counted as an AutoPlots-owned constructor.",
+        "error_behavior": "No corresponding maintained constructor tested.",
+        "rendering_correctness": "Not applicable as a maintained constructor comparison.",
+        "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_prepare_network(nodes,links); vi_sankey(network, weight=\"flow\", label=\"label\")",
+        "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
+        "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
+        "composition_flexibility": "Retained independent panel plus native family presentation; not every native family subfeature qualified.",
+        "error_behavior": "Negative/nonfinite weight or cycle refuses; no balancing/conservation inference.",
+        "rendering_correctness": "Installed fixture, actual browser, original/readback values pass; tree/OHLC processed roles checked where applicable.",
+        "limitations": "Negative/nonfinite weight or cycle refuses; no balancing/conservation inference."
+      },
+      "evidence": [
+        "inst/examples/capabilities-0.2.0.R",
+        "candidate-9/TEST_RESULT.json",
+        "browser/candidate9-sankey.png",
+        "browser/families-candidate9.txt"
+      ]
+    },
+    {
+      "id": "network",
+      "task": "Stable node/edge relationships",
+      "comparison": "ADDED_MAINTAINED_API_CONVENIENCE",
+      "autoplots": {
+        "required_configuration": "No dedicated maintained public constructor found in authenticated maintained chart/specialized/helper inventory. Users may author external echarts4r/native ECharts options themselves; engine support is not absent.",
+        "supported_customization": "External/native option access remains possible; no maintained high-level convenience benchmark is invented.",
+        "visual_quality": "No corresponding maintained high-level output to rate.",
+        "composition_flexibility": "External/native composition possible; not counted as an AutoPlots-owned constructor.",
+        "error_behavior": "No corresponding maintained constructor tested.",
+        "rendering_correctness": "Not applicable as a maintained constructor comparison.",
+        "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_prepare_network(nodes,links); vi_network(network, label=\"label\", weight=\"flow\", layout=\"none\", x=\"x\", y=\"y\")",
+        "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
+        "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
+        "composition_flexibility": "Retained independent panel plus native family presentation; not every native family subfeature qualified.",
+        "error_behavior": "Unknown endpoints/data-owner failures refuse; layout distances are display-only.",
+        "rendering_correctness": "Installed fixture, actual browser, original/readback values pass; tree/OHLC processed roles checked where applicable.",
+        "limitations": "Unknown endpoints/data-owner failures refuse; layout distances are display-only."
+      },
+      "evidence": [
+        "inst/examples/capabilities-0.2.0.R",
+        "candidate-9/TEST_RESULT.json",
+        "browser/candidate9-network.png",
+        "browser/families-candidate9.txt"
+      ]
+    },
+    {
+      "id": "sunburst",
+      "task": "Nested additive hierarchy as rings",
+      "comparison": "ADDED_MAINTAINED_API_CONVENIENCE",
+      "autoplots": {
+        "required_configuration": "No dedicated maintained public constructor found in authenticated maintained chart/specialized/helper inventory. Users may author external echarts4r/native ECharts options themselves; engine support is not absent.",
+        "supported_customization": "External/native option access remains possible; no maintained high-level convenience benchmark is invented.",
+        "visual_quality": "No corresponding maintained high-level output to rate.",
+        "composition_flexibility": "External/native composition possible; not counted as an AutoPlots-owned constructor.",
+        "error_behavior": "No corresponding maintained constructor tested.",
+        "rendering_correctness": "Not applicable as a maintained constructor comparison.",
+        "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_prepare_hierarchy(..., roots=\"root\", additive=TRUE); vi_sunburst(hierarchy, label=\"label\")",
+        "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
+        "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
+        "composition_flexibility": "Retained independent panel plus native family presentation; not every native family subfeature qualified.",
+        "error_behavior": "Nonadditive/negative/excess child mass refuses; no parent expansion.",
+        "rendering_correctness": "Installed fixture, actual browser, original/readback values pass; tree/OHLC processed roles checked where applicable.",
+        "limitations": "Nonadditive/negative/excess child mass refuses; no parent expansion."
+      },
+      "evidence": [
+        "inst/examples/capabilities-0.2.0.R",
+        "candidate-9/TEST_RESULT.json",
+        "browser/candidate9-sunburst.png",
+        "browser/families-candidate9.txt"
+      ]
+    },
+    {
+      "id": "candlestick",
+      "task": "Supplied calendar OHLC summaries",
+      "comparison": "ADDED_MAINTAINED_API_CONVENIENCE",
+      "autoplots": {
+        "required_configuration": "No dedicated maintained public constructor found in authenticated maintained chart/specialized/helper inventory. Users may author external echarts4r/native ECharts options themselves; engine support is not absent.",
+        "supported_customization": "External/native option access remains possible; no maintained high-level convenience benchmark is invented.",
+        "visual_quality": "No corresponding maintained high-level output to rate.",
+        "composition_flexibility": "External/native composition possible; not counted as an AutoPlots-owned constructor.",
+        "error_behavior": "No corresponding maintained constructor tested.",
+        "rendering_correctness": "Not applicable as a maintained constructor comparison.",
+        "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_prepare_data with four supplied roles and units; vi_candlestick(prices, \"day\")",
+        "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
+        "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
+        "composition_flexibility": "Retained independent panel plus native family presentation; not every native family subfeature qualified.",
+        "error_behavior": "Missing/nonfinite/inconsistent OHLC or duplicate category refuses; no price indicators.",
+        "rendering_correctness": "Installed fixture, actual browser, original/readback values pass; tree/OHLC processed roles checked where applicable.",
+        "limitations": "Missing/nonfinite/inconsistent OHLC or duplicate category refuses; no price indicators."
+      },
+      "evidence": [
+        "inst/examples/capabilities-0.2.0.R",
+        "candidate-9/TEST_RESULT.json",
+        "browser/candidate9-candlestick.png",
+        "browser/families-candidate9.txt"
+      ]
+    },
+    {
+      "id": "funnel",
+      "task": "Supplied ordered stage counts",
+      "comparison": "ADDED_MAINTAINED_API_CONVENIENCE",
+      "autoplots": {
+        "required_configuration": "No dedicated maintained public constructor found in authenticated maintained chart/specialized/helper inventory. Users may author external echarts4r/native ECharts options themselves; engine support is not absent.",
+        "supported_customization": "External/native option access remains possible; no maintained high-level convenience benchmark is invented.",
+        "visual_quality": "No corresponding maintained high-level output to rate.",
+        "composition_flexibility": "External/native composition possible; not counted as an AutoPlots-owned constructor.",
+        "error_behavior": "No corresponding maintained constructor tested.",
+        "rendering_correctness": "Not applicable as a maintained constructor comparison.",
+        "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_prepare_data with unique labels and nonnegative values; vi_funnel(stages,\"stage\",\"volume\")",
+        "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
+        "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
+        "composition_flexibility": "Retained independent panel plus native family presentation; not every native family subfeature qualified.",
+        "error_behavior": "Negative/duplicate stages refuse; original order, no inferred conversion rate.",
+        "rendering_correctness": "Installed fixture, actual browser, original/readback values pass; tree/OHLC processed roles checked where applicable.",
+        "limitations": "Negative/duplicate stages refuse; original order, no inferred conversion rate."
+      },
+      "evidence": [
+        "inst/examples/capabilities-0.2.0.R",
+        "candidate-9/TEST_RESULT.json",
+        "browser/candidate9-funnel.png",
+        "browser/families-candidate9.txt"
+      ]
+    },
+    {
+      "id": "gauge",
+      "task": "Signed indicator in an explicit domain",
+      "comparison": "ADDED_MAINTAINED_API_CONVENIENCE",
+      "autoplots": {
+        "required_configuration": "No dedicated maintained public constructor found in authenticated maintained chart/specialized/helper inventory. Users may author external echarts4r/native ECharts options themselves; engine support is not absent.",
+        "supported_customization": "External/native option access remains possible; no maintained high-level convenience benchmark is invented.",
+        "visual_quality": "No corresponding maintained high-level output to rate.",
+        "composition_flexibility": "External/native composition possible; not counted as an AutoPlots-owned constructor.",
+        "error_behavior": "No corresponding maintained constructor tested.",
+        "rendering_correctness": "Not applicable as a maintained constructor comparison.",
+        "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_prepare_data with one supplied indicator; vi_gauge(indicator,\"temperature\",min=-40,max=60,label=\"label\")",
+        "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
+        "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
+        "composition_flexibility": "Retained independent panel plus native family presentation; not every native family subfeature qualified.",
+        "error_behavior": "Out-of-domain/nonfinite/multiple rows refuse; no clipping or assumed percentages.",
+        "rendering_correctness": "Installed fixture, actual browser, original/readback values pass; tree/OHLC processed roles checked where applicable.",
+        "limitations": "Out-of-domain/nonfinite/multiple rows refuse; no clipping or assumed percentages."
+      },
+      "evidence": [
+        "inst/examples/capabilities-0.2.0.R",
+        "candidate-9/TEST_RESULT.json",
+        "browser/candidate9-gauge.png",
+        "browser/families-candidate9.txt"
+      ]
+    },
+    {
+      "id": "treemap",
+      "task": "Supplied grouped hierarchical allocation",
+      "comparison": "BOUNDED_COMMON_TASK_OBSERVED",
+      "autoplots": {
+        "required_configuration": "AutoPlots::Treemap(..., PreAgg=TRUE,YVar=\"value\",GroupVar=c(\"parent\",\"leaf\"),Theme=\"light\")",
+        "supported_customization": "Maintained Theme and detailed native presentation arguments, zoom/toolbox, plus external/native option access.",
+        "visual_quality": "Both preserve supplied leaf amounts25/15/35/25 and group masses40/60. AutoPlots default shows parents with drilldown; VI default shows nested cells with explicit retained Budget root and child order. Neither is universally visually better.",
+        "composition_flexibility": "See observed task; no export-count proxy.",
+        "error_behavior": "Valid fixture executed without warnings/errors; blanket invalid-input superiority is not inferred.",
+        "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
+        "limitations": "VI demands supplied parent masses/additivity and refuses child mass expansion; AutoPlots constructs parent totals from supplied leaves. These are different explicit preparation responsibilities."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_treemap(vi_prepare_hierarchy(...,roots=\"root\",additive=TRUE),label=\"label\")",
+        "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
+        "visual_quality": "Both preserve supplied leaf amounts25/15/35/25 and group masses40/60. AutoPlots default shows parents with drilldown; VI default shows nested cells with explicit retained Budget root and child order. Neither is universally visually better.",
+        "composition_flexibility": "Explicit roles/axes/stack and retained prepared metadata; no implicit transformations.",
+        "error_behavior": "Typed invalid/mutated data or mapping refusal; focused installed controls and browser repair/recovery evidence.",
+        "rendering_correctness": "Candidate9 saved/readback pages pass fixture assertions; processed values and visual gaps inspected.",
+        "limitations": "VI demands supplied parent masses/additivity and refuses child mass expansion; AutoPlots constructs parent totals from supplied leaves. These are different explicit preparation responsibilities."
+      },
+      "evidence": [
+        "benchmark-autoplots-3.R",
+        "candidate-5/html/benchmark3/AUTOPLOTS_TASK_RESULTS.json",
+        "browser/autoplots-treemap.png",
+        "browser/candidate9-treemap.png"
+      ]
+    },
+    {
+      "id": "heatmap",
+      "task": "Categorical supplied values including missing/absent cells",
+      "comparison": "BOUNDED_COMMON_TASK_OBSERVED",
+      "autoplots": {
+        "required_configuration": "AutoPlots::HeatMap(...,PreAgg=TRUE,XVar=\"week\",YVar=\"region\",ZVar=\"difference\",Theme=\"light\")",
+        "supported_customization": "Maintained Theme and detailed native presentation arguments, zoom/toolbox, plus external/native option access.",
+        "visual_quality": "Both render six finite cells with supplied values -2,1,3,0,-1,4; one NA and one absent cell remain gaps. VI provides explicit cell labels/domain/palette and retained factor order; AutoPlots default has zoom/toolbox conveniences.",
+        "composition_flexibility": "See observed task; no export-count proxy.",
+        "error_behavior": "Valid fixture executed without warnings/errors; blanket invalid-input superiority is not inferred.",
+        "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
+        "limitations": "VI refuses duplicate cells and uncovered color domains; no implicit aggregation/binning/zero fill. AutoPlots supports additional preprocessing/binning options not replaced by this bounded constructor."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_heatmap(cells,\"week\",\"region\",\"difference\",domain=c(-3,4),colors=c(...))",
+        "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
+        "visual_quality": "Both render six finite cells with supplied values -2,1,3,0,-1,4; one NA and one absent cell remain gaps. VI provides explicit cell labels/domain/palette and retained factor order; AutoPlots default has zoom/toolbox conveniences.",
+        "composition_flexibility": "Explicit roles/axes/stack and retained prepared metadata; no implicit transformations.",
+        "error_behavior": "Typed invalid/mutated data or mapping refusal; focused installed controls and browser repair/recovery evidence.",
+        "rendering_correctness": "Candidate9 saved/readback pages pass fixture assertions; processed values and visual gaps inspected.",
+        "limitations": "VI refuses duplicate cells and uncovered color domains; no implicit aggregation/binning/zero fill. AutoPlots supports additional preprocessing/binning options not replaced by this bounded constructor."
+      },
+      "evidence": [
+        "benchmark-autoplots-3.R",
+        "candidate-5/html/benchmark3/AUTOPLOTS_TASK_RESULTS.json",
+        "browser/autoplots-heatmap.png",
+        "browser/candidate9-heatmap.png"
+      ]
+    },
+    {
+      "id": "grouped",
+      "task": "Two supplied long series with a missing middle observation",
+      "comparison": "BOUNDED_COMMON_TASK_OBSERVED",
+      "autoplots": {
+        "required_configuration": "AutoPlots::Line(...,PreAgg=TRUE,XVar=\"week\",YVar=\"value\",GroupVar=\"region\",Smooth=FALSE,Theme=\"light\")",
+        "supported_customization": "Maintained Theme and detailed native presentation arguments, zoom/toolbox, plus external/native option access.",
+        "visual_quality": "Both produce distinct North[7,NA,9] and South[6,7,10] series. AutoPlots default hides isolated symbols (North appears empty around gap); ShowSymbol=TRUE is available. VI default displays supplied endpoints and preserves gaps.",
+        "composition_flexibility": "See observed task; no export-count proxy.",
+        "error_behavior": "Valid fixture executed without warnings/errors; blanket invalid-input superiority is not inferred.",
+        "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
+        "limitations": "VI requires explicit group roles and refuses silent extra-group joins; numeric/time stacking requires identical ordered domains. No grouped intervals yet."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_grouped(vi_prepare_series(...),\"week\",\"value\")",
+        "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
+        "visual_quality": "Both produce distinct North[7,NA,9] and South[6,7,10] series. AutoPlots default hides isolated symbols (North appears empty around gap); ShowSymbol=TRUE is available. VI default displays supplied endpoints and preserves gaps.",
+        "composition_flexibility": "Explicit roles/axes/stack and retained prepared metadata; no implicit transformations.",
+        "error_behavior": "Typed invalid/mutated data or mapping refusal; focused installed controls and browser repair/recovery evidence.",
+        "rendering_correctness": "Candidate9 saved/readback pages pass fixture assertions; processed values and visual gaps inspected.",
+        "limitations": "VI requires explicit group roles and refuses silent extra-group joins; numeric/time stacking requires identical ordered domains. No grouped intervals yet."
+      },
+      "evidence": [
+        "benchmark-autoplots-3.R",
+        "candidate-5/html/benchmark3/AUTOPLOTS_TASK_RESULTS.json",
+        "browser/autoplots-grouped.png",
+        "browser/candidate9-grouped.png"
+      ]
+    },
+    {
+      "id": "mixed",
+      "task": "Three supplied measures on two axes with mixed visual roles",
+      "comparison": "BOUNDED_COMMON_TASK_OBSERVED",
+      "autoplots": {
+        "required_configuration": "AutoPlots::Line(...,YVar=c(\"actual\",\"planned\"),DualYVar=\"margin\",Smooth=FALSE)",
+        "supported_customization": "Maintained Theme and detailed native presentation arguments, zoom/toolbox, plus external/native option access.",
+        "visual_quality": "Actual AutoPlots call preserves all three measures on two axes as three lines. VI preserves the same values and supplies bar/line/area roles through reusable components. Native/external series patches could extend AutoPlots; they are additional configuration.",
+        "composition_flexibility": "See observed task; no export-count proxy.",
+        "error_behavior": "Valid fixture executed without warnings/errors; blanket invalid-input superiority is not inferred.",
+        "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
+        "limitations": "Both support multiple axes. VI components protect mappings and unit compatibility; axis relationships can still mislead and require analyst judgment."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_compose(wide,\"quarter\",list(vi_series(\"actual\",\"bar\"),vi_series(\"planned\",\"line\"),vi_series(\"margin\",\"area\",axis=1L)))",
+        "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
+        "visual_quality": "Actual AutoPlots call preserves all three measures on two axes as three lines. VI preserves the same values and supplies bar/line/area roles through reusable components. Native/external series patches could extend AutoPlots; they are additional configuration.",
+        "composition_flexibility": "Explicit roles/axes/stack and retained prepared metadata; no implicit transformations.",
+        "error_behavior": "Typed invalid/mutated data or mapping refusal; focused installed controls and browser repair/recovery evidence.",
+        "rendering_correctness": "Candidate9 saved/readback pages pass fixture assertions; processed values and visual gaps inspected.",
+        "limitations": "Both support multiple axes. VI components protect mappings and unit compatibility; axis relationships can still mislead and require analyst judgment."
+      },
+      "evidence": [
+        "benchmark-autoplots-3.R",
+        "candidate-5/html/benchmark3/AUTOPLOTS_TASK_RESULTS.json",
+        "browser/autoplots-mixed.png",
+        "browser/candidate9-mixed.png"
+      ]
+    },
+    {
+      "id": "interval",
+      "task": "Supplied forecast, observations and interval bounds with a missing interval row",
+      "comparison": "BOUNDED_COMMON_TASK_OBSERVED",
+      "autoplots": {
+        "required_configuration": "AutoPlots::Plot.Forecast(...,DateVar=\"step\",ActualVar=\"observed\",ForecastVar=\"estimate\",LowerVar=\"lower\",UpperVar=\"upper\",Smooth=FALSE)",
+        "supported_customization": "Maintained Theme and detailed native presentation arguments, zoom/toolbox, plus external/native option access.",
+        "visual_quality": "AutoPlots emits estimate/observation/lower/upper lines and drops missing rows before drawing bounds. VI draws supplied endpoint glyphs and optional adjacent-row band, retaining the missing interval at step3 as a band gap and labeling kind/level.",
+        "composition_flexibility": "See observed task; no export-count proxy.",
+        "error_behavior": "Valid fixture executed without warnings/errors; blanket invalid-input superiority is not inferred.",
+        "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
+        "limitations": "VI does not estimate uncertainty, require estimate containment or replace scientific forecast APIs. Plot.Forecast is maintained useful functionality, not absent."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "vi_compose(forecast,\"step\",list(vi_series(\"estimate\"),vi_series(\"observed\",\"scatter\")),intervals=list(vi_interval(\"estimate\",\"prediction\",connect=TRUE)),x_type=\"value\")",
+        "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
+        "visual_quality": "AutoPlots emits estimate/observation/lower/upper lines and drops missing rows before drawing bounds. VI draws supplied endpoint glyphs and optional adjacent-row band, retaining the missing interval at step3 as a band gap and labeling kind/level.",
+        "composition_flexibility": "Explicit roles/axes/stack and retained prepared metadata; no implicit transformations.",
+        "error_behavior": "Typed invalid/mutated data or mapping refusal; focused installed controls and browser repair/recovery evidence.",
+        "rendering_correctness": "Candidate9 saved/readback pages pass fixture assertions; processed values and visual gaps inspected.",
+        "limitations": "VI does not estimate uncertainty, require estimate containment or replace scientific forecast APIs. Plot.Forecast is maintained useful functionality, not absent."
+      },
+      "evidence": [
+        "benchmark-autoplots-3.R",
+        "candidate-5/html/benchmark3/AUTOPLOTS_TASK_RESULTS.json",
+        "browser/autoplots-forecast.png",
+        "browser/candidate9-interval.png"
+      ]
+    },
+    {
+      "id": "themes-and-notes",
+      "task": "Reuse one visual presentation and supplied targets/annotations across charts",
+      "comparison": "BOUNDED_CONVENIENCE_OBSERVED",
+      "autoplots": {
+        "required_configuration": "Theme plus repeated chart arguments; maintained get_theme_defaults_common/get_theme_defaults_plot/apply_theme_defaults and DisplayPlots conveniences inventoried.",
+        "supported_customization": "Extensive palette/fonts/axes/legend/tooltip/label configuration already exists.",
+        "visual_quality": "No controlled preference study; five common-task screenshots retained.",
+        "composition_flexibility": "Maintained helpers and underlying echarts4r options remain extensible.",
+        "error_behavior": "No comprehensive invalid native-presentation comparison attempted.",
+        "rendering_correctness": "Common-task fixtures render; no full-theme certification.",
+        "limitations": "One earlier duplicate .ap_infer_theme_from_plots definition in display_plots.R differs from the installed effective later definition. Benchmark call paths match; no whole-package binary identity claim."
+      },
+      "visualizationintelligence": {
+        "required_configuration": "theme<-vi_theme(\"midnight\",...); vi_style(chart,theme); vi_reference(chart,100,series=\"actual\"); vi_annotation(chart,\"Q3\",128,\"Supplied peak\",series=\"actual\")",
+        "supported_customization": "Four reusable presets and object-based native presentation patches; mandatory source/currentness and mappings protected.",
+        "visual_quality": "Actual contrasting presets, repaired dark gauge labels and hierarchy label halos inspected; exhaustive contrast/accessibility not qualified.",
+        "composition_flexibility": "Same retained chart can be restyled; supplied references/annotations have explicit target series.",
+        "error_behavior": "Structural remapping refuses; arbitrary native route remains separate.",
+        "rendering_correctness": "Theme variants, references and annotations render with data/metadata unchanged.",
+        "limitations": "No automatic reference statistics, guide-driven human task study or inherited theme-name parity."
+      },
+      "evidence": [
+        "browser/candidate9-mixed.png",
+        "browser/candidate9-mixed_paper.png",
+        "browser/candidate9-heatmap_dark.png",
+        "candidate-9/TEST_RESULT.json"
+      ]
+    }
+  ]
+}

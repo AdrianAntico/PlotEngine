@@ -53,7 +53,7 @@
     {
       "id": "codex-capabilities-020",
       "repository": "AdrianAntico/VisualizationIntelligence",
-      "commit": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b",
+      "commit": "272523a4f50a832f37ed437a17b10550b08dfeeb",
       "status": "Implemented candidate; complete integrated 0.2.0 release qualification pending.",
       "rollback": "12acc158d7438e8b44752fded1aac3d43d4b7e0c"
     },
@@ -178,18 +178,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -226,7 +236,7 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -818,18 +828,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -856,7 +876,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -1123,18 +1143,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -1161,7 +1191,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -1257,18 +1287,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -1295,7 +1335,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -1525,18 +1565,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -1552,7 +1602,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -1644,18 +1694,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -1671,7 +1731,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -1837,18 +1897,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -1875,7 +1945,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -1950,18 +2020,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -1977,7 +2057,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -2060,18 +2140,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -2087,7 +2177,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -3901,18 +3991,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -3939,7 +4039,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -4259,18 +4359,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -4286,7 +4396,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -4356,18 +4466,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -4391,7 +4511,7 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -5291,18 +5411,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -5326,7 +5456,7 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -5396,18 +5526,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -5431,7 +5571,7 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -5572,18 +5712,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -5620,7 +5770,7 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -7253,18 +7403,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -7296,7 +7456,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -7742,18 +7902,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -7785,7 +7955,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -7925,22 +8095,32 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
-          "Four reusable presets; no exhaustive contrast/accessibility certification or inherited AutoPlots theme parity. Native user presentation may require its own visual review."
+          "Four reusable presets; no exhaustive contrast/accessibility certification or inherited AutoPlots theme parity. Native user presentation requires its own visual review. Final combined renderer0.2 qualification pending."
         ],
         "prepared_constructor_status": "IMPLEMENTED_BOUNDED_CANDIDATE",
         "history_0_1_1": {
@@ -7963,7 +8143,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -8029,18 +8209,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -8064,7 +8254,7 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -8128,18 +8318,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -8155,7 +8355,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -8554,18 +8754,28 @@
         "evidence": [
           {
             "kind": "installed-tests",
-            "retained_path": "candidate-7/TEST_RESULT.json",
-            "scope": "81 tests,580 assertions,zero failures/errors/warnings; later presentation refinements require final rerun."
+            "retained_path": "candidate-9/TEST_RESULT.json",
+            "scope": "84tests614assertions,zero failures/errors/warnings."
           },
           {
-            "kind": "saved-browser-and-readback",
-            "retained_path": "browser/families-candidate7.txt",
-            "scope": "14 rendered examples and14 RDS readbacks; exact fixture assertions; no page errors."
+            "kind": "R-CMD-check",
+            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+          },
+          {
+            "kind": "saved-browser-and-RDS-readback",
+            "retained_path": "browser/families-candidate9.txt",
+            "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
           },
           {
             "kind": "processed-value-fidelity-and-refusal-recovery",
             "retained_path": "browser/review-controls-candidate7b.txt",
-            "scope": "Typed-time/native stack values, hierarchy mass, OHLC roles, binary64 witnesses; millisecond plotting limit documented."
+            "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+          },
+          {
+            "kind": "maintained-user-task-comparison",
+            "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+            "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
           }
         ],
         "remaining_gaps": [
@@ -8581,7 +8791,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "26928f0b4f0a5e14809aba2828e6160d7f0e4e2b"
+        "source_sha": "272523a4f50a832f37ed437a17b10550b08dfeeb"
       },
       "priority": {
         "band": "P0",
@@ -20409,5 +20619,6 @@
   ],
   "known_integration_blockers": [
     "Complete combined exact-source installed/browser/release-governance qualification and canonical publication pending."
-  ]
+  ],
+  "benchmark_artifact": "inst/benchmarks/autoplots-maintained-0.2.0.json"
 }
