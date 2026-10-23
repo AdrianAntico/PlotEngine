@@ -66,9 +66,12 @@ vi_as_chart <- function(chart) {
 #' A payload dataset is attached only when \code{option$dataset} is \code{NULL}.
 #' When both are set, this function stops and leaves the caller's lists
 #' unchanged. Event handlers stay on \code{x$controls} and are not written
-#' into the option. Finite doubles are serialized with 17 significant digits
-#' so the JSON number round-trips through JavaScript. \code{Inf}, \code{-Inf},
-#' and \code{NaN} stop the render. \code{NA} is transmitted as JSON null.
+#' into the option. Finite doubles on the HTML and Shiny payload are
+#' serialized with 17 significant digits so the JSON number round-trips
+#' through JavaScript. htmlwidgets reads those arguments from
+#' \code{createPayload(widget)}. A direct \code{toJSON(widget$x)} call keeps
+#' the 16-digit default. \code{Inf}, \code{-Inf}, and \code{NaN} stop the
+#' render. \code{NA} is transmitted as JSON null.
 #'
 #' @param chart A \code{vi_chart()} value or a named ECharts option list.
 #' @param payload A \code{vi_payload()} value, or \code{NULL}.
@@ -90,6 +93,8 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   vi_reject_nonfinite(option)
   vi_reject_nonfinite(controls)
   data <- list(option = option, controls = controls)
+  # htmlwidgets 1.6.4 reads TOJSON_ARGS only from a child named x.
+  # createPayload(widget) is that object. Do not replace htmlwidgets:::toJSON.
   attr(data, "TOJSON_ARGS") <- vi_json_args()
   htmlwidgets::createWidget(
     name = "visualizationintelligence",

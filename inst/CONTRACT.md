@@ -142,16 +142,21 @@ or complex. The caller data is left unchanged. Those values are not written
 as `null` or as the strings `"Inf"` and `"NaN"`.
 
 Finite doubles are JSON numbers with 17 significant digits
-(`use_signif = TRUE`). JavaScript `JSON.parse` restores the same binary64
-value, including values near machine precision, subnormals, and
-`.Machine$double.xmax`. The 16-digit htmlwidgets default does not. It turns
-`1 + 2^-52` into `1`, and the 16-digit spelling of `.Machine$double.xmax`
-parses as `Infinity`. `digits = NA` in jsonlite 2.0.0 prints at most 15
-significant digits and is worse. The widget data carries `TOJSON_ARGS` with
-`digits = 17`. htmlwidgets 1.6.4 reads that attribute only from a child
-named `x`, which is the payload object used for the HTML script. This
-package also applies it when `htmlwidgets:::toJSON()` is called on the data
-object itself.
+(`use_signif = TRUE`) on the HTML and Shiny wire. JavaScript `JSON.parse`
+restores the same binary64 value, including values near machine precision,
+subnormals, and `.Machine$double.xmax`. The 16-digit htmlwidgets default
+turns `1 + 2^-52` into `1`, and the 16-digit spelling of
+`.Machine$double.xmax` parses as `Infinity`. `digits = NA` in jsonlite
+2.0.0 prints at most 15 significant digits and is worse. The widget data
+carries `TOJSON_ARGS` with `digits = 17` and
+`time_format = "%Y-%m-%dT%H:%M:%OS6Z"`. htmlwidgets 1.6.4 reads that
+attribute only when the serialized object has a child named `x`. That
+object is `htmlwidgets:::createPayload(widget)`, which is what the HTML
+script and Shiny use. A direct `htmlwidgets:::toJSON(widget$x)` call keeps
+the 16-digit default: its children are `option` and `controls`, so the
+attribute is not read. This package does not replace
+`htmlwidgets:::toJSON`. The authoritative check is
+`htmlwidgets:::toJSON(htmlwidgets:::createPayload(widget))`.
 
 A negative zero stays a negative zero. R integers stay JSON numbers.
 Integers above `2^53` are outside the exact JSON integer range. R's integer

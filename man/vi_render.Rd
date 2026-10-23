@@ -26,7 +26,10 @@ An htmlwidget of type \code{visualizationintelligence}.
 A payload dataset is attached only when \code{option$dataset} is \code{NULL}.
 When both are set, this function stops and leaves the caller's lists
 unchanged. Event handlers stay on \code{x$controls} and are not written
-into the option. Finite doubles are serialized with 17 significant digits
-so the JSON number round-trips through JavaScript. \code{Inf}, \code{-Inf},
-and \code{NaN} stop the render. \code{NA} is transmitted as JSON null.
+into the option. Finite doubles on the HTML and Shiny payload are
+serialized with 17 significant digits so the JSON number round-trips
+through JavaScript. htmlwidgets reads those arguments from
+\code{createPayload(widget)}. A direct \code{toJSON(widget$x)} call keeps
+the 16-digit default. \code{Inf}, \code{-Inf}, and \code{NaN} stop the
+render. \code{NA} is transmitted as JSON null.
 }

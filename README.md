@@ -65,11 +65,16 @@ instead of merging them.
 
 ## Numbers and times
 
-Finite doubles are written with 17 significant digits. The JSON number
-parses back to the same binary64 value in JavaScript, including
+Finite doubles on the HTML and Shiny payload are written with 17
+significant digits. htmlwidgets 1.6.4 reads `TOJSON_ARGS` only from a
+child named `x`, and `htmlwidgets:::createPayload(widget)` is that object.
+A direct `htmlwidgets:::toJSON(widget$x)` call keeps the 16-digit default.
+This package does not replace `htmlwidgets:::toJSON`. The payload JSON
+number parses back to the same binary64 value in JavaScript, including
 `1 + 2^-52`, subnormals, and `.Machine$double.xmax`. `NA` becomes JSON
 `null`. `Inf`, `-Inf`, and `NaN` stop `vi_render()`, including `Date`,
-`POSIXct`, `difftime`, and complex values. They are not written as `null`. A `Date` is `YYYY-MM-DD`. A `POSIXct` value is UTC ISO-8601 with
+`POSIXct`, `difftime`, and complex values. The caller data is left
+unchanged. A `Date` is `YYYY-MM-DD`. A `POSIXct` value is UTC ISO-8601 with
 six fractional digits. Instants closer than one microsecond can move by at
 most one microsecond. The full rules are in `CONTRACT.md`.
 
