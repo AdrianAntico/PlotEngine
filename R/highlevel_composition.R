@@ -95,7 +95,7 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
   for(p in s$composition$intervals) {
     n <- match(p$y,s$y);axis <- s$y_axis[[n]]
     glyph <- vi_plot_option(vi_uncertainty(d,s$x,p$y,p$interval,x_type=s$x_type,connect=p$connect))
-    extra <- head(glyph$series,-1L)
+    extra <- utils::head(glyph$series,-1L)
     extra <- lapply(extra,function(z){z$yAxisIndex<-axis;z})
     option$series <- c(option$series,extra)
     meanings <- c(meanings,strsplit(glyph$title$subtext,"\n",fixed=TRUE)[[1L]][-1L])

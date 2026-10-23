@@ -101,7 +101,12 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     }
     a<-.vi_object_merge(.vi_object_merge(a,p$theme$series),p$series)
     if(a$type%in%c("treemap","sunburst")) {
-      a$label<-.vi_object_merge(list(backgroundColor=p$theme$options$backgroundColor,padding=vi_array(c(2,3)),borderRadius=2),a$label)
+      a$label<-.vi_object_merge(list(textBorderColor=p$theme$options$backgroundColor,textBorderWidth=3),a$label)
+    }
+    if(identical(a$type,"gauge")) {
+      for(n in c("title","detail"))a[[n]]<-.vi_object_merge(list(color=p$theme$options$textStyle$color),if(is.null(a[[n]]))list() else a[[n]])
+      a$axisLabel<-.vi_object_merge(p$theme$axis$axisLabel,if(is.null(a$axisLabel))list() else a$axisLabel)
+      for(n in c("axisTick","splitLine"))a[[n]]<-.vi_object_merge(list(lineStyle=list(color=p$theme$axis$axisLine$lineStyle$color)),if(is.null(a[[n]]))list() else a[[n]])
     }
     a
   })

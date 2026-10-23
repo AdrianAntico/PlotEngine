@@ -193,3 +193,18 @@ testthat::test_that("current catalog discovers real implementations and retains 
  testthat::expect_identical(c$gallery_crosswalk,vi_capability_catalog("0.1.1")$gallery_crosswalk)
  testthat::expect_identical(c$autoplots_crosswalk,vi_capability_catalog("0.1.1")$autoplots_crosswalk)
 })
+
+
+testthat::test_that("filled hierarchy labels do not cover cells and dark gauge labels use theme colors", {
+ p<-vi_prepare_hierarchy(data.frame(id=c("root","a","b"),parent=c(NA,"root","root"),value=c(10,4,6)),roots="root",additive=TRUE)
+ q<-vi_plot_option(vi_treemap(p))$series[[1]]
+ testthat::expect_null(q$label$backgroundColor)
+ testthat::expect_identical(q$label$textBorderColor,"#ffffff")
+ g<-vi_gauge(vi_prepare_data(data.frame(y=-10)),"y",-40,60,theme=vi_theme("midnight"))
+ q<-vi_plot_option(g)$series[[1]]
+ testthat::expect_identical(q$detail$color,"#e5e7eb")
+ testthat::expect_identical(q$title$color,"#e5e7eb")
+ testthat::expect_identical(q$axisLabel$color,"#e5e7eb")
+ q<-vi_plot_option(vi_gauge(g$prepared,"y",-40,60,theme=vi_theme("midnight"),series_options=list(detail=list(color="red"))))$series[[1]]
+ testthat::expect_identical(q$detail$color,"red")
+})
