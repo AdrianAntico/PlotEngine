@@ -17,7 +17,7 @@
 }
 .vi_family_series <- function(type,options,base) {
   .vi_hl_named(options,"series_options")
-  forbidden<-c("type","data","nodes","links","edges","encode","datasetIndex","xAxisIndex","yAxisIndex","layout","min","max","sort")
+  forbidden<-c(.vi_structural_series_fields(),"layout","min","max","sort")
   if(length(intersect(names(options),forbidden))) .vi_chart_stop("FAMILY_MAPPING","series_options","use explicit data/domain/layout arguments or native vi_chart()")
   .vi_object_merge(c(list(type=type),base),options)
 }

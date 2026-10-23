@@ -130,3 +130,43 @@ testthat::test_that("grouped numeric scatter retains repeated x values without i
  testthat::expect_identical(vi_plot_option(z)$series[[1]]$data,list(list(1,2),list(1,3)))
  testthat::expect_error(vi_grouped(p,"x","y",type="line",x_type="value"),class="vi_chart_error")
 })
+
+
+testthat::test_that("retained components cannot override admitted structural roles", {
+ p<-vi_prepare_data(data.frame(x=c("a","b"),y=c(1,2)))
+ for(field in c("coordinateSystem","xAxisId","yAxisId","datasetId","dimensions","seriesLayoutBy")) {
+  patch<-setNames(list("foreign"),field)
+  testthat::expect_error(vi_series("y",options=patch),class="vi_chart_error")
+  z<-vi_compose(p,"x",list(vi_series("y")))
+  z$specification$composition$series[[1]]$options<-patch
+  testthat::expect_error(vi_plot_option(z),class="vi_chart_error")
+  testthat::expect_error(vi_grouped(vi_prepare_data(data.frame(x=c("a","b"),y=c(1,2),g=c("a","a"))),"x","y",group="g",series_options=patch),class="vi_chart_error")
+  testthat::expect_error(vi_funnel(p,"x","y",series_options=patch),class="vi_chart_error")
+ }
+})
+
+testthat::test_that("numeric and typed-time stacks refuse differing ordered domains", {
+ m<-list(units=list(list(ref=vi_ref("y"),unit="count")))
+ for(xs in list(c(1,2,2,3),as.Date("2026-01-01")+c(0,1,1,2))) {
+  p<-vi_prepare_data(data.frame(x=xs,y=c(1,2,3,4),g=c("a","a","b","b")),m)
+  xt<-if(inherits(xs,"Date"))"time" else "value"
+  testthat::expect_error(vi_grouped(p,"x","y",group="g",type="area",stack=TRUE,x_type=xt),class="vi_chart_error")
+  testthat::expect_s3_class(vi_grouped(p,"x","y",group="g",type="area",stack=FALSE,x_type=xt),"vi_visualization")
+  p$data$x[3:4]<-p$data$x[1:2]
+  z<-vi_grouped(p,"x","y",group="g",type="area",stack=TRUE,x_type=xt)
+  testthat::expect_identical(vi_plot_option(z)$series[[2]]$stack,"supplied-groups")
+  z$prepared$data$x[4]<-z$prepared$data$x[4]+1
+  testthat::expect_error(vi_plot_option(z),class="vi_chart_error")
+ }
+})
+
+testthat::test_that("grouped typed times retain their classes at the renderer boundary", {
+ for(xs in list(as.Date("2026-01-01")+c(0,1,0,1),as.POSIXct("2026-01-01 00:00:00",tz="UTC")+c(0,.123456,0,.123456))) {
+  p<-vi_prepare_data(data.frame(x=xs,y=c(1,2,3,4),g=c("a","a","b","b")))
+  z<-vi_grouped(p,"x","y",group="g",x_type="time")
+  o<-vi_plot_option(z)
+  testthat::expect_identical(o$series[[1]]$data[[2]][[1]],xs[[2]])
+  testthat::expect_identical(z$prepared$data$x,xs)
+  testthat::expect_s3_class(vi_widget(z),"htmlwidget")
+ }
+})

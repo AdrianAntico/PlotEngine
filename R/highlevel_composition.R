@@ -1,4 +1,5 @@
 # Codex-owned prepared Cartesian composition; transformations/statistics stay with Dots.
+.vi_structural_series_fields <- function() c("type","data","nodes","links","edges","encode","name","dimensions","seriesLayoutBy","coordinateSystem","datasetIndex","datasetId","xAxisIndex","xAxisId","yAxisIndex","yAxisId","polarIndex","polarId","geoIndex","geoId","singleAxisIndex","singleAxisId","calendarIndex","calendarId","stack","stackStrategy")
 #' Reusable supplied-series components
 #' @param y Prepared numeric column.
 #' @param type line,bar,area or scatter. Area uses a native line with areaStyle.
@@ -12,7 +13,7 @@ vi_series <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,
   .vi_hl_text(y,"y",FALSE);.vi_hl_text(name,"name");.vi_hl_text(stack,"stack")
   .vi_hl_index(axis,"axis");if(length(axis)!=1L) .vi_chart_stop("AXIS_MAPPING","axis","one native index required")
   type <- match.arg(type);.vi_hl_named(options,"options")
-  if(length(intersect(names(options),c("type","data","encode","name","xAxisIndex","yAxisIndex","datasetIndex","stack","stackStrategy")))) .vi_chart_stop("SERIES_MAPPING","options","use explicit mapping/stack fields")
+  if(length(intersect(names(options),.vi_structural_series_fields()))) .vi_chart_stop("SERIES_MAPPING","options","use explicit mapping/stack fields")
   structure(list(y=y,type=type,axis=as.integer(axis),name=if(is.null(name))y else name,stack=stack,options=options),class=c("vi_series_component","list"))
 })
 #' Reusable supplied interval component
@@ -217,6 +218,10 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
   # Reuse reusable-series admission; no implicit series/data/axis overrides.
   vi_series(s$y,s$type,options=s$series_options)
   cats<-if(s$x_type=="category").vi_category_levels(d$data[[s$x]],"x") else NULL
+  if(s$stack&&s$x_type!="category") {
+    domains<-lapply(groups,function(g)d$data[[s$x]][as.character(d$data[[s$group]])==g])
+    if(any(vapply(domains,function(z)!identical(z,domains[[1L]]),logical(1)))) .vi_chart_stop("STACK_X_DOMAIN","x","numeric/time stacks require identical ordered x coordinates in every group; prepare alignment explicitly")
+  }
   series<-lapply(groups,function(g) {
     at<-which(as.character(d$data[[s$group]])==g);xs<-d$data[[s$x]][at];ys<-d$data[[s$y]][at]
     if(s$x_type=="category") {
@@ -225,7 +230,10 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
       good<-!is.na(xs);if(s$type%in%c("line","area")&&any(diff(as.numeric(xs[good]))<=0)) .vi_chart_stop("GROUP_X_ORDER","x","supply increasing numeric/time coordinates per curve; no hidden sorting")
       points<-lapply(seq_along(xs),function(i)list(xs[[i]],ys[[i]]))
     }
-    q<-vi_series_spec(native,points,g,encode=list(x=0L,y=1L),options=s$series_options)
+    # Typed coordinates have passed prepared-data admission; retain them for the
+    # owned serializer rather than sending them through raw native-data admission.
+    q<-vi_series_spec(native,name=g,encode=list(x=0L,y=1L),options=s$series_options)
+    q$data<-points
     if(s$type=="area"&&is.null(q$areaStyle))q$areaStyle<-list(opacity=.22)
     if(native=="line")q$connectNulls<-FALSE
     if(s$stack){q$stack<-"supplied-groups";q$stackStrategy<-"samesign"}
