@@ -1,0 +1,3 @@
+# Preserve authoritative catalog bytes used by the installed cache checksum.
+inst/catalog/*.json -text
+inst/catalog/*.rds -text
