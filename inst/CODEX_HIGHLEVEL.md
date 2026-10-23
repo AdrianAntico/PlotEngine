@@ -46,11 +46,11 @@ and mixed-series compositions. `vi_plot_option()` and `vi_widget()` revalidate
 metadata and mutable mappings at each use. Rendered values alone are not a
 retained scientific result or an authority receipt.
 
-Known rendering integration blocker: [wire precision issue 1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
+Historical0.1.0 rendering integration blocker: [wire precision issue 1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
 On rendering base4595610, some finite double values change during default
 htmlwidgets serialization, including a maximum-double overflow. Common supplied
 values in representative browser checks are narrower evidence; full numerical
-fidelity and the shared milestone remain unqualified until Grok resolves this.
+fidelity was unqualified on that base. Owner correction1d0ee4b now supplies widget-scoped native-payload17digits; direct private serialization remains unchanged. Exact-source qualification and time/scientific domain limits are recorded separately.
 
 ## Prepared chart constructor
 

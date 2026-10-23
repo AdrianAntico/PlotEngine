@@ -103,7 +103,7 @@ See [high-level authoring](inst/CODEX_HIGHLEVEL.md) and the
 436 gallery mappings (core and GL) and82 maintained AutoPlots export obligations.
 The initial prepared Cartesian subset and native option helpers are implemented;
 family-specific analytical adapters and extension-dependent views remain explicit
-roadmap items. Full numerical fidelity is blocked by [wire precision issue1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
+roadmap items. The historical0.1.0wire failure is retained in [issue1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1);0.1.1native-payload policy and exact-source qualification are separate.
 This draft integration does not qualify the complete shared release or change
 AnalyticsWorkstation dependencies.
 
@@ -116,5 +116,5 @@ independent small multiples now have public constructors. See
 [the coherent public API and boundaries](inst/CAPABILITIES_0_1_1.md),
 [installed examples](inst/examples/capabilities-0.1.1.R) and
 [the versioned capability/migration catalog](inst/catalog/README.md).
-Rendering precision issue1 still blocks complete release qualification; the
+Exact-source release qualification is recorded separately from implementation; the
 installed chart subset is evaluated separately. AnalyticsWorkstation is unchanged.

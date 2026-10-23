@@ -41,6 +41,14 @@
       "id": "echarts-custom-series",
       "url": "https://echarts.apache.org/handbook/en/how-to/custom-series/",
       "scope": "Native renderItem geometry; no custom extension bundle added."
+    },
+    {
+      "id": "renderer-correction-0.1.1",
+      "repository": "AdrianAntico/VisualizationIntelligence",
+      "commit": "1d0ee4b1af62a60de05e04d4b1449b8af2e79683",
+      "path": "inst/CONTRACT.md",
+      "sha256": "dbe6bba05623dc3f3b216e314403d92239071e4b3a892113890368a5d3684787",
+      "status": "Owned native-payload17digit policy,global namespace hook removed; exact-source qualification recorded externally,not implied by this catalog."
     }
   ],
   "status_definitions": {
@@ -176,7 +184,7 @@
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.",
           "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
         "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
@@ -314,12 +322,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -573,7 +581,7 @@
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.",
           "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
         "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
@@ -4036,12 +4044,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -4943,12 +4951,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -5020,12 +5028,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -5191,7 +5199,7 @@
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.",
           "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
         "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
@@ -7520,12 +7528,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -8258,12 +8266,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -8338,12 +8346,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -8503,12 +8511,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -8594,12 +8602,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -8681,12 +8689,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -9230,12 +9238,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -9316,12 +9324,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],
@@ -9787,12 +9795,12 @@
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
-            "scope": "50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive independent layouts and actual legend interaction. General wire fidelity remains blocked.",
+            "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
           }
         ],
         "remaining_gaps": [
-          "Renderer precision issue1 unresolved; no complete integration release qualification.",
+          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
           "Independent final frozen-source review/affected challenges and canonical release gate admission.",
           "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
         ],

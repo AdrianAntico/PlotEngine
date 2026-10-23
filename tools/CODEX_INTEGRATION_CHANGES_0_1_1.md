@@ -1,14 +1,22 @@
 # Reviewed integration changes0.1.1
 
-Base:62612ae359d335f66a5a3b44e93c11ecdd3511f6, including Dots64d1af0 and Grok4595610.
-Grok/Dots implementation and normative contracts remain unchanged. Shared
-DESCRIPTION/NAMESPACE add public constructor exports,htmltools and version0.1.1.
-The only change to Grok's existing test is package DESCRIPTION Version assertion
-0.1.0 to0.1.1 at test-contract.R:133, documented in issue1 before implementation.
-Rendering object/contract schema versions remain0.1.0. First version-assertion
-failure retained in candidate-1/TEST.log. No test is removed or skipped.
+The initial Codex62612ae/44ae6d8 lane retains Dots64d1af0 and the Grok4595610
+foundation. Its version-assertion first failure and histogram shared-endpoint
+admission defect are preserved; the latter is repaired at44ae6d8 and independently
+challenged by Dots. No count,bin membership or analytical estimator was invented.
 
-0.1.0 catalog JSON/RDS remain immutable;0.1.1 is a new artifact with explicit
-migration dispositions. Readable overview follows current catalog; old catalog
-read remains supported. No release registry authorization or Product migration is
-implied by a package-version bump or successful source-archive installation.
+Grok owns the renderer correction: d9f9d2d introduced a process-global serializer
+hook rejected by independent review;1d0ee4b removes it. Combined4605fdc merges
+that corrected owner source without modifying renderer implementation or contracts.
+The rendering contract is now0.1.1; Dots'prepared-data schema remains0.1.0.
+Native HTML/Shiny payload uses17digits; direct private widget$x inspection retains
+the old16digit path. Old failures are historical evidence,not rewritten passes.
+
+DESCRIPTION retains the combined package title/description/imports. Codex owns
+the additive constructors,layouts,palettes and catalog/docs.0.1.0catalog JSON/RDS
+stay byte-immutable;0.1.1records current owner provenance and separates historical
+observations from current policy. The reader's derived cache is regenerated.
+
+No registry authorization,full-family coverage,mathematical authority or Product
+migration is implied by package version or successful archive installation.
+Exact-source installed/browser/scientific/release receipts are maintained externally.

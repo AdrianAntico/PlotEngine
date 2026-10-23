@@ -61,8 +61,12 @@ AutoPlots dependency are unchanged.
 
 ## Qualification boundary
 
-The integrated release remains unqualified while [renderer precision issue1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1)
-is open without an accepted policy. Some finite doubles change or overflow during
-current default htmlwidgets serialization. Common-value browser/geometry checks,
-metadata retention and typed refusals are separate bounded observations, not a
-waiver for that failure. No comparative-superiority or complete-family claim is made.
+Grok's owner correction1d0ee4b defines17-significant-digit native HTML/Shiny
+payload serialization and removes the rejected process-global namespace hook.
+The direct private `htmlwidgets:::toJSON(widget$x)` call still uses16digits;
+its historical failure is preserved and is separate from the native payload.
+POSIXct spelling has the explicit contract approximation; exact binary64 wire,
+time-axis arithmetic,display rounding and supplied scientific validity are distinct.
+Exact-source independent/native/browser qualification is recorded in the Guide,
+not implied by catalog status or common-value geometry. No comparative-superiority
+or complete-family claim is made.
