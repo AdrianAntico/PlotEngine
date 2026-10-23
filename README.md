@@ -78,6 +78,31 @@ unchanged. A `Date` is `YYYY-MM-DD`. A `POSIXct` value is UTC ISO-8601 with
 six fractional digits. Instants closer than one microsecond can move by at
 most one microsecond. The full rules are in `CONTRACT.md`.
 
+## Rendering and presentation 0.2.0
+
+`vi_controls(connect = TRUE, group = "compare")` assigns `chart.group` and
+calls `echarts.connect` for that group. With `connect` FALSE, `chart.group`
+is empty and `data-vi-group` still records the requested name.
+`update = "merge"` applies the next option to the live chart.
+`update = "replace"` disposes and inits, which remains the default.
+The widget observes its element and resizes from the element's pixel box.
+
+`vi_board()` places independent charts on a CSS grid. Positions are
+1-based cell coordinates. Each panel keeps its own option, renderer, and
+handlers. `link` copies the widgets onto one connected group. A container
+query stacks the cells when the board is at most 720px wide.
+
+```r
+vi_board(list(
+  vi_panel(vi_render(rain), row = 1, col = 1, rowspan = 2, height = "520px"),
+  vi_panel(vi_render(temp), row = 1, col = 2, height = "250px"),
+  vi_panel(vi_render(note), row = 2, col = 2, height = "250px")
+), link = "board-link")
+```
+
+Brush, selection, and drill-down are native ECharts options plus `vi_on()`
+handlers. `CONTRACT.md` has the working calls.
+
 ## License
 
 R source is AGPL-3.0-or-later. The vendored `echarts.min.js` is Apache ECharts

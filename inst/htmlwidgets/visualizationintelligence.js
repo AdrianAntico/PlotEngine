@@ -1,4 +1,4 @@
-// Dispose, init, setOption(notMerge), then chart.on.
+// Dispose or merge, init, setOption, then chart.on.
 // Option strings are not evaluated. JavaScript functions arrive only as
 // htmlwidgets JS values already placed on the object.
 HTMLWidgets.widget({
@@ -9,6 +9,12 @@ HTMLWidgets.widget({
     var chart = null;
     var lastWidth = width;
     var lastHeight = height;
+    var appliedWidth = 0;
+    var appliedHeight = 0;
+    var boundEvents = [];
+    var observer = null;
+    var liveRenderer = "canvas";
+    var liveTheme = "";
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -22,57 +28,151 @@ HTMLWidgets.widget({
       return initOpts;
     }
 
+    function chartLive() {
+      return !!(chart && (typeof chart.isDisposed !== "function" || !chart.isDisposed()));
+    }
+
+    function unbind() {
+      if (!chartLive()) {
+        boundEvents = [];
+        return;
+      }
+      for (var i = 0; i < boundEvents.length; i++) {
+        var item = boundEvents[i];
+        chart.off(item.event, item.handler);
+      }
+      boundEvents = [];
+    }
+
+    function bindHandlers(controls) {
+      var handlers = Array.isArray(controls.on) ? controls.on : [];
+      var bound = 0;
+      for (var i = 0; i < handlers.length; i++) {
+        var handler = handlers[i];
+        if (!handler || !handler.event || typeof handler.handler !== "function") {
+          continue;
+        }
+        var query = handler.query;
+        var useQuery = query != null && !Array.isArray(query) &&
+          !(typeof query === "object" && Object.keys(query).length === 0);
+        if (useQuery) {
+          chart.on(handler.event, query, handler.handler);
+        } else {
+          chart.on(handler.event, handler.handler);
+        }
+        boundEvents.push({event: handler.event, handler: handler.handler});
+        bound += 1;
+      }
+      return bound;
+    }
+
+    function applyGroup(controls) {
+      // echarts.connect flags the group id. Membership is chart.group.
+      // Clearing it removes this chart. echarts.disconnect would clear the
+      // shared id for every chart.
+      var connected = false;
+      if (controls.connect === true && controls.group) {
+        chart.group = controls.group;
+        if (typeof echarts.connect === "function") {
+          echarts.connect(controls.group);
+          connected = true;
+        }
+      } else {
+        chart.group = "";
+      }
+      return connected;
+    }
+
+    function mark(controls, bound, connected) {
+      el.setAttribute("data-vi-handlers", String(bound));
+      el.setAttribute("data-vi-renderer", liveRenderer);
+      el.setAttribute("data-vi-theme", liveTheme);
+      el.setAttribute("data-vi-group", controls.group || "");
+      el.setAttribute("data-vi-connect", controls.connect === true ? "true" : "false");
+      el.setAttribute("data-vi-update", controls.update === "merge" ? "merge" : "replace");
+      el.setAttribute("data-vi-connected", connected ? "true" : "false");
+    }
+
+    function resizeTo(widthPx, heightPx) {
+      var w = Math.round(Number(widthPx) || 0);
+      var h = Math.round(Number(heightPx) || 0);
+      lastWidth = w;
+      lastHeight = h;
+      if (!chartLive() || w <= 0 || h <= 0) {
+        return;
+      }
+      if (w === appliedWidth && h === appliedHeight) {
+        return;
+      }
+      appliedWidth = w;
+      appliedHeight = h;
+      chart.resize({width: w, height: h});
+    }
+
+    function observe() {
+      if (observer || typeof ResizeObserver !== "function") {
+        return;
+      }
+      observer = new ResizeObserver(function() {
+        if (!chartLive()) {
+          return;
+        }
+        resizeTo(el.clientWidth, el.clientHeight);
+      });
+      observer.observe(el);
+    }
+
+    function initChart(x, controls) {
+      var initOpts = plainInit(controls.init);
+      initOpts.renderer = controls.renderer || "canvas";
+      liveRenderer = initOpts.renderer;
+      liveTheme = controls.theme || "";
+      if (controls.registerTheme && controls.registerTheme.name) {
+        echarts.registerTheme(
+          controls.registerTheme.name,
+          controls.registerTheme.theme || {}
+        );
+      }
+      chart = echarts.init(el, controls.theme || null, initOpts);
+      chart.setOption((x && x.option) || {}, {notMerge: true});
+      var bound = bindHandlers(controls);
+      var connected = applyGroup(controls);
+      appliedWidth = 0;
+      appliedHeight = 0;
+      if (lastWidth > 0 && lastHeight > 0) {
+        resizeTo(lastWidth, lastHeight);
+      }
+      mark(controls, bound, connected);
+      observe();
+    }
+
     return {
       renderValue: function(x) {
-        if (chart) {
-          chart.dispose();
-          chart = null;
-        }
         var controls = (x && x.controls) || {};
-        var initOpts = plainInit(controls.init);
-        initOpts.renderer = controls.renderer || "canvas";
-        if (controls.registerTheme && controls.registerTheme.name) {
-          echarts.registerTheme(
-            controls.registerTheme.name,
-            controls.registerTheme.theme || {}
-          );
-        }
-        chart = echarts.init(el, controls.theme || null, initOpts);
-        chart.setOption((x && x.option) || {}, {notMerge: true});
-        var handlers = Array.isArray(controls.on) ? controls.on : [];
-        var bound = 0;
-        for (var i = 0; i < handlers.length; i++) {
-          var handler = handlers[i];
-          if (!handler || !handler.event || typeof handler.handler !== "function") {
-            continue;
+        var mode = controls.update === "merge" ? "merge" : "replace";
+        if (mode === "merge" && chartLive()) {
+          chart.setOption((x && x.option) || {}, {notMerge: false});
+          unbind();
+          var bound = bindHandlers(controls);
+          var connected = applyGroup(controls);
+          if (lastWidth > 0 && lastHeight > 0) {
+            resizeTo(lastWidth, lastHeight);
           }
-          var query = handler.query;
-          var useQuery = query != null && !Array.isArray(query) &&
-            !(typeof query === "object" && Object.keys(query).length === 0);
-          if (useQuery) {
-            chart.on(handler.event, query, handler.handler);
-          } else {
-            chart.on(handler.event, handler.handler);
-          }
-          bound += 1;
+          mark(controls, bound, connected);
+          observe();
+          return;
         }
-        if (controls.group) {
-          chart.group = controls.group;
+        unbind();
+        if (chartLive()) {
+          chart.dispose();
         }
-        if (lastWidth > 0 && lastHeight > 0) {
-          chart.resize({width: lastWidth, height: lastHeight});
-        }
-        el.setAttribute("data-vi-handlers", String(bound));
-        el.setAttribute("data-vi-renderer", initOpts.renderer);
-        el.setAttribute("data-vi-theme", controls.theme || "");
-        el.setAttribute("data-vi-group", controls.group || "");
+        chart = null;
+        appliedWidth = 0;
+        appliedHeight = 0;
+        initChart(x, controls);
       },
       resize: function(newWidth, newHeight) {
-        lastWidth = newWidth;
-        lastHeight = newHeight;
-        if (chart && newWidth > 0 && newHeight > 0) {
-          chart.resize({width: newWidth, height: newHeight});
-        }
+        resizeTo(newWidth, newHeight);
       },
       getChart: function() {
         return chart;

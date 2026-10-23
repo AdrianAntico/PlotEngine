@@ -1,10 +1,11 @@
-# VisualizationIntelligence rendering contract 0.1.1
+# VisualizationIntelligence rendering contract
 
-This is the shared rendering contract for VisualizationIntelligence 0.1.1.
-The R package transmits a native Apache ECharts option to a locally pinned
-ECharts 6.1.0 htmlwidget. Data preparation and chart constructors are other
-owners' work. They call this contract. They do not need the echarts4r or
-echarty R packages to render.
+Payload, controls, and chart objects remain version 0.1.1. Package 0.2.0
+adds `connect`, `update`, element resize, and a placement board on that
+contract. The package transmits a native Apache ECharts option to a locally
+pinned ECharts 6.1.0 htmlwidget. Data preparation and chart constructors are
+other owners' work. They call this contract. They do not need the echarts4r
+or echarty R packages to render.
 
 Normative source: `inst/CONTRACT.md` in the installed package
 (`system.file("CONTRACT.md", package = "VisualizationIntelligence")`).
@@ -13,7 +14,7 @@ Normative source: `inst/CONTRACT.md` in the installed package
 
 Rendering owns:
 
-- `R/contract.R`, `R/payload.R`, `R/widget.R`, `R/shiny.R`
+- `R/contract.R`, `R/payload.R`, `R/widget.R`, `R/shiny.R`, `R/board.R`
 - `inst/htmlwidgets/**`
 - `inst/CONTRACT.md`
 - the Rd pages for the functions below
@@ -46,10 +47,15 @@ vi_controls(
   on = NULL,
   register_theme = NULL,
   init = NULL,
-  group = NULL
+  group = NULL,
+  connect = NULL,
+  update = NULL
 )
 vi_chart(option, controls = NULL)
 vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
+vi_panel(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L, height = "400px")
+vi_board(panels, columns = NULL, link = NULL, min_column = "280px", gap = "16px")
+vi_board_html(x)
 visualizationintelligenceOutput(outputId, width = "100%", height = "400px")
 renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
 ```
@@ -84,9 +90,15 @@ list(
   on = NULL,
   register_theme = NULL,
   init = NULL,
-  group = NULL
+  group = NULL,
+  connect = FALSE,
+  update = "replace"
 )
 ```
+
+`connect = NULL` is stored as `FALSE`. `update = NULL` is stored as
+`"replace"`. `connect = TRUE` requires `group`. The object `version` stays
+`"0.1.1"`.
 
 Chart:
 
@@ -208,7 +220,9 @@ list(
   on = list(list(event, handler, query)),
   registerTheme = NULL | list(name, theme),
   init = NULL | named list,
-  group = NULL | "group id"
+  group = NULL | "group id",
+  connect = false | true,
+  update = "replace" | "merge"
 )
 ```
 
@@ -221,29 +235,81 @@ There is no `x$opts` alias.
 
 The widget script, in order:
 
-1. Disposes an existing chart on that element.
-2. Copies `controls.init` into the `echarts.init` option object.
-3. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
-4. Calls `echarts.registerTheme(name, theme)` when `registerTheme` is set.
-5. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
+1. When `controls.update` is `"merge"` and this element already has a chart,
+   calls `chart.setOption(option, {notMerge: false})`, removes the handlers
+   this widget bound on the previous render, binds the current handlers,
+   reapplies group and connect, and skips init. Merge keeps the renderer
+   and the theme from the existing chart.
+2. Otherwise disposes an existing chart on that element.
+3. Copies `controls.init` into the `echarts.init` option object.
+4. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
+5. Calls `echarts.registerTheme(name, theme)` when `registerTheme` is set.
+6. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
    JavaScript `null`. The built-in theme name `"dark"` is a theme string,
    not a theme object.
-6. Calls `chart.setOption(option, {notMerge: true})` with the option object
+7. Calls `chart.setOption(option, {notMerge: true})` with the option object
    it received. It does not clone the option through an evaluator.
-7. Calls `chart.on(event, query, handler)` when `query` is a non-empty
+8. Calls `chart.on(event, query, handler)` when `query` is a non-empty
    object. A null query, an array, or an empty object uses
    `chart.on(event, handler)`. An empty R query list is stored as `NULL`
    before it reaches the widget. Pass several handlers as
    `list(vi_on(), vi_on())`. `c()` repeats the record names and is refused.
-8. Assigns `chart.group` when `group` is set. It does not call
-   `echarts.connect`.
-9. Resizes when the element has a positive width and height.
+9. Sets `chart.group` to `group` and calls `echarts.connect(group)` when
+   `connect` is true. When `connect` is false, sets `chart.group` to an empty
+   string, including on a later render. ECharts links every chart whose
+   `chart.group` equals a connected id. `echarts.disconnect` is not called
+   from one chart, because that flag belongs to the group id.
+   `data-vi-group` records the requested group name.
+10. Resizes when the recorded width and height are positive. A
+    `ResizeObserver` on the element calls `chart.resize` with the element's
+    client width and height when both are positive. A later observation of
+    the same pixel size does not call `resize` again.
 
 `resize` calls `chart.resize`. `getChart` returns the ECharts instance.
+The default `update` is `"replace"`, so a second `renderValue` disposes the
+chart and inits a new one.
 
 The element records `data-vi-handlers`, `data-vi-renderer`, `data-vi-theme`,
-and `data-vi-group` after a successful bind. `data-vi-handlers` is the
-number of handlers passed to `chart.on`.
+`data-vi-group`, `data-vi-connect`, `data-vi-update`, and
+`data-vi-connected` after a successful bind. `data-vi-handlers` is the
+number of handlers passed to `chart.on`. `data-vi-connected` is `"true"`
+when that render called `echarts.connect`.
+
+Brush selection, drill-down, and custom series stay native ECharts options
+plus `vi_on()` handlers. A handler runs with the chart as `this`, so
+`this.setOption(...)` can replace the visible series. The package does not
+add a brush or drill constructor.
+
+Finite doubles still use 17 significant digits on
+`htmlwidgets:::toJSON(htmlwidgets:::createPayload(widget))`. The package
+does not replace `htmlwidgets:::toJSON`.
+
+## Placement board
+
+`vi_panel()`, `vi_board()`, and `vi_board_html()` place charts. They are
+CSS layout. `row` and `col` are 1-based grid positions. ECharts indexes
+inside each option stay the caller's 0-based values.
+
+A board accepts a visualizationintelligence htmlwidget, a `vi_chart`, a
+`vi_visualization`, or a named ECharts option list. A data frame is refused.
+Every panel flows, or every panel has `row` and `col`. Mixed placement is
+refused. Placed cells that cover the same grid position are refused.
+Flowing panels use `rowspan` 1 and `colspan` 1.
+
+`columns = NULL` on a placed board uses the furthest occupied column. On a
+flowing board it uses `repeat(auto-fit, minmax(min_column, 1fr))`. A column
+count on a flowing board uses that many equal tracks.
+
+`link` copies each widget, sets `group` and `connect = TRUE`, and leaves
+the caller's chart unchanged. A panel that already has a different group
+stops the board. The same group is kept and `connect` is set on the copy.
+Each cell sizes its widget to 100% of a cell whose height is the panel
+height. The grid sits inside a container element, and a container query at
+a board width of 720px or less stacks that grid in one column and clears
+explicit `grid-column` and `grid-row`. `gap` and the flowing minimum column
+are properties of that board element. `as.tags()` and `knit_print()` render
+the grid. A bare board list is not spliced into the page.
+`vi_layout()` remains the prepared-chart layout and is unchanged.
 
 ## Shiny
 
@@ -336,4 +402,50 @@ Custom series render function, placed on the option by the caller:
 option$series[[1]]$renderItem <- htmlwidgets::JS(
   "function(params, api) { var p = api.coord([api.value(0), api.value(1)]); return {type:'circle', shape:{cx:p[0], cy:p[1], r:14}, style: api.style({fill:'#c3107a'})}; }"
 )
+```
+
+Linked charts and a later merge:
+
+```r
+linked <- vi_controls(group = "compare", connect = TRUE, update = "merge")
+vi_render(vi_chart(option, linked))
+```
+
+Brush selection is an ECharts `brush` option plus a handler:
+
+```r
+vi_render(vi_chart(
+  list(
+    brush = list(toolbox = list("rect", "clear")),
+    toolbox = list(feature = list(brush = list(type = list("rect", "clear")))),
+    xAxis = list(type = "category", data = list("Jan", "Feb", "Mar")),
+    yAxis = list(type = "value"),
+    series = list(list(type = "bar", data = c(10, 20, 30)))
+  ),
+  vi_controls(
+    on = vi_on("brushSelected", "function(params){this.__viBrushBatch = params.batch ? params.batch.length : 0;}")
+  )
+))
+```
+
+A click handler can drill by calling `setOption` on the chart:
+
+```r
+vi_render(vi_chart(
+  option,
+  vi_controls(on = vi_on(
+    "click",
+    "function(params){this.setOption({title:{text:'drilled '+params.name}},{notMerge:false});}"
+  ))
+))
+```
+
+Two panels, one linked group, with the first cell spanning both rows:
+
+```r
+vi_board(list(
+  vi_panel(vi_render(option), row = 1, col = 1, rowspan = 2, height = "520px"),
+  vi_panel(vi_render(other), row = 1, col = 2, height = "250px"),
+  vi_panel(vi_render(other), row = 2, col = 2, height = "250px")
+), link = "board-link")
 ```

@@ -10,7 +10,9 @@ vi_controls(
   on = NULL,
   register_theme = NULL,
   init = NULL,
-  group = NULL
+  group = NULL,
+  connect = NULL,
+  update = NULL
 )
 }
 \arguments{
@@ -27,11 +29,21 @@ object is registered before \code{echarts.init}.}
 
 \item{init}{Named list of extra \code{echarts.init} options.}
 
-\item{group}{Value assigned to \code{chart.group}. \code{echarts.connect}
-is left to the caller.}
+\item{group}{Value assigned to \code{chart.group}.}
+
+\item{connect}{When \code{TRUE}, the widget sets \code{chart.group} and calls
+\code{echarts.connect(group)}. \code{TRUE} requires \code{group}.
+\code{NULL} is stored as \code{FALSE}. \code{FALSE} sets \code{chart.group}
+to an empty string so this chart leaves a connected group id.}
+
+\item{update}{\code{"replace"} disposes and inits on each render.
+\code{"merge"} calls \code{setOption} with \code{notMerge = false} when a
+chart is already bound, then rebinds handlers. \code{NULL} is
+\code{"replace"}. Merge keeps the renderer and theme from init.}
 }
 \value{
-A \code{vi_controls} list.
+A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
+\code{connect} and \code{update} are additive rendering fields.
 }
 \description{
 Widget controls kept separate from the ECharts option.
