@@ -2,7 +2,7 @@ test_that("constructors identify the contract and refuse foreign widgets", {
   payload <- vi_payload(data.frame(x = 1), id = "meas", roles = list(x = "measure"))
   expect_s3_class(payload, "vi_payload")
   expect_identical(payload$contract, "visualizationintelligence.payload")
-  expect_identical(payload$version, "0.1.0")
+  expect_identical(payload$version, "0.1.1")
   expect_identical(payload$roles$x, "measure")
 
   controls <- vi_controls(

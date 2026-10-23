@@ -1,4 +1,4 @@
-# Headless Edge qualification for the VisualizationIntelligence 0.1.0
+# Headless Edge qualification for the VisualizationIntelligence 0.1.1
 # rendering contract. Run with VisualizationIntelligence already on .libPaths.
 
 local({
@@ -10,7 +10,7 @@ suppressPackageStartupMessages(library(htmlwidgets))
 suppressPackageStartupMessages(library(jsonlite))
 
 args <- commandArgs(trailingOnly = TRUE)
-out_root <- if (length(args) >= 1L) args[[1]] else file.path(tempdir(), "vi-0.1.0-qualify")
+out_root <- if (length(args) >= 1L) args[[1]] else file.path(tempdir(), "vi-0.1.1-qualify")
 dir.create(out_root, recursive = TRUE, showWarnings = FALSE)
 
 browsers <- c(
@@ -61,6 +61,44 @@ probe_js <- '(function () {
         });
       });
     }
+    function hexNum(n) {
+      if (n === null || n === undefined) return "null";
+      var buf = new ArrayBuffer(8);
+      var view = new Float64Array(buf);
+      var bytes = new Uint8Array(buf);
+      view[0] = n;
+      var hex = "";
+      for (var i = 0; i < 8; i++) hex += ("0" + bytes[i].toString(16)).slice(-2);
+      if (Object.is(n, -0)) return "neg0:" + hex;
+      if (n === Infinity) return "Inf:" + hex;
+      if (n === -Infinity) return "-Inf:" + hex;
+      return hex;
+    }
+    charts.forEach(function (chart) {
+      if (chart.id === "transmission") {
+        var script = document.querySelector("script[data-for=\\"transmission\\"]");
+        var parsed = JSON.parse(script.textContent);
+        var rows = parsed.x.option.dataset.source;
+        chart.wireHex = rows.map(function (row) { return hexNum(row.y); });
+        var live = echarts.getInstanceByDom(document.getElementById("transmission"));
+        var source = live && live.getOption().dataset && live.getOption().dataset[0]
+          ? live.getOption().dataset[0].source : null;
+        chart.optionHex = source ? source.map(function (row) { return hexNum(row.y); }) : null;
+      }
+      if (chart.id === "recovery") {
+        try {
+          var inst = HTMLWidgets.find("#recovery");
+          var before = inst.getChart();
+          var raw = JSON.parse(document.querySelector("script[data-for=\\"recovery\\"]").textContent);
+          inst.renderValue(raw.x);
+          var after = inst.getChart();
+          chart.recovered = !!(after && after !== before && after.getWidth() > 0 && after.getOption().series[0].type === "bar");
+        } catch (err) {
+          chart.recovered = false;
+          chart.recoveryError = String(err);
+        }
+      }
+    });
     var pre = document.createElement("pre");
     pre.id = "probe";
     pre.textContent = JSON.stringify(charts);
@@ -285,7 +323,51 @@ save_page("payload", vi_render(
   width = 960, height = 560, elementId = "payload"
 ))
 
-pages <- c("mixed", "sankey", "theme-option", "theme-register", "theme-dark", "events", "custom", "payload")
+transmission_y <- c(
+  1 + 2^-52,
+  .Machine$double.xmin,
+  .Machine$double.xmax,
+  -42.5,
+  NA_real_,
+  0.1,
+  pi
+)
+transmission <- list(
+  title = list(text = "Transmission", left = "center"),
+  xAxis = list(type = "category", data = list("a", "b", "c")),
+  yAxis = list(type = "value"),
+  series = list(list(type = "bar", data = c(1, 2, 3))),
+  dataset = list(source = lapply(transmission_y, function(value) list(y = value)))
+)
+save_page("transmission", vi_render(
+  vi_chart(transmission, vi_controls(renderer = "svg")),
+  width = 960, height = 560, elementId = "transmission"
+))
+
+recovery <- list(
+  title = list(text = "Recovery", left = "center"),
+  xAxis = list(type = "category", data = list("a", "b")),
+  yAxis = list(type = "value"),
+  series = list(list(type = "bar", data = c(4, 9)))
+)
+save_page("recovery", vi_render(
+  vi_chart(recovery, vi_controls(renderer = "svg")),
+  width = 960, height = 560, elementId = "recovery"
+))
+
+mixed_html <- paste(readLines(file.path(out_root, "mixed", "index.html"), warn = FALSE), collapse = "\n")
+check(
+  "offline-bundle",
+  grepl("echarts.min.js", mixed_html, fixed = TRUE) &&
+    !grepl("https?://", mixed_html) &&
+    length(list.files(file.path(out_root, "mixed"), pattern = "echarts.min.js", recursive = TRUE)) == 1L,
+  "local echarts bundle"
+)
+
+pages <- c(
+  "mixed", "sankey", "theme-option", "theme-register", "theme-dark",
+  "events", "custom", "payload", "transmission", "recovery"
+)
 for (name in pages) {
   message("render ", name)
   rendered <- render_page(name)
@@ -369,6 +451,27 @@ if (!is.null(payload_chart)) {
   check("payload-dims", all(c("product", "amount") %in% dims), paste(dims, collapse = ","))
   check("payload-id", identical(payload_chart$datasetId, "products"), paste(payload_chart$datasetId))
   check("payload-label", grepl("Matcha", payload_chart$text, fixed = TRUE), payload_chart$text)
+}
+
+r_hex <- function(value) {
+  if (is.na(value) && !is.nan(value)) return("null")
+  con <- rawConnection(raw(0), "wb")
+  on.exit(close(con), add = TRUE)
+  writeBin(as.numeric(value), con, endian = "little")
+  paste(sprintf("%02x", as.integer(rawConnectionValue(con))), collapse = "")
+}
+expected_hex <- vapply(transmission_y, r_hex, "")
+transmission_chart <- chart_of("transmission")
+if (!is.null(transmission_chart)) {
+  wire <- unlist(transmission_chart$wireHex)
+  option_hex <- unlist(transmission_chart$optionHex)
+  check("transmission-wire", identical(wire, expected_hex), paste(wire, collapse = ","))
+  check("transmission-option", identical(option_hex, expected_hex), paste(option_hex, collapse = ","))
+}
+
+recovery_chart <- chart_of("recovery")
+if (!is.null(recovery_chart)) {
+  check("recovery-rerender", isTRUE(recovery_chart$recovered), paste(recovery_chart$recoveryError))
 }
 
 receipt <- list(

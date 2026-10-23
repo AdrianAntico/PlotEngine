@@ -1,6 +1,6 @@
-# VisualizationIntelligence rendering contract 0.1.0
+# VisualizationIntelligence rendering contract 0.1.1
 
-This is the shared rendering contract for VisualizationIntelligence 0.1.0.
+This is the shared rendering contract for VisualizationIntelligence 0.1.1.
 The R package transmits a native Apache ECharts option to a locally pinned
 ECharts 6.1.0 htmlwidget. Data preparation and chart constructors are other
 owners' work. They call this contract. They do not need the echarts4r or
@@ -66,7 +66,7 @@ Payload:
 ```r
 list(
   contract = "visualizationintelligence.payload",
-  version = "0.1.0",
+  version = "0.1.1",
   dataset = NULL,
   id = NULL,
   roles = NULL
@@ -78,7 +78,7 @@ Controls:
 ```r
 list(
   contract = "visualizationintelligence.controls",
-  version = "0.1.0",
+  version = "0.1.1",
   renderer = "canvas",
   theme = NULL,
   on = NULL,
@@ -93,7 +93,7 @@ Chart:
 ```r
 list(
   contract = "visualizationintelligence.chart",
-  version = "0.1.0",
+  version = "0.1.1",
   option = list(),
   controls = vi_controls()
 )
@@ -135,14 +135,36 @@ Accepted `payload$dataset` values:
 The caller's `option` and the caller's payload dataset are left unchanged.
 The widget receives a list with the dataset attached.
 
-Missing values become JSON `null`. Character values stay strings, including
-`"1"`, `"1+2"`, and `"true"`. A logical stays a JSON boolean. Dates and
-POSIXct values follow the htmlwidgets serializer (ISO-8601 strings).
+`NA`, `NA_real_`, `NA_integer_`, and a missing logical become JSON `null`.
+`vi_render()` refuses `Inf`, `-Inf`, and `NaN` before it writes JSON,
+including when those values are stored as `Date`, `POSIXct`, `difftime`,
+or complex. The caller data is left unchanged. Those values are not written
+as `null` or as the strings `"Inf"` and `"NaN"`.
 
-JSON numbers are IEEE doubles, which is the htmlwidgets and jsonlite
-transport. Integers above `2^53` are outside exact JSON integer range.
-R's integer type is 32-bit. This contract does not claim bit-identical
-int64 transmission.
+Finite doubles are JSON numbers with 17 significant digits
+(`use_signif = TRUE`). JavaScript `JSON.parse` restores the same binary64
+value, including values near machine precision, subnormals, and
+`.Machine$double.xmax`. The 16-digit htmlwidgets default does not. It turns
+`1 + 2^-52` into `1`, and the 16-digit spelling of `.Machine$double.xmax`
+parses as `Infinity`. `digits = NA` in jsonlite 2.0.0 prints at most 15
+significant digits and is worse. The widget data carries `TOJSON_ARGS` with
+`digits = 17`. htmlwidgets 1.6.4 reads that attribute only from a child
+named `x`, which is the payload object used for the HTML script. This
+package also applies it when `htmlwidgets:::toJSON()` is called on the data
+object itself.
+
+A negative zero stays a negative zero. R integers stay JSON numbers.
+Integers above `2^53` are outside the exact JSON integer range. R's integer
+type is 32-bit. This contract does not claim bit-identical int64
+transmission.
+
+Character values stay strings, including `"1"`, `"1+2"`, and `"true"`. A
+logical stays a JSON boolean. A `Date` is a calendar day, `YYYY-MM-DD`. A
+missing date is `null`. A `POSIXct` value is a UTC ISO-8601 string with six
+fractional digits (`%Y-%m-%dT%H:%M:%OS6Z`). A missing time is `null`.
+Quarter-seconds and millisecond times survive. An instant closer than one
+microsecond can move by at most one microsecond; the POSIXct double is not
+claimed to be bit-identical. A whole second is spelled with `.000000`.
 
 ## JavaScript values
 
@@ -237,7 +259,7 @@ the widget.
 
 The widget dependency name is `echarts`, version `6.1.0`. The R package
 does not load `echarts4r.js`, `echarts-gl`, or `ecStat`. Extension bundles
-are a later pin, not part of 0.1.0.
+are a later pin, not part of 0.1.1.
 
 ## What a caller writes
 

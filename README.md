@@ -1,4 +1,4 @@
-# VisualizationIntelligence 0.1.0
+# VisualizationIntelligence 0.1.1
 
 VisualizationIntelligence transmits native Apache ECharts option lists from R
 to a locally pinned ECharts 6.1.0 htmlwidget. Indexes, option structure, and
@@ -62,6 +62,16 @@ vi_render(option, payload)
 
 When `option$dataset` and `payload$dataset` are both set, `vi_render()` stops
 instead of merging them.
+
+## Numbers and times
+
+Finite doubles are written with 17 significant digits. The JSON number
+parses back to the same binary64 value in JavaScript, including
+`1 + 2^-52`, subnormals, and `.Machine$double.xmax`. `NA` becomes JSON
+`null`. `Inf`, `-Inf`, and `NaN` stop `vi_render()`, including `Date`,
+`POSIXct`, `difftime`, and complex values. They are not written as `null`. A `Date` is `YYYY-MM-DD`. A `POSIXct` value is UTC ISO-8601 with
+six fractional digits. Instants closer than one microsecond can move by at
+most one microsecond. The full rules are in `CONTRACT.md`.
 
 ## License
 
