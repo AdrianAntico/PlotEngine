@@ -62,7 +62,8 @@ vi_prepare_pareto <- function(data,score,top_n,denominator,metadata=list()) {
   denom <- sum(abs(d[[score]]));if(!is.finite(denom)||denom<=0) .vi_data_stop("INVALID_DENOMINATOR","score","full absolute mass must be finite and positive")
   order_index <- order(-abs(d[[score]]),method="radix");d <- d[order_index];shares <- abs(d[[score]])/denom
   data.table::set(d,j="share",value=shares);data.table::set(d,j="cumulative",value=cumsum(shares));take <- seq_len(min(nrow(d),top_n));omitted <- sum(shares[-take])
-  metadata <- .vi_shape_metadata(metadata,"pareto",list(denominator=denom,method="absolute",before_top_n=TRUE,omitted_share=omitted,source_rows=nrow(d)));vi_prepare_data(d[take],metadata)
+  metadata <- .vi_shape_metadata(metadata,"shape","pareto")
+  metadata <- .vi_shape_metadata(metadata,"pareto",list(score=vi_ref(score),denominator=denom,method="absolute",before_top_n=TRUE,omitted_share=omitted,source_rows=nrow(d)));vi_prepare_data(d[take],metadata)
 }
 
 # Revalidation is essential because a returned data.table is mutable.
@@ -83,6 +84,16 @@ vi_prepare_pareto <- function(data,score,top_n,denominator,metadata=list()) {
     h <- x$metadata$hierarchy
     if(!is.list(h)||!is.character(h$roots)||anyNA(h$roots)||anyDuplicated(h$roots)||!setequal(h$roots,d$id[is.na(d$parent)])) .vi_data_stop("INVALID_ROOTS","roots","root metadata does not match nodes")
     if(!is.logical(h$additive)||length(h$additive)!=1L||is.na(h$additive)||!identical(h$parent_values,"supplied")) .vi_data_stop("INVALID_ADDITIVITY","hierarchy","explicit supplied parent-value semantics required")
+  } else if(shape=="pareto") {
+    p <- x$metadata$pareto
+    bad <- function() .vi_data_stop("INVALID_PARETO","metadata$pareto","derived shares, order, and full-denominator metadata must remain consistent")
+    if(!is.list(p)||!identical(p$method,"absolute")||!identical(p$before_top_n,TRUE))bad()
+    .vi_ref_check(p$score,list(data=d),"pareto$score")
+    for(n in c("denominator","omitted_share","source_rows"))if(!.vi_plain_numeric(p[[n]])||length(p[[n]])!=1L||!is.finite(p[[n]]))bad()
+    if(p$denominator<=0||p$omitted_share<0||p$omitted_share>1||p$source_rows<nrow(d)||p$source_rows!=floor(p$source_rows)||!nrow(d))bad()
+    .vi_shape_numeric(d,c(p$score$column,"share","cumulative"))
+    values <- abs(d[[p$score$column]]); shares <- values/p$denominator
+    if(any(diff(values)>0)||!identical(d$share,shares)||!identical(d$cumulative,cumsum(shares))||abs(sum(shares)+p$omitted_share-1)>64*.Machine$double.eps|| (p$source_rows==nrow(d)&&p$omitted_share!=0))bad()
   } else .vi_data_stop("INVALID_SHAPE","metadata$shape","unknown shape")
   invisible(x)
 }
