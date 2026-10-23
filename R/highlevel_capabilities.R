@@ -110,7 +110,8 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
 .vi_histogram_option <- function(d,s) {
   .vi_known_shape(d,"histogram");.vi_single_series(d,s$group);.vi_same_units(d,c("lower","upper"))
   n <- nrow(d$data)
-  if(n>1L && (any(diff(d$data$lower)<=0)||any(d$data$upper[-n]>d$data$lower[-1L])))
+  if(n>1L && (any(diff(d$data$lower)<=0)||any(d$data$upper[-n]>d$data$lower[-1L]) ||
+      any(d$data$upper[-n]==d$data$lower[-1L] & endsWith(d$data$closure[-n],"]") & startsWith(d$data$closure[-1L],"["))))
     .vi_chart_stop("OVERLAPPING_BINS","data","supply ordered nonoverlapping bins; no silent sorting or rebinning")
   if(length(d$metadata$uncertainty)) .vi_chart_stop("UNSUPPORTED_UNCERTAINTY","histogram","interval annotations require a qualified adapter")
   rows <- lapply(seq_len(n),function(i)list(d$data$lower[[i]],d$data$upper[[i]],d$data$count[[i]],d$data$closure[[i]]))

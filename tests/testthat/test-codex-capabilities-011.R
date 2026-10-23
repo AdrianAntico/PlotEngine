@@ -126,3 +126,11 @@ testthat::test_that("a mapped constant group cannot bypass declared uncertainty 
  chart$prepared$data$declared[4] <- "B"
  testthat::expect_error(vi_widget(chart),class="vi_chart_error")
 })
+
+testthat::test_that("histogram shared boundaries honor supplied endpoint closure", {
+ d <- data.frame(lower=c(0,1),upper=c(1,2),count=c(2,3),closure=c("[]","[]"))
+ p <- vi_prepare_distribution(d,"histogram")
+ testthat::expect_error(vi_distribution(p,"histogram"),class="vi_chart_error")
+ d$closure <- c("[)","[]")
+ testthat::expect_s3_class(vi_distribution(vi_prepare_distribution(d,"histogram"),"histogram"),"vi_visualization")
+})
