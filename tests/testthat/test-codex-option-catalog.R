@@ -111,3 +111,8 @@ testthat::test_that("gallery semantic requirements supplement categories", {
   testthat::expect_true("compose.interval_band" %in% unlist(find("confidence-band")$capability_ids))
   testthat::expect_identical(find("heatmap-bmap")$runtime_readiness, "EXTERNAL_INTEGRATION_NOT_PINNED")
 })
+
+testthat::test_that("presentation arrays also refuse dimensional flattening", {
+  testthat::expect_error(vi_theme_options(palette = matrix(c("red","blue"), nrow=1)), "shape is never flattened")
+  testthat::expect_error(vi_zoom_options(axes = matrix(0L)), "indexes")
+})

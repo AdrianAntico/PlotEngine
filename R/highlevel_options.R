@@ -13,7 +13,7 @@
   invisible(x)
 }
 .vi_hl_index <- function(x, label) {
-  if (!is.null(names(x)) || !is.numeric(x) || !length(x) || anyNA(x) || any(!is.finite(x)) ||
+  if (!is.null(dim(x)) || !is.null(names(x)) || !is.numeric(x) || !length(x) || anyNA(x) || any(!is.finite(x)) ||
       any(x < 0 | x != floor(x)) || any(x > .Machine$integer.max))
     stop(label, " must contain nonnegative native ECharts indexes.", call. = FALSE)
   invisible(x)
@@ -26,6 +26,7 @@
   c(base, options)
 }
 .vi_hl_array_boundary <- function(x, label) {
+  if (!is.null(dim(x))) stop(label, " requires a positional vector/list; dimensional shape is never flattened.", call. = FALSE)
   if (!is.null(names(x)))
     stop(label, " must be an unnamed positional array; use explicit name/value point records for identities.", call. = FALSE)
   invisible(x)
