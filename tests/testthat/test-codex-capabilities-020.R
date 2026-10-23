@@ -180,3 +180,16 @@ testthat::test_that("hierarchy presentation distinguishes branches and preserves
  z<-vi_treemap(p,series_options=list(levels=levels))
  testthat::expect_identical(vi_plot_option(z)$series[[1]]$levels,levels)
 })
+
+
+testthat::test_that("current catalog discovers real implementations and retains historical versions", {
+ c<-vi_capability_catalog();testthat::expect_identical(c$catalog_version,"0.2.0")
+ testthat::expect_identical(vi_capability_catalog("0.1.1")$catalog_version,"0.1.1")
+ for(id in c("echarts.sankey","echarts.sunburst","echarts.treemap","echarts.graph","echarts.candlestick","echarts.funnel","echarts.gauge","echarts.heatmap","compose.grouped","compose.mixed_axes","config.theme")) {
+  r<-Filter(function(z)identical(z$id,id),c$capabilities)[[1]]
+  testthat::expect_identical(r$implementation$status,"IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED")
+  testthat::expect_true(all(vapply(r$api$candidate_exports,exists,logical(1),envir=asNamespace("VisualizationIntelligence"),inherits=FALSE)))
+ }
+ testthat::expect_identical(c$gallery_crosswalk,vi_capability_catalog("0.1.1")$gallery_crosswalk)
+ testthat::expect_identical(c$autoplots_crosswalk,vi_capability_catalog("0.1.1")$autoplots_crosswalk)
+})

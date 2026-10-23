@@ -96,9 +96,9 @@ testthat::test_that("review grouping and mutable stack-axis findings refuse", {
 })
 
 testthat::test_that("versioned discovery and reusable palettes remain explicit", {
- testthat::expect_identical(vi_capability_catalog()$catalog_version,"0.1.1")
+ testthat::expect_identical(vi_capability_catalog("0.1.1")$catalog_version,"0.1.1")
  testthat::expect_identical(vi_capability_catalog("0.1.0")$catalog_version,"0.1.0")
- c <- vi_capability_catalog()
+ c <- vi_capability_catalog("0.1.1")
  testthat::expect_length(c$capabilities,146L)
  testthat::expect_true(all(vapply(c$autoplots_crosswalk,function(r)!is.null(r$migration_disposition),logical(1))))
  testthat::expect_identical(length(vi_palette("okabe_ito")),8L)
