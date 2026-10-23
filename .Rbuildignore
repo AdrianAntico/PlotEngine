@@ -1,0 +1,8 @@
+^README\.md$
+^CONTRACT\.md$
+^qualification
+^tools
+^\.git$
+^\.gitignore$
+^.*\.Rproj$
+^\.Rproj\.user$

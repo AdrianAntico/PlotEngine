@@ -1,0 +1,291 @@
+.vi_contract_version <- "0.1.0"
+
+vi_reject_foreign <- function(x) {
+  if (inherits(x, "echarts4r") || inherits(x, "echarty")) {
+    stop(
+      "VisualizationIntelligence accepts a native ECharts option list. echarts4r and echarty objects are refused.",
+      call. = FALSE
+    )
+  }
+  invisible(x)
+}
+
+vi_as_handler <- function(handler) {
+  if (inherits(handler, "JS_EVAL")) {
+    return(handler)
+  }
+  if (is.character(handler) && length(handler) == 1L && !is.na(handler) && nzchar(handler)) {
+    return(htmlwidgets::JS(handler))
+  }
+  stop(
+    "`handler` must be a JavaScript function string or htmlwidgets::JS().",
+    call. = FALSE
+  )
+}
+
+#' Mark a value so a length-one vector stays a JSON array.
+#'
+#' htmlwidgets serializes with jsonlite \code{auto_unbox = TRUE}. A length-one
+#' atomic vector becomes a JSON scalar, which is what \code{yAxisIndex = 1L}
+#' requires. A length-one data array must be a list so it stays a JSON array.
+#'
+#' @param x An unnamed vector or list. Data frames and named lists are refused.
+#'   Names on an atomic vector are dropped so the value cannot become a JSON object.
+#' @return An unnamed list, which htmlwidgets transmits as a JSON array.
+#' @export
+vi_array <- function(x) {
+  if (is.data.frame(x)) {
+    stop("`vi_array()` accepts a vector or a list.", call. = FALSE)
+  }
+  if (is.list(x)) {
+    if (!is.null(names(x)) && any(nzchar(names(x)))) {
+      stop("`vi_array()` accepts an unnamed list. A named list would become a JSON object.", call. = FALSE)
+    }
+    return(unname(x))
+  }
+  as.list(unname(x))
+}
+
+#' Describe a tabular payload for the renderer.
+#'
+#' @param dataset A data frame, a data.table, or an ECharts dataset list
+#'   that already has \code{source}. \code{NULL} leaves the option unchanged.
+#' @param id Optional ECharts dataset id. A single non-empty string, or \code{NULL}.
+#' @param roles Opaque list reserved for analytical roles. The renderer stores
+#'   it on the payload and does not copy it into the ECharts option.
+#' @return A \code{vi_payload} list.
+#' @export
+vi_payload <- function(dataset = NULL, id = NULL, roles = NULL) {
+  if (!is.null(id)) {
+    if (!is.character(id) || length(id) != 1L || is.na(id) || !nzchar(id)) {
+      stop("`id` must be a single non-empty string or NULL.", call. = FALSE)
+    }
+  }
+  if (!is.null(roles) && (!is.list(roles) || is.data.frame(roles))) {
+    stop("`roles` must be a list or NULL.", call. = FALSE)
+  }
+  structure(
+    list(
+      contract = "visualizationintelligence.payload",
+      version = .vi_contract_version,
+      dataset = dataset,
+      id = id,
+      roles = roles
+    ),
+    class = c("vi_payload", "list")
+  )
+}
+
+#' Register one ECharts event handler outside the option tree.
+#'
+#' Character handlers become \code{htmlwidgets::JS()} here. The option tree
+#' is not walked, and option strings are not evaluated.
+#'
+#' @param event ECharts event name, such as \code{"click"}.
+#' @param handler JavaScript function string or \code{htmlwidgets::JS()}.
+#' @param query Optional named list passed as the ECharts event query.
+#'   An empty list is stored as \code{NULL}.
+#' @return A handler record for \code{vi_controls(on = )}.
+#' @export
+vi_on <- function(event, handler, query = NULL) {
+  if (!is.character(event) || length(event) != 1L || is.na(event) || !nzchar(event)) {
+    stop("`event` must be a single non-empty string.", call. = FALSE)
+  }
+  if (!is.null(query) && (!is.list(query) || is.data.frame(query))) {
+    stop("`query` must be a named list or NULL.", call. = FALSE)
+  }
+  if (!is.null(query) && length(query) > 0L &&
+      (is.null(names(query)) || any(!nzchar(names(query))))) {
+    stop("`query` must be a named list or NULL.", call. = FALSE)
+  }
+  if (is.list(query) && length(query) == 0L) {
+    query <- NULL
+  }
+  list(
+    event = event,
+    handler = vi_as_handler(handler),
+    query = query
+  )
+}
+
+vi_normalize_on <- function(on) {
+  if (!is.list(on) || is.data.frame(on)) {
+    stop("`on` must be a vi_on() record or a list of them.", call. = FALSE)
+  }
+  # c(vi_on(), vi_on()) repeats event/handler/query. [[ ]] would keep only
+  # the first handler, so duplicated names stop the call.
+  record_names <- names(on)
+  if (!is.null(record_names) && anyDuplicated(record_names) > 0L) {
+    stop(
+      "Pass handlers as list(vi_on(), vi_on()). c() merges records and drops handlers.",
+      call. = FALSE
+    )
+  }
+  if (!is.null(on[["event"]]) && !is.null(on[["handler"]])) {
+    on <- list(on)
+  }
+  for (handler in on) {
+    if (!is.list(handler) || is.null(handler[["event"]]) || is.null(handler[["handler"]])) {
+      stop("Each `on` entry must be a vi_on() record.", call. = FALSE)
+    }
+    handler_names <- names(handler)
+    if (!is.null(handler_names) && anyDuplicated(handler_names) > 0L) {
+      stop(
+        "Pass handlers as list(vi_on(), vi_on()). c() merges records and drops handlers.",
+        call. = FALSE
+      )
+    }
+    if (!inherits(handler[["handler"]], "JS_EVAL")) {
+      stop("Each handler must be JavaScript. Use vi_on().", call. = FALSE)
+    }
+  }
+  on
+}
+
+#' Widget controls kept separate from the ECharts option.
+#'
+#' @param renderer \code{"canvas"} or \code{"svg"}. This value is the
+#'   \code{echarts.init} renderer. It overrides \code{init$renderer}.
+#' @param theme Built-in or registered theme name passed to \code{echarts.init}.
+#' @param on One \code{vi_on()} record, a list of them, or \code{NULL}.
+#'   Combine records with \code{list()}, not \code{c()}.
+#' @param register_theme A list with \code{name} and \code{theme}. The theme
+#'   object is registered before \code{echarts.init}.
+#' @param init Named list of extra \code{echarts.init} options.
+#' @param group Value assigned to \code{chart.group}. \code{echarts.connect}
+#'   is left to the caller.
+#' @return A \code{vi_controls} list.
+#' @export
+vi_controls <- function(renderer = c("canvas", "svg"),
+                        theme = NULL,
+                        on = NULL,
+                        register_theme = NULL,
+                        init = NULL,
+                        group = NULL) {
+  renderer <- match.arg(renderer)
+  if (!is.null(theme)) {
+    if (!is.character(theme) || length(theme) != 1L || is.na(theme) || !nzchar(theme)) {
+      stop("`theme` must be a single non-empty string or NULL.", call. = FALSE)
+    }
+  }
+  if (!is.null(on)) {
+    on <- vi_normalize_on(on)
+  }
+  if (!is.null(register_theme)) {
+    if (!is.list(register_theme) || is.data.frame(register_theme)) {
+      stop("`register_theme` must be a list with `name` and `theme`.", call. = FALSE)
+    }
+    theme_name <- register_theme[["name"]]
+    theme_object <- register_theme[["theme"]]
+    if (!is.character(theme_name) || length(theme_name) != 1L ||
+        is.na(theme_name) || !nzchar(theme_name)) {
+      stop("`register_theme$name` must be a single non-empty string.", call. = FALSE)
+    }
+    if (!is.list(theme_object) || is.data.frame(theme_object)) {
+      stop("`register_theme$theme` must be an ECharts theme list.", call. = FALSE)
+    }
+  }
+  if (!is.null(init)) {
+    if (!is.list(init) || is.data.frame(init)) {
+      stop("`init` must be a named list or NULL.", call. = FALSE)
+    }
+    if (length(init) > 0L && (is.null(names(init)) || any(!nzchar(names(init))))) {
+      stop("`init` must be a named list or NULL.", call. = FALSE)
+    }
+  }
+  if (!is.null(group)) {
+    if (!is.character(group) || length(group) != 1L || is.na(group) || !nzchar(group)) {
+      stop("`group` must be a single non-empty string or NULL.", call. = FALSE)
+    }
+  }
+  structure(
+    list(
+      contract = "visualizationintelligence.controls",
+      version = .vi_contract_version,
+      renderer = renderer,
+      theme = theme,
+      on = on,
+      register_theme = register_theme,
+      init = init,
+      group = group
+    ),
+    class = c("vi_controls", "list")
+  )
+}
+
+vi_as_option <- function(option) {
+  vi_reject_foreign(option)
+  if (!is.list(option) || is.data.frame(option)) {
+    stop("`option` must be a native ECharts option list.", call. = FALSE)
+  }
+  if (length(option) == 0L) {
+    return(structure(list(), names = character(0)))
+  }
+  if (is.null(names(option)) || anyNA(names(option)) || any(!nzchar(names(option)))) {
+    stop("`option` must be a named ECharts option list.", call. = FALSE)
+  }
+  option
+}
+
+vi_as_controls <- function(controls) {
+  if (is.null(controls)) {
+    return(vi_controls())
+  }
+  if (!inherits(controls, "vi_controls") &&
+      !identical(controls[["contract"]], "visualizationintelligence.controls")) {
+    stop("`controls` must be the result of vi_controls().", call. = FALSE)
+  }
+  controls
+}
+
+#' Pair a native ECharts option with widget controls.
+#'
+#' Indexes inside \code{option} are stored as supplied. This function does
+#' not renumber axes, grids, or series.
+#'
+#' @param option Named list in native ECharts shape. Indexes are 0-based
+#'   when ECharts itself uses 0-based indexes.
+#' @param controls A \code{vi_controls()} value, or \code{NULL} for defaults.
+#' @return A \code{vi_chart} list with \code{option} and \code{controls}.
+#' @export
+vi_chart <- function(option, controls = NULL) {
+  structure(
+    list(
+      contract = "visualizationintelligence.chart",
+      version = .vi_contract_version,
+      option = vi_as_option(option),
+      controls = vi_as_controls(controls)
+    ),
+    class = c("vi_chart", "list")
+  )
+}
+
+#' Print a payload.
+#'
+#' @param x Object to print.
+#' @param ... Ignored.
+#' @export
+print.vi_payload <- function(x, ...) {
+  cat("visualizationintelligence.payload ", x[["version"]], "\n", sep = "")
+  invisible(x)
+}
+
+#' Print controls.
+#'
+#' @param x Object to print.
+#' @param ... Ignored.
+#' @export
+print.vi_controls <- function(x, ...) {
+  cat("visualizationintelligence.controls ", x[["version"]], "\n", sep = "")
+  invisible(x)
+}
+
+#' Print a chart specification.
+#'
+#' @param x Object to print.
+#' @param ... Ignored.
+#' @export
+print.vi_chart <- function(x, ...) {
+  cat("visualizationintelligence.chart ", x[["version"]], "\n", sep = "")
+  invisible(x)
+}

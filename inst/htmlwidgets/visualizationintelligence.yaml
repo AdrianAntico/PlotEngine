@@ -1,0 +1,6 @@
+dependencies:
+ - name: echarts
+   version: 6.1.0
+   src: htmlwidgets/lib/echarts-6.1.0
+   script:
+     - echarts.min.js

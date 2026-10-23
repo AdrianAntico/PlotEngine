@@ -1,0 +1,18 @@
+export(vi_array)
+export(vi_payload)
+export(vi_on)
+export(vi_controls)
+export(vi_chart)
+export(vi_render)
+export(visualizationintelligenceOutput)
+export(renderVisualizationintelligence)
+
+S3method(print, vi_payload)
+S3method(print, vi_controls)
+S3method(print, vi_chart)
+
+importFrom(htmlwidgets, JS)
+importFrom(htmlwidgets, createWidget)
+importFrom(htmlwidgets, shinyRenderWidget)
+importFrom(htmlwidgets, shinyWidgetOutput)
+importFrom(htmlwidgets, sizingPolicy)

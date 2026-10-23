@@ -1,0 +1,11 @@
+VisualizationIntelligence
+Copyright 2026 Adrian Antico
+
+The R sources are licensed under the GNU Affero General Public License,
+version 3 or later. See the LICENSE file.
+
+Apache ECharts 6.1.0 is vendored unmodified at
+inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js.
+That file remains under the Apache License, Version 2.0.
+See inst/htmlwidgets/lib/echarts-6.1.0/LICENSE and NOTICE.
+VisualizationIntelligence is not an Apache Software Foundation project.
