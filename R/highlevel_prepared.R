@@ -1,0 +1,151 @@
+# Codex-owned prepared-data constructors. Dots validates/prepares; Grok renders.
+.vi_plot_columns <- function(x, columns) {
+  if (!is.character(columns) || !length(columns) || anyNA(columns) ||
+      any(!nzchar(columns)) || anyDuplicated(columns) || any(!columns %in% names(x$data)))
+    stop("Plot mappings require distinct existing primary-table columns.", call. = FALSE)
+}
+.vi_plot_validate_spec <- function(d, s) {
+  .vi_hl_named(s, "specification")
+  .vi_plot_columns(d, s$x); .vi_plot_columns(d, s$y)
+  if (length(s$x) != 1L) stop("x must name one column.", call. = FALSE)
+  if (!is.character(s$type) || length(s$type) != length(s$y) || anyNA(s$type) ||
+      any(!s$type %in% c("line", "bar", "scatter")))
+    stop("Specification needs one supported type per y column.", call. = FALSE)
+  .vi_hl_index(s$y_axis, "y_axis")
+  if (length(s$y_axis) != length(s$y) || max(s$y_axis) >= length(s$y) ||
+      !identical(as.integer(sort(unique(s$y_axis))), seq.int(0L, max(s$y_axis))))
+    stop("Specification needs contiguous y_axis indexes, one per y.", call. = FALSE)
+  if (!is.character(s$x_type) || length(s$x_type) != 1L || is.na(s$x_type) ||
+      !s$x_type %in% c("category", "value", "time"))
+    stop("x_type must be category, value or time.", call. = FALSE)
+  v <- d$data[[s$x]]
+  plain <- is.numeric(v) && is.null(attr(v,"class")) && is.null(dim(v))
+  if (s$x_type == "value" && !plain)
+    stop("VALUE_X_TYPE: value axes require plain numeric x; no parsing/coercion.", call. = FALSE)
+  if (s$x_type == "time" && !(inherits(v,"Date") || inherits(v,"POSIXct") || plain))
+    stop("TIME_X_TYPE: use Date/POSIXct or explicitly declared Unix epoch milliseconds; no character date parsing.", call. = FALSE)
+  if (s$x_type == "time" && plain && !identical(.vi_plot_unit(d,s$x), "ms_since_unix_epoch"))
+    stop("TIME_UNIT_REQUIRED: numeric time x requires unit ms_since_unix_epoch.", call. = FALSE)
+  .vi_hl_named(s$options, "options"); .vi_hl_text(s$title, "title")
+  invisible(s)
+}
+.vi_plot_unit <- function(x, column) {
+  hits <- Filter(function(u) identical(u$ref$table, "data") &&
+                   identical(u$ref$column, column), x$metadata$units)
+  if (length(hits)) hits[[1L]]$unit else NULL
+}
+.vi_plot_caption <- function(x) {
+  source <- x$metadata$source
+  id <- if (is.list(source)) source$id else NULL
+  if (!is.character(id) || length(id) != 1L || is.na(id)) id <- "unspecified"
+  state <- x$metadata$currentness
+  if (is.null(state) && is.list(source)) state <- source$currentness
+  if (is.null(state)) state <- "unknown"
+  if (!is.character(state) || length(state) != 1L || is.na(state)) state <- "inspect retained metadata"
+  paste0("Source: ", id, "; currentness: ", state)
+}
+#' Construct a chart from an admitted prepared-data envelope
+#'
+#' Retains the complete copied envelope separately from native options. No
+#' aggregation, grouping, fitting, sorting or scientific calculation is performed.
+#' Multiple y columns compose multiple series; types and axis indexes are explicit.
+#' Attached uncertainty on a mapped target refuses until its representation is
+#' implemented. Unknown or unlike units cannot silently share a multi-series axis.
+#' @param data A Dots vi_prepared_data object, schema0.1.0.
+#' @param x One primary-table column.
+#' @param y One or more distinct primary-table plain numeric columns.
+#' @param type line,bar or scatter; one value or one per y column.
+#' @param y_axis Native zero-based axis index per y column. Explicit indexes must
+#'   form a contiguous domain starting at0. Defaults to one shared axis.
+#' @param x_type category,value or time, explicitly chosen. Value requires plain
+#'   numeric x; time accepts Date/POSIXct or numeric Unix epoch milliseconds with
+#'   declared unit ms_since_unix_epoch. No character date parsing or coercion.
+#' @param title Optional human-authored title.
+#' @param options Distinct native root option fields.
+#' @param controls Renderer controls, passed to vi_chart().
+#' @return A vi_visualization with prepared and specification fields. Printing
+#'   renders it; vi_widget() returns a widget. Neither confers scientific authority.
+#' @export
+vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
+                    x_type = c("category", "value", "time"), title = NULL,
+                    options = list(), controls = NULL) {
+  vi_validate_data(data)
+  retained <- vi_prepare_data(data$data, data$metadata, data$tables)
+  .vi_plot_columns(retained, x); .vi_plot_columns(retained, y)
+  if (length(x) != 1L) stop("x must name one column.", call. = FALSE)
+  if (!is.character(type) || !length(type) || anyNA(type) ||
+      any(!type %in% c("line", "bar", "scatter")) || !length(type) %in% c(1L, length(y)))
+    stop("type must be line/bar/scatter, one value or one per y column.", call. = FALSE)
+  if (length(type) == 1L) type <- rep(type, length(y))
+  if (is.null(y_axis)) y_axis <- rep(0L, length(y))
+  .vi_hl_index(y_axis, "y_axis")
+  if (length(y_axis) != length(y) || max(y_axis) >= length(y) || !identical(as.integer(sort(unique(y_axis))), seq.int(0L, max(y_axis))))
+    stop("y_axis must map each y to contiguous native indexes starting at0.", call. = FALSE)
+  .vi_hl_named(options, "options"); .vi_hl_text(title, "title")
+  out <- structure(list(prepared = retained, specification = list(x=x, y=y,
+    type=type, y_axis=y_axis, x_type=match.arg(x_type), title=title,
+    options=options, controls=controls)), class=c("vi_visualization", "list"))
+  vi_chart(vi_plot_option(out), controls); vi_data_payload(out$prepared)
+  out
+}
+#' Inspect freshly validated native options for a prepared chart
+#' @param x A vi_visualization created by vi_plot().
+#' @return A native option list; metadata remains on x$prepared, not on the option.
+#' @export
+vi_plot_option <- function(x) {
+  if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
+  d <- x$prepared; s <- x$specification
+  vi_validate_data(d); .vi_plot_validate_spec(d, s); vi_data_payload(d)
+  for (y in s$y) {
+    v <- d$data[[y]]
+    if (!is.numeric(v) || !is.null(attr(v, "class")) || !is.null(dim(v)))
+      stop("Mapped y columns must be plain numeric supplied values.", call. = FALSE)
+  }
+  for (u in d$metadata$uncertainty)
+    if (identical(u$target$table, "data") && u$target$column %in% c(s$x, s$y))
+      stop("UNSUPPORTED_UNCERTAINTY: this constructor cannot omit attached target intervals; retain the envelope and use a qualified adapter.", call. = FALSE)
+  units <- lapply(s$y, function(y) .vi_plot_unit(d,y))
+  axes <- lapply(seq.int(0L, max(s$y_axis)), function(i) {
+    at <- which(s$y_axis == i); us <- units[at]
+    if (length(at) > 1L && (any(vapply(us,is.null,logical(1))) || length(unique(unlist(us))) != 1L))
+      stop("UNKNOWN_OR_UNLIKE_UNITS: assign separate y_axis indexes or supply matching owner unit metadata.", call. = FALSE)
+    unit <- if (length(us)) us[[1L]] else NULL
+    label <- paste0(paste(s$y[at], collapse=" / "), " (", if (is.null(unit)) "unit unspecified" else unit, ")")
+    vi_axis_spec("value", name=label, position=if (i == 0L) "left" else "right",
+      options=if (i > 1L) list(offset=60*(i-1L)) else list())
+  })
+  series <- lapply(seq_along(s$y), function(i) vi_series_spec(s$type[[i]], name=s$y[[i]],
+    y_axis=s$y_axis[[i]], encode=list(x=s$x, y=s$y[[i]])))
+  x_unit <- .vi_plot_unit(d,s$x)
+  x_label <- if (is.null(x_unit)) s$x else paste0(s$x," (",x_unit,")")
+  option <- vi_cartesian_option(series, x_axis=vi_axis_spec(s$x_type, name=x_label),
+    y_axis=axes, title=s$title, options=s$options)
+  # Required provenance/currentness context remains visible, including unknown.
+  if (is.null(option$title)) option$title <- list(text="")
+  option$title$subtext <- .vi_plot_caption(d)
+  option$title$subtextStyle <- list(fontSize=11)
+  option$legend$top <- 52
+  if (is.null(option$grid)) option$grid <- list(top=110,bottom=80,left=85,right=110,containLabel=TRUE)
+  option
+}
+#' Render a retained prepared chart through the owned renderer
+#' @param x A vi_visualization.
+#' @param width,height Optional widget dimensions.
+#' @return A native htmlwidget. Keep x for its full scientific metadata; the
+#'   exported widget/HTML alone is not the retained scientific result.
+#' @export
+vi_widget <- function(x, width = NULL, height = NULL) {
+  option <- vi_plot_option(x)
+  payload <- vi_data_payload(x$prepared)
+  vi_render(vi_chart(option, x$specification$controls), payload,
+            width=width, height=height)
+}
+#' Render a prepared chart when printed
+#' @param x A vi_visualization.
+#' @param ... Passed to the htmlwidget print method.
+#' @return x invisibly, after printing its native widget.
+#' @export
+print.vi_visualization <- function(x, ...) {
+  print(vi_widget(x), ...)
+  invisible(x)
+}

@@ -67,3 +67,27 @@ instead of merging them.
 
 R source is AGPL-3.0-or-later. The vendored `echarts.min.js` is Apache ECharts
 6.1.0, unmodified, under the Apache License 2.0. See `NOTICE`.
+
+## Prepared charts and capability discovery
+
+High-level constructors consume the data owner's prepared envelope and call the
+owned renderer. The complete envelope remains separately inspectable in R.
+
+```r
+prepared <- vi_prepare_data(data.frame(month=c("Jan","Feb"), rain=c(10,-3)),
+  metadata=list(units=list(list(ref=vi_ref("rain"),unit="mm")),
+                source=list(id="supplied-example"),currentness="unknown"))
+chart <- vi_plot(prepared, "month", "rain", type="bar", title="Supplied rain")
+chart
+chart$prepared$metadata
+vi_capabilities(priority="P0")
+```
+
+See [high-level authoring](inst/CODEX_HIGHLEVEL.md) and the
+[versioned capability catalog](inst/catalog/README.md):146 reusable capabilities,
+436 gallery mappings (core and GL) and82 maintained AutoPlots export obligations.
+The initial prepared Cartesian subset and native option helpers are implemented;
+family-specific analytical adapters and extension-dependent views remain explicit
+roadmap items. Full numerical fidelity is blocked by [wire precision issue1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
+This draft integration does not qualify the complete shared release or change
+AnalyticsWorkstation dependencies.

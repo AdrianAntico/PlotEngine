@@ -1,13 +1,15 @@
 Package: VisualizationIntelligence
 Type: Package
-Title: Faithful Low-Level Apache ECharts Binding
+Title: Native ECharts Visualization and Capability Discovery
 Version: 0.1.0
 Date: 2026-10-23
 Authors@R: person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph"))
-Description: Transmits native Apache ECharts option lists to a locally
-    pinned ECharts 6.1.0 htmlwidget. Indexes, option structure, and data
-    values are preserved. Chart constructors and analytical transformations
-    belong to other owners and are outside this rendering contract.
+Description: Authors native Apache ECharts options, composes prepared analytical
+    data into charts, and provides a versioned visualization capability catalog.
+    A locally pinned ECharts 6.1.0 htmlwidget owns rendering. Native data.table
+    preparation and explicit semantic metadata remain separate from chart options.
+    Scientific results are supplied by their analytical owners; no scientific
+    estimator is introduced by chart constructors.
 License: AGPL (>= 3)
 URL: https://github.com/AdrianAntico/VisualizationIntelligence
 BugReports: https://github.com/AdrianAntico/VisualizationIntelligence/issues

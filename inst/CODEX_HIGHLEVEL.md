@@ -41,12 +41,33 @@ defaults also pass `vi_controls(theme="dark")`. AutoPlots' 36 inventoried theme
 names are migration obligations, not automatically available theme assets.
 
 Prepared scientific data must retain its full table-qualified metadata outside
-the widget and be revalidated through Dots' actual public API. The current native
-option helpers do not claim to provide that prepared wrapper. Rendered values
-alone are not a retained scientific result or an authority receipt.
+the widget and be revalidated through Dots' actual public API. `vi_plot()` supplies that retained wrapper for primary-table line/bar/scatter
+and mixed-series compositions. `vi_plot_option()` and `vi_widget()` revalidate
+metadata and mutable mappings at each use. Rendered values alone are not a
+retained scientific result or an authority receipt.
 
 Known rendering integration blocker: [wire precision issue 1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
 On rendering base4595610, some finite double values change during default
 htmlwidgets serialization, including a maximum-double overflow. Common supplied
 values in representative browser checks are narrower evidence; full numerical
 fidelity and the shared milestone remain unqualified until Grok resolves this.
+
+## Prepared chart constructor
+
+```r
+prepared <- vi_prepare_data(data.frame(month=c("Jan","Feb"), rain=c(10,-3)),
+  metadata=list(units=list(list(ref=vi_ref("rain"),unit="mm")),
+                source=list(id="supplied-example"),currentness="unknown"))
+plot <- vi_plot(prepared, x="month", y="rain", type="bar", title="Supplied rain")
+plot                         # print renders through Grok
+plot$prepared$metadata        # complete scientific metadata remains in R
+vi_plot_option(plot)          # freshly validated native options
+vi_widget(plot)               # widget alone; retain plot separately
+```
+
+Several y columns accept an explicit type and native y_axis index per series.
+A multi-series axis requires matching known units. Unknown/unlike units require
+separate axes. Attached uncertainty on mapped x or y refuses until represented;
+metadata is never silently stripped. Value x requires plain numeric values.
+Time x accepts Date/POSIXct or numeric Unix epoch milliseconds explicitly marked
+unit `ms_since_unix_epoch`; character dates are never parsed implicitly.

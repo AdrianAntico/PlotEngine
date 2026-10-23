@@ -10,7 +10,7 @@ JSON is authoritative. This overview and the RDS reader cache are derived artifa
 
 ## Implemented scope
 
-Native series and axis specifications, mixed Cartesian/multiple-axis composition, palette options, zoom/toolbox and supplied reference lines form the initial coherent subset. Grok owns rendering; Dots owns preparation and semantic validation. A generic option helper does not implement every family or analytical constructor. Prepared-data constructor status and qualification evidence are explicit per record.
+Native series and axis specifications, mixed Cartesian/multiple-axis composition, palette options, zoom/toolbox and supplied reference lines form the initial coherent subset. Grok owns rendering; Dots owns preparation and semantic validation. `vi_plot()` now consumes Dots prepared data for primary-table line/bar/scatter and mixed-y compositions; it retains full metadata and revalidates inspection/redraw. A generic helper does not implement every family or analytical constructor. Prepared-data constructor status and qualification evidence are explicit per record.
 
 ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessible DOM controls need separate assets/interfaces. Inventoried AutoPlots theme names do not claim ported assets or qualified contrast.
 

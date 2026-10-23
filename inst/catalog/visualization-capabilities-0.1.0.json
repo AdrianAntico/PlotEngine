@@ -28,6 +28,14 @@
       "repository": "AdrianAntico/VisualizationIntelligence",
       "commit": "4595610c524d8bd354f89d92f2e9b795e3403941",
       "tree": "edd2c01272123cfd43e3bc18c3a94debf57ceaac"
+    },
+    {
+      "id": "dots-data-contract",
+      "repository": "AdrianAntico/VisualizationIntelligence",
+      "commit": "64d1af0578827e29d75e318b6ef179f59446bdcd",
+      "path": "inst/DATA_CONTRACT.md",
+      "sha256": "8a3ee06d6eacbaa14c57b9329b909f143d7609c6215e1cfdff0807b087833537",
+      "status": "Committed owner schema consumed through public validator/payload APIs; no owner source edits."
     }
   ],
   "status_definitions": {
@@ -104,10 +112,13 @@
       "api": {
         "route": "constructor_candidate",
         "candidate_exports": [
-          "vi_series_spec"
+          "vi_series_spec",
+          "vi_plot",
+          "vi_plot_option",
+          "vi_widget"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -136,7 +147,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
-        "scope": "Native option-authoring helper only",
+        "scope": "Prepared primary-table line/bar/scatter and explicit mixed-y/native-axis composition. Retains full copied envelope and revalidates on every option inspection/draw.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -151,13 +162,18 @@
             "kind": "actual-browser",
             "scope": "ECharts6.1.0 mixed dual-axis/native arrays/real click/legend/wheel; supplied box summaries/donut/singleton.",
             "retained_path": "browser/CANONICAL2-MIXED.txt and browser/CANONICAL2-SPECIALIZED.txt"
+          },
+          {
+            "kind": "prepared-installed-and-browser",
+            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
         "remaining_gaps": [
-          "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
-          "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
       },
       "priority": {
         "band": "P0",
@@ -252,10 +268,13 @@
       "api": {
         "route": "constructor_candidate",
         "candidate_exports": [
-          "vi_series_spec"
+          "vi_series_spec",
+          "vi_plot",
+          "vi_plot_option",
+          "vi_widget"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -284,7 +303,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
-        "scope": "Native option-authoring helper only",
+        "scope": "Prepared primary-table line/bar/scatter and explicit mixed-y/native-axis composition. Retains full copied envelope and revalidates on every option inspection/draw.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -299,13 +318,18 @@
             "kind": "actual-browser",
             "scope": "ECharts6.1.0 mixed dual-axis/native arrays/real click/legend/wheel; supplied box summaries/donut/singleton.",
             "retained_path": "browser/CANONICAL2-MIXED.txt and browser/CANONICAL2-SPECIALIZED.txt"
+          },
+          {
+            "kind": "prepared-installed-and-browser",
+            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
         "remaining_gaps": [
-          "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
-          "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
       },
       "priority": {
         "band": "P0",
@@ -374,7 +398,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -502,10 +526,13 @@
       "api": {
         "route": "constructor_candidate",
         "candidate_exports": [
-          "vi_series_spec"
+          "vi_series_spec",
+          "vi_plot",
+          "vi_plot_option",
+          "vi_widget"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -534,7 +561,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
-        "scope": "Native option-authoring helper only",
+        "scope": "Prepared primary-table line/bar/scatter and explicit mixed-y/native-axis composition. Retains full copied envelope and revalidates on every option inspection/draw.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -544,13 +571,18 @@
           {
             "kind": "independent-read-only-review",
             "scope": "Four findings repaired; no remaining blocker in native option-authoring/catalog subset. Prepared-data integration excluded."
+          },
+          {
+            "kind": "prepared-installed-and-browser",
+            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
         "remaining_gaps": [
-          "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
-          "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
       },
       "priority": {
         "band": "P0",
@@ -627,7 +659,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -710,7 +742,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -799,7 +831,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -881,7 +913,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -991,7 +1023,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1099,7 +1131,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1185,7 +1217,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1262,7 +1294,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1340,7 +1372,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1431,7 +1463,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1505,7 +1537,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1596,7 +1628,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1682,7 +1714,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1764,7 +1796,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1850,7 +1882,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -1922,7 +1954,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2008,7 +2040,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2092,7 +2124,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2166,7 +2198,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2257,7 +2289,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2337,7 +2369,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2413,7 +2445,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2487,7 +2519,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2559,7 +2591,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2640,7 +2672,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2726,7 +2758,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2812,7 +2844,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2903,7 +2935,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -2979,7 +3011,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3056,7 +3088,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3129,7 +3161,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3202,7 +3234,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3276,7 +3308,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3350,7 +3382,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3427,7 +3459,7 @@
         "route": "native_option",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3503,7 +3535,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3576,7 +3608,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3668,7 +3700,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3758,7 +3790,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3837,7 +3869,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3906,7 +3938,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -3976,7 +4008,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4061,7 +4093,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4128,7 +4160,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4194,7 +4226,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4263,7 +4295,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4345,7 +4377,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4424,7 +4456,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4514,7 +4546,7 @@
           "vi_series_spec"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4598,7 +4630,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4681,7 +4713,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4749,7 +4781,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4815,7 +4847,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4883,7 +4915,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -4951,7 +4983,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5019,7 +5051,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5087,10 +5119,13 @@
       "api": {
         "route": "composition",
         "candidate_exports": [
-          "vi_cartesian_option"
+          "vi_cartesian_option",
+          "vi_plot",
+          "vi_plot_option",
+          "vi_widget"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5121,7 +5156,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
-        "scope": "Native option-authoring helper only",
+        "scope": "Prepared primary-table line/bar/scatter and explicit mixed-y/native-axis composition. Retains full copied envelope and revalidates on every option inspection/draw.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -5136,13 +5171,18 @@
             "kind": "actual-browser",
             "scope": "ECharts6.1.0 mixed dual-axis/native arrays/real click/legend/wheel; supplied box summaries/donut/singleton.",
             "retained_path": "browser/CANONICAL2-MIXED.txt and browser/CANONICAL2-SPECIALIZED.txt"
+          },
+          {
+            "kind": "prepared-installed-and-browser",
+            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
         "remaining_gaps": [
-          "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
-          "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+          "Renderer precision issue1 remains open; full numerical fidelity/shared release not qualified.",
+          "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
       },
       "priority": {
         "band": "P0",
@@ -5178,7 +5218,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5249,7 +5289,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5324,7 +5364,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5404,7 +5444,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5472,7 +5512,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -5539,7 +5579,7 @@
         "route": "composition",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8401,7 +8441,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8483,7 +8523,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8560,7 +8600,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8638,7 +8678,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8715,7 +8755,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8792,7 +8832,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8869,7 +8909,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -8946,7 +8986,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9024,7 +9064,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9101,7 +9141,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9178,7 +9218,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9255,7 +9295,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9332,7 +9372,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9409,7 +9449,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9486,7 +9526,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9563,7 +9603,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9640,7 +9680,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9717,7 +9757,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9794,7 +9834,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9871,7 +9911,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -9947,7 +9987,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10024,7 +10064,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10101,7 +10141,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10179,7 +10219,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10257,7 +10297,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10334,7 +10374,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10412,7 +10452,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10489,7 +10529,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10567,7 +10607,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10644,7 +10684,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10721,7 +10761,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10798,7 +10838,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10874,7 +10914,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -10951,7 +10991,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -11028,7 +11068,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -11104,7 +11144,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -11182,7 +11222,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -11260,7 +11300,7 @@
         "route": "constructor_candidate",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -11335,7 +11375,7 @@
         "route": "analytical_adapter",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -11409,7 +11449,7 @@
         "route": "external_owner",
         "candidate_exports": [],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "DOTS_PUBLIC_API_REPORTED_IMPLEMENTATION_PENDING"
+        "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
@@ -19433,9 +19473,10 @@
     "P2 specialized/extension-dependent views"
   ],
   "unresolved_interfaces": [
-    "Dots exact schema/validator source identity and prepared-wrapper integration",
-    "Asset registration for map/BMap extensions",
-    "Layouts/actions/connection lifecycle and shared file ownership"
+    "Grok finite-double wire serialization policy, tracked in issue1",
+    "Asset registration for map/BMap/GL extensions",
+    "Layouts/actions/connection lifecycle",
+    "Family-specific prepared constructors and scientific adapters beyond primary-table Cartesian subset"
   ],
   "claims_excluded": [
     "All gallery examples are implemented",

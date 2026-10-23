@@ -41,3 +41,8 @@ export(vi_prepare_distribution)
 export(vi_prepare_network)
 export(vi_prepare_hierarchy)
 export(vi_prepare_pareto)
+
+export(vi_plot)
+export(vi_plot_option)
+export(vi_widget)
+S3method(print,vi_visualization)
