@@ -96,9 +96,12 @@ vi_plot_option <- function(x) .vi_chart_try({
   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
   d <- x$prepared; s <- x$specification
   vi_validate_data(d); vi_data_payload(d)
-  if(identical(s$kind,"histogram")) return(.vi_histogram_option(d,s))
-  if(identical(s$kind,"uncertainty")) return(.vi_uncertainty_option(d,s))
+  if(identical(s$kind,"grouped")) return(.vi_present_option(.vi_grouped_option(d,s),s,d))
+  if(identical(s$kind,"family")) return(.vi_present_option(.vi_family_option(d,s),s,d))
+  if(identical(s$kind,"histogram")) return(.vi_present_option(.vi_histogram_option(d,s),s,d))
+  if(identical(s$kind,"uncertainty")) return(.vi_present_option(.vi_uncertainty_option(d,s),s,d))
   if(!is.null(s$kind)&&!s$kind%in%c("cartesian","bars")) .vi_chart_stop("INVALID_CHART_KIND","kind","unsupported chart kind")
+  .vi_single_series(d)
   .vi_plot_validate_spec(d,s)
   if(!is.null(s$required_shape)) .vi_known_shape(d,s$required_shape)
   for (y in s$y) {
@@ -107,7 +110,7 @@ vi_plot_option <- function(x) .vi_chart_try({
       stop("Mapped y columns must be plain numeric supplied values.", call. = FALSE)
   }
   for (u in d$metadata$uncertainty)
-    if (identical(u$target$table, "data") && u$target$column %in% c(s$x, s$y))
+    if (identical(u$target$table, "data") && u$target$column %in% c(s$x, s$y) && !.vi_composition_covers(d,s,u))
       stop("UNSUPPORTED_UNCERTAINTY: this constructor cannot omit attached target intervals; retain the envelope and use a qualified adapter.", call. = FALSE)
   units <- lapply(s$y, function(y) .vi_plot_unit(d,y))
   axes <- lapply(seq.int(0L, max(s$y_axis)), function(i) {
@@ -142,7 +145,8 @@ vi_plot_option <- function(x) .vi_chart_try({
     if(identical(s$distribution,"density")&&any(diff(d$data[[s$x]])<=0)) .vi_chart_stop("NONMONOTONIC_X","x","supply ordered single-series density coordinates; no silent sorting")
     option <- .vi_finish_option(option,d,paste("Supplied",s$distribution,"coordinates; method/reference retained, not inferred"))
   }
-  option
+  option <- .vi_composition_option(option,d,s)
+  .vi_present_option(option,s,d)
 })
 #' Render a retained prepared chart through the owned renderer
 #' @param x A vi_visualization.

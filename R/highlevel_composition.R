@@ -1,0 +1,236 @@
+# Codex-owned prepared Cartesian composition; transformations/statistics stay with Dots.
+#' Reusable supplied-series components
+#' @param y Prepared numeric column.
+#' @param type line,bar,area or scatter. Area uses a native line with areaStyle.
+#' @param axis Explicit native zero-based y axis.
+#' @param name Literal display name; NULL uses the column.
+#' @param stack Optional named signed stack; matching known units/axes required.
+#' @param options Distinct native series fields; data/encode/type/axis are reserved.
+#' @return Reusable vi_series_component consumed by vi_compose().
+#' @export
+vi_series <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,stack=NULL,options=list()) .vi_chart_try({
+  .vi_hl_text(y,"y",FALSE);.vi_hl_text(name,"name");.vi_hl_text(stack,"stack")
+  .vi_hl_index(axis,"axis");if(length(axis)!=1L) .vi_chart_stop("AXIS_MAPPING","axis","one native index required")
+  type <- match.arg(type);.vi_hl_named(options,"options")
+  if(length(intersect(names(options),c("type","data","encode","name","xAxisIndex","yAxisIndex","datasetIndex","stack","stackStrategy")))) .vi_chart_stop("SERIES_MAPPING","options","use explicit mapping/stack fields")
+  structure(list(y=y,type=type,axis=as.integer(axis),name=if(is.null(name))y else name,stack=stack,options=options),class=c("vi_series_component","list"))
+})
+#' Reusable supplied interval component
+#' @param y Prepared target column.
+#' @param interval Existing validated uncertainty ID targeting y.
+#' @param connect Explicit straight adjacent-row band; FALSE draws endpoints only.
+#' @return vi_interval_component; no estimation or containment assumption.
+#' @export
+vi_interval <- function(y,interval,connect=FALSE) .vi_chart_try({
+  .vi_hl_text(y,"y",FALSE);.vi_hl_text(interval,"interval",FALSE)
+  if(!is.logical(connect)||length(connect)!=1L||is.na(connect)) .vi_chart_stop("INTERVAL_CONNECTION","connect","use TRUE or FALSE")
+  structure(list(y=y,interval=interval,connect=connect),class=c("vi_interval_component","list"))
+})
+.vi_components_validate <- function(d,s) {
+  c <- s$composition
+  if(!is.list(c)||!is.list(c$series)||!length(c$series)||!is.list(c$intervals)) .vi_chart_stop("INVALID_COMPOSITION","composition","use vi_compose()")
+  for(p in c$series) {
+    if(!inherits(p,"vi_series_component")) .vi_chart_stop("INVALID_COMPONENT","series","use vi_series()")
+    check <- vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
+    if(!identical(unclass(check),unclass(p))) .vi_chart_stop("INVALID_COMPONENT","series","mutated component fields")
+  }
+  ys <- vapply(c$series,`[[`,"","y");types <- vapply(c$series,function(z)if(z$type=="area")"line" else z$type,"");axes <- vapply(c$series,`[[`,0L,"axis")
+  if(!identical(ys,s$y)||!identical(types,s$type)||!identical(axes,s$y_axis)||anyDuplicated(vapply(c$series,`[[`,"","name"))) .vi_chart_stop("COMPOSITION_MAPPING","series","retained component and chart mappings must agree, with unique names")
+  .vi_single_series(d)
+  if(any(vapply(c$series,function(p)p$type=="bar",logical(1)))&&s$x_type=="category") {
+    v <- d$data[[s$x]];if(anyNA(v)||anyDuplicated(v)) .vi_chart_stop("CATEGORY_IDENTITY","x","wide categorical bars require unique nonmissing categories; prepare aggregation explicitly")
+  }
+  for(p in c$intervals) {
+    if(!inherits(p,"vi_interval_component")) .vi_chart_stop("INVALID_INTERVAL_COMPONENT","intervals","use vi_interval()")
+    vi_interval(p$y,p$interval,p$connect)
+    if(!p$y%in%ys) .vi_chart_stop("INTERVAL_TARGET","y","interval must target a composed series")
+  }
+  ids <- vapply(c$intervals,`[[`,"","interval");if(anyDuplicated(ids)) .vi_chart_stop("DUPLICATE_INTERVAL","intervals","each supplied interval once")
+  stacks <- unique(Filter(Negate(is.null),lapply(c$series,`[[`,"stack")))
+  for(stack in stacks) {
+    parts <- Filter(function(p)identical(p$stack,stack),c$series)
+    if(any(!vapply(parts,function(p)p$type%in%c("bar","line","area"),logical(1)))||length(unique(vapply(parts,`[[`,0L,"axis")))!=1L||length(unique(vapply(parts,function(p)if(p$type=="area")"line" else p$type,"")))!=1L) .vi_chart_stop("STACK_DOMAIN","stack","stack members require compatible type and same native axis")
+    .vi_same_units(d,vapply(parts,`[[`,"","y"),allow_unknown=FALSE)
+  }
+  invisible(c)
+}
+.vi_composition_covers <- function(d,s,u) {
+  if(is.null(s$composition))return(FALSE)
+  .vi_components_validate(d,s)
+  any(vapply(s$composition$intervals,function(p)identical(p$interval,u$id)&&identical(p$y,u$target$column)&&identical(u$target$table,"data"),logical(1)))
+}
+#' Compose named mixed series, multiple axes and supplied intervals
+#' @param data A prepared envelope. Wide columns are supplied, never aggregated.
+#' @param x One primary-table x column.
+#' @param series Nonempty list of reusable vi_series() components.
+#' @param intervals Optional list of vi_interval() components.
+#' @param x_type category,value or time, following vi_plot() admission.
+#' @param title Optional title.
+#' @param theme Reusable vi_theme(); NULL leaves native presentation untouched.
+#' @param options Distinct native root fields accepted by vi_plot().
+#' @param controls Owned renderer controls.
+#' @return A retained, freshly revalidated vi_visualization.
+#' @export
+vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value","time"),title=NULL,theme=vi_theme(),options=list(),controls=NULL) .vi_chart_try({
+  if(!is.list(series)||!length(series)||!all(vapply(series,inherits,logical(1),"vi_series_component"))) .vi_chart_stop("INVALID_COMPONENT","series","supply list(vi_series(...),...)")
+  if(!is.list(intervals)) .vi_chart_stop("INVALID_INTERVAL_COMPONENT","intervals","supply list(vi_interval(...),...)")
+  series<-unname(series);intervals<-unname(intervals)
+  s <- list(kind="cartesian",x=x,y=vapply(series,`[[`,"","y"),type=vapply(series,function(p)if(p$type=="area")"line" else p$type,""),y_axis=vapply(series,`[[`,0L,"axis"),x_type=match.arg(x_type),title=title,options=options,controls=controls,composition=list(series=unname(series),intervals=unname(intervals)))
+  out <- .vi_extended_chart(data,s)
+  if(!is.null(theme))out <- vi_style(out,theme)
+  out
+})
+.vi_composition_option <- function(option,d,s) {
+  if(is.null(s$composition))return(option)
+  .vi_components_validate(d,s)
+  for(i in seq_along(s$composition$series)) {
+    p <- s$composition$series[[i]];q <- option$series[[i]];q$name <- p$name
+    if(p$type=="area")q$areaStyle <- list(opacity=.22)
+    if(!is.null(p$stack)){q$stack<-p$stack;q$stackStrategy<-"samesign"}
+    if(q$type=="line")q$connectNulls<-FALSE
+    option$series[[i]] <- .vi_object_merge(q,p$options)
+  }
+  meanings <- character()
+  for(p in s$composition$intervals) {
+    n <- match(p$y,s$y);axis <- s$y_axis[[n]]
+    glyph <- vi_plot_option(vi_uncertainty(d,s$x,p$y,p$interval,x_type=s$x_type,connect=p$connect))
+    extra <- head(glyph$series,-1L)
+    extra <- lapply(extra,function(z){z$yAxisIndex<-axis;z})
+    option$series <- c(option$series,extra)
+    meanings <- c(meanings,strsplit(glyph$title$subtext,"\n",fixed=TRUE)[[1L]][-1L])
+  }
+  names <- vapply(option$series,function(z)if(is.null(z$name))"" else z$name,"")
+  if(anyDuplicated(names)) .vi_chart_stop("SERIES_IDENTITY","names","series and interval display names must be unique")
+  if(length(meanings)) {
+    option$title$subtext <- paste(c(option$title$subtext,meanings),collapse="\n")
+    option$legend$top<-90
+    if(is.null(s$options$grid))option$grid$top<-155
+  }
+  option
+}
+#' Add supplied reference lines or literal annotations
+#' @param chart A retained Cartesian visualization.
+#' @param values Finite supplied reference values.
+#' @param axis x or y for a reference line.
+#' @param series Target source y column, or group label for vi_grouped(); NULL only for a single rendered series.
+#' @param labels Optional reference names.
+#' @param options Native markLine or markPoint presentation fields.
+#' @return A retained visualization; no reference statistic is computed.
+#' @export
+vi_reference <- function(chart,values,axis=c("y","x"),series=NULL,labels=NULL,options=list()) .vi_chart_try({
+  vi_plot_option(chart);note <- list(kind="reference",values=values,axis=match.arg(axis),series=series,labels=labels,options=options)
+  out<-chart;out$prepared<-vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
+  out$specification$notes<-c(out$specification$notes,list(note));vi_plot_option(out);out
+})
+#' @rdname vi_reference
+#' @param x,y One explicit coordinate, matching the chart's declared axis meaning.
+#' @param label Literal annotation text.
+#' @export
+vi_annotation <- function(chart,x,y,label,series=NULL,options=list()) .vi_chart_try({
+  vi_plot_option(chart);.vi_hl_text(label,"label",FALSE)
+  if(length(x)!=1L||is.na(x)||(!is.character(x)&&!is.numeric(x)&&!inherits(x,c("Date","POSIXct")))) .vi_chart_stop("ANNOTATION_COORDINATE","x","requires one explicit axis coordinate")
+  if((is.numeric(x)||inherits(x,c("Date","POSIXct")))&&!is.finite(as.numeric(x))) .vi_chart_stop("ANNOTATION_COORDINATE","x","must be finite")
+  if(!is.numeric(y)||length(y)!=1L||!is.finite(y)) .vi_chart_stop("ANNOTATION_COORDINATE","y","requires one finite supplied value")
+  out<-chart;out$prepared<-vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
+  out$specification$notes<-c(out$specification$notes,list(list(kind="annotation",x=x,y=y,label=label,series=series,options=options)));vi_plot_option(out);out
+})
+.vi_notes_option <- function(option,s,d) {
+  if(is.null(s$notes))return(option)
+  if(is.null(s$y)||is.null(s$x_type)||!is.list(s$notes)) .vi_chart_stop("ANNOTATION_DOMAIN","notes","requires a retained Cartesian chart")
+  for(p in s$notes) {
+    available<-vapply(option$series,function(z)if(is.null(z$name))"" else z$name,"")
+    if(identical(s$kind,"grouped")) {
+      target<-p$series
+      if(is.null(target)){if(length(available)!=1L).vi_chart_stop("AMBIGUOUS_SERIES","series","choose one group label");target<-available[[1L]]}
+      .vi_hl_text(target,"series",FALSE);index<-match(target,available)
+      if(is.na(index)).vi_chart_stop("UNKNOWN_SERIES","series","choose a rendered group label")
+    } else {
+      if(is.null(p$series)){if(length(s$y)!=1L).vi_chart_stop("AMBIGUOUS_SERIES","series","choose one mapped y column");column<-s$y}else column<-p$series
+      .vi_hl_text(column,"series",FALSE);at<-match(column,s$y);if(is.na(at)).vi_chart_stop("UNKNOWN_SERIES","series","choose one mapped y column")
+      name<-if(is.null(s$composition))column else s$composition$series[[at]]$name
+      index<-match(name,available);if(is.na(index)).vi_chart_stop("UNKNOWN_SERIES","series","target series absent")
+    }
+    if(identical(p$kind,"reference")) {
+      .vi_style_fields(p$options,c("lineStyle","label","symbol","symbolSize","emphasis","blur","select"),"reference options")
+      fragment<-vi_mark_line_options(p$values,p$axis,p$labels,p$options)
+      style<-fragment$markLine;style$data<-NULL
+      entries<-lapply(fragment$markLine$data,function(z).vi_object_merge(style,z))
+      if(is.null(option$series[[index]]$markLine))option$series[[index]]$markLine<-list(symbol=vi_array(c("none","none")),data=entries) else option$series[[index]]$markLine$data<-c(option$series[[index]]$markLine$data,entries)
+    } else if(identical(p$kind,"annotation")) {
+      .vi_hl_text(p$label,"label",FALSE)
+      if(length(p$x)!=1L||is.na(p$x)||!is.numeric(p$y)||length(p$y)!=1L||!is.finite(p$y)) .vi_chart_stop("ANNOTATION_COORDINATE","notes","requires scalar supplied coordinates")
+      if((is.numeric(p$x)||inherits(p$x,c("Date","POSIXct")))&&!is.finite(as.numeric(p$x))) .vi_chart_stop("ANNOTATION_COORDINATE","x","must be finite")
+      if(s$x_type=="category"&&(!is.character(p$x)||!p$x%in%as.character(d$data[[s$x]]))).vi_chart_stop("ANNOTATION_COORDINATE","x","category annotation uses an existing literal label")
+      if(s$x_type=="value"&&(!is.numeric(p$x)||!is.null(attr(p$x,"class"))||!is.finite(p$x))).vi_chart_stop("ANNOTATION_COORDINATE","x","value annotation requires plain numeric")
+      if(s$x_type=="time"&&!(inherits(p$x,c("Date","POSIXct"))||is.numeric(p$x))).vi_chart_stop("ANNOTATION_COORDINATE","x","time annotation requires typed time or declared epoch milliseconds")
+      .vi_hl_named(p$options,"annotation options");if("data"%in%names(p$options)).vi_chart_stop("ANNOTATION_MAPPING","options","data reserved")
+      point<-.vi_object_merge(list(label=list(formatter="{b}")),p$options);point$data<-list(list(name=p$label,coord=vi_array(list(p$x,p$y))))
+      if(is.null(option$series[[index]]$markPoint))option$series[[index]]$markPoint<-point else option$series[[index]]$markPoint$data<-c(option$series[[index]]$markPoint$data,point$data)
+    } else .vi_chart_stop("INVALID_ANNOTATION","notes","unknown note kind")
+  }
+  option
+}
+#' Draw explicitly grouped long prepared series without joining groups
+#' @param data A prepared long envelope, including vi_prepare_series() output.
+#' @param x,y Supplied x and numeric measure columns.
+#' @param group One primary-table group column; NULL uses declared roles$group.
+#' @param type line,bar,area or scatter.
+#' @param stack Explicit signed stacking for compatible bar/area series.
+#' @param x_type category,value or time. Numeric/time curves require increasing x per group.
+#' @param title Optional title.
+#' @param theme Reusable theme, or NULL.
+#' @param series_options Shared native series options excluding mappings/stack.
+#' @param options Native root fields excluding structural mappings.
+#' @param controls Owned renderer controls.
+#' @return Retained grouped visualization. Categorical positions with no observation
+#' render as NA gaps; original long data/metadata remain intact and no zero is invented.
+#' @export
+vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter"),stack=FALSE,
+                       x_type=c("category","value","time"),title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
+  vi_validate_data(data)
+  if(is.null(group)) {
+    ref<-data$metadata$roles$group
+    if(!is.list(ref)||!identical(ref$table,"data")||!is.character(ref$column)||length(ref$column)!=1L) .vi_chart_stop("GROUP_MAPPING","group","choose one primary-table group column")
+    group<-ref$column
+  }
+  out<-.vi_extended_chart(data,list(kind="grouped",x=x,y=y,group=group,type=match.arg(type),x_type=match.arg(x_type),stack=stack,series_options=series_options,title=title,options=options,controls=controls))
+  if(!is.null(theme))out<-vi_style(out,theme)
+  out
+})
+.vi_grouped_option <- function(d,s) {
+  native<-if(identical(s$type,"area"))"line" else s$type
+  .vi_plot_validate_spec(d,list(x=s$x,y=s$y,type=native,y_axis=0L,x_type=s$x_type,title=s$title,options=s$options))
+  if(!s$type%in%c("line","bar","area","scatter")||length(s$type)!=1L) .vi_chart_stop("GROUP_TYPE","type","unsupported grouped representation")
+  .vi_one_column(d,s$group);.vi_one_column(d,s$y);.vi_family_numeric(d,s$y,missing=TRUE)
+  if(s$group%in%c(s$x,s$y)) .vi_chart_stop("GROUP_MAPPING","group","group and coordinates must be distinct")
+  groups<-.vi_category_levels(d$data[[s$group]],"group");groups<-groups[groups%in%as.character(d$data[[s$group]])]
+  declared<-d$metadata$roles$group
+  if(!is.null(declared)) {
+    refs<-if(all(c("table","column")%in%names(declared)))list(declared) else declared
+    for(ref in refs)if(!identical(ref$table,"data")||(!identical(ref$column,s$group)&&length(unique(d$data[[ref$column]]))>1L)) .vi_chart_stop("UNREPRESENTED_GROUP","group","other declared groups cannot be silently joined")
+  }
+  if(!is.null(d$metadata$groups)) .vi_chart_stop("GROUPING_UNSUPPORTED","metadata$groups","opaque grouping needs an explicit prepared group column")
+  .vi_family_intervals(d,list(vi_ref(s$x),vi_ref(s$y)))
+  if((s$type!="scatter"||s$x_type=="category")&&anyDuplicated(d$data[,c(s$group,s$x),with=FALSE])) .vi_chart_stop("DUPLICATE_SERIES_KEY","x/group","prepare aggregation explicitly; duplicate group/coordinate rows refuse")
+  if(!is.logical(s$stack)||length(s$stack)!=1L||is.na(s$stack)||(s$stack&&!s$type%in%c("bar","area"))) .vi_chart_stop("GROUP_STACK","stack","signed stacking supports explicit bar or area groups")
+  if(s$stack).vi_same_units(d,s$y,allow_unknown=FALSE)
+  # Reuse reusable-series admission; no implicit series/data/axis overrides.
+  vi_series(s$y,s$type,options=s$series_options)
+  cats<-if(s$x_type=="category").vi_category_levels(d$data[[s$x]],"x") else NULL
+  series<-lapply(groups,function(g) {
+    at<-which(as.character(d$data[[s$group]])==g);xs<-d$data[[s$x]][at];ys<-d$data[[s$y]][at]
+    if(s$x_type=="category") {
+      positions<-match(cats,as.character(xs));points<-lapply(seq_along(cats),function(i)list(i-1L,if(is.na(positions[i]))NA_real_ else ys[[positions[i]]]))
+    } else {
+      good<-!is.na(xs);if(s$type%in%c("line","area")&&any(diff(as.numeric(xs[good]))<=0)) .vi_chart_stop("GROUP_X_ORDER","x","supply increasing numeric/time coordinates per curve; no hidden sorting")
+      points<-lapply(seq_along(xs),function(i)list(xs[[i]],ys[[i]]))
+    }
+    q<-vi_series_spec(native,points,g,encode=list(x=0L,y=1L),options=s$series_options)
+    if(s$type=="area"&&is.null(q$areaStyle))q$areaStyle<-list(opacity=.22)
+    if(native=="line")q$connectNulls<-FALSE
+    if(s$stack){q$stack<-"supplied-groups";q$stackStrategy<-"samesign"}
+    q
+  })
+  o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),vi_axis_spec("value",.vi_label_unit(d,s$y)),title=s$title,options=s$options)
+  .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; no aggregation or zero fill")
+}
