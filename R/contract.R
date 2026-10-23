@@ -152,16 +152,26 @@ vi_normalize_on <- function(on) {
 #' @param register_theme A list with \code{name} and \code{theme}. The theme
 #'   object is registered before \code{echarts.init}.
 #' @param init Named list of extra \code{echarts.init} options.
-#' @param group Value assigned to \code{chart.group}. \code{echarts.connect}
-#'   is left to the caller.
-#' @return A \code{vi_controls} list.
+#' @param group Value assigned to \code{chart.group}.
+#' @param connect When \code{TRUE}, the widget sets \code{chart.group} and calls
+#'   \code{echarts.connect(group)}. \code{TRUE} requires \code{group}.
+#'   \code{NULL} is stored as \code{FALSE}. \code{FALSE} sets \code{chart.group}
+#'   to an empty string so this chart leaves a connected group id.
+#' @param update \code{"replace"} disposes and inits on each render.
+#'   \code{"merge"} calls \code{setOption} with \code{notMerge = false} when a
+#'   chart is already bound, then rebinds handlers. \code{NULL} is
+#'   \code{"replace"}. Merge keeps the renderer and theme from init.
+#' @return A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
+#'   \code{connect} and \code{update} are additive rendering fields.
 #' @export
 vi_controls <- function(renderer = c("canvas", "svg"),
                         theme = NULL,
                         on = NULL,
                         register_theme = NULL,
                         init = NULL,
-                        group = NULL) {
+                        group = NULL,
+                        connect = NULL,
+                        update = NULL) {
   renderer <- match.arg(renderer)
   if (!is.null(theme)) {
     if (!is.character(theme) || length(theme) != 1L || is.na(theme) || !nzchar(theme)) {
@@ -198,6 +208,20 @@ vi_controls <- function(renderer = c("canvas", "svg"),
       stop("`group` must be a single non-empty string or NULL.", call. = FALSE)
     }
   }
+  if (is.null(connect)) {
+    connect <- FALSE
+  } else if (!is.logical(connect) || length(connect) != 1L || is.na(connect)) {
+    stop("`connect` must be TRUE, FALSE, or NULL.", call. = FALSE)
+  }
+  if (isTRUE(connect) && is.null(group)) {
+    stop("`connect` TRUE requires `group`.", call. = FALSE)
+  }
+  if (is.null(update)) {
+    update <- "replace"
+  } else if (!is.character(update) || length(update) != 1L || is.na(update) ||
+             !update %in% c("replace", "merge")) {
+    stop("`update` must be \"replace\", \"merge\", or NULL.", call. = FALSE)
+  }
   structure(
     list(
       contract = "visualizationintelligence.controls",
@@ -207,7 +231,9 @@ vi_controls <- function(renderer = c("canvas", "svg"),
       on = on,
       register_theme = register_theme,
       init = init,
-      group = group
+      group = group,
+      connect = connect,
+      update = update
     ),
     class = c("vi_controls", "list")
   )

@@ -6,10 +6,17 @@ export(vi_chart)
 export(vi_render)
 export(visualizationintelligenceOutput)
 export(renderVisualizationintelligence)
+export(vi_panel)
+export(vi_board)
+export(vi_board_html)
 
 S3method(print, vi_payload)
 S3method(print, vi_controls)
 S3method(print, vi_chart)
+S3method(print, vi_board)
+S3method(as.tags, vi_board)
+
+importFrom(htmltools, as.tags)
 
 importFrom(htmlwidgets, JS)
 importFrom(htmlwidgets, createWidget)

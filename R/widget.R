@@ -33,6 +33,8 @@ vi_reject_nonfinite <- function(x) {
 
 vi_controls_for_widget <- function(controls) {
   controls <- vi_as_controls(controls)
+  connect <- controls[["connect"]]
+  update <- controls[["update"]]
   # The widget script reads registerTheme; the R field is register_theme.
   list(
     renderer = controls[["renderer"]],
@@ -40,7 +42,9 @@ vi_controls_for_widget <- function(controls) {
     on = controls[["on"]],
     registerTheme = controls[["register_theme"]],
     init = controls[["init"]],
-    group = controls[["group"]]
+    group = controls[["group"]],
+    connect = isTRUE(connect),
+    update = if (identical(update, "merge")) "merge" else "replace"
   )
 }
 
@@ -80,7 +84,7 @@ vi_as_chart <- function(chart) {
 #' @param elementId Optional DOM id.
 #' @return An htmlwidget of type \code{visualizationintelligence}.
 #'   \code{widget$x$option} is the ECharts option. \code{widget$x$controls}
-#'   holds renderer, theme, handlers, and group.
+#'   holds renderer, theme, handlers, group, connect, and update.
 #' @importFrom htmlwidgets JS createWidget shinyRenderWidget shinyWidgetOutput sizingPolicy
 #' @export
 vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL) {
