@@ -26,3 +26,12 @@ test_that("source identity mismatches and malformed envelopes refuse",{
  expect_error(vi_prepare_data(d,list(source=list(id="owner"),uncertainty=list(u))),class="vi_data_error")
  expect_error(vi_validate_data(structure(1,class="vi_prepared_data")),class="vi_data_error")
 })
+
+ test_that("Pareto mutation and stale ordering refuse at consumption", {
+   make <- function() vi_prepare_pareto(data.table(id=c("A","B","C"),score=c(6,-3,1)),"score",2,"absolute")
+   p <- make(); expect_identical(p$data$share,c(.6,.3))
+   p$data$share[1] <- 99; expect_error(vi_validate_data(p),class="vi_data_error")
+   p <- make(); p$data$score[1] <- 7; expect_error(vi_data_payload(p),class="vi_data_error")
+   p <- make(); p$metadata$pareto$denominator <- 11; expect_error(vi_validate_data(p),class="vi_data_error")
+   p <- make(); expect_error(vi_order_rows(p,"score"),class="vi_data_error")
+ })
