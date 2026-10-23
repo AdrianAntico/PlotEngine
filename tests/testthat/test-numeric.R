@@ -77,18 +77,26 @@ expect_wire <- function(json_text, values) {
   expect_identical(js_hexes(json_text), expected_hex)
 }
 
-test_that("finite doubles round-trip through the widget payload and JavaScript", {
+payload_json <- function(widget) {
+  htmlwidgets:::toJSON(htmlwidgets:::createPayload(widget))
+}
+
+test_that("finite doubles round-trip through the HTML payload and JavaScript", {
   values <- witness()
   caller <- data.frame(y = values)
   widget <- vi_render(list(), vi_payload(caller))
   expect_identical(caller$y, values)
   expect_identical(attr(widget$x, "TOJSON_ARGS")$digits, 17L)
-  direct <- htmlwidgets:::toJSON(widget$x)
-  payload <- htmlwidgets:::toJSON(htmlwidgets:::createPayload(widget))
-  expect_wire(direct, values)
+  payload <- payload_json(widget)
   expect_wire(payload, values)
   expect_match(payload, "1.7976931348623157e+308", fixed = TRUE)
   expect_no_match(payload, "1.797693134862316e+308", fixed = TRUE)
+  direct <- htmlwidgets:::toJSON(widget$x)
+  expect_match(direct, "1.797693134862316e+308", fixed = TRUE)
+  expect_false(identical(
+    jsonlite::fromJSON(direct)$option$dataset$source$y[[1]],
+    1 + 2^-52
+  ))
 })
 
 test_that("a plain htmlwidgets list without TOJSON_ARGS still uses 16 digits", {
@@ -96,20 +104,28 @@ test_that("a plain htmlwidgets list without TOJSON_ARGS still uses 16 digits", {
   expect_false(identical(jsonlite::fromJSON(plain)$v, 1 + 2^-52))
 })
 
-test_that("a finite stress sample round-trips", {
+test_that("htmlwidgets:::toJSON is not replaced", {
+  expect_null(attr(htmlwidgets:::toJSON, "vi_wrapped", exact = TRUE))
+  attributed <- list(v = 1 + 2^-52)
+  attr(attributed, "TOJSON_ARGS") <- list(digits = 17L, use_signif = TRUE)
+  json_text <- htmlwidgets:::toJSON(attributed)
+  expect_false(identical(jsonlite::fromJSON(json_text)$v, 1 + 2^-52))
+})
+
+test_that("a finite stress sample round-trips on the HTML payload", {
   set.seed(20261023)
   values <- (runif(400, -1, 1)) * 2^sample(-1070:1020, 400, TRUE)
   values <- values[is.finite(values)]
   values <- unique(c(witness()[is.finite(witness())], values))
   widget <- vi_render(list(), vi_payload(data.frame(y = values)))
-  expect_wire(htmlwidgets:::toJSON(widget$x), values)
+  expect_wire(payload_json(widget), values)
 })
 
-test_that("negative zero keeps its sign bit", {
+test_that("negative zero keeps its sign bit on the HTML payload", {
   neg <- -1 * 0
   expect_identical(1 / neg, -Inf)
   widget <- vi_render(list(), vi_payload(data.frame(y = neg)))
-  json_text <- htmlwidgets:::toJSON(widget$x)
+  json_text <- payload_json(widget)
   expect_match(json_text, "-0", fixed = TRUE)
   expect_identical(js_hexes(json_text), paste0("neg0:", dbl_hex(neg)))
 })
@@ -146,14 +162,14 @@ test_that("dates and fractional POSIXct follow the documented wire spelling", {
     when = as.POSIXct("2024-06-15 13:45:30", tz = "UTC") + c(0, 1.25)
   )
   widget <- vi_render(list(), vi_payload(frame))
-  json_text <- htmlwidgets:::toJSON(widget$x)
+  json_text <- payload_json(widget)
   expect_match(json_text, "2024-06-16", fixed = TRUE)
   expect_match(json_text, "2024-06-15T13:45:30.000000Z", fixed = TRUE)
   expect_match(json_text, "2024-06-15T13:45:31.250000Z", fixed = TRUE)
   missing_when <- as.POSIXct("2024-06-15 13:45:30", tz = "UTC")
   missing_when[2] <- NA
   missing <- vi_render(list(), vi_payload(data.frame(when = missing_when)))
-  expect_match(htmlwidgets:::toJSON(missing$x), "null", fixed = TRUE)
+  expect_match(payload_json(missing), "null", fixed = TRUE)
 })
 
 test_that("indexes stay JSON scalars beside a high-precision series", {
