@@ -25,7 +25,7 @@ vi_pivot_longer <- function(data,id,measure,names_to="measure",values_to="value"
   for(n in measure)if(!identical(typeof(d[[n]]),typeof(template))||!identical(attributes(d[[n]]),attributes(template))) .vi_data_stop("INCOMPATIBLE_TYPE",n,"measure column types and attributes must agree")
   if(is.list(template)||!is.null(dim(template))) .vi_data_stop("INCOMPATIBLE_TYPE","measure","list/matrix measures are unsupported")
   if(!is.null(units)&&(!is.character(units)||is.null(names(units))||anyDuplicated(names(units))||!all(measure%in%names(units))||anyNA(units[measure])||length(unique(units[measure]))!=1L)) .vi_data_stop("UNIT_MISMATCH","units","measure columns need identical declared units")
-  parts <- lapply(measure,function(n){z <- if(length(id))data.table::copy(d[,id,with=FALSE]) else data.table::as.data.table(setNames(list(rep(n,nrow(d))),names_to))
+  parts <- lapply(measure,function(n){z <- if(length(id))data.table::copy(d[,id,with=FALSE]) else data.table::as.data.table(structure(list(rep(n,nrow(d))),names=names_to))
     if(length(id))data.table::set(z,j=names_to,value=rep(n,nrow(d)));data.table::set(z,j=values_to,value=data.table::copy(d[[n]]));z})
   data.table::rbindlist(parts,use.names=TRUE)
 }
