@@ -76,8 +76,8 @@ testthat::test_that("layouts retain independent children and fail atomically on 
  layout$plots[[1]]$prepared$data$a[1] <- 100
  testthat::expect_identical(a$prepared$data$a,c(6,-3))
  html <- as.character(vi_layout_widget(layout))
- testthat::expect_match(html,"vi-chart-grid",fixed=TRUE)
- testthat::expect_match(html,"760px",fixed=TRUE)
+ testthat::expect_match(html,"data-vi-board",fixed=TRUE)
+ testthat::expect_match(html,"container-type:inline-size",fixed=TRUE)
  file <- tempfile(fileext=".html");vi_save(layout,file)
  testthat::expect_true(file.exists(file))
  layout$plots[[2]]$prepared$metadata$refusal <- list(code="NO")

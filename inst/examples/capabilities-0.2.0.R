@@ -38,3 +38,8 @@ examples$heatmap_dark <- vi_style(examples$heatmap,midnight)
 examples$mixed_paper <- vi_style(examples$mixed,vi_theme("paper",font_size=13,axis=list(axisLabel=list(rotate=15))))
 examples$grouped_area <- vi_grouped(long,"week","value",type="area",stack=TRUE,title="Explicit signed stacking of prepared groups",theme=report)
 small_multiples <- vi_layout(examples[c("sankey","heatmap","mixed","gauge")],ncol=2,height=450)
+# The owned board consumes retained charts directly; no second layout engine.
+linked_board <- vi_board(list(
+ vi_panel(examples$grouped,height="420px"),
+ vi_panel(vi_style(examples$grouped,midnight),height="420px")),
+ columns=2,link="vi-020-prepared-groups")

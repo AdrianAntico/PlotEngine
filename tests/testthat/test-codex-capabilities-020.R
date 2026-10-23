@@ -208,3 +208,16 @@ testthat::test_that("filled hierarchy labels do not cover cells and dark gauge l
  q<-vi_plot_option(vi_gauge(g$prepared,"y",-40,60,theme=vi_theme("midnight"),series_options=list(detail=list(color="red"))))$series[[1]]
  testthat::expect_identical(q$detail$color,"red")
 })
+
+
+testthat::test_that("retained layouts delegate placement to the owned board without losing context", {
+ p<-vi_prepare_data(data.frame(x=c("a","b"),y=c(1,2)),list(source=list(id="board-owner")))
+ z<-vi_plot(p,"x","y");x<-vi_layout(list(z,z),ncol=2,height=360);before<-serialize(x,NULL)
+ html<-as.character(vi_layout_widget(x))
+ testthat::expect_match(html,"data-vi-board=\"0.2.0\"",fixed=TRUE)
+ testthat::expect_match(html,"vi-layout-context",fixed=TRUE)
+ testthat::expect_match(html,"Panel 2: Source: board-owner",fixed=TRUE)
+ testthat::expect_identical(serialize(x,NULL),before)
+ x$plots[[2]]$prepared$data$y[1]<-Inf
+ testthat::expect_error(vi_layout_widget(x),class="vi_data_error")
+})

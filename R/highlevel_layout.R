@@ -27,14 +27,14 @@ vi_layout <- function(plots,ncol=2L,height=420) .vi_chart_try({
 #' @export
 vi_layout_widget <- function(x) .vi_chart_try({
   .vi_layout_validate(x)
-  panels <- lapply(x$plots,function(p) {
-    context <- vi_plot_option(p)$title$subtext
-    htmltools::tags$section(style="min-width:0;",vi_widget(p,width="100%",height=x$height),
-      htmltools::tags$p(class="vi-chart-context",style="font:12px system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 8px 12px;",context))
-  })
-  htmltools::browsable(htmltools::tagList(
-    htmltools::tags$style(".vi-chart-grid{display:grid;gap:16px;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));}@media(max-width:760px){.vi-chart-grid{grid-template-columns:minmax(0,1fr);}}"),
-    htmltools::tags$div(class="vi-chart-grid",style=paste0("--vi-columns:",x$ncol,";"),panels)))
+  # Retained scientific envelopes stay on x; Grok owns placement and lifecycle.
+  height<-paste0(format(x$height,scientific=FALSE,trim=TRUE),"px")
+  board<-vi_board(lapply(x$plots,function(p)vi_panel(p,height=height)),columns=x$ncol)
+  contexts<-lapply(seq_along(x$plots),function(i)htmltools::tags$p(
+    style="font:12px system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px;",
+    paste0("Panel ",i,": ",vi_plot_option(x$plots[[i]])$title$subtext)))
+  htmltools::browsable(htmltools::tagList(vi_board_html(board),
+    htmltools::tags$div(class="vi-layout-context",contexts)))
 })
 #' Print an independent chart layout
 #' @param x A vi_chart_layout.

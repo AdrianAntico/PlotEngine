@@ -143,3 +143,21 @@ independent small multiples now have public constructors. See
 [the versioned capability/migration catalog](inst/catalog/README.md).
 Exact-source release qualification is recorded separately from implementation; the
 installed chart subset is evaluated separately. AnalyticsWorkstation is unchanged.
+
+
+## 0.2.0 high-level capabilities
+
+Prepared network/Sankey, treemap/sunburst, OHLC, funnel, explicit-domain gauge and
+categorical heatmap constructors join reusable mixed components, multiple axes,
+long grouped series, supplied interval composition, references/annotations and
+four reusable theme presets. `vi_layout()` keeps full child envelopes and delegates
+placement to the owned `vi_board()` infrastructure. See [public usage and metadata
+boundaries](inst/HIGHLEVEL_0_2_0.md), [installed working examples](inst/examples/capabilities-0.2.0.R),
+[current capability discovery](inst/catalog/OVERVIEW-0.2.0.md) and [actual maintained
+AutoPlots task comparisons](inst/benchmarks/README-0.2.0.md).
+
+Constructor data and domain violations refuse before redraw/save; no hidden
+aggregation, fitting, balancing or missing-value repair occurs. Native
+`vi_chart()` options remain available for deliberate mappings beyond these APIs.
+Canonical release qualification is recorded separately from candidate evidence.
+AnalyticsWorkstation and its AutoPlots dependency remain unchanged.
