@@ -62,7 +62,7 @@ testthat::test_that("native noncartesian series and supplied references add no m
 })
 
 testthat::test_that("catalog covers gallery and maintained analytical obligations without false parity", {
-  c <- vi_capability_catalog()
+  c <- vi_capability_catalog("0.1.0")
   testthat::expect_identical(c$catalog_version, "0.1.0")
   testthat::expect_length(c$capabilities, 146L)
   testthat::expect_length(c$gallery_crosswalk, 436L)
@@ -98,14 +98,14 @@ testthat::test_that("array identities and dimensional shape cannot silently chan
   geo <- vi_series_spec("scatter", list(list(10, 20)), options = list(coordinateSystem = "geo"))
   testthat::expect_null(geo$xAxisIndex)
   testthat::expect_error(vi_cartesian_option(geo), "coordinateSystem")
-  cat <- vi_capability_catalog()
+  cat <- vi_capability_catalog("0.1.0")
   json <- system.file("catalog", "visualization-capabilities-0.1.0.json", package = "VisualizationIntelligence")
   testthat::expect_identical(cat$generated_cache$source_md5, unname(tools::md5sum(json)))
 })
 
 
 testthat::test_that("gallery semantic requirements supplement categories", {
-  c <- vi_capability_catalog()
+  c <- vi_capability_catalog("0.1.0")
   find <- function(id) Filter(function(x) identical(x$example_key, paste0("core:",id)), c$gallery_crosswalk)[[1L]]
   testthat::expect_true("config.transforms" %in% unlist(find("data-transform-filter")$capability_ids))
   testthat::expect_true("compose.interval_band" %in% unlist(find("confidence-band")$capability_ids))

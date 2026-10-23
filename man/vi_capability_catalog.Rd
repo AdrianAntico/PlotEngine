@@ -4,7 +4,10 @@
 \alias{vi_capability_catalog}
 \title{Read the versioned visualization capability catalog}
 \usage{
-vi_capability_catalog()
+vi_capability_catalog(version = c("0.1.1", "0.1.0"))
+}
+\arguments{
+\item{version}{Catalog version; default0.1.1 retains explicit0.1.0 access.}
 }
 \value{
 Catalog metadata, capability records and source crosswalks.

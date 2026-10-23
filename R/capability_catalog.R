@@ -2,17 +2,19 @@
 # JSON is the source artifact; RDS is a generated reader cache with source checksum.
 
 #' Read the versioned visualization capability catalog
+#' @param version Catalog version; default0.1.1 retains explicit0.1.0 access.
 #' @return Catalog metadata, capability records and source crosswalks.
 #' @export
-vi_capability_catalog <- function() {
-  path <- system.file("catalog", "visualization-capabilities-0.1.0.rds",
+vi_capability_catalog <- function(version=c("0.1.1","0.1.0")) {
+  version <- match.arg(version)
+  path <- system.file("catalog", paste0("visualization-capabilities-",version,".rds"),
                       package = "VisualizationIntelligence")
   if (!nzchar(path)) stop("Installed capability catalog is missing.", call. = FALSE)
   result <- readRDS(path)
-  if (!identical(result$catalog_version, "0.1.0") ||
+  if (!identical(result$catalog_version, version) ||
       !identical(result$schema_version, "1.0.0") || !is.list(result$capabilities))
     stop("Unsupported or malformed installed capability catalog.", call. = FALSE)
-  json <- system.file("catalog", "visualization-capabilities-0.1.0.json",
+  json <- system.file("catalog", paste0("visualization-capabilities-",version,".json"),
                       package = "VisualizationIntelligence")
   if (!nzchar(json) || !identical(result$generated_cache$source_md5,
                                  unname(tools::md5sum(json))))

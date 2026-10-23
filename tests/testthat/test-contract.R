@@ -130,7 +130,7 @@ test_that("the foundation imports htmlwidgets and not the refused packages", {
   refused <- "dplyr|tibble|echarts4r|echarty|\\bshiny\\b|crosstalk|countrycode|data\\.tree"
   expect_no_match(imports, refused)
   expect_no_match(suggests, refused)
-  expect_identical(description[["Version"]], "0.1.0")
+  expect_identical(description[["Version"]], "0.1.1")
   expect_identical(description[["License"]], "AGPL (>= 3)")
 })
 

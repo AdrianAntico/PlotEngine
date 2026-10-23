@@ -1,4 +1,4 @@
-# VisualizationIntelligence capability catalog 0.1.0
+# VisualizationIntelligence capability catalog 0.1.1
 
 Primary reference: [Apache ECharts gallery](https://echarts.apache.org/examples/en/). The catalog groups reusable capabilities and combinations; one example does not imply one constructor.
 
@@ -10,7 +10,7 @@ JSON is authoritative. This overview and the RDS reader cache are derived artifa
 
 ## Implemented scope
 
-Native series and axis specifications, mixed Cartesian/multiple-axis composition, palette options, zoom/toolbox and supplied reference lines form the initial coherent subset. Grok owns rendering; Dots owns preparation and semantic validation. `vi_plot()` now consumes Dots prepared data for primary-table line/bar/scatter and mixed-y compositions; it retains full metadata and revalidates inspection/redraw. A generic helper does not implement every family or analytical constructor. Prepared-data constructor status and qualification evidence are explicit per record.
+Native series and axis specifications, mixed Cartesian/multiple-axis composition, palette options, zoom/toolbox and supplied reference lines form the initial coherent subset. Grok owns rendering; Dots owns preparation and semantic validation. `vi_plot()` consumes Dots prepared data for primary-table and mixed-y compositions. 0.1.1 adds grouped/signed bars,supplied histogram/density/QQ/diagnostic coordinates,explicit supplied uncertainty and responsive independent layouts. Full metadata is retained and inspection/redraw revalidate. A generic helper does not implement every family or analytical constructor. Prepared-data constructor status and qualification evidence are explicit per record.
 
 ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessible DOM controls need separate assets/interfaces. Inventoried AutoPlots theme names do not claim ported assets or qualified contrast.
 
@@ -19,7 +19,7 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 | ID | Capability | API route | Priority | Status |
 | --- | --- | --- | --- | --- |
 | echarts.line | Line | constructor_candidate | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
-| echarts.bar | Bar | constructor_candidate | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
+| echarts.bar | Bar | constructor_candidate | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | echarts.pie | Pie | constructor_candidate | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
 | echarts.scatter | Scatter | constructor_candidate | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
 | echarts.map | GEO/Map | constructor_candidate | P1 | ROADMAP |
@@ -63,7 +63,7 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 | compose.smooth | Smooth presentation curve | composition | P1 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
 | compose.horizontal | Horizontal bar/box/importance | composition | P0 | ROADMAP |
 | compose.grouped | Grouped series | composition | P0 | ROADMAP |
-| compose.stacked | Signed stacked series | composition | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
+| compose.stacked | Signed stacked series | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | compose.percent | Explicit percent stack | composition | P1 | ROADMAP |
 | compose.waterfall | Waterfall composition | composition | P1 | ROADMAP |
 | compose.racing | Ordered/racing bars | composition | P2 | ROADMAP |
@@ -75,8 +75,8 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 | compose.polar | Polar/angle-radius composition | composition | P1 | ROADMAP |
 | compose.radial_tree | Radial tree layout | composition | P1 | ROADMAP |
 | compose.hierarchy_drilldown | Hierarchy drilldown | composition | P1 | ROADMAP |
-| compose.interval_band | Supplied uncertainty band | composition | P0 | ROADMAP |
-| compose.interval_range | Range/interval marks | composition | P1 | ROADMAP |
+| compose.interval_band | Supplied uncertainty band | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
+| compose.interval_range | Range/interval marks | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | compose.geo_overlay | Geo scatter/lines overlay | composition | P1 | ROADMAP |
 | compose.mixed_axes | Mixed bar/line and multiple axes | composition | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
 | compose.multiple_grids | Coordinated multi-grid panels | composition | P1 | ROADMAP |
@@ -110,7 +110,7 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 | config.marks | Mark points,lines and areas | composition | P1 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
 | config.graphics | Free annotations and images | composition | P1 | ROADMAP |
 | config.theme | Theme registration and styling | composition | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
-| config.palette | Categorical palettes | composition | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
+| config.palette | Categorical palettes | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | config.continuous_palette | Sequential/diverging palettes | composition | P1 | ROADMAP |
 | config.decal | Decals and noncolor encoding | composition | P1 | ROADMAP |
 | config.aria | ARIA description | composition | P1 | ROADMAP |
@@ -121,26 +121,26 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 | config.encode | Dataset dimensions and encode | composition | P0 | ROADMAP |
 | config.transforms | Dataset transforms | native_option | P1 | ROADMAP |
 | config.performance | Large/progressive/sampling options | native_option | P1 | ROADMAP |
-| config.export | PNG/SVG/HTML delivery | composition | P0 | ROADMAP |
-| config.layout | Independent grid/tab/section layouts | composition | P1 | ROADMAP |
+| config.export | PNG/SVG/HTML delivery | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
+| config.layout | Independent grid/tab/section layouts | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | config.raw | Native option extensibility | native_option | P0 | ROADMAP |
-| analytical.density | Density | analytical_adapter | P1 | ROADMAP |
-| analytical.probabilityplot | ProbabilityPlot | analytical_adapter | P1 | ROADMAP |
-| analytical.histogram | Histogram | analytical_adapter | P0 | ROADMAP |
+| analytical.density | Density | analytical_adapter | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
+| analytical.probabilityplot | ProbabilityPlot | analytical_adapter | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
+| analytical.histogram | Histogram | analytical_adapter | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | analytical.acf | ACF | analytical_adapter | P1 | ROADMAP |
 | analytical.pacf | PACF | analytical_adapter | P1 | ROADMAP |
 | analytical.corrmatrix | CorrMatrix | analytical_adapter | P1 | ROADMAP |
 | analytical.copula | Copula | analytical_adapter | P1 | ROADMAP |
 | analytical.copula3d | Copula3D | analytical_adapter | P1 | ROADMAP |
 | analytical.residuals_histogram | Residuals.Histogram | analytical_adapter | P1 | ROADMAP |
-| analytical.residuals_scatter | Residuals.Scatter | analytical_adapter | P1 | ROADMAP |
-| analytical.calibration_line | Calibration.Line | analytical_adapter | P1 | ROADMAP |
+| analytical.residuals_scatter | Residuals.Scatter | analytical_adapter | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
+| analytical.calibration_line | Calibration.Line | analytical_adapter | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | analytical.calibration_box | Calibration.Box | analytical_adapter | P1 | ROADMAP |
 | analytical.partialdependence_line | PartialDependence.Line | analytical_adapter | P1 | ROADMAP |
 | analytical.partialdependence_box | PartialDependence.Box | analytical_adapter | P1 | ROADMAP |
 | analytical.partialdependence_heatmap | PartialDependence.HeatMap | analytical_adapter | P1 | ROADMAP |
 | analytical.variableimportance | VariableImportance | analytical_adapter | P0 | ROADMAP |
-| analytical.roc | ROC | analytical_adapter | P1 | ROADMAP |
+| analytical.roc | ROC | analytical_adapter | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | analytical.confusionmatrix | ConfusionMatrix | analytical_adapter | P0 | ROADMAP |
 | analytical.lift | Lift | analytical_adapter | P1 | ROADMAP |
 | analytical.gains | Gains | analytical_adapter | P1 | ROADMAP |

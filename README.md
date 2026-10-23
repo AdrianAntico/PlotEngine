@@ -91,3 +91,15 @@ family-specific analytical adapters and extension-dependent views remain explici
 roadmap items. Full numerical fidelity is blocked by [wire precision issue1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
 This draft integration does not qualify the complete shared release or change
 AnalyticsWorkstation dependencies.
+
+
+## 0.1.1 capability expansion
+
+Prepared grouped/signed bars, supplied histogram/density/QQ and diagnostic views,
+explicit supplied uncertainty endpoints/bands, finite palettes and responsive
+independent small multiples now have public constructors. See
+[the coherent public API and boundaries](inst/CAPABILITIES_0_1_1.md),
+[installed examples](inst/examples/capabilities-0.1.1.R) and
+[the versioned capability/migration catalog](inst/catalog/README.md).
+Rendering precision issue1 still blocks complete release qualification; the
+installed chart subset is evaluated separately. AnalyticsWorkstation is unchanged.

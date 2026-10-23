@@ -242,3 +242,19 @@ vi_mark_line_options <- function(values, axis = c("y", "x"), labels = NULL, opti
     base$label <- list(formatter = "{b}: {c}", position = "insideEndTop")
   list(markLine = .vi_hl_extend(base, options, "data"))
 }
+#' Select a finite explicit reusable color palette
+#' @param name default,okabe_ito or sequential. No accessibility acceptance inferred.
+#' @param n Optional positive number of colors, no greater than palette capacity.
+#' @return Unnamed native color vector; no interpolation or color recycling.
+#' @export
+vi_palette <- function(name=c("default","okabe_ito","sequential"),n=NULL) {
+ name <- match.arg(name)
+ colors <- switch(name,
+  default=c("#2563eb","#d97706","#059669","#dc2626","#7c3aed","#0891b2"),
+  okabe_ito=c("#0072B2","#E69F00","#009E73","#D55E00","#CC79A7","#56B4E9","#F0E442","#000000"),
+  sequential=c("#eff3ff","#c6dbef","#9ecae1","#6baed6","#3182bd","#08519c"))
+ if(is.null(n))return(colors)
+ if(!is.numeric(n)||length(n)!=1L||is.na(n)||!is.finite(n)||n<1||n!=floor(n)||n>length(colors))
+   .vi_chart_stop("PALETTE_CAPACITY","n","request a positive integer within the explicit palette capacity")
+ colors[seq_len(n)]
+}

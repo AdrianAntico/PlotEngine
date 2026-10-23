@@ -68,7 +68,7 @@
 #' @export
 vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
                     x_type = c("category", "value", "time"), title = NULL,
-                    options = list(), controls = NULL) {
+                    options = list(), controls = NULL) .vi_chart_try({
   vi_validate_data(data)
   retained <- vi_prepare_data(data$data, data$metadata, data$tables)
   .vi_plot_columns(retained, x); .vi_plot_columns(retained, y)
@@ -87,15 +87,20 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     options=options, controls=controls)), class=c("vi_visualization", "list"))
   vi_chart(vi_plot_option(out), controls); vi_data_payload(out$prepared)
   out
-}
+})
 #' Inspect freshly validated native options for a prepared chart
 #' @param x A vi_visualization created by vi_plot().
 #' @return A native option list; metadata remains on x$prepared, not on the option.
 #' @export
-vi_plot_option <- function(x) {
+vi_plot_option <- function(x) .vi_chart_try({
   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
   d <- x$prepared; s <- x$specification
-  vi_validate_data(d); .vi_plot_validate_spec(d, s); vi_data_payload(d)
+  vi_validate_data(d); vi_data_payload(d)
+  if(identical(s$kind,"histogram")) return(.vi_histogram_option(d,s))
+  if(identical(s$kind,"uncertainty")) return(.vi_uncertainty_option(d,s))
+  if(!is.null(s$kind)&&!s$kind%in%c("cartesian","bars")) .vi_chart_stop("INVALID_CHART_KIND","kind","unsupported chart kind")
+  .vi_plot_validate_spec(d,s)
+  if(!is.null(s$required_shape)) .vi_known_shape(d,s$required_shape)
   for (y in s$y) {
     v <- d$data[[y]]
     if (!is.numeric(v) || !is.null(attr(v, "class")) || !is.null(dim(v)))
@@ -126,8 +131,19 @@ vi_plot_option <- function(x) {
   option$title$subtextStyle <- list(fontSize=11)
   option$legend$top <- 52
   if (is.null(option$grid)) option$grid <- list(top=110,bottom=80,left=85,right=110,containLabel=TRUE)
+  if(identical(s$kind,"bars")) option <- .vi_bars_option(option,d,s)
+  if(!is.null(s$diagnostic)) option <- .vi_diagnostic_option(option,d,s)
+  if(!is.null(s$distribution)) {
+    shape <- s$distribution
+    if(!is.character(shape)||length(shape)!=1L||!shape%in%c("density","qq")||!identical(s$required_shape,shape)) .vi_chart_stop("INVALID_DISTRIBUTION","kind","requires the original supplied density/QQ shape")
+    expected <- if(shape=="density")c("x","y","line") else c("theoretical","observed","scatter")
+    if(!identical(s$x,expected[[1L]])||!identical(s$y,expected[[2L]])||!identical(s$type,expected[[3L]])||!identical(s$x_type,"value")||any(s$y_axis!=0L)) .vi_chart_stop("DISTRIBUTION_MAPPING","specification","supplied shape mappings cannot be relabeled or moved to other axes")
+    .vi_single_series(d,s$group)
+    if(identical(s$distribution,"density")&&any(diff(d$data[[s$x]])<=0)) .vi_chart_stop("NONMONOTONIC_X","x","supply ordered single-series density coordinates; no silent sorting")
+    option <- .vi_finish_option(option,d,paste("Supplied",s$distribution,"coordinates; method/reference retained, not inferred"))
+  }
   option
-}
+})
 #' Render a retained prepared chart through the owned renderer
 #' @param x A vi_visualization.
 #' @param width,height Optional widget dimensions.
