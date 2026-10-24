@@ -447,3 +447,192 @@ test_that("resolved index arrays survive the 17-digit widget payload", {
   expect_match(text, '"xAxisIndex":[0,1]', fixed = TRUE)
   expect_true(grepl('"xAxisIndex":0[,}]', text))
 })
+
+test_that("dimension names and dataset sources keep their declared shapes", {
+  schema <- jsonlite::fromJSON(
+    system.file("schema", "echarts-option-6.1.0.json", package = "VisualizationIntelligence"),
+    simplifyVector = FALSE
+  )
+  loose <- schema$nodes$DimensionDefinitionLoose
+  expect_true("string" %in% unlist(loose$primitives))
+  expect_true(all(c("displayName", "name", "type") %in% names(loose$keys)))
+  expect_false(isTRUE(loose$open))
+  cells <- schema$nodes$MatrixDimensionCellLooseOption
+  expect_true(all(c("null", "string") %in% unlist(cells$primitives)))
+  expect_true("value" %in% names(cells$keys))
+  source <- schema$nodes$OptionSourceData
+  expect_false(isTRUE(source$open))
+  expect_identical(length(source$keys), 0L)
+  expect_identical(
+    vapply(source$alternatives, function(alt) alt$name, character(1)),
+    c("original", "objectRows", "arrayRows", "keyedColumns", "typedArray")
+  )
+  expect_identical(unlist(schema$nodes$DatasetOption$keys$source$refs), "OptionSourceData")
+  expect_false(isTRUE(schema$nodes$DatasetOption$keys$source$array))
+
+  frame <- data.frame(g = factor(c("b", "a"), levels = c("a", "b")), v = c(1L, NA))
+  produced <- vi_render(
+    list(series = list(list(type = "bar"))),
+    vi_payload(frame, id = "meas")
+  )$x$option
+  quiet <- vi_resolve_config(defaults = FALSE, user = produced)
+  expect_identical(quiet$option$dataset$dimensions, list("g", "v"))
+  expect_identical(quiet$option$dataset$id, "meas")
+  expect_identical(quiet$option$dataset$source[[1]]$g, "b")
+  expect_identical(quiet$option$dataset$source[[1]]$v, 1L)
+  expect_true(is.na(quiet$option$dataset$source[[2]]$v))
+  expect_false(is.data.frame(quiet$option$dataset$source))
+  full <- vi_resolve_config(user = produced, allow_unknown = TRUE)
+  expect_identical(full$option$dataset, quiet$option$dataset)
+
+  named <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(
+      dataset = list(dimensions = c("g", "v"), source = list(list(g = "b", v = 1L))),
+      series = list(list(type = "bar", dimensions = list("lower", "upper", "count", "closure")))
+    )
+  )
+  expect_identical(named$option$dataset$dimensions, c("g", "v"))
+  expect_identical(named$option$series[[1]]$dimensions, list("lower", "upper", "count", "closure"))
+
+  mixed <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(dataset = list(
+      dimensions = list("g", list(name = "v", type = "number", displayName = "Value")),
+      source = list(list(g = "b", v = vi_null()), list())
+    ))
+  )
+  expect_identical(mixed$option$dataset$dimensions[[1]], "g")
+  expect_identical(mixed$option$dataset$dimensions[[2]]$type, "number")
+  expect_s3_class(mixed$option$dataset$source[[1]]$v, "vi_null")
+  expect_identical(mixed$option$dataset$source[[2]], list())
+
+  one <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(dataset = list(dimensions = list("a"), source = list(list(a = "1+2"))))
+  )
+  expect_identical(one$option$dataset$dimensions, list("a"))
+  expect_identical(one$option$dataset$source[[1]]$a, "1+2")
+
+  rows <- list(list("product", "score"), list("Matcha", 89.3), list("Milk Tea", NA_real_))
+  array_rows <- vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = rows)))
+  expect_identical(array_rows$option$dataset$source, rows)
+
+  columns <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(dataset = list(source = list(
+      product = c("Matcha", "Milk Tea"),
+      score = c(89.3, 92.1)
+    )))
+  )
+  expect_identical(columns$option$dataset$source$product, c("Matcha", "Milk Tea"))
+  expect_identical(columns$option$dataset$source$score, c(89.3, 92.1))
+  singleton <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(dataset = list(source = list(product = "Matcha", score = 89.3)))
+  )
+  expect_identical(singleton$option$dataset$source$product, "Matcha")
+  expect_identical(singleton$option$dataset$source$score, 89.3)
+
+  typed <- vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = c(1, 2, NA_real_))))
+  expect_identical(typed$option$dataset$source, c(1, 2, NA_real_))
+  listed <- vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = list(1L, 2L))))
+  expect_identical(listed$option$dataset$source, list(1L, 2L))
+  expect_identical(
+    vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = list())))$option$dataset$source,
+    list()
+  )
+  dated <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(dataset = list(source = list(list(day = as.Date("2020-01-02")))))
+  )
+  expect_identical(dated$option$dataset$source[[1]]$day, as.Date("2020-01-02"))
+
+  several <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(dataset = list(
+      list(id = "first", dimensions = list("g"), source = list(list(g = "b"))),
+      list(id = "second", dimensions = list("g"), source = list(list(g = "a", v = 2L)))
+    ))
+  )
+  expect_identical(several$option$dataset[[1]]$source[[1]]$g, "b")
+  expect_identical(several$option$dataset[[2]]$id, "second")
+  expect_identical(several$option$dataset[[2]]$source[[1]]$v, 2L)
+
+  expect_error(
+    vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = "Matcha"))),
+    "dataset.source"
+  )
+  expect_error(
+    vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = 1))),
+    "dataset.source"
+  )
+  expect_error(
+    vi_resolve_config(
+      defaults = FALSE,
+      allow_unknown = TRUE,
+      user = list(dataset = list(source = list(list(g = list(bad = 1)))))
+    ),
+    "dataset.source"
+  )
+  expect_error(
+    vi_resolve_config(
+      defaults = FALSE,
+      user = list(dataset = list(source = list(list(g = "b", v = Inf))))
+    ),
+    "non-finite numbers are refused"
+  )
+  expect_error(
+    vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = c(1, NaN)))),
+    "non-finite numbers are refused"
+  )
+  expect_error(
+    vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = data.frame(g = "b")))),
+    "tabular values"
+  )
+  expect_error(
+    vi_resolve_config(
+      defaults = FALSE,
+      user = list(dataset = list(source = list(list(g = factor("b")))))
+    ),
+    "factors"
+  )
+  expect_error(
+    vi_resolve_config(
+      defaults = FALSE,
+      user = list(dataset = list(dimensions = list(list(name = "g", unexpected = TRUE))))
+    ),
+    "unexpected"
+  )
+  expect_error(
+    vi_resolve_config(
+      defaults = FALSE,
+      allow_unknown = TRUE,
+      user = list(dataset = list(dimensions = list(list(name = "g", type = list(bad = 1)))))
+    ),
+    "type"
+  )
+})
+
+test_that("tooltip position lists stay numeric when a sibling alternative is an object", {
+  numeric_pos <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(tooltip = list(position = list(10, 20)))
+  )
+  expect_identical(numeric_pos$option$tooltip$position, list(10, 20))
+  mixed_pos <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(tooltip = list(position = list(10, "50%")))
+  )
+  expect_identical(mixed_pos$option$tooltip$position, list(10, "50%"))
+  text_pos <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(tooltip = list(position = list("50%", "50%")))
+  )
+  expect_identical(text_pos$option$tooltip$position, list("50%", "50%"))
+  series_pos <- vi_resolve_config(
+    defaults = FALSE,
+    user = list(series = list(list(type = "bar", tooltip = list(position = list(10, 20)))))
+  )
+  expect_identical(series_pos$option$series[[1]]$tooltip$position, list(10, 20))
+})

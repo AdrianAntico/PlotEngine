@@ -80,8 +80,14 @@ lines `coords`, is a list of numeric vectors. A flat numeric vector is not
 that shape. `colorLayer` is `ZRColor[][]`: a list of color rows. A flat color
 vector, one color string, and one gradient are not that shape. A root `color`
 vector and a gradient `backgroundColor` stay valid. An array of option objects,
-such as `dataset.transform`, rejects a numeric vector. A known series `type`
-is checked against that series. Keys that belong to another series are invalid.
+such as `dataset.transform`, rejects a numeric vector. `dataset.dimensions`
+accepts dimension names and dimension objects, including a mixture of the two.
+`dataset.source` accepts an array of row objects, an array of row arrays, a
+named list of column arrays, a numeric array, and the original item array. A
+bare string is not a source. A source cell is a string, a number, null, or
+`NA`. A cell that is an object is invalid. `Inf`, `-Inf`, and `NaN` inside a
+source are invalid. Row order, names, integers, and missing values stay as
+supplied. A known series `type` is checked against that series. Keys that belong to another series are invalid.
 `Inf`, `-Inf`, and `NaN` are invalid, including inside an index array or a
 nested coordinate row. `NA` stays allowed. Data frames, factors, matrices, and integer64 are refused.
 `htmlwidgets::JS()` is accepted where the schema allows a callback. The

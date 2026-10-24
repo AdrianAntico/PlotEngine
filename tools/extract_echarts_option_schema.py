@@ -293,6 +293,19 @@ def classify_type(type_src, anon_nodes, owner):
         if "keyof " in part:
             add_kind(spec, "string", array_element)
             continue
+        # DimensionDefinition['name'] is a real alternative. Other brackets stay unresolved.
+        indexed_match = re.fullmatch(
+            r"([A-Za-z_$][A-Za-z0-9_$]*)\s*\[\s*(['\"])([A-Za-z_][A-Za-z0-9_]*)\2\s*\]",
+            part,
+        )
+        if indexed_match:
+            # Brackets mark the union unresolved. This record is the primitive arm's only copy.
+            spec.setdefault("indexed", []).append({
+                "type": indexed_match.group(1),
+                "key": indexed_match.group(3),
+            })
+            unresolved = True
+            continue
         if "=>" in part or "[" in part or "&" in part or "<" in part and base_name(part) is None:
             # Indexed access, intersections, and unresolved generics accept the value.
             unresolved = True
@@ -540,7 +553,7 @@ def parse_declarations(text):
                     break
                 parser.pos += 1
             rhs = text[start:parser.pos].strip()
-            node = {"open": False, "keys": {}, "extends": [], "union": [], "alias": None}
+            node = {"open": False, "keys": {}, "extends": [], "union": [], "alias": None, "rhs": rhs}
             if "&" in rhs or rhs.startswith("{"):
                 members = split_top(rhs, "&")
                 for member in members:
@@ -564,6 +577,9 @@ def parse_declarations(text):
                         refs.append(ref)
                 if refs and not spec["kinds"] and spec["node"] is None:
                     node["union"] = refs
+                    # Brackets mark the union unresolved, so the primitive indexed arm is copied here.
+                    if spec.get("indexed"):
+                        node["loose_indexed"] = list(spec["indexed"])
                     # OptionId | OptionId[] has no primitive kinds of its own.
                     # Keep the array alternative on the alias instead of dropping it.
                     if spec.get("array"):
@@ -599,6 +615,252 @@ def parse_declarations(text):
             if name not in nodes:
                 nodes[name] = node
     return nodes
+
+
+def _primitive_alias(nodes, ref, depth=0):
+    if depth > 6:
+        return False
+    target = nodes.get(ref)
+    if not target:
+        return False
+    if target.get("keys") or target.get("union") or target.get("open") or target.get("loose_indexed"):
+        return False
+    if target.get("alias") and not target.get("alias_spec"):
+        return _primitive_alias(nodes, target["alias"], depth + 1)
+    spec = target.get("alias_spec") or {}
+    if spec.get("any") or spec.get("array") or spec.get("nested") or spec.get("node") or spec.get("refs"):
+        return False
+    kinds = spec.get("kinds") or []
+    return bool(kinds) and all(k in ("string", "number", "boolean", "null") for k in kinds)
+
+
+def expand_loose_indexed(nodes):
+    """Copy a primitive indexed-access arm onto its alias. Brackets leave that union unresolved."""
+    for node in nodes.values():
+        indexed = node.pop("loose_indexed", None)
+        if not indexed:
+            continue
+        kinds = []
+        refs = []
+        ok = True
+        for item in indexed:
+            prop = ((nodes.get(item["type"]) or {}).get("keys") or {}).get(item["key"])
+            if not prop or prop.get("any") or prop.get("array") or prop.get("nested") or prop.get("node"):
+                ok = False
+                break
+            prop_kinds = [k for k in (prop.get("kinds") or []) if k != "any"]
+            prop_refs = list(prop.get("refs") or [])
+            if prop_refs:
+                if not all(_primitive_alias(nodes, ref) for ref in prop_refs):
+                    ok = False
+                    break
+            elif not prop_kinds or any(k not in ("string", "number", "boolean", "null") for k in prop_kinds):
+                ok = False
+                break
+            kinds.extend(prop_kinds)
+            refs.extend(prop_refs)
+        if not ok or (not kinds and not refs):
+            continue
+        fresh = {
+            "kinds": list(dict.fromkeys(kinds)),
+            "refs": list(dict.fromkeys(refs)),
+            "array": False,
+            "any": False,
+            "node": None,
+            "array_kinds": [],
+            "array_refs": [],
+            "nested": False,
+            "nested_kinds": [],
+            "nested_refs": [],
+        }
+        existing = node.get("alias_spec")
+        if existing:
+            existing["kinds"] = list(dict.fromkeys(list(existing.get("kinds") or []) + fresh["kinds"]))
+            existing["refs"] = list(dict.fromkeys(list(existing.get("refs") or []) + fresh["refs"]))
+        else:
+            node["alias_spec"] = fresh
+
+
+_VALUE_KINDS = ["null", "number", "string"]
+
+
+def _call_name_args(expr):
+    expr = unwrap_parens(expr.strip())
+    match = re.fullmatch(r"([A-Za-z_$][A-Za-z0-9_$]*)\s*<(.+)>", expr, flags=re.S)
+    if not match:
+        return None
+    return match.group(1), [part.strip() for part in split_top(match.group(2), ",")]
+
+
+def _value_kinds(nodes, expr):
+    expr = unwrap_parens(expr.strip())
+    if expr in ("number", "Number"):
+        return ["number"]
+    if expr in ("string", "String"):
+        return ["string"]
+    if expr in ("null", "undefined"):
+        return ["null"]
+    if expr in ("VAL", "OptionDataValue"):
+        return list(_VALUE_KINDS)
+    name = base_name(expr)
+    rhs = (nodes.get(name) or {}).get("rhs") if name else None
+    if not rhs:
+        return None
+    spec = classify_type(rhs, {}, name or "Value")
+    kinds = [k for k in (spec.get("kinds") or []) if k in ("null", "number", "string", "boolean")]
+    if not kinds:
+        return None
+    # Date is a host type. Keep the primitive arms and do not open the cell.
+    if spec.get("refs") and not any(k in kinds for k in ("string", "number")):
+        return None
+    return sorted(set(kinds))
+
+
+def _item_object_keys():
+    scalar = {"kinds": ["number", "string"], "refs": [], "array": False, "any": False}
+    return {
+        "id": dict(scalar),
+        "name": dict(scalar),
+        "groupId": dict(scalar),
+        "childGroupId": dict(scalar),
+        "selected": {"kinds": ["boolean"], "refs": [], "array": False, "any": False},
+        "value": {
+            "kinds": list(_VALUE_KINDS),
+            "refs": [],
+            "array": True,
+            "any": False,
+            "array_kinds": list(_VALUE_KINDS),
+        },
+    }
+
+
+def _alt_original(nodes, rhs):
+    called = _call_name_args(rhs)
+    if not called or called[0] not in ("ArrayLike", "Array", "ReadonlyArray") or len(called[1]) != 1:
+        return None
+    item_name = base_name(called[1][0])
+    if item_name not in ("ORIITEM", "OptionDataItemOriginal"):
+        return None
+    item_rhs = (nodes.get("OptionDataItemOriginal") or {}).get("rhs") or ""
+    parts = [unwrap_parens(part.strip()) for part in split_top(item_rhs, "|")]
+    if not any((base_name(part) or "").startswith("OptionDataItemObject") for part in parts):
+        return None
+    return {
+        "name": "original",
+        "container": "array",
+        "element": {
+            "kinds": list(_VALUE_KINDS),
+            "array": True,
+            "array_kinds": list(_VALUE_KINDS),
+            "object_keys": _item_object_keys(),
+        },
+    }
+
+
+def _alt_object_rows(nodes, rhs):
+    called = _call_name_args(rhs)
+    if not called or called[0] not in ("Array", "ReadonlyArray") or len(called[1]) != 1:
+        return None
+    inner = _call_name_args(called[1][0])
+    if not inner or inner[0] != "Dictionary" or len(inner[1]) != 1:
+        return None
+    kinds = _value_kinds(nodes, inner[1][0])
+    if not kinds:
+        return None
+    return {
+        "name": "objectRows",
+        "container": "list",
+        "element": {"container": "dictionary", "value_kinds": kinds},
+    }
+
+
+def _alt_array_rows(nodes, rhs):
+    called = _call_name_args(rhs)
+    if not called or called[0] not in ("Array", "ReadonlyArray") or len(called[1]) != 1:
+        return None
+    inner = _call_name_args(called[1][0])
+    if not inner or inner[0] not in ("Array", "ReadonlyArray") or len(inner[1]) != 1:
+        return None
+    kinds = _value_kinds(nodes, inner[1][0])
+    if not kinds:
+        return None
+    return {
+        "name": "arrayRows",
+        "container": "list",
+        "element": {"container": "array", "kinds": kinds},
+    }
+
+
+def _alt_keyed(nodes, rhs):
+    called = _call_name_args(rhs)
+    if not called or called[0] != "Dictionary" or len(called[1]) != 1:
+        return None
+    inner = _call_name_args(called[1][0])
+    if not inner or inner[0] not in ("ArrayLike", "Array", "ReadonlyArray") or len(inner[1]) != 1:
+        return None
+    kinds = _value_kinds(nodes, inner[1][0])
+    if not kinds:
+        return None
+    return {
+        "name": "keyedColumns",
+        "container": "dictionary",
+        "value": {"container": "array", "kinds": kinds, "scalar_atomic": True},
+    }
+
+
+def _alt_typed(nodes, rhs):
+    called = _call_name_args(rhs)
+    if not called or called[0] not in ("ArrayLike", "Array", "ReadonlyArray") or len(called[1]) != 1:
+        return None
+    if _value_kinds(nodes, called[1][0]) != ["number"]:
+        return None
+    return {"name": "typedArray", "container": "array", "kinds": ["number"]}
+
+
+_SOURCE_BUILDERS = {
+    "OptionSourceDataOriginal": _alt_original,
+    "OptionSourceDataObjectRows": _alt_object_rows,
+    "OptionSourceDataArrayRows": _alt_array_rows,
+    "OptionSourceDataKeyedColumns": _alt_keyed,
+    "OptionSourceDataTypedArray": _alt_typed,
+}
+
+
+def recognize_option_source_data(nodes):
+    """Describe OptionSourceData as its five declared shapes.
+
+    The generic alias chain otherwise collapses to an open object, which rejects
+    a list of row objects. Recognition follows those aliases. A mismatch leaves
+    the parsed node unchanged.
+    """
+    root = nodes.get("OptionSourceData")
+    rhs = (root or {}).get("rhs")
+    if not rhs:
+        return
+    names = []
+    for part in split_top(rhs, "|"):
+        name = base_name(part)
+        if not name:
+            return
+        names.append(name)
+    alternatives = []
+    for name in names:
+        builder = _SOURCE_BUILDERS.get(name)
+        child_rhs = (nodes.get(name) or {}).get("rhs")
+        if builder is None or not child_rhs:
+            return
+        alt = builder(nodes, child_rhs)
+        if alt is None:
+            return
+        alternatives.append(alt)
+    required = {"original", "objectRows", "arrayRows", "keyedColumns", "typedArray"}
+    if {alt["name"] for alt in alternatives} != required:
+        return
+    root["union"] = []
+    root["alias"] = None
+    root["alias_spec"] = None
+    root["open"] = False
+    root["alternatives"] = alternatives
 
 
 def resolve(nodes, name, stack):
@@ -748,6 +1010,8 @@ def main():
         raise SystemExit("usage: extract_echarts_option_schema.py shared.d.ts out.json")
     text = strip_comments(open(sys.argv[1], encoding="utf-8").read())
     nodes = parse_declarations(text)
+    expand_loose_indexed(nodes)
+    recognize_option_source_data(nodes)
     for name in list(nodes):
         resolve(nodes, name, [])
     expand_nested_specs(nodes)
@@ -802,6 +1066,8 @@ def main():
             slim_node["nested_kinds"] = node["nested_kinds"]
         if node.get("primitives"):
             slim_node["primitives"] = node["primitives"]
+        if node.get("alternatives"):
+            slim_node["alternatives"] = node["alternatives"]
         slim[name] = slim_node
     payload = {
         "echarts": ECHARTS_VERSION,
@@ -906,6 +1172,26 @@ def main():
         or "ZRColor" not in slim
     ):
         raise SystemExit("colorLayer must stay ZRColor[][] without a scalar color: %s" % layer)
+    loose = slim.get("DimensionDefinitionLoose") or {}
+    if "string" not in (loose.get("primitives") or []):
+        raise SystemExit("DimensionDefinitionLoose lost the dimension name: %s" % loose.get("primitives"))
+    for key in ("name", "type", "displayName"):
+        if key not in (loose.get("keys") or {}):
+            raise SystemExit("DimensionDefinitionLoose lost %s" % key)
+    if loose.get("open"):
+        raise SystemExit("DimensionDefinitionLoose must stay closed")
+    source = slim.get("OptionSourceData") or {}
+    alt_names = [alt.get("name") for alt in (source.get("alternatives") or [])]
+    if alt_names != ["original", "objectRows", "arrayRows", "keyedColumns", "typedArray"]:
+        raise SystemExit("OptionSourceData alternatives: %s" % alt_names)
+    if source.get("open") or source.get("keys") or source.get("primitives"):
+        raise SystemExit("OptionSourceData must stay a closed source union")
+    dims = (slim.get("DatasetOption") or {}).get("keys", {}).get("dimensions") or {}
+    if not dims.get("array") or "DimensionDefinitionLoose" not in (dims.get("refs") or []):
+        raise SystemExit("dataset.dimensions must stay an array of DimensionDefinitionLoose: %s" % dims)
+    src = (slim.get("DatasetOption") or {}).get("keys", {}).get("source") or {}
+    if src.get("array") or src.get("any") or "OptionSourceData" not in (src.get("refs") or []):
+        raise SystemExit("dataset.source must reference OptionSourceData: %s" % src)
     with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, separators=(",", ":"), sort_keys=True)
         handle.write("\n")

@@ -368,6 +368,207 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   invisible(NULL)
 }
 
+# The property itself is an array of one type that is both a primitive and an
+# object. Dimension names and matrix cell values use that form. A union of
+# separate nodes, such as tooltip.position, does not. An alias that carries
+# its own array flag, such as a model finder, does not.
+.vi_cfg_primitive_object_array <- function(schema, spec) {
+  if (.vi_cfg_nested(schema, spec)) return(FALSE)
+  for (name in .node_names_for(schema, spec)) {
+    node <- schema$nodes[[name]]
+    if (is.null(node)) next
+    if (length(.vi_cfg_chr(node$primitives)) && length(node$keys)) return(TRUE)
+  }
+  FALSE
+}
+
+.vi_cfg_validate_union_elements <- function(value, spec, schema, path, report, allow_unknown) {
+  kinds <- .vi_cfg_kinds_of(schema, spec)
+  nodes <- .node_names_for(schema, spec)
+  for (i in seq_along(value)) {
+    element <- value[[i]]
+    child <- paste0(path, "[", i - 1L, "]")
+    if (is.null(element) || inherits(element, "vi_null")) next
+    reason <- .vi_cfg_hostile(element)
+    if (!is.null(reason)) {
+      .vi_cfg_push(report, "invalid", list(path = child, reason = reason))
+      next
+    }
+    reason <- .vi_cfg_nonfinite(element)
+    if (!is.null(reason)) {
+      .vi_cfg_push(report, "invalid", list(path = child, reason = reason))
+      next
+    }
+    if (.vi_cfg_is_object(element)) {
+      if (length(nodes)) .vi_cfg_validate_object(element, nodes, schema, child, report, allow_unknown)
+      next
+    }
+    if ((is.atomic(element) || inherits(element, c("Date", "POSIXt", "difftime"))) && length(element) == 1L) {
+      if (!.vi_cfg_kind_ok(.vi_cfg_atomic_kind(element), kinds, spec)) {
+        .vi_cfg_push(report, "invalid", list(path = child, reason = "value does not match the option schema"))
+      }
+      next
+    }
+    .vi_cfg_push(report, "invalid", list(path = child, reason = "value does not match the option schema"))
+  }
+  invisible(NULL)
+}
+
+.vi_cfg_alternatives <- function(schema, spec) {
+  found <- list()
+  for (name in .node_names_for(schema, spec)) {
+    node <- schema$nodes[[name]]
+    if (is.null(node) || is.null(node$alternatives)) next
+    for (alt in node$alternatives) found[[length(found) + 1L]] <- alt
+  }
+  found
+}
+
+.vi_cfg_scalar_reason <- function(value, kinds) {
+  if (is.null(value) || inherits(value, "vi_null")) return(NULL)
+  reason <- .vi_cfg_hostile(value)
+  if (!is.null(reason)) return(reason)
+  reason <- .vi_cfg_nonfinite(value)
+  if (!is.null(reason)) return(reason)
+  if (!(is.atomic(value) || inherits(value, c("JS_EVAL", "Date", "POSIXt", "difftime")))) {
+    return("value does not match the option schema")
+  }
+  if (is.atomic(value) && length(value) != 1L) return("value does not match the option schema")
+  if (!.vi_cfg_kind_ok(.vi_cfg_atomic_kind(value), kinds, list())) {
+    return("value does not match the option schema")
+  }
+  NULL
+}
+
+# A JSON array is an unnamed list, or an atomic vector long enough that
+# htmlwidgets does not unbox it. A length-one atomic stays a JSON scalar.
+.vi_cfg_is_json_array <- function(value) {
+  if (.vi_cfg_is_object(value)) return(FALSE)
+  if (is.list(value)) return(TRUE)
+  is.atomic(value) && !inherits(value, c("Date", "POSIXt", "difftime", "JS_EVAL")) && length(value) > 1L
+}
+
+.vi_cfg_array_reason <- function(value, kinds, scalar_atomic = FALSE) {
+  if (is.null(value) || inherits(value, "vi_null")) return("value does not match the option schema")
+  reason <- .vi_cfg_hostile(value)
+  if (!is.null(reason)) return(reason)
+  if (.vi_cfg_is_object(value)) return("value does not match the option schema")
+  if (is.atomic(value) && !inherits(value, c("Date", "POSIXt", "difftime", "JS_EVAL"))) {
+    if (length(value) == 1L && !isTRUE(scalar_atomic)) return("value does not match the option schema")
+    if (length(value) == 0L) return(NULL)
+    reason <- .vi_cfg_nonfinite(value)
+    if (!is.null(reason)) return(reason)
+    if (!.vi_cfg_kind_ok(.vi_cfg_atomic_kind(value), kinds, list())) {
+      return("value does not match the option schema")
+    }
+    return(NULL)
+  }
+  if (!is.list(value)) return("value does not match the option schema")
+  for (element in value) {
+    reason <- .vi_cfg_scalar_reason(element, kinds)
+    if (!is.null(reason)) return(reason)
+  }
+  NULL
+}
+
+.vi_cfg_dictionary_reason <- function(value, kinds) {
+  if (is.list(value) && length(value) == 0L) return(NULL)
+  if (!.vi_cfg_is_object(value)) return("value does not match the option schema")
+  for (element in value) {
+    reason <- .vi_cfg_scalar_reason(element, kinds)
+    if (!is.null(reason)) return(reason)
+  }
+  NULL
+}
+
+.vi_cfg_object_keys_reason <- function(value, keys) {
+  if (!.vi_cfg_is_object(value)) return("value does not match the option schema")
+  if (is.null(keys)) return("value does not match the option schema")
+  for (nm in names(value)) {
+    spec <- keys[[nm]]
+    if (is.null(spec)) return("value does not match the option schema")
+    kinds <- .vi_cfg_chr(spec$kinds)
+    element <- value[[nm]]
+    if (isTRUE(spec$array)) {
+      if (is.null(.vi_cfg_scalar_reason(element, kinds))) next
+      reason <- .vi_cfg_array_reason(element, .vi_cfg_chr(spec$array_kinds), FALSE)
+      if (!is.null(reason)) return(reason)
+      next
+    }
+    reason <- .vi_cfg_scalar_reason(element, kinds)
+    if (!is.null(reason)) return(reason)
+  }
+  NULL
+}
+
+.vi_cfg_element_reason <- function(value, element) {
+  if (is.null(element)) return("value does not match the option schema")
+  if (identical(element$container, "dictionary")) {
+    return(.vi_cfg_dictionary_reason(value, .vi_cfg_chr(element$value_kinds)))
+  }
+  if (identical(element$container, "array")) {
+    return(.vi_cfg_array_reason(value, .vi_cfg_chr(element$kinds), element$scalar_atomic))
+  }
+  if (.vi_cfg_is_object(value)) return(.vi_cfg_object_keys_reason(value, element$object_keys))
+  scalar <- .vi_cfg_scalar_reason(value, .vi_cfg_chr(element$kinds))
+  if (is.null(scalar)) return(NULL)
+  if (isTRUE(element$array)) {
+    array_reason <- .vi_cfg_array_reason(value, .vi_cfg_chr(element$array_kinds), FALSE)
+    if (is.null(array_reason)) return(NULL)
+  }
+  scalar
+}
+
+.vi_cfg_alternative_reason <- function(value, alt) {
+  if (identical(alt$container, "list")) {
+    if (.vi_cfg_is_object(value) || !is.list(value)) return("value does not match the option schema")
+    for (element in value) {
+      if (is.null(element) || inherits(element, "vi_null")) next
+      reason <- .vi_cfg_element_reason(element, alt$element)
+      if (!is.null(reason)) return(reason)
+    }
+    return(NULL)
+  }
+  if (identical(alt$container, "dictionary")) {
+    if (!.vi_cfg_is_object(value)) return("value does not match the option schema")
+    for (element in value) {
+      if (is.null(element) || inherits(element, "vi_null")) next
+      reason <- .vi_cfg_element_reason(element, alt$value)
+      if (!is.null(reason)) return(reason)
+    }
+    return(NULL)
+  }
+  if (identical(alt$container, "array")) {
+    if (!.vi_cfg_is_json_array(value)) return("value does not match the option schema")
+    if (is.null(alt$element)) return(.vi_cfg_array_reason(value, .vi_cfg_chr(alt$kinds), FALSE))
+    if (is.atomic(value) && !inherits(value, c("Date", "POSIXt", "difftime", "JS_EVAL"))) {
+      return(.vi_cfg_array_reason(value, .vi_cfg_chr(alt$element$kinds), FALSE))
+    }
+    for (element in value) {
+      if (is.null(element) || inherits(element, "vi_null")) next
+      reason <- .vi_cfg_element_reason(element, alt$element)
+      if (!is.null(reason)) return(reason)
+    }
+    return(NULL)
+  }
+  "value does not match the option schema"
+}
+
+.vi_cfg_validate_alternatives <- function(value, alts, path, report) {
+  reasons <- character()
+  for (alt in alts) {
+    reason <- .vi_cfg_alternative_reason(value, alt)
+    if (is.null(reason)) return(invisible(NULL))
+    reasons <- c(reasons, reason)
+  }
+  reason <- "value does not match the option schema"
+  if ("non-finite numbers are refused" %in% reasons) reason <- "non-finite numbers are refused"
+  hostile <- reasons[grepl("tabular values|factors are|integer64|matrices and arrays|cannot be an ECharts", reasons)]
+  if (length(hostile)) reason <- hostile[[1L]]
+  .vi_cfg_push(report, "invalid", list(path = path, reason = reason))
+  invisible(NULL)
+}
+
 .vi_cfg_validate_series_element <- function(element, schema, path, report, allow_unknown) {
   if (is.null(element) || inherits(element, "vi_null")) return(invisible(NULL))
   if (!.vi_cfg_is_object(element)) {
@@ -413,6 +614,11 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     for (i in seq_along(elements)) {
       .vi_cfg_validate_series_element(elements[[i]], schema, paste0(path, "[", i - 1L, "]"), report, allow_unknown)
     }
+    return(invisible(NULL))
+  }
+  alts <- .vi_cfg_alternatives(schema, spec)
+  if (length(alts)) {
+    .vi_cfg_validate_alternatives(value, alts, path, report)
     return(invisible(NULL))
   }
   kinds <- .vi_cfg_kinds_of(schema, spec)
@@ -471,6 +677,10 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     # which is a different rank, so it is not validated as an object array.
     if (.vi_cfg_nested(schema, spec)) {
       .vi_cfg_validate_nested_list(value, spec, schema, path, report, allow_unknown)
+      return(invisible(NULL))
+    }
+    if (isTRUE(spec$array) && .vi_cfg_primitive_object_array(schema, spec)) {
+      .vi_cfg_validate_union_elements(value, spec, schema, path, report, allow_unknown)
       return(invisible(NULL))
     }
     if (isTRUE(spec$component_array) || (.vi_cfg_object_alternative(schema, spec) && length(value) && all(vapply(value, .vi_cfg_is_object, logical(1))))) {
