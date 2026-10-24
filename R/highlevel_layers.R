@@ -62,5 +62,6 @@ vi_chart_layers <- function(data,x,layers,title=TRUE,theme="report",palette=NULL
 #' @return A retained chart with exact supplied frame metadata. Not a live browser update.
 #' @export
 vi_frame_chart <- function(frames,index,x,y=NULL,type="line",...) {
+  if(is.null(y)&&missing(type))return(vi_create(vi_frame_data(frames,index),x,...))
   vi_create(vi_frame_data(frames,index),x,y,type=type,...)
 }

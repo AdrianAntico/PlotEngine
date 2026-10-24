@@ -20,6 +20,9 @@ test_that("supplied frame charts retain exact values and identity", {
  f<-vi_prepare_frames(d,"t","id")
  c<-vi_frame_chart(f,2,"x","y")
  expect_identical(c$prepared$data$y,c(12,17))
+ layered<-vi_frame_chart(f,2,"x",layers=list(vi_layer("y","line")))
+ expect_identical(vi_plot_option(layered)$series[[1]]$encode$y,"y")
+ expect_identical(layered$prepared$metadata$frame$entity_index,c(0L,1L))
  expect_identical(c$prepared$metadata$frame$index,1L)
  expect_identical(c$prepared$metadata$frame$entity_index,c(0L,1L))
  c$prepared$data$y[1]<-99
