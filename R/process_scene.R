@@ -30,6 +30,7 @@ vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,hei
 }
 
 .vi_process_scene_build <- function(data,index,args) {
+  selected_owned<-inherits(data,c("vi_relationship_frames","vi_supplied_frames"))
   if(inherits(data,"vi_relationship_frames"))data<-vi_relationship_frame(data,index)
   if(inherits(data,"vi_supplied_frames"))data<-vi_frame_data(data,index)
   if(inherits(data,"vi_relationship_frame")) {
@@ -117,6 +118,7 @@ vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,hei
   chart$metadata$supplied<-list(node_type=semantic(p$node_type,n$data),
     relationship_type=if(is.null(links))NULL else semantic(p$relationship_type,links$data),
     state_kind=semantic(n$metadata$frame$state_kind,n$data))
+  if(!selected_owned)chart$metadata<-data.table::copy(chart$metadata)
   chart$scene<-args
   class(chart)<-c("vi_process_scene",class(chart));chart
 }

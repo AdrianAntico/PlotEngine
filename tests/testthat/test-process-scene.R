@@ -92,3 +92,10 @@ test_that("direct supplied replacement and metadata refresh use the scene bridge
  p$chart<-z;vi_update_frame(p,f,2)
  expect_null(p$chart$option$tooltip$formatter)
 })
+
+test_that("selected supplied frames retain caller ownership at the presentation boundary", {
+ f<-vi_relationship_frame(scene_fixture(),1)
+ c<-vi_process_scene(f,x="px",y="py",transition=FALSE)
+ data.table::set(f$process$groups,1L,"id","caller-change")
+ expect_identical(c$metadata$process$groups$id[1],"root")
+})
