@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual Dotsâ†’Codexâ†’Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual Dotsâ†’Codexâ†’Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -2747,6 +2747,12 @@
             "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
             "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
             "scope": "2018 installed expectations; process frame, scene callbacks and same-instance navigation; tabs/sections and connected native actions; saved scene readback. Builder observation, not broad qualification."
+          },
+          {
+            "kind": "native-scene-metadata-invalidation-and-recovery",
+            "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+            "scope": "2021 installed expectations;20 live+11 scene/composition+12 saved browser cases. Native component overrides report unknown metadata; known recovery restores it."
           }
         ],
         "remaining_gaps": [
@@ -2763,7 +2769,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804"
+        "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456"
       },
       "priority": {
         "band": "P1",
@@ -5884,7 +5890,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual Dotsâ†’Codexâ†’Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -7282,6 +7288,12 @@
             "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
             "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
             "scope": "2018 installed expectations; process frame, scene callbacks and same-instance navigation; tabs/sections and connected native actions; saved scene readback. Builder observation, not broad qualification."
+          },
+          {
+            "kind": "native-scene-metadata-invalidation-and-recovery",
+            "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+            "scope": "2021 installed expectations;20 live+11 scene/composition+12 saved browser cases. Native component overrides report unknown metadata; known recovery restores it."
           }
         ],
         "remaining_gaps": [
@@ -7291,7 +7303,7 @@
           "internal htmlwidgets serializer coupling and supported-platform coverage"
         ],
         "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE",
-        "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804"
+        "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456"
       },
       "priority": {
         "band": "P0",
@@ -21130,7 +21142,7 @@
       "retained_contract": "visualizationintelligence.payload0.1.1; visualizationintelligence.update1.0.0"
     },
     "product_completion": {
-      "runtime_source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+      "runtime_source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
       "artifact": "inst/PRODUCT_COMPLETION_1_0.md",
       "result": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
       "scope": "Selected hybrid API implemented for ordinary charts/layers and supplied scenes. Native option escape remains. No new analytical model."

@@ -1,7 +1,7 @@
 {
   "artifact_version": "1.0.0",
   "status": "PARTIAL_PRODUCT_READY_8_PLUS",
-  "runtime_source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+  "runtime_source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
   "base_source_sha": "16e8c7ff0f88f5b135bc361e868ce2a3255a687f",
   "grok_scene_source_sha": "37b20ca7b32248914c012a4539c93e038e0dd1cf",
   "owner_identity_artifact": "OWNER_SOURCE_IDENTITIES.json",
@@ -27,7 +27,7 @@
     "supplied_frames": "0.1.0"
   },
   "installed": {
-    "expectations_pass": 2018,
+    "expectations_pass": 2021,
     "failures": 0,
     "warnings": 0,
     "skips": 0,
@@ -42,9 +42,9 @@
     "engine": "ECharts 6.1.0",
     "browser": "headless Edge",
     "live_controls": 20,
-    "scene_composition_controls": 9,
+    "scene_composition_controls": 11,
     "saved_html_controls": 12,
-    "runtime_source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+    "runtime_source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
     "evidence_files": [
       "BROWSER.json",
       "SCENE_BROWSER.json",
@@ -53,15 +53,15 @@
     "scope": "Actual R/Shiny browser updates and standalone saved HTML, not R-object-only assertions"
   },
   "performance": {
-    "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
-    "ordinary_1000_median_seconds": 0.09,
-    "ordinary_and_widget_1000_median_seconds": 0.18,
-    "scene_200_median_seconds": 0.01,
-    "scene_update_200_median_seconds": 0.13,
+    "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+    "ordinary_1000_median_seconds": 0.1,
+    "ordinary_and_widget_1000_median_seconds": 0.19,
+    "scene_200_median_seconds": 0.02,
+    "scene_update_200_median_seconds": 0.12,
     "R_proxy_retained_before": 1177776,
     "R_proxy_retained_after": 1177776,
-    "browser_40_changes_gc_heap_before": 11052284,
-    "browser_40_changes_gc_heap_after": 11144688,
+    "browser_40_changes_gc_heap_before": 11051212,
+    "browser_40_changes_gc_heap_after": 11153732,
     "scope": "7 warm R timings, nonretaining fake transport sink; real browser 40 small scene changes and explicit GC. No broad capacity/latency certification."
   },
   "independent_history": {
@@ -85,5 +85,6 @@
     "AutoPlots"
   ],
   "canonical_release_promoted": false,
-  "local_evidence": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-product-completion-1.0-Codex"
+  "local_evidence": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-product-completion-1.0-Codex",
+  "metadata_rule": "Native scene series/dataset overrides conservatively invalidate supplied-source metadata; complete known-scene recovery restores it on the same browser instance."
 }

@@ -2,7 +2,7 @@
 
 `vi_process_scene()` connects supplied Dots process/relationship/node frames directly to Grok's `vi_scene()` renderer. `vi_widget()` accepts ordinary charts or scenes and a stable `elementId`; `vi_tabs()` and `vi_sections()` reuse those widgets. `vi_update_frame()` navigates the supplied structures through the existing R/Shiny bridge, retaining identity, native callbacks, frame metadata and display connection groups.
 
-Runtime source `31b48020433e4b7e282985f7abea3d86d098e804`. See [supported workflows and limits](../PRODUCT_COMPLETION_1_0.md) and [machine-readable results](../PRODUCT_COMPLETION_1_0_RESULTS.json). Registered custom scenes are a scoped implemented route, with self-links, empty nodes, arrows, semantic edge labels and group selection still explicit gaps. Historical catalog counts, examples and independent scores are preserved.
+Runtime source `91ca5df8e6999a8a6b8c462a2fc6dbb708616456`. See [supported workflows and limits](../PRODUCT_COMPLETION_1_0.md) and [machine-readable results](../PRODUCT_COMPLETION_1_0_RESULTS.json). Registered custom scenes are a scoped implemented route, with self-links, empty nodes, arrows, semantic edge labels and group selection still explicit gaps. Historical catalog counts, examples and independent scores are preserved.
 
 # Current public live-update engineering increment
 
