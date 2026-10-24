@@ -103,6 +103,29 @@ vi_board(list(
 Brush, selection, and drill-down are native ECharts options plus `vi_on()`
 handlers. `CONTRACT.md` has the working calls.
 
+## Configuration 0.3.0
+
+`vi_resolve_config()` turns defaults, a theme, reusable fragments, a chart
+family, series overrides, and explicit user options into one native ECharts
+option. Absent paths can be filled. Explicit NULL stays JSON null. `vi_clear()`
+and `clear` remove a path. Same-layer disagreements and unknown schema keys
+are reported or refused. The option is passed to the existing renderer.
+`vi_chart()` and the chart constructors are unchanged.
+
+```r
+resolved <- vi_resolve_config(
+  family = "cartesian",
+  theme = vi_theme("midnight"),
+  series = vi_series_override("Actual", list(itemStyle = list(color = "#b33d53"))),
+  user = list(series = list(list(type = "bar", name = "Actual", data = c(80, 110))))
+)
+vi_render(resolved$option)
+```
+
+The rules and the Codex call are in `inst/CONFIGURATION_0_3_0.md`. Working
+examples are in `inst/examples/configuration-0.3.0.R`. Option keys come from
+the pinned ECharts 6.1.0 schema, not from one R argument per property.
+
 ## License
 
 R source is AGPL-3.0-or-later. The vendored `echarts.min.js` is Apache ECharts
