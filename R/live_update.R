@@ -195,12 +195,13 @@ vi_patch <- function(proxy,option,replace_merge=NULL,metadata=NULL) {
 #' Replace the chart's registered event handlers
 #' @param proxy A vi_proxy.
 #' @param on One vi_on() or list of handlers; list() removes VI renderer handlers. External handlers are preserved.
+#' @param selection Optional coherent supplied-identity selection handler; emitted after selection/restoration.
 #' @param click,mouseover,mouseout,zoom,legend Convenient JavaScript handlers for ordinary events; no nested list is required. Each call replaces the VI event set.
 #' @return Proxy invisibly; vi_state() reports the applied handler count.
 #' @export
-vi_events <- function(proxy,on=list(),click=NULL,mouseover=NULL,mouseout=NULL,zoom=NULL,legend=NULL) {
+vi_events <- function(proxy,on=list(),click=NULL,mouseover=NULL,mouseout=NULL,zoom=NULL,legend=NULL,selection=NULL) {
   controls<-vi_controls(on=on)
-  named<-list(click=click,mouseover=mouseover,mouseout=mouseout,datazoom=zoom,legendselectchanged=legend)
+  named<-list(click=click,mouseover=mouseover,mouseout=mouseout,datazoom=zoom,legendselectchanged=legend,viselectionchanged=selection)
   for(n in names(named))if(!is.null(named[[n]]))controls$on<-c(controls$on,list(vi_on(n,named[[n]])))
   .vi_send(proxy,"events",on=controls$on)
   if(!is.null(proxy$chart)) {

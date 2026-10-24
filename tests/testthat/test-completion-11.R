@@ -50,3 +50,11 @@ test_that("all widgets attach once and injected identity dimensions isolate call
  empty<-vi_process_scene(d[0]);expect_s3_class(empty,"vi_process_scene");expect_null(empty$metadata)
  expect_length(empty$option$series[[1]]$data,0)
 })
+
+test_that("selection callback is named and uses the existing event lifecycle", {
+ s<-new.env();s$ns<-identity;s$input<-list();s$wire<-NULL;s$sendCustomMessage<-function(type,message)s$wire<-message
+ p<-vi_proxy("chart",s,vi_selection(vi_line(data.frame(id="a",x=1,v=2),"x","v"),"id"))
+ vi_events(p,selection="function(p){window.selected=p.selection;}")
+ m<-jsonlite::fromJSON(s$wire,simplifyVector=FALSE)
+ expect_identical(m$x$on[[1]]$event,"viselectionchanged");expect_length(m$evals,1)
+})

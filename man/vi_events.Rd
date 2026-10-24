@@ -11,10 +11,12 @@ vi_events(
   mouseover = NULL,
   mouseout = NULL,
   zoom = NULL,
-  legend = NULL
+  legend = NULL,
+  selection = NULL
 )
 }
 \arguments{
+\item{selection}{Optional coherent supplied-identity selection handler, emitted after selection/restoration.}
 \item{proxy}{A vi_proxy.}
 
 \item{on}{One vi_on() or list of handlers; list() removes VI renderer handlers. External handlers are preserved.}

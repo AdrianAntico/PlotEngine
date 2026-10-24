@@ -209,7 +209,7 @@
         complete=watch(t,s);mutating=true;append(t,x.params);s.metadata=x.metadata_known ? copy(x.metadata) : null;s.metadata_status=x.metadata_known ? 'current' : 'unknown';
       } else if(x.op==='action') {
         object(x.action,'VI_ACTION');if(typeof x.action.type!=='string')throw new Error('VI_ACTION: type required');
-        complete=watch(t,s);mutating=true;if(!root.VISelection||!root.VISelection.action(t.chart,x.action))t.chart.dispatchAction(x.action,x.options);
+        complete=watch(t,s);mutating=true;var identityAction=root.VISelection&&['select','unselect','toggleSelect'].indexOf(x.action.type)>=0;var action=identityAction?Object.assign({},x.action,{escapeConnect:true}):x.action;t.chart.dispatchAction(action,x.options);if(identityAction)root.VISelection.adopt(t.chart);
       } else throw new Error('VI_UPDATE_OPERATION: unsupported command');
       s.revision++;s.status='applied';s.stage='model_applied';s.error=null;
       // Acknowledgement is explicitly model application, not a claim of animation completion.
