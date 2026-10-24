@@ -72,7 +72,8 @@ vi_config_schema()
 
 \item{on_invalid}{\code{refuse} or \code{report}.}
 
-\item{allow_unknown}{Keep keys the schema does not list and report them.}
+\item{allow_unknown}{Keep keys the schema does not list and report them.
+Known fields still use their declared type.}
 
 \item{value}{Replacement node for \code{vi_replace()}.}
 

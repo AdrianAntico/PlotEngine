@@ -187,17 +187,32 @@ PRIMITIVES = {
 
 
 def fresh_spec():
-    return {"kinds": [], "refs": [], "array": False, "any": False, "node": None}
+    return {
+        "kinds": [],
+        "refs": [],
+        "array": False,
+        "any": False,
+        "node": None,
+        "array_kinds": [],
+        "array_refs": [],
+        "nested": False,
+        "nested_kinds": [],
+        "nested_refs": [],
+    }
 
 
-def add_kind(spec, kind):
+def add_kind(spec, kind, array_element=False):
     if kind and kind not in spec["kinds"]:
         spec["kinds"].append(kind)
+    if array_element and kind and kind not in spec["array_kinds"]:
+        spec["array_kinds"].append(kind)
 
 
-def add_ref(spec, ref):
+def add_ref(spec, ref, array_element=False):
     if ref and ref not in spec["refs"]:
         spec["refs"].append(ref)
+    if array_element and ref and ref not in spec["array_refs"]:
+        spec["array_refs"].append(ref)
 
 
 def unwrap_parens(part):
@@ -231,23 +246,52 @@ def classify_type(type_src, anon_nodes, owner):
         part = unwrap_parens(part.strip())
         if not part:
             continue
+        depth = 0
         while part.endswith("[]"):
             spec["array"] = True
+            depth += 1
             part = unwrap_parens(part[:-2].strip())
-        m = re.fullmatch(r"(?:Array|ReadonlyArray)\s*<(.+)>", part, flags=re.S)
-        if m:
+        match = re.fullmatch(r"(?:Array|ReadonlyArray)\s*<(.+)>", part, flags=re.S)
+        if match:
             spec["array"] = True
-            part = m.group(1).strip()
+            depth += 1
+            part = match.group(1).strip()
+            while part.endswith("[]"):
+                depth += 1
+                part = unwrap_parens(part[:-2].strip())
+        # number[][] is an array of arrays. A depth-1 number[] stays a flat
+        # array. Unions the historical parser could not name stay unchecked.
+        if depth >= 2 and part in PRIMITIVES:
+            spec["nested"] = True
+            kind = PRIMITIVES[part]
+            if kind not in spec["nested_kinds"]:
+                spec["nested_kinds"].append(kind)
+            continue
+        if depth >= 2 and re.fullmatch(r"-?\d+(\.\d+)?", part):
+            spec["nested"] = True
+            if "number" not in spec["nested_kinds"]:
+                spec["nested_kinds"].append("number")
+            continue
+        if depth >= 2:
+            ref = base_name(part)
+            if ref and ref not in PRIMITIVES:
+                # ZRColor[][] is not a ZRColor. The element type stays on
+                # nested_refs so a flat color is not a scalar alternative.
+                spec["nested"] = True
+                if ref not in spec["nested_refs"]:
+                    spec["nested_refs"].append(ref)
+                continue
+        array_element = depth == 1
         if part.startswith("{") and part.endswith("}"):
             node_id = unique_node(anon_nodes, owner)
             anon_nodes[node_id] = parse_object_body(part[1:-1], anon_nodes, node_id)
             spec["node"] = node_id
             continue
         if part.startswith("(") and "=>" in part:
-            add_kind(spec, "function")
+            add_kind(spec, "function", array_element)
             continue
         if "keyof " in part:
-            add_kind(spec, "string")
+            add_kind(spec, "string", array_element)
             continue
         if "=>" in part or "[" in part or "&" in part or "<" in part and base_name(part) is None:
             # Indexed access, intersections, and unresolved generics accept the value.
@@ -255,20 +299,20 @@ def classify_type(type_src, anon_nodes, owner):
             continue
         mapped = re.fullmatch(r"['\"](.*)['\"]", part)
         if mapped:
-            add_kind(spec, "string")
+            add_kind(spec, "string", array_element)
             continue
         if part in PRIMITIVES:
-            add_kind(spec, PRIMITIVES[part])
+            add_kind(spec, PRIMITIVES[part], array_element)
             continue
         if re.fullmatch(r"-?\d+(\.\d+)?", part):
-            add_kind(spec, "number")
+            add_kind(spec, "number", array_element)
             continue
         ref = base_name(part)
         if ref and ref in PRIMITIVES:
-            add_kind(spec, PRIMITIVES[ref])
+            add_kind(spec, PRIMITIVES[ref], array_element)
             continue
         if ref:
-            add_ref(spec, ref)
+            add_ref(spec, ref, array_element)
             continue
         unresolved = True
     if unresolved:
@@ -520,6 +564,21 @@ def parse_declarations(text):
                         refs.append(ref)
                 if refs and not spec["kinds"] and spec["node"] is None:
                     node["union"] = refs
+                    # OptionId | OptionId[] has no primitive kinds of its own.
+                    # Keep the array alternative on the alias instead of dropping it.
+                    if spec.get("array"):
+                        node["alias_spec"] = {
+                            "kinds": [],
+                            "refs": [],
+                            "array": True,
+                            "any": False,
+                            "node": None,
+                            "array_kinds": list(spec.get("array_kinds") or []),
+                            "array_refs": list(spec.get("array_refs") or []),
+                            "nested": bool(spec.get("nested")),
+                            "nested_kinds": list(spec.get("nested_kinds") or []),
+                            "nested_refs": list(spec.get("nested_refs") or []),
+                        }
                 else:
                     node["alias_spec"] = spec
             else:
@@ -566,12 +625,35 @@ def resolve(nodes, name, stack):
             parents.append(ref)
         if node["alias_spec"].get("any"):
             open_ = True
+    # number | number[] is one alias. The array alternative belongs to that
+    # alias, not to every property whose own type is a scalar number.
+    alias_spec = node.get("alias_spec") or {}
+    value_array = bool(alias_spec.get("array"))
+    array_kinds = set(alias_spec.get("array_kinds") or [])
+    nested = bool(alias_spec.get("nested"))
+    nested_kinds = set(alias_spec.get("nested_kinds") or [])
+    for ref in alias_spec.get("array_refs") or []:
+        resolved_element = resolve(nodes, ref, stack)
+        if resolved_element is None:
+            continue
+        array_kinds.update(resolved_element.get("primitives") or [])
+    for ref in alias_spec.get("nested_refs") or []:
+        resolved_element = resolve(nodes, ref, stack)
+        if resolved_element is None:
+            continue
+        nested_kinds.update(resolved_element.get("primitives") or [])
+    alias_name = node.get("alias")
     specs_for = {}
     for parent in parents:
         resolved = resolve(nodes, parent, stack)
         if resolved is None:
             open_ = True
             continue
+        if alias_name and parent == alias_name:
+            value_array = value_array or bool(resolved.get("array"))
+            array_kinds.update(resolved.get("array_kinds") or [])
+            nested = nested or bool(resolved.get("nested"))
+            nested_kinds.update(resolved.get("nested_kinds") or [])
         open_ = open_ or resolved.get("open", False)
         prims.update(resolved.get("primitives") or [])
         for key, spec in resolved.get("keys", {}).items():
@@ -587,9 +669,32 @@ def resolve(nodes, name, stack):
     node["keys"] = keys
     node["primitives"] = sorted(prims)
     node["open"] = open_ or node.get("open", False)
+    node["array"] = bool(value_array)
+    node["array_kinds"] = sorted(array_kinds)
+    node["nested"] = bool(nested)
+    node["nested_kinds"] = sorted(k for k in nested_kinds if k and k != "any")
     node["_resolved"] = True
     stack.pop()
     return node
+
+
+def expand_nested_specs(nodes):
+    def expand(spec):
+        refs = list(spec.get("nested_refs") or [])
+        if not refs:
+            return
+        kinds = set(spec.get("nested_kinds") or [])
+        for ref in refs:
+            node = nodes.get(ref)
+            if node is None:
+                continue
+            kinds.update(k for k in (node.get("primitives") or []) if k and k != "any")
+        spec["nested_kinds"] = sorted(kinds)
+
+    for node in nodes.values():
+        expand(node)
+        for spec in (node.get("keys") or {}).values():
+            expand(spec)
 
 
 def component_array(spec):
@@ -619,6 +724,8 @@ def reachable(nodes, roots):
         for spec in node.get("keys", {}).values():
             for ref in spec.get("refs") or []:
                 stack.append(ref)
+            for ref in spec.get("nested_refs") or []:
+                stack.append(ref)
             if spec.get("node"):
                 stack.append(spec["node"])
     return seen
@@ -643,6 +750,7 @@ def main():
     nodes = parse_declarations(text)
     for name in list(nodes):
         resolve(nodes, name, [])
+    expand_nested_specs(nodes)
     for name in ROOTS_CLOSED:
         if name in nodes:
             nodes[name]["open"] = False
@@ -676,8 +784,22 @@ def main():
                 item["node"] = spec["node"]
             if spec.get("component_array"):
                 item["component_array"] = True
+            if spec.get("nested"):
+                item["nested"] = True
+            if spec.get("nested_kinds"):
+                item["nested_kinds"] = spec["nested_kinds"]
+            if spec.get("nested_refs"):
+                item["nested_refs"] = spec["nested_refs"]
             keys[key] = item
         slim_node = {"open": bool(node.get("open")), "keys": keys}
+        if node.get("array"):
+            slim_node["array"] = True
+        if node.get("array_kinds"):
+            slim_node["array_kinds"] = node["array_kinds"]
+        if node.get("nested"):
+            slim_node["nested"] = True
+        if node.get("nested_kinds"):
+            slim_node["nested_kinds"] = node["nested_kinds"]
         if node.get("primitives"):
             slim_node["primitives"] = node["primitives"]
         slim[name] = slim_node
@@ -732,6 +854,58 @@ def main():
         raise SystemExit("series is not a component array")
     if slim["EChartsOption"]["keys"]["color"].get("component_array"):
         raise SystemExit("color must stay a value array")
+    for alias in ("ModelFinderIndexQuery", "ModelFinderIdQuery", "ModelFinderNameQuery"):
+        if alias not in slim or not slim[alias].get("array"):
+            raise SystemExit("%s lost its array alternative" % alias)
+        if "number" not in (slim[alias].get("primitives") or []):
+            raise SystemExit("%s lost number" % alias)
+    series_index = line.get("xAxisIndex")
+    if series_index != {"kinds": ["number"], "refs": [], "array": False, "any": False}:
+        raise SystemExit("series xAxisIndex must stay a scalar number: %s" % series_index)
+    if line.get("yAxisIndex") != series_index:
+        raise SystemExit("series yAxisIndex must stay a scalar number")
+    zoom_index = None
+    for candidate in ("InsideDataZoomOption", "SliderDataZoomOption", "DataZoomOption"):
+        spec = slim.get(candidate, {}).get("keys", {}).get("xAxisIndex")
+        if spec:
+            zoom_index = spec
+            break
+    if zoom_index is None or "ModelFinderIndexQuery" not in (zoom_index.get("refs") or []):
+        raise SystemExit("dataZoom xAxisIndex is not a ModelFinderIndexQuery")
+    if zoom_index.get("array"):
+        raise SystemExit("dataZoom xAxisIndex must keep the array alternative on the alias")
+    if slim["ModelFinderIndexQuery"].get("array_kinds") != ["number"]:
+        raise SystemExit("index queries must restrict arrays to numbers")
+    if slim["ZRLineType"].get("array_kinds") != ["number"]:
+        raise SystemExit("line dash arrays must restrict arrays to numbers")
+    id_elements = slim["ModelFinderIdQuery"].get("array_kinds")
+    if id_elements != ["number", "string"]:
+        raise SystemExit("id queries lost array element kinds: %s" % id_elements)
+    lines_coords = slim.get("LinesCoords") or {}
+    if lines_coords.get("nested_kinds") != ["number"] or not lines_coords.get("nested"):
+        raise SystemExit("LinesCoords must stay number[][]: %s" % lines_coords)
+    if lines_coords.get("array_kinds") or lines_coords.get("primitives"):
+        raise SystemExit("LinesCoords must not accept a flat or scalar number")
+    bounds = slim.get("GeoOption", {}).get("keys", {}).get("boundingCoords")
+    if not bounds or not bounds.get("nested") or bounds.get("nested_kinds") != ["number"] or bounds.get("kinds"):
+        raise SystemExit("boundingCoords must stay number[][]: %s" % bounds)
+    points = slim.get("LabelLayoutOption", {}).get("keys", {}).get("labelLinePoints")
+    if not points or not points.get("nested") or points.get("kinds"):
+        raise SystemExit("labelLinePoints must stay number[][]: %s" % points)
+    piped = slim.get("PipedDataTransformOption") or {}
+    if not piped.get("array") or piped.get("array_kinds") or piped.get("nested") or "type" not in (piped.get("keys") or {}):
+        raise SystemExit("dataset transform pipes must stay an array of option objects")
+    layer = slim.get("EChartsOption", {}).get("keys", {}).get("colorLayer")
+    if (
+        not layer
+        or not layer.get("nested")
+        or layer.get("refs")
+        or layer.get("kinds")
+        or layer.get("nested_refs") != ["ZRColor"]
+        or "string" not in (layer.get("nested_kinds") or [])
+        or "ZRColor" not in slim
+    ):
+        raise SystemExit("colorLayer must stay ZRColor[][] without a scalar color: %s" % layer)
     with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, separators=(",", ":"), sort_keys=True)
         handle.write("\n")

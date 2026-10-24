@@ -710,6 +710,7 @@
 #'   0-based, as in \code{series[0].itemStyle.color}.
 #' @param on_conflict,on_invalid \code{"refuse"} or \code{"report"}.
 #' @param allow_unknown Keep keys the schema does not list and report them.
+#'   Known fields still use their declared type.
 #' @return A \code{vi_resolved_config} list with \code{option} and \code{report}.
 #' @export
 vi_resolve_config <- function(user = list(),

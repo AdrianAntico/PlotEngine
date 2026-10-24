@@ -56,7 +56,10 @@ probe_js <- '(function () {
         xTick: xAxis.axisTick ? xAxis.axisTick.show !== false : null,
         save: !!(opt.toolbox && opt.toolbox[0] && opt.toolbox[0].feature && opt.toolbox[0].feature.saveAsImage),
         decal: !!(aria.decal && (aria.decal.show || (aria.decal.decals && aria.decal.decals.length))),
-        title: (opt.title && opt.title[0] && opt.title[0].text) ? String(opt.title[0].text) : ""
+        title: (opt.title && opt.title[0] && opt.title[0].text) ? String(opt.title[0].text) : "",
+        dataZoom: (opt.dataZoom || []).map(function (z) {
+          return z && z.xAxisIndex != null ? z.xAxisIndex : null;
+        })
       });
     });
     var pre = document.createElement("pre");
@@ -183,6 +186,47 @@ for (page_name in names(pages)) {
     check("reused-save", isTRUE(chart$save), "")
   }
 }
+
+zoom_user <- vi_zoom_options(axes = c(0L, 1L))
+zoom_user$xAxis <- list(
+  list(type = "category", data = c("Q1", "Q2", "Q3", "Q4")),
+  list(type = "category", data = c("Q1", "Q2", "Q3", "Q4"))
+)
+zoom_user$yAxis <- list(type = "value")
+zoom_user$series <- list(
+  list(type = "bar", name = "Actual", data = c(80, 110, 128, 105), xAxisIndex = 0L),
+  list(type = "line", name = "Planned", data = c(90, 100, 120, 115), xAxisIndex = 1L)
+)
+zoom_resolved <- vi_resolve_config(family = "cartesian", user = zoom_user, defaults = FALSE)
+check("zoom-resolved", length(zoom_resolved$report$invalid) == 0, paste(length(zoom_resolved$report$invalid)))
+check(
+  "zoom-shape",
+  identical(zoom_resolved$option$dataZoom[[1]]$xAxisIndex, list(0L, 1L)),
+  paste(unlist(zoom_resolved$option$dataZoom[[1]]$xAxisIndex), collapse = ",")
+)
+save_page("zoom_index", vi_render(zoom_resolved$option, width = "100%", height = "640px", elementId = "zoom"))
+zoom_rendered <- render_page("zoom_index", "1000,720")
+zoom_chart <- if (is.null(zoom_rendered$probe) || !length(zoom_rendered$probe)) NULL else zoom_rendered$probe[[1]]
+check("zoom-probe", !is.null(zoom_chart), paste("status", zoom_rendered$status))
+check("zoom-png", is.finite(zoom_rendered$png_bytes) && zoom_rendered$png_bytes > 5000, paste(zoom_rendered$png_bytes))
+if (!is.null(zoom_chart)) {
+  check("zoom-series", length(zoom_chart$series) == 2L, paste(length(zoom_chart$series)))
+  indexes <- unlist(zoom_chart$dataZoom)
+  check("zoom-indexes", identical(sort(unique(as.integer(indexes))), c(0L, 1L)), paste(indexes, collapse = ","))
+}
+bad_font <- tryCatch(
+  vi_resolve_config(
+    user = list(textStyle = list(fontSize = list(bad = 12))),
+    allow_unknown = TRUE,
+    defaults = FALSE
+  ),
+  error = function(e) e
+)
+check(
+  "numeric-object-refused",
+  inherits(bad_font, "error") && grepl("textStyle.fontSize", bad_font$message, fixed = TRUE),
+  if (inherits(bad_font, "error")) bad_font$message else "resolved"
+)
 
 writeLines(if (length(failures)) failures else "OK", file.path(out_root, "failures.txt"))
 cat(paste0("CONFIG_BROWSER ", if (length(failures)) "FAIL" else "OK", " ", length(failures), "\n"))

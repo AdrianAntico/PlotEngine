@@ -68,12 +68,24 @@ They set presentation only. `pie` clears a cartesian grid inherited from default
 `inst/schema/echarts-option-6.1.0.json` is generated from the ECharts 6.1.0
 TypeScript option declarations by `tools/extract_echarts_option_schema.py`.
 `vi_config_keys()` lists known keys. Unknown root and component keys are invalid
-unless `allow_unknown = TRUE`, which reports them and keeps them. A known series
-`type` is checked against that series. Keys that belong to another series are
-invalid. `Inf`, `-Inf`, and `NaN` are invalid. Data frames, factors, matrices,
-and integer64 are refused. `htmlwidgets::JS()` is accepted where the schema
-allows a callback. The renderer still transmits finite doubles at 17 significant
-digits and is not hooked.
+unless `allow_unknown = TRUE`, which reports them and keeps them. A known
+numeric or other primitive field still rejects an object under either policy.
+A field declared as number or string accepts either. A field declared as a
+primitive or an object accepts that object. Selector fields typed as an ECharts
+model-finder index, id, or name accept the declared scalar and the declared
+array. `list(0L)` and `vi_array(0L)` stay JSON arrays. A scalar `0L` stays a
+JSON scalar. Indexes stay as supplied. A series `xAxisIndex` or `yAxisIndex`
+stays a single number. A `number[][]` value, such as `geo.boundingCoords` or
+lines `coords`, is a list of numeric vectors. A flat numeric vector is not
+that shape. `colorLayer` is `ZRColor[][]`: a list of color rows. A flat color
+vector, one color string, and one gradient are not that shape. A root `color`
+vector and a gradient `backgroundColor` stay valid. An array of option objects,
+such as `dataset.transform`, rejects a numeric vector. A known series `type`
+is checked against that series. Keys that belong to another series are invalid.
+`Inf`, `-Inf`, and `NaN` are invalid, including inside an index array or a
+nested coordinate row. `NA` stays allowed. Data frames, factors, matrices, and integer64 are refused.
+`htmlwidgets::JS()` is accepted where the schema allows a callback. The
+renderer still transmits finite doubles at 17 significant digits and is not hooked.
 
 ## Defaults
 
