@@ -1,0 +1,89 @@
+{
+  "artifact_version": "1.0.0",
+  "status": "PARTIAL_PRODUCT_READY_8_PLUS",
+  "runtime_source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+  "base_source_sha": "16e8c7ff0f88f5b135bc361e868ce2a3255a687f",
+  "grok_scene_source_sha": "37b20ca7b32248914c012a4539c93e038e0dd1cf",
+  "owner_identity_artifact": "OWNER_SOURCE_IDENTITIES.json",
+  "public_api": [
+    "vi_process_scene",
+    "vi_scene",
+    "vi_widget",
+    "vi_tabs",
+    "vi_sections",
+    "vi_proxy",
+    "vi_update",
+    "vi_update_frame",
+    "vi_events",
+    "vi_action",
+    "vi_patch",
+    "vi_state",
+    "vi_readback"
+  ],
+  "contracts": {
+    "payload": "0.1.1",
+    "configuration": "0.3.0",
+    "update": "1.0.0",
+    "supplied_frames": "0.1.0"
+  },
+  "installed": {
+    "expectations_pass": 2018,
+    "failures": 0,
+    "warnings": 0,
+    "skips": 0,
+    "R_CMD_check_errors": 0,
+    "R_CMD_check_warnings": 0,
+    "notes": [
+      "existing LICENSE metadata",
+      "explicit htmlwidgets:::toJSON serializer coupling"
+    ]
+  },
+  "browser": {
+    "engine": "ECharts 6.1.0",
+    "browser": "headless Edge",
+    "live_controls": 20,
+    "scene_composition_controls": 9,
+    "saved_html_controls": 12,
+    "runtime_source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+    "evidence_files": [
+      "BROWSER.json",
+      "SCENE_BROWSER.json",
+      "RETAINED_BROWSER.json"
+    ],
+    "scope": "Actual R/Shiny browser updates and standalone saved HTML, not R-object-only assertions"
+  },
+  "performance": {
+    "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+    "ordinary_1000_median_seconds": 0.09,
+    "ordinary_and_widget_1000_median_seconds": 0.18,
+    "scene_200_median_seconds": 0.01,
+    "scene_update_200_median_seconds": 0.13,
+    "R_proxy_retained_before": 1177776,
+    "R_proxy_retained_after": 1177776,
+    "browser_40_changes_gc_heap_before": 11052284,
+    "browser_40_changes_gc_heap_after": 11144688,
+    "scope": "7 warm R timings, nonretaining fake transport sink; real browser 40 small scene changes and explicit GC. No broad capacity/latency certification."
+  },
+  "independent_history": {
+    "source_sha": "16e8c7ff0f88f5b135bc361e868ce2a3255a687f",
+    "assessor": "Dots",
+    "focused_checks_pass": 34,
+    "scope": "Prior exact-source R/Shiny/Edge evidence only; not transferred to new candidate"
+  },
+  "permanent_requirement": "VI-UPDATE-1.0, Issue #13 remains mandatory; scoped engineering implemented; broader independent/production qualification partial",
+  "remaining_gaps": [
+    "Self-links, empty node scenes, directional arrows, semantic edge labels, and group selection",
+    "No graph layout/inference; consumer supplies positioned nodes",
+    "Selection resets on full model replacement; separate multi-output messages are not atomic",
+    "Dataset append unsupported; native inline scatter/lines scope only",
+    "Initialization renderer/theme changes require remount",
+    "Broader concurrency/timeout, accessibility, platform/production and exact-new-source independent acceptance",
+    "Existing serializer coupling, POSIXct precision and int64 limitations"
+  ],
+  "products_unchanged": [
+    "AnalyticsWorkstation",
+    "AutoPlots"
+  ],
+  "canonical_release_promoted": false,
+  "local_evidence": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-product-completion-1.0-Codex"
+}

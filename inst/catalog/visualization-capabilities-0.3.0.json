@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots\u2192Codex\u2192Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual Dots\u2192Codex\u2192Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -2707,7 +2707,10 @@
       },
       "api": {
         "route": "native_option",
-        "candidate_exports": [],
+        "candidate_exports": [
+          "vi_scene",
+          "vi_process_scene"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
@@ -2736,13 +2739,31 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Supplied positioned process scenes through Grok registered custom series; direct Dots frame adapter and existing live protocol. Not arbitrary custom painter authoring parity.",
+        "evidence": [
+          {
+            "kind": "exact-installed-scene-and-public-live-browser",
+            "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+            "scope": "2018 installed expectations; process frame, scene callbacks and same-instance navigation; tabs/sections and connected native actions; saved scene readback. Builder observation, not broad qualification."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Self-links, empty node scenes, directional arrows, semantic edge labels and group selection remain unsupported.",
+          "No analytical graph layout/inference or whole-family/production qualification."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_product_completion": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804"
       },
       "priority": {
         "band": "P1",
@@ -5863,7 +5884,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots\u2192Codex\u2192Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -7248,13 +7269,19 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate.",
+        "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists.",
         "evidence": [
           {
             "kind": "exact-installed-and-browser",
             "source_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
             "retained_path": "inst/LIVE_UPDATE_1_0_RESULTS.json",
             "scope": "1736expectations;20Shiny+11retained browser controls;0errors/warnings;2disclosedNOTEs"
+          },
+          {
+            "kind": "exact-installed-scene-and-public-live-browser",
+            "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+            "scope": "2018 installed expectations; process frame, scene callbacks and same-instance navigation; tabs/sections and connected native actions; saved scene readback. Builder observation, not broad qualification."
           }
         ],
         "remaining_gaps": [
@@ -7263,7 +7290,8 @@
           "production and large-callback workload performance",
           "internal htmlwidgets serializer coupling and supported-platform coverage"
         ],
-        "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE"
+        "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE",
+        "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804"
       },
       "priority": {
         "band": "P0",
@@ -21075,7 +21103,11 @@
       "vi_readback",
       "vi_state",
       "vi_patch",
-      "vi_live"
+      "vi_live",
+      "vi_process_scene",
+      "vi_scene",
+      "vi_tabs",
+      "vi_sections"
     ],
     "history_before_frontend_integration": [
       {
@@ -21096,6 +21128,12 @@
       "readable_overview": "inst/LIVE_UPDATE_1_0.md",
       "status": "BUILDER_OBSERVED_INDEPENDENT_PENDING",
       "retained_contract": "visualizationintelligence.payload0.1.1; visualizationintelligence.update1.0.0"
+    },
+    "product_completion": {
+      "runtime_source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+      "artifact": "inst/PRODUCT_COMPLETION_1_0.md",
+      "result": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+      "scope": "Selected hybrid API implemented for ordinary charts/layers and supplied scenes. Native option escape remains. No new analytical model."
     }
   }
 }
