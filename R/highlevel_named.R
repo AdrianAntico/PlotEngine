@@ -1,11 +1,12 @@
-# Working named entry points for the leading hybrid candidate. Composable
+# Working named entry points for the selected hybrid API. Composable
 # vi_series/vi_create and the complete native vi_chart path remain available.
 .vi_named_create <- function(data,x,y,type,style,stack,group,y_axis,title,theme,palette,
- x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers) {
+ x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter) {
   .vi_hl_named(series_options,"series_options")
+  if(!is.null(tooltip_formatter))native<-.vi_object_merge(list(tooltip=list(formatter=vi_as_handler(tooltip_formatter))),native)
   config<-vi_config(title=title,theme=theme,palette=palette,font_size=font_size,
-    background=background,foreground=foreground,x_axis=vi_axis(label=x_label,min=x_min,max=x_max),
-    y_axis=vi_axis(label=y_label,min=y_min,max=y_max),legend=vi_legend(legend),zoom=zoom,
+    background=background,foreground=foreground,x_axis=vi_axis(label=x_label,min=x_min,max=x_max,rotate=x_rotate),
+    y_axis=vi_axis(label=y_label,min=y_min,max=y_max),secondary_axis=vi_axis(secondary_label),tooltip=vi_tooltip(digits=tooltip_digits,trigger=if(is.null(tooltip_formatter))"auto" else "item"),legend=vi_legend(legend),zoom=zoom,
     labels=if(inherits(labels,"vi_labels"))labels else vi_labels(show=labels),
     native=native,native_series=.vi_object_merge(style,series_options))
   if(length(layers)) {
@@ -32,12 +33,12 @@
 
 #' Create ordinary plots directly from supplied data and variable names
 #'
-#' Working named entry points for the leading hybrid API candidate. Supply a
+#' Named entry points for the selected hybrid API. Supply a
 #' data.frame/data.table or an existing prepared envelope; no preparation object,
 #' unit declaration, sorting, aggregation or scientific validation is required.
 #' Use vi_create() with vi_series() components for mixed types and multiple axes,
 #' and vi_chart()/vi_render() for complete native ECharts options. API selection
-#' remains open. Rendering uses structural safeguards and the owned serializer.
+#' is selected. Rendering uses structural safeguards and the owned serializer.
 #' @param data Supplied tabular data or prepared envelope; upstream owns validity.
 #' @param x,y Column names; y may contain multiple measures.
 #' @param bar_width Optional nonnegative native bar width in pixels.
@@ -48,6 +49,10 @@
 #' @param symbol_size Nonnegative point size in pixels.
 #' @param symbol Native ECharts symbol name.
 #' @param layers Additional vi_layer()/vi_series() components for mixed charts.
+#' @param secondary_label Optional secondary value-axis title.
+#' @param x_rotate Optional x tick-label rotation.
+#' @param tooltip_digits Optional displayed precision; supplied values remain exact.
+#' @param tooltip_formatter Optional explicit JavaScript formatter.
 #' @param group Optional long-series grouping column.
 #' @param y_axis Optional zero-based axis index per measure.
 #' @param title TRUE for generated title, FALSE/NULL to hide it, or literal text.
@@ -69,28 +74,28 @@
 #' automatically when JavaScript callbacks are present. This is not a live update.
 #' @name vi_named
 #' @export
-vi_bar <- function(data,x,y,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list()) .vi_chart_try({
+vi_bar <- function(data,x,y,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL) .vi_chart_try({
   .vi_parameter_number(bar_width,"bar_width",0)
-  .vi_named_create(data,x,y,"bar",if(is.null(bar_width))list() else list(barWidth=bar_width),stack,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers)
+  .vi_named_create(data,x,y,"bar",if(is.null(bar_width))list() else list(barWidth=bar_width),stack,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter)
 })
 
 #' @rdname vi_named
 #' @export
-vi_line <- function(data,x,y,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list()) .vi_chart_try({
+vi_line <- function(data,x,y,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL) .vi_chart_try({
   .vi_parameter_flag(smooth,"smooth");.vi_parameter_flag(show_symbol,"show_symbol");.vi_parameter_number(line_width,"line_width",0)
-  .vi_named_create(data,x,y,"line",list(smooth=smooth,showSymbol=show_symbol,lineStyle=list(width=line_width)),NULL,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers)
+  .vi_named_create(data,x,y,"line",list(smooth=smooth,showSymbol=show_symbol,lineStyle=list(width=line_width)),NULL,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter)
 })
 
 #' @rdname vi_named
 #' @export
-vi_area <- function(data,x,y,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list()) .vi_chart_try({
+vi_area <- function(data,x,y,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL) .vi_chart_try({
   .vi_parameter_flag(smooth,"smooth");.vi_parameter_flag(show_symbol,"show_symbol");.vi_parameter_number(line_width,"line_width",0);.vi_parameter_number(opacity,"opacity",0,1)
-  .vi_named_create(data,x,y,"area",list(smooth=smooth,showSymbol=show_symbol,lineStyle=list(width=line_width),areaStyle=list(opacity=opacity)),stack,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers)
+  .vi_named_create(data,x,y,"area",list(smooth=smooth,showSymbol=show_symbol,lineStyle=list(width=line_width),areaStyle=list(opacity=opacity)),stack,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter)
 })
 
 #' @rdname vi_named
 #' @export
-vi_scatter <- function(data,x,y,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list()) .vi_chart_try({
+vi_scatter <- function(data,x,y,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL) .vi_chart_try({
   .vi_parameter_number(symbol_size,"symbol_size",0);.vi_parameter_text(symbol,"symbol",FALSE)
-  .vi_named_create(data,x,y,"scatter",list(symbolSize=symbol_size,symbol=symbol),NULL,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers)
+  .vi_named_create(data,x,y,"scatter",list(symbolSize=symbol_size,symbol=symbol),NULL,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter)
 })

@@ -1,42 +1,227 @@
-/* Public external-consumer incremental API. Requires an already rendered VI widget. */
+/* Public VI consumer bridge. Data semantics are upstream; renderer lifecycle is owned separately. */
 (function(root) {
   "use strict";
-  function chart(target) {
-    var el = typeof target === "string" ? document.getElementById(target) : target;
-    if (!el || !el.id || !root.HTMLWidgets) throw new Error("VI_UPDATE_TARGET: rendered widget required");
-    var widget = root.HTMLWidgets.find("#" + root.CSS.escape(el.id));
-    var instance = widget && widget.getChart && widget.getChart();
-    if (!instance || instance.isDisposed()) throw new Error("VI_UPDATE_TARGET: live VI instance required");
-    return instance;
-  }
+  var states = new WeakMap(), queues = Object.create(null), registered = null;
   function object(value, label) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(label + ": object required");
   }
-  root.VisualizationIntelligence = {
-    getChart: chart,
-    update: function(target, option, settings) {
-      object(option, "VI_UPDATE_OPTION");
-      settings = settings || {}; object(settings, "VI_UPDATE_SETTINGS");
-      // Native functions remain functions. No parsing/evaluation or analytical validation.
-      var instance = chart(target);
-      instance.setOption(option, settings);
-      return instance;
-    },
-    append: function(target, params) {
-      object(params, "VI_APPEND");
-      if (!Number.isInteger(params.seriesIndex) || params.seriesIndex < 0 || params.data == null)
-        throw new Error("VI_APPEND: seriesIndex and supported native data required");
-      var instance = chart(target), model = instance.getModel().getSeriesByIndex(params.seriesIndex);
-      // ECharts appendData does not support dataset-backed series.
-      if (!model || model.get('data') == null || ['scatter','lines'].indexOf(model.subType) < 0)
-        throw new Error("VI_APPEND_UNSUPPORTED: use inline scatter/lines data; update dataset with setOption");
-      instance.appendData(params);
-      return instance;
-    },
-    action: function(target, action, options) {
-      object(action, "VI_ACTION");
-      if (typeof action.type !== "string" || !action.type) throw new Error("VI_ACTION: type required");
-      var instance = chart(target); instance.dispatchAction(action, options); return instance;
+  function target(value) {
+    var el = typeof value === "string" ? document.getElementById(value) : value;
+    if (!el || !el.id || !root.HTMLWidgets) throw new Error("VI_UPDATE_TARGET: rendered widget required");
+    var widget = root.HTMLWidgets.find("#" + root.CSS.escape(el.id));
+    var chart = widget && widget.getChart && widget.getChart();
+    if (!chart || chart.isDisposed()) throw new Error("VI_UPDATE_TARGET: live VI instance required");
+    return {el:el, widget:widget, chart:chart};
+  }
+  function copy(value) {
+    if(typeof value==='function')return {vi_function_text:String(value)};
+    if(Array.isArray(value))return value.map(copy);
+    if(value && typeof value==='object') {var out=Object.create(null);Object.keys(value).forEach(function(k){out[k]=copy(value[k]);});return out;}
+    return value;
+  }
+  // JSON.stringify changes -0 to 0. Preserve the supplied IEEE sign in metadata/readback.
+  function stringify(value) {
+    if(typeof value==='number')return Object.is(value,-0) ? '-0.0' : JSON.stringify(value);
+    if(value==null)return 'null';
+    if(Array.isArray(value))return '['+value.map(function(v){return stringify(v===undefined ? null : v);}).join(',')+']';
+    if(typeof value==='object')return '{'+Object.keys(value).filter(function(k){return value[k]!==undefined;}).map(function(k){return JSON.stringify(k)+':'+stringify(value[k]);}).join(',')+'}';
+    return JSON.stringify(value);
+  }
+  function list(value) { return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : []; }
+  function controlsFromDOM(el) {
+    return {renderer:el.getAttribute('data-vi-renderer') || 'canvas',theme:el.getAttribute('data-vi-theme') || '',
+      group:el.getAttribute('data-vi-group') || '',connect:el.getAttribute('data-vi-connect') === 'true',on:[]};
+  }
+  function state(t) {
+    var s = states.get(t.el);
+    if (!s) {
+      s = {revision:0,metadata:null,metadata_status:'unknown',status:'mounted',stage:'model_applied',
+        controls:controlsFromDOM(t.el),tokens:Object.create(null),chart:t.chart,initialized:false,finish:null};
+      states.set(t.el,s);
+    } else if (s.chart !== t.chart) {
+      s.revision++;s.metadata=null;s.metadata_status='unknown';s.chart=t.chart;s.initialized=false;
+      s.controls=controlsFromDOM(t.el);s.status='externally_reinitialized';
     }
+    return s;
+  }
+  function read(t, includeOption) {
+    var s=state(t), out={revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
+      chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
+      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null};
+    if (includeOption) {
+      out.option=copy(t.chart.getOption());
+      out.callback_readback='text descriptors; not executable';
+    }
+    return out;
+  }
+  function emit(t, includeOption) {
+    var out=read(t,includeOption);
+    if(root.Shiny && typeof root.Shiny.setInputValue === 'function') {
+      root.Shiny.setInputValue(t.el.id+'_vi_state',stringify(out),{priority:'event'});
+    }
+    return out;
+  }
+  function stable(option) {
+    var out=Object.assign({},option);
+    ['series','dataset','xAxis','yAxis','dataZoom','legend'].forEach(function(key){
+      if(option[key] == null)return;
+      out[key]=list(option[key]).map(function(v,i){
+        var item=Object.assign({},v);
+        if(item.id == null)item.id='vi:'+key+':'+(key==='series' && item.name != null ? item.name : i);
+        return item;
+      });
+    });
+    return out;
+  }
+  function capture(chart) {
+    var model=chart.getModel(), zoom=[],legend=[];
+    // Read only small state models; getOption() would duplicate the whole dataset.
+    model.eachComponent('dataZoom',function(m){zoom.push({id:m.id,start:m.get('start'),end:m.get('end')});});
+    model.eachComponent('legend',function(m){legend.push({id:m.id,selected:copy(m.get('selected')) || {}});});
+    var axis=model.getComponent('xAxis',0);
+    return {zoom:zoom,legend:legend,xType:axis && axis.get('type')};
+  }
+  function preserve(option, prior) {
+    var policy={zoom:'reset-incompatible',legend:'surviving-names',selection:'reset-on-full-model-update'};
+    var axis=list(option.xAxis)[0];
+    if(axis && axis.type===prior.xType) {
+      list(option.dataZoom).forEach(function(z,i){
+        var old=prior.zoom.find(function(v){return v.id===z.id;}) || prior.zoom[i];
+        if(old){z.start=old.start;z.end=old.end;delete z.startValue;delete z.endValue;policy.zoom='percentage-preserved';}
+      });
+    }
+    var names=list(option.series).map(function(v){return v.name;});
+    list(option.legend).forEach(function(z,i){
+      if(z.selected != null)return; // explicit supplied selection wins
+      var old=prior.legend.find(function(v){return v.id===z.id;}) || prior.legend[i];
+      if(old){z.selected={};Object.keys(old.selected).forEach(function(k){if(names.indexOf(k)>=0)z.selected[k]=old.selected[k];});}
+    });
+    return policy;
+  }
+  function checkHandlers(on) {
+    if(on == null)return;
+    if(!Array.isArray(on))throw new Error('VI_EVENTS: handler array required');
+    on.forEach(function(v){if(!v || typeof v.event!=='string' || !v.event || typeof v.handler!=='function')throw new Error('VI_EVENTS: explicit function handler required');});
+  }
+  function checkEngine(t,s,c) {
+    var now=controlsFromDOM(t.el);
+    if((c.renderer || 'canvas')!==now.renderer || (c.theme || '')!==now.theme)
+      throw new Error('VI_UPDATE_INIT_ONLY: renderer/registered initialization theme change requires explicit remount');
+    var init=JSON.stringify(c.init || {}),old=JSON.stringify(s.controls.init || {});
+    if(init!==old || (!s.initialized && init!=='{}'))throw new Error('VI_UPDATE_INIT_ONLY: initialization settings cannot change live');
+    if(JSON.stringify(c.registerTheme || null)!==JSON.stringify(s.controls.registerTheme || null))
+      throw new Error('VI_UPDATE_INIT_ONLY: registered theme changes require explicit remount');
+    checkHandlers(c.on);
+  }
+  function append(t,params) {
+    object(params,'VI_APPEND');
+    if(!Number.isInteger(params.seriesIndex) || params.seriesIndex<0 || params.data==null)throw new Error('VI_APPEND: seriesIndex and native data required');
+    var model=t.chart.getModel().getSeriesByIndex(params.seriesIndex);
+    if(!model || model.get('data')==null || ['scatter','lines'].indexOf(model.subType)<0)
+      throw new Error('VI_APPEND_UNSUPPORTED: inline scatter/lines only; update dataset with vi_update');
+    t.chart.appendData(params);
+  }
+  function decode(wire) {
+    var envelope=typeof wire==='string' ? JSON.parse(wire) : wire;
+    object(envelope,'VI_UPDATE_PACKET');
+    var x=envelope.x || envelope;
+    if(x.contract!=='visualizationintelligence.update' || x.version!=='1.0.0')throw new Error('VI_UPDATE_CONTRACT: unsupported packet');
+    // Only explicitly marked htmlwidgets JS paths are evaluated, exactly as initial widgets.
+    try{list(envelope.evals).forEach(function(path){root.HTMLWidgets.evaluateStringMember(x,path);});}catch(e){e.vi_packet=x;throw e;}
+    return x;
+  }
+  function watch(t,s) {
+    if(s.finish)t.chart.off('finished',s.finish);
+    var revision=null,done=false;
+    function finished() {
+      done=true;if(revision===null)return;
+      t.chart.off('finished',finished);if(s.finish===finished)s.finish=null;
+      if(s.revision===revision && s.status==='applied'){s.stage='render_finished';emit(t,false);}
+    }
+    s.finish=finished;t.chart.on('finished',finished);
+    return function(rev){revision=rev;if(done)finished();};
+  }
+  function run(x) {
+    var t=target(x.id),s=state(t),mutating=false,known=false,complete=null;
+    s.request={token:x.token || null,sequence:x.request || null};
+    try {
+    if(x.token && Number.isInteger(x.request)) {
+      if((s.tokens[x.token] || 0)>=x.request)throw new Error('VI_UPDATE_STALE: duplicate/out-of-order request');
+      s.tokens[x.token]=x.request;
+    }
+      if(x.op==='readback')return emit(t,true);
+      if(x.op==='chart') {
+        object(x.widget,'VI_UPDATE_WIDGET');object(x.widget.option,'VI_UPDATE_OPTION');
+        var c=Object.assign({},x.widget.controls || {});checkEngine(t,s,c);
+        var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
+        s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
+        c.update='reset';
+        complete=watch(t,s);mutating=true;t.widget.renderValue({option:option,controls:c});
+        if(t.widget.getChart()!==t.chart)throw new Error('VI_UPDATE_IDENTITY: unexpected reinitialization');
+        s.controls=c;s.initialized=true;known=!!x.metadata_known;
+        s.metadata=known ? copy(x.metadata) : null;s.metadata_status=known ? 'current' : 'unknown';
+      } else if(x.op==='events') {
+        checkHandlers(x.on);var ec=Object.assign({},s.controls,{update:'merge',on:x.on || []});
+        checkEngine(t,s,ec);complete=watch(t,s);mutating=true;t.widget.renderValue({option:{},controls:ec});s.controls=ec;
+      } else if(x.op==='patch') {
+        object(x.option,'VI_UPDATE_OPTION');object(x.settings || {},'VI_UPDATE_SETTINGS');
+        complete=watch(t,s);mutating=true;t.chart.setOption(x.option,x.settings || {});
+        if(x.metadata_known){s.metadata=copy(x.metadata);s.metadata_status='current';}
+        else if(['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})) {s.metadata=null;s.metadata_status='unknown';}
+      } else if(x.op==='append') {
+        // Unsupported append refuses before mutation, preserving the last good metadata.
+        var m=t.chart.getModel().getSeriesByIndex(x.params && x.params.seriesIndex);
+        if(!m || m.get('data')==null || ['scatter','lines'].indexOf(m.subType)<0)throw new Error('VI_APPEND_UNSUPPORTED: inline scatter/lines only');
+        complete=watch(t,s);mutating=true;append(t,x.params);s.metadata=x.metadata_known ? copy(x.metadata) : null;s.metadata_status=x.metadata_known ? 'current' : 'unknown';
+      } else if(x.op==='action') {
+        object(x.action,'VI_ACTION');if(typeof x.action.type!=='string')throw new Error('VI_ACTION: type required');
+        complete=watch(t,s);mutating=true;t.chart.dispatchAction(x.action,x.options);
+      } else throw new Error('VI_UPDATE_OPERATION: unsupported command');
+      s.revision++;s.status='applied';s.stage='model_applied';s.error=null;
+      // Acknowledgement is explicitly model application, not a claim of animation completion.
+      var result=emit(t,false);if(complete)complete(s.revision);return result;
+    } catch(e) {
+      s.status=mutating ? 'failed' : 'refused';s.stage='not_applied';s.error=String(e.message || e);
+      if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
+      if(mutating){s.metadata=null;s.metadata_status='uncertain';}
+      emit(t,false);throw e;
+    }
+  }
+  function decodeFailure(e) {
+    if(e.vi_packet){try{var t=target(e.vi_packet.id),s=state(t);s.status='refused';s.stage='not_applied';s.error='VI_UPDATE_CALLBACK: '+e.message;s.request={token:e.vi_packet.token,sequence:e.vi_packet.request};emit(t,false);}catch(ignore){}}
+  }
+  function deliver(wire) {
+    var x;
+    try{x=decode(wire);}catch(e){decodeFailure(e);return;}
+    var id=x.id;if(typeof id!=='string')return;
+    if(!queues[id])queues[id]=[];queues[id].push({x:x,attempts:0});
+    if(queues[id].length===1)drain(id);
+  }
+  function drain(id) {
+    var q=queues[id],job=q && q[0];if(!job)return;
+    try{target(id);}catch(e){
+      if(job.attempts++<200){root.setTimeout(function(){drain(id);},25);return;}
+      if(root.Shiny)root.Shiny.setInputValue(id+'_vi_state',JSON.stringify({status:'refused',stage:'not_applied',error:'VI_UPDATE_TARGET: timeout waiting for live widget',request:{token:job.x.token,sequence:job.x.request}}),{priority:'event'});
+      q.shift();drain(id);return;
+    }
+    try{run(job.x);}catch(e){ /* refusal/failure is returned through the public state input */ }
+    q.shift();drain(id);
+  }
+  function register() {
+    if(root.Shiny && root.Shiny!==registered && typeof root.Shiny.addCustomMessageHandler==='function') {
+      root.Shiny.addCustomMessageHandler('vi-live-1.0',deliver);registered=root.Shiny;
+    }
+  }
+  root.VisualizationIntelligence={
+    attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.error=null;s.stage='model_applied';s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';s.status='mounted';return emit(t,false);},
+    getChart:function(value){return target(value).chart;},
+    state:function(value,includeOption){return read(target(value),includeOption);},
+    apply:function(wire){try{return run(decode(wire));}catch(e){decodeFailure(e);throw e;}},
+    update:function(value,option,settings){var t=target(value);object(option,'VI_UPDATE_OPTION');object(settings || {},'VI_UPDATE_SETTINGS');run({id:t.el.id,op:'patch',option:option,settings:settings || {}});return t.chart;},
+    append:function(value,params){var t=target(value);run({id:t.el.id,op:'append',params:params});return t.chart;},
+    action:function(value,action,options){var t=target(value);object(action,'VI_ACTION');run({id:t.el.id,op:'action',action:action,options:options});return t.chart;}
   };
+  register();
+  if(root.jQuery)root.jQuery(document).on('shiny:connected.viLive',register);
+  document.addEventListener('DOMContentLoaded',register);
 })(window);

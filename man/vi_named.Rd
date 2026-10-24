@@ -35,7 +35,11 @@ vi_bar(
   series_options = list(),
   metadata = list(),
   controls = NULL,
-  layers = list()
+  layers = list(),
+  secondary_label = NULL,
+  x_rotate = NULL,
+  tooltip_digits = NULL,
+  tooltip_formatter = NULL
 )
 
 vi_line(
@@ -66,7 +70,11 @@ vi_line(
   series_options = list(),
   metadata = list(),
   controls = NULL,
-  layers = list()
+  layers = list(),
+  secondary_label = NULL,
+  x_rotate = NULL,
+  tooltip_digits = NULL,
+  tooltip_formatter = NULL
 )
 
 vi_area(
@@ -99,7 +107,11 @@ vi_area(
   series_options = list(),
   metadata = list(),
   controls = NULL,
-  layers = list()
+  layers = list(),
+  secondary_label = NULL,
+  x_rotate = NULL,
+  tooltip_digits = NULL,
+  tooltip_formatter = NULL
 )
 
 vi_scatter(
@@ -129,7 +141,11 @@ vi_scatter(
   series_options = list(),
   metadata = list(),
   controls = NULL,
-  layers = list()
+  layers = list(),
+  secondary_label = NULL,
+  x_rotate = NULL,
+  tooltip_digits = NULL,
+  tooltip_formatter = NULL
 )
 }
 \arguments{
@@ -175,6 +191,14 @@ vi_scatter(
 
 \item{layers}{Additional vi_layer()/vi_series() components for mixed charts.}
 
+\item{secondary_label}{Optional secondary value-axis title.}
+
+\item{x_rotate}{Optional x tick-label rotation.}
+
+\item{tooltip_digits}{Optional displayed precision; supplied values remain exact.}
+
+\item{tooltip_formatter}{Optional explicit JavaScript formatter.}
+
 \item{smooth, show_symbol}{Logical line presentation controls.}
 
 \item{line_width}{Nonnegative line width in pixels.}
@@ -191,10 +215,10 @@ arrays for ordinary tables, preserving the legacy object-row representation
 automatically when JavaScript callbacks are present. This is not a live update.
 }
 \description{
-Working named entry points for the leading hybrid API candidate. Supply a
+Named entry points for the selected hybrid API. Supply a
 data.frame/data.table or an existing prepared envelope; no preparation object,
 unit declaration, sorting, aggregation or scientific validation is required.
 Use vi_create() with vi_series() components for mixed types and multiple axes,
 and vi_chart()/vi_render() for complete native ECharts options. API selection
-remains open. Rendering uses structural safeguards and the owned serializer.
+is selected. Rendering uses structural safeguards and the owned serializer.
 }

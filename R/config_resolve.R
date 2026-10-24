@@ -117,9 +117,9 @@
 .vi_cfg_peer_under <- function(winners, path, layer) {
   exact <- .vi_cfg_winner_at(winners, path)
   if (.vi_cfg_same_peer(exact, layer)) return(exact)
-  keys <- ls(winners)
+  keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(NULL)
-  hits <- keys[.vi_cfg_keys_match(keys, path)]
+  hits <- sort(keys[.vi_cfg_keys_match(keys, path)])
   if (!length(hits)) return(NULL)
   for (key in hits) {
     owner <- winners[[key]]
@@ -130,7 +130,7 @@
 
 .vi_cfg_drop_winners <- function(winners, path) {
   if (!nzchar(path)) return(invisible(NULL))
-  keys <- ls(winners)
+  keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(invisible(NULL))
   drop <- .vi_cfg_keys_match(keys, path)
   if (any(drop)) rm(list = keys[drop], envir = winners)
@@ -138,7 +138,7 @@
 }
 
 .vi_cfg_shift_winners <- function(winners, stem, removed) {
-  keys <- ls(winners)
+  keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(invisible(NULL))
   head <- paste0(stem, "[")
   hits <- list()
@@ -506,7 +506,7 @@
 }
 
 .vi_cfg_user_owns <- function(winners, path) {
-  keys <- ls(winners)
+  keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(FALSE)
   hits <- .vi_cfg_keys_match(keys, path)
   if (!any(hits)) return(FALSE)

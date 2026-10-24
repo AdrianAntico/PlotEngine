@@ -5,7 +5,7 @@ dependencies:
    script:
      - echarts.min.js
  - name: vi-live
-   version: 0.3.0
+   version: 1.0.0
    src: htmlwidgets/lib/vi-live
    script:
      - vi-live.js

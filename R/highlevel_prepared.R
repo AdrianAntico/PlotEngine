@@ -12,8 +12,11 @@
       any(!s$type %in% c("line", "bar", "scatter")))
     stop("Specification needs one supported type per y column.", call. = FALSE)
   .vi_hl_index(s$y_axis, "y_axis")
-  if (length(s$y_axis) != length(s$y) || max(s$y_axis) >= length(s$y) ||
-      !identical(as.integer(sort(unique(s$y_axis))), seq.int(0L, max(s$y_axis))))
+  retained<-s$retained_axis_count
+  if(!is.null(retained)&&(!is.numeric(retained)||length(retained)!=1L||is.na(retained)||retained<1||retained!=floor(retained)||retained>10000))
+    stop("Invalid retained native axis domain.",call.=FALSE)
+  if (length(s$y_axis) != length(s$y) || max(s$y_axis) >= (if(is.null(retained))length(s$y) else retained) ||
+      (is.null(retained)&&!identical(as.integer(sort(unique(s$y_axis))), seq.int(0L, max(s$y_axis)))))
     stop("Specification needs contiguous y_axis indexes, one per y.", call. = FALSE)
   if (!is.character(s$x_type) || length(s$x_type) != 1L || is.na(s$x_type) ||
       !s$x_type %in% c("category", "value", "time"))
@@ -108,13 +111,13 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     if (identical(u$target$table, "data") && u$target$column %in% c(s$x, s$y) && !.vi_composition_covers(d,s,u))
       stop("UNSUPPORTED_UNCERTAINTY: this constructor cannot omit attached target intervals; retain the envelope and use a qualified adapter.", call. = FALSE)
   units <- lapply(s$y, function(y) .vi_plot_unit(d,y))
-  axes <- lapply(seq.int(0L, max(s$y_axis)), function(i) {
+  axes <- lapply(seq.int(0L, if(is.null(s$retained_axis_count))max(s$y_axis) else s$retained_axis_count-1L), function(i) {
     at <- which(s$y_axis == i); us <- units[at]
     known <- Filter(Negate(is.null),us)
     unit <- if(length(known)==length(at)&&length(known)&&length(unique(unlist(known)))==1L)known[[1L]] else NULL
     label <- paste0(paste(s$y[at], collapse=" / "), " (", if (is.null(unit)) "unit unspecified" else unit, ")")
     vi_axis_spec("value", name=label, position=if (i == 0L) "left" else "right",
-      options=if (i > 1L) list(offset=60*(i-1L)) else list())
+      options=c(if(!length(at))list(show=FALSE) else list(),if (i > 1L) list(offset=60*(i-1L)) else list()))
   })
   series <- lapply(seq_along(s$y), function(i) vi_series_spec(s$type[[i]], name=s$y[[i]],
     y_axis=s$y_axis[[i]], encode=list(x=s$x, y=s$y[[i]])))
@@ -155,8 +158,8 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
 vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows")) {
   option <- vi_plot_option(x)
   payload <- .vi_chart_payload(x,option,transport)
-  vi_render(vi_chart(option, x$specification$controls), payload,
-            width=width, height=height)
+  vi_live(vi_render(vi_chart(option, x$specification$controls), payload,
+            width=width, height=height),x$prepared$metadata)
 }
 #' Render a prepared chart when printed
 #' @param x A vi_visualization.
