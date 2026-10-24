@@ -1,0 +1,38 @@
+products<-data.table::data.table(product=factor(c("Cedar","Pine","Maple","Birch"),levels=c("Cedar","Pine","Maple","Birch")),revenue=c(12450,10820,15200,9650))
+weekly<-data.table::data.table(week=as.Date("2026-08-03")+rep(c(0,7,14),each=4),region=rep(c("North","North","South","South"),3),orders=c(32,28,24,31,34,31,30,32,38,36,33,35))
+quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),revenue=c(100000,115000,128000,121000),conversion=c(.18,.22,.24,.21))
+monthly<-data.table::data.table(month=c("July","August","September","October"),actual=c(85000,93000,98000,101000),planned=c(88000,92000,97000,103000))
+source_id<-list(id="illustrative-commercial-planning-fixtures",currentness="illustrative")
+network<-vi_prepare_network(data.table::data.table(id=c("allocation","search","events","qualified"),label=c("Budget","Search","Events","Qualified")),data.table::data.table(source=c("allocation","allocation","search","events"),target=c("search","events","qualified","qualified"),flow=c(600,400,600,400)),metadata=list(source=source_id,units=list(list(ref=vi_ref("flow","links"),unit="USD"))))
+advanced<-list(orient="vertical",nodeAlign="justify",nodeGap=22,levels=list(list(depth=0,itemStyle=list(color="#1763b1"))))
+A<-list(
+ bar=quote(a_plot(products,"product","revenue",units=c(revenue="USD"),source=source_id)),
+ grouped=quote(a_plot(weekly,"week","orders",kind="line",group="region",action="aggregate",method="sum",missing="reject",units=c(orders="count"),source=source_id)),
+ mixed=quote(a_plot(quarters,"quarter",c("revenue","conversion"),types=c("bar","line"),axes=c(0L,1L),units=c(revenue="USD",conversion="ratio"),source=source_id,secondary_label="Conversion (ratio)")),
+ presentation=quote(a_plot(products,"product","revenue",units=c(revenue="USD"),source=source_id,title="Revenue planning review",theme="paper",palette=c("#145b7d","#df8f36"),font_size=15,background="#fffdf6",foreground="#223044",x_label="Product line",y_label="Revenue (USD)",x_rotate=20,grid=FALSE,legend_position="bottom",tooltip_digits=0,labels=TRUE)),
+ styles=quote(a_plot(monthly,"month",c("actual","planned"),kind="line",units=c(actual="USD",planned="USD"),source=source_id,series_colors=c(actual="#145b7d",planned="#b74d35"),series_widths=c(actual=4,planned=2),series_dashes=c(actual="solid",planned="dashed"),series_symbols=c(actual="circle",planned="diamond"))),
+ reuse=quote({defaults<-list(theme="midnight",palette=c("#67b7ff","#fbbf24"),font_size=14,title="Shared planning style");first<-do.call(a_plot,c(list(data=products,x="product",y="revenue",units=c(revenue="USD"),source=source_id),defaults));local<-defaults;local$title<-"Local planning title";second<-do.call(a_plot,c(list(data=monthly,x="month",y="actual",units=c(actual="USD"),source=source_id),local));list(first=first,second=second,reusable=defaults)}),
+ recovery=quote({bad<-tryCatch(a_plot(products,"product","revenue",font_size=-2),error=identity);conflict<-tryCatch(a_plot(products,"product","revenue",action="retain",method="sum"),error=identity);fixed<-a_plot(products,"product","revenue",font_size=14);list(bad=bad,conflict=conflict,fixed=fixed)}),
+ specialized=quote(a_plot(network,"label","flow",kind="sankey",title="Supplied acquisition flows",native_series=advanced))
+)
+B<-list(
+ bar=quote(b_plot(products,"product","revenue",data_settings=trial_data(units=c(revenue="USD"),source=source_id))),
+ grouped=quote(b_plot(weekly,"week","orders",kind="line",data_settings=trial_data(group="region",action="aggregate",method="sum",missing="reject",units=c(orders="count"),source=source_id))),
+ mixed=quote(b_plot(quarters,"quarter",c("revenue","conversion"),types=c("bar","line"),axes=c(0L,1L),data_settings=trial_data(units=c(revenue="USD",conversion="ratio"),source=source_id),config=trial_config(secondary_axis=trial_axis("Conversion (ratio)")))),
+ presentation=quote(b_plot(products,"product","revenue",data_settings=trial_data(units=c(revenue="USD"),source=source_id),config=trial_config(title="Revenue planning review",theme="paper",palette=c("#145b7d","#df8f36"),font_size=15,background="#fffdf6",foreground="#223044",x_axis=trial_axis("Product line",rotate=20,grid=FALSE),y_axis=trial_axis("Revenue (USD)",grid=FALSE),legend=trial_legend("bottom"),tooltip=trial_tooltip(digits=0),labels=TRUE))),
+ styles=quote(b_plot(monthly,"month",c("actual","planned"),kind="line",data_settings=trial_data(units=c(actual="USD",planned="USD"),source=source_id),config=trial_config(series=list(actual=trial_style("#145b7d",width=4),planned=trial_style("#b74d35",width=2,dash="dashed",symbol="diamond"))))),
+ reuse=quote({defaults<-trial_config(theme="midnight",palette=c("#67b7ff","#fbbf24"),font_size=14,title="Shared planning style");first<-b_plot(products,"product","revenue",data_settings=trial_data(units=c(revenue="USD"),source=source_id),config=defaults);second<-b_plot(monthly,"month","actual",data_settings=trial_data(units=c(actual="USD"),source=source_id),config=trial_update(defaults,title="Local planning title"));list(first=first,second=second,reusable=defaults)}),
+ recovery=quote({bad<-tryCatch(b_plot(products,"product","revenue",config=trial_config(font_size=-2)),error=identity);conflict<-tryCatch(b_plot(products,"product","revenue",data_settings=trial_data(action="retain",method="sum")),error=identity);fixed<-b_plot(products,"product","revenue",config=trial_config(font_size=14));list(bad=bad,conflict=conflict,fixed=fixed)}),
+ specialized=quote(b_plot(network,"label","flow",kind="sankey",config=trial_config(title="Supplied acquisition flows",native_series=advanced)))
+)
+C<-list(
+ bar=quote(c_plot(products,"product","revenue",units=c(revenue="USD"),source=source_id)),
+ grouped=quote(c_plot(weekly,"week","orders",kind="line",group="region",action="aggregate",method="sum",missing="reject",units=c(orders="count"),source=source_id)),
+ mixed=quote(c_plot(quarters,"quarter",c("revenue","conversion"),types=c("bar","line"),axes=c(0L,1L),units=c(revenue="USD",conversion="ratio"),source=source_id,config=trial_config(secondary_axis=trial_axis("Conversion (ratio)")))),
+ presentation=quote(c_plot(products,"product","revenue",units=c(revenue="USD"),source=source_id,title="Revenue planning review",theme="paper",palette=c("#145b7d","#df8f36"),labels=TRUE,config=trial_config(font_size=15,background="#fffdf6",foreground="#223044",x_axis=trial_axis("Product line",rotate=20,grid=FALSE),y_axis=trial_axis("Revenue (USD)",grid=FALSE),legend=trial_legend("bottom"),tooltip=trial_tooltip(digits=0)))),
+ styles=quote(c_plot(monthly,"month",c("actual","planned"),kind="line",units=c(actual="USD",planned="USD"),source=source_id,config=trial_config(series=list(actual=trial_style("#145b7d",width=4),planned=trial_style("#b74d35",width=2,dash="dashed",symbol="diamond"))))),
+ reuse=quote({defaults<-trial_config(theme="midnight",palette=c("#67b7ff","#fbbf24"),font_size=14,title="Shared planning style");first<-c_plot(products,"product","revenue",units=c(revenue="USD"),source=source_id,config=defaults);second<-c_plot(monthly,"month","actual",units=c(actual="USD"),source=source_id,config=defaults,title="Local planning title");list(first=first,second=second,reusable=defaults)}),
+ recovery=quote({bad<-tryCatch(c_plot(products,"product","revenue",config=trial_config(font_size=-2)),error=identity);conflict<-tryCatch(c_plot(products,"product","revenue",action="retain",method="sum"),error=identity);fixed<-c_plot(products,"product","revenue",config=trial_config(font_size=14));list(bad=bad,conflict=conflict,fixed=fixed)}),
+ specialized=quote(c_plot(network,"label","flow",kind="sankey",title="Supplied acquisition flows",config=trial_config(native_series=advanced)))
+)
+trials<-list(A=A,B=B,C=C)

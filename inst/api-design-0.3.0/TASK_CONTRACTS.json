@@ -1,0 +1,106 @@
+{
+  "version": "0.3.0-disposable-trials",
+  "base": "56708228bae0d43310344dc62cda74df78a2f642",
+  "designs": [
+    "explicit",
+    "structured",
+    "hybrid"
+  ],
+  "tasks": {
+    "bar": {
+      "values": [
+        12450,
+        10820,
+        15200,
+        9650
+      ],
+      "categories": [
+        "Cedar",
+        "Pine",
+        "Maple",
+        "Birch"
+      ],
+      "type": "bar"
+    },
+    "grouped": {
+      "North": [
+        60,
+        65,
+        74
+      ],
+      "South": [
+        55,
+        62,
+        68
+      ],
+      "method": "sum",
+      "missing": "reject",
+      "type": "line"
+    },
+    "mixed": {
+      "types": [
+        "bar",
+        "line"
+      ],
+      "axes": [
+        0,
+        1
+      ],
+      "revenue": [
+        100000,
+        115000,
+        128000,
+        121000
+      ],
+      "conversion": [
+        0.18,
+        0.22,
+        0.24,
+        0.21
+      ]
+    },
+    "presentation": {
+      "title": "Revenue planning review",
+      "background": "#fffdf6",
+      "font_size": 15,
+      "x_label": "Product line",
+      "x_rotate": 20,
+      "legend": "bottom",
+      "labels": true
+    },
+    "styles": {
+      "actual": {
+        "color": "#145b7d",
+        "width": 4
+      },
+      "planned": {
+        "color": "#b74d35",
+        "width": 2,
+        "dash": "dashed",
+        "symbol": "diamond"
+      }
+    },
+    "reuse": {
+      "first_title": "Shared planning style",
+      "second_title": "Local planning title",
+      "original_config_unchanged": true
+    },
+    "recovery": {
+      "invalid_font": "refused",
+      "retain_plus_method": "refused",
+      "font14": "recovered"
+    },
+    "specialized": {
+      "type": "sankey",
+      "orient": "vertical",
+      "nodeAlign": "justify",
+      "nodeGap": 22,
+      "weights": [
+        600,
+        400,
+        600,
+        400
+      ]
+    }
+  }
+}
