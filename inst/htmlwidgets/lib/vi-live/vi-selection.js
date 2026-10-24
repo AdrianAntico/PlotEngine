@@ -1,7 +1,7 @@
 /* Identity selection shared by scene, ordinary widget and live lifecycle. */
 (function(root){'use strict';
  var states=new WeakMap();
- if(root.echarts&&!root.__viSelectionAction){root.echarts.registerAction({type:'viSelection',event:'viselectionchanged',update:'none'},function(p){return {selection:p.selection};});root.__viSelectionAction=true;}
+ if(root.echarts&&!root.__viSelectionAction){root.echarts.registerAction({type:'viSelection',event:'viselectionchanged',update:'none'},function(p){return {selection:p.selection,escapeConnect:true};});root.__viSelectionAction=true;}
  function items(c){var out=[];c.getModel().getSeries().forEach(function(s){
    if(!s.get('selectedMode'))return;
    var d=s.getData(),dimension=s.get('viKeyDimension');
@@ -24,7 +24,7 @@
  linked.forEach(function(p){items(p).forEach(function(i){if(i.parent){if(!children.has(i.parent))children.set(i.parent,[]);children.get(i.parent).push(i.key);}});});
  var queue=Array.from(expanded);for(var h=0;h<queue.length;h++)(children.get(queue[h])||[]).forEach(function(k){if(!expanded.has(k)){expanded.add(k);queue.push(k);}});
  linked.forEach(function(p){var r=apply(p,roots,expanded);if(p===c)result=r;});return result;}
- root.VISelection={ready:function(c){var fresh=!states.has(c);state(c);if(fresh){var other=peers(c).find(function(p){return p!==c&&states.has(p);});if(other)select(c,Array.from(state(other).roots),true,true);}},read:read,capture:function(c){return Array.from(state(c).roots);},restore:function(c,keys){return apply(c,keys||[]);},select:select,
+ root.VISelection={has:function(c){return items(c).length>0;},ready:function(c){var fresh=!states.has(c);state(c);if(fresh){var other=peers(c).find(function(p){return p!==c&&states.has(p);});if(other)select(c,Array.from(state(other).roots),true,true);}},read:read,capture:function(c){return Array.from(state(c).roots);},restore:function(c,keys){return apply(c,keys||[]);},select:select,
  adopt:function(c){return select(c,Array.from(new Set(items(c).filter(function(i){return i.selected;}).map(function(i){return i.key;}))),true,true);},
  click:function(c,p){var all=items(c),hit=all.find(function(i){return i.series===p.seriesIndex&&i.index===p.dataIndex;});if(!hit)return false;var s=state(c),mode=c.getModel().getSeriesByIndex(p.seriesIndex).get('selectedMode'),on=!s.roots.has(hit.key);Promise.resolve().then(function(){if(!c.isDisposed())select(c,[hit.key],on,mode==='single');});return true;}}
 })(window);
