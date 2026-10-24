@@ -3,6 +3,13 @@ test_that("numeric bar view padding respects explicit native control", {
   before<-serialize(d,NULL)
   bar<-vi_create(d,"x","a")
   first<-function(z)if(is.null(names(z)))z[[1L]] else z
+  time_data<-data.table::data.table(x=as.POSIXct("2026-10-01",tz="UTC")+c(0,60,120),a=c(2,4,6))
+  time_bar<-vi_create(time_data,"x","a")
+  explicit_null<-vi_create(d,"x","a",config=vi_config(native=list(xAxis=list(boundaryGap=NULL))))
+  expect_identical(first(vi_plot_option(bar)$xAxis)$boundaryGap,list(.2,.2))
+  expect_identical(first(vi_plot_option(time_bar)$xAxis)$boundaryGap,list(.2,.2))
+  expect_true("boundaryGap"%in%names(first(vi_plot_option(explicit_null)$xAxis)))
+  expect_null(first(vi_plot_option(explicit_null)$xAxis)$boundaryGap)
   native<-vi_create(d,"x","a",config=vi_config(native=list(xAxis=list(boundaryGap=list(.4,.1)))))
   cleared<-vi_create(d,"x","a",config=vi_config(native=list(xAxis=list(boundaryGap=vi_clear()))))
   line<-vi_create(d,"x","a",type="line")
