@@ -78,15 +78,16 @@ test_that("legacy callbacks retain fields outside visual encode mappings", {
 })
 
 test_that("specialized adapters guard geometry storage and identities without scientific scans", {
+  code<-function(expr,id){e<-tryCatch(force(expr),vi_data_error=identity);expect_s3_class(e,"vi_data_error");expect_identical(e$code,id)}
   p<-vi_data_snapshot(data.frame(unrelated=1),list(shape="histogram"))
   expect_error(vi_distribution(p,"histogram"),class="vi_data_error")
   n<-vi_data_snapshot(data.frame(id=c("a","b")),list(shape="network"),tables=list(links=data.frame(source="a",target="missing")))
-  expect_error(vi_network(n),"DANGLING_ID")
+  code(vi_network(n),"DANGLING_ID")
   n<-vi_data_snapshot(data.frame(id=c("a","a")),list(shape="network"),tables=list(links=data.frame(source="a",target="a")))
-  expect_error(vi_network(n),"INVALID_NODE_ID")
+  code(vi_network(n),"INVALID_NODE_ID")
   m<-list(shape="hierarchy",hierarchy=list(roots="a",additive=TRUE,parent_values="supplied",sibling_order="input"))
   h<-vi_data_snapshot(data.frame(id=c("a","b"),parent=c("b","a"),value=c(2,1)),m)
-  expect_error(vi_treemap(h),"CYCLE")
+  code(vi_treemap(h),"CYCLE")
   h$data$parent<-c(NA_character_,"missing")
-  expect_error(vi_treemap(h),"DANGLING_ID")
+  code(vi_treemap(h),"DANGLING_ID")
 })
