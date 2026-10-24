@@ -164,3 +164,7 @@ export(vi_update_frame)
 
 export(vi_process_scene)
 S3method(print,vi_process_scene)
+
+export(vi_selection)
+export(vi_select)
+export(vi_update_many)

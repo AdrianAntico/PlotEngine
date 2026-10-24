@@ -26,10 +26,12 @@ vi_process_scene(
   layout = NULL,
   route = "orthogonal",
   arrow = TRUE,
-  edge_label = NULL
+  edge_label = NULL,
+  selection = c("multiple", "single", "none")
 )
 }
 \arguments{
+\item{selection}{Multiple, single or disabled identity selection; groups include descendants.}
 \item{data}{A vi_relationship_frames, selected vi_relationship_frame, or
 vi_supplied_frames containing supplied nodes.}
 

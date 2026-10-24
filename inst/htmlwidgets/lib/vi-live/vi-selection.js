@@ -1,0 +1,29 @@
+/* Identity selection shared by scene, ordinary widget and live lifecycle. */
+(function(root){'use strict';
+ var states=new WeakMap();
+ function items(c){var out=[];c.getModel().getSeries().forEach(function(s){
+   if(!s.get('selectedMode'))return;
+   var d=s.getData(),dimension=s.get('viKeyDimension');
+   for(var i=0;i<d.count();i++){var raw=d.getRawDataItem(i),key=raw&&raw.viKey;if(!key&&dimension)key=d.getName(i);
+     if(key)out.push({key:String(key),parent:raw&&raw.viGroup,series:s.seriesIndex,index:i,name:d.getName(i),id:d.getId(i),selected:s.isSelected(i)});
+   }
+ });return out;}
+ function state(c){var s=states.get(c);if(!s){s={roots:new Set(items(c).filter(function(i){return i.selected;}).map(function(i){return i.key;})),active:[]};states.set(c,s);}return s;}
+ function read(c){var s=state(c);return {keys:Array.from(s.roots),active:s.active.slice(),latent:Array.from(s.roots).filter(function(k){return s.active.indexOf(k)<0;})};}
+ function notify(c){var el=c.getDom();el.dispatchEvent(new CustomEvent('vi-selection',{detail:read(c)}));}
+ function apply(c,roots,shared){var s=state(c);s.roots=new Set(roots);var all=items(c),expanded=new Set(shared||roots),children=new Map();
+   all.forEach(function(i){if(i.parent){if(!children.has(i.parent))children.set(i.parent,[]);children.get(i.parent).push(i.key);}});
+   var q=Array.from(expanded);for(var h=0;h<q.length;h++)(children.get(q[h])||[]).forEach(function(k){if(!expanded.has(k)){expanded.add(k);q.push(k);}});
+   var per=new Map();all.forEach(function(i){if(!per.has(i.series))per.set(i.series,{all:[],selected:[]});var v=per.get(i.series);v.all.push(i.index);if(expanded.has(i.key))v.selected.push(i.index);});
+   per.forEach(function(v,index){c.dispatchAction({type:'unselect',seriesIndex:index,dataIndex:v.all,escapeConnect:true},{silent:true});if(v.selected.length)c.dispatchAction({type:'select',seriesIndex:index,dataIndex:v.selected,escapeConnect:true},{silent:true});});
+   s.active=Array.from(new Set(all.filter(function(i){return expanded.has(i.key);}).map(function(i){return i.key;})));notify(c);return read(c);
+ }
+ function peers(c){if(!c.group)return [c];var out=[];document.querySelectorAll('[_echarts_instance_]').forEach(function(el){var p=root.echarts.getInstanceByDom(el);if(p&&!p.isDisposed()&&p.group===c.group)out.push(p);});return out;}
+ function select(c,keys,selected,replace){if(!Array.isArray(keys)||keys.some(function(k){return typeof k!=='string';}))throw new Error('VI_SELECTION: identity key array required');var roots=replace?new Set():new Set(state(c).roots);keys.forEach(function(k){if(selected!==false)roots.add(k);else roots.delete(k);});var result,linked=peers(c),expanded=new Set(roots),children=new Map();
+ linked.forEach(function(p){items(p).forEach(function(i){if(i.parent){if(!children.has(i.parent))children.set(i.parent,[]);children.get(i.parent).push(i.key);}});});
+ var queue=Array.from(expanded);for(var h=0;h<queue.length;h++)(children.get(queue[h])||[]).forEach(function(k){if(!expanded.has(k)){expanded.add(k);queue.push(k);}});
+ linked.forEach(function(p){var r=apply(p,roots,expanded);if(p===c)result=r;});return result;}
+ root.VISelection={ready:function(c){var fresh=!states.has(c);state(c);if(fresh){var other=peers(c).find(function(p){return p!==c&&states.has(p);});if(other)select(c,Array.from(state(other).roots),true,true);}},read:read,capture:function(c){return Array.from(state(c).roots);},restore:function(c,keys){return apply(c,keys||[]);},select:select,
+ action:function(c,a){if(['select','unselect','toggleSelect'].indexOf(a.type)<0)return false;var matches=items(c).filter(function(i){return (a.seriesIndex==null||[].concat(a.seriesIndex).indexOf(i.series)>=0)&&(a.dataIndex==null||[].concat(a.dataIndex).indexOf(i.index)>=0)&&(a.name==null||a.name===i.name);});if(!matches.length)return false;var keys=Array.from(new Set(matches.map(function(i){return i.key;})));if(a.type==='toggleSelect'){keys.forEach(function(k){select(c,[k],!state(c).roots.has(k),false);});}else select(c,keys,a.type==='select',false);return true;},
+ click:function(c,p){var all=items(c),hit=all.find(function(i){return i.series===p.seriesIndex&&i.index===p.dataIndex;});if(!hit)return false;var s=state(c),mode=c.getModel().getSeriesByIndex(p.seriesIndex).get('selectedMode'),on=!s.roots.has(hit.key);Promise.resolve().then(function(){if(!c.isDisposed())select(c,[hit.key],on,mode==='single');});return true;}}
+})(window);

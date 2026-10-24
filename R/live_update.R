@@ -1,3 +1,13 @@
+.vi_chart_message <- function(chart,reset,preserve,transport) {
+  if(inherits(chart,"vi_visualization")) {
+    w<-vi_widget(chart,transport=transport);metadata<-chart$prepared$metadata;known<-TRUE
+  } else {
+    w<-if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
+    if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
+    metadata<-if(inherits(chart,"vi_process_scene"))chart$metadata else NULL;known<-!is.null(metadata)
+  }
+  list(widget=w$x,metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
+}
 # Public consumer transport; renderer/data-owner mechanisms stay unchanged.
 .vi_proxy_check <- function(proxy) {
   if(!inherits(proxy,"vi_proxy")||!is.environment(proxy)||!is.function(proxy$session$sendCustomMessage))
@@ -103,19 +113,17 @@ vi_readback <- function(proxy) .vi_send(proxy,"readback")
 #' @export
 vi_live <- function(widget,metadata=NULL) {
   if(!inherits(widget,"htmlwidget")||!inherits(widget,"visualizationintelligence"))stop("VI_LIVE: requires a VI widget",call.=FALSE)
-  htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.attach(el,x.controls,data);}",data=metadata)
+  hook<-"function(el,x,data){VisualizationIntelligence.attach(el,x.controls,data);}"
+  # Replace our own registration, preserving all caller hooks. Every native,
+  # retained, composed and Shiny widget has exactly one live attachment.
+  if(length(widget$jsHooks$render))widget$jsHooks$render<-Filter(function(h)!identical(h$code,hook),widget$jsHooks$render)
+  htmlwidgets::onRender(widget,hook,data=metadata)
 }
 .vi_update_chart <- function(proxy,chart,reset,preserve,transport) {
   .vi_proxy_check(proxy)
   .vi_parameter_flag(reset,"reset");.vi_parameter_flag(preserve,"preserve")
-  if(inherits(chart,"vi_visualization")) {
-    w<-vi_widget(chart,transport=transport);metadata<-chart$prepared$metadata;known<-TRUE
-  } else {
-    w<-if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
-    if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
-    metadata<-if(inherits(chart,"vi_process_scene"))chart$metadata else NULL;known<-!is.null(metadata)
-  }
-  .vi_send(proxy,"chart",widget=w$x,metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
+  message<-.vi_chart_message(chart,reset,preserve,transport)
+  do.call(.vi_send,c(list(proxy=proxy,op="chart"),message))
   # This is the queued R template, not a claim of browser application.
   proxy$chart<-if(inherits(chart,c("vi_visualization","vi_chart")))chart else NULL
   .vi_record_template(proxy)
@@ -293,4 +301,44 @@ vi_update_frame <- function(proxy,frames,index) {
     return(vi_update(proxy,chart=chart))
   }
   vi_update(proxy,data=vi_frame_data(frames,index))
+}
+
+#' Update coordinated outputs in one preflighted browser batch
+#'
+#' All R charts and browser targets are checked before mutation. Model changes
+#' run in one event-loop turn and acknowledgements carry a common batch id.
+#' An engine failure after mutation is explicitly partial, not rollback atomicity.
+#' @param proxies Nonempty list of vi_proxy values on the same Shiny session.
+#' @param charts Optional complete chart list, one per proxy.
+#' @param frames Optional shared supplied frames, or one frame container per proxy.
+#' @param index One-based frame selection, recycled or one per proxy.
+#' @param preserve Preserve compatible state and supplied selections.
+#' @param reset Explicitly clear interactive state.
+#' @param transport auto, columns or rows.
+#' @return Proxies invisibly; each vi_state includes the common batch status.
+#' @export
+vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRUE,reset=FALSE,transport="auto") {
+  if(!is.list(proxies)||!length(proxies))stop("VI_UPDATE_MANY: nonempty proxy list required",call.=FALSE)
+  lapply(proxies,.vi_proxy_check);.vi_parameter_flag(preserve,"preserve");.vi_parameter_flag(reset,"reset")
+  ids<-vapply(proxies,`[[`,"","id")
+  if(anyDuplicated(ids)||any(!vapply(proxies,function(p)identical(p$session,proxies[[1]]$session),logical(1))))stop("VI_UPDATE_MANY: unique outputs on one session required",call.=FALSE)
+  if(!is.null(charts)&&!is.null(frames))stop("VI_UPDATE_MANY: choose charts or frames",call.=FALSE)
+  if(!is.null(frames)) {
+    containers<-if(inherits(frames,c("vi_relationship_frames","vi_supplied_frames")))rep(list(frames),length(proxies)) else frames
+    if(length(containers)!=length(proxies)||!length(index)||!length(index)%in%c(1L,length(proxies)))stop("VI_UPDATE_MANY: one frame container/index per output required",call.=FALSE)
+    index<-rep(index,length.out=length(proxies))
+    charts<-lapply(seq_along(proxies),function(i){p<-proxies[[i]]
+      if(inherits(p$chart,"vi_process_scene")){c<-.vi_process_scene_build(containers[[i]],index[i],p$chart$scene);c$controls$on<-p$chart$controls$on;c}
+      else {c<-p$chart;if(!inherits(c,"vi_visualization"))stop("VI_UPDATE_MANY: retained frame template required",call.=FALSE);c$prepared<-.vi_chart_snapshot(vi_frame_data(containers[[i]],index[i]));c}
+    })
+  }
+  if(is.null(charts))charts<-lapply(proxies,`[[`,"chart")
+  if(!is.list(charts)||length(charts)!=length(proxies)||any(vapply(charts,is.null,logical(1))))stop("VI_UPDATE_MANY: one chart per output required",call.=FALSE)
+  batch<-basename(tempfile("vi-batch-"))
+  messages<-lapply(seq_along(proxies),function(i)c(list(id=proxies[[i]]$id,token=proxies[[i]]$token,request=proxies[[i]]$sequence+1L,op="chart"),.vi_chart_message(charts[[i]],reset,preserve,transport)))
+  # Serialization and chart construction complete before any send or template change.
+  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",id=ids[1],op="batch",batch_id=batch,updates=messages))
+  proxies[[1]]$session$sendCustomMessage("vi-live-1.0",wire)
+  for(i in seq_along(proxies)){p<-proxies[[i]];p$sequence<-p$sequence+1L;p$chart<-charts[[i]];.vi_record_template(p)}
+  invisible(proxies)
 }

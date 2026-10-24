@@ -55,8 +55,8 @@ test_that("a supplied scene clips edges, pads groups, and keeps ids", {
   expect_equal(scene_numbers(group$data[[1]]$value, 4L), c(20, 10, 38, 14))
   expect_identical(group$data[[1]]$value[[5]], "Lane")
   expect_identical(group$data[[1]]$id, "lane")
-  expect_identical(group$data[[1]]$name, "Lane")
-  expect_true(group$silent)
+  expect_identical(group$data[[1]]$viLabel, "Lane")
+  expect_false(isTRUE(group$silent))
   expect_identical(group$z, 1)
 
   node <- scene_series(scene, "vi-scene-nodes")
@@ -157,7 +157,7 @@ test_that("vertical edges, data frames, and a second scene keep supplied identit
     list(id = "B", x = 4, y = 1, group = "implicit")
   ))
   expect_equal(scene_numbers(scene_series(implicit, "vi-scene-groups")$data[[1]]$value, 4L), c(2.5, 1, 27, 18))
-  expect_identical(scene_series(implicit, "vi-scene-groups")$data[[1]]$name, "implicit")
+  expect_identical(scene_series(implicit, "vi-scene-groups")$data[[1]]$viLabel, "implicit")
 
   boxed <- vi_scene(
     list(list(id = "A", x = 1, y = 1)),
@@ -176,17 +176,13 @@ test_that("scene input refuses broken geometry and the contract names the scene"
     vi_scene(one, edges = list(list(id = "e", source = "A", target = "missing"))),
     "node ids"
   )
-  expect_error(
-    vi_scene(one, edges = list(list(id = "e", source = "A", target = "A"))),
-    "two different"
-  )
+  loop <- vi_scene(one, edges = list(list(id = "e", source = "A", target = "A")))
+  expect_identical(scene_series(loop,"vi-scene-edges")$data[[1]]$value[[6]],3)
   expect_error(vi_scene(one, style = list(glow = "1")), "glow")
-  expect_error(vi_scene(list()), "at least one")
+  expect_length(scene_series(vi_scene(list()),"vi-scene-nodes")$data,0)
   expect_error(vi_scene(one, transition = "yes"), "transition")
-  expect_error(
-    vi_scene(one, groups = list(list(id = "orphan"))),
-    "no nodes and no box"
-  )
+  inactive <- vi_scene(one, groups = list(list(id = "orphan")))
+  expect_false(any(vapply(inactive$option$series,function(s)s$id=="vi-scene-groups",logical(1))))
   expect_error(
     vi_scene(one, groups = list(list(id = "box", x = 1, y = 1, width = 4))),
     "box needs"
@@ -235,7 +231,7 @@ test_that("layered placement, nested groups, and orthogonal routes keep identiti
   edge <- scene_series(chain, "vi-scene-edges")$data[[1]]
   expect_equal(edge$value, c(8, 0, 24, 0, 1.5))
   expect_null(scene_series(chain, "vi-scene-edges")$dimensions)
-  expect_identical(scene_series(chain, "vi-scene-nodes")$selectedMode, "single")
+  expect_identical(scene_series(chain, "vi-scene-nodes")$selectedMode, "multiple")
   expect_identical(scene_series(chain, "vi-scene-nodes")$emphasis$itemStyle$borderColor, "#b45309")
   expect_s3_class(chain$option$tooltip$formatter, "JS_EVAL")
   expect_identical(chain$option$animationDurationUpdate, 0)
@@ -286,7 +282,7 @@ test_that("layered placement, nested groups, and orthogonal routes keep identiti
   diag <- scene_series(orthogonal, "vi-scene-edges")$data[[1]]
   expect_equal(scene_numbers(diag$value, 6L), c(0, 5, 30, 35, 1.5, 2))
   expect_identical(diag$value[[7]], "feeds")
-  expect_identical(diag$name, "feeds")
+  expect_identical(diag$viLabel, "feeds")
   expect_identical(diag$id, "diag")
   expect_true(scene_series(orthogonal, "vi-scene-edges")$itemPayload$arrow)
 

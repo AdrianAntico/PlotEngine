@@ -16,7 +16,7 @@ test_that("supplied process structures render directly with persistent identitie
  expect_s3_class(c,"vi_chart");expect_s3_class(c,"vi_process_scene")
  expect_identical(serialize(f,NULL),before)
  expect_identical(vapply(scene_series(c,"vi-scene-nodes")$data,`[[`,"","id"),c("node:0","node:1"))
- expect_identical(scene_series(c,"vi-scene-nodes")$data[[1]]$name,"A")
+ expect_identical(scene_series(c,"vi-scene-nodes")$data[[1]]$viLabel,"A")
  expect_length(scene_series(c,"vi-scene-groups")$data,2)
  expect_identical(c$metadata$process$groups$id,c("root","child","inactive"))
  expect_identical(c$metadata$process$node_type,vi_ref("role","nodes"))

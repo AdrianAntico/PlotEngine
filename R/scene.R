@@ -56,8 +56,8 @@
       base[[nm]] <- isTRUE(value)
     } else if (identical(nm, "route")) {
       if (!is.character(value) || length(value) != 1L || is.na(value) ||
-          !(value %in% c("straight", "orthogonal"))) {
-        stop("`style$route` must be \"straight\" or \"orthogonal\".", call. = FALSE)
+          !(value %in% c("straight", "orthogonal", "feedback"))) {
+        stop("`style$route` must be straight, orthogonal or feedback.", call. = FALSE)
       }
       base[[nm]] <- value
     } else if (!is.character(value) || length(value) != 1L || is.na(value) || !nzchar(value)) {
@@ -208,7 +208,7 @@
     list(
       name = "vi.scene.edge",
       render = htmlwidgets::JS(
-        "function(params, api) { var x1 = api.value(0), y1 = api.value(1), x2 = api.value(2), y2 = api.value(3); var a = api.coord([x1, y1]); var b = api.coord([x2, y2]); var payload = params.itemPayload || {}; var style = api.style(); var stroke = style.stroke || style.fill || payload.color || '#64748b'; var lineWidth = api.value(4); if (!(lineWidth > 0)) lineWidth = payload.width || 1.5; if (style.lineWidth && style.lineWidth > lineWidth) lineWidth = style.lineWidth; var route = api.value(5); if (!(route > 0)) route = 0; var points; if (route === 1) { points = [a, api.coord([(x1 + x2) / 2, y1]), api.coord([(x1 + x2) / 2, y2]), b]; } else if (route === 2) { points = [a, api.coord([x1, (y1 + y2) / 2]), api.coord([x2, (y1 + y2) / 2]), b]; } else { points = [a, b]; } var last = points[points.length - 1]; var prev = points[points.length - 2]; var dx = last[0] - prev[0], dy = last[1] - prev[1]; var len = Math.sqrt(dx * dx + dy * dy) || 1; var ux = dx / len, uy = dy / len; var showArrow = payload.arrow !== false; var size = showArrow ? Math.min(9, len * 0.55) : 0; var tip = last; var lineEnd = [last[0] - ux * size, last[1] - uy * size]; points = points.slice(); points[points.length - 1] = lineEnd; var children = [{type:'polyline', transition:['shape'], shape:{points:points}, style:{stroke:stroke, lineWidth:lineWidth, fill:null}, emphasis:{style:{stroke:'#b45309', lineWidth:Math.max(lineWidth, 2)}}, select:{style:{stroke:'#9a3412', lineWidth:Math.max(lineWidth, 2.5)}}}]; if (showArrow) { var px = -uy * size * 0.42, py = ux * size * 0.42; children.push({type:'polygon', transition:['shape'], shape:{points:[tip, [lineEnd[0] + px, lineEnd[1] + py], [lineEnd[0] - px, lineEnd[1] - py]]}, style:{fill:stroke, stroke:stroke}, emphasis:{style:{fill:'#b45309', stroke:'#b45309'}}, select:{style:{fill:'#9a3412', stroke:'#9a3412'}}}); } var raw = api.ordinalRawValue(6); if (typeof raw === 'string' && raw) { var mid = points[Math.floor((points.length - 1) / 2)]; children.push({type:'text', x:mid[0], y:mid[1], transition:['x','y'], style:{text:raw, fill:payload.label || '#1e3a5f', font:payload.font || '12px sans-serif', backgroundColor:payload.background || '#f7f8fa', padding:[2,4], borderRadius:3}}); } return {type:'group', children:children}; }"
+        "function(params, api) { var x1 = api.value(0), y1 = api.value(1), x2 = api.value(2), y2 = api.value(3); var a = api.coord([x1, y1]); var b = api.coord([x2, y2]); var payload = params.itemPayload || {}; var style = api.style(); var stroke = style.stroke || style.fill || payload.color || '#64748b'; var lineWidth = api.value(4); if (!(lineWidth > 0)) lineWidth = payload.width || 1.5; if (style.lineWidth && style.lineWidth > lineWidth) lineWidth = style.lineWidth; var route = api.value(5); if (!(route > 0)) route = 0; var points; if(route >= 3) { points=[a,api.coord([api.value(7),api.value(8)]),api.coord([api.value(9),api.value(10)]),b]; } else if (route === 1) { points = [a, api.coord([(x1 + x2) / 2, y1]), api.coord([(x1 + x2) / 2, y2]), b]; } else if (route === 2) { points = [a, api.coord([x1, (y1 + y2) / 2]), api.coord([x2, (y1 + y2) / 2]), b]; } else { points = [a, b]; } var last = points[points.length - 1]; var prev = points[points.length - 2]; var dx = last[0] - prev[0], dy = last[1] - prev[1]; var len = Math.sqrt(dx * dx + dy * dy) || 1; var ux = dx / len, uy = dy / len; var showArrow = payload.arrow !== false; var size = showArrow ? Math.min(9, len * 0.55) : 0; var tip = last; var lineEnd = [last[0] - ux * size, last[1] - uy * size]; points = points.slice(); points[points.length - 1] = lineEnd; var children = [{type:route>=3?'bezierCurve':'polyline', transition:['shape'], shape:route>=3?{x1:a[0],y1:a[1],x2:lineEnd[0],y2:lineEnd[1],cpx1:points[1][0],cpy1:points[1][1],cpx2:points[2][0],cpy2:points[2][1]}:{points:points}, style:{stroke:stroke, lineWidth:lineWidth, fill:null}, emphasis:{style:{stroke:'#b45309', lineWidth:Math.max(lineWidth, 2)}}, select:{style:{stroke:'#9a3412', lineWidth:Math.max(lineWidth, 2.5)}}}]; if (showArrow) { var px = -uy * size * 0.42, py = ux * size * 0.42; children.push({type:'polygon', transition:['shape'], shape:{points:[tip, [lineEnd[0] + px, lineEnd[1] + py], [lineEnd[0] - px, lineEnd[1] - py]]}, style:{fill:stroke, stroke:stroke}, emphasis:{style:{fill:'#b45309', stroke:'#b45309'}}, select:{style:{fill:'#9a3412', stroke:'#9a3412'}}}); } var raw = api.ordinalRawValue(6); if (typeof raw === 'string' && raw) { var mid = route>=3 ? [(a[0]+3*points[1][0]+3*points[2][0]+last[0])/8,(a[1]+3*points[1][1]+3*points[2][1]+last[1])/8] : points[Math.floor((points.length - 1) / 2)]; children.push({type:'text', x:mid[0], y:mid[1], transition:['x','y'], style:{text:raw, fill:payload.label || '#1e3a5f', font:payload.font || '12px sans-serif', backgroundColor:payload.background || '#f7f8fa', padding:[2,4], borderRadius:3}}); } return {type:'group', children:children}; }"
       )
     ),
     list(
@@ -242,8 +242,8 @@
     return(NULL)
   }
   if (!is.character(route) || length(route) != 1L || is.na(route) ||
-      !(route %in% c("straight", "orthogonal"))) {
-    stop(sprintf("`%s` must be \"straight\" or \"orthogonal\".", label), call. = FALSE)
+      !(route %in% c("straight", "orthogonal", "feedback"))) {
+    stop(sprintf("`%s` must be straight, orthogonal or feedback.", label), call. = FALSE)
   }
   route
 }
@@ -454,7 +454,7 @@
       top <- max(top, child[[2]] + child[[4]] / 2)
     }
     if (!is.finite(left)) {
-      stop(sprintf("`groups` id \"%s\" has no nodes and no box.", id), call. = FALSE)
+      next
     }
     pad <- group$pad
     left <- left - pad
@@ -464,13 +464,17 @@
     boxes[[id]] <- c((left + right) / 2, (bottom + top) / 2, right - left, top - bottom)
   }
   emit <- names(group_meta)[order(depths, names(group_meta))]
+  emit <- emit[emit %in% names(boxes)]
   group_data <- vector("list", length(emit))
   for (i in seq_along(emit)) {
     group <- group_meta[[emit[[i]]]]
     value <- boxes[[group$id]]
     group_data[[i]] <- list(
       id = group$id,
-      name = group$label,
+      viKey=paste0("group:",group$id),
+      viLabel=group$label,
+      viGroup=if(is.null(group$parent))NULL else paste0("group:",group$parent),
+      name = paste0("group:",group$id),
       value = .vi_scene_labeled(value, group$label),
       itemStyle = list(color = group$fill, borderColor = group$stroke)
     )
@@ -486,12 +490,14 @@
     list(name = "y2", type = "float"),
     list(name = "width", type = "float"),
     list(name = "route", type = "float"),
-    list(name = "label", type = "ordinal")
+    list(name = "label", type = "ordinal"),
+    list(name="cpx1",type="float"),list(name="cpy1",type="float"),
+    list(name="cpx2",type="float"),list(name="cpy2",type="float")
   )
 }
 
 .vi_scene_interactive <- function(series) {
-  series$selectedMode <- "single"
+  series$selectedMode <- "multiple"
   series$emphasis <- list(itemStyle = list(borderColor = "#b45309", borderWidth = 2))
   series$select <- list(itemStyle = list(borderColor = "#9a3412", borderWidth = 2.5))
   series
@@ -536,6 +542,7 @@
 #'   to pad the geometry.
 #' @param style Named presentation overrides. Unknown names are refused.
 #' @param title Optional chart title.
+#' @param selection Multiple, single or disabled identity selection.
 #' @param transition When \code{TRUE}, the chart updates with
 #'   \code{update = "reset"} and \code{universalTransition}. When
 #'   \code{FALSE}, the same reset runs with animation off.
@@ -546,7 +553,8 @@
 #' @export
 vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
                      x_range = NULL, y_range = NULL, style = NULL, title = NULL,
-                     transition = TRUE, layout = NULL) {
+                     transition = TRUE, layout = NULL,selection=c("multiple","single","none")) {
+  selection<-match.arg(selection)
   if (!is.logical(transition) || length(transition) != 1L || is.na(transition)) {
     stop("`transition` must be TRUE or FALSE.", call. = FALSE)
   }
@@ -558,9 +566,6 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
   x_range <- .vi_scene_range(x_range, "x_range")
   y_range <- .vi_scene_range(y_range, "y_range")
   node_rows <- .vi_scene_rows(nodes, "nodes")
-  if (!length(node_rows)) {
-    stop("`nodes` must contain at least one node.", call. = FALSE)
-  }
   edge_rows <- .vi_scene_rows(edges, "edges")
   group_rows <- .vi_scene_rows(groups, "groups")
   note_rows <- .vi_scene_rows(annotations, "annotations")
@@ -679,9 +684,6 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     edge_id <- .vi_scene_text(row, "id", sprintf("edges[[%d]]$id", i), TRUE)
     source <- .vi_scene_text(row, "source", sprintf("edges[[%d]]$source", i), TRUE)
     target <- .vi_scene_text(row, "target", sprintf("edges[[%d]]$target", i), TRUE)
-    if (identical(source, target)) {
-      stop(sprintf("`edges[[%d]]` must join two different nodes.", i), call. = FALSE)
-    }
     color <- .vi_scene_text(row, "color", sprintf("edges[[%d]]$color", i), FALSE)
     width <- .vi_scene_number(row, "width", sprintf("edges[[%d]]$width", i), FALSE, style$edge_width)
     if (width < 0) {
@@ -721,7 +723,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     for (id in names(group_meta)) {
       group_meta[[id]]$box <- NULL
     }
-    prepared <- .vi_scene_place(prepared, edge_plan, group_meta, style)
+    if(length(prepared))prepared <- .vi_scene_place(prepared, edge_plan, group_meta, style)
   }
   for (i in seq_along(prepared)) {
     node <- prepared[[i]]
@@ -744,7 +746,9 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     plan <- edge_plan[[i]]
     from <- node_by_id[[plan$source]]
     to <- node_by_id[[plan$target]]
-    ports <- .vi_scene_ports(from, to, plan$route)
+    loop<-identical(plan$source,plan$target)
+    feedback<-identical(plan$route,"feedback")||(identical(plan$route,"orthogonal")&&from$x>to$x)
+    ports <- if(loop)list(start=c(from$x+from$width/2,from$y),end=c(from$x,from$y+from$height/2),code=3) else if(feedback)list(start=c(from$x,from$y+from$height/2),end=c(to$x,to$y+to$height/2),code=4) else .vi_scene_ports(from, to, plan$route)
     numbers <- c(ports$start[[1]], ports$start[[2]], ports$end[[1]], ports$end[[2]], plan$width)
     if (ports$code != 0 || !is.null(plan$label)) {
       edge_extended <- TRUE
@@ -752,9 +756,16 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     } else {
       value <- numbers
     }
+    if(ports$code>=3) {
+      gap<-max(from$height,to$height)*2
+      cp<-if(loop)c(from$x+from$width/2+gap,from$y,from$x,from$y+from$height/2+gap) else c(ports$start[1],max(from$y,to$y)+gap,ports$end[1],max(from$y,to$y)+gap)
+      value<-c(value,as.list(unname(cp)))
+    }
     item <- list(
       id = plan$id,
-      name = if (is.null(plan$label)) plan$id else plan$label,
+      viKey=paste0("relationship:",plan$id),
+      viLabel=if(is.null(plan$label))plan$id else plan$label,
+      name = paste0("relationship:",plan$id),
       source = plan$source,
       target = plan$target,
       value = value,
@@ -811,6 +822,11 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
       xs <- c(xs, vapply(note_data, function(note) note$value[[1]], numeric(1)))
       ys <- c(ys, vapply(note_data, function(note) note$value[[2]], numeric(1)))
     }
+    for(edge in edge_data)if(length(edge$value)>=11L) {
+      xs<-c(xs,unlist(edge$value[c(8L,10L)]));ys<-c(ys,unlist(edge$value[c(9L,11L)]))
+    }
+    if(!length(xs))xs<-c(0,1)
+    if(!length(ys))ys<-c(0,1)
     floor_pad <- max(style$node_width, style$node_height, 1)
     if (is.null(x_range)) {
       x_range <- .vi_scene_limits(min(xs), max(xs), floor_pad)
@@ -831,7 +847,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     .vi_scene_interactive(.vi_scene_series(
       "vi-scene-nodes", "Nodes", "vi.scene.node", node_payload,
       lapply(prepared, function(node) {
-        list(id = node$id, name = node$name, value = node$value, itemStyle = node$itemStyle)
+        list(id = node$id, viKey=paste0("node:",node$id),viLabel=node$name,viGroup=if(is.null(node$group))NULL else paste0("group:",node$group),name = paste0("node:",node$id), value = node$value, itemStyle = node$itemStyle)
       }),
       3, transition, FALSE, .vi_scene_box_dimensions()
     ))
@@ -852,7 +868,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     ))), series)
   }
   if (length(group_data)) {
-    series <- c(list(.vi_scene_series(
+    series <- c(list(.vi_scene_interactive(.vi_scene_series(
       "vi-scene-groups", "Groups", "vi.scene.group",
       list(
         fill = style$group_fill,
@@ -861,8 +877,8 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
         font = "600 12px \"Segoe UI\", sans-serif",
         labelPosition = if (identical(layout_mode, "layered")) "insideTop" else "top"
       ),
-      group_data, 1, transition, TRUE, .vi_scene_box_dimensions()
-    )), series)
+      group_data, 1, transition, FALSE, .vi_scene_box_dimensions()
+    ))), series)
   }
   if (length(note_data)) {
     series <- c(series, list(.vi_scene_series(
@@ -875,6 +891,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
       )
     )))
   }
+  for(i in seq_along(series))if(!is.null(series[[i]]$selectedMode))series[[i]]$selectedMode<-if(selection=="none")FALSE else selection
   option <- list(
     backgroundColor = style$background,
     animation = isTRUE(transition),

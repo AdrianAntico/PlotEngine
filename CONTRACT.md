@@ -639,3 +639,14 @@ vi_sections(list(
   Detail = vi_render(option)
 ), columns = 2L, link = "report")
 ```
+
+
+## Product Completion1.1 selection and synchronization addendum
+
+This extends the existing scene and update interfaces; payload0.1.1 and update1.0.0 remain. Scenes accept self-relationships, curved feedback and zero nodes. Empty input retains a live chart with finite display bounds; inactive groups are not assigned invented geometry. Groups are selectable and expand to supplied descendant groups/nodes. `selection` is multiple, single or none.
+
+Identity selection supersedes earlier name-linked behavior for scenes. Scene items use stable engine names/viKey values; their readable display label is viLabel and the ordinal label dimension. Native JavaScript callbacks retain the engine context: params.name is the engine identity, params.data.viLabel is the supplied scene label. Labels, typed key values and scientific numerical observations remain unchanged. `vi_selection(chart,keys,kind,mode)` opts ordinary ungrouped primary-table Cartesian charts into the same typed identity mechanism, with one appended string dimension and unchanged column transport/scientific columns. Arbitrary transformed/grouped or native datasets need explicit mapping and are refused by this convenience interface.
+
+`vi_select` addresses supplied single/composite node/relationship/group keys. Linked charts match typed keys regardless of labels, row order or container-local entity indexes. Selected group descendants are derived from supplied membership, never from spatial proximity. A missing selected key remains latent across frames/empty scenes and is selected on return. Explicit replace/clear/reset removes that intent across the linked group. Selection state is returned through vi_state; no historical frame data is cached.
+
+`vi_update_many` constructs/serializes all charts before sending, preflights every browser target/engine configuration, then applies models in one event-loop turn. A common applying/applied/refused/partial batch status is inspectable. Browser acknowledgements are deferred until the batch ends; readback does not erase the last receipt. An arbitrary ECharts renderer or callback failure can occur after earlier outputs changed: the receipt names partial application, and known complete charts provide public recovery. No rollback transaction or atomic external side effect is claimed. Separate Shiny observers should wait for matching completed batch ids.

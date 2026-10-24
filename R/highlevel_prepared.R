@@ -158,10 +158,12 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
 #' @export
 vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows"),elementId=NULL) {
   if(inherits(x,"vi_chart"))return(vi_render(x,width=width,height=height,elementId=elementId))
-  option <- vi_plot_option(x)
+  option <- .vi_selection_option(vi_plot_option(x),x)
   payload <- .vi_chart_payload(x,option,transport)
-  vi_live(vi_render(vi_chart(option, x$specification$controls), payload,
-            width=width, height=height,elementId=elementId),x$prepared$metadata)
+  selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
+  widget<-vi_render(vi_chart(option, x$specification$controls), payload,width=width,height=height,elementId=elementId)
+  widget$x$option<-.vi_selection_dataset(widget$x$option,selection)
+  vi_live(widget,x$prepared$metadata)
 }
 #' Render a prepared chart when printed
 #' @param x A vi_visualization.

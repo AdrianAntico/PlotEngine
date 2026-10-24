@@ -8,4 +8,5 @@ dependencies:
    version: 1.0.0
    src: htmlwidgets/lib/vi-live
    script:
+     - vi-selection.js
      - vi-live.js

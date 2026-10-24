@@ -14,10 +14,12 @@ vi_scene(
   style = NULL,
   title = NULL,
   transition = TRUE,
-  layout = NULL
+  layout = NULL,
+  selection = c("multiple", "single", "none")
 )
 }
 \arguments{
+\item{selection}{Multiple, single or disabled identity selection; groups include descendants.}
 \item{nodes}{A data frame or a list of records with \code{id}. \code{x}
 and \code{y} are required when \code{layout} is \code{"supplied"}.
 Optional fields are \code{label}, \code{width}, \code{height},
@@ -25,7 +27,7 @@ Optional fields are \code{label}, \code{width}, \code{height},
 
 \item{edges}{A data frame or list of records with \code{id}, \code{source},
 and \code{target}, or \code{NULL}. Optional \code{color}, \code{width},
-\code{route} (\code{"straight"} or \code{"orthogonal"}), and
+\code{route} (\code{"straight"}, \code{"feedback"} or \code{"orthogonal"}), and
 \code{label}.}
 
 \item{groups}{A data frame or list of records with \code{id}, or

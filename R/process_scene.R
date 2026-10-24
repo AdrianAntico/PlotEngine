@@ -13,6 +13,7 @@
 #' @param layout NULL for automatic supplied/layered selection, or supplied/layered.
 #' @param route straight or orthogonal connectors.
 #' @param arrow Draw target arrowheads.
+#' @param selection Multiple, single or disabled identity selection.
 #' @param edge_label Optional link label column; defaults to the process relationship_type ref.
 #' @param label Optional node label column; defaults to the process node_label ref.
 #' @param width,height Optional node size columns in supplied coordinate units.
@@ -29,12 +30,14 @@
 vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,height=NULL,
  title=NULL,node_fill=NULL,edge_color=NULL,label_color=NULL,background=NULL,
  x_range=NULL,y_range=NULL,transition=TRUE,annotations=NULL,native=list(),controls=NULL,
- layout=NULL,route="orthogonal",arrow=TRUE,edge_label=NULL) {
+ layout=NULL,route="orthogonal",arrow=TRUE,edge_label=NULL,selection=c("multiple","single","none")) {
+  selection<-match.arg(selection)
   args<-as.list(environment());args$data<-NULL;args$index<-NULL
   .vi_process_scene_build(data,index,args)
 }
 
 .vi_process_scene_build <- function(data,index,args) {
+  empty_input<-is.data.frame(data)&&!nrow(data)
   selected_owned<-inherits(data,c("vi_relationship_frames","vi_supplied_frames"))
   if(inherits(data,"vi_relationship_frames"))data<-vi_relationship_frame(data,index)
   if(inherits(data,"vi_supplied_frames"))data<-vi_frame_data(data,index)
@@ -42,15 +45,16 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     n<-data$nodes;links<-data$links;p<-data$process;mapping<-data$mapping
   } else if(inherits(data,"vi_prepared_data")&&!is.null(data$metadata$frame$entity_index)) {
     n<-data;links<-NULL;p<-NULL;mapping<-NULL
+  } else if(empty_input) {n<-list(data=data.table::as.data.table(data),metadata=list());links<-NULL;p<-NULL;mapping<-NULL
   } else stop("VI_PROCESS_SCENE: supply relationship frames, a selected relationship frame, or supplied node frames",call.=FALSE)
   column<-function(name,optional=FALSE) {
+    if(empty_input&&(!length(name)||!name%in%names(n$data)))return(NULL)
     if(is.null(name)&&optional)return(NULL)
     if(!is.character(name)||length(name)!=1L||is.na(name)||!name%in%names(n$data))
       stop("VI_PROCESS_SCENE: mapped node column is missing",call.=FALSE)
     n$data[[name]]
   }
-  if(!nrow(n$data))stop("VI_PROCESS_SCENE: nodes must contain at least one node",call.=FALSE)
-  ids<-paste0("node:",n$metadata$frame$entity_index)
+  ids<-if(length(n$metadata$frame$entity_index))paste0("node:",n$metadata$frame$entity_index) else character()
   label<-args$label
   if(is.null(label)&&!is.null(p$node_label))label<-p$node_label$column
   if(is.null(label)&&length(n$metadata$frame$keys)==1L)label<-n$metadata$frame$keys[[1L]]$column
@@ -98,7 +102,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
   style<-args[c("node_fill","edge_color","label_color","background","route","arrow")]
   style<-Filter(Negate(is.null),style);if(!length(style))style<-NULL
   chart<-vi_scene(nodes,edges,groups,args$annotations,args$x_range,args$y_range,
-    style,args$title,args$transition,layout=args$layout)
+    style,args$title,args$transition,layout=args$layout,selection=if(is.null(args$selection))"multiple" else args$selection)
   if(length(args$native))chart$option<-vi_resolve_config(user=args$native,defaults=chart$option,allow_unknown=TRUE)$option
   if(!is.null(args$controls)) {
     ct<-vi_as_controls(args$controls)
@@ -116,7 +120,22 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     relationship_type=if(is.null(links))NULL else semantic(p$relationship_type,links$data),
     state_kind=semantic(n$metadata$frame$state_kind,n$data))
   if(!selected_owned)chart$metadata<-data.table::copy(chart$metadata)
-  if(any(c("series","dataset")%in%names(args$native)))chart$metadata<-NULL
+  if(empty_input||any(c("series","dataset")%in%names(args$native)))chart$metadata<-NULL
+  node_keys<-.vi_entity_keys(n$data,vapply(n$metadata$frame$keys,`[[`,"","column"),"node")
+  link_keys<-if(is.null(links)||!nrow(links$data))character() else .vi_entity_keys(links$data,vapply(links$metadata$frame$keys,`[[`,"","column"),"relationship")
+  group_keys<-if(is.null(p$groups))character() else .vi_entity_keys(p$groups,p$group_id$column,"group")
+  if(!any(c("series","dataset")%in%names(args$native)))for(i in seq_along(chart$option$series)) {
+    se<-chart$option$series[[i]]
+    for(j in seq_along(se$data)) {
+      item<-se$data[[j]]
+      if(identical(se$id,"vi-scene-nodes")) {item$viKey<-node_keys[j];if(!is.null(p$node_group_index)&&!is.na(p$node_group_index[j]))item$viGroup<-group_keys[p$node_group_index[j]+1L]}
+      if(identical(se$id,"vi-scene-edges"))item$viKey<-link_keys[j]
+      if(identical(se$id,"vi-scene-groups")) {g<-as.integer(sub("group:","",item$id,fixed=TRUE))+1L;item$viKey<-group_keys[g];if(!is.na(p$parent_index[g]))item$viGroup<-group_keys[p$parent_index[g]+1L]}
+      item$name<-item$viKey
+      se$data[[j]]<-item
+    }
+    chart$option$series[[i]]<-se
+  }
   chart$scene<-args
   class(chart)<-c("vi_process_scene",class(chart));chart
 }
