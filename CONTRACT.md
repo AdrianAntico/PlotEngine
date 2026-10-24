@@ -14,7 +14,7 @@ Normative source: `inst/CONTRACT.md` in the installed package
 
 Rendering owns:
 
-- `R/contract.R`, `R/payload.R`, `R/widget.R`, `R/shiny.R`, `R/board.R`
+- `R/contract.R`, `R/payload.R`, `R/widget.R`, `R/shiny.R`, `R/board.R`, `R/scene.R`, `R/composition.R`
 - `inst/htmlwidgets/**`
 - `inst/CONTRACT.md`
 - the Rd pages for the functions below
@@ -56,6 +56,19 @@ vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
 vi_panel(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L, height = "400px")
 vi_board(panels, columns = NULL, link = NULL, min_column = "280px", gap = "16px")
 vi_board_html(x)
+vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL)
+vi_tabs_html(x)
+vi_sections(
+  sections, titles = NULL, columns = NULL, height = "400px",
+  collapsible = TRUE, open = TRUE, link = NULL, gap = "16px",
+  section_gap = "16px"
+)
+vi_sections_html(x)
+vi_scene(
+  nodes, edges = NULL, groups = NULL, annotations = NULL,
+  x_range = NULL, y_range = NULL, style = NULL, title = NULL,
+  transition = TRUE
+)
 visualizationintelligenceOutput(outputId, width = "100%", height = "400px")
 renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
 ```
@@ -492,4 +505,60 @@ vi_board(list(
   vi_panel(vi_render(other), row = 1, col = 2, height = "250px"),
   vi_panel(vi_render(other), row = 2, col = 2, height = "250px")
 ), link = "board-link")
+```
+
+## Tabs, sections, and a supplied scene
+
+`vi_tabs()` and `vi_sections()` place the same charts a board places. A tab
+strip shows one chart and keeps the others in the page. Inactive panels use
+the HTML `hidden` attribute. Choosing a tab reveals that panel, reads its
+layout, and dispatches `window` `resize`, so each chart uses its client
+size. A collapsible section is a `details` element. Opening or closing it
+reads the layout and dispatches the same resize. `collapsible = FALSE`
+renders a `section` and an `h2`. Each section is one `vi_board()`, so the
+720px container query still stacks that section. `link` follows the board:
+the copy receives `group` and `connect = TRUE`, and the caller's chart stays
+as supplied. These objects use `visualizationintelligence.tabs` and
+`visualizationintelligence.sections`, version `0.3.0`. The chart contract
+stays `0.1.1`. `vi_layout()` stays the prepared-chart layout.
+
+`vi_scene()` accepts supplied nodes, relationships, groups, and annotations
+and returns a `vi_chart` of version `0.1.1`. `x` and `y` are centers in the
+supplied coordinate system. `width` and `height` use that system. An edge is
+the straight segment between the rectangle boundaries of its source and
+target. A group box is the padded bounds of its member nodes, or the center
+and size supplied on that group. The chart registers painters
+`vi.scene.node`, `vi.scene.edge`, `vi.scene.group`, and `vi.scene.note`.
+Each series `renderItem` is that name. Visible text for a node, group, or
+annotation is an ordinal dimension on that item's `value`. The painter
+reads it with `api.ordinalRawValue`. `update` is `"reset"`.
+`transition = TRUE` sets series `universalTransition` and `animation`.
+`transition = FALSE` leaves animation off. Series ids and data ids are the
+supplied ids. A later scene that omits an id omits that entity. The function
+keeps the supplied positions. It does not place nodes with a graph
+algorithm, parse source text, or invent a missing entity. It does not load
+D3 or `echarts-gl`, and it does not set `progressive` or `large`.
+
+```r
+vi_scene(
+  nodes = data.frame(
+    id = c("ingest", "score"),
+    x = c(10, 40),
+    y = c(20, 20),
+    group = c("pipeline", "pipeline")
+  ),
+  edges = data.frame(id = "ingest-score", source = "ingest", target = "score"),
+  groups = data.frame(id = "pipeline", label = "Pipeline"),
+  title = "Scoring pipeline"
+)
+
+vi_tabs(
+  list(Intake = vi_render(option), Report = vi_render(other)),
+  link = "report"
+)
+
+vi_sections(list(
+  Flow = list(vi_render(option), vi_render(other)),
+  Detail = vi_render(option)
+), columns = 2L, link = "report")
 ```

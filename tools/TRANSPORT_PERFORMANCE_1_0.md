@@ -192,3 +192,52 @@ Measured on 2026-10-24 in the same headless Edge session, canvas, `animation: fa
 Reset does not shorten the 100,000-row call. It keeps the chart instance, which is what a caller-supplied `universalTransition` needs. The higher heap after reset is the previous model still attached to that instance when the sample was taken.
 
 A two-series chart then received one series. Ordinary merge left series ids `keep` and `drop`. `replaceMerge: ["series"]` left `keep` and `data.count()` 1. A following `notMerge: true` reset also left `keep` and one point. The renderer does not invent the missing series. D3 and echarts-gl were not loaded.
+
+## Named custom series
+
+Measured on 2026-10-24 in headless Edge, canvas, `animation: false`, pinned ECharts 6.1.0. `gc()` ran before each timed `setOption`. Paint time is the following `refreshImmediately`. `getOption()` stayed outside the timer.
+
+`echarts.registerCustomSeries(name, renderItem)` stores a function. When `series.renderItem` is that string, ECharts calls the function. `params.itemPayload` is the series field `itemPayload`. The widget calls `registerCustomSeries` for every `controls.registerSeries` function before merge, reset, and init. A value that is not a function is skipped. Painter source is not evaluated.
+
+A process scene registered `viProcess` and `viFlow`. The first frame supplied nodes `ingest` and `score` and the edge `ingest-score`. `itemPayload` arrived as `{lane: 8}` on the nodes and `{width: 2}` on the edge. The ingest anchor converted to `[180, 116]`. A `notMerge: true` reset on that chart supplied nodes `score` and `review` and the edge `review-score`. `ingest` was absent. The score anchor converted to `[450, 218]`. The chart id was unchanged. Resizing from 800 by 400 to 400 by 400 moved that anchor from `[450, 218]` to `[225, 218]`, and the node painter ran for both remaining nodes. `getOption().series[0].renderItem` stayed the string `viProcess`.
+
+A series whose `renderItem` was the text of a function threw `r is not a function` while painting. That text did not run.
+
+The second pass used one painter function, once by registered name and once inline. At 2,000 rectangles every glyph was painted. The pinned build's default `progressiveThreshold` is 3,000 and `progressive` is 400, so at 8,000 rectangles the first paint drew 400 and `data.count()` stayed 8,000.
+
+| n | Form | setOption ms | Paint ms | Reset setOption ms | Reset paint ms | Dispose setOption ms | Drawn | Same chart id |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2,000 | registered name | 51 | 3 | 48 | 2 | 52 | 2,000 | yes |
+| 2,000 | inline function | 51 | 3 | 46 | 2 | 49 | 2,000 | yes |
+| 8,000 | registered name | 21 | 1 | 20 | <1 | 21 | 400 | yes |
+| 8,000 | inline function | 21 | 1 | 20 | <1 | 21 | 400 | yes |
+
+Heap around the 2,000-row registered reset was 6,400,029 bytes before init, 10,293,141 bytes before the reset, and 21,273,993 bytes after it. The registered name and the inline function take the same time. Reset keeps the chart id.
+
+A caller-supplied `progressive: 0` painted every rectangle. The renderer leaves `progressive` to the chart author.
+
+| n | setOption ms | Paint ms | Drawn | Heap before | Heap after |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,000 | 51 | 3 | 2,000 | 6,511,617 | 22,036,345 |
+| 8,000 | 182 | 10 | 8,000 | 6,881,241 | 41,437,901 |
+
+This scene uses the pinned canvas renderer. D3 and echarts-gl were not loaded. Supplied node and edge geometry, entity ids, and `itemPayload` are painted by the registered custom series. A 3D bundle remains a later pin.
+
+## Supplied scene and composition
+
+Measured on 2026-10-24 in headless Edge, canvas, pinned ECharts 6.1.0. `gc()` ran before each timed `setOption`. The timed scenes set `animation` false. A following `refreshImmediately` is reported separately. `getOption()` stayed outside the timer. One warmup scene of 200 nodes ran before the two recorded passes. The table is the second pass.
+
+`vi_scene()` registers `vi.scene.node`, `vi.scene.edge`, `vi.scene.group`, and `vi.scene.note`. Positions, sizes, and ids are the caller's. An edge is clipped to the source and target rectangles. A group box is the padded member bounds or a supplied box. `update` is `"reset"`. `transition = TRUE` sets series `universalTransition` and `animation`. Visible text is an ordinal value dimension read with `api.ordinalRawValue`. This ECharts build does not put the data item name on custom-series `params`.
+
+The witness scene supplied `ingest` at `(20, 30)` with fill `#c3107a`, `score` at `(60, 30)`, the edge `ingest-score`, group `pipeline`, and the note `Supplied`. On an 800 by 500 chart the score center converted to `[475.2, 262]`. A `notMerge: true` reset on that chart supplied `score` at `(70, 36)` and `review`, and omitted `ingest`. The score center converted to `[550.4, 219.2]`. The chart id was unchanged. Resizing to 400 by 500 moved that center to `[270.4, 219.2]`. That is the same data coordinate on the narrower plot: grid margins are 24 and the title uses the top 48. The five painters ran again. `getOption()` kept `renderItem` as the string `vi.scene.node`. The display list contained fills `#c3107a`, `#1f4e79`, `#f8fafc`, `#1e3a5f`, and `#334155`, and the texts `Ingest`, `Score`, `Pipeline`, and `Supplied`.
+
+The timed scenes are grids of supplied nodes and the edges between consecutive ids. 200 nodes and 199 edges are 399 data items. 800 nodes and 799 edges are 1,599. Every `renderItem` ran. The display list is larger because each node also draws its label. `refreshImmediately` drew nothing further. `setOption` had already painted. The renderer does not set `progressive`.
+
+| n | setOption ms | Refresh ms | Drawn in setOption | Display list | Data count | Reset setOption ms | Reset refresh ms | Dispose setOption ms | Same chart id |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 200 | 22.6 | 0.8 | 399 | 599 | 399 | 17.0 | 0.6 | 18.6 | yes |
+| 800 | 62.6 | 2.4 | 1,599 | 2,399 | 1,599 | 54.6 | 2.0 | 50.9 | yes |
+
+Heap for the 200-node reset was 6,882,071 bytes before init, 7,539,825 bytes before the reset, and 10,816,243 bytes after it. For 800 nodes those heaps were 7,018,553, 10,749,325, and 20,623,959. Reset keeps the chart id. The higher heap after reset is the previous model still attached.
+
+`vi_tabs()` showed one bar chart and kept the other in the page with the HTML `hidden` attribute. Both charts received group `shared`. Before the click the visible chart was 734 pixels wide and the hidden chart's client width was 0. After the click the revealed chart was 734 pixels wide. D3 and echarts-gl were not loaded.
