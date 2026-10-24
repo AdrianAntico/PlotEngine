@@ -146,8 +146,9 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   .vi_present_option(option,s,d)
 })
 #' Render a retained prepared chart through the owned renderer
-#' @param x A vi_visualization.
+#' @param x A vi_visualization or vi_chart (including a process scene).
 #' @param width,height Optional widget dimensions.
+#' @param elementId Optional stable DOM id for live consumers or compositions.
 #' @param transport auto uses efficient named column arrays for ordinary tables.
 #'   To preserve existing callbacks expecting object rows, auto uses the legacy
 #'   row representation when JavaScript callbacks are present. Explicit columns
@@ -155,11 +156,12 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
 #' @return A native htmlwidget. Keep x for its full scientific metadata; the
 #'   exported widget/HTML alone is not the retained scientific result.
 #' @export
-vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows")) {
+vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows"),elementId=NULL) {
+  if(inherits(x,"vi_chart"))return(vi_render(x,width=width,height=height,elementId=elementId))
   option <- vi_plot_option(x)
   payload <- .vi_chart_payload(x,option,transport)
   vi_live(vi_render(vi_chart(option, x$specification$controls), payload,
-            width=width, height=height),x$prepared$metadata)
+            width=width, height=height,elementId=elementId),x$prepared$metadata)
 }
 #' Render a prepared chart when printed
 #' @param x A vi_visualization.

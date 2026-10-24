@@ -17,7 +17,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
     session<-shiny::getDefaultReactiveDomain()
   }
   if(is.null(session)||!is.function(session$sendCustomMessage))stop("VI_PROXY: a Shiny session is required",call.=FALSE)
-  if(!is.null(chart)&&!inherits(chart,"vi_visualization"))stop("VI_PROXY: chart must be a retained VI chart",call.=FALSE)
+  if(!is.null(chart)&&!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_PROXY: chart must be a retained VI chart",call.=FALSE)
   out<-new.env(parent=emptyenv());out$id<-if(is.function(session$ns))session$ns(output_id) else output_id
   out$session<-session;out$chart<-chart;out$sequence<-0L;out$input_id<-paste0(output_id,"_vi_state")
   out$applied_chart<-chart;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
@@ -113,11 +113,11 @@ vi_live <- function(widget,metadata=NULL) {
   } else {
     w<-if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
     if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
-    metadata<-NULL;known<-FALSE
+    metadata<-if(inherits(chart,"vi_process_scene"))chart$metadata else NULL;known<-!is.null(metadata)
   }
   .vi_send(proxy,"chart",widget=w$x,metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
   # This is the queued R template, not a claim of browser application.
-  proxy$chart<-if(inherits(chart,"vi_visualization"))chart else NULL
+  proxy$chart<-if(inherits(chart,c("vi_visualization","vi_chart")))chart else NULL
   .vi_record_template(proxy)
 }
 #' Update an existing chart through the public Shiny bridge
@@ -149,16 +149,24 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
   .vi_proxy_check(proxy);provided<-names(match.call())
   if(is.null(chart))chart<-proxy$chart
   if(is.null(chart))stop("VI_UPDATE: supply chart or a proxy chart template",call.=FALSE)
-  if(!is.null(data)) {
+  if(!is.null(data)&&inherits(chart,"vi_process_scene")) {
+    old<-chart$controls$on
+    chart<-.vi_process_scene_build(data,1L,chart$scene);chart$controls$on<-old
+    if("metadata"%in%provided){.vi_hl_named(metadata,"metadata");chart$metadata<-data.table::copy(metadata)}
+  } else if(!is.null(data)) {
     if(!inherits(chart,"vi_visualization"))stop("VI_UPDATE: direct data requires a retained chart template",call.=FALSE)
     chart$prepared<-.vi_chart_snapshot(data,if(is.null(metadata))list() else metadata)
+  } else if("metadata"%in%provided&&inherits(chart,"vi_process_scene")) {
+    .vi_hl_named(metadata,"metadata");chart$metadata<-data.table::copy(metadata)
   } else if("metadata"%in%provided) {
     if(!inherits(chart,"vi_visualization"))stop("VI_UPDATE: metadata replacement requires a retained chart",call.=FALSE)
     chart$prepared$metadata<-data.table::copy(if(is.null(metadata))list() else metadata)
     .vi_chart_structure(chart$prepared)
   }
   fields<-intersect(provided,c("title","theme","palette","labels","legend","zoom","x_label","y_label","secondary_label","tooltip_digits","tooltip_formatter","x_rotate","x_min","x_max","y_min","y_max","font_size","background","foreground"))
-  if(length(fields)) {
+  if(length(fields)&&inherits(chart,"vi_chart")) {
+    chart<-.vi_native_customize(chart,mget(fields,envir=environment(),inherits=FALSE),fields)
+  } else if(length(fields)) {
     chart$specification$configuration<-.vi_customize_config(chart,mget(fields,envir=environment(),inherits=FALSE),fields)
     chart$specification$presentation<-NULL
   }
@@ -188,8 +196,12 @@ vi_events <- function(proxy,on=list(),click=NULL,mouseover=NULL,mouseout=NULL,zo
   for(n in names(named))if(!is.null(named[[n]]))controls$on<-c(controls$on,list(vi_on(n,named[[n]])))
   .vi_send(proxy,"events",on=controls$on)
   if(!is.null(proxy$chart)) {
-    old<-vi_as_controls(proxy$chart$specification$controls);old$on<-controls$on
-    proxy$chart$specification$controls<-old
+    if(inherits(proxy$chart,"vi_chart")) {
+      old<-vi_as_controls(proxy$chart$controls);old$on<-controls$on;proxy$chart$controls<-old
+    } else {
+      old<-vi_as_controls(proxy$chart$specification$controls);old$on<-controls$on
+      proxy$chart$specification$controls<-old
+    }
   }
   .vi_record_template(proxy)
 }
@@ -268,8 +280,17 @@ vi_remove_series <- function(proxy,series) {
 }
 #' Display a supplied frame in the existing chart
 #' @param proxy A vi_proxy with a retained chart template.
-#' @param frames Supplied frame container from vi_prepare_frames().
+#' @param frames Supplied node or relationship frame container. Process scenes
+#'   retain their position mappings, native overrides and registered callbacks.
 #' @param index One-based supplied frame selection.
 #' @return Proxy invisibly. No prediction or interpolation occurs.
 #' @export
-vi_update_frame <- function(proxy,frames,index) vi_update(proxy,data=vi_frame_data(frames,index))
+vi_update_frame <- function(proxy,frames,index) {
+  .vi_proxy_check(proxy)
+  if(inherits(proxy$chart,"vi_process_scene")) {
+    chart<-.vi_process_scene_build(frames,index,proxy$chart$scene)
+    chart$controls$on<-proxy$chart$controls$on
+    return(vi_update(proxy,chart=chart))
+  }
+  vi_update(proxy,data=vi_frame_data(frames,index))
+}

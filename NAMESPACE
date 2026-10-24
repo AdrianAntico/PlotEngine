@@ -161,3 +161,6 @@ export(vi_append)
 export(vi_add_series)
 export(vi_remove_series)
 export(vi_update_frame)
+
+export(vi_process_scene)
+S3method(print,vi_process_scene)

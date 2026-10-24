@@ -8,11 +8,13 @@ vi_widget(
   x,
   width = NULL,
   height = NULL,
-  transport = c("auto", "columns", "rows")
+  transport = c("auto", "columns", "rows"),
+  elementId = NULL
 )
 }
 \arguments{
-\item{x}{A vi_visualization.}
+\item{elementId}{Optional stable DOM id for live consumers or compositions.}
+\item{x}{A vi_visualization or vi_chart (including a process scene).}
 
 \item{width, height}{Optional widget dimensions.}
 

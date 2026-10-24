@@ -152,7 +152,11 @@
       if(x.op==='readback')return emit(t,true);
       if(x.op==='chart') {
         object(x.widget,'VI_UPDATE_WIDGET');object(x.widget.option,'VI_UPDATE_OPTION');
-        var c=Object.assign({},x.widget.controls || {});checkEngine(t,s,c);
+        var c=Object.assign({},x.widget.controls || {});
+        // Placement owns the connection group. A retained standalone chart
+        // template must not silently disconnect its board/tab consumer.
+        if(c.group==null && controlsFromDOM(t.el).group){c.group=controlsFromDOM(t.el).group;c.connect=controlsFromDOM(t.el).connect;}
+        checkEngine(t,s,c);
         var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
         s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
         c.update='reset';

@@ -9,7 +9,8 @@ vi_update_frame(proxy, frames, index)
 \arguments{
 \item{proxy}{A vi_proxy with a retained chart template.}
 
-\item{frames}{Supplied frame container from vi_prepare_frames().}
+\item{frames}{Supplied node or relationship frame container. Process scenes
+retain their position mappings, native overrides and registered callbacks.}
 
 \item{index}{One-based supplied frame selection.}
 }

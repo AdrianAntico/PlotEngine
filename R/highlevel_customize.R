@@ -22,6 +22,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL) {
   provided<-names(match.call())
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
+  if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
   vi_configure(chart,config=.vi_customize_config(chart,values,provided))
 }
 

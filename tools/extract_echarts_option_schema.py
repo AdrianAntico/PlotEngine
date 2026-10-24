@@ -1014,6 +1014,12 @@ def main():
     recognize_option_source_data(nodes)
     for name in list(nodes):
         resolve(nodes, name, [])
+    # ECharts 6.1 runtime accepts registered custom-series painter names.
+    # The pinned declaration omits this native string form; do not evaluate it.
+    for name in ("CustomSeriesOption", "CustomSeriesOption$1"):
+        spec = nodes.get(name, {}).get("keys", {}).get("renderItem")
+        if spec is not None:
+            spec["kinds"] = sorted(set(spec.get("kinds", [])) | {"string"})
     expand_nested_specs(nodes)
     for name in ROOTS_CLOSED:
         if name in nodes:

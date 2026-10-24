@@ -59,8 +59,8 @@ A character string is refused and is not evaluated.}
 }
 \value{
 A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
-\code{connect}, \code{update}, \code{replace_merge}, and
-\code{register_series} are additive rendering fields.
+  \code{connect}, \code{update}, \code{replace_merge}, and
+  \code{register_series} are additive rendering fields.
 }
 \description{
 Widget controls kept separate from the ECharts option.
