@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_INSTALLED_CONSUMER_PROBES_BEFORE_OWNER_REPAIR",
+  "source_baseline": "257aa0ff6b7d0e93a3df49241c1eb3210e5cef22",
+  "owner_observed": "a14ecbd3abbc73fa02a9b54ad2e9c6648fcd8995",
+  "intent": "Repeat the same eight Dots schema controls plus public zoom/precedence/clear/null/replace/readback consumption after immutable owner repair. Do not restart API competition or replace owner implementation.",
+  "known_baseline_expected_failures": [
+    "singleton_index",
+    "multiple_indexes",
+    "existing_zoom_helper",
+    "root_numeric_object",
+    "nested_numeric_object",
+    "public_zoom"
+  ]
+}

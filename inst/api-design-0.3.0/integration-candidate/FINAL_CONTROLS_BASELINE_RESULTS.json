@@ -1,0 +1,73 @@
+{
+  "scope": "Installed selected-API consumer regressions; no release qualification from this script alone",
+  "version": "0.3.0",
+  "library": "C:\\Users\\Bizon\\Documents\\AnalyticsWorkstation-evidence\\VisualizationIntelligence-0.3.0-Codex\\frontend-integration-sandbox-1\\R_LIB_6\\VisualizationIntelligence",
+  "results": {
+    "root_numeric": {
+      "pass": true,
+      "error": null
+    },
+    "nested_numeric": {
+      "pass": true,
+      "error": null
+    },
+    "scalar_index": {
+      "pass": true,
+      "error": null
+    },
+    "singleton_index": {
+      "pass": false,
+      "error": "CONFIG_INVALID: dataZoom[0].xAxisIndex expected an option object"
+    },
+    "multiple_indexes": {
+      "pass": false,
+      "error": "CONFIG_INVALID: dataZoom[0].xAxisIndex expected a single value"
+    },
+    "existing_zoom_helper": {
+      "pass": false,
+      "error": "CONFIG_INVALID: dataZoom[0].xAxisIndex expected an option object; dataZoom[1].xAxisIndex expected an option object"
+    },
+    "root_numeric_object": {
+      "pass": false,
+      "error": null
+    },
+    "nested_numeric_object": {
+      "pass": false,
+      "error": null
+    },
+    "precedence": {
+      "pass": true,
+      "error": null
+    },
+    "explicit_null": {
+      "pass": true,
+      "error": null
+    },
+    "explicit_clear": {
+      "pass": true,
+      "error": null
+    },
+    "explicit_replace": {
+      "pass": true,
+      "error": null
+    },
+    "public_zoom": {
+      "pass": false,
+      "error": "INVALID_CHART_SPEC: specification: CONFIG_INVALID: dataZoom[0].xAxisIndex expected an option object; dataZoom[1].xAxisIndex expected an option object"
+    },
+    "public_disabled_zoom": {
+      "pass": true,
+      "error": null
+    },
+    "raw_input_retained": {
+      "pass": true,
+      "error": null
+    },
+    "scientific_readback": {
+      "pass": true,
+      "error": null
+    }
+  },
+  "passed": 10,
+  "total": 16
+}
