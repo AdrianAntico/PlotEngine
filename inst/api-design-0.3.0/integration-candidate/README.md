@@ -1,8 +1,15 @@
+# Integration candidate evidence
+
+Current draft now integrates immutable Grok repair eddffbc and the preserved
+Codex frontend. The historical patch below describes checkpoint257aa0f before
+that integration; it remains reproducible evidence, not a release receipt.
+Native dataset admission remains unresolved per Dots' independent findings.
+
 # Public frontend integration candidate
 
 Working Codex-owned implementation is preserved as a reviewable patch while the
-concurrent configuration foundation is being qualified. This patch is not
-installed into this branch runtime. Do not treat the sandbox or this artifact as
+concurrent configuration foundation is being qualified. At that historical checkpoint the patch was not
+installed into the branch runtime. Do not treat the sandbox or this artifact as
 a release. No competing repository or contract was created.
 
 The patch contains actual vi_create/vi_configure/report adapters, typed settings,

@@ -4,7 +4,14 @@
 \alias{vi_axis}
 \title{Ordinary axis presentation settings}
 \usage{
-vi_axis(label = NULL, rotate = NULL, grid = NULL, min = NULL, max = NULL)
+vi_axis(
+  label = NULL,
+  rotate = NULL,
+  grid = NULL,
+  min = NULL,
+  max = NULL,
+  name_gap = NULL
+)
 }
 \arguments{
 \item{label}{Optional axis title; NULL retains its mapped column/unit label.}
@@ -14,6 +21,8 @@ vi_axis(label = NULL, rotate = NULL, grid = NULL, min = NULL, max = NULL)
 \item{grid}{Optional logical grid-line visibility.}
 
 \item{min, max}{Optional explicit display bounds. Values are not transformed.}
+
+\item{name_gap}{Optional nonnegative axis-title spacing in pixels.}
 }
 \value{
 Reusable validated vi_axis settings, consumed by vi_config().

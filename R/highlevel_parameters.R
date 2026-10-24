@@ -44,14 +44,16 @@
 #' @param rotate Optional tick-label rotation, degrees from -90 to 90.
 #' @param grid Optional logical grid-line visibility.
 #' @param min,max Optional explicit display bounds. Values are not transformed.
+#' @param name_gap Optional nonnegative axis-title spacing in pixels.
 #' @return Reusable validated vi_axis settings, consumed by vi_config().
 #' @export
-vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL) {
+vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL,name_gap=NULL) {
   .vi_parameter_text(label,"axis label");.vi_parameter_number(rotate,"axis rotation",-90,90)
   .vi_parameter_flag(grid,"axis grid",TRUE)
   .vi_parameter_number(min,"axis minimum");.vi_parameter_number(max,"axis maximum")
   if(!is.null(min)&&!is.null(max)&&min>=max) .vi_parameter_error("axis bounds","minimum must be smaller than maximum","Change min or max; supplied data remain unchanged")
-  structure(list(label=label,rotate=rotate,grid=grid,min=min,max=max),class="vi_axis")
+  .vi_parameter_number(name_gap,"axis title spacing",0)
+  structure(list(label=label,rotate=rotate,grid=grid,min=min,max=max,name_gap=name_gap),class="vi_axis")
 }
 #' Ordinary legend presentation settings
 #' @param position auto, top, bottom, left, right or none. auto hides redundant
@@ -105,6 +107,24 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
   structure(list(color=color,width=width,dash=dash,symbol=symbol,symbol_size=symbol_size,
     opacity=opacity,labels=labels),class="vi_series_style")
 }
+.vi_config_theme_validate <- function(theme) {
+  if(is.null(theme))return(NULL)
+  if(is.character(theme)) {
+    .vi_parameter_choice(theme,c("report","midnight","paper","presentation"),"theme")
+    return(theme)
+  }
+  tryCatch({
+    if(inherits(theme,"vi_theme_spec")) .vi_theme_check(theme) else if(inherits(theme,"vi_config_theme"))
+      theme<-.vi_parameter_component(theme,vi_config_theme,"vi_config_theme","theme") else
+      .vi_parameter_error("theme","requires a preset or reusable theme","Use vi_theme(), vi_config_theme(), a preset string, or NULL for renderer defaults")
+    vi_resolve_config(theme=theme,defaults=FALSE,allow_unknown=TRUE)
+    theme
+  },error=function(e) {
+    if(inherits(e,"vi_parameter_error"))stop(e)
+    .vi_parameter_error("theme",conditionMessage(e),"Correct the reusable theme and recreate the configuration")
+  })
+}
+
 #' Reusable ordinary chart configuration
 #'
 #' All settings have discoverable named arguments. NULL component fields inherit
@@ -113,29 +133,30 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
 #' subject to the existing chart-family mapping and metadata protection.
 #' @param title TRUE for a generated descriptive title, FALSE or NULL to hide it,
 #'   or one explicit string. Required source/currentness context remains visible.
-#' @param theme report, midnight, paper or presentation.
+#' @param theme A preset string (report, midnight, paper or presentation),
+#'   reusable vi_theme()/vi_config_theme() object, or NULL for renderer defaults.
 #' @param palette Optional nonempty character vector of display colors.
-#' @param font_size Numeric font size, 8..72.
+#' @param font_size Optional numeric font size, 8..72; NULL inherits the theme.
 #' @param background,foreground Optional explicit colors.
 #' @param x_axis,y_axis,secondary_axis vi_axis() settings.
 #' @param legend vi_legend() settings.
 #' @param tooltip vi_tooltip() settings.
 #' @param labels vi_labels() settings.
-#' @param zoom Logical request for cartesian zoom controls.
+#' @param zoom TRUE requests Cartesian zoom, FALSE removes it, NULL inherits.
 #' @param series Named list of vi_series_style() settings. Unknown rendered series
 #'   names refuse when applied to a chart rather than silently losing styling.
 #' @param native,native_series Advanced named native root/series presentation fields.
 #' @return A vi_config object. Saved nested fields are revalidated when consumed.
 #' @export
-vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=12,
+vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
                       background=NULL,foreground=NULL,x_axis=vi_axis(),y_axis=vi_axis(),
                       secondary_axis=vi_axis(),legend=vi_legend(),tooltip=vi_tooltip(),
-                      labels=vi_labels(),zoom=FALSE,series=list(),native=list(),native_series=list()) {
+                      labels=vi_labels(),zoom=NULL,series=list(),native=list(),native_series=list()) {
   if(is.logical(title)) .vi_parameter_flag(title,"title") else .vi_parameter_text(title,"title")
-  .vi_parameter_choice(theme,c("report","midnight","paper","presentation"),"theme")
+  theme<-.vi_config_theme_validate(theme)
   if(!is.null(palette)&&(!is.character(palette)||!is.null(dim(palette))||!is.null(names(palette))||!is.null(attr(palette,"class"))||!length(palette)||anyNA(palette)||any(!nzchar(palette))))
     .vi_parameter_error("palette","requires explicit display colors","Use c('#1763b1','#d87913')")
-  .vi_parameter_number(font_size,"font_size",8,72,nullable=FALSE)
+  .vi_parameter_number(font_size,"font_size",8,72)
   .vi_parameter_text(background,"background");.vi_parameter_text(foreground,"foreground")
   x_axis<-.vi_parameter_component(x_axis,vi_axis,"vi_axis","x_axis")
   y_axis<-.vi_parameter_component(y_axis,vi_axis,"vi_axis","y_axis")
@@ -143,7 +164,7 @@ vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=12,
   legend<-.vi_parameter_component(legend,vi_legend,"vi_legend","legend")
   tooltip<-.vi_parameter_component(tooltip,vi_tooltip,"vi_tooltip","tooltip")
   labels<-.vi_parameter_component(labels,vi_labels,"vi_labels","labels")
-  .vi_parameter_flag(zoom,"zoom")
+  .vi_parameter_flag(zoom,"zoom",TRUE)
   .vi_parameter_fields(series,names(series),"series")
   series<-lapply(series,function(s).vi_parameter_component(s,vi_series_style,"vi_series_style","series style"))
   .vi_parameter_fields(native,names(native),"native")
@@ -207,8 +228,35 @@ vi_config_update <- function(config,...) {
   required<-before$title$subtext
   if(!is.null(required)&&nzchar(required)) {
     titles<-.vi_config_components(after$title)
+    # Required analytical context is not an optional decorative subtitle. Native
+    # root options remain available, but cannot move its title off the canvas or
+    # make its text transparent. These checks cover ordinary ECharts options;
+    # arbitrary JavaScript/CSS is outside this high-level presentation guarantee.
+    visible<-function(t) {
+      style<-t$subtextStyle
+      transparent<-function(color) {
+        if(!is.character(color)||length(color)!=1L)return(FALSE)
+        color<-tolower(gsub("[[:space:]]","",color))
+        identical(color,"transparent")||grepl("^#[0-9a-f]{3}0$|^#[0-9a-f]{6}00$",color)||
+          grepl("^(rgba|hsla)\\(.*,(0|0?[.]0+|0%)\\)$",color)
+      }
+      if(identical(t$show,FALSE)||transparent(style$color)||
+         (!is.null(style$opacity)&&style$opacity<=0)||
+         (!is.null(style$fontSize)&&style$fontSize<8)||
+         (!is.null(style$lineHeight)&&style$lineHeight<=0))return(FALSE)
+      # Pixel positioning cannot be proved visible at arbitrary widget sizes.
+      # Keep the required-context title's admitted layout. Add an independent
+      # native title component for freely positioned decorative text instead.
+      for(key in c("top","bottom","left","right")) {
+        position<-t[[key]]
+        if(!is.null(position)&&!identical(position,before$title[[key]])&&
+           !(is.numeric(position)&&position>=0&&position<=24)&&
+           !(is.character(position)&&position%in%c("left","top","center","auto")))return(FALSE)
+      }
+      TRUE
+    }
     retained<-vapply(titles,function(t)is.character(t$subtext)&&length(t$subtext)==1L&&
-      !is.na(t$subtext)&&grepl(required,t$subtext,fixed=TRUE)&&!identical(t$show,FALSE),logical(1))
+      !is.na(t$subtext)&&grepl(required,t$subtext,fixed=TRUE)&&visible(t),logical(1))
     if(!any(retained)) .vi_parameter_error("source context","cannot hide the retained source/currentness or analytical qualification",
       "Customize the title or prepend a subtitle while retaining its required context")
   }

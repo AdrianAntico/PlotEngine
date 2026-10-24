@@ -4,7 +4,7 @@
     code=code,field=field,reason=reason,parent=parent),class=c("vi_chart_error","error","condition")))
 }
 .vi_chart_try <- function(expr) tryCatch(force(expr),error=function(e) {
-  if (inherits(e,c("vi_chart_error","vi_data_error"))) stop(e)
+  if (inherits(e,c("vi_chart_error","vi_data_error","vi_parameter_error"))) stop(e)
   .vi_chart_stop("INVALID_CHART_SPEC","specification",conditionMessage(e),e)
 })
 .vi_one_column <- function(d, column) {

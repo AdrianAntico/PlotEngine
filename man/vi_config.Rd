@@ -8,7 +8,7 @@ vi_config(
   title = TRUE,
   theme = "report",
   palette = NULL,
-  font_size = 12,
+  font_size = NULL,
   background = NULL,
   foreground = NULL,
   x_axis = vi_axis(),
@@ -17,7 +17,7 @@ vi_config(
   legend = vi_legend(),
   tooltip = vi_tooltip(),
   labels = vi_labels(),
-  zoom = FALSE,
+  zoom = NULL,
   series = list(),
   native = list(),
   native_series = list()
@@ -27,11 +27,12 @@ vi_config(
 \item{title}{TRUE for a generated descriptive title, FALSE or NULL to hide it,
 or one explicit string. Required source/currentness context remains visible.}
 
-\item{theme}{report, midnight, paper or presentation.}
+\item{theme}{A preset string (report, midnight, paper or presentation),
+reusable vi_theme()/vi_config_theme() object, or NULL for renderer defaults.}
 
 \item{palette}{Optional nonempty character vector of display colors.}
 
-\item{font_size}{Numeric font size, 8..72.}
+\item{font_size}{Optional numeric font size, 8..72; NULL inherits the theme.}
 
 \item{background, foreground}{Optional explicit colors.}
 
@@ -43,7 +44,7 @@ or one explicit string. Required source/currentness context remains visible.}
 
 \item{labels}{vi_labels() settings.}
 
-\item{zoom}{Logical request for cartesian zoom controls.}
+\item{zoom}{TRUE requests Cartesian zoom, FALSE removes it, NULL inherits.}
 
 \item{series}{Named list of vi_series_style() settings. Unknown rendered series
 names refuse when applied to a chart rather than silently losing styling.}

@@ -184,3 +184,23 @@ aggregation, fitting, balancing or missing-value repair occurs. Native
 `vi_chart()` options remain available for deliberate mappings beyond these APIs.
 Canonical release qualification is recorded separately from candidate evidence.
 AnalyticsWorkstation and its AutoPlots dependency remain unchanged.
+
+
+## Draft hybrid public API 0.3.0
+
+The selected API is implemented in this draft branch. It is not a canonical
+release: final integration remains pending native-dataset schema qualification.
+
+```r
+library(VisualizationIntelligence)
+d <- data.table::data.table(product = c("Cedar", "Pine"), revenue = c(12450, 10820))
+chart <- vi_create(d, "product", "revenue")
+vi_configure(chart, theme = "midnight", title = "Revenue review")
+```
+
+See [the high-level API guide](inst/HIGHLEVEL_API_0_3_0.md) and
+[all eight executable task examples](inst/examples/highlevel-api-0.3.0.R).
+Configuration is reusable through `vi_config()` and typed helpers; full native
+options use Grok's resolver. Data preparation uses Dots' qualified helpers.
+Existing constructors and the0.2.0 rollback remain preserved. The historical
+comparison and integration patch remain under `inst/api-design-0.3.0`.

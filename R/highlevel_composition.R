@@ -240,5 +240,5 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     q
   })
   o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),vi_axis_spec("value",.vi_label_unit(d,s$y)),title=s$title,options=s$options)
-  .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; no aggregation or zero fill")
+  .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; the renderer adds no aggregation or zero fill")
 }

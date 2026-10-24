@@ -1,3 +1,19 @@
+# Revalidate reusable components before inspecting their mappings.
+.vi_create_components <- function(components) {
+  if(!is.list(components)||!length(components)||
+     !all(vapply(components,inherits,logical(1),"vi_series_component")))
+    .vi_parameter_error("components","requires reusable supplied series","Use list(vi_series(...),...)")
+out<-lapply(components,function(p) {
+      .vi_parameter_fields(p,c("y","type","axis","name","stack","options"),"component")
+      q<-vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
+      if(!identical(unclass(q),unclass(p)))
+        .vi_parameter_error("components","retained fields do not match vi_series()",
+          "Recreate the component with its public constructor")
+      q
+    })
+  out
+}
+
 # Codex-owned preparation-to-chart wiring. Dots performs all transformations;
 # existing composition/family constructors continue scientific/mapping admission.
 # This internal core is independent of the pending presentation-owner boundary.
@@ -13,15 +29,7 @@
        !all(vapply(components,inherits,logical(1),"vi_series_component")))
       .vi_parameter_error("components","requires reusable supplied series",
         "Use list(vi_series('revenue','bar'),vi_series('rate','line',axis=1L))")
-    # Revalidate saved component fields before asking Dots to prepare its mappings.
-    components<-lapply(components,function(p) {
-      .vi_parameter_fields(p,c("y","type","axis","name","stack","options"),"component")
-      q<-vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
-      if(!identical(unclass(q),unclass(p)))
-        .vi_parameter_error("components","retained fields do not match vi_series()",
-          "Recreate the component with its public constructor")
-      q
-    })
+    components<-.vi_create_components(components)
     y<-vapply(components,`[[`,"","y")
   }
   if(!is.character(y)||!is.null(dim(y))||!length(y)||anyNA(y)||any(!nzchar(y))||anyDuplicated(y))
@@ -53,4 +61,68 @@
     components<-lapply(seq_along(y),function(i)vi_series(y[[i]],type[[i]],axis=y_axis[[i]]))
   }
   vi_compose(prepared,x,components,intervals=intervals,x_type=x_type,theme=NULL)
+}
+
+
+#' Create a polished chart directly from tabular or prepared data
+#'
+#' Retain is the default: no sorting, aggregation, missing-value replacement or
+#' fitting. Explicit aggregate mode delegates to the data owner's validated
+#' unweighted summaries. Common presentation arguments override a reusable config
+#' only when supplied. All configuration is reapplied and validated on read/save.
+#' @param data A data.table/data.frame or prepared analytical envelope.
+#' @param x One primary-table column name.
+#' @param y One or more distinct numeric output columns. NULL uses components.
+#' @param type bar, line, area or scatter; one type or one per y column.
+#' @param group Optional explicit long-series grouping column.
+#' @param y_axis Native zero-based axis indexes, one per y. Unknown/unlike units
+#'   cannot silently share a multi-series axis.
+#' @param components Optional list of vi_series() components instead of y/type/axes.
+#' @param intervals Optional list of vi_interval() supplied uncertainty components.
+#' @param mode retain or aggregate. Aggregation keys are the explicitly mapped
+#'   x and group columns; use data_settings for named output statistics.
+#' @param method Optional owner-supported summary method for each mapped y.
+#'   Aggregate mode requires method and missing; no statistical fitting occurs.
+#' @param missing Explicit reject, omit or propagate aggregation policy.
+#' @param data_settings Optional reusable vi_data_settings(). Conflicts with any
+#'   explicitly supplied mode/method/missing argument, including explicit NULL.
+#' @param metadata Explicit source/units/roles metadata, admitted by the data owner.
+#'   Prepared envelopes cannot have their metadata silently replaced.
+#' @param x_type Optional category, value or time; NULL follows the supplied R
+#'   column type without parsing. Numeric time requires ms_since_unix_epoch units.
+#' @param title TRUE generates a descriptive title, NULL/FALSE hides main text,
+#'   or one string supplies a title. Source/currentness remain visible.
+#' @param theme,palette Common profile overrides; see vi_config().
+#' @param labels Logical visibility, NULL for family defaults, or vi_labels().
+#' @param config A reusable vi_config() profile.
+#' @param controls Optional owned vi_controls() renderer settings.
+#' @return A vi_visualization, compatible with vi_widget(), vi_layout(), annotations,
+#'   saved HTML and RDS readback. Keep its prepared metadata for analytical use.
+#' @export
+vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components=NULL,
+                      intervals=list(),mode="retain",method=NULL,missing=NULL,
+                      data_settings=NULL,metadata=list(),x_type=NULL,title=TRUE,
+                      theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL) {
+  provided<-names(match.call())
+  .vi_chart_try({
+    if(!is.null(data_settings)&&any(c("mode","method","missing")%in%provided))
+      .vi_parameter_error("data_settings","conflicts with direct data-policy arguments","Choose a settings object or direct mode/method/missing controls")
+    if(!is.null(components)) {
+      if("type"%in%provided).vi_parameter_error("components","conflicts with direct type","Choose explicit components or y/type/y_axis mappings")
+      components<-.vi_create_components(components)
+    }
+    if(is.null(data_settings)) {
+      mapped<-if(is.null(components))y else vapply(components,`[[`,"","y")
+      statistics<-if(is.null(method))NULL else lapply(mapped,function(n)list(column=n,method=method))
+      if(!is.null(statistics))names(statistics)<-mapped
+      data_settings<-vi_data_settings(mode=mode,by=if(identical(mode,"aggregate"))c(x,group) else NULL,
+        statistics=statistics,missing=missing)
+    }
+    config<-.vi_config_common(config,provided,title,theme,palette,labels)
+    chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type)
+    chart$specification$controls<-controls
+    chart$specification$configuration<-config
+    vi_chart(vi_plot_option(chart),controls)
+    chart
+  })
 }

@@ -114,3 +114,9 @@ export(vi_config)
 export(vi_config_update)
 export(vi_data_settings)
 export(vi_prepare_plot_data)
+
+export(vi_create)
+
+export(vi_configure)
+
+export(vi_configuration_report)

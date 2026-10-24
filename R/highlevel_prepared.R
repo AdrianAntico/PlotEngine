@@ -88,11 +88,8 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   vi_chart(vi_plot_option(out), controls); vi_data_payload(out$prepared)
   out
 })
-#' Inspect freshly validated native options for a prepared chart
-#' @param x A vi_visualization created by vi_plot().
-#' @return A native option list; metadata remains on x$prepared, not on the option.
-#' @export
-vi_plot_option <- function(x) .vi_chart_try({
+# Existing admitted option construction; no configuration engine is duplicated here.
+.vi_plot_option_base <- function(x) .vi_chart_try({
   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
   d <- x$prepared; s <- x$specification
   vi_validate_data(d); vi_data_payload(d)
