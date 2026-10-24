@@ -2,7 +2,7 @@ Package: VisualizationIntelligence
 Type: Package
 Title: Native ECharts Visualization and Capability Discovery
 Version: 0.3.0
-Date: 2026-10-24
+Date: 2026-10-23
 Authors@R: person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph"))
 Description: Authors native Apache ECharts options, composes prepared analytical
     data into charts, and provides a versioned visualization capability catalog.
@@ -11,14 +11,17 @@ Description: Authors native Apache ECharts options, composes prepared analytical
     Scientific results are supplied by their analytical owners; no scientific
     estimator is introduced by chart constructors. Rendering 0.2.0 adds
     responsive resize, opt-in chart linking, merge updates, and a placement board.
+    Configuration 0.3.0 resolves native ECharts options from defaults, themes,
+    reusable fragments, chart-family settings, series overrides, and explicit
+    user values, and checks them against the pinned ECharts 6.1.0 option schema.
 License: AGPL (>= 3)
 URL: https://github.com/AdrianAntico/VisualizationIntelligence
 BugReports: https://github.com/AdrianAntico/VisualizationIntelligence/issues
 Depends: R (>= 4.1.0)
-Imports: htmlwidgets (>= 1.5.0), data.table (>= 1.14.0), tools, htmltools
+Imports: htmlwidgets (>= 1.5.0), data.table (>= 1.14.0), tools, htmltools,
+    jsonlite (>= 1.8.0)
 Suggests: testthat (>= 3.0.0),
     digest,
-    jsonlite,
     knitr
 Config/testthat/edition: 3
 Encoding: UTF-8

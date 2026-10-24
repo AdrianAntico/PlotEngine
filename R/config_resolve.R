@@ -1,0 +1,803 @@
+# Option resolution. Higher layers fill only paths the caller left absent.
+# Explicit NULL stays NULL. vi_clear() removes the key. Same-layer disagreement
+# is a conflict. The widget serializer is unchanged.
+
+.vi_cfg_stop <- function(code, detail) {
+  stop(paste0(code, ": ", detail), call. = FALSE)
+}
+
+.vi_cfg_text <- function(x, label) {
+  if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(x)) {
+    .vi_cfg_stop("CONFIG_LAYER", paste(label, "must be one nonempty string"))
+  }
+  invisible(x)
+}
+
+.vi_cfg_is_object <- function(x) {
+  is.list(x) && !is.data.frame(x) &&
+    !inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime")) &&
+    !is.null(names(x)) && all(nzchar(names(x))) && !anyDuplicated(names(x))
+}
+
+.vi_cfg_is_unnamed_list <- function(x) {
+  is.list(x) && !is.data.frame(x) &&
+    !inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime")) &&
+    (is.null(names(x)) || !any(nzchar(names(x))))
+}
+
+.vi_cfg_check_object <- function(x, label) {
+  if (inherits(x, c("vi_clear", "vi_null", "vi_replace"))) {
+    .vi_cfg_stop("CONFIG_LAYER", paste(label, "must be a named list"))
+  }
+  if (is.list(x) && !is.data.frame(x) && length(x) == 0L) return(x)
+  if (!.vi_cfg_is_object(x)) {
+    .vi_cfg_stop("CONFIG_LAYER", paste(label, "must be a named list with unique names"))
+  }
+  reason <- .vi_cfg_hostile(x)
+  if (!is.null(reason)) .vi_cfg_stop("CONFIG_INVALID", paste(label, reason))
+  x
+}
+
+.vi_cfg_copy <- function(x) {
+  if (inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "Date", "POSIXt", "difftime")) || !is.list(x)) {
+    return(x)
+  }
+  if (inherits(x, "vi_replace")) {
+    return(structure(list(value = .vi_cfg_copy(x$value)), class = c("vi_replace", "list")))
+  }
+  y <- lapply(x, .vi_cfg_copy)
+  if (!is.null(names(x))) names(y) <- names(x)
+  y
+}
+
+.vi_cfg_layer_family <- function(layer) sub(":.*$", "", layer)
+
+.vi_cfg_same_peer <- function(previous, layer) {
+  !is.null(previous) &&
+    identical(.vi_cfg_layer_family(previous), .vi_cfg_layer_family(layer)) &&
+    .vi_cfg_layer_family(layer) %in% c("reusable", "series")
+}
+
+# A single stored component uses the same path with and without [0].
+.vi_cfg_zero_alias <- function(path) {
+  if (!nzchar(path)) return(path)
+  components <- .vi_cfg_component_keys()
+  parts <- strsplit(path, ".", fixed = TRUE)[[1]]
+  changed <- FALSE
+  out <- character(length(parts))
+  for (i in seq_along(parts)) {
+    part <- parts[[i]]
+    key <- sub("\\[[0-9]+\\]$", "", part)
+    if (key %in% components && grepl("\\[0\\]$", part)) {
+      out[[i]] <- key
+      changed <- TRUE
+    } else if (key %in% components && !grepl("[", part, fixed = TRUE)) {
+      out[[i]] <- paste0(part, "[0]")
+      changed <- TRUE
+    } else {
+      out[[i]] <- part
+    }
+  }
+  if (!changed) return(path)
+  paste(out, collapse = ".")
+}
+
+.vi_cfg_key_matches <- function(key, path) {
+  if (!nzchar(path)) return(FALSE)
+  if (identical(key, path) || startsWith(key, paste0(path, ".")) || startsWith(key, paste0(path, "["))) {
+    return(TRUE)
+  }
+  alt <- .vi_cfg_zero_alias(path)
+  if (identical(alt, path)) return(FALSE)
+  if (identical(key, alt) || startsWith(key, paste0(alt, "."))) return(TRUE)
+  nchar(alt) > nchar(path) && startsWith(key, paste0(alt, "["))
+}
+
+.vi_cfg_winner_at <- function(winners, path) {
+  hit <- winners[[path]]
+  if (!is.null(hit)) return(hit)
+  alt <- .vi_cfg_zero_alias(path)
+  if (!identical(alt, path)) return(winners[[alt]])
+  NULL
+}
+
+# Same reusable fragment or series override, at this path or under it.
+# A defaults seed key must not hide the peer that owns another child.
+.vi_cfg_peer_under <- function(winners, path, layer) {
+  exact <- .vi_cfg_winner_at(winners, path)
+  if (.vi_cfg_same_peer(exact, layer)) return(exact)
+  keys <- ls(winners)
+  if (!length(keys)) return(NULL)
+  hits <- keys[vapply(keys, .vi_cfg_key_matches, logical(1), path = path)]
+  if (!length(hits)) return(NULL)
+  for (key in hits) {
+    owner <- winners[[key]]
+    if (.vi_cfg_same_peer(owner, layer)) return(owner)
+  }
+  NULL
+}
+
+.vi_cfg_drop_winners <- function(winners, path) {
+  if (!nzchar(path)) return(invisible(NULL))
+  keys <- ls(winners)
+  if (!length(keys)) return(invisible(NULL))
+  drop <- vapply(keys, .vi_cfg_key_matches, logical(1), path = path)
+  if (any(drop)) rm(list = keys[drop], envir = winners)
+  invisible(NULL)
+}
+
+.vi_cfg_shift_winners <- function(winners, stem, removed) {
+  keys <- ls(winners)
+  if (!length(keys)) return(invisible(NULL))
+  head <- paste0(stem, "[")
+  hits <- list()
+  for (key in keys) {
+    if (!startsWith(key, head)) next
+    rest <- substring(key, nchar(head) + 1L)
+    if (!grepl("^[0-9]+\\]", rest)) next
+    idx <- as.integer(sub("\\].*$", "", rest))
+    if (is.na(idx) || idx <= removed) next
+    suffix <- substring(rest, nchar(sub("\\].*$", "", rest)) + 2L)
+    hits[[length(hits) + 1L]] <- list(
+      old = key,
+      new = paste0(stem, "[", idx - 1L, "]", suffix),
+      idx = idx
+    )
+  }
+  if (!length(hits)) return(invisible(NULL))
+  hits <- hits[order(vapply(hits, function(hit) hit$idx, integer(1)))]
+  for (hit in hits) {
+    winners[[hit$new]] <- winners[[hit$old]]
+    rm(list = hit$old, envir = winners)
+  }
+  invisible(NULL)
+}
+
+.vi_cfg_prefix_winners <- function(dest, source, prefix) {
+  nms <- names(source)
+  if (is.null(nms)) nms <- character()
+  for (i in seq_along(source)) {
+    rel <- nms[[i]]
+    if (!nzchar(rel)) next
+    dest[[paste0(prefix, ".", rel)]] <- source[[i]]
+  }
+  invisible(dest)
+}
+
+.vi_cfg_uncleared <- function(report, path) {
+  cleared <- report$cleared
+  if (!length(cleared) || !nzchar(path)) return(invisible(NULL))
+  drop <- vapply(cleared, function(item) .vi_cfg_key_matches(item, path), logical(1))
+  report$cleared <- cleared[!drop]
+  invisible(NULL)
+}
+
+# Drop only this path and its [0] alias. Child clears stay recorded.
+.vi_cfg_uncleared_exact <- function(report, path) {
+  cleared <- report$cleared
+  if (!length(cleared) || !nzchar(path)) return(invisible(NULL))
+  alt <- .vi_cfg_zero_alias(path)
+  report$cleared <- cleared[!cleared %in% unique(c(path, alt))]
+  invisible(NULL)
+}
+
+.vi_cfg_is_cleared <- function(report, path) {
+  cleared <- report$cleared
+  length(cleared) > 0L && any(vapply(cleared, function(item) .vi_cfg_key_matches(path, item), logical(1)))
+}
+
+.vi_cfg_mark_tree <- function(winners, value, path, layer) {
+  if (nzchar(path)) winners[[path]] <- layer
+  if (.vi_cfg_is_object(value)) {
+    for (nm in names(value)) {
+      child <- if (nzchar(path)) paste0(path, ".", nm) else nm
+      .vi_cfg_mark_tree(winners, value[[nm]], child, layer)
+    }
+  } else if (.vi_cfg_is_unnamed_list(value)) {
+    for (i in seq_along(value)) {
+      .vi_cfg_mark_tree(winners, value[[i]], paste0(path, "[", i - 1L, "]"), layer)
+    }
+  }
+  invisible(NULL)
+}
+
+.vi_cfg_components_of <- function(x) {
+  .vi_cfg_is_unnamed_list(x) && (length(x) == 0L || all(vapply(x, function(el) {
+    is.null(el) || .vi_cfg_is_object(el) || inherits(el, c("vi_clear", "vi_replace", "vi_null"))
+  }, logical(1))))
+}
+
+.vi_cfg_note_displacement <- function(report, path, previous, layer) {
+  if (is.null(previous) || identical(previous, layer)) return(invisible(NULL))
+  if (!.vi_cfg_layer_family(layer) %in% c("user", "series")) return(invisible(NULL))
+  .vi_cfg_push(report, "displaced", list(path = path, from = previous, to = layer))
+}
+
+.vi_cfg_conflict <- function(report, path, previous, layer, kept, refused) {
+  .vi_cfg_push(report, "conflicts", list(
+    path = path,
+    layer = .vi_cfg_layer_family(layer),
+    kept = kept,
+    refused = refused,
+    sources = c(previous, layer)
+  ))
+}
+
+.vi_cfg_skip_user <- function(report, path, layer) {
+  if (!.vi_cfg_user_owns(report$winners, path)) return(FALSE)
+  .vi_cfg_push(report, "displaced", list(path = path, from = "user", to = layer))
+  TRUE
+}
+
+.vi_cfg_merge_into <- function(base, patch, layer, report, path, respect_user = FALSE) {
+  if (inherits(patch, "vi_replace")) patch <- patch$value
+  if (is.null(patch) && !nzchar(path)) return(base)
+  if (is.list(patch) && !is.data.frame(patch) && length(patch) == 0L &&
+      !inherits(patch, c("vi_clear", "vi_null", "vi_replace"))) {
+    return(base)
+  }
+  if (!.vi_cfg_is_object(patch)) {
+    .vi_cfg_stop("CONFIG_LAYER", "an option layer must be a named list")
+  }
+  if (!.vi_cfg_is_object(base)) base <- list()
+  components <- .vi_cfg_component_keys()
+  for (nm in names(patch)) {
+    child <- if (nzchar(path)) paste0(path, ".", nm) else nm
+    item <- patch[[nm]]
+    previous <- .vi_cfg_winner_at(report$winners, child)
+    peer <- if (.vi_cfg_same_peer(previous, layer)) previous else .vi_cfg_peer_under(report$winners, child, layer)
+    if (inherits(item, "vi_clear")) {
+      if (!is.null(peer) && !.vi_cfg_is_cleared(report, child)) {
+        .vi_cfg_conflict(report, child, peer, layer, base[[nm]], "clear")
+        next
+      }
+      if (.vi_cfg_is_cleared(report, child) && !is.null(peer)) next
+      if (respect_user && .vi_cfg_skip_user(report, child, layer)) next
+      .vi_cfg_drop_winners(report$winners, child)
+      base[[nm]] <- NULL
+      report$winners[[child]] <- layer
+      report$cleared <- unique(c(report$cleared, child))
+      next
+    }
+    if (is.null(item) || inherits(item, "vi_null")) {
+      if (respect_user && .vi_cfg_skip_user(report, child, layer)) next
+      if (!is.null(peer) && !.vi_cfg_is_cleared(report, child) && !is.null(base[[nm]])) {
+        .vi_cfg_conflict(report, child, peer, layer, base[[nm]], NULL)
+        next
+      }
+      if (.vi_cfg_is_cleared(report, child) && !is.null(peer)) {
+        .vi_cfg_conflict(report, child, peer, layer, "clear", NULL)
+        next
+      }
+      .vi_cfg_drop_winners(report$winners, child)
+      .vi_cfg_uncleared(report, child)
+      base[nm] <- list(NULL)
+      report$winners[[child]] <- layer
+      .vi_cfg_note_displacement(report, child, previous, layer)
+      next
+    }
+    replacing <- inherits(item, "vi_replace")
+    if (replacing) item <- item$value
+    if (.vi_cfg_is_cleared(report, child) && .vi_cfg_same_peer(previous, layer)) {
+      .vi_cfg_conflict(report, child, previous, layer, "clear", item)
+      next
+    }
+    if (!replacing && nm %in% components && (.vi_cfg_is_object(item) || .vi_cfg_components_of(item))) {
+      role <- if (nm %in% .vi_cfg_chr(.vi_cfg_schema()$axis_components)) "axis" else if (identical(nm, "series")) "series" else NULL
+      merged <- .vi_cfg_merge_component(base[[nm]], item, layer, report, child, role, respect_user)
+      .vi_cfg_uncleared_exact(report, child)
+      base[nm] <- list(merged)
+      next
+    }
+    if (!replacing && .vi_cfg_is_object(item) && (is.null(base[[nm]]) || .vi_cfg_is_object(base[[nm]]))) {
+      if (is.null(base[[nm]]) && respect_user && .vi_cfg_skip_user(report, child, layer)) next
+      if (is.null(base[[nm]]) && length(item) == 0L) {
+        if (!is.null(peer)) {
+          .vi_cfg_conflict(report, child, peer, layer, base[[nm]], item)
+          next
+        }
+        base[nm] <- list(.vi_cfg_copy(item))
+        .vi_cfg_mark_tree(report$winners, base[[nm]], child, layer)
+        .vi_cfg_note_displacement(report, child, previous, layer)
+        next
+      }
+      if (is.null(base[[nm]])) base[[nm]] <- list()
+      base[[nm]] <- .vi_cfg_merge_into(base[[nm]], item, layer, report, child, respect_user)
+      next
+    }
+    if (respect_user && .vi_cfg_skip_user(report, child, layer)) next
+    if (!is.null(peer) && !identical(base[[nm]], item)) {
+      .vi_cfg_conflict(report, child, peer, layer, base[[nm]], item)
+      next
+    }
+    .vi_cfg_drop_winners(report$winners, child)
+    .vi_cfg_uncleared(report, child)
+    base[nm] <- list(.vi_cfg_copy(item))
+    .vi_cfg_mark_tree(report$winners, base[[nm]], child, layer)
+    .vi_cfg_note_displacement(report, child, previous, layer)
+  }
+  base
+}
+
+.vi_cfg_merge_component <- function(base, patch, layer, report, path, role, respect_user = FALSE) {
+  patch_object <- .vi_cfg_is_object(patch)
+  if (.vi_cfg_is_object(base)) {
+    base_elems <- list(base)
+  } else if (.vi_cfg_components_of(base)) {
+    base_elems <- base
+  } else {
+    base_elems <- list()
+  }
+  patch_elems <- if (patch_object) list(patch) else patch
+  patch_n <- length(patch_elems)
+  keep_n <- patch_n
+  if (length(base_elems) > patch_n) {
+    extra <- paste0(path, "[", patch_n, "]")
+    if (!is.null(.vi_cfg_peer_under(report$winners, extra, layer))) keep_n <- length(base_elems)
+  }
+  out <- vector("list", keep_n)
+  seed <- if (identical(role, "axis")) report$axis_seed else if (identical(role, "series")) report$series_seed else NULL
+  for (i in seq_len(patch_n)) {
+    el_path <- paste0(path, "[", i - 1L, "]")
+    el <- patch_elems[[i]]
+    if (is.null(el) || inherits(el, "vi_null")) {
+      if (respect_user && .vi_cfg_skip_user(report, el_path, layer)) {
+        if (i <= length(base_elems)) out[[i]] <- base_elems[[i]]
+        next
+      }
+      owner <- if (i <= length(base_elems)) .vi_cfg_peer_under(report$winners, el_path, layer) else NULL
+      if (!is.null(owner) && i <= length(base_elems) && !is.null(base_elems[[i]])) {
+        .vi_cfg_conflict(report, el_path, owner, layer, base_elems[[i]], NULL)
+        out[[i]] <- base_elems[[i]]
+        next
+      }
+      .vi_cfg_drop_winners(report$winners, el_path)
+      .vi_cfg_uncleared(report, el_path)
+      out[i] <- list(NULL)
+      report$winners[[el_path]] <- layer
+      next
+    }
+    if (inherits(el, "vi_clear")) {
+      .vi_cfg_stop("CONFIG_LAYER", "clear a component with a path or omit it; array holes are not shifted")
+    }
+    if (inherits(el, "vi_replace")) {
+      if (respect_user && .vi_cfg_skip_user(report, el_path, layer)) {
+        if (i <= length(base_elems)) out[[i]] <- base_elems[[i]]
+        next
+      }
+      if (i <= length(base_elems)) {
+        owner <- .vi_cfg_peer_under(report$winners, el_path, layer)
+        if (!is.null(owner) && !identical(base_elems[[i]], el$value)) {
+          .vi_cfg_conflict(report, el_path, owner, layer, base_elems[[i]], el$value)
+          out[[i]] <- base_elems[[i]]
+          next
+        }
+      }
+      .vi_cfg_drop_winners(report$winners, el_path)
+      .vi_cfg_uncleared(report, el_path)
+      out[[i]] <- .vi_cfg_copy(el$value)
+      .vi_cfg_mark_tree(report$winners, out[[i]], el_path, layer)
+      next
+    }
+    lower <- if (i <= length(base_elems)) base_elems[[i]] else NULL
+    if (is.null(lower) || !.vi_cfg_is_object(lower)) {
+      if (is.null(seed) || !length(seed$value)) {
+        lower <- list()
+      } else {
+        lower <- .vi_cfg_copy(seed$value)
+        .vi_cfg_prefix_winners(report$winners, seed$winners, el_path)
+      }
+    }
+    out[[i]] <- .vi_cfg_merge_into(
+      if (.vi_cfg_is_object(lower)) lower else list(), el, layer, report, el_path, respect_user
+    )
+    report$winners[[el_path]] <- layer
+  }
+  if (keep_n > patch_n) {
+    for (i in (patch_n + 1L):keep_n) out[[i]] <- base_elems[[i]]
+  }
+  if (patch_object && length(out) == 1L) out[[1L]] else out
+}
+
+.vi_cfg_as_theme <- function(theme) {
+  if (inherits(theme, "vi_config_theme")) return(theme)
+  if (inherits(theme, "vi_theme_spec")) {
+    return(vi_config_theme(
+      option = theme$options,
+      axis = theme$axis,
+      series = theme$series,
+      name = theme$preset
+    ))
+  }
+  if (.vi_cfg_is_object(theme)) return(vi_config_theme(option = theme))
+  .vi_cfg_stop("CONFIG_THEME", "theme must be vi_config_theme(), vi_theme(), or a named option list")
+}
+
+.vi_cfg_theme_parents <- function(extends) {
+  if (is.null(extends)) return(list())
+  if (inherits(extends, c("vi_config_theme", "vi_theme_spec")) || .vi_cfg_is_object(extends)) {
+    return(list(extends))
+  }
+  if (is.list(extends)) return(extends)
+  .vi_cfg_stop("CONFIG_THEME", "extends must be a theme or a list of themes")
+}
+
+.vi_cfg_accumulate_roles <- function(roles, theme, axis_report, series_report, stack = character(), depth = 0L) {
+  if (depth > 12L) .vi_cfg_stop("CONFIG_THEME", "theme inheritance is deeper than 12")
+  theme <- .vi_cfg_as_theme(theme)
+  if (!is.null(theme$name)) {
+    if (theme$name %in% stack) .vi_cfg_stop("CONFIG_THEME", paste("theme cycle at", theme$name))
+    stack <- c(stack, theme$name)
+  }
+  for (parent in .vi_cfg_theme_parents(theme$extends)) {
+    roles <- .vi_cfg_accumulate_roles(roles, parent, axis_report, series_report, stack, depth + 1L)
+  }
+  if (length(theme$axis)) roles$axis <- .vi_cfg_merge_into(roles$axis, theme$axis, "theme", axis_report, "")
+  if (length(theme$series)) roles$series <- .vi_cfg_merge_into(roles$series, theme$series, "theme", series_report, "")
+  roles
+}
+
+.vi_cfg_apply_theme_option <- function(option, theme, report, stack = character(), depth = 0L) {
+  if (depth > 12L) .vi_cfg_stop("CONFIG_THEME", "theme inheritance is deeper than 12")
+  theme <- .vi_cfg_as_theme(theme)
+  if (!is.null(theme$name)) {
+    if (theme$name %in% stack) .vi_cfg_stop("CONFIG_THEME", paste("theme cycle at", theme$name))
+    stack <- c(stack, theme$name)
+  }
+  for (parent in .vi_cfg_theme_parents(theme$extends)) {
+    option <- .vi_cfg_apply_theme_option(option, parent, report, stack, depth + 1L)
+  }
+  .vi_cfg_merge_into(option, theme$option, "theme", report, "")
+}
+
+.vi_cfg_apply_family <- function(option, family, report, depth = 0L) {
+  if (is.null(family)) return(option)
+  if (is.character(family) && length(family) == 1L) family <- vi_config_family(family)
+  if (!inherits(family, "vi_config_family")) {
+    .vi_cfg_stop("CONFIG_FAMILY", "family must be a family name or vi_config_family()")
+  }
+  if (depth > 12L) .vi_cfg_stop("CONFIG_FAMILY", "family inheritance is deeper than 12")
+  if (!is.null(family$extends)) option <- .vi_cfg_apply_family(option, family$extends, report, depth + 1L)
+  if (!is.null(family$preset)) option <- .vi_cfg_merge_into(option, family$preset, "family", report, "")
+  if (!is.null(family$option)) option <- .vi_cfg_merge_into(option, family$option, "family-option", report, "")
+  option
+}
+
+.vi_cfg_box <- function(x, class_name, label) {
+  if (is.null(x)) return(list())
+  if (inherits(x, class_name)) return(list(x))
+  if (is.list(x) && !is.data.frame(x) && (length(x) == 0L || all(vapply(x, inherits, logical(1), what = class_name)))) {
+    return(unname(x))
+  }
+  .vi_cfg_stop("CONFIG_LAYER", paste(label, "must be one record or a list of records"))
+}
+
+.vi_cfg_normalize_defaults <- function(defaults) {
+  if (isFALSE(defaults)) return(list(option = list(), axis = list(), series = list()))
+  if (is.null(defaults)) defaults <- vi_presentation_defaults()
+  if (inherits(defaults, "vi_config_defaults")) {
+    return(list(option = defaults$option, axis = defaults$axis, series = defaults$series))
+  }
+  if (.vi_cfg_is_object(defaults)) return(list(option = defaults, axis = list(), series = list()))
+  .vi_cfg_stop("CONFIG_LAYER", "defaults must be NULL, FALSE, a named list, or vi_presentation_defaults()")
+}
+
+.vi_cfg_parse_path <- function(path) {
+  ok <- grepl("^[A-Za-z_][A-Za-z0-9_]*(\\[[0-9]+\\])?(\\.[A-Za-z_][A-Za-z0-9_]*(\\[[0-9]+\\])?)*$", path)
+  if (!ok) .vi_cfg_stop("CONFIG_PATH", paste("cannot parse option path", path))
+  lapply(strsplit(path, ".", fixed = TRUE)[[1]], function(part) {
+    if (!grepl("[", part, fixed = TRUE)) return(list(key = part, index = NA_integer_))
+    list(
+      key = sub("\\[[0-9]+\\]$", "", part),
+      index = as.integer(sub("^.*\\[([0-9]+)\\]$", "\\1", part))
+    )
+  })
+}
+
+.vi_cfg_user_owns <- function(winners, path) {
+  keys <- ls(winners)
+  if (!length(keys)) return(FALSE)
+  hits <- vapply(keys, .vi_cfg_key_matches, logical(1), path = path)
+  if (!any(hits)) return(FALSE)
+  any(vapply(keys[hits], function(key) identical(.vi_cfg_layer_family(winners[[key]]), "user"), logical(1)))
+}
+
+.vi_cfg_remove_at <- function(option, steps, state = NULL) {
+  if (!length(steps) || is.null(option)) return(option)
+  step <- steps[[1]]
+  if (!.vi_cfg_is_object(option) || is.null(option[[step$key]]) && !(step$key %in% names(option))) {
+    return(option)
+  }
+  if (length(steps) == 1L && is.na(step$index)) {
+    option[[step$key]] <- NULL
+    if (!is.null(state)) state$changed <- TRUE
+    return(option)
+  }
+  node <- option[[step$key]]
+  if (is.null(node)) return(option)
+  if (!is.na(step$index)) {
+    elements <- if (.vi_cfg_is_object(node)) list(node) else if (.vi_cfg_is_unnamed_list(node)) node else NULL
+    if (is.null(elements)) return(option)
+    at <- step$index + 1L
+    if (at < 1L || at > length(elements)) return(option)
+    if (length(steps) == 1L) {
+      elements <- elements[-at]
+      option[step$key] <- list(if (.vi_cfg_is_object(node) && length(elements) == 1L) elements[[1]] else elements)
+      if (!is.null(state)) {
+        state$removed <- TRUE
+        state$changed <- TRUE
+      }
+      return(option)
+    }
+    elements[[at]] <- .vi_cfg_remove_at(elements[[at]], steps[-1], state)
+    option[step$key] <- list(if (.vi_cfg_is_object(node)) elements[[1]] else elements)
+    return(option)
+  }
+  # series.name is the first element only. Later elements stay.
+  if (length(steps) > 1L && step$key %in% .vi_cfg_component_keys() && .vi_cfg_is_unnamed_list(node)) {
+    if (!length(node)) return(option)
+    node[[1L]] <- .vi_cfg_remove_at(node[[1L]], steps[-1], state)
+    option[step$key] <- list(node)
+    return(option)
+  }
+  option[[step$key]] <- .vi_cfg_remove_at(node, steps[-1], state)
+  option
+}
+
+.vi_cfg_apply_clear <- function(option, paths, report) {
+  steps_list <- lapply(paths, .vi_cfg_parse_path)
+  depth <- vapply(steps_list, length, integer(1))
+  tip <- vapply(steps_list, function(steps) {
+    idx <- steps[[length(steps)]]$index
+    if (is.na(idx)) -1L else idx
+  }, integer(1))
+  for (path in paths[order(depth, tip, decreasing = TRUE)]) {
+    steps <- .vi_cfg_parse_path(path)
+    owned <- .vi_cfg_user_owns(report$winners, path)
+    state <- new.env(parent = emptyenv())
+    state$removed <- FALSE
+    state$changed <- FALSE
+    option <- .vi_cfg_remove_at(option, steps, state)
+    if (!isTRUE(state$changed)) next
+    if (owned) .vi_cfg_conflict(report, path, "user", "clear", "clear", "user")
+    .vi_cfg_drop_winners(report$winners, path)
+    report$winners[[path]] <- "clear"
+    report$cleared <- unique(c(report$cleared, path))
+    last <- steps[[length(steps)]]
+    if (isTRUE(state$removed) && !is.na(last$index)) {
+      parent_steps <- steps[-length(steps)]
+      parent <- if (!length(parent_steps)) {
+        last$key
+      } else {
+        paste0(paste(vapply(parent_steps, function(step) {
+          if (is.na(step$index)) step$key else paste0(step$key, "[", step$index, "]")
+        }, character(1)), collapse = "."), ".", last$key)
+      }
+      .vi_cfg_shift_winners(report$winners, parent, last$index)
+    }
+  }
+  option
+}
+
+.vi_cfg_series_elements <- function(series) {
+  if (.vi_cfg_is_object(series)) {
+    list(elements = list(series), object = TRUE)
+  } else if (.vi_cfg_is_unnamed_list(series)) {
+    list(elements = series, object = FALSE)
+  } else {
+    list(elements = list(), object = FALSE)
+  }
+}
+
+.vi_cfg_match_series <- function(elements, target, by) {
+  if (identical(by, "index") || (identical(by, "auto") && is.numeric(target))) {
+    ok <- is.numeric(target) && length(target) == 1L && !is.na(target) && is.finite(target) &&
+      target >= 0 && target == floor(target) && target <= .Machine$integer.max
+    if (!ok) return(NA_integer_)
+    at <- as.integer(target) + 1L
+    if (is.na(at) || at < 1L || at > length(elements)) return(NA_integer_)
+    return(at)
+  }
+  take <- function(field) {
+    vapply(elements, function(el) {
+      value <- el[[field]]
+      if (is.character(value) && length(value) == 1L && !is.na(value)) value else NA_character_
+    }, character(1))
+  }
+  if (identical(by, "id")) {
+    hit <- which(take("id") == target)
+  } else if (identical(by, "name")) {
+    hit <- which(take("name") == target)
+  } else {
+    hit <- which(take("name") == target)
+    if (!length(hit)) hit <- which(take("id") == target)
+  }
+  if (length(hit) == 1L) hit else as.integer(hit)
+}
+
+.vi_cfg_apply_series <- function(option, overrides, report) {
+  if (!length(overrides)) return(option)
+  found <- option[["series"]]
+  if (is.null(found)) {
+    for (override in overrides) {
+      .vi_cfg_push(report, "invalid", list(path = "series", reason = "series override has no series to modify"))
+    }
+    return(option)
+  }
+  boxed <- .vi_cfg_series_elements(found)
+  elements <- boxed$elements
+  for (override in overrides) {
+    at <- .vi_cfg_match_series(elements, override$target, override$by)
+    label <- if (is.numeric(override$target)) as.character(override$target) else override$target
+    if (length(at) != 1L || is.na(at[[1L]])) {
+      reason <- if (length(at) > 1L) {
+        "series override target is ambiguous"
+      } else {
+        "series override target was not found"
+      }
+      .vi_cfg_push(report, "invalid", list(path = paste0("series:", label), reason = reason))
+      next
+    }
+    el_path <- paste0("series[", at - 1L, "]")
+    elements[[at]] <- .vi_cfg_merge_into(
+      elements[[at]], override$option, paste0("series:", label), report, el_path, respect_user = TRUE
+    )
+  }
+  option[c("series")] <- list(if (boxed$object && length(elements) == 1L) elements[[1L]] else elements)
+  option
+}
+
+.vi_cfg_scan_null <- function(value, path, acc) {
+  if (is.null(value)) {
+    if (nzchar(path)) acc <- c(acc, path)
+    return(acc)
+  }
+  if (.vi_cfg_is_object(value)) {
+    for (nm in names(value)) {
+      child <- if (nzchar(path)) paste0(path, ".", nm) else nm
+      item <- value[[nm]]
+      if (is.null(item)) acc <- c(acc, child) else acc <- .vi_cfg_scan_null(item, child, acc)
+    }
+  } else if (.vi_cfg_is_unnamed_list(value)) {
+    for (i in seq_along(value)) acc <- .vi_cfg_scan_null(value[[i]], paste0(path, "[", i - 1L, "]"), acc)
+  }
+  acc
+}
+
+.vi_cfg_finish <- function(report, option, on_conflict, on_invalid) {
+  explicit_null <- .vi_cfg_scan_null(option, "", character())
+  out <- .vi_cfg_report_list(report, explicit_null)
+  lines <- character()
+  if (identical(on_conflict, "refuse") && length(out$conflicts)) {
+    lines <- c(lines, paste(vapply(out$conflicts, function(item) {
+      paste0(item$path, " [", item$layer, "]")
+    }, character(1)), collapse = "; "))
+  }
+  if (identical(on_invalid, "refuse") && length(out$invalid)) {
+    lines <- c(lines, paste(vapply(out$invalid, function(item) {
+      paste(item$path, item$reason)
+    }, character(1)), collapse = "; "))
+  }
+  if (length(lines)) {
+    code <- if (length(out$invalid) && identical(on_invalid, "refuse")) "CONFIG_INVALID" else "CONFIG_CONFLICT"
+    if (length(out$conflicts) && identical(on_conflict, "refuse") && length(out$invalid) && identical(on_invalid, "refuse")) {
+      code <- "CONFIG_CONFLICT"
+    }
+    .vi_cfg_stop(code, paste(lines, collapse = " | "))
+  }
+  list(option = option, report = structure(out, class = c("vi_config_report", "list")))
+}
+
+#' Resolve a native ECharts option from layered configuration.
+#'
+#' Precedence, highest first: \code{clear}, the user option, series overrides,
+#' the chart family, reusable fragments, the theme, then defaults. An absent
+#' path can be filled by a lower layer. An explicit NULL is sent as JSON null
+#' and is not filled. \code{vi_clear()} and \code{clear} remove a path. Two
+#' reusable fragments, or two series overrides, that disagree on one path
+#' conflict. Unknown schema keys and schema type mismatches follow
+#' \code{on_invalid}. The resolved list is a native option for \code{vi_chart()}
+#' and \code{vi_render()}. This function does not change the renderer.
+#'
+#' @param user Explicit native option. NULL inside a named list is explicit null.
+#' @param series One \code{vi_series_override()} or a list of them.
+#' @param family A family name or \code{vi_config_family()}.
+#' @param reusable One \code{vi_config_reuse()} or a list of them, in order.
+#' @param theme A \code{vi_config_theme()}, \code{vi_theme()}, or named option list.
+#' @param defaults \code{NULL} uses \code{vi_presentation_defaults()}.
+#'   \code{FALSE} applies no defaults.
+#' @param clear Character paths to remove after the other layers. Indexes are
+#'   0-based, as in \code{series[0].itemStyle.color}.
+#' @param on_conflict,on_invalid \code{"refuse"} or \code{"report"}.
+#' @param allow_unknown Keep keys the schema does not list and report them.
+#'   Known fields still use their declared type.
+#' @return A \code{vi_resolved_config} list with \code{option} and \code{report}.
+#' @export
+vi_resolve_config <- function(user = list(),
+                              series = NULL,
+                              family = NULL,
+                              reusable = NULL,
+                              theme = NULL,
+                              defaults = NULL,
+                              clear = NULL,
+                              on_conflict = c("refuse", "report"),
+                              on_invalid = c("refuse", "report"),
+                              allow_unknown = FALSE) {
+  on_conflict <- match.arg(on_conflict)
+  on_invalid <- match.arg(on_invalid)
+  if (!is.logical(allow_unknown) || length(allow_unknown) != 1L || is.na(allow_unknown)) {
+    .vi_cfg_stop("CONFIG_SCHEMA", "allow_unknown must be TRUE or FALSE")
+  }
+  if (is.null(user)) user <- list()
+  vi_reject_foreign(user)
+  .vi_cfg_check_object(user, "user option")
+  user <- .vi_cfg_copy(user)
+  defaults <- .vi_cfg_normalize_defaults(defaults)
+  fragments <- .vi_cfg_box(reusable, "vi_config_reuse", "reusable")
+  overrides <- .vi_cfg_box(series, "vi_series_override", "series")
+  if (!is.null(clear)) {
+    if (!is.character(clear) || !length(clear) || anyNA(clear) || any(!nzchar(clear))) {
+      .vi_cfg_stop("CONFIG_PATH", "clear must be nonempty option paths")
+    }
+    clear <- unique(clear)
+    lapply(clear, .vi_cfg_parse_path)
+  } else {
+    clear <- character()
+  }
+  report <- .vi_cfg_report_new()
+  axis_report <- .vi_cfg_report_new()
+  series_report <- .vi_cfg_report_new()
+  roles <- list(
+    axis = .vi_cfg_merge_into(list(), defaults$axis, "defaults", axis_report, ""),
+    series = .vi_cfg_merge_into(list(), defaults$series, "defaults", series_report, "")
+  )
+  option <- .vi_cfg_merge_into(list(), defaults$option, "defaults", report, "")
+  if (!is.null(theme)) {
+    roles <- .vi_cfg_accumulate_roles(roles, theme, axis_report, series_report)
+  }
+  report$axis_seed <- if (length(roles$axis)) list(value = roles$axis, winners = as.list(axis_report$winners)) else NULL
+  report$series_seed <- if (length(roles$series)) list(value = roles$series, winners = as.list(series_report$winners)) else NULL
+  if (!is.null(theme)) option <- .vi_cfg_apply_theme_option(option, theme, report)
+  for (fragment in fragments) {
+    option <- .vi_cfg_merge_into(option, fragment$option, paste0("reusable:", fragment$id), report, "")
+  }
+  option <- .vi_cfg_apply_family(option, family, report)
+  option <- .vi_cfg_merge_into(option, user, "user", report, "")
+  option <- .vi_cfg_apply_series(option, overrides, report)
+  if (length(clear)) option <- .vi_cfg_apply_clear(option, clear, report)
+  .vi_cfg_validate_root(option, .vi_cfg_schema(), report, allow_unknown)
+  finished <- .vi_cfg_finish(report, option, on_conflict, on_invalid)
+  structure(list(
+    contract = "visualizationintelligence.config",
+    version = "0.3.0",
+    option = finished$option,
+    report = finished$report
+  ), class = c("vi_resolved_config", "list"))
+}
+
+#' @export
+print.vi_resolved_config <- function(x, ...) {
+  cat(
+    "vi_resolved_config 0.3.0\n",
+    "conflicts: ", length(x$report$conflicts),
+    "  invalid: ", length(x$report$invalid),
+    "  cleared: ", length(x$report$cleared),
+    "  explicit null: ", length(x$report$explicit_null),
+    "\n",
+    sep = ""
+  )
+  invisible(x)
+}
+
+#' @export
+print.vi_config_report <- function(x, ...) {
+  cat(
+    "vi_config_report\n",
+    "conflicts: ", length(x$conflicts),
+    "  invalid: ", length(x$invalid),
+    "  unknown: ", length(x$unknown),
+    "\n",
+    sep = ""
+  )
+  invisible(x)
+}
