@@ -26,6 +26,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
 }
 
 .vi_customize_config <- function(chart,values,provided) {
+  labels<-legend<-tooltip_digits<-tooltip_formatter<-native<-NULL
   list2env(values,envir=environment())
   if(!inherits(chart,"vi_visualization"))stop("VI_CUSTOMIZE: use a retained chart",call.=FALSE)
   config<-chart$specification$configuration

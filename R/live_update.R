@@ -26,13 +26,18 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   if(requireNamespace("shiny",quietly=TRUE)&&inherits(session,c("ShinySession","session_proxy")))
     shiny::observeEvent(session$input[[out$input_id]],{
       value<-session$input[[out$input_id]]
-      if(!is.null(value)).vi_accept_ack(out,jsonlite::fromJSON(value,simplifyVector=FALSE))
+      if(!is.null(value)).vi_accept_ack(out,.vi_parse_ack(value))
     },ignoreInit=FALSE,domain=session,priority=1000)
   out
 }
 .vi_record_template <- function(proxy) {
   proxy$pending_sequence<-proxy$sequence;proxy$pending_chart<-proxy$chart
   invisible(proxy)
+}
+.vi_parse_ack <- function(value) {
+  invalid<-list(status="invalid_ack",stage="not_applied",error="VI_STATE: invalid browser acknowledgement")
+  if(!is.character(value)||length(value)!=1L||is.na(value)||!startsWith(trimws(value),"{"))return(invalid)
+  tryCatch(jsonlite::fromJSON(value,simplifyVector=FALSE),error=function(e)invalid)
 }
 .vi_accept_ack <- function(proxy,ack) {
   request<-ack$request
@@ -44,7 +49,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
     return(invisible(proxy))
   }
   sequence<-request$sequence
-  if(!is.numeric(sequence)||length(sequence)!=1L)return(invisible(proxy))
+  if(!is.numeric(sequence)||length(sequence)!=1L||is.na(sequence)||!is.finite(sequence)||sequence<1||sequence!=floor(sequence)||sequence>proxy$sequence)return(invisible(proxy))
   if(identical(ack$status,"applied")) {
     if(sequence==proxy$pending_sequence) {
       proxy$applied_chart<-proxy$pending_chart;proxy$applied_sequence<-sequence
@@ -82,7 +87,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
 vi_state <- function(proxy) {
   .vi_proxy_check(proxy);value<-proxy$session$input[[proxy$input_id]]
   if(is.null(value))return(NULL)
-  ack<-jsonlite::fromJSON(value,simplifyVector=FALSE)
+  ack<-.vi_parse_ack(value)
   .vi_accept_ack(proxy,ack);ack
 }
 #' Request current browser option and metadata readback

@@ -22,6 +22,7 @@ test_that("proxy queues exact wire and distinguishes applied browser acknowledge
  s<-live_session();c<-vi_bar(data.frame(x=1:3,a=c(2,4,6),b=c(.1,.2,.3)),"x","a")
  p<-vi_proxy("plot",s,c);expect_identical(.Random.seed,before);expect_identical(p$id,"module-plot")
  expect_null(vi_state(p))
+ s$input[['plot_vi_state']]<-'not-json';expect_identical(vi_state(p)$status,"invalid_ack");s$input<-list()
  values<-c(1.0000000000000002,.30000000000000004,-.9999999999999999)
  vi_update(p,data=data.frame(x=1:3,a=values,b=c(.1,.2,.3)),metadata=list(source=list(id="new")))
  w<-packet(s);expect_identical(w$x$id,"module-plot");expect_identical(w$x$request,1L)
