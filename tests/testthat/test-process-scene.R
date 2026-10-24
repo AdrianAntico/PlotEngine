@@ -107,3 +107,16 @@ test_that("native scene component overrides do not retain stale supplied metadat
  expect_null(n$metadata)
  expect_identical(vi_customize(c,title="Presentation")$metadata,c$metadata)
 })
+
+test_that("prepared topology without coordinates uses owned placement, nested groups and semantic edges", {
+ f<-scene_fixture();data.table::set(f$nodes$prepared$data,j="px",value=NULL);data.table::set(f$nodes$prepared$data,j="py",value=NULL)
+ data.table::set(f$links$prepared$data,j="kind",value="supplied relation");f$process$relationship_type<-vi_ref("kind","links")
+ c<-vi_process_scene(f,transition=FALSE)
+ nodes<-scene_series(c,"vi-scene-nodes")$data
+ expect_length(nodes,2);expect_true(all(vapply(nodes,function(n)all(is.finite(unlist(n$value[1:4]))),logical(1))))
+ edge<-scene_series(c,"vi-scene-edges")
+ expect_true(edge$itemPayload$arrow);expect_identical(edge$data[[1]]$value[[7]],"supplied relation")
+ expect_true(edge$data[[1]]$value[[6]]>0)
+ expect_identical(c$metadata$identities$nodes$id,c("a","b"))
+ expect_length(scene_series(c,"vi-scene-groups")$data,2)
+})

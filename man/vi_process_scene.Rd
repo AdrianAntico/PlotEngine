@@ -7,8 +7,8 @@
 vi_process_scene(
   data,
   index = 1L,
-  x = "x",
-  y = "y",
+  x = NULL,
+  y = NULL,
   label = NULL,
   width = NULL,
   height = NULL,
@@ -22,16 +22,25 @@ vi_process_scene(
   transition = TRUE,
   annotations = NULL,
   native = list(),
-  controls = NULL
+  controls = NULL,
+  layout = NULL,
+  route = "orthogonal",
+  arrow = TRUE,
+  edge_label = NULL
 )
 }
 \arguments{
 \item{data}{A vi_relationship_frames, selected vi_relationship_frame, or
-vi_supplied_frames containing positioned nodes.}
+vi_supplied_frames containing supplied nodes.}
 
 \item{index}{One-based frame selection (for frame containers).}
 
-\item{x, y}{Supplied node position column names.}
+\item{x, y}{Optional position columns; NULL uses x/y columns when present or owned layered placement.}
+
+\item{layout}{NULL for automatic supplied/layered selection, or supplied/layered.}
+\item{route}{straight or orthogonal connectors.}
+\item{arrow}{Draw target arrowheads.}
+\item{edge_label}{Optional link label column; defaults to the process relationship_type ref.}
 
 \item{label}{Optional node label column; defaults to the process node_label ref.}
 
@@ -56,7 +65,7 @@ A vi_chart accepted by vi_render(), vi_tabs(), vi_sections() and
   vi_proxy(). Only the selected frame and a small presentation recipe are retained.
 }
 \description{
-Geometry is supplied by the consumer. Identities, endpoints, scenario and
+Geometry may be supplied or placed by the owned display renderer. Identities, endpoints, scenario and
 process annotations come directly from the supplied structure. Nested group
-boxes enclose supplied descendant geometry; no graph layout is calculated.
+boxes enclose supplied descendant geometry; visual placement belongs to the owned renderer.
 }

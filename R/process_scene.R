@@ -3,13 +3,17 @@
 
 #' Render supplied process frames without rebuilding their topology
 #'
-#' Geometry is supplied by the consumer. Identities, endpoints, scenario and
+#' Geometry may be supplied or placed by the owned display renderer. Identities, endpoints, scenario and
 #' process annotations come directly from the supplied structure. Nested group
-#' boxes enclose supplied descendant geometry; no graph layout is calculated.
+#' boxes enclose descendant geometry; visual placement belongs to the owned renderer.
 #' @param data A vi_relationship_frames, selected vi_relationship_frame, or
-#'   vi_supplied_frames containing positioned nodes.
+#'   vi_supplied_frames containing supplied nodes.
 #' @param index One-based frame selection (for frame containers).
-#' @param x,y Supplied node position column names.
+#' @param x,y Optional position columns; NULL uses x/y columns when present or owned layered placement.
+#' @param layout NULL for automatic supplied/layered selection, or supplied/layered.
+#' @param route straight or orthogonal connectors.
+#' @param arrow Draw target arrowheads.
+#' @param edge_label Optional link label column; defaults to the process relationship_type ref.
 #' @param label Optional node label column; defaults to the process node_label ref.
 #' @param width,height Optional node size columns in supplied coordinate units.
 #' @param title Optional title.
@@ -22,9 +26,10 @@
 #' @return A vi_chart accepted by vi_render(), vi_tabs(), vi_sections() and
 #'   vi_proxy(). Only the selected frame and a small presentation recipe are retained.
 #' @export
-vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,height=NULL,
+vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,height=NULL,
  title=NULL,node_fill=NULL,edge_color=NULL,label_color=NULL,background=NULL,
- x_range=NULL,y_range=NULL,transition=TRUE,annotations=NULL,native=list(),controls=NULL) {
+ x_range=NULL,y_range=NULL,transition=TRUE,annotations=NULL,native=list(),controls=NULL,
+ layout=NULL,route="orthogonal",arrow=TRUE,edge_label=NULL) {
   args<-as.list(environment());args$data<-NULL;args$index<-NULL
   .vi_process_scene_build(data,index,args)
 }
@@ -49,7 +54,11 @@ vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,hei
   label<-args$label
   if(is.null(label)&&!is.null(p$node_label))label<-p$node_label$column
   if(is.null(label)&&length(n$metadata$frame$keys)==1L)label<-n$metadata$frame$keys[[1L]]$column
-  nodes<-data.frame(id=ids,x=column(args$x),y=column(args$y),stringsAsFactors=FALSE)
+  nodes<-data.frame(id=ids,stringsAsFactors=FALSE)
+  cx<-args$x;cy<-args$y
+  if(is.null(cx)&&is.null(cy)&&all(c("x","y")%in%names(n$data))){cx<-"x";cy<-"y"}
+  if(!is.null(cx))nodes$x<-column(cx)
+  if(!is.null(cy))nodes$y<-column(cy)
   for(field in c("label","width","height")) {
     value<-column(if(field=="label")label else args[[field]],TRUE)
     if(!is.null(value))nodes[[field]]<-value
@@ -57,51 +66,39 @@ vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,hei
   edges<-NULL
   if(!is.null(links))edges<-data.frame(id=if(length(mapping$relationship_entity_index))paste0("relationship:",mapping$relationship_entity_index) else character(),
     source=ids[mapping$source_index+1L],target=ids[mapping$target_index+1L],stringsAsFactors=FALSE)
+  edge_label<-args$edge_label
+  if(is.null(edge_label)&&!is.null(p$relationship_type))edge_label<-p$relationship_type$column
+  if(!is.null(edge_label)&&!is.null(edges)) {
+    if(!is.character(edge_label)||length(edge_label)!=1L||!edge_label%in%names(links$data))
+      stop("VI_PROCESS_SCENE: mapped link label column is missing",call.=FALSE)
+    edges<-lapply(seq_len(nrow(edges)),function(i){r<-as.list(edges[i,,drop=FALSE]);value<-links$data[[edge_label]][i];if(!is.na(value))r$label<-as.character(value);r})
+  }
   groups<-NULL
   if(!is.null(p$groups)) {
     membership<-p$node_group_index;parents<-p$parent_index
     nodes$group<-ifelse(is.na(membership),NA_character_,paste0("group:",membership))
     # Grok's optional record fields use absence rather than NA. Node records
     # below omit ungrouped membership. Empty registry groups stay in metadata.
-    count<-nrow(p$groups);bounds<-matrix(NA_real_,nrow=count,ncol=4L)
-    combine<-function(a,b)if(anyNA(a))b else c(min(a[1],b[1]),max(a[2],b[2]),min(a[3],b[3]),max(a[4],b[4]))
-    # One pass over supplied membership, then leaf-to-root box propagation.
-    # Inactive registries do not scan the node table once per group.
-    members<-split(which(!is.na(membership)),membership[!is.na(membership)])
-    for(key in names(members)) {
-      idx<-members[[key]]
-      w<-if(is.null(nodes$width))16 else nodes$width[idx]
-      h<-if(is.null(nodes$height))10 else nodes$height[idx]
-      bounds[as.integer(key)+1L,]<-c(min(nodes$x[idx]-w/2),max(nodes$x[idx]+w/2),
-        min(nodes$y[idx]-h/2),max(nodes$y[idx]+h/2))
+    # Preserve supplied group identity/parentage, but send only active groups
+    # and their ancestors. The owner renderer alone computes display boxes.
+    active<-unique(membership[!is.na(membership)])+1L
+    frontier<-active
+    while(length(frontier)) {
+      ancestors<-unique(parents[frontier]);ancestors<-ancestors[!is.na(ancestors)]+1L
+      frontier<-setdiff(ancestors,active);active<-c(active,frontier)
     }
-    children<-tabulate(parents+1L,nbins=count)
-    leaves<-which(children==0L);queue<-integer(count);tail<-length(leaves);queue[seq_along(leaves)]<-leaves;cursor<-1L
-    while(cursor<=tail) {
-      g<-queue[cursor];cursor<-cursor+1L
-      if(!anyNA(bounds[g,]))bounds[g,]<-bounds[g,]+c(-4,4,-4,4)
-      parent<-parents[g]
-      if(!is.na(parent)) {
-        parent<-parent+1L
-        if(!anyNA(bounds[g,]))bounds[parent,]<-combine(bounds[parent,],bounds[g,])
-        children[parent]<-children[parent]-1L
-        if(children[parent]==0L){tail<-tail+1L;queue[tail]<-parent}
-      }
-    }
-    rows<-list()
-    for(g in which(!is.na(bounds[,1]))) {
-      box<-bounds[g,]
+    groups<-lapply(sort(active),function(g) {
       name<-if("label"%in%names(p$groups))as.character(p$groups$label[g]) else as.character(p$groups[[p$group_id$column]][g])
-      rows[[length(rows)+1L]]<-list(id=paste0("group:",g-1L),label=name,
-        x=(box[1]+box[2])/2,y=(box[3]+box[4])/2,width=box[2]-box[1],height=box[4]-box[3])
-    }
-    groups<-rows
+      r<-list(id=paste0("group:",g-1L),label=name)
+      if(!is.na(parents[g]))r$parent<-paste0("group:",parents[g])
+      r
+    })
     nodes<-lapply(seq_len(nrow(nodes)),function(i){r<-as.list(nodes[i,,drop=FALSE]);if(is.na(r$group))r$group<-NULL;r})
   }
-  style<-args[c("node_fill","edge_color","label_color","background")]
+  style<-args[c("node_fill","edge_color","label_color","background","route","arrow")]
   style<-Filter(Negate(is.null),style);if(!length(style))style<-NULL
   chart<-vi_scene(nodes,edges,groups,args$annotations,args$x_range,args$y_range,
-    style,args$title,args$transition)
+    style,args$title,args$transition,layout=args$layout)
   if(length(args$native))chart$option<-vi_resolve_config(user=args$native,defaults=chart$option,allow_unknown=TRUE)$option
   if(!is.null(args$controls)) {
     ct<-vi_as_controls(args$controls)
