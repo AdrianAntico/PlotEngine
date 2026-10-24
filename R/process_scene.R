@@ -119,6 +119,7 @@ vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,hei
     relationship_type=if(is.null(links))NULL else semantic(p$relationship_type,links$data),
     state_kind=semantic(n$metadata$frame$state_kind,n$data))
   if(!selected_owned)chart$metadata<-data.table::copy(chart$metadata)
+  if(any(c("series","dataset")%in%names(args$native)))chart$metadata<-NULL
   chart$scene<-args
   class(chart)<-c("vi_process_scene",class(chart));chart
 }
@@ -145,6 +146,7 @@ vi_process_scene <- function(data,index=1L,x="x",y="y",label=NULL,width=NULL,hei
   chart$option<-vi_resolve_config(user=patch,defaults=chart$option,allow_unknown=TRUE)$option
   # Retain only explicit presentation overrides across a later frame selection.
   if(!is.null(chart$scene))chart$scene$native<-.vi_object_merge(chart$scene$native,patch)
+  if(any(c("series","dataset")%in%names(patch)))chart$metadata<-NULL
   chart
 }
 

@@ -99,3 +99,11 @@ test_that("selected supplied frames retain caller ownership at the presentation 
  data.table::set(f$process$groups,1L,"id","caller-change")
  expect_identical(c$metadata$process$groups$id[1],"root")
 })
+
+test_that("native scene component overrides do not retain stale supplied metadata", {
+ c<-vi_process_scene(scene_fixture(),x="px",y="py",transition=FALSE)
+ expect_null(vi_customize(c,native=list(series=list(list(type="scatter",data=list(c(1,2))))))$metadata)
+ n<-vi_process_scene(scene_fixture(),x="px",y="py",transition=FALSE,native=list(series=vi_replace(list(list(type="scatter",data=list(c(1,2)))))))
+ expect_null(n$metadata)
+ expect_identical(vi_customize(c,title="Presentation")$metadata,c$metadata)
+})

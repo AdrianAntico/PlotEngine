@@ -38,6 +38,7 @@ Scenes use Grok's registered custom painters, payload contract 0.1.1 and the exi
 - Scene series reset in place; compatible ordinary zoom and legend state survive according to VI-UPDATE-1.0. Point selection resets on full model replacement. Scene transition interpolation is engine presentation, not scientific interpolation.
 - A live bridge command is queued until browser acknowledgment. Connected native actions coordinate charts; multi-output R updates are separate messages, not an atomic transaction.
 - Dataset append remains unsupported; use complete live data updates. Native inline scatter/lines append retains its documented engine limits.
+- Native scene `series`/`dataset` overrides conservatively clear supplied-source metadata (including presentation-only series patches); an explicit later metadata replacement is consumer-owned.
 - Renderer/init-theme changes need explicit remount. Ordinary chart theme/config customization remains available without remount. Scene native shortcuts cover only documented arguments; full native options remain available.
 - Numerical transport retains 17-digit doubles and signed-zero metadata readback. POSIXct precision and int64 limitations remain as previously documented; no universal engine-arithmetic fidelity claim.
 - Browser memory/timing samples are scoped observations, not broad performance certification. Accessibility, concurrency/timeout coverage, cross-browser coverage and independent acceptance of this new exact candidate remain open. No blanket Product-Ready 8+ claim.
