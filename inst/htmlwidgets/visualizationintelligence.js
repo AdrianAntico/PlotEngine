@@ -15,6 +15,7 @@ HTMLWidgets.widget({
     var observer = null;
     var liveRenderer = "canvas";
     var liveTheme = "";
+    var registeredSeries = 0;
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -90,6 +91,7 @@ HTMLWidgets.widget({
       el.setAttribute("data-vi-group", controls.group || "");
       el.setAttribute("data-vi-connect", controls.connect === true ? "true" : "false");
       el.setAttribute("data-vi-update", updateMode(controls));
+      el.setAttribute("data-vi-series", String(registeredSeries));
       el.setAttribute("data-vi-connected", connected ? "true" : "false");
     }
 
@@ -227,6 +229,25 @@ HTMLWidgets.widget({
       return update;
     }
 
+    /* vi-series-start */
+    function registerPainters(controls) {
+      var series = controls && controls.registerSeries;
+      var registered = 0;
+      if (Array.isArray(series)) {
+        for (var i = 0; i < series.length; i++) {
+          var item = series[i];
+          if (!item || typeof item.name !== "string" || item.name.length === 0 ||
+              typeof item.render !== "function") {
+            continue;
+          }
+          echarts.registerCustomSeries(item.name, item.render);
+          registered += 1;
+        }
+      }
+      return registered;
+    }
+    /* vi-series-end */
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -254,6 +275,8 @@ HTMLWidgets.widget({
     return {
       renderValue: function(x) {
         var controls = (x && x.controls) || {};
+        // Named painters are page-global. Register before merge, reset, and init.
+        registeredSeries = registerPainters(controls);
         var mode = updateMode(controls);
         if (mode === "merge" && chartLive()) {
           chart.setOption((x && x.option) || {}, mergeUpdate(controls));

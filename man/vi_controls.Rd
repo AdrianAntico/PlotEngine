@@ -13,7 +13,8 @@ vi_controls(
   group = NULL,
   connect = NULL,
   update = NULL,
-  replace_merge = NULL
+  replace_merge = NULL,
+  register_series = NULL
 )
 }
 \arguments{
@@ -47,11 +48,19 @@ Merge and reset keep the renderer and theme from init.}
 \item{replace_merge}{Component names passed as \code{replaceMerge} on a
 merge. \code{NULL} omits the field. One name is stored as a one-element
 list so the wire is a JSON array.}
+
+\item{register_series}{One custom-series painter, a list of painters, or
+\code{NULL}. Each painter is a list with \code{name} and \code{render}.
+\code{render} is an \code{htmlwidgets::JS()} function. The widget calls
+\code{echarts.registerCustomSeries(name, render)} before
+\code{setOption}. A later series may set \code{renderItem} to that name.
+One painter is stored as a one-element list so the wire is a JSON array.
+A character string is refused and is not evaluated.}
 }
 \value{
 A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
-\code{connect}, \code{update}, and \code{replace_merge} are additive
-rendering fields.
+\code{connect}, \code{update}, \code{replace_merge}, and
+\code{register_series} are additive rendering fields.
 }
 \description{
 Widget controls kept separate from the ECharts option.

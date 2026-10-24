@@ -239,16 +239,29 @@ list(
   group = NULL | "group id",
   connect = false | true,
   update = "replace" | "merge" | "reset",
-  replaceMerge = NULL | ["series", ...]
+  replaceMerge = NULL | ["series", ...],
+  registerSeries = NULL | [{name, render}, ...]
 )
 ```
 
-`register_theme` in R is `registerTheme` on the widget. `renderer` replaces
-`init$renderer` when both are set. Handlers are not copied into `option`.
+`register_theme` in R is `registerTheme` on the widget. `register_series`
+in R is `registerSeries` on the widget. One painter is stored as a
+one-element list so the wire is a JSON array. `render` is an
+`htmlwidgets::JS()` function. A character string is refused and is not
+wrapped. `vi_on()` remains the only place a character handler is wrapped
+in `htmlwidgets::JS()`. `renderer` replaces `init$renderer` when both are
+set. Handlers are not copied into `option`.
 
 There is no `x$opts` alias.
 
 ## Browser lifecycle
+
+Before merge, reset, or init, the widget calls
+`echarts.registerCustomSeries(name, render)` for each `registerSeries`
+record whose `render` is a function. Zero records register nothing. A
+render value that is not a function is skipped and is not evaluated. The
+same name on a later render replaces that painter. Names are global to the
+page, as registered themes are.
 
 The widget script, in order:
 
@@ -307,10 +320,11 @@ chart and inits a new one. `"reset"` keeps the instance when the renderer
 and theme are unchanged.
 
 The element records `data-vi-handlers`, `data-vi-renderer`, `data-vi-theme`,
-`data-vi-group`, `data-vi-connect`, `data-vi-update`, and
+`data-vi-group`, `data-vi-connect`, `data-vi-update`, `data-vi-series`, and
 `data-vi-connected` after a successful bind. `data-vi-handlers` is the
-number of handlers passed to `chart.on`. `data-vi-connected` is `"true"`
-when that render called `echarts.connect`.
+number of handlers passed to `chart.on`. `data-vi-series` is the number of
+custom series painters registered on that render. `data-vi-connected` is
+`"true"` when that render called `echarts.connect`.
 
 Brush selection, drill-down, and custom series stay native ECharts options
 plus `vi_on()` handlers. A handler runs with the chart as `this`, so
@@ -339,7 +353,14 @@ charts keep using `group` and `connect`. This package does not play a clock.
 
 The package does not load D3 or `echarts-gl`. Supplied 2D geometry,
 including a custom series `renderItem`, uses the pinned ECharts canvas or
-SVG renderer. A 3D bundle remains a later pin.
+SVG renderer. A 3D bundle remains a later pin. A series may set
+`renderItem` to a name registered with `register_series`. The function
+stays on the controls record. `itemPayload` is a series field the caller
+supplies, and the painter reads it as `params.itemPayload`. The renderer
+does not create that payload, does not wrap a character painter in
+`htmlwidgets::JS()`, and does not fill geometry for an entity the frame
+omits. A resize calls the painter again through the chart coordinate
+system.
 
 ## Placement board
 
@@ -459,6 +480,33 @@ Custom series render function, placed on the option by the caller:
 option$series[[1]]$renderItem <- htmlwidgets::JS(
   "function(params, api) { var p = api.coord([api.value(0), api.value(1)]); return {type:'circle', shape:{cx:p[0], cy:p[1], r:14}, style: api.style({fill:'#c3107a'})}; }"
 )
+```
+
+The same painter registered once, then named by a supplied frame. A later
+frame keeps the name and replaces `data`. `itemPayload` travels on the
+series:
+
+```r
+painter <- htmlwidgets::JS(
+  "function(params, api) { var p = api.coord([api.value(0), api.value(1)]); var q = api.coord([api.value(0) + api.value(2), api.value(1) - api.value(3)]); return {type:'rect', shape:{x:Math.min(p[0], q[0]), y:Math.min(p[1], q[1]), width:Math.abs(q[0] - p[0]), height:Math.abs(q[1] - p[1])}, style: api.style()}; }"
+)
+vi_render(vi_chart(
+  list(
+    xAxis = list(type = "value", min = 0, max = 100, show = FALSE),
+    yAxis = list(type = "value", min = 0, max = 100, show = FALSE),
+    series = list(list(
+      type = "custom",
+      id = "process",
+      renderItem = "viProcess",
+      itemPayload = list(lane = 8),
+      data = list(list(id = "ingest", name = "Ingest", value = c(10, 80, 18, 12)))
+    ))
+  ),
+  vi_controls(
+    update = "reset",
+    register_series = list(name = "viProcess", render = painter)
+  )
+))
 ```
 
 Linked charts and a later merge:
