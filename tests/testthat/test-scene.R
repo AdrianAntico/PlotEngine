@@ -306,7 +306,7 @@ test_that("layered placement, nested groups, and orthogonal routes keep identiti
 
   root <- normalizePath(testthat::test_path("..", ".."), winslash = "/")
   widget <- paste(readLines(
-    file.path(root, "inst", "htmlwidgets", "visualizationintelligence.js"),
+    system.file("htmlwidgets", "visualizationintelligence.js", package = "VisualizationIntelligence"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(widget, "vi-share-selection", fixed = TRUE)

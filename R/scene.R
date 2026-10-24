@@ -281,8 +281,8 @@
 }
 
 .vi_scene_assign_layers <- function(ids, edges) {
-  layer <- setNames(rep(NA_integer_, length(ids)), ids)
-  incoming <- setNames(rep(0L, length(ids)), ids)
+  layer <- stats::setNames(rep(NA_integer_, length(ids)), ids)
+  incoming <- stats::setNames(rep(0L, length(ids)), ids)
   for (edge in edges) {
     incoming[[edge$target]] <- incoming[[edge$target]] + 1L
   }
