@@ -1,8 +1,8 @@
 Package: VisualizationIntelligence
 Type: Package
 Title: Native ECharts Visualization and Capability Discovery
-Version: 0.2.0
-Date: 2026-10-23
+Version: 0.3.0
+Date: 2026-10-24
 Authors@R: person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph"))
 Description: Authors native Apache ECharts options, composes prepared analytical
     data into charts, and provides a versioned visualization capability catalog.

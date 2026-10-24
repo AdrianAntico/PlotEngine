@@ -88,3 +88,6 @@ export(vi_calendar_groups)
 export(vi_missing_indicators)
 export(vi_column_info)
 export(vi_prepare_series)
+
+export(vi_data_settings)
+export(vi_prepare_plot_data)
