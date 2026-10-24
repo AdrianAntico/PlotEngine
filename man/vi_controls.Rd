@@ -12,7 +12,8 @@ vi_controls(
   init = NULL,
   group = NULL,
   connect = NULL,
-  update = NULL
+  update = NULL,
+  replace_merge = NULL
 )
 }
 \arguments{
@@ -38,12 +39,19 @@ to an empty string so this chart leaves a connected group id.}
 
 \item{update}{\code{"replace"} disposes and inits on each render.
 \code{"merge"} calls \code{setOption} with \code{notMerge = false} when a
-chart is already bound, then rebinds handlers. \code{NULL} is
-\code{"replace"}. Merge keeps the renderer and theme from init.}
+chart is already bound, then rebinds handlers. \code{"reset"} calls
+\code{setOption} with \code{notMerge = true} on that same chart when the
+renderer and theme are unchanged. \code{NULL} is \code{"replace"}.
+Merge and reset keep the renderer and theme from init.}
+
+\item{replace_merge}{Component names passed as \code{replaceMerge} on a
+merge. \code{NULL} omits the field. One name is stored as a one-element
+list so the wire is a JSON array.}
 }
 \value{
 A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
-\code{connect} and \code{update} are additive rendering fields.
+\code{connect}, \code{update}, and \code{replace_merge} are additive
+rendering fields.
 }
 \description{
 Widget controls kept separate from the ECharts option.

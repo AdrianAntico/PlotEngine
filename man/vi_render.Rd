@@ -20,7 +20,7 @@ vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
 \value{
 An htmlwidget of type \code{visualizationintelligence}.
   \code{widget$x$option} is the ECharts option. \code{widget$x$controls}
-  holds renderer, theme, handlers, group, connect, and update.
+  holds renderer, theme, handlers, group, connect, update, and replaceMerge.
 }
 \description{
 A payload dataset is attached only when \code{option$dataset} is \code{NULL}.

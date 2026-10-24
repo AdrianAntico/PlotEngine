@@ -225,7 +225,8 @@ list(
   init = NULL | named list,
   group = NULL | "group id",
   connect = false | true,
-  update = "replace" | "merge"
+  update = "replace" | "merge" | "reset",
+  replaceMerge = NULL | ["series", ...]
 )
 ```
 
@@ -240,18 +241,27 @@ The widget script, in order:
 
 1. When `controls.update` is `"merge"` and this element already has a chart,
    calls `chart.setOption(option, {notMerge: false})` with the option it
-   received, including `dataset`. It removes the handlers this widget bound
+   received, including `dataset`. A non-empty `controls.replaceMerge` array
+   is passed as `replaceMerge`. It removes the handlers this widget bound
    on the previous render, binds the current handlers, reapplies group and
    connect, and skips init. Merge keeps the renderer and the theme from the
-   existing chart. Merge does not omit `dataset`.
-2. Otherwise disposes an existing chart on that element.
-3. Copies `controls.init` into the `echarts.init` option object.
-4. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
-5. Calls `echarts.registerTheme(name, theme)` when `registerTheme` is set.
-6. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
+   existing chart. Merge does not omit `dataset`. Ordinary merge does not
+   delete a series the new option omits. `replaceMerge` names the component
+   lists that are replaced wholesale.
+2. When `controls.update` is `"reset"`, a chart is already bound, and the
+   renderer and theme are the ones from init, calls `chart.setOption` with
+   `{notMerge: true}` on that same chart. The unread-dataset rule in step 8
+   applies. Handlers, group, and connect are rebound. A renderer or theme
+   change falls through to dispose and init. `replaceMerge` is not sent,
+   because the whole model is replaced.
+3. Otherwise disposes an existing chart on that element.
+4. Copies `controls.init` into the `echarts.init` option object.
+5. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
+6. Calls `echarts.registerTheme(name, theme)` when `registerTheme` is set.
+7. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
    JavaScript `null`. The built-in theme name `"dark"` is a theme string,
    not a theme object.
-7. Calls `chart.setOption` with `{notMerge: true}`. On this replace path,
+8. Calls `chart.setOption` with `{notMerge: true}`. On this replace path,
    when every series already owns `data`, `nodes`, `links`, or `edges`,
    none of those series encode a dimension by name or set `datasetIndex`
    or `datasetId`, no dataset uses `transform`, `fromDatasetId`, or
@@ -260,25 +270,28 @@ The widget script, in order:
    is unchanged. A series that encodes a column by name, selects a dataset,
    or has no data of its own keeps `dataset`. The script does not clone
    the option through an evaluator.
-8. Calls `chart.on(event, query, handler)` when `query` is a non-empty
+9. Calls `chart.on(event, query, handler)` when `query` is a non-empty
    object. A null query, an array, or an empty object uses
    `chart.on(event, handler)`. An empty R query list is stored as `NULL`
    before it reaches the widget. Pass several handlers as
    `list(vi_on(), vi_on())`. `c()` repeats the record names and is refused.
-9. Sets `chart.group` to `group` and calls `echarts.connect(group)` when
+10. Sets `chart.group` to `group` and calls `echarts.connect(group)` when
    `connect` is true. When `connect` is false, sets `chart.group` to an empty
    string, including on a later render. ECharts links every chart whose
    `chart.group` equals a connected id. `echarts.disconnect` is not called
    from one chart, because that flag belongs to the group id.
    `data-vi-group` records the requested group name.
-10. Resizes when the recorded width and height are positive. A
+11. Resizes when the recorded width and height are positive. A
     `ResizeObserver` on the element calls `chart.resize` with the element's
     client width and height when both are positive. A later observation of
-    the same pixel size does not call `resize` again.
+    the same pixel size does not call `resize` again. The htmlwidgets
+    `resize` callback uses that client size when both sides are positive,
+    and the width and height it was given otherwise.
 
-`resize` calls `chart.resize`. `getChart` returns the ECharts instance.
+`getChart` returns the ECharts instance.
 The default `update` is `"replace"`, so a second `renderValue` disposes the
-chart and inits a new one.
+chart and inits a new one. `"reset"` keeps the instance when the renderer
+and theme are unchanged.
 
 The element records `data-vi-handlers`, `data-vi-renderer`, `data-vi-theme`,
 `data-vi-group`, `data-vi-connect`, `data-vi-update`, and
@@ -294,6 +307,26 @@ add a brush or drill constructor.
 Finite doubles still use 17 significant digits on
 `htmlwidgets:::toJSON(htmlwidgets:::createPayload(widget))`. The package
 does not replace `htmlwidgets:::toJSON`.
+
+## Supplied frames
+
+`vi_prepare_frames()` and `vi_frame_data()` belong to data preparation.
+This renderer does not read that object. It does not fill absent entities,
+interpolate coordinates, or estimate a transition. A frame reaches the
+browser as the ECharts option the chart author built for that frame.
+Series `id` and data `id` in that option are the identities ECharts keeps.
+A prepared `entity_index` is a caller-supplied id, and this renderer does
+not renumber it.
+
+`"reset"` replaces the model on the current chart, so entities omitted from
+the new option are omitted from the model, while a caller-supplied
+`universalTransition` can run. `"merge"` with `replaceMerge` replaces the
+named component lists and leaves the other components in place. Coordinated
+charts keep using `group` and `connect`. This package does not play a clock.
+
+The package does not load D3 or `echarts-gl`. Supplied 2D geometry,
+including a custom series `renderItem`, uses the pinned ECharts canvas or
+SVG renderer. A 3D bundle remains a later pin.
 
 ## Placement board
 

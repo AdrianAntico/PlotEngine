@@ -89,7 +89,7 @@ HTMLWidgets.widget({
       el.setAttribute("data-vi-theme", liveTheme);
       el.setAttribute("data-vi-group", controls.group || "");
       el.setAttribute("data-vi-connect", controls.connect === true ? "true" : "false");
-      el.setAttribute("data-vi-update", controls.update === "merge" ? "merge" : "replace");
+      el.setAttribute("data-vi-update", updateMode(controls));
       el.setAttribute("data-vi-connected", connected ? "true" : "false");
     }
 
@@ -204,6 +204,29 @@ HTMLWidgets.widget({
     }
     /* vi-display-end */
 
+    function updateMode(controls) {
+      var mode = controls && controls.update;
+      if (mode === "merge" || mode === "reset") {
+        return mode;
+      }
+      return "replace";
+    }
+
+    function sameEngine(controls) {
+      var renderer = (controls && controls.renderer) || "canvas";
+      var theme = (controls && controls.theme) || "";
+      return renderer === liveRenderer && theme === liveTheme;
+    }
+
+    function mergeUpdate(controls) {
+      var update = {notMerge: false};
+      var replaceMerge = controls && controls.replaceMerge;
+      if (Array.isArray(replaceMerge) && replaceMerge.length > 0) {
+        update.replaceMerge = replaceMerge;
+      }
+      return update;
+    }
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -231,9 +254,9 @@ HTMLWidgets.widget({
     return {
       renderValue: function(x) {
         var controls = (x && x.controls) || {};
-        var mode = controls.update === "merge" ? "merge" : "replace";
+        var mode = updateMode(controls);
         if (mode === "merge" && chartLive()) {
-          chart.setOption((x && x.option) || {}, {notMerge: false});
+          chart.setOption((x && x.option) || {}, mergeUpdate(controls));
           unbind();
           var bound = bindHandlers(controls);
           var connected = applyGroup(controls);
@@ -241,6 +264,18 @@ HTMLWidgets.widget({
             resizeTo(lastWidth, lastHeight);
           }
           mark(controls, bound, connected);
+          observe();
+          return;
+        }
+        if (mode === "reset" && chartLive() && sameEngine(controls)) {
+          chart.setOption(displayOption((x && x.option) || {}), {notMerge: true});
+          unbind();
+          var resetBound = bindHandlers(controls);
+          var resetConnected = applyGroup(controls);
+          if (lastWidth > 0 && lastHeight > 0) {
+            resizeTo(lastWidth, lastHeight);
+          }
+          mark(controls, resetBound, resetConnected);
           observe();
           return;
         }
@@ -254,6 +289,12 @@ HTMLWidgets.widget({
         initChart(x, controls);
       },
       resize: function(newWidth, newHeight) {
+        var w = el.clientWidth;
+        var h = el.clientHeight;
+        if (w > 0 && h > 0) {
+          resizeTo(w, h);
+          return;
+        }
         resizeTo(newWidth, newHeight);
       },
       getChart: function() {

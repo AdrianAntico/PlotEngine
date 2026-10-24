@@ -6,7 +6,8 @@ test_that("replace rendering omits an unread dataset and leaves the option in pl
     warn = FALSE
   ), collapse = "\n")
   expect_match(script, "chart.setOption(displayOption((x && x.option) || {}), {notMerge: true})", fixed = TRUE)
-  expect_match(script, "chart.setOption((x && x.option) || {}, {notMerge: false})", fixed = TRUE)
+  expect_match(script, "chart.setOption((x && x.option) || {}, mergeUpdate(controls))", fixed = TRUE)
+  expect_match(script, "notMerge: false", fixed = TRUE)
   expect_no_match(script, "eval(", fixed = TRUE)
   start_mark <- "/* vi-display-start */"
   end_mark <- "/* vi-display-end */"

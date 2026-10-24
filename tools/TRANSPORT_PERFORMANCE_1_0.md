@@ -177,3 +177,18 @@ The same headless Edge session then called the replace-path function on the real
 | named `encode`, n = 6 | 9 | 8,932,988 | 5,907,799 | 6 | present |
 
 The copied option had no `dataset` property, the widget option still had its dataset, and the series array was the same reference. The named-encode option was returned unchanged. `setOption` time did not move. The unread dataset accounted for the extra heap after `gc()`.
+
+## Supplied-frame update
+
+Measured on 2026-10-24 in the same headless Edge session, canvas, `animation: false`, pinned ECharts 6.1.0. `gc()` ran before the timed call. One category line, id `estimate`. Dispose is `dispose`, `init`, and `setOption`. Reset is `setOption` with `notMerge: true` on the existing chart.
+
+| n | Path | Milliseconds | Heap before | Heap after | `data.count()` | Same chart id |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 20,000 | dispose and init | 48 | 7,179,072 | 16,498,494 | 20,000 | no |
+| 20,000 | reset | 37 | 8,497,816 | 13,378,036 | 20,000 | yes |
+| 100,000 | dispose and init | 151 | 17,238,782 | 49,415,009 | 100,000 | no |
+| 100,000 | reset | 148 | 19,929,242 | 67,416,226 | 100,000 | yes |
+
+Reset does not shorten the 100,000-row call. It keeps the chart instance, which is what a caller-supplied `universalTransition` needs. The higher heap after reset is the previous model still attached to that instance when the sample was taken.
+
+A two-series chart then received one series. Ordinary merge left series ids `keep` and `drop`. `replaceMerge: ["series"]` left `keep` and `data.count()` 1. A following `notMerge: true` reset also left `keep` and one point. The renderer does not invent the missing series. D3 and echarts-gl were not loaded.

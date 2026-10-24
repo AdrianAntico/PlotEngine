@@ -159,10 +159,16 @@ vi_normalize_on <- function(on) {
 #'   to an empty string so this chart leaves a connected group id.
 #' @param update \code{"replace"} disposes and inits on each render.
 #'   \code{"merge"} calls \code{setOption} with \code{notMerge = false} when a
-#'   chart is already bound, then rebinds handlers. \code{NULL} is
-#'   \code{"replace"}. Merge keeps the renderer and theme from init.
+#'   chart is already bound, then rebinds handlers. \code{"reset"} calls
+#'   \code{setOption} with \code{notMerge = true} on that same chart when the
+#'   renderer and theme are unchanged. \code{NULL} is \code{"replace"}.
+#'   Merge and reset keep the renderer and theme from init.
+#' @param replace_merge Component names passed as \code{replaceMerge} on a
+#'   merge. \code{NULL} omits the field. One name is stored as a one-element
+#'   list so the wire is a JSON array.
 #' @return A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
-#'   \code{connect} and \code{update} are additive rendering fields.
+#'   \code{connect}, \code{update}, and \code{replace_merge} are additive
+#'   rendering fields.
 #' @export
 vi_controls <- function(renderer = c("canvas", "svg"),
                         theme = NULL,
@@ -171,7 +177,8 @@ vi_controls <- function(renderer = c("canvas", "svg"),
                         init = NULL,
                         group = NULL,
                         connect = NULL,
-                        update = NULL) {
+                        update = NULL,
+                        replace_merge = NULL) {
   renderer <- match.arg(renderer)
   if (!is.null(theme)) {
     if (!is.character(theme) || length(theme) != 1L || is.na(theme) || !nzchar(theme)) {
@@ -219,9 +226,10 @@ vi_controls <- function(renderer = c("canvas", "svg"),
   if (is.null(update)) {
     update <- "replace"
   } else if (!is.character(update) || length(update) != 1L || is.na(update) ||
-             !update %in% c("replace", "merge")) {
-    stop("`update` must be \"replace\", \"merge\", or NULL.", call. = FALSE)
+             !update %in% c("replace", "merge", "reset")) {
+    stop("`update` must be \"replace\", \"merge\", \"reset\", or NULL.", call. = FALSE)
   }
+  replace_merge <- vi_replace_merge(replace_merge)
   structure(
     list(
       contract = "visualizationintelligence.controls",
@@ -233,10 +241,34 @@ vi_controls <- function(renderer = c("canvas", "svg"),
       init = init,
       group = group,
       connect = connect,
-      update = update
+      update = update,
+      replace_merge = replace_merge
     ),
     class = c("vi_controls", "list")
   )
+}
+
+vi_replace_merge <- function(replace_merge) {
+  if (is.null(replace_merge)) {
+    return(NULL)
+  }
+  if (is.character(replace_merge)) {
+    replace_merge <- as.list(replace_merge)
+  }
+  if (!is.list(replace_merge) || is.data.frame(replace_merge) || length(replace_merge) == 0L) {
+    stop("`replace_merge` must name at least one ECharts component, or be NULL.", call. = FALSE)
+  }
+  replace_merge <- unname(replace_merge)
+  for (item in replace_merge) {
+    if (!is.character(item) || length(item) != 1L || is.na(item) || !nzchar(item)) {
+      stop("`replace_merge` must contain non-empty component names.", call. = FALSE)
+    }
+  }
+  component_names <- unlist(replace_merge, use.names = FALSE)
+  if (anyDuplicated(component_names)) {
+    stop("`replace_merge` names a component more than once.", call. = FALSE)
+  }
+  replace_merge
 }
 
 vi_as_option <- function(option) {

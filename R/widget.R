@@ -44,7 +44,8 @@ vi_controls_for_widget <- function(controls) {
     init = controls[["init"]],
     group = controls[["group"]],
     connect = isTRUE(connect),
-    update = if (identical(update, "merge")) "merge" else "replace"
+    update = if (identical(update, "merge") || identical(update, "reset")) update else "replace",
+    replaceMerge = controls[["replace_merge"]]
   )
 }
 
@@ -84,7 +85,7 @@ vi_as_chart <- function(chart) {
 #' @param elementId Optional DOM id.
 #' @return An htmlwidget of type \code{visualizationintelligence}.
 #'   \code{widget$x$option} is the ECharts option. \code{widget$x$controls}
-#'   holds renderer, theme, handlers, group, connect, and update.
+#'   holds renderer, theme, handlers, group, connect, update, and replaceMerge.
 #' @importFrom htmlwidgets JS createWidget shinyRenderWidget shinyWidgetOutput sizingPolicy
 #' @export
 vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL) {
