@@ -159,10 +159,23 @@ vi_normalize_on <- function(on) {
 #'   to an empty string so this chart leaves a connected group id.
 #' @param update \code{"replace"} disposes and inits on each render.
 #'   \code{"merge"} calls \code{setOption} with \code{notMerge = false} when a
-#'   chart is already bound, then rebinds handlers. \code{NULL} is
-#'   \code{"replace"}. Merge keeps the renderer and theme from init.
+#'   chart is already bound, then rebinds handlers. \code{"reset"} calls
+#'   \code{setOption} with \code{notMerge = true} on that same chart when the
+#'   renderer and theme are unchanged. \code{NULL} is \code{"replace"}.
+#'   Merge and reset keep the renderer and theme from init.
+#' @param replace_merge Component names passed as \code{replaceMerge} on a
+#'   merge. \code{NULL} omits the field. One name is stored as a one-element
+#'   list so the wire is a JSON array.
+#' @param register_series One custom-series painter, a list of painters, or
+#'   \code{NULL}. Each painter is a list with \code{name} and \code{render}.
+#'   \code{render} is an \code{htmlwidgets::JS()} function. The widget calls
+#'   \code{echarts.registerCustomSeries(name, render)} before
+#'   \code{setOption}. A later series may set \code{renderItem} to that name.
+#'   One painter is stored as a one-element list so the wire is a JSON array.
+#'   A character string is refused and is not evaluated.
 #' @return A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
-#'   \code{connect} and \code{update} are additive rendering fields.
+#'   \code{connect}, \code{update}, \code{replace_merge}, and
+#'   \code{register_series} are additive rendering fields.
 #' @export
 vi_controls <- function(renderer = c("canvas", "svg"),
                         theme = NULL,
@@ -171,7 +184,9 @@ vi_controls <- function(renderer = c("canvas", "svg"),
                         init = NULL,
                         group = NULL,
                         connect = NULL,
-                        update = NULL) {
+                        update = NULL,
+                        replace_merge = NULL,
+                        register_series = NULL) {
   renderer <- match.arg(renderer)
   if (!is.null(theme)) {
     if (!is.character(theme) || length(theme) != 1L || is.na(theme) || !nzchar(theme)) {
@@ -219,9 +234,11 @@ vi_controls <- function(renderer = c("canvas", "svg"),
   if (is.null(update)) {
     update <- "replace"
   } else if (!is.character(update) || length(update) != 1L || is.na(update) ||
-             !update %in% c("replace", "merge")) {
-    stop("`update` must be \"replace\", \"merge\", or NULL.", call. = FALSE)
+             !update %in% c("replace", "merge", "reset")) {
+    stop("`update` must be \"replace\", \"merge\", \"reset\", or NULL.", call. = FALSE)
   }
+  replace_merge <- vi_replace_merge(replace_merge)
+  register_series <- vi_register_series(register_series)
   structure(
     list(
       contract = "visualizationintelligence.controls",
@@ -233,10 +250,71 @@ vi_controls <- function(renderer = c("canvas", "svg"),
       init = init,
       group = group,
       connect = connect,
-      update = update
+      update = update,
+      replace_merge = replace_merge,
+      register_series = register_series
     ),
     class = c("vi_controls", "list")
   )
+}
+
+vi_replace_merge <- function(replace_merge) {
+  if (is.null(replace_merge)) {
+    return(NULL)
+  }
+  if (is.character(replace_merge)) {
+    replace_merge <- as.list(replace_merge)
+  }
+  if (!is.list(replace_merge) || is.data.frame(replace_merge) || length(replace_merge) == 0L) {
+    stop("`replace_merge` must name at least one ECharts component, or be NULL.", call. = FALSE)
+  }
+  replace_merge <- unname(replace_merge)
+  for (item in replace_merge) {
+    if (!is.character(item) || length(item) != 1L || is.na(item) || !nzchar(item)) {
+      stop("`replace_merge` must contain non-empty component names.", call. = FALSE)
+    }
+  }
+  component_names <- unlist(replace_merge, use.names = FALSE)
+  if (anyDuplicated(component_names)) {
+    stop("`replace_merge` names a component more than once.", call. = FALSE)
+  }
+  replace_merge
+}
+
+vi_register_series <- function(register_series) {
+  if (is.null(register_series)) {
+    return(NULL)
+  }
+  if (!is.list(register_series) || is.data.frame(register_series) || length(register_series) == 0L) {
+    stop("`register_series` must name at least one custom series, or be NULL.", call. = FALSE)
+  }
+  # A single painter is list(name=, render=). A collection is a list of those.
+  if (is.character(register_series[["name"]]) || inherits(register_series[["render"]], "JS_EVAL")) {
+    register_series <- list(register_series)
+  }
+  register_series <- unname(register_series)
+  series_names <- character(length(register_series))
+  for (i in seq_along(register_series)) {
+    item <- register_series[[i]]
+    if (!is.list(item) || is.data.frame(item)) {
+      stop("`register_series` must be a list of name and render records.", call. = FALSE)
+    }
+    series_name <- item[["name"]]
+    render <- item[["render"]]
+    if (!is.character(series_name) || length(series_name) != 1L ||
+        is.na(series_name) || !nzchar(series_name)) {
+      stop("`register_series` name must be a single non-empty string.", call. = FALSE)
+    }
+    if (!inherits(render, "JS_EVAL")) {
+      stop("`register_series` render must be an htmlwidgets JavaScript function.", call. = FALSE)
+    }
+    series_names[[i]] <- series_name
+    register_series[[i]] <- list(name = series_name, render = render)
+  }
+  if (anyDuplicated(series_names)) {
+    stop("`register_series` names a custom series more than once.", call. = FALSE)
+  }
+  register_series
 }
 
 vi_as_option <- function(option) {

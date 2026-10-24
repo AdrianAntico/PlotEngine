@@ -1,0 +1,59 @@
+# Codex-owned chart admission: upstream owns analytical validity. Reuse Dots'
+# table/reference/ownership primitives without re-running scientific validators.
+.vi_chart_structure <- function(x) {
+  vi_validate_data_structure(x)
+  if(!is.null(x$metadata$refusal)) .vi_data_stop("UPSTREAM_REFUSAL","metadata$refusal","upstream refusal is preserved")
+  invisible(x)
+}
+.vi_chart_snapshot <- function(data,metadata=list()) {
+  out<-vi_data_snapshot(data,metadata)
+  if(!is.null(out$metadata$refusal)) .vi_data_stop("UPSTREAM_REFUSAL","metadata$refusal","upstream refusal is preserved")
+  out
+}
+.vi_chart_input <- function(data,x,y,group=NULL,metadata=list(),settings=vi_data_settings()) {
+  .vi_settings_validate(settings)
+  # Explicit transformations retain the existing data owner's public behavior.
+  if(!identical(settings$mode,"retain")||length(settings$category_order))
+    return(vi_prepare_plot_data(data,x,y,series=group,metadata=metadata,settings=settings))
+  out<-.vi_chart_snapshot(data,metadata)
+  .vi_columns(out$data,c(x,y,group),"mapping")
+  if(length(x)!=1L||(!is.null(group)&&length(group)!=1L)) .vi_chart_stop("INVALID_MAPPING","x/group","select single coordinate and optional grouping columns")
+  .vi_mapping_roles(out$metadata,x,y,group)
+  out
+}
+.vi_chart_transport_column <- function(v,n) {
+  supported<-is.null(attr(v,"class"))||identical(class(v),"factor")||identical(class(v),c("ordered","factor"))||identical(class(v),"Date")||identical(class(v),c("IDate","Date"))||identical(class(v),c("POSIXct","POSIXt"))
+  if(inherits(v,"integer64")||!supported||is.list(v)||!is.null(dim(v))||!typeof(v)%in%c("double","integer","logical","character"))
+    .vi_chart_stop("UNSUPPORTED_TYPE",n,"requires a supported atomic visualization column; integer64 needs an explicit lossless representation")
+  v<-data.table::copy(v) # Own only transported columns, not another complete dataset.
+  if(is.factor(v))v<-as.character(v)
+  # htmlwidgets unboxes singleton atomics. Preserve zero/singleton arrays only;
+  # ordinary long columns stay vectors, avoiding per-cell R list allocation.
+  if(length(v)<=1L)vi_array(v) else unname(v)
+}
+.vi_chart_has_callback <- function(x) {
+  if(inherits(x,"JS_EVAL")||is.function(x))return(TRUE)
+  is.list(x)&&any(vapply(x,.vi_chart_has_callback,logical(1)))
+}
+.vi_chart_payload <- function(chart,option=NULL,transport=c("auto","columns","rows")) {
+  transport<-match.arg(transport)
+  .vi_chart_structure(chart$prepared)
+  callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)
+  rows<-identical(transport,"rows")||(identical(transport,"auto")&&callbacks)
+  if(!is.null(option)) {
+    if(!is.null(option$dataset))return(NULL)
+    series<-.vi_config_components(option$series)
+    uses<-vapply(series,function(s)is.null(s$data)&&is.null(s$nodes)&&!is.null(s$encode),logical(1))
+    if(!any(uses))return(NULL)
+    refs<-unlist(lapply(series[uses],function(s)unlist(s$encode,use.names=FALSE)),use.names=FALSE)
+    columns<-if(!rows&&!callbacks&&is.character(refs))unique(refs) else names(chart$prepared$data)
+  } else columns<-names(chart$prepared$data)
+  .vi_columns(chart$prepared$data,columns,"encode")
+  if(rows) {
+    table<-chart$prepared$data[,columns,with=FALSE]
+    source<-lapply(seq_len(nrow(table)),function(i)as.list(table[i]))
+    return(vi_payload(list(dimensions=as.list(columns),source=source),roles=chart$prepared$metadata))
+  }
+  source<-lapply(columns,function(n).vi_chart_transport_column(chart$prepared$data[[n]],n));names(source)<-columns
+  vi_payload(list(dimensions=as.list(columns),source=source),roles=chart$prepared$metadata)
+}

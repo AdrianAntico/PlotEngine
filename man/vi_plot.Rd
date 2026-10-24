@@ -30,7 +30,7 @@ form a contiguous domain starting at0. Defaults to one shared axis.}
 
 \item{x_type}{category,value or time, explicitly chosen. Value requires plain
 numeric x; time accepts Date/POSIXct or numeric Unix epoch milliseconds with
-declared unit ms_since_unix_epoch. No character date parsing or coercion.}
+milliseconds by explicit axis choice. No character date parsing or coercion.}
 
 \item{title}{Optional human-authored title.}
 
@@ -43,9 +43,10 @@ A vi_visualization with prepared and specification fields. Printing
   renders it; vi_widget() returns a widget. Neither confers scientific authority.
 }
 \description{
-Retains the complete copied envelope separately from native options. No
+Retains one owned snapshot separately from native options. No
 aggregation, grouping, fitting, sorting or scientific calculation is performed.
 Multiple y columns compose multiple series; types and axis indexes are explicit.
 Attached uncertainty on a mapped target refuses until its representation is
-implemented. Unknown or unlike units cannot silently share a multi-series axis.
+implemented. Axis assignment is the caller's explicit visualization intent;
+analytical validity and unit compatibility belong upstream.
 }

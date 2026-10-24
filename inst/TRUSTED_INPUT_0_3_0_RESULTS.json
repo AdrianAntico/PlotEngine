@@ -1,0 +1,348 @@
+{
+  "schema": "visualizationintelligence.engineering-increment",
+  "version": "0.3.0",
+  "source_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",
+  "status": "BUILDER_CHECKS_PASS_PRODUCT_8_PLUS_NOT_DECLARED",
+  "full_check": {
+    "expectations_passed": 1382,
+    "failures": 0,
+    "warnings": 0,
+    "skips": 0,
+    "errors": 0,
+    "notes": 1,
+    "note": "Inherited LICENSE not mentioned in DESCRIPTION"
+  },
+  "browser": {
+    "cases": 11,
+    "passed": 11,
+    "source_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",
+    "checks": [
+      {
+        "name": "area",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "values": true,
+          "area": true
+        },
+        "errors": []
+      },
+      {
+        "name": "mixed",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "values": true,
+          "axes": true
+        },
+        "errors": []
+      },
+      {
+        "name": "factor",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "order": true,
+          "positions": true
+        },
+        "errors": []
+      },
+      {
+        "name": "singleton",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "singleton": true
+        },
+        "errors": []
+      },
+      {
+        "name": "precision",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "binary64": true
+        },
+        "errors": []
+      },
+      {
+        "name": "time",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "values": true,
+          "time": true
+        },
+        "errors": []
+      },
+      {
+        "name": "empty",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "empty": true
+        },
+        "errors": []
+      },
+      {
+        "name": "callback_rows",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "extraField": true,
+          "actualTooltip": true,
+          "actualClick": true
+        },
+        "errors": []
+      },
+      {
+        "name": "callback_columns",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "extraField": true,
+          "actualTooltip": true,
+          "actualClick": true
+        },
+        "errors": []
+      },
+      {
+        "name": "uncertainty",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "supplied": true,
+          "endpoints": true,
+          "band": true
+        },
+        "errors": []
+      },
+      {
+        "name": "native_array",
+        "pass": true,
+        "checks": {
+          "instance": true,
+          "paint": true,
+          "nativeArray": true
+        },
+        "errors": []
+      }
+    ]
+  },
+  "readback_and_metadata": {
+    "area": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "mixed": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "factor": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "singleton": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "precision": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "time": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "empty": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "columns"
+    },
+    "callback_rows": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "rows"
+    },
+    "callback_columns": {
+      "readback": true,
+      "metadata": true,
+      "transport": "columns",
+      "source_shape": "columns"
+    },
+    "uncertainty": {
+      "readback": true,
+      "metadata": true,
+      "transport": "auto",
+      "source_shape": "rows"
+    },
+    "native_compatibility": {
+      "scalar_refused": true,
+      "error": "CONFIG_INVALID: dataset.source value does not match the option schema",
+      "explicit_arrays_accepted": true
+    }
+  },
+  "benchmarks": {
+    "scope": "Focused warm pilot, one sample per size; R build/widget/wire stages only, not browser performance or production qualification",
+    "baseline_source": "284bee4e09c8ee578f9cc85e2b4639e8864a4dcc",
+    "measured_new_source": "265efba39e06309254842a3b2091f55167514de8",
+    "runtime_identical_to_final_checked_source": true,
+    "baseline": {
+      "label": "baseline",
+      "R": "R version 4.5.2 (2025-10-31 ucrt)",
+      "package_path": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-competitive-1.0-Codex/check-284bee4/VisualizationIntelligence.Rcheck/VisualizationIntelligence",
+      "version": "0.3.0",
+      "scope": "One focused warm sample per size; no general performance qualification or browser latency claim",
+      "results": {
+        "1000": {
+          "rows": 1000,
+          "chart_seconds": 0.8300000000000001,
+          "widget_seconds": 0.79,
+          "wire_seconds": 0.16999999999999993,
+          "total_R_seconds": 1.79,
+          "wire_bytes": 34693,
+          "widget_R_bytes": 501208,
+          "dataset_R_bytes": 472696,
+          "binary64_sample_exact": true,
+          "caller_unchanged": true,
+          "readback": true,
+          "representation": "object_rows"
+        },
+        "100000": {
+          "rows": 100000,
+          "chart_seconds": 0.8600000000000003,
+          "widget_seconds": 2.4700000000000006,
+          "wire_seconds": 19.3,
+          "total_R_seconds": 22.630000000000003,
+          "wire_bytes": 3431791,
+          "widget_R_bytes": 47229208,
+          "dataset_R_bytes": 47200696,
+          "binary64_sample_exact": true,
+          "caller_unchanged": true,
+          "readback": true,
+          "representation": "object_rows"
+        }
+      }
+    },
+    "trusted": {
+      "label": "trusted",
+      "R": "R version 4.5.2 (2025-10-31 ucrt)",
+      "package_path": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-trusted-input-0.3.0-Codex/check-265efba/VisualizationIntelligence.Rcheck/VisualizationIntelligence",
+      "version": "0.3.0",
+      "scope": "One focused warm sample per size; no general performance qualification or browser latency claim",
+      "results": {
+        "1000": {
+          "rows": 1000,
+          "chart_seconds": 0.79,
+          "widget_seconds": 0.7599999999999998,
+          "wire_seconds": 0,
+          "total_R_seconds": 1.5499999999999998,
+          "wire_bytes": 24705,
+          "widget_R_bytes": 41608,
+          "dataset_R_bytes": 13096,
+          "binary64_sample_exact": true,
+          "caller_unchanged": true,
+          "readback": true,
+          "representation": "keyed_columns"
+        },
+        "100000": {
+          "rows": 100000,
+          "chart_seconds": 0.7800000000000002,
+          "widget_seconds": 0.7799999999999994,
+          "wire_seconds": 0.16999999999999993,
+          "total_R_seconds": 1.7299999999999995,
+          "wire_bytes": 2431803,
+          "widget_R_bytes": 1229608,
+          "dataset_R_bytes": 1201096,
+          "binary64_sample_exact": true,
+          "caller_unchanged": true,
+          "readback": true,
+          "representation": "keyed_columns"
+        }
+      }
+    }
+  },
+  "schema_correction": {
+    "source": "https://cdn.jsdelivr.net/npm/echarts@6.1.0/types/dist/shared.d.ts",
+    "declaration_sha256": "b81977145fc9eec07bbfd9380228d5c11e8a6dfe42f9af1fedf48da1451c49e0",
+    "schema_delta": [
+      [
+        "/nodes/OptionSourceData/alternatives/3/value/scalar_atomic",
+        true,
+        false
+      ]
+    ],
+    "scope": "Explicitly coordinated structural correction to Grok schema generator; resolver implementation and widget unchanged"
+  },
+  "owner_source_blobs_preserved": {
+    "7a9d35b6dfe0f9c2426479ee5c81c582d823df42": {
+      "R/data_semantics.R": true,
+      "R/data_shapes.R": true,
+      "R/data_transformations.R": true,
+      "tests/testthat/test-data-memory.R": true
+    },
+    "12dbe18d7300795352e7a56472ef1e2618eb8d15": {
+      "R/data_intervals.R": true,
+      "man/vi_partition_series.Rd": true,
+      "man/vi_prepare_interval.Rd": true,
+      "tests/testthat/test-data-intervals.R": true
+    },
+    "ad1b8fac9cc9b95289933b24a79b28862d2eceae": {
+      "R/data_structure.R": true,
+      "man/vi_data_snapshot.Rd": true,
+      "tests/testthat/test-data-structure.R": true
+    }
+  },
+  "renderer_payload_and_resolver_implementations_unchanged": {
+    "R/widget.R": true,
+    "R/payload.R": true,
+    "R/contract.R": true,
+    "R/config_schema.R": true,
+    "R/config_resolve.R": true,
+    "inst/htmlwidgets/visualizationintelligence.js": true
+  },
+  "independent_source_review": "Bounded read-only review confirmed callback-only fields and specialized storage/identity/cycle guards on265efba; final64c445c changes tests only. No source-level blocker remains; owner release acceptance and broad8+ evidence remain separate.",
+  "remaining_gaps": [
+    "Configuration/constructor overhead: about0.78seconds each for constructor and widget in this pilot",
+    "Automatic object-row callbacks retain large-table serialization cost; explicit columns requires array-aware native callbacks",
+    "Structural seam still excludes unsupported list/matrix/complex/int64 storage, including unused columns; mapped-projection admission refinement requires Dots coordination",
+    "Specialized inline geometry and native configuration walks retain transport costs; browser dataset memory/latency was not improved or requalified",
+    "Independent Dots/Grok acceptance of the integrated trust behavior and minimal generated-schema repair",
+    "Representative human first-use, accessibility, broader adverse/production workloads and final API choice remain unqualified",
+    "VI-UPDATE-1.0 Issue13 remains permanent and scheduled; no new live-update API is implemented"
+  ],
+  "unchanged": [
+    "AnalyticsWorkstation",
+    "AutoPlots",
+    "Dependencies",
+    "Existing release registry and prior assessments"
+  ],
+  "historical_trials_preserved": [
+    "Initial25 old analytical-refusal/row-shape expectation mismatches and real integration findings recorded locally",
+    "First exact check265efba:1374pass/1incorrect error-message assertion; final64c445c asserts structured condition code and passes1382"
+  ]
+}

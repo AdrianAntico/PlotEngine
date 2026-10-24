@@ -1,0 +1,128 @@
+{
+  "schema": "visualizationintelligence.product-requirement",
+  "version": "1.0.1",
+  "id": "VI-UPDATE-1.0",
+  "permanent": true,
+  "issue": "https://github.com/AdrianAntico/VisualizationIntelligence/issues/13",
+  "engineering_owner": "Codex",
+  "independent_acceptance_owner": "Dots",
+  "status": "RECORDED_SCHEDULED_NOT_QUALIFIED",
+  "recorded_on": "2026-10-24",
+  "inspected_candidate_sha": "746e82e126e169dea2fbcd3507632894bb3405ac",
+  "canonical_main_sha": "56708228bae0d43310344dc62cda74df78a2f642",
+  "required_consumer_boundary": {
+    "VisualizationIntelligence": "Update mechanisms, browser lifecycle, serialization and public interfaces",
+    "Plot Studio": "UI, application state and orchestration; no compensation for missing VI rendering features"
+  },
+  "current_api": {
+    "implemented": "vi_controls(update=\"merge\"), vi_controls(update=\"replace\"), renderVisualizationintelligence; vi_config_update/vi_configure modify retained R specifications",
+    "missing_or_unqualified": "No exported dedicated live update/append/removal/action proxy identified on inspected candidate; high-level scientific metadata atomicity, complete callbacks and performance not qualified",
+    "proposed_names": [
+      "Update",
+      "vi_update"
+    ],
+    "proposed_names_status": "UNSELECTED_NOT_IMPLEMENTED"
+  },
+  "requirements": [
+    {
+      "id": "UPD-01",
+      "requirement": "Update supplied data and its scientific envelope together; no fabricated estimates or implicit aggregation."
+    },
+    {
+      "id": "UPD-02",
+      "requirement": "Update series, reusable layers, axes, annotations, option configuration and option-based presentation themes on the live instance."
+    },
+    {
+      "id": "UPD-03",
+      "requirement": "Add, replace, reorder and remove series with explicit stable-ID targeting and correctly remapped axis/dataset references; omission in ordinary merge is not deletion."
+    },
+    {
+      "id": "UPD-04",
+      "requirement": "Expose supported ECharts setOption controls, including explicit merge/reset and replaceMerge semantics, without treating model reset as instance recreation."
+    },
+    {
+      "id": "UPD-05",
+      "requirement": "Expose native appendData only for supported engine/series/data domains; refuse or use an explicitly documented setOption fallback elsewhere, never silently claim native append."
+    },
+    {
+      "id": "UPD-06",
+      "requirement": "Expose dispatchAction through supported VI consumer interfaces and verify actual resulting interactive state."
+    },
+    {
+      "id": "UPD-07",
+      "requirement": "Preserve ECharts instance reference, DOM target and applicable zoom/legend/selection state on ordinary updates. State reset or unavoidable init-only changes require an explicit documented policy and observable receipt."
+    },
+    {
+      "id": "UPD-08",
+      "requirement": "Update JavaScript formatters and handlers with explicit keep/replace/remove semantics; prevent stale callbacks and duplicate listeners."
+    },
+    {
+      "id": "UPD-09",
+      "requirement": "Provide a discoverable high-level live consumer API and a documented transport/target lifecycle. Update/vi_update names are proposals, not exported or frozen APIs."
+    },
+    {
+      "id": "UPD-10",
+      "requirement": "Distinguish R specification transformations from transmitted/acknowledged browser updates. An R object change earns no live-update credit."
+    },
+    {
+      "id": "UPD-11",
+      "requirement": "Validate target identity, component references, transport representation and update ordering. Keep supplied data and upstream metadata associated; do not revalidate statistical estimates, analytical unit agreement or interval ordering. Refuse invalid/unsupported structural commands without corrupting the current chart, interactive state or metadata."
+    },
+    {
+      "id": "UPD-12",
+      "requirement": "Keep updates in VI; external consumers orchestrate through public interfaces and must not recreate missing rendering/proxy behavior."
+    },
+    {
+      "id": "UPD-13",
+      "requirement": "Preserve existing payload, configuration, numerical transmission and prepared-data contracts; any additive contract/version change follows owner reconciliation."
+    },
+    {
+      "id": "UPD-14",
+      "requirement": "Publish exact implementation identity, actual public API, independent browser evidence, performance observations, supported limitations and readiness disposition before completion."
+    }
+  ],
+  "completion_rule": "No completion from documentation, unit tests, native-only browser controls or R-only mutations. Require exact-source implementation and Dots independent actual-public-browser acceptance.",
+  "schedule": {
+    "priority": "Mandatory product-readiness capability increment",
+    "current_0_3_0": "Preserve existing acceptance scope and existing blockers; do not retroactively expand its release gates for this newly scheduled capability.",
+    "stages": [
+      {
+        "id": "S0",
+        "owner": "Codex",
+        "state": "RECORDED",
+        "deliverable": "Permanent requirement, inspected baseline, comparison and prospective controls"
+      },
+      {
+        "id": "S1",
+        "owner": "Codex with renderer/data owner reconciliation",
+        "state": "SCHEDULED",
+        "deliverable": "Choose public live API/transport, stable identity/state/callback/metadata policies; preserve current contracts"
+      },
+      {
+        "id": "S2",
+        "owner": "Codex",
+        "state": "SCHEDULED",
+        "deliverable": "Implement working public update mechanisms and external-consumer fixtures in an isolated implementation branch after current0.3.0 acceptance boundary is resolved"
+      },
+      {
+        "id": "S3",
+        "owner": "Dots",
+        "state": "SCHEDULED",
+        "deliverable": "Independently ratify prospective controls, execute source-bound public browser/peer challenge and preserve failures"
+      },
+      {
+        "id": "S4",
+        "owner": "Codex and Dots",
+        "state": "SCHEDULED",
+        "deliverable": "Publish exact source, API, raw browser/performance evidence and separate readiness judgments; keep requirement open if partial"
+      }
+    ]
+  },
+  "existing_evidence": {
+    "kind": "HISTORICAL_BOUNDED_OBSERVATION_NOT_NEW_REPLAY",
+    "source_sha": "317515b0d7bb842b61912d68b86d9af6329e84c8",
+    "report": "https://github.com/AdrianAntico/AnalyticsEcosystemGuide/blob/32875167219d87ba42d42fb0167f1e5d2bf843d4/product-readiness/ecosystem-readiness-tracker-1.0/evidence/dots-live-update-2.0-317515b/REPORT.md",
+    "scope": "Public Shiny merge reuse and native controls observed by Dots; does not qualify full new requirement."
+  },
+  "architecture": "Trust upstream analytical validity; retain structural, target, mapping and transport safeguards only."
+}

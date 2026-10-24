@@ -70,6 +70,8 @@ vi_theme <- function(preset=c("report","midnight","paper","presentation"),palett
 })
 #' @rdname vi_theme
 #' @param chart A retained vi_visualization, including composition/family charts.
+#'   vi_style() replaces the presentation profile. For incremental changes on
+#'   configured charts, use vi_configure(chart, theme=...) instead.
 #' @param theme A vi_theme_spec.
 #' @param series Shared native series presentation fields; never data/encode/type.
 #' @param options Native root presentation options, such as grid or dataZoom.
@@ -79,7 +81,12 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
   .vi_theme_check(theme)
   .vi_style_fields(series,c("label","lineStyle","itemStyle","emphasis","blur","select","areaStyle"),"series")
   .vi_style_fields(options,c("backgroundColor","color","textStyle","animation","animationDuration","animationEasing","grid","legend","tooltip","toolbox","dataZoom","aria"),"options")
-  out <- chart;out$prepared <- vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
+  if(!is.null(chart$specification$configuration)) {
+    current<-chart$specification$configuration
+    return(vi_configure(chart,config=vi_config(title=current$title,theme=theme,
+      zoom=current$zoom,native_series=series,native=options)))
+  }
+  out <- chart;out$prepared <- .vi_chart_snapshot(chart$prepared)
   out$specification$presentation <- list(theme=theme,series=series,options=options)
   vi_plot_option(out);out
 })
@@ -111,4 +118,9 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     a
   })
   .vi_object_merge(option,p$options)
+}
+.vi_chart_initial_theme <- function(chart,theme) {
+  if(!is.null(theme)){.vi_theme_check(theme);chart$specification$presentation<-list(theme=theme,series=list(),options=list())}
+  vi_chart(vi_plot_option(chart),chart$specification$controls)
+  chart
 }

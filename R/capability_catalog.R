@@ -2,10 +2,10 @@
 # JSON is the source artifact; RDS is a generated reader cache with source checksum.
 
 #' Read the versioned visualization capability catalog
-#' @param version Catalog version; default0.2.0 retains explicit0.1.1/0.1.0 access.
+#' @param version Catalog version; default 0.3.0 retains explicit 0.2.0/0.1.1/0.1.0 access.
 #' @return Catalog metadata, capability records and source crosswalks.
 #' @export
-vi_capability_catalog <- function(version=c("0.2.0","0.1.1","0.1.0")) {
+vi_capability_catalog <- function(version=c("0.3.0","0.2.0","0.1.1","0.1.0")) {
   version <- match.arg(version)
   path <- system.file("catalog", paste0("visualization-capabilities-",version,".rds"),
                       package = "VisualizationIntelligence")

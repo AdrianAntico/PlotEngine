@@ -1,4 +1,4 @@
-# Registers knit_print for vi_board when knitr loads.
+# Registers knit_print for placement objects when knitr loads.
 # Does not replace htmlwidgets:::toJSON.
 .onLoad <- function(libname, pkgname) {
   register_knit <- function(...) {
@@ -6,6 +6,18 @@
       "knit_print",
       "vi_board",
       knit_print.vi_board,
+      envir = asNamespace("knitr")
+    )
+    registerS3method(
+      "knit_print",
+      "vi_tabs",
+      knit_print.vi_tabs,
+      envir = asNamespace("knitr")
+    )
+    registerS3method(
+      "knit_print",
+      "vi_sections",
+      knit_print.vi_sections,
       envir = asNamespace("knitr")
     )
   }

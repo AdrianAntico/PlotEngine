@@ -1,0 +1,70 @@
+{
+  "installed_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
+  "version": "0.3.0 candidate",
+  "implementation": "VI-UPDATE-1.0 public supported scope implemented",
+  "independent_acceptance": "PENDING_DOTS; original prospective controls preserved unchanged",
+  "overall_product_readiness": "PARTIAL",
+  "check": {
+    "expectations_passed": 1736,
+    "failures": 0,
+    "warnings": 0,
+    "errors": 0,
+    "skips": 0,
+    "notes": [
+      "inherited LICENSE metadata note",
+      "explicit reuse of unexported htmlwidgets:::toJSON serializer"
+    ]
+  },
+  "browser": {
+    "Shiny_controls_passed": 20,
+    "retained_static_controls_passed": 11,
+    "errors": [],
+    "source": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75"
+  },
+  "owner_files_unchanged": {
+    "R/contract.R": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
+    "R/widget.R": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
+    "inst/htmlwidgets/visualizationintelligence.js": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
+    "R/payload.R": "262540e0812c6f29fe0517662c8add7234f45bda",
+    "R/data_frames.R": "16381de05816b23d6edf8cc8864a67d9324fb05d",
+    "R/data_relationship_frames.R": "aaa52d27b9cac3722ac8b5bd52bf1e2b10819e5c",
+    "R/data_process_structure.R": "aaa52d27b9cac3722ac8b5bd52bf1e2b10819e5c"
+  },
+  "runtime_timing": {
+    "installed_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
+    "rows": 1000,
+    "samples": 7,
+    "scope": "warm R public vi_update(data,title) staging including JSON serialization, no browser/network latency qualification",
+    "baseline": "development implementation before duplicate compilation and sorting repair; profile preserved, not an immutable release comparison",
+    "before": [
+      0.25,
+      0.25,
+      0.24,
+      0.23,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "after": [
+      0.1,
+      0.1,
+      0.11,
+      0.09,
+      0.11,
+      0.09,
+      0.09
+    ],
+    "median_before": 0.25,
+    "median_after": 0.1
+  },
+  "metadata_policy": "unavailable while applying; committed after successful model application; uncertain after engine failure until explicit recovery; native data patches without metadata become unknown",
+  "state_policy": "compatible percentage zoom and surviving legend names preserved; per-point selections reset on full model replacement; explicit init-only refusal/remount",
+  "remaining_gaps": [
+    "independent exact-source Dots acceptance of permanent requirement",
+    "first-use/accessibility and broader competitive usability evidence",
+    "production and large-callback workload performance",
+    "internal htmlwidgets serializer coupling and supported-platform coverage"
+  ],
+  "workstation_autoplots_modified": false,
+  "canonical_release_promoted": false
+}

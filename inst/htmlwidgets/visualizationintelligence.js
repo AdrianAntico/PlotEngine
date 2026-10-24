@@ -15,6 +15,7 @@ HTMLWidgets.widget({
     var observer = null;
     var liveRenderer = "canvas";
     var liveTheme = "";
+    var registeredSeries = 0;
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -80,6 +81,12 @@ HTMLWidgets.widget({
       } else {
         chart.group = "";
       }
+      // vi-share-selection: supplied identities are authoritative; names are display only.
+      if(window.VISelection) {
+        VISelection.ready(chart);
+        var share=function(params){if(chartLive())VISelection.click(chart,params);};
+        chart.on('click',share);boundEvents.push({event:'click',handler:share});
+      }
       return connected;
     }
 
@@ -89,7 +96,8 @@ HTMLWidgets.widget({
       el.setAttribute("data-vi-theme", liveTheme);
       el.setAttribute("data-vi-group", controls.group || "");
       el.setAttribute("data-vi-connect", controls.connect === true ? "true" : "false");
-      el.setAttribute("data-vi-update", controls.update === "merge" ? "merge" : "replace");
+      el.setAttribute("data-vi-update", updateMode(controls));
+      el.setAttribute("data-vi-series", String(registeredSeries));
       el.setAttribute("data-vi-connected", connected ? "true" : "false");
     }
 
@@ -122,6 +130,130 @@ HTMLWidgets.widget({
       observer.observe(el);
     }
 
+    /* vi-display-start */
+    function displayOption(option) {
+      if (!option || option.dataset == null) {
+        return option;
+      }
+      if (datasetPipeline(option.dataset) || option.visualMap != null || seriesNeedsDataset(option.series)) {
+        return option;
+      }
+      var copy = {};
+      for (var key in option) {
+        if (Object.prototype.hasOwnProperty.call(option, key) && key !== "dataset") {
+          copy[key] = option[key];
+        }
+      }
+      return copy;
+    }
+
+    function seriesNeedsDataset(series) {
+      if (!Array.isArray(series) || series.length === 0) {
+        return true;
+      }
+      for (var i = 0; i < series.length; i++) {
+        var item = series[i];
+        if (!item || typeof item !== "object") {
+          return true;
+        }
+        if (item.datasetIndex != null || item.datasetId != null) {
+          return true;
+        }
+        if (!ownsData(item)) {
+          return true;
+        }
+        if (encodeNames(item.encode)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function ownsData(item) {
+      return Array.isArray(item.data) || Array.isArray(item.nodes) ||
+        Array.isArray(item.links) || Array.isArray(item.edges);
+    }
+
+    function encodeNames(encode) {
+      if (!encode || typeof encode !== "object") {
+        return false;
+      }
+      for (var key in encode) {
+        if (!Object.prototype.hasOwnProperty.call(encode, key)) {
+          continue;
+        }
+        var value = encode[key];
+        if (typeof value === "string") {
+          return true;
+        }
+        if (Array.isArray(value)) {
+          for (var j = 0; j < value.length; j++) {
+            if (typeof value[j] === "string") {
+              return true;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    function datasetPipeline(dataset) {
+      var list = Array.isArray(dataset) ? dataset : [dataset];
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        if (!item || typeof item !== "object") {
+          return true;
+        }
+        if (item.transform != null || item.fromDatasetId != null || item.fromTransformResult != null) {
+          return true;
+        }
+      }
+      return false;
+    }
+    /* vi-display-end */
+
+    function updateMode(controls) {
+      var mode = controls && controls.update;
+      if (mode === "merge" || mode === "reset") {
+        return mode;
+      }
+      return "replace";
+    }
+
+    function sameEngine(controls) {
+      var renderer = (controls && controls.renderer) || "canvas";
+      var theme = (controls && controls.theme) || "";
+      return renderer === liveRenderer && theme === liveTheme;
+    }
+
+    function mergeUpdate(controls) {
+      var update = {notMerge: false};
+      var replaceMerge = controls && controls.replaceMerge;
+      if (Array.isArray(replaceMerge) && replaceMerge.length > 0) {
+        update.replaceMerge = replaceMerge;
+      }
+      return update;
+    }
+
+    /* vi-series-start */
+    function registerPainters(controls) {
+      var series = controls && controls.registerSeries;
+      var registered = 0;
+      if (Array.isArray(series)) {
+        for (var i = 0; i < series.length; i++) {
+          var item = series[i];
+          if (!item || typeof item.name !== "string" || item.name.length === 0 ||
+              typeof item.render !== "function") {
+            continue;
+          }
+          echarts.registerCustomSeries(item.name, item.render);
+          registered += 1;
+        }
+      }
+      return registered;
+    }
+    /* vi-series-end */
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -134,7 +266,7 @@ HTMLWidgets.widget({
         );
       }
       chart = echarts.init(el, controls.theme || null, initOpts);
-      chart.setOption((x && x.option) || {}, {notMerge: true});
+      chart.setOption(displayOption((x && x.option) || {}), {notMerge: true});
       var bound = bindHandlers(controls);
       var connected = applyGroup(controls);
       appliedWidth = 0;
@@ -149,9 +281,11 @@ HTMLWidgets.widget({
     return {
       renderValue: function(x) {
         var controls = (x && x.controls) || {};
-        var mode = controls.update === "merge" ? "merge" : "replace";
+        // Named painters are page-global. Register before merge, reset, and init.
+        registeredSeries = registerPainters(controls);
+        var mode = updateMode(controls);
         if (mode === "merge" && chartLive()) {
-          chart.setOption((x && x.option) || {}, {notMerge: false});
+          chart.setOption((x && x.option) || {}, mergeUpdate(controls));
           unbind();
           var bound = bindHandlers(controls);
           var connected = applyGroup(controls);
@@ -159,6 +293,18 @@ HTMLWidgets.widget({
             resizeTo(lastWidth, lastHeight);
           }
           mark(controls, bound, connected);
+          observe();
+          return;
+        }
+        if (mode === "reset" && chartLive() && sameEngine(controls)) {
+          chart.setOption(displayOption((x && x.option) || {}), {notMerge: true});
+          unbind();
+          var resetBound = bindHandlers(controls);
+          var resetConnected = applyGroup(controls);
+          if (lastWidth > 0 && lastHeight > 0) {
+            resizeTo(lastWidth, lastHeight);
+          }
+          mark(controls, resetBound, resetConnected);
           observe();
           return;
         }
@@ -172,6 +318,12 @@ HTMLWidgets.widget({
         initChart(x, controls);
       },
       resize: function(newWidth, newHeight) {
+        var w = el.clientWidth;
+        var h = el.clientHeight;
+        if (w > 0 && h > 0) {
+          resizeTo(w, h);
+          return;
+        }
         resizeTo(newWidth, newHeight);
       },
       getChart: function() {

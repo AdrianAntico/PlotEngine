@@ -1,0 +1,33 @@
+\name{vi_partition_series}
+\alias{vi_partition_series}
+\title{Partition prepared supplied results into independent series}
+\usage{vi_partition_series(data, by)}
+\arguments{
+\item{data}{Validated vi_prepared_data envelope, without secondary tables or opaque groups metadata.}
+\item{by}{Nonempty distinct primary-table key columns including every declared group role.}
+}
+\description{Partitions by typed tuples without concatenating labels, aggregating,
+sorting, interpolating, or dropping observations. Group order is first occurrence;
+row order within each group is unchanged. Each child retains source, units,
+uncertainty, types and metadata, with table-qualified group roles and partition
+provenance (typed key values and original row indexes). Input and returned children
+are independently mutable. No chart or layout is created.}
+\details{Missing or nonfinite keys refuse rather than being omitted or relabelled.
+Empty data returns an empty named list. Supplied distribution shapes are validated
+again after partitioning. Network, hierarchy and Pareto shapes, secondary tables,
+opaque groups metadata, or an existing partition record refuse because their
+relationships cannot safely be partitioned without additional semantics.
+Numeric or temporal x ordering required by an eventual constructor is not repaired.
+Use the returned objects with existing constructors and explicit panel composition.}
+\value{A list named series_1, series_2, and so on. Names are deterministic for the
+same input order, not persistent IDs across reordered inputs or concatenated
+display labels; metadata$partition$key retains the actual tuple.}
+\examples{
+d <- data.frame(group = c("A", "B", "A", "B"), x = c(1, 1, 2, 2),
+  estimate = c(10, 20, 11, 21), lo = c(1, 4, 2, NA), hi = c(3, 8, 4, NA))
+p <- vi_prepare_interval(d, "estimate", "lo", "hi", "prediction",
+  level = .8, by = "group", source = list(id = "supplied-results"))
+parts <- vi_partition_series(p, "group")
+plots <- lapply(parts, function(z) vi_uncertainty(z, "x", "estimate", "interval"))
+panels <- vi_layout(plots)
+}

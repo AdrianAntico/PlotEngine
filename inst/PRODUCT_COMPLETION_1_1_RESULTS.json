@@ -1,0 +1,100 @@
+{
+  "runtime_source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+  "assessment": "PRODUCT_READY_8_PLUS_PARTIAL",
+  "installed": {
+    "expectations": 2122,
+    "failures": 0,
+    "warnings": 0,
+    "skips": 0,
+    "R_CMD_check": {
+      "errors": 0,
+      "warnings": 0,
+      "notes": 2,
+      "note_scope": [
+        "existing LICENSE metadata",
+        "explicit htmlwidgets:::toJSON coupling"
+      ]
+    }
+  },
+  "browser": {
+    "engine": "Edge / ECharts6.1.0",
+    "main_shiny_workflow": 22,
+    "saved_retained": 12,
+    "portable_process_example": 3,
+    "total_pass": 37,
+    "errors": [],
+    "scope": "Actual installed R/Shiny and saved HTML; same browser instances, physical selection, callbacks, typed identities, frame batches, explicit refusal/partial recovery, binary64 and signed-zero readback."
+  },
+  "performance": {
+    "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+    "ordinary_1000_seconds": [
+      0.09,
+      0.1,
+      0.09,
+      0.11,
+      0.09,
+      0.1,
+      0.08
+    ],
+    "ordinary_with_widget": [
+      0.17,
+      0.17,
+      0.17,
+      0.17,
+      0.17,
+      0.18,
+      0.17
+    ],
+    "identity_widget_1000_seconds": [
+      0.18,
+      0.17,
+      0.17,
+      0.19,
+      0.17,
+      0.17,
+      0.16
+    ],
+    "scene_200_seconds": [
+      0.02,
+      0.01,
+      0.02,
+      0.01,
+      0.02,
+      0.01,
+      0.02
+    ],
+    "two_output_frame_staging_seconds": [
+      0.28,
+      0.26,
+      0.25,
+      0.25,
+      0.27,
+      0.27,
+      0.27
+    ],
+    "retained_before": 3033280,
+    "retained_after": 3033280,
+    "scope": "Seven warm R samples; nonretaining message sink, not browser/network latency. Forty two-output frame changes; exact RDS semantic/source serialization readback."
+  },
+  "new_public_exports": [
+    "vi_selection",
+    "vi_select",
+    "vi_update_many"
+  ],
+  "remaining_limits": [
+    "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
+    "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
+    "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
+    "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
+    "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
+    "Existing POSIXct/int64 and private serializer limitations remain."
+  ],
+  "historical_independent_evidence": {
+    "Dots_source_sha": "7e5ebc5099f44719e96edb4fcf8ca14fb28a832b",
+    "comparisons_pass": 29,
+    "semantic_failures": 0,
+    "not_transferred_to_current_source": true
+  },
+  "release_promotion": false,
+  "analyticsworkstation_or_autoplots_changes": false
+}

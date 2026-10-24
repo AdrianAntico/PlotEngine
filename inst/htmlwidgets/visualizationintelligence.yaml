@@ -4,3 +4,9 @@ dependencies:
    src: htmlwidgets/lib/echarts-6.1.0
    script:
      - echarts.min.js
+ - name: vi-live
+   version: 1.0.0
+   src: htmlwidgets/lib/vi-live
+   script:
+     - vi-selection.js
+     - vi-live.js

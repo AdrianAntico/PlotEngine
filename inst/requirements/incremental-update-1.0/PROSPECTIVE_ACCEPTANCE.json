@@ -1,0 +1,152 @@
+{
+  "schema": "visualizationintelligence.prospective-acceptance",
+  "version": "1.0.1",
+  "requirement_id": "VI-UPDATE-1.0",
+  "independent_owner": "Dots",
+  "drafted_by": "Codex",
+  "ratification": "PENDING_DOTS",
+  "execution_status": "NOT_RUN",
+  "cases": [
+    {
+      "id": "LIVE-01",
+      "name": "Public external-consumer transport",
+      "procedure_and_oracle": "Mount a VI chart in a consumer fixture using only published VI interfaces; record actual chart object/reference, DOM target and init/dispose counters. Send a public update and require changed painted values with identical instance and no additional init/dispose.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-02",
+      "name": "R versus live scope",
+      "procedure_and_oracle": "Change only an R specification and verify no browser-update claim. Then deliver through public transport and require an identifiable browser acknowledgement/completion observation; do not relabel serialization or return of an R object as a live acknowledgement.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-03",
+      "name": "Exact data and metadata replacement",
+      "procedure_and_oracle": "Replace values including 1.0000000000000002, .30000000000000004 and -.9999999999999999. Compare Float64 bits, plotted model, visible coordinates, tooltip and current source/unit/uncertainty metadata after update; preserve missingness and declared order.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-04",
+      "name": "Layers axes and configuration",
+      "procedure_and_oracle": "Update mixed bar/line/area components, axis assignments/bounds/labels, supplied uncertainty and references. Verify actual geometry, correct axis/dataset targeting, legend/tooltip values and instance reuse.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-05",
+      "name": "Add series",
+      "procedure_and_oracle": "Add a stable-ID series with independent supplied coordinates and valid units/axis mapping. Existing series and valid state survive; no hidden join, estimator or recreation.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-06",
+      "name": "Replace series",
+      "procedure_and_oracle": "Replace a selected stable-ID series and explicitly reset the whole option through supported setOption semantics. Distinguish in-place model reset from new ECharts initialization and document state policy for each.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-07",
+      "name": "Remove and reorder",
+      "procedure_and_oracle": "Remove first/middle/last and then all series; repeat after reorder and while a survivor is legend-hidden. Inspect raw model rather than eachSeries filtering; no ghost data, wrong target, stale dataset/axis references or assumed index compaction.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-08",
+      "name": "Interactive state",
+      "procedure_and_oracle": "Set zoom and legend/selection by real user interaction, update unrelated data/config, and require preservation where component IDs and domains remain compatible. Incompatible state follows the declared policy, never a silent reset.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-09",
+      "name": "Presentation theme changes",
+      "procedure_and_oracle": "Change colors, fonts, background, axes, labels, legend and tooltip through the high-level option-based theme route with no unnecessary recreation; explicit native options retain precedence.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-10",
+      "name": "Initialization-only changes",
+      "procedure_and_oracle": "Exercise registered initialization theme/renderer/init-option changes. Require documented supported in-place semantics or explicit recreation/refusal policy; never silently ignore the requested change or claim all theme changes are live.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-11",
+      "name": "Append domains",
+      "procedure_and_oracle": "Compare native scatter and lines-segment append with public VI append on supported exact engine/data domains. Verify actual added values and identity. Ordinary line/bar, dataset-backed append and unsupported plugins must refuse or use a declared measured setOption fallback; test domain growth and fixed bounds separately.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-12",
+      "name": "Actions",
+      "procedure_and_oracle": "Invoke public dispatchAction for zoom/legend/highlight against known before-state and assert the actual changed after-state and documented event behavior, independently of direct native comparator controls.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-13",
+      "name": "Callbacks and events",
+      "procedure_and_oracle": "Replace formatter and event handler after data/series changes; perform real hover/click. Require current data and formatter output, exactly one delivery, working unsubscribe/remove, and no stale callbacks after reorder/removal.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-14",
+      "name": "Structural refusal, upstream metadata and recovery",
+      "procedure_and_oracle": "Attempt missing/invalid component references, unsupported transport storage, nonfinite JSON numbers and mismatched delivery revisions. Require structural/transport refusal with unchanged live values/state/metadata and successful next valid update. Supplied estimates, analytical unit claims and interval ordering/levels remain upstream responsibilities; compare faithful value/metadata transmission, not statistical validity. Explicit upstream refusal signals remain preserved. No observation-level scientific rescans are required.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-15",
+      "name": "Target and ordering safety",
+      "procedure_and_oracle": "Exercise missing/disposed/wrong chart target, duplicate IDs, stale/out-of-order revisions and references to removed components. Apply the declared ordering/validation policy; no cross-chart mutation or partial scientific envelope commit.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-16",
+      "name": "Repeated updates and lifecycle",
+      "procedure_and_oracle": "Perform a declared multi-update sequence (including removals and callback replacement), resize and dispose. Record handler counts, instance identity, DOM/listener/resource growth and future-command refusal after disposal.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-17",
+      "name": "Saved and readback behavior",
+      "procedure_and_oracle": "Save/read back the updated specification/metadata and render a new page faithfully. Record that this is a new page/instance, not evidence of preserving the old live instance; callbacks/dependencies must survive the documented route.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-18",
+      "name": "Consumer boundary",
+      "procedure_and_oracle": "Exercise a supported non-Plot-Studio consumer and a public R/Shiny consumer route as applicable to the chosen API. Consumer fixture may wire transport/state but cannot patch VI internals or reimplement setOption/append/removal/handler lifecycle to manufacture a VI public pass.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-19",
+      "name": "Performance",
+      "procedure_and_oracle": "Before execution, Dots declares workload sizes, update counts, cold/warm phases, synchronization and latency/resource budgets. Measure R validation/build, bytes/serialization, transport and browser-applied/finished latency separately, with p50/p95 and retained raw samples. Fixed waits and R-only elapsed times are not paint/update latency; no budget-free performance qualification.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    },
+    {
+      "id": "LIVE-20",
+      "name": "Same-task comparators",
+      "procedure_and_oracle": "Pin native ECharts and echarts4r/echarty/pyecharts versions/assets and execute each strongest supported consumer route for the same applicable task. Record unsupported wrapper domains separately from native diagnostics, recipe errors and observer errors; do not infer peer failure from lack of a proxy in one inspected file.",
+      "status": "NOT_RUN",
+      "independent_evidence": null
+    }
+  ],
+  "architecture": "Upstream analytical trust; no scientific observation rescans required."
+}

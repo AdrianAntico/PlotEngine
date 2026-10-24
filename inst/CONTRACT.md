@@ -14,7 +14,7 @@ Normative source: `inst/CONTRACT.md` in the installed package
 
 Rendering owns:
 
-- `R/contract.R`, `R/payload.R`, `R/widget.R`, `R/shiny.R`, `R/board.R`
+- `R/contract.R`, `R/payload.R`, `R/widget.R`, `R/shiny.R`, `R/board.R`, `R/scene.R`, `R/composition.R`
 - `inst/htmlwidgets/**`
 - `inst/CONTRACT.md`
 - the Rd pages for the functions below
@@ -56,6 +56,19 @@ vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
 vi_panel(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L, height = "400px")
 vi_board(panels, columns = NULL, link = NULL, min_column = "280px", gap = "16px")
 vi_board_html(x)
+vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL)
+vi_tabs_html(x)
+vi_sections(
+  sections, titles = NULL, columns = NULL, height = "400px",
+  collapsible = TRUE, open = TRUE, link = NULL, gap = "16px",
+  section_gap = "16px"
+)
+vi_sections_html(x)
+vi_scene(
+  nodes, edges = NULL, groups = NULL, annotations = NULL,
+  x_range = NULL, y_range = NULL, style = NULL, title = NULL,
+  transition = TRUE
+)
 visualizationintelligenceOutput(outputId, width = "100%", height = "400px")
 renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
 ```
@@ -125,19 +138,22 @@ either list.
 
 Accepted `payload$dataset` values:
 
-- A `data.frame` or `data.table`. The renderer copies it, converts factors
-  to character labels, and builds one ECharts dataset
-  `{dimensions, source}` of named row lists. `dimensions` is a list so a
-  one-column table stays a JSON array. `payload$id`, when set, becomes
-  `dataset$id`.
+- A `data.frame` or `data.table`. The renderer takes each column, converts
+  factors to character labels, and builds one ECharts dataset
+  `{dimensions, source}`. `source` is a named list of column arrays. A column
+  of one value is a one-element list, so the wire stays a JSON array. A longer
+  column stays that vector, including `Date`, `POSIXct`, and `difftime`.
+  `dimensions` is a list so a one-column table stays a JSON array.
+  `payload$id`, when set, becomes `dataset$id`. A data.table column is copied
+  before it is attached, so a later `:=` update does not change the widget.
 - An ECharts dataset list that already has `source`, `transform`, or
-  `fromDatasetId`. It is attached without rewriting `source`. A `source`
-  that is itself a data frame is converted to row lists. Existing
-  `dimensions` are kept. `payload$id` fills a missing dataset id. A
+  `fromDatasetId`. A source that is already a list is attached unchanged.
+  A `source` that is itself a data frame is converted to column arrays.
+  Existing `dimensions` are kept. `payload$id` fills a missing dataset id. A
   different existing id stops the render.
 - A list of those dataset lists. Names on that list are removed, so the
   wire value is a JSON array. Each element is prepared on its own: a
-  data.frame `source` becomes named row lists, and missing `dimensions`
+  data.frame `source` becomes column arrays, and missing `dimensions`
   are filled from that table. A child named `source` is still one dataset
   in the list when that child is itself a dataset. `payload$id` is refused
   there; each dataset carries its own id.
@@ -222,58 +238,93 @@ list(
   init = NULL | named list,
   group = NULL | "group id",
   connect = false | true,
-  update = "replace" | "merge"
+  update = "replace" | "merge" | "reset",
+  replaceMerge = NULL | ["series", ...],
+  registerSeries = NULL | [{name, render}, ...]
 )
 ```
 
-`register_theme` in R is `registerTheme` on the widget. `renderer` replaces
-`init$renderer` when both are set. Handlers are not copied into `option`.
+`register_theme` in R is `registerTheme` on the widget. `register_series`
+in R is `registerSeries` on the widget. One painter is stored as a
+one-element list so the wire is a JSON array. `render` is an
+`htmlwidgets::JS()` function. A character string is refused and is not
+wrapped. `vi_on()` remains the only place a character handler is wrapped
+in `htmlwidgets::JS()`. `renderer` replaces `init$renderer` when both are
+set. Handlers are not copied into `option`.
 
 There is no `x$opts` alias.
 
 ## Browser lifecycle
 
+Before merge, reset, or init, the widget calls
+`echarts.registerCustomSeries(name, render)` for each `registerSeries`
+record whose `render` is a function. Zero records register nothing. A
+render value that is not a function is skipped and is not evaluated. The
+same name on a later render replaces that painter. Names are global to the
+page, as registered themes are.
+
 The widget script, in order:
 
 1. When `controls.update` is `"merge"` and this element already has a chart,
-   calls `chart.setOption(option, {notMerge: false})`, removes the handlers
-   this widget bound on the previous render, binds the current handlers,
-   reapplies group and connect, and skips init. Merge keeps the renderer
-   and the theme from the existing chart.
-2. Otherwise disposes an existing chart on that element.
-3. Copies `controls.init` into the `echarts.init` option object.
-4. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
-5. Calls `echarts.registerTheme(name, theme)` when `registerTheme` is set.
-6. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
+   calls `chart.setOption(option, {notMerge: false})` with the option it
+   received, including `dataset`. A non-empty `controls.replaceMerge` array
+   is passed as `replaceMerge`. It removes the handlers this widget bound
+   on the previous render, binds the current handlers, reapplies group and
+   connect, and skips init. Merge keeps the renderer and the theme from the
+   existing chart. Merge does not omit `dataset`. Ordinary merge does not
+   delete a series the new option omits. `replaceMerge` names the component
+   lists that are replaced wholesale.
+2. When `controls.update` is `"reset"`, a chart is already bound, and the
+   renderer and theme are the ones from init, calls `chart.setOption` with
+   `{notMerge: true}` on that same chart. The unread-dataset rule in step 8
+   applies. Handlers, group, and connect are rebound. A renderer or theme
+   change falls through to dispose and init. `replaceMerge` is not sent,
+   because the whole model is replaced.
+3. Otherwise disposes an existing chart on that element.
+4. Copies `controls.init` into the `echarts.init` option object.
+5. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
+6. Calls `echarts.registerTheme(name, theme)` when `registerTheme` is set.
+7. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
    JavaScript `null`. The built-in theme name `"dark"` is a theme string,
    not a theme object.
-7. Calls `chart.setOption(option, {notMerge: true})` with the option object
-   it received. It does not clone the option through an evaluator.
-8. Calls `chart.on(event, query, handler)` when `query` is a non-empty
+8. Calls `chart.setOption` with `{notMerge: true}`. On this replace path,
+   when every series already owns `data`, `nodes`, `links`, or `edges`,
+   none of those series encode a dimension by name or set `datasetIndex`
+   or `datasetId`, no dataset uses `transform`, `fromDatasetId`, or
+   `fromTransformResult`, and `visualMap` is absent, the object passed to
+   `setOption` is a shallow copy that omits `dataset`. The widget option
+   is unchanged. A series that encodes a column by name, selects a dataset,
+   or has no data of its own keeps `dataset`. The script does not clone
+   the option through an evaluator.
+9. Calls `chart.on(event, query, handler)` when `query` is a non-empty
    object. A null query, an array, or an empty object uses
    `chart.on(event, handler)`. An empty R query list is stored as `NULL`
    before it reaches the widget. Pass several handlers as
    `list(vi_on(), vi_on())`. `c()` repeats the record names and is refused.
-9. Sets `chart.group` to `group` and calls `echarts.connect(group)` when
+10. Sets `chart.group` to `group` and calls `echarts.connect(group)` when
    `connect` is true. When `connect` is false, sets `chart.group` to an empty
    string, including on a later render. ECharts links every chart whose
    `chart.group` equals a connected id. `echarts.disconnect` is not called
    from one chart, because that flag belongs to the group id.
    `data-vi-group` records the requested group name.
-10. Resizes when the recorded width and height are positive. A
+11. Resizes when the recorded width and height are positive. A
     `ResizeObserver` on the element calls `chart.resize` with the element's
     client width and height when both are positive. A later observation of
-    the same pixel size does not call `resize` again.
+    the same pixel size does not call `resize` again. The htmlwidgets
+    `resize` callback uses that client size when both sides are positive,
+    and the width and height it was given otherwise.
 
-`resize` calls `chart.resize`. `getChart` returns the ECharts instance.
+`getChart` returns the ECharts instance.
 The default `update` is `"replace"`, so a second `renderValue` disposes the
-chart and inits a new one.
+chart and inits a new one. `"reset"` keeps the instance when the renderer
+and theme are unchanged.
 
 The element records `data-vi-handlers`, `data-vi-renderer`, `data-vi-theme`,
-`data-vi-group`, `data-vi-connect`, `data-vi-update`, and
+`data-vi-group`, `data-vi-connect`, `data-vi-update`, `data-vi-series`, and
 `data-vi-connected` after a successful bind. `data-vi-handlers` is the
-number of handlers passed to `chart.on`. `data-vi-connected` is `"true"`
-when that render called `echarts.connect`.
+number of handlers passed to `chart.on`. `data-vi-series` is the number of
+custom series painters registered on that render. `data-vi-connected` is
+`"true"` when that render called `echarts.connect`.
 
 Brush selection, drill-down, and custom series stay native ECharts options
 plus `vi_on()` handlers. A handler runs with the chart as `this`, so
@@ -283,6 +334,33 @@ add a brush or drill constructor.
 Finite doubles still use 17 significant digits on
 `htmlwidgets:::toJSON(htmlwidgets:::createPayload(widget))`. The package
 does not replace `htmlwidgets:::toJSON`.
+
+## Supplied frames
+
+`vi_prepare_frames()` and `vi_frame_data()` belong to data preparation.
+This renderer does not read that object. It does not fill absent entities,
+interpolate coordinates, or estimate a transition. A frame reaches the
+browser as the ECharts option the chart author built for that frame.
+Series `id` and data `id` in that option are the identities ECharts keeps.
+A prepared `entity_index` is a caller-supplied id, and this renderer does
+not renumber it.
+
+`"reset"` replaces the model on the current chart, so entities omitted from
+the new option are omitted from the model, while a caller-supplied
+`universalTransition` can run. `"merge"` with `replaceMerge` replaces the
+named component lists and leaves the other components in place. Coordinated
+charts keep using `group` and `connect`. This package does not play a clock.
+
+The package does not load D3 or `echarts-gl`. Supplied 2D geometry,
+including a custom series `renderItem`, uses the pinned ECharts canvas or
+SVG renderer. A 3D bundle remains a later pin. A series may set
+`renderItem` to a name registered with `register_series`. The function
+stays on the controls record. `itemPayload` is a series field the caller
+supplies, and the painter reads it as `params.itemPayload`. The renderer
+does not create that payload, does not wrap a character painter in
+`htmlwidgets::JS()`, and does not fill geometry for an entity the frame
+omits. A resize calls the painter again through the chart coordinate
+system.
 
 ## Placement board
 
@@ -404,6 +482,33 @@ option$series[[1]]$renderItem <- htmlwidgets::JS(
 )
 ```
 
+The same painter registered once, then named by a supplied frame. A later
+frame keeps the name and replaces `data`. `itemPayload` travels on the
+series:
+
+```r
+painter <- htmlwidgets::JS(
+  "function(params, api) { var p = api.coord([api.value(0), api.value(1)]); var q = api.coord([api.value(0) + api.value(2), api.value(1) - api.value(3)]); return {type:'rect', shape:{x:Math.min(p[0], q[0]), y:Math.min(p[1], q[1]), width:Math.abs(q[0] - p[0]), height:Math.abs(q[1] - p[1])}, style: api.style()}; }"
+)
+vi_render(vi_chart(
+  list(
+    xAxis = list(type = "value", min = 0, max = 100, show = FALSE),
+    yAxis = list(type = "value", min = 0, max = 100, show = FALSE),
+    series = list(list(
+      type = "custom",
+      id = "process",
+      renderItem = "viProcess",
+      itemPayload = list(lane = 8),
+      data = list(list(id = "ingest", name = "Ingest", value = c(10, 80, 18, 12)))
+    ))
+  ),
+  vi_controls(
+    update = "reset",
+    register_series = list(name = "viProcess", render = painter)
+  )
+))
+```
+
 Linked charts and a later merge:
 
 ```r
@@ -449,3 +554,99 @@ vi_board(list(
   vi_panel(vi_render(other), row = 2, col = 2, height = "250px")
 ), link = "board-link")
 ```
+
+## Tabs, sections, and a supplied scene
+
+`vi_tabs()` and `vi_sections()` place the same charts a board places. A tab
+strip shows one chart and keeps the others in the page. Inactive panels use
+the HTML `hidden` attribute. Choosing a tab reveals that panel, reads its
+layout, and dispatches `window` `resize`, so each chart uses its client
+size. A collapsible section is a `details` element. Opening or closing it
+reads the layout and dispatches the same resize. `collapsible = FALSE`
+renders a `section` and an `h2`. Each section is one `vi_board()`, so the
+720px container query still stacks that section. `link` follows the board:
+the copy receives `group` and `connect = TRUE`, and the caller's chart stays
+as supplied. These objects use `visualizationintelligence.tabs` and
+`visualizationintelligence.sections`, version `0.3.0`. The chart contract
+stays `0.1.1`. `vi_layout()` stays the prepared-chart layout.
+
+`vi_scene()` accepts supplied nodes, relationships, groups, and annotations
+and returns a `vi_chart` of version `0.1.1`. `x` and `y` are centers.
+`width` and `height` use that system. When every node supplies `x` and `y`,
+those centers are kept. `layout = "layered"`, or a node that omits `x` or
+`y`, places every node in layers from the supplied edges. A layered node
+that omits `width` grows with its label. Nodes in one layer
+keep group order, then id order. A group `parent` nests that box inside
+another group. Layered placement recomputes group boxes from the placed
+members and adds a label band on the top. A supplied layout keeps a supplied
+group box. A straight edge is the segment between the rectangle boundaries
+of its source and target. `route = "orthogonal"` leaves the facing side of
+the source and enters the facing side of the target through one bend. The
+painter draws an arrow at the target unless `style$arrow` is `FALSE`. An
+edge `label` is an ordinal dimension. The chart registers painters
+`vi.scene.node`, `vi.scene.edge`, `vi.scene.group`, and `vi.scene.note`.
+Each series `renderItem` is that name. Visible text for a node, group, or
+annotation is an ordinal dimension on that item's `value`. The painter
+reads it with `api.ordinalRawValue`. Nodes and relationships use
+`selectedMode` `"single"`, an emphasis stroke, and a tooltip. A chart in a
+linked group forwards the clicked `name` with `highlight` and `select`.
+`update` is `"reset"`. `transition = TRUE` sets series `universalTransition`,
+`animation`, and `animationDurationUpdate`. `transition = FALSE` leaves
+animation off. Series ids and data ids are the supplied ids. A later scene
+that omits an id omits that entity. The function does not invent a
+relationship, parse source text, or fill a missing entity. It does not load
+D3 or `echarts-gl`, and it does not set `progressive` or `large`.
+
+```r
+vi_scene(
+  nodes = data.frame(
+    id = c("ingest", "score"),
+    x = c(10, 40),
+    y = c(20, 20),
+    group = c("pipeline", "pipeline")
+  ),
+  edges = data.frame(id = "ingest-score", source = "ingest", target = "score"),
+  groups = data.frame(id = "pipeline", label = "Pipeline"),
+  title = "Scoring pipeline"
+)
+
+vi_scene(
+  nodes = data.frame(
+    id = c("orders", "join", "score"),
+    group = c("sources", "prepare", "model")
+  ),
+  edges = data.frame(
+    id = c("orders-join", "join-score"),
+    source = c("orders", "join"),
+    target = c("join", "score"),
+    route = c("orthogonal", "orthogonal")
+  ),
+  groups = data.frame(
+    id = c("sources", "prepare", "model"),
+    label = c("Sources", "Prepare", "Model")
+  ),
+  layout = "layered",
+  title = "Scoring pipeline"
+)
+
+vi_tabs(
+  list(Intake = vi_render(option), Report = vi_render(other)),
+  link = "report"
+)
+
+vi_sections(list(
+  Flow = list(vi_render(option), vi_render(other)),
+  Detail = vi_render(option)
+), columns = 2L, link = "report")
+```
+
+
+## Product Completion1.1 selection and synchronization addendum
+
+This extends the existing scene and update interfaces; payload0.1.1 and update1.0.0 remain. Scenes accept self-relationships, curved feedback and zero nodes. Empty input retains a live chart with finite display bounds; inactive groups are not assigned invented geometry. Groups are selectable and expand to supplied descendant groups/nodes. `selection` is multiple, single or none.
+
+Identity selection supersedes earlier name-linked behavior for scenes. Scene items use stable engine names/viKey values; their readable display label is viLabel and the ordinal label dimension. Native JavaScript callbacks retain the engine context: params.name is the engine identity, params.data.viLabel is the supplied scene label. Labels, typed key values and scientific numerical observations remain unchanged. `vi_selection(chart,keys,kind,mode)` opts ordinary ungrouped primary-table Cartesian charts into the same typed identity mechanism, with one appended string dimension and unchanged column transport/scientific columns. Arbitrary transformed/grouped or native datasets need explicit mapping and are refused by this convenience interface.
+
+`vi_select` addresses supplied single/composite node/relationship/group keys. Linked charts match typed keys regardless of labels, row order or container-local entity indexes. Selected group descendants are derived from supplied membership, never from spatial proximity. A missing selected key remains latent across frames/empty scenes and is selected on return. Explicit replace/clear/reset removes that intent across the linked group. Selection state is returned through vi_state; no historical frame data is cached.
+
+`vi_update_many` constructs/serializes all charts before sending, preflights every browser target/engine configuration, then applies models in one event-loop turn. A common applying/applied/refused/partial batch status is inspectable. Browser acknowledgements are deferred until the batch ends; readback does not erase the last receipt. An arbitrary ECharts renderer or callback failure can occur after earlier outputs changed: the receipt names partial application, and known complete charts provide public recovery. No rollback transaction or atomic external side effect is claimed. Separate Shiny observers should wait for matching completed batch ids.

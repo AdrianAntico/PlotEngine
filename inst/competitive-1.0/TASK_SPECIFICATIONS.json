@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "status": "EXPERIMENTAL_COMPARATIVE_PROTOCOL",
+  "selection_rule": "No candidate selected by argument count, preference, or trial completion alone. Recommend from observed task coverage/configuration burden, with explicit limitations. Human preference/time is unmeasured.",
+  "tasks": [
+    {
+      "id": "ordinary",
+      "user_task": "One measure, three ordered positions",
+      "data": "x:1,2,3; a:2,4,6",
+      "acceptance": "bar; retain each supplied observation"
+    },
+    {
+      "id": "area",
+      "user_task": "Styled area without a configuration-list burden",
+      "data": "x:1,2,3; a:2,4,6",
+      "acceptance": "line/area; smooth TRUE; symbols FALSE; fill opacity .35"
+    },
+    {
+      "id": "mixed",
+      "user_task": "Compare two measures using different marks",
+      "data": "a:2,4,6; b:3,5,7",
+      "acceptance": "bar a + line b; one compatible count axis"
+    },
+    {
+      "id": "multi_axis",
+      "user_task": "Overlay differently scaled quantities",
+      "data": "a:2,4,6 count; rate:.1,.2,.3 ratio",
+      "acceptance": "bar a on axis 0; line rate on axis 1"
+    },
+    {
+      "id": "independent",
+      "user_task": "Overlay independently sampled supplied datasets",
+      "data": "first x:1,2,3 a:2,4,6; second x:1,3,5 a:10,20,30",
+      "acceptance": "value coordinates; no join, zero fill or alignment rewrite"
+    },
+    {
+      "id": "grouped",
+      "user_task": "Keep two group trajectories separate",
+      "data": "North a:2,4,6; South a:3,5,7",
+      "acceptance": "two lines, retained group identities, no aggregate"
+    },
+    {
+      "id": "faceted",
+      "user_task": "Arrange identified groups into separate panels",
+      "data": "North then South; same grouped fixture",
+      "acceptance": "two positioned panels/grids; correct name and paired values per panel"
+    },
+    {
+      "id": "uncertainty",
+      "user_task": "Render a supplied interval, not an estimated one",
+      "data": "lower:1,2,3; upper:3,6,9; estimate:2,4,6",
+      "acceptance": "whiskers and/or connected interval band at ordered positions; exact processed bounds and visible glyph geometry"
+    },
+    {
+      "id": "interactions",
+      "user_task": "Click a datum and zoom with a wheel",
+      "data": "a:2,4,6; visible data marker at second observation",
+      "acceptance": "real pointer click invokes handler once; wheel changes range; programmatic plumbing separate"
+    },
+    {
+      "id": "dashboard",
+      "user_task": "Display two independent charts together",
+      "data": "first and second independent fixtures",
+      "acceptance": "two chart instances; each own coordinates and rows"
+    },
+    {
+      "id": "callbacks",
+      "user_task": "Format a mapped value in JavaScript",
+      "data": "second mapped a is 4",
+      "acceptance": "actual hovered tooltip literal units: 4"
+    },
+    {
+      "id": "advanced",
+      "user_task": "Use a native non-Cartesian configuration",
+      "data": "A:2 B:4 C:6",
+      "acceptance": "native polar bars; preserve coordinate-system option"
+    },
+    {
+      "id": "precision",
+      "user_task": "Transmit nearby representable binary64 values",
+      "data": "1.0000000000000002; .30000000000000004; -.9999999999999999",
+      "acceptance": "exact IEEE754 bits in processed y; display rounding is not the oracle"
+    }
+  ],
+  "measurement": {
+    "construction": "one warmup plus two warm construction samples in final R trials; Python one warmup plus five warm samples; bounded pilot, validation responsibilities differ; no cross-language or general speed ranking",
+    "browser": "actual local Edge/ECharts model and visible geometry; navigationMs and probeElapsedMs include fixed waits; not paint latency",
+    "complexity": "retained recipe characters/tokens/calls; shared fixture setup and candidate implementation reported separately; metadata/provenance burden separately visible; no claim that shortest code is easiest",
+    "discovery": "actual named formals, generated documentation and functions; author documentation lookups/recipe repairs; no invented human task timings, doc-lookup counts or IDE user study",
+    "visual_quality": "same data/visual roles, glyph coordinates, tooltip output and screenshots; no subjective superiority score",
+    "historical_trials": "first diagnostic sources were not frozen and cannot establish exact-source qualification; final-trial-2/3 and affected-trial-4 carry immutable source manifests; earlier failures retained"
+  },
+  "boundaries": [
+    "Grok owns schema/resolver, rendering and payload; no owner implementation edits",
+    "Dots owns data preparation/statistical semantics; no estimator or transformation reimplementation",
+    "0.3.0 original witnesses and canonical 0.2.0 release retained",
+    "Native complete-dataset admission remains a separate release blocker",
+    "All API candidates remain unexported package artifacts; installed 317515b backend plus explicit candidate source identity, not a newly qualified installed release"
+  ]
+}

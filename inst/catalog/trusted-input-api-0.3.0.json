@@ -1,0 +1,33 @@
+{
+  "schema": "visualizationintelligence.api-increment",
+  "version": "0.3.0",
+  "status": "IMPLEMENTED_BUILDER_CHECKS_PASS",
+  "api_selection": "HYBRID_LEADING_NOT_FINAL",
+  "named": [
+    "vi_bar",
+    "vi_line",
+    "vi_area",
+    "vi_scatter"
+  ],
+  "composition": [
+    "vi_create",
+    "vi_series",
+    "vi_compose",
+    "vi_interval"
+  ],
+  "native": [
+    "vi_chart",
+    "vi_render",
+    "vi_resolve_config"
+  ],
+  "trust": "upstream analytical validity; VI structural/mapping/transport safeguards",
+  "snapshot_owner_source": "ad1b8fac9cc9b95289933b24a79b28862d2eceae",
+  "transport": "auto column arrays, compatible object-row callback fallback, explicit columns/rows",
+  "permanent_roadmap": [
+    "VI-UPDATE-1.0: https://github.com/AdrianAntico/VisualizationIntelligence/issues/13"
+  ],
+  "evidence_scope": "Focused engineering tests and benchmarks; no new comparative campaign or claimed8+ maturity",
+  "checked_source_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",
+  "qualification": "../TRUSTED_INPUT_0_3_0_RESULTS.json",
+  "product_ready_8_plus": "NOT_DECLARED"
+}

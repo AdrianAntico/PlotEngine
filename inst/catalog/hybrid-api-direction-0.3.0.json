@@ -1,0 +1,50 @@
+{
+  "version": "0.3.0",
+  "direction": "hybrid",
+  "status": "IMPLEMENTED_INSTALLED_BROWSER_CHECKS_PASS",
+  "entry_points": [
+    "vi_bar",
+    "vi_line",
+    "vi_area",
+    "vi_scatter",
+    "vi_chart_layers",
+    "vi_create"
+  ],
+  "composition": "layers consumes vi_layer or existing vi_series components",
+  "native_access": [
+    "vi_chart",
+    "vi_render",
+    "native",
+    "options"
+  ],
+  "prepared_data_envelope_required": false,
+  "upstream_analytical_validity": "trusted",
+  "supplied_frames": [
+    "vi_prepare_frames",
+    "vi_frame_data",
+    "vi_frame_chart"
+  ],
+  "browser_update_stage": {
+    "requirement": "VI-UPDATE-1.0",
+    "issue": 13,
+    "public_js": [
+      "VisualizationIntelligence.getChart",
+      "VisualizationIntelligence.update",
+      "VisualizationIntelligence.append",
+      "VisualizationIntelligence.action"
+    ],
+    "complete": false
+  },
+  "remaining_gaps": [
+    "independent acceptance",
+    "human first-use and accessibility",
+    "broader production performance",
+    "R/Shiny live update bridge",
+    "metadata atomicity and event replacement",
+    "full incremental acceptance"
+  ],
+  "installed_sha": "aebaed708f85bd8c23cf565278dd5dbe0e82c89b",
+  "expectations_passed": 1583,
+  "browser_cases_passed": 16,
+  "superiority_claim": "not independently or generally established"
+}

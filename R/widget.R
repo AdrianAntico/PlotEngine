@@ -35,7 +35,8 @@ vi_controls_for_widget <- function(controls) {
   controls <- vi_as_controls(controls)
   connect <- controls[["connect"]]
   update <- controls[["update"]]
-  # The widget script reads registerTheme; the R field is register_theme.
+  # The widget script reads registerTheme and registerSeries.
+  # The R fields are register_theme and register_series.
   list(
     renderer = controls[["renderer"]],
     theme = controls[["theme"]],
@@ -44,7 +45,9 @@ vi_controls_for_widget <- function(controls) {
     init = controls[["init"]],
     group = controls[["group"]],
     connect = isTRUE(connect),
-    update = if (identical(update, "merge")) "merge" else "replace"
+    update = if (identical(update, "merge") || identical(update, "reset")) update else "replace",
+    replaceMerge = controls[["replace_merge"]],
+    registerSeries = controls[["register_series"]]
   )
 }
 
@@ -84,7 +87,8 @@ vi_as_chart <- function(chart) {
 #' @param elementId Optional DOM id.
 #' @return An htmlwidget of type \code{visualizationintelligence}.
 #'   \code{widget$x$option} is the ECharts option. \code{widget$x$controls}
-#'   holds renderer, theme, handlers, group, connect, and update.
+#'   holds renderer, theme, handlers, group, connect, update, replaceMerge,
+#'   and registerSeries.
 #' @importFrom htmlwidgets JS createWidget shinyRenderWidget shinyWidgetOutput sizingPolicy
 #' @export
 vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL) {
@@ -100,7 +104,7 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   # htmlwidgets 1.6.4 reads TOJSON_ARGS only from a child named x.
   # createPayload(widget) is that object. Do not replace htmlwidgets:::toJSON.
   attr(data, "TOJSON_ARGS") <- vi_json_args()
-  htmlwidgets::createWidget(
+  widget <- htmlwidgets::createWidget(
     name = "visualizationintelligence",
     x = data,
     width = width,
@@ -116,4 +120,6 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
       viewer.fill = TRUE
     )
   )
+  widget<-vi_live(widget,if(inherits(chart,"vi_process_scene"))chart$metadata else NULL)
+  widget
 }

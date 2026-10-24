@@ -12,7 +12,9 @@ vi_controls(
   init = NULL,
   group = NULL,
   connect = NULL,
-  update = NULL
+  update = NULL,
+  replace_merge = NULL,
+  register_series = NULL
 )
 }
 \arguments{
@@ -38,12 +40,27 @@ to an empty string so this chart leaves a connected group id.}
 
 \item{update}{\code{"replace"} disposes and inits on each render.
 \code{"merge"} calls \code{setOption} with \code{notMerge = false} when a
-chart is already bound, then rebinds handlers. \code{NULL} is
-\code{"replace"}. Merge keeps the renderer and theme from init.}
+chart is already bound, then rebinds handlers. \code{"reset"} calls
+\code{setOption} with \code{notMerge = true} on that same chart when the
+renderer and theme are unchanged. \code{NULL} is \code{"replace"}.
+Merge and reset keep the renderer and theme from init.}
+
+\item{replace_merge}{Component names passed as \code{replaceMerge} on a
+merge. \code{NULL} omits the field. One name is stored as a one-element
+list so the wire is a JSON array.}
+
+\item{register_series}{One custom-series painter, a list of painters, or
+\code{NULL}. Each painter is a list with \code{name} and \code{render}.
+\code{render} is an \code{htmlwidgets::JS()} function. The widget calls
+\code{echarts.registerCustomSeries(name, render)} before
+\code{setOption}. A later series may set \code{renderItem} to that name.
+One painter is stored as a one-element list so the wire is a JSON array.
+A character string is refused and is not evaluated.}
 }
 \value{
 A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
-\code{connect} and \code{update} are additive rendering fields.
+  \code{connect}, \code{update}, \code{replace_merge}, and
+  \code{register_series} are additive rendering fields.
 }
 \description{
 Widget controls kept separate from the ECharts option.

@@ -1,0 +1,109 @@
+{
+  "status": "UNQUALIFIED_INTEGRATION_CANDIDATE_NOT_RUNTIME_RELEASE",
+  "base_codex_sha": "433ce67f4ad5f6698371832b301f1606203ac0a8",
+  "dots_integrated_sha": "0857b1f868752a689f4238b24f9cec38c972befa",
+  "sandbox_manifest_sha256": "31dd12cfb0b22fcc79937e6d578cae79f0c042c55248d55e67fe1a774f217b29",
+  "patch_sha256": "fd2f7136ee3485d050c5d9e95a0e40fe257002ddef39286c368ed59bde6ee34e",
+  "owner_source": "Exact draft hashes in sandbox PROVENANCE.json; not an accepted owner release",
+  "owner_latest_reviewed_sha": "a14ecbd3abbc73fa02a9b54ad2e9c6648fcd8995",
+  "owned_files": [
+    {
+      "path": "R/highlevel_capabilities.R",
+      "sha256": "f3ab3c7f08b6748ee575b30b3e19522139d7680b636bc95b66fd90a48801089f",
+      "base_sha256": "b411da9aebe084eb0b6475ceb7f80fc737bede3c7ac3623f69e002bb74dc8fc4"
+    },
+    {
+      "path": "R/highlevel_composition.R",
+      "sha256": "74e127d24b172b38410179dae0804859e7b29b2329c750fc5f0bc4ee68249052",
+      "base_sha256": "47d852f7a5b7111778fcde98659e44b5923c4044c71da6e8b6caef8998bfbe75"
+    },
+    {
+      "path": "R/highlevel_configure.R",
+      "sha256": "ea28909ea114d432491d17a69576ec5265411064f62da04f735b8f94dc938659",
+      "base_sha256": null
+    },
+    {
+      "path": "R/highlevel_create.R",
+      "sha256": "a8ae8136d06645772db4878a71ac9eab16ec13796a6ca715a18a71c5fa5b1056",
+      "base_sha256": "0b99f8f7b5b9e72a7801837be83dd3e88225f362876f61474ffad0b55c4c91f3"
+    },
+    {
+      "path": "R/highlevel_parameters.R",
+      "sha256": "1aefc34df0dc29701e7702eb7f50269e1a27626a44f3d068e48c48595a443e16",
+      "base_sha256": "0bdcfdc837c8c8501237f9c00d73416ca2eeb2ded748be8d0b1d600d4e4c67e0"
+    },
+    {
+      "path": "R/highlevel_prepared.R",
+      "sha256": "b31a09cfc0baabe6201aabf40304ee652cdb1f21e6b09d8813222914abda8641",
+      "base_sha256": "26e38d8c21d82d6e5670d926500f70ac2eaedd7d0f8e8fdcc20ed36ec1df91f3"
+    },
+    {
+      "path": "R/highlevel_themes.R",
+      "sha256": "2e6a973937e7927a46e6150383a67179e1da7ec0b20505abb11fb50f6b49b93e",
+      "base_sha256": "b730fbe8c3042e197963e166e49d7a74662ff3cdbfd0eff7bf2d16720e06b8e5"
+    },
+    {
+      "path": "tests/testthat/test-public-api-030.R",
+      "sha256": "dc5670ce76730bbda0aa2f872fe513f6a9f688c813f1f0fb60b56f27a151b399",
+      "base_sha256": null
+    },
+    {
+      "path": "inst/HIGHLEVEL_API_0_3_0.md",
+      "sha256": "35001aea33803b1e8052853d9c3a1499fba0412bcdf0f2b231045080a1337ef2",
+      "base_sha256": null
+    },
+    {
+      "path": "inst/examples/highlevel-api-0.3.0.R",
+      "sha256": "f0495d622091404638e092aaba415079aa6f99cf5531ddfa7a302865abbfa06f",
+      "base_sha256": null
+    },
+    {
+      "path": "man/vi_axis.Rd",
+      "sha256": "beb2baae314e0c11ca928904e4f4ec499d34e7195d440998d988cc37ac2a5709",
+      "base_sha256": "df374ee552165aa8232adb288276a5d75284558fa114a030af33f94b005b8338"
+    },
+    {
+      "path": "man/vi_config.Rd",
+      "sha256": "afe3c2817f43240b3138734d11f7bbc963131c2a96107199b273fceb14489846",
+      "base_sha256": "e7408d541d6451906a7dba9429cf8e4bebd136c94d309ce3eb24c4c1ef3462c0"
+    },
+    {
+      "path": "man/vi_configuration_report.Rd",
+      "sha256": "431eaecf44158cf930f5b8a1cc2679ac3bf37b073c345e532a9de00a1a78bf8d",
+      "base_sha256": null
+    },
+    {
+      "path": "man/vi_configure.Rd",
+      "sha256": "3bef46bd5db8e916600850f7b479731c4b6f0365279209c07c8a5c9a35216b44",
+      "base_sha256": null
+    },
+    {
+      "path": "man/vi_create.Rd",
+      "sha256": "013172ccef85fb221f99c79111f5558196fd4d98fd0ea07302ffbd526434a0f4",
+      "base_sha256": null
+    },
+    {
+      "path": "man/vi_plot_option.Rd",
+      "sha256": "1dca66de83ace87f6f7e58c486059928ee45f10ac6385cdce353d7d3bf3247a6",
+      "base_sha256": "920350ce913274611b2d0c2baf0e3041afad8434e47e45a673775f9b18bdf907"
+    },
+    {
+      "path": "man/vi_theme.Rd",
+      "sha256": "2eb2139d9d0bfe46294c90a80ee4b03043d3518285d51d9498b2f7460c950250",
+      "base_sha256": "537302c8f0ab1382e77ce95bb922b0a908974f43ed7181f04ed5cecdedecef3e"
+    }
+  ],
+  "namespace_additions": [
+    "export(vi_create)",
+    "export(vi_configure)",
+    "export(vi_configuration_report)"
+  ],
+  "remaining": [
+    "Qualified immutable Grok handoff correcting index-query arrays and scalar-field object validation",
+    "Merge owner commit preserving its owned blobs",
+    "Apply Codex patch and union three exports",
+    "Requalify exact combined source and independent review",
+    "Dots affected reconciliation and canonical release gate",
+    "Final own readiness, Guide dashboard/workbook and receipts"
+  ]
+}

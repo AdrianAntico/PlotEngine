@@ -1,0 +1,1146 @@
+diff --git a/R/highlevel_capabilities.R b/R/highlevel_capabilities.R
+--- a/R/highlevel_capabilities.R
++++ b/R/highlevel_capabilities.R
+@@ -4,7 +4,7 @@
+     code=code,field=field,reason=reason,parent=parent),class=c("vi_chart_error","error","condition")))
+ }
+ .vi_chart_try <- function(expr) tryCatch(force(expr),error=function(e) {
+-  if (inherits(e,c("vi_chart_error","vi_data_error"))) stop(e)
++  if (inherits(e,c("vi_chart_error","vi_data_error","vi_parameter_error"))) stop(e)
+   .vi_chart_stop("INVALID_CHART_SPEC","specification",conditionMessage(e),e)
+ })
+ .vi_one_column <- function(d, column) {
+diff --git a/R/highlevel_composition.R b/R/highlevel_composition.R
+--- a/R/highlevel_composition.R
++++ b/R/highlevel_composition.R
+@@ -240,5 +240,5 @@
+     q
+   })
+   o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),vi_axis_spec("value",.vi_label_unit(d,s$y)),title=s$title,options=s$options)
+-  .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; no aggregation or zero fill")
+-}
++  .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; the renderer adds no aggregation or zero fill")
++}
+diff --git a/R/highlevel_configure.R b/R/highlevel_configure.R
+new file mode 100644
+--- /dev/null
++++ b/R/highlevel_configure.R
+@@ -0,0 +1,241 @@
++# High-level presentation adapter. The owner resolver performs all native merging,
++# inheritance, array/null/clear handling and schema validation.
++.vi_config_common <- function(config,provided,title,theme,palette,labels) {
++  changes<-list()
++  for(n in c("title","theme","palette"))if(n%in%provided)changes[n]<-list(get(n))
++  if("labels"%in%provided)changes["labels"]<-list(if(inherits(labels,"vi_labels"))labels else vi_labels(show=labels))
++  if(length(changes))config<-do.call(vi_config_update,c(list(config=config),changes))
++  .vi_config_validate(config)
++}
++.vi_config_effective_theme <- function(config) {
++  if(is.character(config$theme))return(vi_theme(config$theme,palette=config$palette,
++    font_size=config$font_size,background=config$background,foreground=config$foreground))
++  option<-list();axis<-list();series<-list()
++  if(!is.null(config$palette))option$color<-config$palette
++  if(!is.null(config$background)){option$backgroundColor<-config$background;option$tooltip$backgroundColor<-config$background}
++  if(!is.null(config$foreground)) {
++    fg<-config$foreground
++    option$textStyle$color<-fg;option$title$textStyle$color<-fg
++    option$legend$textStyle$color<-fg;option$tooltip$textStyle$color<-fg
++    axis$axisLabel$color<-fg;axis$nameTextStyle$color<-fg;series$label$color<-fg
++  }
++  if(!is.null(config$font_size)) {
++    size<-config$font_size
++    option$textStyle$fontSize<-size;option$title$textStyle$fontSize<-size+5
++    option$title$subtextStyle$fontSize<-max(10,size-1)
++    option$legend$textStyle$fontSize<-size;option$tooltip$textStyle$fontSize<-size
++    axis$axisLabel$fontSize<-size;axis$nameTextStyle$fontSize<-size;series$label$fontSize<-size
++  }
++  if(!length(option)&&!length(axis)&&!length(series))return(config$theme)
++  vi_config_theme(option=option,extends=config$theme,axis=axis,series=series)
++}
++.vi_config_axis <- function(axis) {
++  out<-list()
++  if(!is.null(axis$label))out$name<-axis$label
++  if(!is.null(axis$rotate))out$axisLabel<-list(rotate=axis$rotate)
++  if(!is.null(axis$grid))out$splitLine<-list(show=axis$grid)
++  for(n in c("min","max"))if(!is.null(axis[[n]]))out[[n]]<-axis[[n]]
++  if(!is.null(axis$name_gap))out$nameGap<-axis$name_gap
++  out
++}
++.vi_config_labels <- function(labels) {
++  out<-list()
++  for(n in c("show","position","color"))if(!is.null(labels[[n]]))out[[n]]<-labels[[n]]
++  if(!is.null(labels$size))out$fontSize<-labels$size
++  out
++}
++.vi_config_series <- function(style) {
++  out<-list()
++  if(!is.null(style$color)){out$itemStyle$color<-style$color;out$lineStyle$color<-style$color}
++  if(!is.null(style$width))out$lineStyle$width<-style$width
++  if(!is.null(style$dash))out$lineStyle$type<-style$dash
++  if(!is.null(style$symbol))out$symbol<-style$symbol
++  if(!is.null(style$symbol_size))out$symbolSize<-style$symbol_size
++  if(!is.null(style$opacity))out$itemStyle$opacity<-style$opacity
++  if(!is.null(style$labels))out$label<-.vi_config_labels(style$labels)
++  out
++}
++.vi_config_auto_title <- function(specification) {
++  if(identical(specification$kind,"family"))return(paste("Supplied",specification$family,"view"))
++  y<-gsub("_"," ",specification$y,fixed=TRUE)
++  if(!length(y))return("Supplied analytical view")
++  text<-if(length(y)==1L)y else paste(paste(head(y,-1L),collapse=", "),tail(y,1L),sep=" and ")
++  paste0(toupper(substr(text,1,1)),substring(text,2)," by ",gsub("_"," ",specification$x,fixed=TRUE))
++}
++.vi_config_preparation_caption <- function(prepared) {
++  text<-function(x)is.character(x)&&is.null(dim(x))&&length(x)==1L&&!is.na(x)&&nzchar(x)
++  records<-prepared$metadata$transformations
++  if(!is.list(records))return(NULL)
++  lines<-lapply(records,function(record) {
++    if(!is.list(record)||!identical(record$operation,"group_statistics")||
++       !is.list(record$statistics)||!length(record$statistics)||is.null(names(record$statistics))||
++       anyNA(names(record$statistics))||any(!nzchar(names(record$statistics)))||
++       !is.character(record$groups)||anyNA(record$groups)||!text(record$missing))return(NULL)
++    if(!all(vapply(record$statistics,function(z)is.list(z)&&text(z$column)&&text(z$method),logical(1))))return(NULL)
++    statistics<-vapply(seq_along(record$statistics),function(i) {
++      value<-record$statistics[[i]]
++      paste0(names(record$statistics)[[i]]," = ",value$method,"(",value$column,")")
++    },"")
++    paste0("Recorded preparation: ",paste(statistics,collapse="; "),"; groups: ",
++      if(length(record$groups))paste(record$groups,collapse=", ") else "all rows",
++      "; missing: ",record$missing)
++  })
++  lines<-Filter(Negate(is.null),lines)
++  if(length(lines))paste(unlist(lines,use.names=FALSE),collapse="\n") else NULL
++}
++
++.vi_config_resolve_chart <- function(chart) {
++  config<-.vi_config_validate(chart$specification$configuration)
++  if(!is.null(chart$specification$presentation))
++    .vi_parameter_error("presentation","contains two retained presentation systems","Use vi_configure() or vi_style() to replace the profile through its public API")
++  core<-chart;core$specification$configuration<-NULL
++  before<-.vi_plot_option_base(core)
++  preparation<-.vi_config_preparation_caption(core$prepared)
++  if(!is.null(preparation))before$title$subtext<-paste(before$title$subtext,preparation,sep="\n")
++  base<-before
++  # This font size is a constructor-generated caption default, not source data.
++  # Leave its required text intact and let the owner theme/defaults supply type.
++  if(is.list(base$title$subtextStyle)) {
++    base$title$subtextStyle$fontSize<-NULL
++    if(!length(base$title$subtextStyle))base$title$subtextStyle<-NULL
++  }
++  theme<-.vi_config_effective_theme(config)
++  preview<-vi_resolve_config(reusable=vi_config_reuse("admitted-preview",base),theme=theme,allow_unknown=TRUE)$option
++  series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
++  targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
++  config<-.vi_config_targets(config,unique(targets[nzchar(targets)]))
++  title<-if(isTRUE(config$title)).vi_config_auto_title(core$specification) else if(is.null(config$title)||identical(config$title,FALSE))"" else config$title
++  ordinary<-list(title=list(text=title))
++  for(key in c("xAxis","yAxis"))if(length(base[[key]]))ordinary[[key]]<-lapply(seq_along(.vi_config_components(base[[key]])),function(i) {
++    settings<-if(key=="xAxis")config$x_axis else if(i==1L)config$y_axis else if(i==2L)config$secondary_axis else vi_axis()
++    patch<-c(list(type=.vi_config_components(base[[key]])[[i]]$type),.vi_config_axis(settings))
++    if(key=="yAxis"&&is.null(settings$name_gap)&&is.character(config$theme))patch$nameGap<-64
++    patch
++  })
++  position<-config$legend$position
++  ordinary$legend<-list(show=if(position=="auto")length(unique(targets[nzchar(targets)]))>1L else position!="none")
++  if(position=="bottom")ordinary$legend<-list(show=TRUE,top=vi_clear(),bottom=12,left="center")
++  if(position=="top")ordinary$legend<-list(show=TRUE,bottom=vi_clear(),top=72,left="center")
++  if(position%in%c("left","right")){ordinary$legend$orient<-"vertical";ordinary$legend$top<-"middle";ordinary$legend[[position]]<-12}
++  if(!is.null(preparation)&&position%in%c("auto","top")&&isTRUE(ordinary$legend$show)) {
++    t<-.vi_config_components(preview$title)[[1L]]
++    if(is.numeric(t$top)&&length(t$top)==1L&&is.numeric(t$textStyle$fontSize)&&is.numeric(t$subtextStyle$fontSize)) {
++      lines<-length(strsplit(before$title$subtext,"\n",fixed=TRUE)[[1L]])
++      gap<-if(is.numeric(t$itemGap))t$itemGap else 8
++      ordinary$legend$top<-t$top+t$textStyle$fontSize+gap+lines*t$subtextStyle$fontSize+12
++      if(length(base$grid)) {
++        g<-.vi_config_components(base$grid)[[1L]]
++        if(is.numeric(g$top))ordinary$grid<-list(top=max(g$top,ordinary$legend$top+preview$textStyle$fontSize+20))
++      }
++    }
++  }
++  ordinary$tooltip<-list(show=config$tooltip$show)
++  if(config$tooltip$trigger!="auto")ordinary$tooltip$trigger<-config$tooltip$trigger
++  if(!is.null(config$tooltip$digits))ordinary$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",config$tooltip$digits))
++  if(isTRUE(config$zoom)) {
++    if(!length(base$xAxis)).vi_parameter_error("zoom","requires a Cartesian chart","Use the specialized family's native interactions")
++    ordinary$dataZoom<-vi_zoom_options()$dataZoom
++  } else if(identical(config$zoom,FALSE))ordinary$dataZoom<-vi_clear()
++  shared<-list();native_shared<-list();overrides<-list()
++  bg<-preview$backgroundColor;fg<-preview$textStyle$color;size<-preview$textStyle$fontSize
++  for(i in seq_along(series)) {
++    item<-series[[i]];prior<-preview_series[[i]];patch<-list(type=item$type)
++    if(!is.null(item$name))patch$name<-item$name
++    patch$label<-.vi_config_labels(config$labels)
++    if(item$type=="bar"&&is.null(config$labels$show))patch$label$show<-TRUE
++    if(item$type=="bar"&&is.null(config$labels$position))patch$label$position<-"outside"
++    if(item$type%in%c("treemap","sunburst","heatmap")) {
++      if(is.null(prior$label$textBorderColor))patch$label$textBorderColor<-bg
++      if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-3
++    }
++    if(item$type=="treemap"&&is.null(prior$levels))patch$levels<-list(
++      list(itemStyle=list(borderWidth=0,gapWidth=3)),
++      list(itemStyle=list(borderWidth=3,gapWidth=3,borderColor=bg)),
++      list(color=preview$color,itemStyle=list(borderWidth=3,gapWidth=3,borderColor=bg)),
++      list(colorSaturation=c(.35,.65),itemStyle=list(borderWidth=1,gapWidth=1,borderColor=bg)))
++    if(item$type=="gauge") {
++      for(n in c("title","detail"))if(is.null(prior[[n]]$color))patch[[n]]<-list(color=fg)
++      if(is.null(prior$axisLabel$color))patch$axisLabel$color<-fg
++      if(is.null(prior$axisLabel$fontSize))patch$axisLabel$fontSize<-size
++      for(n in c("axisTick","splitLine"))if(is.null(prior[[n]]$lineStyle$color))patch[[n]]<-list(lineStyle=list(color=fg))
++    }
++    if(!length(patch$label))patch$label<-NULL
++    shared[[i]]<-patch
++    if(length(config$native_series))native_shared[[i]]<-config$native_series
++    style<-if(nzchar(targets[[i]]))config$series[[targets[[i]]]] else NULL
++    if(!is.null(style)) {
++      p<-.vi_config_series(style)
++      if(length(p))overrides[[length(overrides)+1L]]<-vi_series_override(i-1L,p,by="index")
++    }
++  }
++  if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
++    vm<-.vi_config_components(preview$visualMap)[[1L]]
++    ordinary$visualMap<-list()
++    if(is.null(vm$textStyle$color))ordinary$visualMap$textStyle$color<-fg
++    if(is.null(vm$textStyle$fontSize))ordinary$visualMap$textStyle$fontSize<-size
++    if(is.null(vm$text))ordinary$visualMap$text<-c(format(vm$max,digits=17,trim=TRUE),format(vm$min,digits=17,trim=TRUE))
++    if(!is.null(config$palette)) {
++      if(length(config$palette)<2L).vi_parameter_error("palette","heatmap color mapping requires at least two colors","Use a sequential/diverging palette, or native color options explicitly")
++      ordinary$visualMap$inRange<-list(color=config$palette)
++    }
++    if(!length(ordinary$visualMap))ordinary$visualMap<-NULL
++  }
++  ordinary$series<-shared
++  family<-vi_config_family(option=ordinary)
++  if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
++  resolved<-vi_resolve_config(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
++    theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE)
++  .vi_config_mapping_check(before,resolved$option)
++  resolved
++}
++#' Inspect freshly validated native options for a retained chart
++#' @param x A vi_visualization, including one created by vi_create()/vi_configure().
++#' @return A native option list. Scientific metadata stay on x$prepared.
++#' @export
++vi_plot_option <- function(x) .vi_chart_try({
++  if(!inherits(x,"vi_visualization"))stop("Requires vi_visualization.",call.=FALSE)
++  if(is.null(x$specification$configuration))return(.vi_plot_option_base(x))
++  .vi_config_resolve_chart(x)$option
++})
++#' Apply or update reusable configuration on any retained chart
++#'
++#' With config omitted, reuses the chart's current configuration (or adopts its
++#' legacy theme/style). An explicit config replaces the presentation profile.
++#' Common arguments override that profile by argument presence, including NULL.
++#' Data, units, scientific metadata, references and renderer controls are retained.
++#' @param chart A high-level retained vi_visualization from any chart family.
++#' @param config Optional vi_config() profile; NULL adopts current settings.
++#' @param title TRUE generates a descriptive title, NULL/FALSE hides its main text,
++#'   or one string supplies a title. Source/currentness remain visible.
++#' @param theme,palette Common replacements; NULL means inherit/default.
++#' @param labels Logical visibility, NULL for family default, or vi_labels().
++#' @return A retained vi_visualization, freshly validated before inspection/save.
++#' @export
++vi_configure <- function(chart,config=NULL,title=TRUE,theme=NULL,palette=NULL,labels=NULL) {
++  provided<-names(match.call())
++  .vi_chart_try({
++  if(!inherits(chart,"vi_visualization")) .vi_parameter_error("chart","requires a retained high-level chart","Use vi_create() or an existing specialized constructor")
++  if(is.null(config)) {
++    config<-chart$specification$configuration
++    if(is.null(config)) {
++      p<-chart$specification$presentation
++      config<-if(is.null(p))vi_config(title=chart$specification$title) else
++        vi_config(title=chart$specification$title,theme=p$theme,native_series=p$series,native=p$options)
++    }
++  }
++  config<-.vi_config_common(config,provided,title,theme,palette,labels)
++  out<-chart;out$prepared<-vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
++  out$specification$configuration<-config;out$specification$presentation<-NULL
++  vi_plot_option(out);out
++  })
++}
++#' Inspect the applied configuration's native diagnostics
++#' @param chart A retained chart with vi_config() configuration.
++#' @return The owner vi_config_report, freshly resolved. Unknown native keys are
++#'   retained and reported; this report is not scientific metadata or authority.
++#' @export
++vi_configuration_report <- function(chart) {
++  if(!inherits(chart,"vi_visualization")||is.null(chart$specification$configuration))
++    .vi_parameter_error("chart","has no typed configuration","Adopt one with vi_configure(chart)")
++  .vi_config_resolve_chart(chart)$report
++}
+diff --git a/R/highlevel_create.R b/R/highlevel_create.R
+--- a/R/highlevel_create.R
++++ b/R/highlevel_create.R
+@@ -1,3 +1,19 @@
++# Revalidate reusable components before inspecting their mappings.
++.vi_create_components <- function(components) {
++  if(!is.list(components)||!length(components)||
++     !all(vapply(components,inherits,logical(1),"vi_series_component")))
++    .vi_parameter_error("components","requires reusable supplied series","Use list(vi_series(...),...)")
++out<-lapply(components,function(p) {
++      .vi_parameter_fields(p,c("y","type","axis","name","stack","options"),"component")
++      q<-vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
++      if(!identical(unclass(q),unclass(p)))
++        .vi_parameter_error("components","retained fields do not match vi_series()",
++          "Recreate the component with its public constructor")
++      q
++    })
++  out
++}
++
+ # Codex-owned preparation-to-chart wiring. Dots performs all transformations;
+ # existing composition/family constructors continue scientific/mapping admission.
+ # This internal core is independent of the pending presentation-owner boundary.
+@@ -13,15 +29,7 @@
+        !all(vapply(components,inherits,logical(1),"vi_series_component")))
+       .vi_parameter_error("components","requires reusable supplied series",
+         "Use list(vi_series('revenue','bar'),vi_series('rate','line',axis=1L))")
+-    # Revalidate saved component fields before asking Dots to prepare its mappings.
+-    components<-lapply(components,function(p) {
+-      .vi_parameter_fields(p,c("y","type","axis","name","stack","options"),"component")
+-      q<-vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
+-      if(!identical(unclass(q),unclass(p)))
+-        .vi_parameter_error("components","retained fields do not match vi_series()",
+-          "Recreate the component with its public constructor")
+-      q
+-    })
++    components<-.vi_create_components(components)
+     y<-vapply(components,`[[`,"","y")
+   }
+   if(!is.character(y)||!is.null(dim(y))||!length(y)||anyNA(y)||any(!nzchar(y))||anyDuplicated(y))
+@@ -54,3 +62,67 @@
+   }
+   vi_compose(prepared,x,components,intervals=intervals,x_type=x_type,theme=NULL)
+ }
++
++
++#' Create a polished chart directly from tabular or prepared data
++#'
++#' Retain is the default: no sorting, aggregation, missing-value replacement or
++#' fitting. Explicit aggregate mode delegates to the data owner's validated
++#' unweighted summaries. Common presentation arguments override a reusable config
++#' only when supplied. All configuration is reapplied and validated on read/save.
++#' @param data A data.table/data.frame or prepared analytical envelope.
++#' @param x One primary-table column name.
++#' @param y One or more distinct numeric output columns. NULL uses components.
++#' @param type bar, line, area or scatter; one type or one per y column.
++#' @param group Optional explicit long-series grouping column.
++#' @param y_axis Native zero-based axis indexes, one per y. Unknown/unlike units
++#'   cannot silently share a multi-series axis.
++#' @param components Optional list of vi_series() components instead of y/type/axes.
++#' @param intervals Optional list of vi_interval() supplied uncertainty components.
++#' @param mode retain or aggregate. Aggregation keys are the explicitly mapped
++#'   x and group columns; use data_settings for named output statistics.
++#' @param method Optional owner-supported summary method for each mapped y.
++#'   Aggregate mode requires method and missing; no statistical fitting occurs.
++#' @param missing Explicit reject, omit or propagate aggregation policy.
++#' @param data_settings Optional reusable vi_data_settings(). Conflicts with any
++#'   explicitly supplied mode/method/missing argument, including explicit NULL.
++#' @param metadata Explicit source/units/roles metadata, admitted by the data owner.
++#'   Prepared envelopes cannot have their metadata silently replaced.
++#' @param x_type Optional category, value or time; NULL follows the supplied R
++#'   column type without parsing. Numeric time requires ms_since_unix_epoch units.
++#' @param title TRUE generates a descriptive title, NULL/FALSE hides main text,
++#'   or one string supplies a title. Source/currentness remain visible.
++#' @param theme,palette Common profile overrides; see vi_config().
++#' @param labels Logical visibility, NULL for family defaults, or vi_labels().
++#' @param config A reusable vi_config() profile.
++#' @param controls Optional owned vi_controls() renderer settings.
++#' @return A vi_visualization, compatible with vi_widget(), vi_layout(), annotations,
++#'   saved HTML and RDS readback. Keep its prepared metadata for analytical use.
++#' @export
++vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components=NULL,
++                      intervals=list(),mode="retain",method=NULL,missing=NULL,
++                      data_settings=NULL,metadata=list(),x_type=NULL,title=TRUE,
++                      theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL) {
++  provided<-names(match.call())
++  .vi_chart_try({
++    if(!is.null(data_settings)&&any(c("mode","method","missing")%in%provided))
++      .vi_parameter_error("data_settings","conflicts with direct data-policy arguments","Choose a settings object or direct mode/method/missing controls")
++    if(!is.null(components)) {
++      if("type"%in%provided).vi_parameter_error("components","conflicts with direct type","Choose explicit components or y/type/y_axis mappings")
++      components<-.vi_create_components(components)
++    }
++    if(is.null(data_settings)) {
++      mapped<-if(is.null(components))y else vapply(components,`[[`,"","y")
++      statistics<-if(is.null(method))NULL else lapply(mapped,function(n)list(column=n,method=method))
++      if(!is.null(statistics))names(statistics)<-mapped
++      data_settings<-vi_data_settings(mode=mode,by=if(identical(mode,"aggregate"))c(x,group) else NULL,
++        statistics=statistics,missing=missing)
++    }
++    config<-.vi_config_common(config,provided,title,theme,palette,labels)
++    chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type)
++    chart$specification$controls<-controls
++    chart$specification$configuration<-config
++    vi_chart(vi_plot_option(chart),controls)
++    chart
++  })
++}
+diff --git a/R/highlevel_parameters.R b/R/highlevel_parameters.R
+--- a/R/highlevel_parameters.R
++++ b/R/highlevel_parameters.R
+@@ -44,14 +44,16 @@
+ #' @param rotate Optional tick-label rotation, degrees from -90 to 90.
+ #' @param grid Optional logical grid-line visibility.
+ #' @param min,max Optional explicit display bounds. Values are not transformed.
++#' @param name_gap Optional nonnegative axis-title spacing in pixels.
+ #' @return Reusable validated vi_axis settings, consumed by vi_config().
+ #' @export
+-vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL) {
++vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL,name_gap=NULL) {
+   .vi_parameter_text(label,"axis label");.vi_parameter_number(rotate,"axis rotation",-90,90)
+   .vi_parameter_flag(grid,"axis grid",TRUE)
+   .vi_parameter_number(min,"axis minimum");.vi_parameter_number(max,"axis maximum")
+   if(!is.null(min)&&!is.null(max)&&min>=max) .vi_parameter_error("axis bounds","minimum must be smaller than maximum","Change min or max; supplied data remain unchanged")
+-  structure(list(label=label,rotate=rotate,grid=grid,min=min,max=max),class="vi_axis")
++  .vi_parameter_number(name_gap,"axis title spacing",0)
++  structure(list(label=label,rotate=rotate,grid=grid,min=min,max=max,name_gap=name_gap),class="vi_axis")
+ }
+ #' Ordinary legend presentation settings
+ #' @param position auto, top, bottom, left, right or none. auto hides redundant
+@@ -105,6 +107,24 @@
+   structure(list(color=color,width=width,dash=dash,symbol=symbol,symbol_size=symbol_size,
+     opacity=opacity,labels=labels),class="vi_series_style")
+ }
++.vi_config_theme_validate <- function(theme) {
++  if(is.null(theme))return(NULL)
++  if(is.character(theme)) {
++    .vi_parameter_choice(theme,c("report","midnight","paper","presentation"),"theme")
++    return(theme)
++  }
++  tryCatch({
++    if(inherits(theme,"vi_theme_spec")) .vi_theme_check(theme) else if(inherits(theme,"vi_config_theme"))
++      theme<-.vi_parameter_component(theme,vi_config_theme,"vi_config_theme","theme") else
++      .vi_parameter_error("theme","requires a preset or reusable theme","Use vi_theme(), vi_config_theme(), a preset string, or NULL for renderer defaults")
++    vi_resolve_config(theme=theme,defaults=FALSE,allow_unknown=TRUE)
++    theme
++  },error=function(e) {
++    if(inherits(e,"vi_parameter_error"))stop(e)
++    .vi_parameter_error("theme",conditionMessage(e),"Correct the reusable theme and recreate the configuration")
++  })
++}
++
+ #' Reusable ordinary chart configuration
+ #'
+ #' All settings have discoverable named arguments. NULL component fields inherit
+@@ -113,29 +133,30 @@
+ #' subject to the existing chart-family mapping and metadata protection.
+ #' @param title TRUE for a generated descriptive title, FALSE or NULL to hide it,
+ #'   or one explicit string. Required source/currentness context remains visible.
+-#' @param theme report, midnight, paper or presentation.
++#' @param theme A preset string (report, midnight, paper or presentation),
++#'   reusable vi_theme()/vi_config_theme() object, or NULL for renderer defaults.
+ #' @param palette Optional nonempty character vector of display colors.
+-#' @param font_size Numeric font size, 8..72.
++#' @param font_size Optional numeric font size, 8..72; NULL inherits the theme.
+ #' @param background,foreground Optional explicit colors.
+ #' @param x_axis,y_axis,secondary_axis vi_axis() settings.
+ #' @param legend vi_legend() settings.
+ #' @param tooltip vi_tooltip() settings.
+ #' @param labels vi_labels() settings.
+-#' @param zoom Logical request for cartesian zoom controls.
++#' @param zoom TRUE requests Cartesian zoom, FALSE removes it, NULL inherits.
+ #' @param series Named list of vi_series_style() settings. Unknown rendered series
+ #'   names refuse when applied to a chart rather than silently losing styling.
+ #' @param native,native_series Advanced named native root/series presentation fields.
+ #' @return A vi_config object. Saved nested fields are revalidated when consumed.
+ #' @export
+-vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=12,
++vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
+                       background=NULL,foreground=NULL,x_axis=vi_axis(),y_axis=vi_axis(),
+                       secondary_axis=vi_axis(),legend=vi_legend(),tooltip=vi_tooltip(),
+-                      labels=vi_labels(),zoom=FALSE,series=list(),native=list(),native_series=list()) {
++                      labels=vi_labels(),zoom=NULL,series=list(),native=list(),native_series=list()) {
+   if(is.logical(title)) .vi_parameter_flag(title,"title") else .vi_parameter_text(title,"title")
+-  .vi_parameter_choice(theme,c("report","midnight","paper","presentation"),"theme")
++  theme<-.vi_config_theme_validate(theme)
+   if(!is.null(palette)&&(!is.character(palette)||!is.null(dim(palette))||!is.null(names(palette))||!is.null(attr(palette,"class"))||!length(palette)||anyNA(palette)||any(!nzchar(palette))))
+     .vi_parameter_error("palette","requires explicit display colors","Use c('#1763b1','#d87913')")
+-  .vi_parameter_number(font_size,"font_size",8,72,nullable=FALSE)
++  .vi_parameter_number(font_size,"font_size",8,72)
+   .vi_parameter_text(background,"background");.vi_parameter_text(foreground,"foreground")
+   x_axis<-.vi_parameter_component(x_axis,vi_axis,"vi_axis","x_axis")
+   y_axis<-.vi_parameter_component(y_axis,vi_axis,"vi_axis","y_axis")
+@@ -143,7 +164,7 @@
+   legend<-.vi_parameter_component(legend,vi_legend,"vi_legend","legend")
+   tooltip<-.vi_parameter_component(tooltip,vi_tooltip,"vi_tooltip","tooltip")
+   labels<-.vi_parameter_component(labels,vi_labels,"vi_labels","labels")
+-  .vi_parameter_flag(zoom,"zoom")
++  .vi_parameter_flag(zoom,"zoom",TRUE)
+   .vi_parameter_fields(series,names(series),"series")
+   series<-lapply(series,function(s).vi_parameter_component(s,vi_series_style,"vi_series_style","series style"))
+   .vi_parameter_fields(native,names(native),"native")
+@@ -207,8 +228,35 @@
+   required<-before$title$subtext
+   if(!is.null(required)&&nzchar(required)) {
+     titles<-.vi_config_components(after$title)
++    # Required analytical context is not an optional decorative subtitle. Native
++    # root options remain available, but cannot move its title off the canvas or
++    # make its text transparent. These checks cover ordinary ECharts options;
++    # arbitrary JavaScript/CSS is outside this high-level presentation guarantee.
++    visible<-function(t) {
++      style<-t$subtextStyle
++      transparent<-function(color) {
++        if(!is.character(color)||length(color)!=1L)return(FALSE)
++        color<-tolower(gsub("[[:space:]]","",color))
++        identical(color,"transparent")||grepl("^#[0-9a-f]{3}0$|^#[0-9a-f]{6}00$",color)||
++          grepl("^(rgba|hsla)\\(.*,(0|0?[.]0+|0%)\\)$",color)
++      }
++      if(identical(t$show,FALSE)||transparent(style$color)||
++         (!is.null(style$opacity)&&style$opacity<=0)||
++         (!is.null(style$fontSize)&&style$fontSize<8)||
++         (!is.null(style$lineHeight)&&style$lineHeight<=0))return(FALSE)
++      # Pixel positioning cannot be proved visible at arbitrary widget sizes.
++      # Keep the required-context title's admitted layout. Add an independent
++      # native title component for freely positioned decorative text instead.
++      for(key in c("top","bottom","left","right")) {
++        position<-t[[key]]
++        if(!is.null(position)&&!identical(position,before$title[[key]])&&
++           !(is.numeric(position)&&position>=0&&position<=24)&&
++           !(is.character(position)&&position%in%c("left","top","center","auto")))return(FALSE)
++      }
++      TRUE
++    }
+     retained<-vapply(titles,function(t)is.character(t$subtext)&&length(t$subtext)==1L&&
+-      !is.na(t$subtext)&&grepl(required,t$subtext,fixed=TRUE)&&!identical(t$show,FALSE),logical(1))
++      !is.na(t$subtext)&&grepl(required,t$subtext,fixed=TRUE)&&visible(t),logical(1))
+     if(!any(retained)) .vi_parameter_error("source context","cannot hide the retained source/currentness or analytical qualification",
+       "Customize the title or prepend a subtitle while retaining its required context")
+   }
+diff --git a/R/highlevel_prepared.R b/R/highlevel_prepared.R
+--- a/R/highlevel_prepared.R
++++ b/R/highlevel_prepared.R
+@@ -88,11 +88,8 @@
+   vi_chart(vi_plot_option(out), controls); vi_data_payload(out$prepared)
+   out
+ })
+-#' Inspect freshly validated native options for a prepared chart
+-#' @param x A vi_visualization created by vi_plot().
+-#' @return A native option list; metadata remains on x$prepared, not on the option.
+-#' @export
+-vi_plot_option <- function(x) .vi_chart_try({
++# Existing admitted option construction; no configuration engine is duplicated here.
++.vi_plot_option_base <- function(x) .vi_chart_try({
+   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
+   d <- x$prepared; s <- x$specification
+   vi_validate_data(d); vi_data_payload(d)
+diff --git a/R/highlevel_themes.R b/R/highlevel_themes.R
+--- a/R/highlevel_themes.R
++++ b/R/highlevel_themes.R
+@@ -70,6 +70,8 @@
+ })
+ #' @rdname vi_theme
+ #' @param chart A retained vi_visualization, including composition/family charts.
++#'   vi_style() replaces the presentation profile. For incremental changes on
++#'   configured charts, use vi_configure(chart, theme=...) instead.
+ #' @param theme A vi_theme_spec.
+ #' @param series Shared native series presentation fields; never data/encode/type.
+ #' @param options Native root presentation options, such as grid or dataZoom.
+@@ -79,6 +81,11 @@
+   .vi_theme_check(theme)
+   .vi_style_fields(series,c("label","lineStyle","itemStyle","emphasis","blur","select","areaStyle"),"series")
+   .vi_style_fields(options,c("backgroundColor","color","textStyle","animation","animationDuration","animationEasing","grid","legend","tooltip","toolbox","dataZoom","aria"),"options")
++  if(!is.null(chart$specification$configuration)) {
++    current<-chart$specification$configuration
++    return(vi_configure(chart,config=vi_config(title=current$title,theme=theme,
++      zoom=current$zoom,native_series=series,native=options)))
++  }
+   out <- chart;out$prepared <- vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
+   out$specification$presentation <- list(theme=theme,series=series,options=options)
+   vi_plot_option(out);out
+diff --git a/tests/testthat/test-public-api-030.R b/tests/testthat/test-public-api-030.R
+new file mode 100644
+--- /dev/null
++++ b/tests/testthat/test-public-api-030.R
+@@ -0,0 +1,153 @@
++test_that("public creation is minimal and retains data and scientific context", {
++  dt<-data.table::data.table(product=c("Cedar","Pine"),revenue=c(12450,10820))
++  before<-data.table::copy(dt);x<-vi_create(dt,"product","revenue")
++  expect_s3_class(x,"vi_visualization");expect_identical(dt,before)
++  o<-vi_plot_option(x);expect_equal(o$series[[1]]$type,"bar")
++  expect_true(o$series[[1]]$label$show);expect_equal(o$series[[1]]$label$position,"outside")
++  expect_match(o$title$subtext,"Source: unspecified; currentness: unknown",fixed=TRUE)
++  expect_equal(o$yAxis[[1]]$nameGap,64)
++  expect_s3_class(vi_widget(x),"htmlwidget")
++  file<-tempfile(fileext=".rds");saveRDS(x,file)
++  expect_identical(vi_plot_option(readRDS(file)),o)
++})
++
++test_that("explicit aggregation and mixed components use the owner boundary", {
++  dt<-data.table::data.table(x=c("A","A","B"),group=c("N","N","S"),value=c(2,3,4))
++  x<-vi_create(dt,"x","value",type="line",group="group",mode="aggregate",method="sum",missing="reject")
++  expect_equal(x$prepared$data$value,c(5,4))
++  expect_error(vi_create(dt,"x","value",method="sum"),class="vi_data_error")
++  expect_error(vi_create(dt,"x","value",data_settings=vi_data_settings(),missing=NULL),class="vi_parameter_error")
++  wide<-data.table::data.table(x=c("A","B"),revenue=c(100,120),ratio=c(.1,.2))
++  mixed<-vi_create(wide,"x",c("revenue","ratio"),type=c("bar","line"),y_axis=c(0L,1L))
++  expect_equal(vapply(vi_plot_option(mixed)$series,`[[`,0L,"yAxisIndex"),c(0L,1L))
++  composed<-vi_create(wide,"x",components=list(vi_series("revenue","bar"),vi_series("ratio","line",axis=1L)))
++  expect_identical(vi_plot_option(mixed),vi_plot_option(composed))
++  expect_error(vi_create(wide,"x",components=list(list(y="revenue"))),class="vi_parameter_error")
++  expect_error(vi_create(wide,"x",components=list(vi_series("revenue")),type="bar"),class="vi_parameter_error")
++})
++
++test_that("common overrides and retained mutations are coherent", {
++  dt<-data.table::data.table(x=c("A","B"),value=c(2,3));cfg<-vi_config(title="Shared",font_size=14)
++  before<-serialize(cfg,NULL)
++  a<-vi_create(dt,"x","value",config=cfg)
++  b<-vi_create(dt,"x","value",config=cfg,title=NULL,labels=FALSE)
++  expect_equal(vi_plot_option(a)$title$text,"Shared")
++  expect_equal(vi_plot_option(b)$title$text,"");expect_false(vi_plot_option(b)$series[[1]]$label$show)
++  expect_identical(serialize(cfg,NULL),before)
++  changed<-vi_configure(a,title="Local")
++  expect_equal(vi_plot_option(changed)$title$text,"Local")
++  expect_equal(vi_plot_option(changed)$textStyle$fontSize,14)
++  changed$specification$configuration$theme<-"midnight"
++  expect_equal(vi_plot_option(changed)$backgroundColor,"#111827")
++  changed$specification$configuration$font_size<-16
++  o<-vi_plot_option(changed)
++  expect_equal(o$xAxis[[1]]$axisLabel$fontSize,16)
++  expect_equal(o$tooltip$textStyle$fontSize,16)
++  expect_equal(o$title$subtextStyle$fontSize,15)
++  changed$specification$configuration$x_axis$rotate<-Inf
++  expect_error(vi_plot_option(changed),class="vi_parameter_error")
++})
++
++test_that("reusable theme objects inherit unless deliberately overridden", {
++  dt<-data.table::data.table(x=c("A","B"),value=c(2,3))
++  theme<-vi_theme("midnight",font_size=18,palette=c("#67b7ff","#fbbf24"))
++  a<-vi_create(dt,"x","value",config=vi_config(theme=theme))
++  expect_equal(vi_plot_option(a)$textStyle$fontSize,18)
++  b<-vi_create(dt,"x","value",config=vi_config(theme=theme,font_size=14,background="#101010"))
++  o<-vi_plot_option(b);expect_equal(o$textStyle$fontSize,14)
++  expect_equal(o$xAxis[[1]]$axisLabel$fontSize,14)
++  expect_equal(o$backgroundColor,"#101010")
++  child<-vi_config_theme(name="child",extends=theme,option=list(textStyle=list(fontFamily="Arial")))
++  c<-vi_create(dt,"x","value",config=vi_config(theme=child))
++  expect_equal(vi_plot_option(c)$textStyle$fontFamily,"Arial")
++  expect_equal(vi_plot_option(c)$textStyle$fontSize,18)
++  defaults<-vi_configure(c,theme=NULL)
++  expect_false(is.null(vi_plot_option(defaults)$color))
++  expect_identical(theme$options$textStyle$fontSize,18)
++})
++
++test_that("native precedence, clear and refusal protect analytical mappings", {
++  dt<-data.table::data.table(x=c("A","B"),value=c(2,3))
++  native<-list(series=list(list(itemStyle=list(color="#09846f"))))
++  cfg<-vi_config(legend=vi_legend("bottom"),series=list(value=vi_series_style(color="#b74d35")),
++    native_series=list(itemStyle=list(color="#145b7d")),native=native)
++  x<-vi_create(dt,"x","value",config=cfg)
++  o<-vi_plot_option(x)
++  expect_equal(o$series[[1]]$itemStyle$color,"#09846f")
++  expect_null(o$legend$top);expect_equal(o$legend$bottom,12)
++  x$specification$configuration$native<-list(customFutureOption=list(enabled=TRUE))
++  expect_true(vi_plot_option(x)$customFutureOption$enabled)
++  expect_match(jsonlite::toJSON(vi_configuration_report(x),auto_unbox=TRUE),"customFutureOption")
++  x$specification$configuration$native<-list(series=list(list(encode=list(y="x"))))
++  expect_error(vi_plot_option(x),class="vi_parameter_error")
++  x$specification$configuration$native<-list(title=list(show=FALSE))
++  expect_error(vi_plot_option(x),class="vi_parameter_error")
++})
++
++test_that("zoom and axis spacing distinguish omission, FALSE and zero", {
++  dt<-data.table::data.table(x=1:3,value=c(2,3,4))
++  old<-vi_plot(vi_prepare_data(dt),"x","value",x_type="value",options=vi_zoom_options())
++  inherited<-vi_configure(old)
++  expect_true(length(vi_plot_option(inherited)$dataZoom)>0L)
++  removed<-vi_configure(inherited,config=vi_config(zoom=FALSE,x_axis=vi_axis(name_gap=0)))
++  expect_null(vi_plot_option(removed)$dataZoom)
++  expect_equal(vi_plot_option(removed)$xAxis[[1]]$nameGap,0)
++  added<-vi_create(dt,"x","value",config=vi_config(zoom=TRUE))
++  expect_true(length(vi_plot_option(added)$dataZoom)>0L)
++})
++
++test_that("configured charts retain annotations, layouts and legacy styling", {
++  dt<-data.table::data.table(x=1:3,value=c(2,3,4))
++  x<-vi_create(dt,"x","value",type="line",title="Keep this title")
++  noted<-vi_annotation(vi_reference(x,3,labels="Target"),2,3,"Observed")
++  o<-vi_plot_option(noted);expect_equal(length(o$series[[1]]$markLine$data),1)
++  expect_equal(length(o$series[[1]]$markPoint$data),1)
++  styled<-vi_style(x,vi_theme("midnight"))
++  expect_equal(vi_plot_option(styled)$backgroundColor,"#111827")
++  expect_equal(vi_plot_option(styled)$title$text,"Keep this title")
++  expect_identical(styled$prepared$metadata,x$prepared$metadata)
++  layout<-vi_layout(list(x,styled),ncol=2L)
++  expect_s3_class(layout,"vi_chart_layout")
++})
++
++
++test_that("secondary convenience styling cannot relabel further axes", {
++  dt<-data.table::data.table(x=c("A","B"),revenue=c(100,120),conversion=c(.1,.2),mass=c(4,5))
++  x<-vi_create(dt,"x",c("revenue","conversion","mass"),type=c("bar","line","line"),
++    y_axis=c(0L,1L,2L),config=vi_config(secondary_axis=vi_axis("Conversion ratio")))
++  o<-vi_plot_option(x)
++  expect_equal(o$yAxis[[2]]$name,"Conversion ratio")
++  expect_match(o$yAxis[[3]]$name,"mass")
++  expect_false(identical(o$yAxis[[3]]$name,o$yAxis[[2]]$name))
++  expect_equal(o$yAxis[[3]]$offset,60)
++})
++
++
++test_that("explicit summary provenance remains visible and protected", {
++  dt<-data.table::data.table(x=c("A","A","B"),group=c("N","N","S"),value=c(2,4,8))
++  x<-vi_create(dt,"x","value",type="line",group="group",mode="aggregate",method="mean",missing="reject")
++  o<-vi_plot_option(x)
++  expect_match(o$title$subtext,"Recorded preparation: value = mean(value)",fixed=TRUE)
++  expect_match(o$title$subtext,"groups: x, group; missing: reject",fixed=TRUE)
++  expect_match(o$title$subtext,"the renderer adds no aggregation",fixed=TRUE)
++  expect_gt(o$legend$top,72)
++  expect_equal(x$prepared$data$value,c(3,8))
++  x$specification$configuration$native<-list(title=list(subtext="Source: unspecified; currentness: unknown"))
++  expect_error(vi_plot_option(x),class="vi_parameter_error")
++})
++
++
++test_that("ordinary native styling cannot obviously hide required context", {
++  dt<-data.table::data.table(x=c("A","B"),value=c(2,3))
++  for(title in list(list(subtextStyle=list(color="transparent")),
++                    list(subtextStyle=list(color="rgba(1,2,3,0)")),
++                    list(subtextStyle=list(color="#12345600")),
++                    list(subtextStyle=list(color="rgba(0,0,0,.0)")),
++                    list(subtextStyle=list(fontSize=0)),list(top=-10000),
++                    list(left="100%"))) {
++    expect_error(vi_create(dt,"x","value",config=vi_config(native=list(title=title))),
++      class="vi_parameter_error")
++  }
++  recovered<-vi_create(dt,"x","value",config=vi_config(native=list(title=list(subtextStyle=list(color="#304050")))))
++  expect_match(vi_plot_option(recovered)$title$subtext,"Source:",fixed=TRUE)
++})
+diff --git a/inst/HIGHLEVEL_API_0_3_0.md b/inst/HIGHLEVEL_API_0_3_0.md
+new file mode 100644
+--- /dev/null
++++ b/inst/HIGHLEVEL_API_0_3_0.md
+@@ -0,0 +1,124 @@
++# Plot creation and parameter management (0.3.0)
++
++Development status: this API is being qualified against the owned configuration
++resolver. A successful example is not canonical release qualification. The
++0.2.0 release remains the rollback point.
++
++```r
++library(VisualizationIntelligence)
++library(data.table)
++d <- data.table(product = c("Cedar", "Pine"), revenue = c(12450, 10820))
++chart <- vi_create(d, "product", "revenue")
++chart
++```
++
++Three arguments create a retained bar chart with descriptive labels, tooltips,
++and presentation defaults. No implicit aggregation, sorting, missing-value fill,
++or scientific estimation occurs. Missing source/currentness is shown explicitly.
++Retain `chart` or `saveRDS(chart, ...)` for the complete scientific envelope;
++saved HTML is a visual representation, not an authenticated analytical result.
++
++## Progressive customization
++
++```r
++cfg <- vi_config(
++  font_size = 15,
++  x_axis = vi_axis("Product line", rotate = 20, grid = FALSE),
++  y_axis = vi_axis("Revenue (USD)", grid = FALSE),
++  legend = vi_legend("bottom"),
++  tooltip = vi_tooltip(digits = 0))
++chart <- vi_create(d, "product", "revenue", config = cfg,
++                   title = "Revenue review", theme = "paper", labels = TRUE)
++dark <- vi_configure(chart, theme = "midnight")
++```
++
++Common `title`, `theme`, `palette`, and `labels` arguments override a profile only
++when supplied. `title = NULL`/`FALSE` hides the main title, retaining analytical
++context. `theme = NULL` uses renderer defaults. Component NULL fields inherit.
++`zoom = NULL` inherits existing zoom; TRUE requests it; FALSE removes it. Axis
++`name_gap = 0` is an explicit zero, not an omitted setting.
++
++Use `vi_configure(chart, ...)` to update the current profile; an explicitly supplied
++`config = vi_config(...)` replaces that presentation profile. `vi_config_update()`
++returns a new validated profile without modifying the original. Nested fields are
++revalidated when charts are inspected, printed or saved. Legacy `vi_style()` on a
++configured chart replaces its presentation profile; use `vi_configure()` for
++incremental changes. Existing 0.2 constructors remain available and can be adopted
++with `vi_configure(existing_chart, config = cfg)`.
++
++## Explicit data policy and composition
++
++```r
++weekly <- data.table(week = c(1, 1, 2), region = c("N", "N", "N"),
++                     orders = c(2, 4, 8))
++line <- vi_create(weekly, "week", "orders", type = "line", group = "region",
++                  mode = "aggregate", method = "sum", missing = "reject")
++wide <- data.table(quarter = c("Q1", "Q2"), revenue = c(100, 120),
++                   conversion = c(.18, .22))
++mixed <- vi_create(wide, "quarter", c("revenue", "conversion"),
++                   type = c("bar", "line"), y_axis = c(0L, 1L))
++```
++
++`vi_data_settings()` is the reusable alternative to direct mode/method/missing
++arguments. Supplying both routes refuses even if a direct argument is NULL.
++The data owner defines supported unweighted statistics and missingness behavior;
++median convenience is not currently supplied. Recorded group-statistics metadata
++is displayed as recorded preparation, without verifying caller claims or
++recomputing results. Prepared metadata, units and intervals cannot be replaced
++silently. Unlike units must use explicit separate axes. Indexes are zero-based.
++
++Use `components = list(vi_series(...), ...)` instead of direct y/type/axis mappings
++for reusable components, and `intervals = list(vi_interval(...))` for supplied
++uncertainty endpoints. Scientific packages supply estimates and intervals.
++`vi_reference()` and `vi_annotation()` retain reference marks; `vi_layout()`
++arranges retained charts through the owned board infrastructure.
++
++## Themes, series and native access
++
++Presets are report, midnight, paper and presentation. Reuse a `vi_theme()` object,
++or derive an owned `vi_config_theme(extends = ..., option = ...)` theme.
++Palette/font/background/foreground controls override inherited theme values.
++Axes, legends, labels and tooltips have dedicated typed helpers; series styles
++are keyed by exact rendered series name. Unknown targets refuse with available
++names. Heatmap palette overrides require at least two colors. Specialized
++families retain their geometry, source metadata, and native family interactions.
++
++Ordinary controls cover ordinary presentation. `native_series` is a shared native
++series fragment; `native` supplies root options, including specific native series
++components. The owner resolver applies all layers together:
++
++1. Explicit root native options.
++2. Named per-series style overrides.
++3. Shared native series fields.
++4. Ordinary family presentation.
++5. Admitted chart structure.
++6. Theme and renderer defaults.
++
++Native `vi_clear()`, `vi_null()` and `vi_replace()` retain their owner-defined
++semantics. Known invalid options refuse. Unknown future options are preserved
++and reported by `vi_configuration_report(chart)`; a report does not prove the
++browser supports a future option. Native controls cannot replace admitted data,
++roles, analytical geometry, units, or required context text. The required-context
++title retains an in-canvas placement and refuses obvious transparent/zero-alpha
++text or unreadably small fonts. Use another native title component for freely
++positioned decorative text. These are bounded ECharts option checks; arbitrary
++JavaScript/CSS is outside their presentation guarantee. The raw `vi_chart()` /
++`vi_render()` route remains available for a fully native specification.
++
++## Discovery, saving, and scope
++
++`?vi_create`, `?vi_configure`, `?vi_config`, `args(vi_axis)`,
++`vi_capabilities()` and `vi_config_keys()` expose the public surface. The catalog
++records actual applicability rather than adding a constructor for each gallery
++example. Full runnable versions of all eight comparison tasks are in
++`inst/examples/highlevel-api-0.3.0.R`; historical candidates and counterexamples
++remain under `inst/api-design-0.3.0`.
++
++`vi_save(chart, "chart.html")` writes HTML plus local dependencies. Keep those
++assets together. Save/read RDS separately for complete metadata. Numerical display
++rounding in tooltips does not round the retained payload.
++
++Limits: no measured human usability study, complete accessibility/contrast audit,
++or large-data performance guarantee is claimed. No universal superiority claim
++follows from the eight tasks. The 0.3 work does not modify AnalyticsWorkstation or
++AutoPlots, and does not authorize their migration.
+diff --git a/inst/examples/highlevel-api-0.3.0.R b/inst/examples/highlevel-api-0.3.0.R
+new file mode 100644
+--- /dev/null
++++ b/inst/examples/highlevel-api-0.3.0.R
+@@ -0,0 +1,38 @@
++# Eight executable public API tasks; uses the installed package only.
++# Set VI_API_EXAMPLE_OUTPUT to retain the local HTML/RDS gallery outside tempdir().
++library(VisualizationIntelligence)
++library(data.table)
++products<-data.table::data.table(product=factor(c("Cedar","Pine","Maple","Birch"),levels=c("Cedar","Pine","Maple","Birch")),revenue=c(12450,10820,15200,9650))
++weekly<-data.table::data.table(week=as.Date("2026-08-03")+rep(c(0,7,14),each=4),region=rep(c("North","North","South","South"),3),orders=c(32,28,24,31,34,31,30,32,38,36,33,35))
++quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),revenue=c(100000,115000,128000,121000),conversion=c(.18,.22,.24,.21))
++monthly<-data.table::data.table(month=c("July","August","September","October"),actual=c(85000,93000,98000,101000),planned=c(88000,92000,97000,103000))
++source_id<-list(id="illustrative-commercial-planning-fixtures",currentness="illustrative")
++network<-vi_prepare_network(data.table::data.table(id=c("allocation","search","events","qualified"),label=c("Budget","Search","Events","Qualified")),data.table::data.table(source=c("allocation","allocation","search","events"),target=c("search","events","qualified","qualified"),flow=c(600,400,600,400)),metadata=list(source=source_id,units=list(list(ref=vi_ref("flow","links"),unit="USD"))))
++advanced<-list(orient="vertical",nodeAlign="justify",nodeGap=22,levels=list(list(depth=0,itemStyle=list(color="#1763b1"))))
++metadata<-function(units)list(source=source_id,units=lapply(names(units),function(n)list(ref=vi_ref(n),unit=unname(units[[n]]))))
++recipes<-list(
++bar=quote(vi_create(products,"product","revenue",metadata=metadata(c(revenue="USD")))),
++grouped=quote(vi_create(weekly,"week","orders",type="line",group="region",mode="aggregate",method="sum",missing="reject",metadata=metadata(c(orders="count")))),
++mixed=quote(vi_create(quarters,"quarter",c("revenue","conversion"),type=c("bar","line"),y_axis=c(0L,1L),metadata=metadata(c(revenue="USD",conversion="ratio")),config=vi_config(secondary_axis=vi_axis("Conversion (ratio)")))),
++presentation=quote(vi_create(products,"product","revenue",metadata=metadata(c(revenue="USD")),title="Revenue planning review",theme="paper",palette=c("#145b7d","#df8f36"),labels=TRUE,config=vi_config(font_size=15,background="#fffdf6",foreground="#223044",x_axis=vi_axis("Product line",rotate=20,grid=FALSE),y_axis=vi_axis("Revenue (USD)",grid=FALSE),legend=vi_legend("bottom"),tooltip=vi_tooltip(digits=0)))),
++styles=quote(vi_create(monthly,"month",c("actual","planned"),type="line",metadata=metadata(c(actual="USD",planned="USD")),config=vi_config(series=list(actual=vi_series_style("#145b7d",width=4),planned=vi_series_style("#b74d35",width=2,dash="dashed",symbol="diamond"))))),
++reuse=quote({cfg<-vi_config(theme="midnight",palette=c("#67b7ff","#fbbf24"),font_size=14,title="Shared planning style");before<-serialize(cfg,NULL);a<-vi_create(products,"product","revenue",metadata=metadata(c(revenue="USD")),config=cfg);b<-vi_create(monthly,"month","actual",metadata=metadata(c(actual="USD")),config=cfg,title="Local planning title");stopifnot(identical(before,serialize(cfg,NULL)));list(first=a,second=b)}),
++recovery=quote({bad<-tryCatch(vi_create(products,"product","revenue",config=vi_config(font_size=-2)),error=identity);conflict<-tryCatch(vi_create(products,"product","revenue",mode="retain",method="sum"),error=identity);stopifnot(inherits(bad,"vi_parameter_error"),inherits(conflict,"error"));vi_create(products,"product","revenue",config=vi_config(font_size=14))}),
++specialized=quote(vi_configure(vi_sankey(network,weight="flow",label="label"),title="Supplied acquisition flows",config=vi_config(native_series=advanced)))
++)
++out <- Sys.getenv("VI_API_EXAMPLE_OUTPUT", file.path(tempdir(), "vi-api-0.3.0"))
++dir.create(out, recursive = TRUE, showWarnings = FALSE)
++for (task in names(recipes)) {
++  x <- eval(recipes[[task]])
++  selected <- if (task == "reuse") x else list(chart = x)
++  for (part in names(selected)) {
++    key <- paste(task, part, sep = "-")
++    chart <- selected[[part]]
++    saveRDS(chart, file.path(out, paste0(key, ".rds")))
++    reopened <- readRDS(file.path(out, paste0(key, ".rds")))
++    stopifnot(identical(vi_plot_option(chart), vi_plot_option(reopened)),
++              identical(chart$prepared$metadata, reopened$prepared$metadata))
++    vi_save(reopened, file.path(out, paste0(key, ".html")))
++  }
++}
++message("Saved eight tasks (nine charts) under ", normalizePath(out))
+diff --git a/man/vi_axis.Rd b/man/vi_axis.Rd
+--- a/man/vi_axis.Rd
++++ b/man/vi_axis.Rd
+@@ -4,7 +4,14 @@
+ \alias{vi_axis}
+ \title{Ordinary axis presentation settings}
+ \usage{
+-vi_axis(label = NULL, rotate = NULL, grid = NULL, min = NULL, max = NULL)
++vi_axis(
++  label = NULL,
++  rotate = NULL,
++  grid = NULL,
++  min = NULL,
++  max = NULL,
++  name_gap = NULL
++)
+ }
+ \arguments{
+ \item{label}{Optional axis title; NULL retains its mapped column/unit label.}
+@@ -14,6 +21,8 @@
+ \item{grid}{Optional logical grid-line visibility.}
+ 
+ \item{min, max}{Optional explicit display bounds. Values are not transformed.}
++
++\item{name_gap}{Optional nonnegative axis-title spacing in pixels.}
+ }
+ \value{
+ Reusable validated vi_axis settings, consumed by vi_config().
+diff --git a/man/vi_config.Rd b/man/vi_config.Rd
+--- a/man/vi_config.Rd
++++ b/man/vi_config.Rd
+@@ -8,7 +8,7 @@
+   title = TRUE,
+   theme = "report",
+   palette = NULL,
+-  font_size = 12,
++  font_size = NULL,
+   background = NULL,
+   foreground = NULL,
+   x_axis = vi_axis(),
+@@ -17,7 +17,7 @@
+   legend = vi_legend(),
+   tooltip = vi_tooltip(),
+   labels = vi_labels(),
+-  zoom = FALSE,
++  zoom = NULL,
+   series = list(),
+   native = list(),
+   native_series = list()
+@@ -27,11 +27,12 @@
+ \item{title}{TRUE for a generated descriptive title, FALSE or NULL to hide it,
+ or one explicit string. Required source/currentness context remains visible.}
+ 
+-\item{theme}{report, midnight, paper or presentation.}
++\item{theme}{A preset string (report, midnight, paper or presentation),
++reusable vi_theme()/vi_config_theme() object, or NULL for renderer defaults.}
+ 
+ \item{palette}{Optional nonempty character vector of display colors.}
+ 
+-\item{font_size}{Numeric font size, 8..72.}
++\item{font_size}{Optional numeric font size, 8..72; NULL inherits the theme.}
+ 
+ \item{background, foreground}{Optional explicit colors.}
+ 
+@@ -43,7 +44,7 @@
+ 
+ \item{labels}{vi_labels() settings.}
+ 
+-\item{zoom}{Logical request for cartesian zoom controls.}
++\item{zoom}{TRUE requests Cartesian zoom, FALSE removes it, NULL inherits.}
+ 
+ \item{series}{Named list of vi_series_style() settings. Unknown rendered series
+ names refuse when applied to a chart rather than silently losing styling.}
+diff --git a/man/vi_configuration_report.Rd b/man/vi_configuration_report.Rd
+new file mode 100644
+--- /dev/null
++++ b/man/vi_configuration_report.Rd
+@@ -0,0 +1,18 @@
++% Generated by roxygen2: do not edit by hand
++% Please edit documentation in R/highlevel_configure.R
++\name{vi_configuration_report}
++\alias{vi_configuration_report}
++\title{Inspect the applied configuration's native diagnostics}
++\usage{
++vi_configuration_report(chart)
++}
++\arguments{
++\item{chart}{A retained chart with vi_config() configuration.}
++}
++\value{
++The owner vi_config_report, freshly resolved. Unknown native keys are
++  retained and reported; this report is not scientific metadata or authority.
++}
++\description{
++Inspect the applied configuration's native diagnostics
++}
+diff --git a/man/vi_configure.Rd b/man/vi_configure.Rd
+new file mode 100644
+--- /dev/null
++++ b/man/vi_configure.Rd
+@@ -0,0 +1,36 @@
++% Generated by roxygen2: do not edit by hand
++% Please edit documentation in R/highlevel_configure.R
++\name{vi_configure}
++\alias{vi_configure}
++\title{Apply or update reusable configuration on any retained chart}
++\usage{
++vi_configure(
++  chart,
++  config = NULL,
++  title = TRUE,
++  theme = NULL,
++  palette = NULL,
++  labels = NULL
++)
++}
++\arguments{
++\item{chart}{A high-level retained vi_visualization from any chart family.}
++
++\item{config}{Optional vi_config() profile; NULL adopts current settings.}
++
++\item{title}{TRUE generates a descriptive title, NULL/FALSE hides its main text,
++or one string supplies a title. Source/currentness remain visible.}
++
++\item{theme, palette}{Common replacements; NULL means inherit/default.}
++
++\item{labels}{Logical visibility, NULL for family default, or vi_labels().}
++}
++\value{
++A retained vi_visualization, freshly validated before inspection/save.
++}
++\description{
++With config omitted, reuses the chart's current configuration (or adopts its
++legacy theme/style). An explicit config replaces the presentation profile.
++Common arguments override that profile by argument presence, including NULL.
++Data, units, scientific metadata, references and renderer controls are retained.
++}
+diff --git a/man/vi_create.Rd b/man/vi_create.Rd
+new file mode 100644
+--- /dev/null
++++ b/man/vi_create.Rd
+@@ -0,0 +1,85 @@
++% Generated by roxygen2: do not edit by hand
++% Please edit documentation in R/highlevel_create.R
++\name{vi_create}
++\alias{vi_create}
++\title{Create a polished chart directly from tabular or prepared data}
++\usage{
++vi_create(
++  data,
++  x,
++  y = NULL,
++  type = "bar",
++  group = NULL,
++  y_axis = NULL,
++  components = NULL,
++  intervals = list(),
++  mode = "retain",
++  method = NULL,
++  missing = NULL,
++  data_settings = NULL,
++  metadata = list(),
++  x_type = NULL,
++  title = TRUE,
++  theme = NULL,
++  palette = NULL,
++  labels = NULL,
++  config = vi_config(),
++  controls = NULL
++)
++}
++\arguments{
++\item{data}{A data.table/data.frame or prepared analytical envelope.}
++
++\item{x}{One primary-table column name.}
++
++\item{y}{One or more distinct numeric output columns. NULL uses components.}
++
++\item{type}{bar, line, area or scatter; one type or one per y column.}
++
++\item{group}{Optional explicit long-series grouping column.}
++
++\item{y_axis}{Native zero-based axis indexes, one per y. Unknown/unlike units
++cannot silently share a multi-series axis.}
++
++\item{components}{Optional list of vi_series() components instead of y/type/axes.}
++
++\item{intervals}{Optional list of vi_interval() supplied uncertainty components.}
++
++\item{mode}{retain or aggregate. Aggregation keys are the explicitly mapped
++x and group columns; use data_settings for named output statistics.}
++
++\item{method}{Optional owner-supported summary method for each mapped y.
++Aggregate mode requires method and missing; no statistical fitting occurs.}
++
++\item{missing}{Explicit reject, omit or propagate aggregation policy.}
++
++\item{data_settings}{Optional reusable vi_data_settings(). Conflicts with any
++explicitly supplied mode/method/missing argument, including explicit NULL.}
++
++\item{metadata}{Explicit source/units/roles metadata, admitted by the data owner.
++Prepared envelopes cannot have their metadata silently replaced.}
++
++\item{x_type}{Optional category, value or time; NULL follows the supplied R
++column type without parsing. Numeric time requires ms_since_unix_epoch units.}
++
++\item{title}{TRUE generates a descriptive title, NULL/FALSE hides main text,
++or one string supplies a title. Source/currentness remain visible.}
++
++\item{theme, palette}{Common profile overrides; see vi_config().}
++
++\item{labels}{Logical visibility, NULL for family defaults, or vi_labels().}
++
++\item{config}{A reusable vi_config() profile.}
++
++\item{controls}{Optional owned vi_controls() renderer settings.}
++}
++\value{
++A vi_visualization, compatible with vi_widget(), vi_layout(), annotations,
++  saved HTML and RDS readback. Keep its prepared metadata for analytical use.
++}
++\description{
++Retain is the default: no sorting, aggregation, missing-value replacement or
++fitting. Explicit aggregate mode delegates to the data owner's validated
++unweighted summaries. Common presentation arguments override a reusable config
++only when supplied. All configuration is reapplied and validated on read/save.
++}
+diff --git a/man/vi_plot_option.Rd b/man/vi_plot_option.Rd
+--- a/man/vi_plot_option.Rd
++++ b/man/vi_plot_option.Rd
+@@ -1,17 +1,17 @@
+ % Generated by roxygen2: do not edit by hand
+-% Please edit documentation in R/highlevel_prepared.R
++% Please edit documentation in R/highlevel_configure.R
+ \name{vi_plot_option}
+ \alias{vi_plot_option}
+-\title{Inspect freshly validated native options for a prepared chart}
++\title{Inspect freshly validated native options for a retained chart}
+ \usage{
+ vi_plot_option(x)
+ }
+ \arguments{
+-\item{x}{A vi_visualization created by vi_plot().}
++\item{x}{A vi_visualization, including one created by vi_create()/vi_configure().}
+ }
+ \value{
+-A native option list; metadata remains on x$prepared, not on the option.
++A native option list. Scientific metadata stay on x$prepared.
+ }
+ \description{
+-Inspect freshly validated native options for a prepared chart
++Inspect freshly validated native options for a retained chart
+ }
+diff --git a/man/vi_theme.Rd b/man/vi_theme.Rd
+--- a/man/vi_theme.Rd
++++ b/man/vi_theme.Rd
+@@ -36,7 +36,9 @@
+ 
+ \item{axis, legend, tooltip, label, text, title}{Named native presentation fields.}
+ 
+-\item{chart}{A retained vi_visualization, including composition/family charts.}
++\item{chart}{A retained vi_visualization, including composition/family charts.
++vi_style() replaces the presentation profile. For incremental changes on
++configured charts, use vi_configure(chart, theme=...) instead.}
+ 
+ \item{theme}{A vi_theme_spec.}
+ 

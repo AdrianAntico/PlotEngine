@@ -1,0 +1,233 @@
+{
+  "schema_sha256": "786aa6aa3df754101f9073bccfb51805ab323288b29de9a480c850314a49f7f8",
+  "echarts": "6.1.0",
+  "source": "echarts@6.1.0/types/dist/shared.d.ts",
+  "selection": "18 curated presentation leaves; no numeric indexed components; explicit NULL and JS values retained",
+  "arguments": [
+    {
+      "argument": "title.text",
+      "native_path": "title.text",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "title.subtext",
+      "native_path": "title.subtext",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "title.textStyle.fontSize",
+      "native_path": "title.textStyle.fontSize",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "number",
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "backgroundColor",
+      "native_path": "backgroundColor",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [],
+        "refs": [
+          "ZRColor"
+        ]
+      }
+    },
+    {
+      "argument": "textStyle.fontFamily",
+      "native_path": "textStyle.fontFamily",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "textStyle.color",
+      "native_path": "textStyle.color",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "xAxis.name",
+      "native_path": "xAxis.name",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "xAxis.axisLabel.rotate",
+      "native_path": "xAxis.axisLabel.rotate",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "number"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "xAxis.splitLine.show",
+      "native_path": "xAxis.splitLine.show",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "boolean"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "yAxis.name",
+      "native_path": "yAxis.name",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "yAxis.min",
+      "native_path": "yAxis.min",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string",
+          "function"
+        ],
+        "refs": [
+          "ScaleDataValue"
+        ]
+      }
+    },
+    {
+      "argument": "yAxis.max",
+      "native_path": "yAxis.max",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string",
+          "function"
+        ],
+        "refs": [
+          "ScaleDataValue"
+        ]
+      }
+    },
+    {
+      "argument": "yAxis.splitLine.show",
+      "native_path": "yAxis.splitLine.show",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "boolean"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "legend.show",
+      "native_path": "legend.show",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "boolean"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "legend.bottom",
+      "native_path": "legend.bottom",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [],
+        "refs": [
+          "PositionSizeOption"
+        ]
+      }
+    },
+    {
+      "argument": "tooltip.trigger",
+      "native_path": "tooltip.trigger",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": []
+      }
+    },
+    {
+      "argument": "tooltip.formatter",
+      "native_path": "tooltip.formatter",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "string"
+        ],
+        "refs": [
+          "TooltipFormatterCallback"
+        ]
+      }
+    },
+    {
+      "argument": "grid.containLabel",
+      "native_path": "grid.containLabel",
+      "owner_spec": {
+        "any": false,
+        "array": false,
+        "kinds": [
+          "boolean"
+        ],
+        "refs": []
+      }
+    }
+  ]
+}

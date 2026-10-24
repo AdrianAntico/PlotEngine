@@ -1,0 +1,162 @@
+{
+  "status": "engineering comparison completed; final owner integration pending",
+  "baseline_source": "56708228bae0d43310344dc62cda74df78a2f642",
+  "candidates": {
+    "A": "explicit arguments",
+    "B": "typed structured configuration",
+    "C": "small common arguments plus typed configuration"
+  },
+  "recipe_success": {
+    "A": 8,
+    "B": 8,
+    "C": 8
+  },
+  "r_oracles": {
+    "passed": 67,
+    "total": 67
+  },
+  "browser": {
+    "passed": 27,
+    "total": 27,
+    "page_errors": []
+  },
+  "formal_counts": {
+    "A": 33,
+    "B": 8,
+    "C": 17
+  },
+  "burdens": {
+    "A-bar": {
+      "characters": 86,
+      "lines": 1
+    },
+    "A-grouped": {
+      "characters": 177,
+      "lines": 2
+    },
+    "A-mixed": {
+      "characters": 214,
+      "lines": 2
+    },
+    "A-presentation": {
+      "characters": 397,
+      "lines": 4
+    },
+    "A-styles": {
+      "characters": 371,
+      "lines": 4
+    },
+    "A-reuse": {
+      "characters": 560,
+      "lines": 11
+    },
+    "A-recovery": {
+      "characters": 348,
+      "lines": 7
+    },
+    "A-specialized": {
+      "characters": 113,
+      "lines": 1
+    },
+    "B-bar": {
+      "characters": 119,
+      "lines": 2
+    },
+    "B-grouped": {
+      "characters": 210,
+      "lines": 3
+    },
+    "B-mixed": {
+      "characters": 281,
+      "lines": 3
+    },
+    "B-presentation": {
+      "characters": 518,
+      "lines": 6
+    },
+    "B-styles": {
+      "characters": 329,
+      "lines": 3
+    },
+    "B-reuse": {
+      "characters": 561,
+      "lines": 9
+    },
+    "B-recovery": {
+      "characters": 431,
+      "lines": 8
+    },
+    "B-specialized": {
+      "characters": 141,
+      "lines": 2
+    },
+    "C-bar": {
+      "characters": 86,
+      "lines": 1
+    },
+    "C-grouped": {
+      "characters": 177,
+      "lines": 2
+    },
+    "C-mixed": {
+      "characters": 248,
+      "lines": 2
+    },
+    "C-presentation": {
+      "characters": 497,
+      "lines": 5
+    },
+    "C-styles": {
+      "characters": 305,
+      "lines": 3
+    },
+    "C-reuse": {
+      "characters": 491,
+      "lines": 9
+    },
+    "C-recovery": {
+      "characters": 403,
+      "lines": 8
+    },
+    "C-specialized": {
+      "characters": 136,
+      "lines": 1
+    }
+  },
+  "provisional_direction": "C with B configuration underlying model",
+  "selection_basis": [
+    "All eight required tasks supported by all candidates through identical renderer/data/helpers/themes",
+    "A named-list reuse works; direct lists need explicit replacement before do.call",
+    "B and C offer coherent named per-series components and independent axis controls",
+    "C common local overrides simplify reuse with documented argument-presence precedence",
+    "C adds two setting paths, so keep direct layer small and test all conflicts",
+    "No conclusion from code length alone"
+  ],
+  "known_shared_prototype_gaps": [
+    "Nested fields need full revalidation",
+    "Unknown series names silently ignored",
+    "Split configuration consumption stages must be removed"
+  ],
+  "production_configuration_candidate": {
+    "installed_tests": 97,
+    "assertions": 739,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "scope": "typed user settings only; renderer/data/frontend integration not yet qualified"
+  },
+  "unmeasured": [
+    "novice usability",
+    "human preference",
+    "accessibility",
+    "performance",
+    "cross-browser performance"
+  ],
+  "historical_failures_preserved": [
+    "api-trials-attempt-1/log common missing Sankey name indexing",
+    "assert-api-trials-attempt-1.log NULL versus empty title oracle",
+    "inspect-parameter-reference.log AST walker missing arguments",
+    "inspect-parameter-reference-attempt-2.log style probes confounded by missing units",
+    "parameter-candidate-1/TESTS.log result CSV serialization after tests passed"
+  ]
+}

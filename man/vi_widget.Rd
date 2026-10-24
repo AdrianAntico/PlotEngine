@@ -4,12 +4,24 @@
 \alias{vi_widget}
 \title{Render a retained prepared chart through the owned renderer}
 \usage{
-vi_widget(x, width = NULL, height = NULL)
+vi_widget(
+  x,
+  width = NULL,
+  height = NULL,
+  transport = c("auto", "columns", "rows"),
+  elementId = NULL
+)
 }
 \arguments{
-\item{x}{A vi_visualization.}
+\item{elementId}{Optional stable DOM id for live consumers or compositions.}
+\item{x}{A vi_visualization or vi_chart (including a process scene).}
 
 \item{width, height}{Optional widget dimensions.}
+
+\item{transport}{auto uses efficient named column arrays for ordinary tables.
+To preserve existing callbacks expecting object rows, auto uses the legacy
+row representation when JavaScript callbacks are present. Explicit columns
+selects native array-valued callback data; rows requests legacy object rows.}
 }
 \value{
 A native htmlwidget. Keep x for its full scientific metadata; the

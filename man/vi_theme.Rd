@@ -36,7 +36,9 @@ vi_style(chart, theme = vi_theme(), series = list(), options = list())
 
 \item{axis, legend, tooltip, label, text, title}{Named native presentation fields.}
 
-\item{chart}{A retained vi_visualization, including composition/family charts.}
+\item{chart}{A retained vi_visualization, including composition/family charts.
+vi_style() replaces the presentation profile. For incremental changes on
+configured charts, use vi_configure(chart, theme=...) instead.}
 
 \item{theme}{A vi_theme_spec.}
 

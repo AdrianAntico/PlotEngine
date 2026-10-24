@@ -6,6 +6,6 @@ prepared <- vi_prepare_data(summary,list(roles=list(x=vi_ref("group"),y=vi_ref("
 stopifnot(identical(summary$value,c(8,2)),identical(raw$value,c(3,2,5)))
 payload <- vi_data_payload(prepared,id="summary")
 widget <- vi_render(list(xAxis=list(type="category"),yAxis=list(type="value",name="USD"),series=list(list(type="bar",encode=list(x="group",y="value")))),payload)
-stopifnot(identical(widget$x$option$dataset$source[[1]]$value,8))
+stopifnot(identical(widget$x$option$dataset$source$value,c(8,2)))
 # Retain prepared alongside widget: the widget is not the scientific result.
 list(prepared=prepared,widget=widget)

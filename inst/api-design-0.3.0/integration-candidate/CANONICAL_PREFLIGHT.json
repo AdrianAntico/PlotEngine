@@ -1,0 +1,7 @@
+{
+  "guide_sha": "7c067e168e42726dab6021852c61fcf61ffab6f6",
+  "registry_sha256": "bff9e298643a22e75dd15cd8c54b93704e44bc3268c4ab0582191b914c6e9ab4",
+  "registry_preflight": "REGISTRY_SCHEMA_AND_RETAINED_RECEIPTS_VALID",
+  "readiness_quality_exit": 1,
+  "scope": "Read-only preflight; no registry or governance edits, no canonical source publication"
+}

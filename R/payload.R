@@ -1,31 +1,48 @@
-# Single-column `dimensions` must be a list. htmlwidgets unboxes a
-# length-one character vector into a JSON string, and ECharts expects an array.
+# `dimensions` is a list because htmlwidgets unboxes a length-one character
+# vector into a JSON string. A one-value column is a one-element list for the
+# same reason: ECharts reads each column as an array.
+
+vi_payload_column <- function(column, detach) {
+  if (is.factor(column)) {
+    column <- as.character(column)
+  } else if (
+    isTRUE(detach) &&
+      (is.atomic(column) || inherits(column, c("Date", "POSIXt", "difftime")))
+  ) {
+    column <- column[seq_along(column)]
+  }
+  if (
+    (is.atomic(column) || inherits(column, c("Date", "POSIXt", "difftime"))) &&
+      !is.null(names(column))
+  ) {
+    names(column) <- NULL
+  }
+  if (is.atomic(column) && length(column) == 1L && !inherits(column, "JS_EVAL")) {
+    boxed <- vector("list", 1L)
+    boxed[[1L]] <- column
+    return(boxed)
+  }
+  column
+}
 
 vi_table_to_dataset <- function(data, id) {
-  frame <- as.data.frame(data, stringsAsFactors = FALSE)
-  names_ <- names(frame)
+  if (!is.data.frame(data)) {
+    stop("Tabular payload columns must have unique non-empty names.", call. = FALSE)
+  }
+  names_ <- names(data)
   if (length(names_) < 1L || anyNA(names_) || any(!nzchar(names_)) ||
       anyDuplicated(names_) > 0L) {
     stop("Tabular payload columns must have unique non-empty names.", call. = FALSE)
   }
+  detach <- inherits(data, "data.table")
+  source <- vector("list", length(names_))
+  names(source) <- names_
   for (name in names_) {
-    if (is.factor(frame[[name]])) {
-      frame[[name]] <- as.character(frame[[name]])
-    }
-  }
-  row_count <- nrow(frame)
-  rows <- vector("list", row_count)
-  for (i in seq_len(row_count)) {
-    row <- vector("list", length(names_))
-    names(row) <- names_
-    for (j in seq_along(names_)) {
-      row[[j]] <- frame[[names_[[j]]]][[i]]
-    }
-    rows[[i]] <- row
+    source[[name]] <- vi_payload_column(data[[name]], detach)
   }
   dataset <- list(
     dimensions = as.list(names_),
-    source = rows
+    source = source
   )
   if (!is.null(id)) {
     dataset[["id"]] <- id

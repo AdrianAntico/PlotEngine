@@ -22,7 +22,8 @@ vi_series(
 
 \item{name}{Literal display name; NULL uses the column.}
 
-\item{stack}{Optional named signed stack; matching known units/axes required.}
+\item{stack}{Optional named signed stack; compatible types/axes required.
+Analytical unit compatibility is supplied by the upstream consumer.}
 
 \item{options}{Distinct native series fields; data/encode/type/axis are reserved.}
 }
