@@ -125,19 +125,22 @@ either list.
 
 Accepted `payload$dataset` values:
 
-- A `data.frame` or `data.table`. The renderer copies it, converts factors
-  to character labels, and builds one ECharts dataset
-  `{dimensions, source}` of named row lists. `dimensions` is a list so a
-  one-column table stays a JSON array. `payload$id`, when set, becomes
-  `dataset$id`.
+- A `data.frame` or `data.table`. The renderer takes each column, converts
+  factors to character labels, and builds one ECharts dataset
+  `{dimensions, source}`. `source` is a named list of column arrays. A column
+  of one value is a one-element list, so the wire stays a JSON array. A longer
+  column stays that vector, including `Date`, `POSIXct`, and `difftime`.
+  `dimensions` is a list so a one-column table stays a JSON array.
+  `payload$id`, when set, becomes `dataset$id`. A data.table column is copied
+  before it is attached, so a later `:=` update does not change the widget.
 - An ECharts dataset list that already has `source`, `transform`, or
-  `fromDatasetId`. It is attached without rewriting `source`. A `source`
-  that is itself a data frame is converted to row lists. Existing
-  `dimensions` are kept. `payload$id` fills a missing dataset id. A
+  `fromDatasetId`. A source that is already a list is attached unchanged.
+  A `source` that is itself a data frame is converted to column arrays.
+  Existing `dimensions` are kept. `payload$id` fills a missing dataset id. A
   different existing id stops the render.
 - A list of those dataset lists. Names on that list are removed, so the
   wire value is a JSON array. Each element is prepared on its own: a
-  data.frame `source` becomes named row lists, and missing `dimensions`
+  data.frame `source` becomes column arrays, and missing `dimensions`
   are filled from that table. A child named `source` is still one dataset
   in the list when that child is itself a dataset. `payload$id` is refused
   there; each dataset carries its own id.

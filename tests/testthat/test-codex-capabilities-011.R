@@ -8,10 +8,11 @@ testthat::test_that("grouped and signed stacked bars retain values without prepa
  testthat::expect_null(g$series[[1]]$stack)
  testthat::expect_identical(s$series[[1]]$stackStrategy,"samesign")
  testthat::expect_identical(s$series[[2]]$stack,"vi-signed-stack")
- testthat::expect_identical(vi_widget(stacked)$x$option$dataset$source$a[[2]],-3)
+ testthat::expect_identical(vi_widget(stacked)$x$option$dataset$source$a,c(6,-3))
  testthat::expect_identical(serialize(p,NULL),before)
  stacked$prepared$data$a[1] <- NA_real_
  testthat::expect_true(is.na(vi_widget(stacked)$x$option$dataset$source$a[[1]]))
+ testthat::expect_identical(vi_widget(stacked)$x$option$dataset$source$a[[2]],-3)
  duplicate <- p;duplicate$data$x <- c("A","A")
  testthat::expect_error(vi_bars(duplicate,"x",c("a","b")),class="vi_chart_error")
  unknown <- vi_prepare_data(p$data)

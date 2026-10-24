@@ -79,9 +79,9 @@ test_that("payload attachment does not mutate the caller option or table", {
   expect_null(widget$x$option$roles)
   expect_identical(widget$x$option$dataset$id, "meas")
   expect_identical(widget$x$option$dataset$dimensions, list("g", "v"))
-  expect_identical(widget$x$option$dataset$source[[1]]$g, "b")
-  expect_identical(widget$x$option$dataset$source[[1]]$v, 1L)
-  expect_true(is.na(widget$x$option$dataset$source[[2]]$v))
+  expect_identical(widget$x$option$dataset$source$g, c("b", "a"))
+  expect_identical(widget$x$option$dataset$source$v, c(1L, NA))
+  expect_true(is.na(widget$x$option$dataset$source$v[[2]]))
 })
 
 test_that("a prepared dataset source is attached unchanged", {
@@ -106,7 +106,7 @@ test_that("a one-column table keeps an array of dimensions", {
     vi_payload(data.frame(g = factor("b", levels = c("a", "b"))))
   )
   expect_identical(widget$x$option$dataset$dimensions, list("g"))
-  expect_identical(widget$x$option$dataset$source[[1]]$g, "b")
+  expect_identical(widget$x$option$dataset$source$g, list("b"))
 })
 
 test_that("length-one data arrays stay lists and indexes stay scalars", {
@@ -192,7 +192,11 @@ test_that("data.table columns keep labels and the original table", {
     vi_payload(table, id = "dt")
   )
   expect_true(is.factor(table$g))
-  expect_identical(widget$x$option$dataset$source[[1]]$g, "b")
+  expect_identical(widget$x$option$dataset$source$g, c("b", "a"))
+  expect_identical(widget$x$option$dataset$source$v, c(1L, 2L))
+  data.table::set(table, j = "v", value = c(9L, 9L))
+  expect_identical(table$v, c(9L, 9L))
+  expect_identical(widget$x$option$dataset$source$v, c(1L, 2L))
   expect_identical(widget$x$option$dataset$id, "dt")
 })
 
@@ -214,8 +218,8 @@ test_that("a named dataset collection is prepared element-wise", {
   expect_null(names(dataset))
   expect_length(dataset, 2L)
   expect_identical(dataset[[1]]$dimensions, list("product", "amount"))
-  expect_identical(dataset[[1]]$source[[1]]$product, "Matcha")
-  expect_identical(dataset[[1]]$source[[1]]$amount, 3)
+  expect_identical(dataset[[1]]$source$product, list("Matcha"))
+  expect_identical(dataset[[1]]$source$amount, list(3))
   expect_identical(dataset[[2]]$id, "filtered")
   expect_identical(dataset[[2]]$fromDatasetId, "raw")
   expect_error(
@@ -238,7 +242,8 @@ test_that("a dataset object with a data.frame source stays one dataset", {
   )
   expect_identical(widget$x$option$dataset$id, "raw")
   expect_identical(widget$x$option$dataset$dimensions, list("product", "amount"))
-  expect_identical(widget$x$option$dataset$source[[1]]$product, "Matcha")
+  expect_identical(widget$x$option$dataset$source$product, list("Matcha"))
+  expect_identical(widget$x$option$dataset$source$amount, list(3))
   expect_false(is.data.frame(widget$x$option$dataset$source))
 })
 

@@ -33,7 +33,8 @@ testthat::test_that("native singleton, gap, encode and callbacks remain intentio
   o <- vi_cartesian_option(encoded)
   before <- serialize(p, NULL); w <- vi_render(o, p)
   testthat::expect_identical(w$x$option$series[[1]]$encode, list(x = "product", y = "value"))
-  testthat::expect_identical(w$x$option$dataset$source[[1]]$value, 17)
+  testthat::expect_identical(w$x$option$dataset$source$product, list("A"))
+  testthat::expect_identical(w$x$option$dataset$source$value, list(17))
   testthat::expect_identical(serialize(p, NULL), before)
 })
 

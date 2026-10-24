@@ -664,6 +664,39 @@
   acc
 }
 
+# htmlwidgets unboxes a length-one atomic. A keyed column of one value has to
+# be a one-element list before the wire is written, after schema validation
+# has accepted the scalar.
+.vi_cfg_seal_columns <- function(source) {
+  if (!.vi_cfg_is_object(source)) return(source)
+  for (nm in names(source)) {
+    if (.vi_cfg_is_object(source[[nm]])) return(source)
+  }
+  for (nm in names(source)) {
+    column <- source[[nm]]
+    if (is.atomic(column) && length(column) == 1L && !inherits(column, "JS_EVAL")) {
+      boxed <- vector("list", 1L)
+      boxed[[1L]] <- column
+      source[[nm]] <- boxed
+    }
+  }
+  source
+}
+
+.vi_cfg_seal_datasets <- function(dataset) {
+  if (is.null(dataset)) return(dataset)
+  if (is.list(dataset) && !is.null(dataset[["source"]])) {
+    dataset[["source"]] <- .vi_cfg_seal_columns(dataset[["source"]])
+    return(dataset)
+  }
+  if (is.list(dataset) && !.vi_cfg_is_object(dataset)) {
+    for (i in seq_along(dataset)) {
+      dataset[[i]] <- .vi_cfg_seal_datasets(dataset[[i]])
+    }
+  }
+  dataset
+}
+
 .vi_cfg_finish <- function(report, option, on_conflict, on_invalid) {
   explicit_null <- .vi_cfg_scan_null(option, "", character())
   out <- .vi_cfg_report_list(report, explicit_null)
@@ -766,6 +799,9 @@ vi_resolve_config <- function(user = list(),
   option <- .vi_cfg_apply_series(option, overrides, report)
   if (length(clear)) option <- .vi_cfg_apply_clear(option, clear, report)
   .vi_cfg_validate_root(option, .vi_cfg_schema(), report, allow_unknown)
+  if (!is.null(option[["dataset"]])) {
+    option["dataset"] <- list(.vi_cfg_seal_datasets(option[["dataset"]]))
+  }
   finished <- .vi_cfg_finish(report, option, on_conflict, on_invalid)
   structure(list(
     contract = "visualizationintelligence.config",

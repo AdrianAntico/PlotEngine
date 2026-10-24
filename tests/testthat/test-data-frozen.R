@@ -53,6 +53,6 @@ test_that("supplied result shapes preserve values and refuse invented identities
 test_that("real renderer consumes admitted values but not scientific envelope", {
  x <- vi_prepare_data(data.table(category=c("a","b"),value=c(1+2^-52,NA_real_)),list(source=list(id="S")))
  p <- vi_data_payload(x,"D");w <- vi_render(vi_chart(list(xAxis=list(type="category"),yAxis=list(type="value"),series=list(list(type="line",encode=list(x="category",y="value"))))),p)
- expect_identical(w$x$option$dataset$source[[1]]$value,1+2^-52);expect_identical(p$roles,x$metadata);expect_null(w$x$roles)
+ expect_identical(w$x$option$dataset$source$value,c(1+2^-52,NA_real_));expect_identical(w$x$option$dataset$source$category,c("a","b"));expect_identical(p$roles,x$metadata);expect_null(w$x$roles)
  expect_identical(x$data$value,c(1+2^-52,NA_real_))
 })

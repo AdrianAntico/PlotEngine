@@ -14,12 +14,12 @@ testthat::test_that("prepared mixed charts retain complete metadata and real pay
  testthat::expect_match(option$yAxis[[2]]$name,"temperature (C)",fixed=TRUE)
  testthat::expect_match(option$title$subtext,"currentness: stale",fixed=TRUE)
  w <- vi_widget(chart)
- testthat::expect_identical(w$x$option$dataset$source$rain[[1]],10)
+ testthat::expect_identical(w$x$option$dataset$source$rain,c(10,-3))
  testthat::expect_null(w$x$metadata)
  testthat::expect_identical(serialize(p,NULL),before)
  chart$prepared$data$rain[1] <- 99
  testthat::expect_identical(p$data$rain,c(10,-3))
- testthat::expect_identical(vi_widget(chart)$x$option$dataset$source$rain[[1]],99)
+ testthat::expect_identical(vi_widget(chart)$x$option$dataset$source$rain,c(99,-3))
  chart$prepared$metadata$roles$x$column <- "absent"
  testthat::expect_error(vi_widget(chart),class="vi_data_error")
 })

@@ -26,8 +26,9 @@ js_hexes <- function(json_text) {
     "  if (Object.is(n, -0)) return 'neg0:' + text;",
     "  return text;",
     "}",
-    "const rows = root.option.dataset.source;",
-    "process.stdout.write(rows.map(row => hex(row.y)).join(','));"
+    "const source = root.option.dataset.source;",
+    "const values = Array.isArray(source) ? source.map(row => row.y) : source.y;",
+    "process.stdout.write(values.map(hex).join(','));"
   ), script)
   out <- system2(node, c(script, json_path), stdout = TRUE, stderr = FALSE)
   status <- attr(out, "status")
@@ -170,6 +171,19 @@ test_that("dates and fractional POSIXct follow the documented wire spelling", {
   missing_when[2] <- NA
   missing <- vi_render(list(), vi_payload(data.frame(when = missing_when)))
   expect_match(payload_json(missing), "null", fixed = TRUE)
+  one_when <- as.POSIXct("2024-06-15 13:45:30", tz = "UTC")
+  one <- vi_render(list(), vi_payload(data.frame(
+    day = as.Date("2024-06-15"),
+    when = one_when,
+    span = as.difftime(1.5, units = "secs")
+  )))
+  expect_identical(one$x$option$dataset$source$day, list(as.Date("2024-06-15")))
+  expect_equal(one$x$option$dataset$source$when[[1]], one_when)
+  expect_equal(one$x$option$dataset$source$span[[1]], as.difftime(1.5, units = "secs"))
+  one_json <- payload_json(one)
+  expect_match(one_json, '"day":["2024-06-15"]', fixed = TRUE)
+  expect_match(one_json, '"when":["2024-06-15T13:45:30.000000Z"]', fixed = TRUE)
+  expect_match(one_json, '"span":[', fixed = TRUE)
 })
 
 test_that("indexes stay JSON scalars beside a high-precision series", {

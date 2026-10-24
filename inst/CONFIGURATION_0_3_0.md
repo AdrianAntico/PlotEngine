@@ -84,7 +84,10 @@ such as `dataset.transform`, rejects a numeric vector. `dataset.dimensions`
 accepts dimension names and dimension objects, including a mixture of the two.
 `dataset.source` accepts an array of row objects, an array of row arrays, a
 named list of column arrays, a numeric array, and the original item array. A
-bare string is not a source. A source cell is a string, a number, null, or
+keyed column of one value is resolved as a one-element list after validation,
+so the wire stays a JSON array. A longer column stays the supplied vector.
+Row objects, row arrays, a numeric array, and an original item array stay as
+supplied. A bare string is not a source. A source cell is a string, a number, null, or
 `NA`. A cell that is an object is invalid. `Inf`, `-Inf`, and `NaN` inside a
 source are invalid. Row order, names, integers, and missing values stay as
 supplied. A known series `type` is checked against that series. Keys that belong to another series are invalid.
