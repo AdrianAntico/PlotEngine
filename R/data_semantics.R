@@ -8,9 +8,19 @@
   if(!is.data.frame(x) || ncol(x)<1L || anyNA(names(x)) || any(!nzchar(names(x))) || anyDuplicated(names(x))) .vi_data_stop("INVALID_SCHEMA",field,"requires a table with unique nonempty column names")
   invisible(x)
 }
+.vi_raw_read <- function(x) {
+  if(inherits(x,"vi_prepared_data")) .vi_data_stop("ANALYTICAL_TRANSFORM","data","transform raw inputs explicitly; do not strip or aggregate scientific metadata")
+  .vi_table_check(x)
+  if(data.table::is.data.table(x)) x else data.table::as.data.table(x)
+}
+# A data.frame conversion already creates an owned table. Existing data.tables
+# need one deep copy before reference mutation or admission into an envelope.
+.vi_owned_table <- function(x) {
+  if(data.table::is.data.table(x)) data.table::copy(x) else data.table::as.data.table(x)
+}
 .vi_raw_copy <- function(x) {
   if(inherits(x,"vi_prepared_data")) .vi_data_stop("ANALYTICAL_TRANSFORM","data","transform raw inputs explicitly; do not strip or aggregate scientific metadata")
-  .vi_table_check(x);data.table::as.data.table(data.table::copy(x))
+  .vi_table_check(x);.vi_owned_table(x)
 }
 .vi_columns <- function(x,cols,field="columns",empty=FALSE) {
   if(!is.character(cols)||anyNA(cols)||any(!nzchar(cols))||anyDuplicated(cols)||(!empty&&!length(cols))) .vi_data_stop("INVALID_COLUMNS",field,"requires distinct column names")
@@ -30,7 +40,7 @@ vi_ref <- function(column,table="data") {
 .vi_same_ref <- function(a,b) identical(a$table,b$table)&&identical(a$column,b$column)
 vi_prepare_data <- function(data,metadata=list(),tables=NULL) {
   .vi_table_check(data)
-  out <- structure(list(schema_version="0.1.0",data=data.table::as.data.table(data.table::copy(data)),metadata=data.table::copy(metadata),tables=if(is.null(tables))NULL else lapply(tables,function(t){.vi_table_check(t);data.table::as.data.table(data.table::copy(t))})),class=c("vi_prepared_data","list"))
+  out <- structure(list(schema_version="0.1.0",data=.vi_owned_table(data),metadata=data.table::copy(metadata),tables=if(is.null(tables))NULL else lapply(tables,function(t){.vi_table_check(t);.vi_owned_table(t)})),class=c("vi_prepared_data","list"))
   vi_validate_data(out);out
 }
 vi_validate_data <- function(x) {

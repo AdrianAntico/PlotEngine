@@ -26,7 +26,7 @@
   invisible(d)
 }
 vi_prepare_distribution <- function(data,kind,metadata=list(),tables=NULL) {
-  d <- .vi_raw_copy(data);.vi_distribution_check(d,kind)
+  d <- .vi_raw_read(data);.vi_distribution_check(d,kind)
   if(!is.list(metadata)||is.data.frame(metadata)) .vi_data_stop("INVALID_METADATA","metadata","requires a list")
   if(!is.null(metadata$shape)&&!identical(metadata$shape,kind)) .vi_data_stop("SHAPE_MISMATCH","metadata$shape","supplied meaning differs")
   metadata$shape <- kind;vi_prepare_data(d,metadata,tables)
@@ -36,34 +36,50 @@ vi_prepare_distribution <- function(data,kind,metadata=list(),tables=NULL) {
   if(!is.character(nodes$id)||anyNA(nodes$id)||any(!nzchar(nodes$id))||anyDuplicated(nodes$id)) .vi_data_stop("INVALID_NODE_ID","id","requires unique nonmissing character identifiers")
 }
 vi_prepare_network <- function(nodes,links,metadata=list()) {
-  n <- .vi_raw_copy(nodes);l <- .vi_raw_copy(links);.vi_node_ids(n);.vi_columns(l,c("source","target"))
+  n <- .vi_raw_read(nodes);l <- .vi_raw_read(links);.vi_node_ids(n);.vi_columns(l,c("source","target"))
   for(col in c("source","target"))if(!is.character(l[[col]])||anyNA(l[[col]])||any(!l[[col]]%in%n$id)) .vi_data_stop("DANGLING_ID",col,"link endpoint is not a node id")
   metadata <- .vi_shape_metadata(metadata,"shape","network");vi_prepare_data(n,metadata,list(links=l))
 }
-vi_prepare_hierarchy <- function(nodes,roots,additive,metadata=list()) {
-  d <- .vi_raw_copy(nodes);.vi_node_ids(d);.vi_columns(d,c("parent","value"));.vi_shape_numeric(d,"value")
-  if(!is.character(d$parent)||any(!is.na(d$parent)&!d$parent%in%d$id)) .vi_data_stop("DANGLING_ID","parent","unknown parent id")
-  for(start in d$id) {
-    seen <- character();at <- start
-    while(!is.na(at)) {if(at%in%seen).vi_data_stop("CYCLE","parent","hierarchy contains a cycle");seen <- c(seen,at);at <- d$parent[match(at,d$id)]}
+.vi_hierarchy_cycles <- function(ids,parents) {
+  # Match parent identities once, then visit each node at most twice. State 1
+  # belongs to the current path; completed paths are marked 2 before continuing.
+  parent <- match(parents,ids);state <- integer(length(ids));path <- integer(length(ids))
+  for(start in seq_along(ids)) {
+    if(state[start]!=0L)next
+    at <- start;size <- 0L
+    while(!is.na(at)&&state[at]==0L) {
+      state[at] <- 1L;size <- size+1L;path[size] <- at;at <- parent[at]
+    }
+    if(!is.na(at)&&state[at]==1L) .vi_data_stop("CYCLE","parent","hierarchy contains a cycle")
+    state[path[seq_len(size)]] <- 2L
   }
+  invisible(NULL)
+}
+vi_prepare_hierarchy <- function(nodes,roots,additive,metadata=list()) {
+  d <- .vi_raw_read(nodes);.vi_node_ids(d);.vi_columns(d,c("parent","value"));.vi_shape_numeric(d,"value")
+  if(!is.character(d$parent)||any(!is.na(d$parent)&!d$parent%in%d$id)) .vi_data_stop("DANGLING_ID","parent","unknown parent id")
+  .vi_hierarchy_cycles(d$id,d$parent)
   if(!is.character(roots)||anyNA(roots)||anyDuplicated(roots)||!setequal(roots,d$id[is.na(d$parent)])) .vi_data_stop("INVALID_ROOTS","roots","explicit roots must equal parentless nodes")
   if(!is.logical(additive)||length(additive)!=1L||is.na(additive)) .vi_data_stop("INVALID_ADDITIVITY","additive","declare additive TRUE or FALSE")
   metadata <- .vi_shape_metadata(metadata,"shape","hierarchy");metadata <- .vi_shape_metadata(metadata,"hierarchy",list(roots=roots,additive=additive,parent_values="supplied",sibling_order="input"))
   vi_prepare_data(d,metadata)
 }
 vi_prepare_pareto <- function(data,score,top_n,denominator,metadata=list()) {
-  d <- .vi_raw_copy(data);.vi_columns(d,score)
+  d <- .vi_raw_read(data);.vi_columns(d,score)
   if(length(score)!=1L) .vi_data_stop("ROLE_TYPE","score","select one score column")
   .vi_shape_numeric(d,score)
   if(!identical(denominator,"absolute")) .vi_data_stop("INVALID_DENOMINATOR","denominator","explicit absolute-contribution denominator required")
   if(!.vi_plain_numeric(top_n)||length(top_n)!=1L||!is.finite(top_n)||top_n<1||top_n!=floor(top_n)) .vi_data_stop("INVALID_TOP_N","top_n","requires a positive integer")
   if(any(c("share","cumulative")%in%names(d))) .vi_data_stop("NAME_COLLISION","data","share/cumulative already exist")
   denom <- sum(abs(d[[score]]));if(!is.finite(denom)||denom<=0) .vi_data_stop("INVALID_DENOMINATOR","score","full absolute mass must be finite and positive")
-  order_index <- order(-abs(d[[score]]),method="radix");d <- d[order_index];shares <- abs(d[[score]])/denom
-  data.table::set(d,j="share",value=shares);data.table::set(d,j="cumulative",value=cumsum(shares));take <- seq_len(min(nrow(d),top_n));omitted <- sum(shares[-take])
+  order_index <- order(-abs(d[[score]]),method="radix");shares <- abs(d[[score]][order_index])/denom
+  take <- seq_len(min(nrow(d),top_n));omitted <- sum(shares[-take]);source_rows <- nrow(d)
+  # Only retained rows need materialized columns; calculate on the same full
+  # sorted score vector so denominator, cumulative order and omitted mass agree.
+  d <- d[order_index[take]]
+  data.table::set(d,j="share",value=shares[take]);data.table::set(d,j="cumulative",value=cumsum(shares)[take])
   metadata <- .vi_shape_metadata(metadata,"shape","pareto")
-  metadata <- .vi_shape_metadata(metadata,"pareto",list(score=vi_ref(score),denominator=denom,method="absolute",before_top_n=TRUE,omitted_share=omitted,source_rows=nrow(d)));vi_prepare_data(d[take],metadata)
+  metadata <- .vi_shape_metadata(metadata,"pareto",list(score=vi_ref(score),denominator=denom,method="absolute",before_top_n=TRUE,omitted_share=omitted,source_rows=source_rows));vi_prepare_data(d,metadata)
 }
 
 # Revalidation is essential because a returned data.table is mutable.
@@ -80,7 +96,7 @@ vi_prepare_pareto <- function(data,score,top_n,denominator,metadata=list()) {
   } else if(shape=="hierarchy") {
     .vi_node_ids(d);.vi_columns(d,c("parent","value"));.vi_shape_numeric(d,"value")
     if(!is.character(d$parent)||any(!is.na(d$parent)&!d$parent%in%d$id)) .vi_data_stop("DANGLING_ID","parent","unknown parent")
-    for(start in d$id){seen <- character();at <- start;while(!is.na(at)){if(at%in%seen).vi_data_stop("CYCLE","parent","hierarchy contains a cycle");seen<-c(seen,at);at<-d$parent[match(at,d$id)]}}
+    .vi_hierarchy_cycles(d$id,d$parent)
     h <- x$metadata$hierarchy
     if(!is.list(h)||!is.character(h$roots)||anyNA(h$roots)||anyDuplicated(h$roots)||!setequal(h$roots,d$id[is.na(d$parent)])) .vi_data_stop("INVALID_ROOTS","roots","root metadata does not match nodes")
     if(!is.logical(h$additive)||length(h$additive)!=1L||is.na(h$additive)||!identical(h$parent_values,"supplied")) .vi_data_stop("INVALID_ADDITIVITY","hierarchy","explicit supplied parent-value semantics required")
