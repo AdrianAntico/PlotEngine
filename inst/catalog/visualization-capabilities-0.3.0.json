@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual Dots\u2192Codex\u2192Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual Dots\u2192Codex\u2192Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -5863,7 +5863,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots→Codex→Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual Dots\u2192Codex\u2192Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -7197,23 +7197,37 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "EXPRESSIBLE_WITH_OWNED_PUBLIC_UPDATE_INTERFACE",
         "observed_pin": "6.1.0",
         "requirements": [
-          "Renderer lifecycle/action/DOM contract needed beyond current native option pass-through."
+          "Existing getChart and Grok in-place reset/merge; public R/Shiny and JavaScript bridge"
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "BUILDER_INSTALLED_AND_BROWSER_OBSERVED; independent acceptance pending"
       },
       "api": {
         "route": "composition",
-        "candidate_exports": [],
-        "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
-        "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER"
+        "candidate_exports": [
+          "vi_proxy",
+          "vi_update",
+          "vi_customize",
+          "vi_add_series",
+          "vi_remove_series",
+          "vi_events",
+          "vi_action",
+          "vi_append",
+          "vi_update_frame",
+          "vi_readback",
+          "vi_state",
+          "vi_patch",
+          "vi_live"
+        ],
+        "native_access": "Public update/append/action/apply/state plus complete vi_chart/vi_render",
+        "prepared_data_bridge": "RAW_TABLES_OR_OPTIONAL_PREPARED_ENVELOPES"
       },
       "data": {
         "roles": [],
         "transformations": [
-          "Renderer-owned update/proxy lifecycle; observed render disposes/recreates, no streaming claim."
+          "No estimation or analytical rescans; supplied data and metadata transmitted at17digits; explicit frame selection only"
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -7233,18 +7247,27 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Renderer lifecycle/action/DOM contract needed beyond current native option pass-through.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate.",
+        "evidence": [
+          {
+            "kind": "exact-installed-and-browser",
+            "source_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
+            "retained_path": "inst/LIVE_UPDATE_1_0_RESULTS.json",
+            "scope": "1736expectations;20Shiny+11retained browser controls;0errors/warnings;2disclosedNOTEs"
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "independent exact-source Dots acceptance of permanent requirement",
+          "first-use/accessibility and broader competitive usability evidence",
+          "production and large-callback workload performance",
+          "internal htmlwidgets serializer coupling and supported-platform coverage"
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE"
       },
       "priority": {
-        "band": "P1",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "band": "P0",
+        "reason": "Permanent VI-UPDATE-1.0 product-readiness requirement, Issue13"
       },
       "autoplots_sources": []
     },
@@ -21039,7 +21062,20 @@
     "public_exports": [
       "vi_create",
       "vi_configure",
-      "vi_configuration_report"
+      "vi_configuration_report",
+      "vi_proxy",
+      "vi_update",
+      "vi_customize",
+      "vi_add_series",
+      "vi_remove_series",
+      "vi_events",
+      "vi_action",
+      "vi_append",
+      "vi_update_frame",
+      "vi_readback",
+      "vi_state",
+      "vi_patch",
+      "vi_live"
     ],
     "history_before_frontend_integration": [
       {
@@ -21054,6 +21090,12 @@
           "source": "78ee8aa521d67221a854afb479bc4b9e4da7235a"
         }
       }
-    ]
+    ],
+    "live_update_implementation": {
+      "source_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
+      "readable_overview": "inst/LIVE_UPDATE_1_0.md",
+      "status": "BUILDER_OBSERVED_INDEPENDENT_PENDING",
+      "retained_contract": "visualizationintelligence.payload0.1.1; visualizationintelligence.update1.0.0"
+    }
   }
 }

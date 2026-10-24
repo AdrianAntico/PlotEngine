@@ -1,3 +1,9 @@
+# Current public live-update engineering increment
+
+Exact installed6e361bcbace7af97a51572ffc8cf60e6ad12cd75 implements the selected hybrid plus public R/Shiny live updates, events, metadata/readback and declared state preservation.1736expectations and20Shiny+11retained browser controls pass; independent requirement acceptance and Product-Ready8+ remain separate. See ../LIVE_UPDATE_1_0.md and ../LIVE_UPDATE_1_0_RESULTS.json. All146IDs remain; interaction.streaming now records the supported observed implementation. Historical catalog versions and the competitive study remain unchanged.
+
+The earlier parameter-management snapshot below remains historical context, not the current blocker list.
+
 # VisualizationIntelligence parameter management 0.3.0
 
 The selected hybrid public API is implemented and integrated in the draft package.
