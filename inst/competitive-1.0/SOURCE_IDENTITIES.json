@@ -1,0 +1,14 @@
+{
+  "authenticated_utc": "2026-10-24T16:56:17.275106+00:00",
+  "VisualizationIntelligence_main": "56708228bae0d43310344dc62cda74df78a2f642",
+  "candidate": "317515b0d7bb842b61912d68b86d9af6329e84c8",
+  "Grok": "eddffbc0e6185534d66cb65c06b9629bbdd3d6f9",
+  "Dots": "0857b1f868752a689f4238b24f9cec38c972befa",
+  "Guide": "a6b3c0a232b1efeaefa4232f354be54b477cab79",
+  "AutoPlots": "fd94ec27898eaadb01b1351044cb1fab1591bae3",
+  "echarty_upstream": "80dd3b9da655a42bcf1ec68a662eee530bcad286",
+  "echarts4r_upstream": "b84019491df90604e89188356c37dcc86c8f02cf",
+  "pyecharts_upstream": "c50da2aa877bb4ce576b15b5be3b2ad0c8aa33c6",
+  "ECharts_upstream": "34f4d927eafe251f26f63afd3aeefa30f2feba30",
+  "status": "EXPERIMENTAL; native dataset integration pending; previous API studies historical"
+}

@@ -109,6 +109,10 @@
   for(key in c("xAxis","yAxis"))if(length(base[[key]]))ordinary[[key]]<-lapply(seq_along(.vi_config_components(base[[key]])),function(i) {
     settings<-if(key=="xAxis")config$x_axis else if(i==1L)config$y_axis else if(i==2L)config$secondary_axis else vi_axis()
     patch<-c(list(type=.vi_config_components(base[[key]])[[i]]$type),.vi_config_axis(settings))
+    # Value/time bars need view padding so edge glyphs are not clipped. This
+    # family default stays below explicit native values, NULL and clear intent.
+    if(key=="xAxis"&&patch$type%in%c("value","time")&&any(vapply(series,function(s)identical(s$type,"bar"),logical(1))))
+      patch$boundaryGap<-list(.2,.2)
     if(key=="yAxis"&&is.null(settings$name_gap)&&is.character(config$theme))patch$nameGap<-64
     patch
   })

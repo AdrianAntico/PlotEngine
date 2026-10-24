@@ -1,13 +1,21 @@
-# VisualizationIntelligence 0.1.1
+# VisualizationIntelligence
 
 VisualizationIntelligence transmits native Apache ECharts option lists from R
 to a locally pinned ECharts 6.1.0 htmlwidget. Indexes, option structure, and
 data values stay as the caller wrote them.
 
-This version is the rendering foundation. It does not build chart constructors,
-analytical transformations, or an AnalyticsWorkstation integration. Those
-callers use the contract in [`CONTRACT.md`](CONTRACT.md) (also installed at
-`system.file("CONTRACT.md", package = "VisualizationIntelligence")`).
+Canonical main is the qualified 0.2.0 package. This development branch contains
+the combined 0.3.0 high-level chart/configuration/data candidate and an
+[experimental competitive API study](inst/competitive-1.0/PROTOCOL.md).
+The candidate is not a qualified release: complete native dataset admission
+remains unresolved. API selection remains open.
+
+The package includes maintained chart constructors, composition, themes,
+layouts and data preparation as well as the native renderer. Start with the
+[high-level API guide](inst/HIGHLEVEL_API_0_3_0.md); the examples below describe
+the lower-level rendering contract in [`CONTRACT.md`](CONTRACT.md), also installed
+at `system.file("CONTRACT.md", package = "VisualizationIntelligence")`.
+AnalyticsWorkstation integration remains a separately qualified migration.
 
 Rendering does not depend on the echarts4r or echarty R packages.
 

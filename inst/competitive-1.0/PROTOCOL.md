@@ -1,0 +1,17 @@
+# Competitive API benchmark 1.0
+
+The three working surfaces are **named constructors**, **Chart with layers**, and **hybrid named constructors plus layers**. They consume one existing validated chart representation and one shared compiler. They do not replace Grok?s renderer/resolver or Dots? data layer. The previous 0.3.0 API study remains history and is not this three-way competition.
+
+`TASK_SPECIFICATIONS.json` defines 13 tasks. `benchmark.R` and `benchmark.py` retain the executed code, warm construction samples, failures and runtime identities. `browser-oracle.js` checks paired coordinates, panel-specific identities, interval geometry, exact double bits, actual pointer/wheel actions and tooltip output. It also hides/displaces interval renderers to challenge the oracle. `candidate-controls.R` exercises refusal, preservation and configuration precedence.
+
+Every primary trial is frozen with a SHA-256 source manifest before execution. Diagnostic runs and all repaired recipes remain in evidence; a bad author recipe is not a package incapability. AutoPlots? maintained `R/PlotFunctions_NEW.R` and other maintained helpers establish the benchmark. Legacy `R/PlotFunctions.R` is excluded from parsing and evaluation.
+
+AutoPlots examples may use its underlying echarts4r extension path when that is its strongest available approach. Such dependency/native access is labelled and counted. echarts4r grouping uses its own normal dplyr-based approach; this adds no dplyr/tibble dependency to VisualizationIntelligence. echarty uses its native R lists/helpers. pyecharts uses its typed classes, overlap, Grid/Page and JsCode. No echarts4r piping grammar is introduced as the VI public API.
+
+Ordinary bar/line/interval fixtures use three ordered positions labelled 1, 2 and 3; a native category axis is accepted when identities/positions are preserved. Independent sampled overlays require actual numeric value coordinates 1, 3 and 5. The second dashboard chart keeps that separate dataset. The uncertainty values are supplied endpoints; no fitting, confidence calculation or aggregation is allowed. VI?s numerical comparison is against exact bits, rather than tooltip digits.
+
+Recipe character/token/call counts describe code burden, not human usability. Candidate implementation/setup and metadata requirements are also disclosed. Real formals and generated documentation provide a discovery proxy; there are no invented human timing/preference measurements. Construction samples are small pilot measurements, include different validation responsibilities and may share system resources. `probeElapsedMs` includes navigation and a fixed settling wait and is not first paint latency. No general performance ranking follows.
+
+Run against explicitly chosen libraries and a fresh output directory. Python `PYTHONPATH` selects the isolated pyecharts release. R reads isolated current/comparator libraries before the protected runtime, which remains read-only. `VI_BENCHMARK_SURFACES` and `VI_BENCHMARK_TASKS` select affected reruns. The browser CLI uses a task-owned loopback server and isolated Edge session. `VI_BENCHMARK_URL_BASE` identifies the served trial?s gallery.
+
+The final recommendation must separate implemented source, installed backend tests, browser observations, untested breadth, human-usability unknowns and canonical release status. No blanket competitor superiority is implied by the task count.

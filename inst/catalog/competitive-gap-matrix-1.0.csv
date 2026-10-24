@@ -1,0 +1,147 @@
+id,label,family,VI_status,AutoPlots_maintained_functions,echarts4r_typed,echarty_status,pyecharts_typed,priority,qualification
+echarts.line,Line,line,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Line;e_line_full,e_line,NOT_ASSESSED_FOR_THIS_ROW,Line,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.bar,Bar,bar,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Bar;e_bar_full,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.pie,Pie,pie,IMPLEMENTED_NATIVE_OPTION_AUTHORING,Pie,e_pie,NOT_ASSESSED_FOR_THIS_ROW,Pie,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.scatter,Scatter,scatter,IMPLEMENTED_NATIVE_OPTION_AUTHORING,Scatter,e_scatter,NOT_ASSESSED_FOR_THIS_ROW,Scatter,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.map,GEO/Map,map,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.candlestick,Candlestick,candlestick,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_candle,NOT_ASSESSED_FOR_THIS_ROW,Kline,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.radar,Radar,radar,ROADMAP,Radar,e_radar,NOT_ASSESSED_FOR_THIS_ROW,Radar,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.boxplot,Boxplot,boxplot,IMPLEMENTED_NATIVE_OPTION_AUTHORING,Box;e_boxplot_full,e_boxplot,NOT_ASSESSED_FOR_THIS_ROW,Boxplot,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.heatmap,Heatmap,heatmap,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,HeatMap;e_heatmap_full,e_heatmap,NOT_ASSESSED_FOR_THIS_ROW,HeatMap,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.graph,Graph,graph,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_graph,NOT_ASSESSED_FOR_THIS_ROW,Graph,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.lines,Lines,lines,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.tree,Tree,tree,ROADMAP,,e_tree,NOT_ASSESSED_FOR_THIS_ROW,Tree,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.treemap,Treemap,treemap,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Treemap;e_treemap_full,e_treemap,NOT_ASSESSED_FOR_THIS_ROW,TreeMap,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.sunburst,Sunburst,sunburst,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_sunburst,NOT_ASSESSED_FOR_THIS_ROW,Sunburst,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.parallel,Parallel,parallel,ROADMAP,Parallel;e_parallel_full,e_parallel,NOT_ASSESSED_FOR_THIS_ROW,Parallel,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.sankey,Sankey,sankey,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_sankey,NOT_ASSESSED_FOR_THIS_ROW,Sankey,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.funnel,Funnel,funnel,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_funnel,NOT_ASSESSED_FOR_THIS_ROW,Funnel,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.gauge,Gauge,gauge,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_gauge,NOT_ASSESSED_FOR_THIS_ROW,Gauge,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.pictorialBar,PictorialBar,pictorialBar,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.themeRiver,ThemeRiver,themeRiver,ROADMAP,River,e_river,NOT_ASSESSED_FOR_THIS_ROW,ThemeRiver,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.calendar,Calendar,calendar,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.matrix,Matrix,matrix,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.chord,Chord,chord,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.custom,Custom,custom,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.dataset,Dataset,dataset,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.dataZoom,DataZoom,dataZoom,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.graphic,Graphic,graphic,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.rich,Rich Text,rich,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.globe,3D Globe,globe,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.bar3D,3D Bar,bar3D,EXTENSION_DEFERRED,BarPlot3D,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.scatter3D,3D Scatter,scatter3D,EXTENSION_DEFERRED,Scatter3D,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.surface,3D Surface,surface,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.map3D,3D Map,map3D,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.lines3D,3D Lines,lines3D,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.line3D,3D Line,line3D,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.scatterGL,Scatter GL,scatterGL,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.linesGL,Lines GL,linesGL,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.flowGL,Flow GL,flowGL,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+echarts.graphGL,Graph GL,graphGL,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.geo3D,3D geographical coordinate system,geo3D,EXTENSION_DEFERRED,,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.area,Area and stacked area,line,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Area;e_area_full,e_line,NOT_ASSESSED_FOR_THIS_ROW,Line,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.step,Before/middle/after step line,line,IMPLEMENTED_NATIVE_OPTION_AUTHORING,Step;e_step_full,e_line,NOT_ASSESSED_FOR_THIS_ROW,Line,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.smooth,Smooth presentation curve,line,IMPLEMENTED_NATIVE_OPTION_AUTHORING,,e_line,NOT_ASSESSED_FOR_THIS_ROW,Line,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.horizontal,Horizontal bar/box/importance,bar,ROADMAP,,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.grouped,Grouped series,bar,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.stacked,Signed stacked series,bar,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,StackedBar,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.percent,Explicit percent stack,bar,ROADMAP,,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.waterfall,Waterfall composition,bar,ROADMAP,,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.racing,Ordered/racing bars,bar,ROADMAP,,e_bar,NOT_ASSESSED_FOR_THIS_ROW,Bar,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.bubble,Bubble size/color encodings,scatter,IMPLEMENTED_NATIVE_OPTION_AUTHORING,,e_scatter,NOT_ASSESSED_FOR_THIS_ROW,Scatter,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.effectScatter,Effect scatter,scatter,IMPLEMENTED_NATIVE_OPTION_AUTHORING,,e_scatter,NOT_ASSESSED_FOR_THIS_ROW,Scatter,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.donut,Donut/ring composition,pie,IMPLEMENTED_NATIVE_OPTION_AUTHORING,Donut,e_pie,NOT_ASSESSED_FOR_THIS_ROW,Pie,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.rose,Rose radius/area encoding,pie,IMPLEMENTED_NATIVE_OPTION_AUTHORING,Rosetype,e_pie,NOT_ASSESSED_FOR_THIS_ROW,Pie,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.nested_pie,Nested rings,pie,ROADMAP,,e_pie,NOT_ASSESSED_FOR_THIS_ROW,Pie,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.polar,Polar/angle-radius composition,coordinate,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.radial_tree,Radial tree layout,tree,ROADMAP,,e_tree,NOT_ASSESSED_FOR_THIS_ROW,Tree,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.hierarchy_drilldown,Hierarchy drilldown,treemap,ROADMAP,,e_treemap,NOT_ASSESSED_FOR_THIS_ROW,TreeMap,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.interval_band,Supplied uncertainty band,line,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,e_line,NOT_ASSESSED_FOR_THIS_ROW,Line,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.interval_range,Range/interval marks,custom,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.geo_overlay,Geo scatter/lines overlay,map,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.mixed_axes,Mixed bar/line and multiple axes,composition,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.multiple_grids,Coordinated multi-grid panels,composition,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.facets,Generated data facets,composition,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.timeline,Frames and timeline,composition,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.calendar_scatter,Calendar scatter/heatmap,calendar,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.matrix_panels,Matrix coordinate combinations,matrix,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+compose.dual_custom,Native custom series with encode,custom,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.tooltip,Tooltip and axis pointer,interaction,ROADMAP,e_tooltip_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.legend,Legend selection/highlight,interaction,ROADMAP,e_legend_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.zoom,Inside and slider zoom,interaction,IMPLEMENTED_NATIVE_OPTION_AUTHORING,e_data_zoom_slider_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.brush,Brush selection,interaction,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.toolbox,Native toolbox,interaction,IMPLEMENTED_NATIVE_OPTION_AUTHORING,e_toolbox_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.accessible_controls,Named keyboard/touch controls,interaction,ROADMAP,e_toolbox_panel,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.click,Click and queried events,interaction,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.roam,Geo/graph pan and zoom,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.drilldown,Hierarchy expand/drilldown,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.linked,Linked charts,interaction,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.dispatch,Programmatic actions,interaction,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.streaming,Live updates/append data,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.loading,Loading/async state,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.drag,Drag/edit graphics,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.animation,Transitions and universal transition,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+interaction.frame_controls,Timeline playback/step,interaction,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.axes,"Axis types,ticks,labels,limits",configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,e_x_axis_full;e_y_axis_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.grid,Grid and panel geometry,configuration,ROADMAP,e_grid_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.visualmap,Continuous/piecewise color and size,configuration,ROADMAP,e_visual_map_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.labels,"Labels,label lines and overlap",configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.rich_text,Rich text and fragments,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.title,"Title,subtitle and credits",configuration,ROADMAP,e_title_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.marks,"Mark points,lines and areas",configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.graphics,Free annotations and images,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.theme,Theme registration and styling,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.palette,Categorical palettes,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.continuous_palette,Sequential/diverging palettes,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.decal,Decals and noncolor encoding,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.aria,ARIA description,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.renderer,Canvas/SVG renderer selection,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.sizing,Resize and responsive/media,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.legend_layout,Legend layout and scroll,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.series_style,Line/bar/symbol/area styles,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.encode,Dataset dimensions and encode,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.transforms,Dataset transforms,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.performance,Large/progressive/sampling options,configuration,ROADMAP,,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.export,PNG/SVG/HTML delivery,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,save_image,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.layout,Independent grid/tab/section layouts,configuration,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,display_plots_grid;display_plots_tabs;display_plots_sections,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+config.raw,Native option extensibility,configuration,ROADMAP,qa_autoplots_package,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.density,Density,analytical,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Density;e_density_full,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.probabilityplot,ProbabilityPlot,analytical,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,ProbabilityPlot,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.histogram,Histogram,analytical,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Histogram,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.acf,ACF,analytical,ROADMAP,ACF,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.pacf,PACF,analytical,ROADMAP,PACF,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.corrmatrix,CorrMatrix,analytical,ROADMAP,CorrMatrix,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.copula,Copula,analytical,ROADMAP,Copula,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.copula3d,Copula3D,analytical,ROADMAP,Copula3D,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.residuals_histogram,Residuals.Histogram,analytical,ROADMAP,Residuals.Histogram,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.residuals_scatter,Residuals.Scatter,analytical,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Residuals.Scatter,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.calibration_line,Calibration.Line,analytical,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,Calibration.Line,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.calibration_box,Calibration.Box,analytical,ROADMAP,Calibration.Box,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.partialdependence_line,PartialDependence.Line,analytical,ROADMAP,PartialDependence.Line,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.partialdependence_box,PartialDependence.Box,analytical,ROADMAP,PartialDependence.Box,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.partialdependence_heatmap,PartialDependence.HeatMap,analytical,ROADMAP,PartialDependence.HeatMap,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.variableimportance,VariableImportance,analytical,ROADMAP,VariableImportance,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.roc,ROC,analytical,IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED,ROC,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.confusionmatrix,ConfusionMatrix,analytical,ROADMAP,ConfusionMatrix,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.lift,Lift,analytical,ROADMAP,Lift,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.gains,Gains,analytical,ROADMAP,Gains,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.binarymetricsplot,BinaryMetricsPlot,analytical,ROADMAP,BinaryMetricsPlot,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.shapimportance,ShapImportance,analytical,ROADMAP,ShapImportance,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.importancepareto,ImportancePareto,analytical,ROADMAP,ImportancePareto,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_forecast,Plot.Forecast,analytical,ROADMAP,Plot.Forecast,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_forecastbacktest,Plot.ForecastBacktest,analytical,ROADMAP,Plot.ForecastBacktest,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_forecastreconciliation,Plot.ForecastReconciliation,analytical,ROADMAP,Plot.ForecastReconciliation,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_forecastcalibration,Plot.ForecastCalibration,analytical,ROADMAP,Plot.ForecastCalibration,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_forecastcombination,Plot.ForecastCombination,analytical,ROADMAP,Plot.ForecastCombination,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_forecastdecomposition,Plot.ForecastDecomposition,analytical,ROADMAP,Plot.ForecastDecomposition,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_clusterembedding,Plot.ClusterEmbedding,analytical,ROADMAP,Plot.ClusterEmbedding,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_explainedvariance,Plot.ExplainedVariance,analytical,ROADMAP,Plot.ExplainedVariance,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_clustersizes,Plot.ClusterSizes,analytical,ROADMAP,Plot.ClusterSizes,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_anomalyscores,Plot.AnomalyScores,analytical,ROADMAP,Plot.AnomalyScores,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_neighbordistances,Plot.NeighborDistances,analytical,ROADMAP,Plot.NeighborDistances,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_missingnessrates,Plot.MissingnessRates,analytical,ROADMAP,Plot.MissingnessRates,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.plot_temporalevents,Plot.TemporalEvents,analytical,ROADMAP,Plot.TemporalEvents,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+evidence.admitted,Strict admitted-evidence realization,analytical,ROADMAP,ap_bind_pattern_request;ap_realize_request,,NOT_ASSESSED_FOR_THIS_ROW,,P0,SOURCE_MAP; selected task evidence separate; no blanket parity
+roadmap.wordCloud,Word cloud extension,extension,EXTENSION_DEFERRED,WordCloud,,NOT_ASSESSED_FOR_THIS_ROW,,P2,SOURCE_MAP; selected task evidence separate; no blanket parity
+analytical.violin,Supplied violin distribution,analytical,ROADMAP,e_violin_full,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
+disposition.data_helpers,Data helpers and simulation disposition,data,ROADMAP,FakeDataGenerator,,NOT_ASSESSED_FOR_THIS_ROW,,P1,SOURCE_MAP; selected task evidence separate; no blanket parity
