@@ -3,13 +3,24 @@
 \alias{vi_frame_data}
 \title{Index supplied analytical frames without estimating transitions}
 \usage{
-vi_prepare_frames(data, frame, keys, metadata = list())
+vi_prepare_frames(data, frame, keys, metadata = list(), scenario = character(),
+                  state_kind = NULL, entities = NULL)
 vi_frame_data(x, index)
 }
 \arguments{
 \item{data}{A data.frame or data.table of supplied states.}
 \item{frame}{One column identifying supplied frames.}
 \item{keys}{Entity identity columns, separate from the frame column.}
+\item{scenario}{Optional branch identity columns, separate from frame and entity
+columns. Frame identity is the typed tuple of scenario columns and frame value.}
+\item{state_kind}{Optional separate column of supplied labels: \code{observed},
+\code{simulated}, or \code{visual_interpolation}. These labels are preserved per
+row; their scientific truth is not verified. NULL leaves origin unspecified.}
+\item{entities}{Optional data.frame or data.table registry of entity key tuples.
+Only key columns are retained. Their storage and classes must match the supplied
+data. Registry order defines persistent zero-based indexes across containers that
+use the same registry; unused entries are retained and unknown identities refuse.
+Append new identities to a shared registry to preserve existing indexes.}
 \item{metadata}{Common metadata using the prepared-data reference convention.
 The name \code{frame} is reserved. Metadata must apply unchanged to each subset;
 row-aligned geometry or secondary-table mappings are not partitioned.}
@@ -23,13 +34,18 @@ state prediction or playback is performed. Supplied analytical validity belongs 
 Rows within each frame retain input order. Missing key values are literal tuple
 members. A duplicate frame/entity tuple is refused because its identity mapping is
 ambiguous. Absent entities are not filled with zeros or carried forward.
-Entity indexes are stable across this container, not across separately prepared
-containers. They and the returned frame index are zero-based for native consumers;
+Without a registry, entity indexes are stable only across this container. They
+and the returned frame index are zero-based for native consumers;
 \code{input_rows} are one-based R positions. No scientific-value scans are added.
 The input is copied once, and each extracted frame owns its table and metadata.
 The container's indexes are derived: recreate it after changing its data or keys.
 Only primary tabular states and common metadata are supported. This helper does
-not partition graph links, box outlier mappings or arbitrary row-aligned metadata.}
+not partition graph links, box outlier mappings or arbitrary row-aligned metadata.
+Irregular time coordinates retain their supplied types, precision and order;
+there is no regularization, chronological sorting or missing-time insertion.
+Scenario tuples identify independent supplied branches, not a generated branch
+tree. State-kind labels may differ between entities in a frame. Purely visual
+interpolation is never created by these helpers or relabeled as observation.}
 \value{\code{vi_prepare_frames} returns a \code{vi_supplied_frames} list with
 \code{prepared} (one owned prepared snapshot), \code{frame}, \code{keys}, typed
 \code{frame_keys} and \code{entity_keys} tables, \code{rows} (one-based row indexes
@@ -47,4 +63,11 @@ frames <- vi_prepare_frames(states, "time", "id", metadata = list(
 first <- vi_frame_data(frames, 1)
 first$data
 first$metadata$frame$entity_index
+branched <- data.frame(branch = c("baseline", "alternative", "alternative"),
+  time = c(0, 0, 2.75), id = c("a", "a", "b"),
+  origin = c("observed", "simulated", "visual_interpolation"), value = c(3, 4, 5))
+registry <- data.frame(id = c("a", "b", "not-yet-present"))
+frames <- vi_prepare_frames(branched, "time", "id", scenario = "branch",
+  state_kind = "origin", entities = registry)
+vi_frame_data(frames, 3)$metadata$frame
 }
