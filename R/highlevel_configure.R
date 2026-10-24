@@ -59,7 +59,7 @@
   if(identical(specification$kind,"family"))return(paste("Supplied",specification$family,"view"))
   y<-gsub("_"," ",specification$y,fixed=TRUE)
   if(!length(y))return("Supplied analytical view")
-  text<-if(length(y)==1L)y else paste(paste(head(y,-1L),collapse=", "),tail(y,1L),sep=" and ")
+  text<-if(length(y)==1L)y else paste(paste(y[-length(y)],collapse=", "),y[[length(y)]],sep=" and ")
   paste0(toupper(substr(text,1,1)),substring(text,2)," by ",gsub("_"," ",specification$x,fixed=TRUE))
 }
 .vi_config_preparation_caption <- function(prepared) {
