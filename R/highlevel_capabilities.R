@@ -30,7 +30,40 @@
 }
 .vi_known_shape <- function(d, shape) {
   if (!identical(d$metadata$shape,shape))
-    .vi_chart_stop("SHAPE_MISMATCH","metadata$shape",paste("requires supplied",shape,"preparation"))
+    .vi_chart_stop("SHAPE_MISMATCH","metadata$shape",paste("requires supplied",shape,"mapping"))
+  # These are geometry/storage dependencies, not statistical validity checks.
+  numeric_columns<-switch(shape,histogram=c("lower","upper","count"),density=c("x","y"),
+    violin=c("x","y"),qq=c("position","theoretical","observed"),
+    box=c("lower_whisker","q1","median","q3","upper_whisker"),
+    correlation="value",hierarchy="value",character())
+  if(length(numeric_columns)) {
+    .vi_columns(d$data,numeric_columns)
+    for(n in numeric_columns)if(!.vi_plain_numeric(d$data[[n]]))
+      .vi_chart_stop("SHAPE_STORAGE",n,"geometry requires numeric storage")
+  }
+  if(shape=="histogram") {
+    .vi_columns(d$data,"closure")
+    if(!is.character(d$data$closure)).vi_chart_stop("SHAPE_STORAGE","closure","geometry requires text closure labels")
+  }
+  if(shape%in%c("network","hierarchy")) {
+    .vi_node_ids(d$data)
+    if(shape=="network") {
+      links<-d$tables$links
+      if(is.null(links)).vi_data_stop("MISSING_TABLE","links","network geometry needs its links table")
+      .vi_columns(links,c("source","target"))
+      for(n in c("source","target"))if(!is.character(links[[n]])||anyNA(links[[n]])||any(!links[[n]]%in%d$data$id))
+        .vi_data_stop("DANGLING_ID",n,"link endpoints must identify supplied nodes")
+    } else {
+      .vi_columns(d$data,"parent");parents<-d$data$parent
+      if(!is.character(parents)||any(!is.na(parents)&!parents%in%d$data$id))
+        .vi_data_stop("DANGLING_ID","parent","parent must identify a supplied node")
+      .vi_hierarchy_cycles(d$data$id,parents)
+      roots<-d$metadata$hierarchy$roots
+      if(!is.character(roots)||anyNA(roots)||anyDuplicated(roots)||!setequal(roots,d$data$id[is.na(parents)]))
+        .vi_data_stop("INVALID_ROOTS","roots","geometry roots must identify parentless nodes")
+    }
+  }
+  invisible(d)
 }
 .vi_same_units <- function(d, columns, allow_unknown=TRUE) {
   us<-Filter(Negate(is.null),lapply(columns,function(n).vi_plot_unit(d,n)))

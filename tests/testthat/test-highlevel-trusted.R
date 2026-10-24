@@ -76,3 +76,17 @@ test_that("legacy callbacks retain fields outside visual encode mappings", {
   event<-vi_line(d,"x","a",controls=vi_controls(on=list(vi_on("click","function(p){window.extra=p.value.extra;}"))))
   expect_identical(vi_widget(event)$x$option$dataset$source[[2]]$extra,20)
 })
+
+test_that("specialized adapters guard geometry storage and identities without scientific scans", {
+  p<-vi_data_snapshot(data.frame(unrelated=1),list(shape="histogram"))
+  expect_error(vi_distribution(p,"histogram"),class="vi_data_error")
+  n<-vi_data_snapshot(data.frame(id=c("a","b")),list(shape="network"),tables=list(links=data.frame(source="a",target="missing")))
+  expect_error(vi_network(n),"DANGLING_ID")
+  n<-vi_data_snapshot(data.frame(id=c("a","a")),list(shape="network"),tables=list(links=data.frame(source="a",target="a")))
+  expect_error(vi_network(n),"INVALID_NODE_ID")
+  m<-list(shape="hierarchy",hierarchy=list(roots="a",additive=TRUE,parent_values="supplied",sibling_order="input"))
+  h<-vi_data_snapshot(data.frame(id=c("a","b"),parent=c("b","a"),value=c(2,1)),m)
+  expect_error(vi_treemap(h),"CYCLE")
+  h$data$parent<-c(NA_character_,"missing")
+  expect_error(vi_treemap(h),"DANGLING_ID")
+})
