@@ -1,3 +1,9 @@
+## Product Completion1.1 current engineering increment
+
+Runtime `7f4d2646a0322a5ce581476799b61982faface6e` adds self/feedback/empty scenes, selectable nested groups, typed identity linking, latent selection through frames and public coordinated R/Shiny updates. Named APIs are `vi_selection()`, `vi_select()` and `vi_update_many()`. Installed2122 expectations and37 actual browser cases pass. See [workflows and limits](../PRODUCT_COMPLETION_1_1.md) and [measured results](../PRODUCT_COMPLETION_1_1_RESULTS.json). Product-Ready8+ remains PARTIAL; no release promotion.
+
+The earlier integration snapshots below are preserved historical evidence. Their closed scene/selection gaps are superseded only within the scoped1.1 results above.
+
 ## Product Completion integration candidate
 
 `vi_process_scene()` connects supplied Dots process/relationship/node frames directly to Grok's `vi_scene()` renderer, including owned visual placement when coordinates are absent, nested groups, routed arrows and supplied relationship labels. `vi_widget()` accepts ordinary charts or scenes and a stable `elementId`; `vi_tabs()` and `vi_sections()` reuse those widgets. `vi_update_frame()` navigates the supplied structures through the existing R/Shiny bridge, retaining identity, native callbacks, frame metadata and display connection groups.

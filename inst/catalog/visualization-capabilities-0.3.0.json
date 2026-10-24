@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual DotsÃ¢â€ â€™CodexÃ¢â€ â€™Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢CodexÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual DotsÃ¢â€ â€™CodexÃ¢â€ â€™Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual DotsÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢CodexÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -2740,7 +2740,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Direct Dots supplied topology/frame adapter to Grok registered scenes, automatic visual placement or supplied coordinates, nested groups, routed arrows and supplied edge labels. Full analytical graph inference and arbitrary custom authoring parity excluded.",
+        "scope": "Existing supplied process adapter and registered scene renderer now support self and feedback connectors, empty scenes, nested group selection and stable supplied-identity frame updates. No duplicate analytical model.",
         "evidence": [
           {
             "kind": "exact-installed-scene-and-public-live-browser",
@@ -2759,11 +2759,21 @@
             "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
             "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
             "scope": "2079 installed expectations;46 actual browser cases. Supplied graph without coordinates, nested groups, routed arrows, semantic labels, physical linked selection, in-place navigation and native metadata recovery."
+          },
+          {
+            "kind": "installed-and-actual-browser-product-completion-1.1",
+            "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
+            "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
           }
         ],
         "remaining_gaps": [
-          "Self-links, empty scenes, curved feedback edges and group selection.",
-          "Name-linked selection needs unambiguous matching display/series names; full-family/production qualification unclaimed."
+          "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
+          "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
+          "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
+          "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
+          "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
+          "Existing POSIXct/int64 and private serializer limitations remain."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_product_completion": {
@@ -2775,7 +2785,16 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
+        "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+        "history_before_product_completion_1_1": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Direct Dots supplied topology/frame adapter to Grok registered scenes, automatic visual placement or supplied coordinates, nested groups, routed arrows and supplied edge labels. Full analytical graph inference and arbitrary custom authoring parity excluded.",
+          "remaining_gaps": [
+            "Self-links, empty scenes, curved feedback edges and group selection.",
+            "Name-linked selection needs unambiguous matching display/series names; full-family/production qualification unclaimed."
+          ],
+          "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
+        }
       },
       "priority": {
         "band": "P1",
@@ -5896,7 +5915,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual DotsÃ¢â€ â€™CodexÃ¢â€ â€™Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢CodexÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -7066,7 +7085,10 @@
         "candidate_exports": [
           "vi_controls",
           "vi_on",
-          "vi_render"
+          "vi_render",
+          "vi_selection",
+          "vi_select",
+          "vi_events"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER"
@@ -7095,16 +7117,27 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Owned native renderer/board subset replayed on combined implementation; not every interaction or accessible Product control.",
+        "scope": "Typed supplied identities link scenes and opt-in ordinary Cartesian charts independent of repeated labels and row ordering; nested group expansion, latent selection and native callback coordination.",
         "evidence": [
           {
             "kind": "owned-renderer-qualification-replayed",
             "retained_path": "candidate-11/renderer-owner/qualification.json",
             "scope": "18pages,no failures; element resize,boards,opt-in linking,brush,click/drill,merge/replace andrefusal recovery."
+          },
+          {
+            "kind": "installed-and-actual-browser-product-completion-1.1",
+            "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
+            "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
           }
         ],
         "remaining_gaps": [
-          "Complete human keyboard/touch/accessibility, load/performance and arbitrary family lifecycle qualification remain separate. Streaming appendData and data semantics are not inferred."
+          "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
+          "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
+          "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
+          "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
+          "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
+          "Existing POSIXct/int64 and private serializer limitations remain."
         ],
         "prepared_constructor_status": "NOT_IMPLEMENTED",
         "history_0_1_1": {
@@ -7117,7 +7150,15 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+        "history_before_product_completion_1_1": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Owned native renderer/board subset replayed on combined implementation; not every interaction or accessible Product control.",
+          "remaining_gaps": [
+            "Complete human keyboard/touch/accessibility, load/performance and arbitrary family lifecycle qualification remain separate. Streaming appendData and data semantics are not inferred."
+          ],
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P1",
@@ -7252,7 +7293,9 @@
           "vi_readback",
           "vi_state",
           "vi_patch",
-          "vi_live"
+          "vi_live",
+          "vi_update_many",
+          "vi_select"
         ],
         "native_access": "Public update/append/action/apply/state plus complete vi_chart/vi_render",
         "prepared_data_bridge": "RAW_TABLES_OR_OPTIONAL_PREPARED_ENVELOPES"
@@ -7281,7 +7324,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists.",
+        "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists. Public vi_update_many preflights same-session coordinated scene/chart frame updates, retains common batch receipts and reports partial engine failures explicitly.",
         "evidence": [
           {
             "kind": "exact-installed-and-browser",
@@ -7306,16 +7349,35 @@
             "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
             "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
             "scope": "2079 installed expectations;46 actual browser cases. Supplied graph without coordinates, nested groups, routed arrows, semantic labels, physical linked selection, in-place navigation and native metadata recovery."
+          },
+          {
+            "kind": "installed-and-actual-browser-product-completion-1.1",
+            "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
+            "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
           }
         ],
         "remaining_gaps": [
-          "independent exact-source Dots acceptance of permanent requirement",
-          "first-use/accessibility and broader competitive usability evidence",
-          "production and large-callback workload performance",
-          "internal htmlwidgets serializer coupling and supported-platform coverage"
+          "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
+          "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
+          "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
+          "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
+          "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
+          "Existing POSIXct/int64 and private serializer limitations remain."
         ],
         "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE",
-        "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
+        "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+        "history_before_product_completion_1_1": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists.",
+          "remaining_gaps": [
+            "independent exact-source Dots acceptance of permanent requirement",
+            "first-use/accessibility and broader competitive usability evidence",
+            "production and large-callback workload performance",
+            "internal htmlwidgets serializer coupling and supported-platform coverage"
+          ],
+          "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
+        }
       },
       "priority": {
         "band": "P0",
@@ -21131,7 +21193,10 @@
       "vi_process_scene",
       "vi_scene",
       "vi_tabs",
-      "vi_sections"
+      "vi_sections",
+      "vi_selection",
+      "vi_select",
+      "vi_update_many"
     ],
     "history_before_frontend_integration": [
       {
@@ -21158,6 +21223,12 @@
       "artifact": "inst/PRODUCT_COMPLETION_1_0.md",
       "result": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
       "scope": "Selected hybrid API implemented for ordinary charts/layers and supplied scenes. Native option escape remains. No new analytical model."
+    },
+    "product_completion_1_1": {
+      "runtime_source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+      "artifact": "inst/PRODUCT_COMPLETION_1_1.md",
+      "result": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
+      "scope": "Additive integrated scene, typed selection and coordinated live-update capabilities; no release promotion."
     }
   }
 }
