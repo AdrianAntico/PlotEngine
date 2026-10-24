@@ -46,7 +46,7 @@ vi_relationship_frame <- function(x,index) {
     rows <- integer()
   } else {l <- vi_frame_data(x$links,li);rows <- x$links$rows[[li]]}
   nr <- x$nodes$rows[[index]]
-  structure(list(nodes=n,links=l,frame_key=data.table::copy(n$metadata$frame$key),
+  out <- structure(list(nodes=n,links=l,frame_key=data.table::copy(n$metadata$frame$key),
     mapping=list(source=lapply(x$source,vi_ref),target=lapply(x$target,vi_ref),
       node_keys=lapply(x$nodes$keys,vi_ref),
       source_index=as.integer(match(x$source_rows[rows],nr)-1L),
@@ -55,4 +55,6 @@ vi_relationship_frame <- function(x,index) {
       target_entity_index=x$nodes$entity_index[x$target_rows[rows]],
       relationship_entity_index=x$links$entity_index[rows])),
     class=c("vi_relationship_frame","list"))
+  if(!is.null(x$process))out$process <- .vi_process_frame(x,nr)
+  out
 }
