@@ -77,6 +77,7 @@ out<-lapply(components,function(p) {
 #' @param group Optional explicit long-series grouping column.
 #' @param y_axis Native zero-based axis indexes, one per y. Unknown/unlike units
 #'   are retained as supplied; analytical unit compatibility belongs upstream.
+#' @param layers Discoverable alias for components; cannot be combined with components.
 #' @param components Optional list of vi_series() components instead of y/type/axes.
 #' @param intervals Optional list of vi_interval() supplied uncertainty components.
 #' @param mode retain or aggregate. Aggregation keys are the explicitly mapped
@@ -102,8 +103,12 @@ out<-lapply(components,function(p) {
 vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components=NULL,
                       intervals=list(),mode="retain",method=NULL,missing=NULL,
                       data_settings=NULL,metadata=list(),x_type=NULL,title=TRUE,
-                      theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL) {
+                      theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL,layers=NULL) {
   provided<-names(match.call())
+  if(!is.null(layers)) {
+    if(!is.null(components)) .vi_parameter_error("layers","conflicts with components","Choose layers or components")
+    components<-layers
+  }
   .vi_chart_try({
     if(!is.null(data_settings)&&any(c("mode","method","missing")%in%provided))
       .vi_parameter_error("data_settings","conflicts with direct data-policy arguments","Choose a settings object or direct mode/method/missing controls")

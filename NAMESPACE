@@ -132,3 +132,7 @@ export(vi_bar)
 export(vi_line)
 export(vi_area)
 export(vi_scatter)
+
+export(vi_layer)
+export(vi_chart_layers)
+export(vi_frame_chart)

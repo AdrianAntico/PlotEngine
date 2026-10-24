@@ -49,7 +49,11 @@
     columns<-if(!rows&&!callbacks&&is.character(refs))unique(refs) else names(chart$prepared$data)
   } else columns<-names(chart$prepared$data)
   .vi_columns(chart$prepared$data,columns,"encode")
-  if(rows)return(vi_payload(chart$prepared$data[,columns,with=FALSE],roles=chart$prepared$metadata))
+  if(rows) {
+    table<-chart$prepared$data[,columns,with=FALSE]
+    source<-lapply(seq_len(nrow(table)),function(i)as.list(table[i]))
+    return(vi_payload(list(dimensions=as.list(columns),source=source),roles=chart$prepared$metadata))
+  }
   source<-lapply(columns,function(n).vi_chart_transport_column(chart$prepared$data[[n]],n));names(source)<-columns
   vi_payload(list(dimensions=as.list(columns),source=source),roles=chart$prepared$metadata)
 }

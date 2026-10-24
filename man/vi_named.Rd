@@ -34,7 +34,8 @@ vi_bar(
   native = list(),
   series_options = list(),
   metadata = list(),
-  controls = NULL
+  controls = NULL,
+  layers = list()
 )
 
 vi_line(
@@ -64,7 +65,8 @@ vi_line(
   native = list(),
   series_options = list(),
   metadata = list(),
-  controls = NULL
+  controls = NULL,
+  layers = list()
 )
 
 vi_area(
@@ -96,7 +98,8 @@ vi_area(
   native = list(),
   series_options = list(),
   metadata = list(),
-  controls = NULL
+  controls = NULL,
+  layers = list()
 )
 
 vi_scatter(
@@ -125,7 +128,8 @@ vi_scatter(
   native = list(),
   series_options = list(),
   metadata = list(),
-  controls = NULL
+  controls = NULL,
+  layers = list()
 )
 }
 \arguments{
@@ -168,6 +172,8 @@ vi_scatter(
 \item{metadata}{Optional upstream metadata, retained without analytical rescans.}
 
 \item{controls}{Optional existing vi_controls() renderer/event settings.}
+
+\item{layers}{Additional vi_layer()/vi_series() components for mixed charts.}
 
 \item{smooth, show_symbol}{Logical line presentation controls.}
 

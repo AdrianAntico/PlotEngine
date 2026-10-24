@@ -24,7 +24,8 @@ vi_create(
   palette = NULL,
   labels = NULL,
   config = vi_config(),
-  controls = NULL
+  controls = NULL,
+  layers = NULL
 )
 }
 \arguments{
@@ -72,6 +73,8 @@ or one string supplies a title. Source/currentness remain visible.}
 \item{config}{A reusable vi_config() profile.}
 
 \item{controls}{Optional owned vi_controls() renderer settings.}
+
+\item{layers}{Discoverable alias for components; cannot be combined with components.}
 }
 \value{
 A vi_visualization, compatible with vi_widget(), vi_layout(), annotations,

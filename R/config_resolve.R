@@ -82,6 +82,17 @@
   paste(out, collapse = ".")
 }
 
+# Vectorize descendant matching so zero-alias resolution runs once per path,
+# rather than once per retained winner. No chart/data or mutable-result cache.
+.vi_cfg_keys_match <- function(keys, path) {
+  if (!nzchar(path)) return(rep(FALSE, length(keys)))
+  hit <- keys == path | startsWith(keys, paste0(path, ".")) | startsWith(keys, paste0(path, "["))
+  alt <- .vi_cfg_zero_alias(path)
+  if (identical(alt, path)) return(hit)
+  hit | keys == alt | startsWith(keys, paste0(alt, ".")) |
+    (nchar(alt) > nchar(path) & startsWith(keys, paste0(alt, "[")))
+}
+
 .vi_cfg_key_matches <- function(key, path) {
   if (!nzchar(path)) return(FALSE)
   if (identical(key, path) || startsWith(key, paste0(path, ".")) || startsWith(key, paste0(path, "["))) {
@@ -108,7 +119,7 @@
   if (.vi_cfg_same_peer(exact, layer)) return(exact)
   keys <- ls(winners)
   if (!length(keys)) return(NULL)
-  hits <- keys[vapply(keys, .vi_cfg_key_matches, logical(1), path = path)]
+  hits <- keys[.vi_cfg_keys_match(keys, path)]
   if (!length(hits)) return(NULL)
   for (key in hits) {
     owner <- winners[[key]]
@@ -121,7 +132,7 @@
   if (!nzchar(path)) return(invisible(NULL))
   keys <- ls(winners)
   if (!length(keys)) return(invisible(NULL))
-  drop <- vapply(keys, .vi_cfg_key_matches, logical(1), path = path)
+  drop <- .vi_cfg_keys_match(keys, path)
   if (any(drop)) rm(list = keys[drop], envir = winners)
   invisible(NULL)
 }
@@ -497,7 +508,7 @@
 .vi_cfg_user_owns <- function(winners, path) {
   keys <- ls(winners)
   if (!length(keys)) return(FALSE)
-  hits <- vapply(keys, .vi_cfg_key_matches, logical(1), path = path)
+  hits <- .vi_cfg_keys_match(keys, path)
   if (!any(hits)) return(FALSE)
   any(vapply(keys[hits], function(key) identical(.vi_cfg_layer_family(winners[[key]]), "user"), logical(1)))
 }

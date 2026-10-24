@@ -216,3 +216,5 @@ comparison and integration patch remain under `inst/api-design-0.3.0`.
 ## Direct plots and trusted analytical inputs
 
 `vi_bar(data,"x","y")`, `vi_line()`, `vi_area()` and `vi_scatter()` accept supplied tables and variables directly, with discoverable named styling settings. Existing `vi_create()`/`vi_series()` composition and full native options remain available. [Trust boundary, column transport and examples](inst/TRUSTED_INPUT_0_3_0.md). This is an integrated development candidate, not an8+ qualification or final API selection. [Permanent live updates: issue13](https://github.com/AdrianAntico/VisualizationIntelligence/issues/13) stays on the roadmap.
+
+High-level API direction and working layers/live-instance examples: [hybrid API](inst/API_DIRECTION_0_3_0.md).
