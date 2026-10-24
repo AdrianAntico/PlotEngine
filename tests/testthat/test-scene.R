@@ -196,9 +196,15 @@ test_that("scene input refuses broken geometry and the contract names the scene"
   expect_error(vi_scene(broken), "atomic")
 
   root <- normalizePath(testthat::test_path("..", ".."), winslash = "/")
-  source_copy <- readLines(file.path(root, "CONTRACT.md"), warn = FALSE)
-  installed_source <- readLines(file.path(root, "inst", "CONTRACT.md"), warn = FALSE)
-  expect_identical(source_copy, installed_source)
+  # R CMD check runs installed tests without the repository-root files.
+  # Always inspect the installed contract below; compare source copies when
+  # executing in a source checkout, without weakening installed assertions.
+  if (file.exists(file.path(root, "CONTRACT.md")) &&
+      file.exists(file.path(root, "inst", "CONTRACT.md"))) {
+    source_copy <- readLines(file.path(root, "CONTRACT.md"), warn = FALSE)
+    installed_source <- readLines(file.path(root, "inst", "CONTRACT.md"), warn = FALSE)
+    expect_identical(source_copy, installed_source)
+  }
   contract <- paste(readLines(
     system.file("CONTRACT.md", package = "VisualizationIntelligence"),
     warn = FALSE
