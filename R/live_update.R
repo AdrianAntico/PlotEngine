@@ -219,11 +219,15 @@ vi_append <- function(proxy,data,series=0L,metadata=NULL) {
 }
 # Keep the original native axis domain when a survivor remains on a right axis.
 .vi_live_recompose <- function(template,layers,intervals=template$specification$composition$intervals) {
-  s<-template$specification
-  out<-.vi_create_chart(template$prepared,s$x,components=layers,intervals=intervals,x_type=s$x_type,compile=FALSE)
-  out$specification$retained_axis_count<-max(c(s$retained_axis_count-1L,s$y_axis,vapply(layers,`[[`,0L,"axis")))+1L
-  out$specification$configuration<-s$configuration
-  out$specification$controls<-s$controls
+  s<-template$specification;layers<-.vi_create_components(layers)
+  out<-template;out$prepared<-.vi_chart_snapshot(template$prepared)
+  out$specification$composition<-list(series=unname(layers),intervals=unname(intervals))
+  out$specification$y<-vapply(layers,`[[`,"","y")
+  out$specification$type<-vapply(layers,function(p)if(p$type=="area")"line" else p$type,"")
+  out$specification$y_axis<-vapply(layers,`[[`,0L,"axis")
+  out$specification$retained_axis_count<-max(c(s$retained_axis_count-1L,s$y_axis,out$specification$y_axis))+1L
+  notes<-lapply(s$notes,function(p){if(is.null(p$series)&&length(s$y)==1L)p$series<-s$y;p})
+  out$specification$notes<-Filter(function(p)p$series%in%out$specification$y,notes)
   out
 }
 #' Add a supplied variable as a live series

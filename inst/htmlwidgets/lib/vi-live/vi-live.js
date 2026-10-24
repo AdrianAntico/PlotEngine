@@ -156,6 +156,7 @@
         var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
         s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
         c.update='reset';
+        s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';
         complete=watch(t,s);mutating=true;t.widget.renderValue({option:option,controls:c});
         if(t.widget.getChart()!==t.chart)throw new Error('VI_UPDATE_IDENTITY: unexpected reinitialization');
         s.controls=c;s.initialized=true;known=!!x.metadata_known;
@@ -165,6 +166,7 @@
         checkEngine(t,s,ec);complete=watch(t,s);mutating=true;t.widget.renderValue({option:{},controls:ec});s.controls=ec;
       } else if(x.op==='patch') {
         object(x.option,'VI_UPDATE_OPTION');object(x.settings || {},'VI_UPDATE_SETTINGS');
+        if(x.metadata_known || ['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})){s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';}
         complete=watch(t,s);mutating=true;t.chart.setOption(x.option,x.settings || {});
         if(x.metadata_known){s.metadata=copy(x.metadata);s.metadata_status='current';}
         else if(['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})) {s.metadata=null;s.metadata_status='unknown';}
@@ -172,6 +174,7 @@
         // Unsupported append refuses before mutation, preserving the last good metadata.
         var m=t.chart.getModel().getSeriesByIndex(x.params && x.params.seriesIndex);
         if(!m || m.get('data')==null || ['scatter','lines'].indexOf(m.subType)<0)throw new Error('VI_APPEND_UNSUPPORTED: inline scatter/lines only');
+        s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';
         complete=watch(t,s);mutating=true;append(t,x.params);s.metadata=x.metadata_known ? copy(x.metadata) : null;s.metadata_status=x.metadata_known ? 'current' : 'unknown';
       } else if(x.op==='action') {
         object(x.action,'VI_ACTION');if(typeof x.action.type!=='string')throw new Error('VI_ACTION: type required');

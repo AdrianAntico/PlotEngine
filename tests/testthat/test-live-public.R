@@ -42,8 +42,9 @@ test_that("proxy queues exact wire and distinguishes applied browser acknowledge
  vi_update(p,metadata=list(source=list(id="meta-only")));expect_identical(packet(s)$x$metadata$source$id,"meta-only")
 })
 test_that("public series and frame updates preserve supplied scientific ownership", {
- s<-live_session();d<-data.table::data.table(x=1:2,a=c(2,4),b=c(.2,.4));p<-vi_proxy("plot",s,vi_bar(d,"x","a"))
+ s<-live_session();d<-data.table::data.table(x=1:2,a=c(2,4),b=c(.2,.4));p<-vi_proxy("plot",s,vi_reference(vi_bar(d,"x","a"),3))
  vi_add_series(p,"b",axis=1L);expect_length(packet(s)$x$widget$option$series,2)
+ expect_length(packet(s)$x$widget$option$series[[1]]$markLine$data,1)
  vi_remove_series(p,"a");expect_identical(packet(s)$x$widget$option$series[[1]]$name,"b")
  vi_remove_series(p,"b");expect_length(packet(s)$x$widget$option$series,0);expect_null(p$chart)
  expect_error(vi_update(p,data=d),"template")
