@@ -1,10 +1,10 @@
 {
-  "installed_source": "cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157",
+  "installed_source": "aebaed708f85bd8c23cf565278dd5dbe0e82c89b",
   "check": {
     "errors": 0,
     "warnings": 0,
     "inherited_LICENSE_notes": 1,
-    "expectations_passed": 1581,
+    "expectations_passed": 1583,
     "failures": 0,
     "skips": 0
   },
@@ -13,7 +13,7 @@
     "new_cases": 5,
     "all_pass": true,
     "engine": "ECharts 6.1.0 / Edge",
-    "source": "cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157"
+    "source": "aebaed708f85bd8c23cf565278dd5dbe0e82c89b"
   },
   "timing": {
     "baseline_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",
@@ -109,5 +109,7 @@
     "comprehensive live-update acceptance"
   ],
   "workstation_autoplots_modified": false,
-  "canonical_release_promoted": false
+  "canonical_release_promoted": false,
+  "previous_installed_source": "cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157",
+  "frame_layers_regression": "Both direct y and layers preserve one-based selection and exact entity identities"
 }
