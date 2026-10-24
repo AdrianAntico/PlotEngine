@@ -35,3 +35,11 @@ The reproduced singleton keyed-column defect is repaired by the smallest generat
 This is a practical engineering increment. Historical comparison scores and all previous failed trials remain intact; no new competitive evaluation campaign or8+ score is declared. Focused/installed tests, exact-source browser checks and a small staged build/wire benchmark are published with the implementation receipt. Human usability, production performance, broader grouped/composition convenience and independent owner acceptance remain explicit Product-Ready8+ gaps.
 
 [VI-UPDATE-1.0, issue13](https://github.com/AdrianAntico/VisualizationIntelligence/issues/13) remains a permanent scheduled requirement. These R specification/transport improvements are not a new live-browser Update API and do not qualify incremental updates. Plot Studio is unchanged and must not implement missing VI renderer capabilities.
+
+## Exact installed result
+
+Checked source `64c445c444e36ca223ddfa6c46a358f0b090faa4`: R CMD check0errors/0warnings,1382 passing expectations, one inherited LICENSE note. Eleven actual Edge cases pass, including real extra-field callback hover/click in both compatible rows and explicit columns, supplied endpoint/band geometry, singleton refusal/recovery, factor positions, exact doubles, time and empty inputs. Saved/readback data and metadata pass.
+
+At100000 rows, the focused single-sample public vi_create/vi_widget/createPayload pilot changed total R time22.63s to1.73s, wire serialization19.30s to0.17s and R widget object size47.23MB to1.23MB. This measures R staging/object size, not peak memory, browser latency or production performance. Constructor and widget compilation each still cost about0.78s. The measured265efba runtime is byte-identical to checked64c445c; the latter fixes only an error-condition test.
+
+[Machine-readable source-bound results and remaining8+ gaps](TRUSTED_INPUT_0_3_0_RESULTS.json). Historical evidence is not overwritten. Explicit analytical helper APIs retain their existing opt-in semantics; unsupported storage and specialized inline/native transport costs remain. Independent owner acceptance, human/production evidence, final API selection and Issue13 qualification remain outstanding.
