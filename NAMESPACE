@@ -124,3 +124,8 @@ export(vi_create)
 export(vi_configure)
 
 export(vi_configuration_report)
+
+export(vi_bar)
+export(vi_line)
+export(vi_area)
+export(vi_scatter)

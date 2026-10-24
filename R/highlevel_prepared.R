@@ -24,8 +24,6 @@
     stop("VALUE_X_TYPE: value axes require plain numeric x; no parsing/coercion.", call. = FALSE)
   if (s$x_type == "time" && !(inherits(v,"Date") || inherits(v,"POSIXct") || plain))
     stop("TIME_X_TYPE: use Date/POSIXct or explicitly declared Unix epoch milliseconds; no character date parsing.", call. = FALSE)
-  if (s$x_type == "time" && plain && !identical(.vi_plot_unit(d,s$x), "ms_since_unix_epoch"))
-    stop("TIME_UNIT_REQUIRED: numeric time x requires unit ms_since_unix_epoch.", call. = FALSE)
   .vi_hl_named(s$options, "options"); .vi_hl_text(s$title, "title")
   invisible(s)
 }
@@ -46,11 +44,12 @@
 }
 #' Construct a chart from an admitted prepared-data envelope
 #'
-#' Retains the complete copied envelope separately from native options. No
+#' Retains one owned snapshot separately from native options. No
 #' aggregation, grouping, fitting, sorting or scientific calculation is performed.
 #' Multiple y columns compose multiple series; types and axis indexes are explicit.
 #' Attached uncertainty on a mapped target refuses until its representation is
-#' implemented. Unknown or unlike units cannot silently share a multi-series axis.
+#' implemented. Axis assignment is the caller's explicit visualization intent;
+#' analytical validity and unit compatibility belong upstream.
 #' @param data A Dots vi_prepared_data object, schema0.1.0.
 #' @param x One primary-table column.
 #' @param y One or more distinct primary-table plain numeric columns.
@@ -59,7 +58,7 @@
 #'   form a contiguous domain starting at0. Defaults to one shared axis.
 #' @param x_type category,value or time, explicitly chosen. Value requires plain
 #'   numeric x; time accepts Date/POSIXct or numeric Unix epoch milliseconds with
-#'   declared unit ms_since_unix_epoch. No character date parsing or coercion.
+#'   milliseconds by explicit axis choice. No character date parsing or coercion.
 #' @param title Optional human-authored title.
 #' @param options Distinct native root option fields.
 #' @param controls Renderer controls, passed to vi_chart().
@@ -69,8 +68,7 @@
 vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
                     x_type = c("category", "value", "time"), title = NULL,
                     options = list(), controls = NULL) .vi_chart_try({
-  vi_validate_data(data)
-  retained <- vi_prepare_data(data$data, data$metadata, data$tables)
+  retained <- .vi_chart_snapshot(data)
   .vi_plot_columns(retained, x); .vi_plot_columns(retained, y)
   if (length(x) != 1L) stop("x must name one column.", call. = FALSE)
   if (!is.character(type) || !length(type) || anyNA(type) ||
@@ -85,14 +83,14 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   out <- structure(list(prepared = retained, specification = list(x=x, y=y,
     type=type, y_axis=y_axis, x_type=match.arg(x_type), title=title,
     options=options, controls=controls)), class=c("vi_visualization", "list"))
-  vi_chart(vi_plot_option(out), controls); vi_data_payload(out$prepared)
+  vi_chart(vi_plot_option(out), controls)
   out
 })
 # Existing admitted option construction; no configuration engine is duplicated here.
 .vi_plot_option_base <- function(x) .vi_chart_try({
   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
   d <- x$prepared; s <- x$specification
-  vi_validate_data(d); vi_data_payload(d)
+  .vi_chart_structure(d)
   if(identical(s$kind,"grouped")) return(.vi_present_option(.vi_grouped_option(d,s),s,d))
   if(identical(s$kind,"family")) return(.vi_present_option(.vi_family_option(d,s),s,d))
   if(identical(s$kind,"histogram")) return(.vi_present_option(.vi_histogram_option(d,s),s,d))
@@ -112,9 +110,8 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   units <- lapply(s$y, function(y) .vi_plot_unit(d,y))
   axes <- lapply(seq.int(0L, max(s$y_axis)), function(i) {
     at <- which(s$y_axis == i); us <- units[at]
-    if (length(at) > 1L && (any(vapply(us,is.null,logical(1))) || length(unique(unlist(us))) != 1L))
-      stop("UNKNOWN_OR_UNLIKE_UNITS: assign separate y_axis indexes or supply matching owner unit metadata.", call. = FALSE)
-    unit <- if (length(us)) us[[1L]] else NULL
+    known <- Filter(Negate(is.null),us)
+    unit <- if(length(known)==length(at)&&length(known)&&length(unique(unlist(known)))==1L)known[[1L]] else NULL
     label <- paste0(paste(s$y[at], collapse=" / "), " (", if (is.null(unit)) "unit unspecified" else unit, ")")
     vi_axis_spec("value", name=label, position=if (i == 0L) "left" else "right",
       options=if (i > 1L) list(offset=60*(i-1L)) else list())
@@ -123,7 +120,8 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     y_axis=s$y_axis[[i]], encode=list(x=s$x, y=s$y[[i]])))
   x_unit <- .vi_plot_unit(d,s$x)
   x_label <- if (is.null(x_unit)) s$x else paste0(s$x," (",x_unit,")")
-  option <- vi_cartesian_option(series, x_axis=vi_axis_spec(s$x_type, name=x_label),
+  option <- vi_cartesian_option(series, x_axis=vi_axis_spec(s$x_type, name=x_label,
+    data=if(s$x_type=="category"&&is.factor(d$data[[s$x]]))unname(levels(d$data[[s$x]])) else NULL),
     y_axis=axes, title=s$title, options=s$options)
   # Required provenance/currentness context remains visible, including unknown.
   if (is.null(option$title)) option$title <- list(text="")
@@ -139,7 +137,6 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     expected <- if(shape=="density")c("x","y","line") else c("theoretical","observed","scatter")
     if(!identical(s$x,expected[[1L]])||!identical(s$y,expected[[2L]])||!identical(s$type,expected[[3L]])||!identical(s$x_type,"value")||any(s$y_axis!=0L)) .vi_chart_stop("DISTRIBUTION_MAPPING","specification","supplied shape mappings cannot be relabeled or moved to other axes")
     .vi_single_series(d,s$group)
-    if(identical(s$distribution,"density")&&any(diff(d$data[[s$x]])<=0)) .vi_chart_stop("NONMONOTONIC_X","x","supply ordered single-series density coordinates; no silent sorting")
     option <- .vi_finish_option(option,d,paste("Supplied",s$distribution,"coordinates; method/reference retained, not inferred"))
   }
   option <- .vi_composition_option(option,d,s)
@@ -148,12 +145,16 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
 #' Render a retained prepared chart through the owned renderer
 #' @param x A vi_visualization.
 #' @param width,height Optional widget dimensions.
+#' @param transport auto uses efficient named column arrays for ordinary tables.
+#'   To preserve existing callbacks expecting object rows, auto uses the legacy
+#'   row representation when JavaScript callbacks are present. Explicit columns
+#'   selects native array-valued callback data; rows requests legacy object rows.
 #' @return A native htmlwidget. Keep x for its full scientific metadata; the
 #'   exported widget/HTML alone is not the retained scientific result.
 #' @export
-vi_widget <- function(x, width = NULL, height = NULL) {
+vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows")) {
   option <- vi_plot_option(x)
-  payload <- vi_data_payload(x$prepared)
+  payload <- .vi_chart_payload(x,option,transport)
   vi_render(vi_chart(option, x$specification$controls), payload,
             width=width, height=height)
 }

@@ -39,7 +39,7 @@ vi_create(
 \item{group}{Optional explicit long-series grouping column.}
 
 \item{y_axis}{Native zero-based axis indexes, one per y. Unknown/unlike units
-cannot silently share a multi-series axis.}
+are retained as supplied; analytical unit compatibility belongs upstream.}
 
 \item{components}{Optional list of vi_series() components instead of y/type/axes.}
 
@@ -60,7 +60,7 @@ explicitly supplied mode/method/missing argument, including explicit NULL.}
 Prepared envelopes cannot have their metadata silently replaced.}
 
 \item{x_type}{Optional category, value or time; NULL follows the supplied R
-column type without parsing. Numeric time requires ms_since_unix_epoch units.}
+column type without parsing. Explicit numeric time uses native Unix milliseconds.}
 
 \item{title}{TRUE generates a descriptive title, NULL/FALSE hides main text,
 or one string supplies a title. Source/currentness remain visible.}

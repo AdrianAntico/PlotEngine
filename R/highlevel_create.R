@@ -19,7 +19,7 @@ out<-lapply(components,function(p) {
 # This internal core is independent of the pending presentation-owner boundary.
 .vi_create_chart <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,
                              components=NULL,intervals=list(),data_settings=vi_data_settings(),
-                             metadata=list(),x_type=NULL) {
+                             metadata=list(),x_type=NULL,compile=TRUE) {
   .vi_parameter_text(x,"x",FALSE);.vi_parameter_text(group,"group")
   if(!is.null(components)) {
     if(!is.null(y)||!is.null(y_axis)||!identical(type,"bar")||!is.null(group))
@@ -44,13 +44,13 @@ out<-lapply(components,function(p) {
   if(!is.null(group)&&(length(y)!=1L||length(intervals)||!is.null(y_axis)))
     .vi_parameter_error("group","requires one measure with its common axis and no interval components",
       "Use vi_grouped() for explicit grouped stacks, or prepare wide components for mixed axes/intervals")
-  prepared<-vi_prepare_plot_data(data,x,y,series=group,metadata=metadata,settings=data_settings)
+  prepared<-.vi_chart_input(data,x,y,group,metadata,data_settings)
   if(is.null(x_type)) {
     v<-prepared$data[[x]]
     x_type<-if(inherits(v,c("Date","POSIXct")))"time" else if(is.character(v)||is.factor(v))"category" else "value"
   }
   .vi_parameter_choice(x_type,c("category","value","time"),"x_type")
-  if(!is.null(group))return(vi_grouped(prepared,x,y,group,type=type[[1L]],x_type=x_type,theme=NULL))
+  if(!is.null(group))return(.vi_extended_chart(prepared,list(kind="grouped",x=x,y=y,group=group,type=type[[1L]],x_type=x_type,stack=FALSE,series_options=list(),title=NULL,options=list(),controls=NULL),owned=TRUE,compile=compile))
   if(is.null(components)) {
     if(length(type)==1L)type<-rep(type,length(y))
     if(is.null(y_axis))y_axis<-rep(0L,length(y))
@@ -60,7 +60,7 @@ out<-lapply(components,function(p) {
     .vi_hl_index(y_axis,"y_axis")
     components<-lapply(seq_along(y),function(i)vi_series(y[[i]],type[[i]],axis=y_axis[[i]]))
   }
-  vi_compose(prepared,x,components,intervals=intervals,x_type=x_type,theme=NULL)
+  .vi_extended_chart(prepared,list(kind="cartesian",x=x,y=y,type=vapply(components,function(p)if(p$type=="area")"line" else p$type,""),y_axis=vapply(components,`[[`,0L,"axis"),x_type=x_type,title=NULL,options=list(),controls=NULL,composition=list(series=unname(components),intervals=unname(intervals))),owned=TRUE,compile=compile)
 }
 
 
@@ -76,7 +76,7 @@ out<-lapply(components,function(p) {
 #' @param type bar, line, area or scatter; one type or one per y column.
 #' @param group Optional explicit long-series grouping column.
 #' @param y_axis Native zero-based axis indexes, one per y. Unknown/unlike units
-#'   cannot silently share a multi-series axis.
+#'   are retained as supplied; analytical unit compatibility belongs upstream.
 #' @param components Optional list of vi_series() components instead of y/type/axes.
 #' @param intervals Optional list of vi_interval() supplied uncertainty components.
 #' @param mode retain or aggregate. Aggregation keys are the explicitly mapped
@@ -89,7 +89,7 @@ out<-lapply(components,function(p) {
 #' @param metadata Explicit source/units/roles metadata, admitted by the data owner.
 #'   Prepared envelopes cannot have their metadata silently replaced.
 #' @param x_type Optional category, value or time; NULL follows the supplied R
-#'   column type without parsing. Numeric time requires ms_since_unix_epoch units.
+#'   column type without parsing. Explicit numeric time uses native Unix milliseconds.
 #' @param title TRUE generates a descriptive title, NULL/FALSE hides main text,
 #'   or one string supplies a title. Source/currentness remain visible.
 #' @param theme,palette Common profile overrides; see vi_config().
@@ -119,7 +119,7 @@ vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components
         statistics=statistics,missing=missing)
     }
     config<-.vi_config_common(config,provided,title,theme,palette,labels)
-    chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type)
+    chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type,compile=FALSE)
     chart$specification$controls<-controls
     chart$specification$configuration<-config
     vi_chart(vi_plot_option(chart),controls)

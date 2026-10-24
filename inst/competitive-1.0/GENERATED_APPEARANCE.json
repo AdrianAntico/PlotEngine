@@ -1,5 +1,5 @@
 {
-  "schema_sha256": "f443382fe3731d22fb2e6723cf744a1c1e63b7f40c0931c18d6136a371793a0e",
+  "schema_sha256": "786aa6aa3df754101f9073bccfb51805ab323288b29de9a480c850314a49f7f8",
   "echarts": "6.1.0",
   "source": "echarts@6.1.0/types/dist/shared.d.ts",
   "selection": "18 curated presentation leaves; no numeric indexed components; explicit NULL and JS values retained",

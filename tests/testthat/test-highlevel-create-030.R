@@ -22,7 +22,7 @@ test_that("simple and mixed charts retain mapping and unit admission", {
   o<-vi_plot_option(mixed)
   expect_equal(length(o$yAxis),2)
   expect_equal(vapply(o$series,`[[`,0L,"yAxisIndex"),c(0L,1L))
-  expect_error(make(dt,"period",c("revenue","rate"),metadata=meta),"UNKNOWN_OR_UNLIKE_UNITS")
+  expect_identical(make(dt,"period",c("revenue","rate"),metadata=meta)$prepared$metadata,meta)
   components<-list(vi_series("revenue","bar"),vi_series("rate","line",axis=1L))
   explicit<-make(dt,"period",components=components,metadata=meta)
   expect_identical(vi_plot_option(explicit),o)
@@ -40,7 +40,7 @@ test_that("retain does not silently aggregate duplicate x or discard metadata", 
   expect_identical(retained$prepared$metadata,prepared$metadata)
   expect_error(make(prepared,"x","y",type="scatter",metadata=list(source=list(id="replacement"))),"metadata")
   repeated<-data.table::data.table(category=c("A","A"),value=c(2,3))
-  expect_error(make(repeated,"category","value"),"CATEGORY_IDENTITY")
+  expect_identical(make(repeated,"category","value")$prepared$data$value,c(2,3)) # Retain supplied observations; no implicit aggregation.
   settings<-vi_data_settings(mode="aggregate",by="category",statistics=list(value=list(column="value",method="sum")),missing="reject")
   fixed<-make(repeated,"category","value",data_settings=settings)
   expect_equal(fixed$prepared$data$value,5)

@@ -86,7 +86,7 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     return(vi_configure(chart,config=vi_config(title=current$title,theme=theme,
       zoom=current$zoom,native_series=series,native=options)))
   }
-  out <- chart;out$prepared <- vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
+  out <- chart;out$prepared <- .vi_chart_snapshot(chart$prepared)
   out$specification$presentation <- list(theme=theme,series=series,options=options)
   vi_plot_option(out);out
 })
@@ -118,4 +118,9 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     a
   })
   .vi_object_merge(option,p$options)
+}
+.vi_chart_initial_theme <- function(chart,theme) {
+  if(!is.null(theme)){.vi_theme_check(theme);chart$specification$presentation<-list(theme=theme,series=list(),options=list())}
+  vi_chart(vi_plot_option(chart),chart$specification$controls)
+  chart
 }

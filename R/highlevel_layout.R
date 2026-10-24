@@ -16,7 +16,7 @@
 vi_layout <- function(plots,ncol=2L,height=420) .vi_chart_try({
   if(!is.list(plots)||!length(plots)||!all(vapply(plots,inherits,logical(1),"vi_visualization")))
     .vi_chart_stop("INVALID_LAYOUT","plots","supply a nonempty list of retained visualizations")
-  retained <- lapply(plots,function(p){vi_plot_option(p);p$prepared <- vi_prepare_data(p$prepared$data,p$prepared$metadata,p$prepared$tables);p})
+  retained <- lapply(plots,function(p){vi_plot_option(p);p$prepared <- .vi_chart_snapshot(p$prepared);p})
   out <- structure(list(plots=retained,ncol=ncol,height=height),class=c("vi_chart_layout","list"))
   .vi_layout_validate(out);out
 })

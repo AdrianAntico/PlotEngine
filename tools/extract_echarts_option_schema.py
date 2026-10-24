@@ -804,7 +804,7 @@ def _alt_keyed(nodes, rhs):
     return {
         "name": "keyedColumns",
         "container": "dictionary",
-        "value": {"container": "array", "kinds": kinds, "scalar_atomic": True},
+        "value": {"container": "array", "kinds": kinds, "scalar_atomic": False},
     }
 
 

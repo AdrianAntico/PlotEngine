@@ -36,7 +36,7 @@ vi_compose(
 \item{controls}{Owned renderer controls.}
 }
 \value{
-A retained, freshly revalidated vi_visualization.
+A retained, structurally checked vi_visualization.
 }
 \description{
 Compose named mixed series, multiple axes and supplied intervals

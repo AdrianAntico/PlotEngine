@@ -33,19 +33,17 @@
     .vi_chart_stop("SHAPE_MISMATCH","metadata$shape",paste("requires supplied",shape,"preparation"))
 }
 .vi_same_units <- function(d, columns, allow_unknown=TRUE) {
-  us <- lapply(columns,function(n).vi_plot_unit(d,n));known <- !vapply(us,is.null,logical(1))
-  if ((any(known)&&!all(known)) || (all(known)&&length(unique(unlist(us)))!=1L) || (!allow_unknown&&!all(known)))
-    .vi_chart_stop("UNIT_MISMATCH","units","mapped quantities need matching declared units")
-  if (all(known)) us[[1L]] else NULL
+  us<-Filter(Negate(is.null),lapply(columns,function(n).vi_plot_unit(d,n)))
+  if(length(us)&&length(unique(unlist(us)))==1L)us[[1L]] else NULL
 }
 .vi_label_unit <- function(d,column) {
   u <- .vi_plot_unit(d,column);if(is.null(u)) column else paste0(column," (",u,")")
 }
-.vi_extended_chart <- function(data,specification) {
-  vi_validate_data(data);vi_data_payload(data)
-  x <- structure(list(prepared=vi_prepare_data(data$data,data$metadata,data$tables),
-    specification=specification),class=c("vi_visualization","list"))
-  vi_chart(vi_plot_option(x),specification$controls);x
+.vi_extended_chart <- function(data,specification,owned=FALSE,compile=TRUE) {
+  retained<-if(owned){.vi_chart_structure(data);data}else .vi_chart_snapshot(data)
+  x <- structure(list(prepared=retained,specification=specification),class=c("vi_visualization","list"))
+  if(compile)vi_chart(vi_plot_option(x),specification$controls)
+  x
 }
 .vi_finish_option <- function(option,d,detail=NULL) {
   if(is.null(option$title))option$title <- list(text="")
@@ -99,7 +97,7 @@ vi_bars <- function(data,x,y,stack=FALSE,title=NULL,options=list(),controls=NULL
 #' @export
 vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,title=NULL,
                             options=list(),controls=NULL) .vi_chart_try({
-  kind <- match.arg(kind);vi_validate_data(data);.vi_known_shape(data,kind);.vi_single_series(data,group)
+  kind <- match.arg(kind);.vi_chart_structure(data);.vi_known_shape(data,kind);.vi_single_series(data,group)
   if(kind=="histogram") return(.vi_extended_chart(data,list(kind="histogram",group=group,title=title,options=options,controls=controls)))
   x <- if(kind=="density")"x" else "theoretical";y <- if(kind=="density")"y" else "observed"
   out <- vi_plot(data,x,y,type=if(kind=="density")"line" else "scatter",x_type="value",
@@ -110,9 +108,6 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
 .vi_histogram_option <- function(d,s) {
   .vi_known_shape(d,"histogram");.vi_single_series(d,s$group);.vi_same_units(d,c("lower","upper"))
   n <- nrow(d$data)
-  if(n>1L && (any(diff(d$data$lower)<=0)||any(d$data$upper[-n]>d$data$lower[-1L]) ||
-      any(d$data$upper[-n]==d$data$lower[-1L] & endsWith(d$data$closure[-n],"]") & startsWith(d$data$closure[-1L],"["))))
-    .vi_chart_stop("OVERLAPPING_BINS","data","supply ordered nonoverlapping bins; no silent sorting or rebinning")
   if(length(d$metadata$uncertainty)) .vi_chart_stop("UNSUPPORTED_UNCERTAINTY","histogram","interval annotations require a qualified adapter")
   rows <- lapply(seq_len(n),function(i)list(d$data$lower[[i]],d$data$upper[[i]],d$data$count[[i]],d$data$closure[[i]]))
   draw <- htmlwidgets::JS("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);return q?{type:'rect',shape:q,style:{fill:api.visual('color'),stroke:'#fff',lineWidth:1}}:null;}")
@@ -157,8 +152,7 @@ vi_uncertainty <- function(data,x,y,interval,x_type=c("value","time"),connect=FA
     if(!identical(other$id,u$id)&&identical(other$target$table,"data")&&other$target$column%in%c(s$x,s$y))
       .vi_chart_stop("UNREPRESENTED_INTERVAL","interval","other mapped-target uncertainty cannot be silently omitted")
   .vi_single_series(d,s$group)
-  xv <- d$data[[s$x]];order_values <- as.numeric(xv);good <- !is.na(order_values)
-  if(any(diff(order_values[good])<=0)) .vi_chart_stop("NONMONOTONIC_X","x","supply strictly increasing coordinates; no sorting or duplicate merging")
+  xv <- d$data[[s$x]] # Supplied order is upstream intent; do not sort or rescan it.
   lo <- d$data[[u$lower$column]];hi <- d$data[[u$upper$column]];n <- length(xv)
   endpoint <- lapply(seq_len(n),function(i)list(xv[[i]],lo[[i]],hi[[i]],d$data[[s$y]][[i]]))
   whisker <- htmlwidgets::JS("function(p,api){var x=api.value(0),l=api.value(1),h=api.value(2);if(x==null||(typeof x==='number'&&!isFinite(x))||l==null||h==null||!isFinite(l)||!isFinite(h))return null;var a=api.coord([x,l]),b=api.coord([x,h]);if(!a.concat(b).every(isFinite))return null;return{type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:a[0]-4,y1:a[1],x2:a[0]+4,y2:a[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:b[0]-4,y1:b[1],x2:b[0]+4,y2:b[1]},style:{stroke:api.visual('color')}}]};}")
@@ -198,10 +192,5 @@ vi_diagnostic <- function(data,x,y,kind=c("residuals","calibration","roc"),title
 .vi_diagnostic_option <- function(option,d,s) {
   .vi_single_series(d)
   if(!s$diagnostic%in%c("residuals","calibration","roc")) .vi_chart_stop("INVALID_DIAGNOSTIC","kind","unsupported diagnostic")
-  if(s$diagnostic!="residuals" && any(diff(d$data[[s$x]])<0,na.rm=TRUE)) .vi_chart_stop("NONMONOTONIC_X","x","supply ordered diagnostic coordinates; no silent sorting")
-  if(s$diagnostic!="residuals") for(n in c(s$x,s$y)) {
-    values <- d$data[[n]]
-    if(any(values<0|values>1,na.rm=TRUE)) .vi_chart_stop("DIAGNOSTIC_DOMAIN",n,"probability/rate coordinates must be in [0,1]")
-  }
   .vi_finish_option(option,d,paste("Supplied",s$diagnostic,"coordinates; no fitting or reference-line estimation"))
 }

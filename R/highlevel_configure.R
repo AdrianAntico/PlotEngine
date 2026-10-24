@@ -228,7 +228,7 @@ vi_configure <- function(chart,config=NULL,title=TRUE,theme=NULL,palette=NULL,la
     }
   }
   config<-.vi_config_common(config,provided,title,theme,palette,labels)
-  out<-chart;out$prepared<-vi_prepare_data(chart$prepared$data,chart$prepared$metadata,chart$prepared$tables)
+  out<-chart;out$prepared<-.vi_chart_snapshot(chart$prepared)
   out$specification$configuration<-config;out$specification$presentation<-NULL
   vi_plot_option(out);out
   })

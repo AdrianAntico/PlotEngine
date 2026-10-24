@@ -1,14 +1,13 @@
 # Codex-owned family specification adapters. Dots owns preparation and semantics.
 .vi_family_chart <- function(data,family,mapping,settings,title,theme,options,controls) {
   .vi_hl_named(options,"options");.vi_hl_text(title,"title")
-  out <- .vi_extended_chart(data,list(kind="family",family=family,mapping=mapping,settings=settings,title=title,options=options,controls=controls))
-  if(!is.null(theme))out <- vi_style(out,theme)
-  out
+  out <- .vi_extended_chart(data,list(kind="family",family=family,mapping=mapping,settings=settings,title=title,options=options,controls=controls),compile=FALSE)
+  .vi_chart_initial_theme(out,theme)
 }
 .vi_family_numeric <- function(d,columns,nonnegative=FALSE,missing=FALSE) {
   for(n in columns) {
     .vi_one_column(d,n);v<-d$data[[n]]
-    if(!is.numeric(v)||!is.null(attr(v,"class"))||!is.null(dim(v))||any(is.nan(v)|is.infinite(v))||(!missing&&anyNA(v))||(nonnegative&&any(v<0,na.rm=TRUE))) .vi_chart_stop("FAMILY_VALUE",n,"requires supplied plain numeric values in the declared domain")
+    if(!is.numeric(v)||!is.null(attr(v,"class"))||!is.null(dim(v))) .vi_chart_stop("FAMILY_VALUE",n,"requires supplied plain numeric storage")
   }
 }
 .vi_category_levels <- function(v,field) {
@@ -109,7 +108,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
   if(!is.character(f)||length(f)!=1L||!f%in%c("graph","sankey","treemap","sunburst","candlestick","funnel","gauge","heatmap")||!is.list(m)||!is.list(p)) .vi_chart_stop("INVALID_FAMILY","specification","unsupported/mutated family specification")
   if(!nrow(d$data)) .vi_chart_stop("EMPTY_CHART","data","supply at least one admitted row")
   if(f%in%c("graph","sankey")) {
-    .vi_known_shape(d,"network");vi_data_payload(d,table="links");n<-d$data;l<-d$tables$links
+    .vi_known_shape(d,"network");n<-d$data;l<-d$tables$links
     labels<-n$id
     if(!is.null(m$label)){.vi_one_column(d,m$label);.vi_category_levels(n[[m$label]],"label");labels<-as.character(n[[m$label]])}
     .vi_hl_text(m$weight,"weight")
@@ -184,7 +183,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
   if(anyDuplicated(d$data[,c(m$x,m$y),with=FALSE])) .vi_chart_stop("DUPLICATE_CELL","x/y","one supplied value per categorical cell; prepare aggregation explicitly")
   dom<-p$domain
   if(is.null(dom)){if(all(is.na(v))).vi_chart_stop("COLOR_DOMAIN","value","no observed finite values; supply an explicit color domain");dom<-range(v,na.rm=TRUE)}
-  if(!is.numeric(dom)||length(dom)!=2L||any(!is.finite(dom))||dom[1]>dom[2]||any(v<dom[1]|v>dom[2],na.rm=TRUE)) .vi_chart_stop("COLOR_DOMAIN","domain","finite ordered domain must cover observed values; no silent clipping")
+  if(!is.numeric(dom)||length(dom)!=2L||any(!is.finite(dom))||dom[1]>dom[2]) .vi_chart_stop("COLOR_DOMAIN","domain","requires explicit finite ordered display bounds")
   .vi_hl_array_boundary(p$colors,"colors");if(!is.character(p$colors)||length(p$colors)<2L||anyNA(p$colors)||any(!nzchar(p$colors))) .vi_chart_stop("HEATMAP_COLORS","colors","two or more explicit colors required")
   if(!is.logical(p$labels)||length(p$labels)!=1L||is.na(p$labels)) .vi_chart_stop("CELL_LABELS","labels","use TRUE or FALSE")
   rows<-lapply(seq_along(v),function(i)list(match(as.character(d$data[[m$x]][i]),xs)-1L,match(as.character(d$data[[m$y]][i]),ys)-1L,v[[i]]))

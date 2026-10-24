@@ -529,10 +529,11 @@ test_that("dimension names and dataset sources keep their declared shapes", {
   expect_identical(columns$option$dataset$source$score, c(89.3, 92.1))
   singleton <- vi_resolve_config(
     defaults = FALSE,
-    user = list(dataset = list(source = list(product = "Matcha", score = 89.3)))
+    user = list(dataset = list(source = list(product = list("Matcha"), score = list(89.3))))
   )
-  expect_identical(singleton$option$dataset$source$product, "Matcha")
-  expect_identical(singleton$option$dataset$source$score, 89.3)
+  expect_identical(singleton$option$dataset$source$product, list("Matcha"))
+  expect_identical(singleton$option$dataset$source$score, list(89.3))
+  expect_error(vi_resolve_config(defaults=FALSE,user=list(dataset=list(source=list(product="Matcha",score=89.3)))),"dataset.source")
 
   typed <- vi_resolve_config(defaults = FALSE, user = list(dataset = list(source = c(1, 2, NA_real_))))
   expect_identical(typed$option$dataset$source, c(1, 2, NA_real_))

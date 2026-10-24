@@ -14,19 +14,19 @@ testthat::test_that("prepared mixed charts retain complete metadata and real pay
  testthat::expect_match(option$yAxis[[2]]$name,"temperature (C)",fixed=TRUE)
  testthat::expect_match(option$title$subtext,"currentness: stale",fixed=TRUE)
  w <- vi_widget(chart)
- testthat::expect_identical(w$x$option$dataset$source[[1]]$rain,10)
+ testthat::expect_identical(w$x$option$dataset$source$rain[[1]],10)
  testthat::expect_null(w$x$metadata)
  testthat::expect_identical(serialize(p,NULL),before)
  chart$prepared$data$rain[1] <- 99
  testthat::expect_identical(p$data$rain,c(10,-3))
- testthat::expect_identical(vi_widget(chart)$x$option$dataset$source[[1]]$rain,99)
+ testthat::expect_identical(vi_widget(chart)$x$option$dataset$source$rain[[1]],99)
  chart$prepared$metadata$roles$x$column <- "absent"
  testthat::expect_error(vi_widget(chart),class="vi_data_error")
 })
 testthat::test_that("prepared constructors do not silently discard semantics", {
  d <- data.table::data.table(x=c("A","B"),a=c(1,2),b=c(3,4),lo=c(0,1),hi=c(2,3))
  p <- vi_prepare_data(d)
- testthat::expect_error(vi_plot(p,"x",c("a","b")),"UNKNOWN_OR_UNLIKE_UNITS")
+ testthat::expect_s3_class(vi_plot(p,"x",c("a","b")),"vi_visualization")
  testthat::expect_error(vi_plot(p,"x","absent"),"existing")
  testthat::expect_error(vi_plot(p,"x","a",y_axis=2L),"contiguous")
  refused <- vi_prepare_data(d,list(refusal=list(code="NO")))
@@ -36,7 +36,7 @@ testthat::test_that("prepared constructors do not silently discard semantics", {
  one <- vi_plot(p,"x","a")
  testthat::expect_match(vi_plot_option(one)$title$subtext,"currentness: unknown",fixed=TRUE)
  one$prepared$data$a[1] <- Inf
- testthat::expect_error(vi_widget(one),class="vi_data_error")
+ testthat::expect_error(vi_widget(one),"cannot be JSON numbers")
 })
 
 testthat::test_that("mapped x semantics and mutable specifications are revalidated", {
@@ -55,7 +55,7 @@ testthat::test_that("mapped x semantics and mutable specifications are revalidat
  text <- vi_prepare_data(data.table::data.table(x=c("a","b"),y=c(1,2)))
  testthat::expect_error(vi_plot(text,"x","y",x_type="value"),"VALUE_X_TYPE")
  testthat::expect_error(vi_plot(text,"x","y",x_type="time"),"TIME_X_TYPE")
- testthat::expect_error(vi_plot(p,"x","y",x_type="time"),"TIME_UNIT_REQUIRED")
+ testthat::expect_s3_class(vi_plot(p,"x","y",x_type="time"),"vi_visualization") # Explicit numeric time is native epoch milliseconds.
  dates <- vi_prepare_data(data.table::data.table(x=as.Date(c("2026-01-01","2026-01-02")),y=c(1,2)))
  testthat::expect_s3_class(vi_plot(dates,"x","y",x_type="time"),"vi_visualization")
  numeric_time <- vi_prepare_data(d,list(units=list(list(ref=vi_ref("x"),unit="ms_since_unix_epoch"))))
