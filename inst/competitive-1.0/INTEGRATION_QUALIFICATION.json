@@ -1,0 +1,579 @@
+{
+  "schema": "visualizationintelligence.integration-qualification",
+  "version": "1.0.0",
+  "source_sha": "284bee4e09c8ee578f9cc85e2b4639e8864a4dcc",
+  "disposition": "PARTIAL",
+  "canonical_promotion": false,
+  "full_check": {
+    "errors": 0,
+    "warnings": 0,
+    "notes": 1,
+    "note": "inherited LICENSE not mentioned in DESCRIPTION",
+    "expectations_passed": 1316,
+    "failures": 0,
+    "warnings_in_tests": 0,
+    "skips": 0,
+    "evidence": "check-284bee4"
+  },
+  "candidate_controls": {
+    "all_three_same_ordinary_payload": true,
+    "invalid_smooth_refuses": true,
+    "invalid_nested_opacity_refuses": true,
+    "duplicate_measure_refuses": true,
+    "overlay_unknown_units_refuses": true,
+    "overlay_axis_conflict_refuses": true,
+    "overlay_controls_refuse": true,
+    "overlay_keeps_explicit_hidden_legend": true,
+    "overlay_preserves_independent_rows": true,
+    "generated_real_formals": true,
+    "generated_explicit_null_retained": true,
+    "generated_owner_validation_and_callback": true,
+    "generated_bad_scalar_refuses": true,
+    "generated_clear_delegated": true,
+    "generated_native_precedence": true,
+    "invalid_layer_smooth_refuses": true,
+    "invalid_layer_width_refuses": true,
+    "mutated_layer_fields_refuse": true,
+    "mutated_layer_scalar_refuses": true,
+    "reusable_layer_not_mutated": true,
+    "bar_formals_omit_unrepresented_line_settings": true,
+    "area_formals_expose_area_settings": true
+  },
+  "saved_readback_and_metadata": {
+    "numeric_readback": true,
+    "time_readback": true,
+    "independent_readback": true,
+    "precision_readback": true,
+    "intervals_readback": true,
+    "complete_dataset_exact": true,
+    "bad_known_field_refuses": true,
+    "recovery_after_refusal": true,
+    "source_metadata": true,
+    "partition_rows": true
+  },
+  "fresh_browser": {
+    "ordinary_time_independent_precision": [
+      {
+        "name": "numeric",
+        "pass": true,
+        "checks": {
+          "paint": true,
+          "fullBars": true,
+          "values": true
+        },
+        "details": [
+          {
+            "type": "bar",
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": [
+              2,
+              4,
+              6
+            ],
+            "raw": [
+              {
+                "x": 1,
+                "a": 2
+              },
+              {
+                "x": 2,
+                "a": 4
+              },
+              {
+                "x": 3,
+                "a": 6
+              }
+            ],
+            "rects": [
+              {
+                "x": 375.2176920572917,
+                "y": 618,
+                "width": 163.94612630208334,
+                "height": -169.33333333333337
+              },
+              {
+                "x": 612.8207736545139,
+                "y": 618,
+                "width": 163.94612630208334,
+                "height": -338.6666666666667
+              },
+              {
+                "x": 850.4238552517362,
+                "y": 618,
+                "width": 163.94612630208334,
+                "height": -508
+              }
+            ],
+            "grid": {
+              "x": 100.7861328125,
+              "y": 110,
+              "width": 1069.2138671875,
+              "height": 508,
+              "margin": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "engine": "6.1.0",
+        "errors": []
+      },
+      {
+        "name": "time",
+        "pass": true,
+        "checks": {
+          "paint": true,
+          "fullBars": true,
+          "values": true
+        },
+        "details": [
+          {
+            "type": "bar",
+            "x": [
+              1790812800000,
+              1790812860000,
+              1790812920000
+            ],
+            "y": [
+              2,
+              4,
+              6
+            ],
+            "raw": [
+              {
+                "x": "2026-10-01T00:00:00.000000Z",
+                "a": 2
+              },
+              {
+                "x": "2026-10-01T00:01:00.000000Z",
+                "a": 4
+              },
+              {
+                "x": "2026-10-01T00:02:00.000000Z",
+                "a": 6
+              }
+            ],
+            "rects": [
+              {
+                "x": 256.9476318359375,
+                "y": 618,
+                "width": 194.146728515625,
+                "height": -169.33333333333337
+              },
+              {
+                "x": 538.3197021484375,
+                "y": 618,
+                "width": 194.146728515625,
+                "height": -338.6666666666667
+              },
+              {
+                "x": 819.6917724609375,
+                "y": 618,
+                "width": 194.146728515625,
+                "height": -508
+              }
+            ],
+            "grid": {
+              "x": 100.7861328125,
+              "y": 110,
+              "width": 1069.2138671875,
+              "height": 508,
+              "margin": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "engine": "6.1.0",
+        "errors": []
+      },
+      {
+        "name": "independent",
+        "pass": true,
+        "checks": {
+          "paint": true,
+          "rows": true
+        },
+        "details": [
+          {
+            "type": "line",
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": [
+              2,
+              4,
+              6
+            ],
+            "raw": [
+              {
+                "x": 1,
+                "a": 2
+              },
+              {
+                "x": 2,
+                "a": 4
+              },
+              {
+                "x": 3,
+                "a": 6
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": [
+              1,
+              3,
+              5
+            ],
+            "y": [
+              10,
+              20,
+              30
+            ],
+            "raw": [
+              {
+                "x": 1,
+                "a": 10
+              },
+              {
+                "x": 3,
+                "a": 20
+              },
+              {
+                "x": 5,
+                "a": 30
+              }
+            ]
+          }
+        ],
+        "engine": "6.1.0",
+        "errors": []
+      },
+      {
+        "name": "precision",
+        "pass": true,
+        "checks": {
+          "paint": true,
+          "binary64": true
+        },
+        "details": [
+          {
+            "type": "line",
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": [
+              1.0000000000000002,
+              0.30000000000000004,
+              -0.9999999999999999
+            ],
+            "raw": [
+              {
+                "x": 1,
+                "a": 1.0000000000000002
+              },
+              {
+                "x": 2,
+                "a": 0.30000000000000004
+              },
+              {
+                "x": 3,
+                "a": -0.9999999999999999
+              }
+            ]
+          }
+        ],
+        "engine": "6.1.0",
+        "errors": []
+      }
+    ],
+    "supplied_interval_panels": {
+      "panels": [
+        {
+          "band": [
+            1,
+            2,
+            1,
+            3,
+            2,
+            4,
+            10,
+            11
+          ],
+          "records": true,
+          "geometry": true,
+          "filled": 1,
+          "segments": [
+            {
+              "x1": 310.173828125,
+              "y1": 304.5833333333333,
+              "x2": 310.173828125,
+              "y2": 273.75,
+              "percent": 1
+            },
+            {
+              "x1": 306.173828125,
+              "y1": 304.5833333333333,
+              "x2": 314.173828125,
+              "y2": 304.5833333333333,
+              "percent": 1
+            },
+            {
+              "x1": 306.173828125,
+              "y1": 273.75,
+              "x2": 314.173828125,
+              "y2": 273.75,
+              "percent": 1
+            },
+            {
+              "x1": 514,
+              "y1": 289.1666666666667,
+              "x2": 514,
+              "y2": 258.3333333333333,
+              "percent": 1
+            },
+            {
+              "x1": 510,
+              "y1": 289.1666666666667,
+              "x2": 518,
+              "y2": 289.1666666666667,
+              "percent": 1
+            },
+            {
+              "x1": 510,
+              "y1": 258.3333333333333,
+              "x2": 518,
+              "y2": 258.3333333333333,
+              "percent": 1
+            }
+          ],
+          "engine": "6.1.0"
+        },
+        {
+          "band": [
+            1,
+            2,
+            4,
+            8,
+            5,
+            9,
+            20,
+            21
+          ],
+          "records": true,
+          "geometry": true,
+          "filled": 1,
+          "segments": [
+            {
+              "x1": 310.173828125,
+              "y1": 290.4,
+              "x2": 310.173828125,
+              "y2": 260.8,
+              "percent": 1
+            },
+            {
+              "x1": 306.173828125,
+              "y1": 290.4,
+              "x2": 314.173828125,
+              "y2": 290.4,
+              "percent": 1
+            },
+            {
+              "x1": 306.173828125,
+              "y1": 260.8,
+              "x2": 314.173828125,
+              "y2": 260.8,
+              "percent": 1
+            },
+            {
+              "x1": 514,
+              "y1": 283,
+              "x2": 514,
+              "y2": 253.39999999999998,
+              "percent": 1
+            },
+            {
+              "x1": 510,
+              "y1": 283,
+              "x2": 518,
+              "y2": 283,
+              "percent": 1
+            },
+            {
+              "x1": 510,
+              "y1": 253.39999999999998,
+              "x2": 518,
+              "y2": 253.39999999999998,
+              "percent": 1
+            }
+          ],
+          "engine": "6.1.0"
+        }
+      ],
+      "pass": true,
+      "errors": []
+    },
+    "extensions": [
+      {
+        "name": "identity",
+        "pass": true,
+        "registration": {
+          "version": "1.0.0",
+          "transform": "viTrial:identity"
+        },
+        "values": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "datasetCount": 2,
+        "engine": "6.1.0",
+        "errors": []
+      },
+      {
+        "name": "custom",
+        "pass": true,
+        "values": [
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            6
+          ],
+          [
+            3,
+            3,
+            9
+          ]
+        ],
+        "segments": [
+          {
+            "x1": 448.8984375,
+            "y1": 588.8,
+            "x2": 448.8984375,
+            "y2": 470.4,
+            "percent": 1
+          },
+          {
+            "x1": 852.44921875,
+            "y1": 529.6,
+            "x2": 852.44921875,
+            "y2": 292.79999999999995,
+            "percent": 1
+          },
+          {
+            "x1": 1256,
+            "y1": 470.4,
+            "x2": 1256,
+            "y2": 115.19999999999993,
+            "percent": 1
+          }
+        ],
+        "engine": "6.1.0",
+        "errors": []
+      }
+    ]
+  },
+  "known_blocker": {
+    "description": "Resolver accepts scalar singleton keyed columns; native JSON scalars fail ECharts. Explicit array columns recover. Original row-oriented dataset refusal is repaired.",
+    "witness": [
+      {
+        "name": "scalar",
+        "engine": "6.1.0",
+        "option": [
+          {
+            "source": {
+              "product": "Matcha",
+              "score": 89.3
+            },
+            "seriesLayoutBy": "column"
+          }
+        ],
+        "errors": [
+          "TypeError: Bind must be called on a function"
+        ]
+      },
+      {
+        "name": "array",
+        "engine": "6.1.0",
+        "count": 1,
+        "values": [
+          [
+            "Matcha",
+            89.3
+          ]
+        ],
+        "option": [
+          {
+            "source": {
+              "product": [
+                "Matcha"
+              ],
+              "score": [
+                89.3
+              ]
+            },
+            "seriesLayoutBy": "column"
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "owner_pr": "https://github.com/AdrianAntico/VisualizationIntelligence/pull/12"
+  },
+  "owner_blobs_unchanged": {
+    "7a9d35b6dfe0f9c2426479ee5c81c582d823df42": {
+      "R/data_semantics.R": true,
+      "R/data_shapes.R": true,
+      "R/data_transformations.R": true,
+      "tests/testthat/test-data-memory.R": true
+    },
+    "a5dfc1b552cd0550983d9ebe75fd6f3bb3948156": {
+      "R/config_schema.R": true,
+      "inst/CONFIGURATION_0_3_0.md": true,
+      "inst/schema/echarts-option-6.1.0.json": true,
+      "tests/testthat/test-config-schema-repair.R": true,
+      "tools/COMPETITIVE_RESEARCH_1_0.md": true,
+      "tools/extract_echarts_option_schema.py": true
+    },
+    "12dbe18d7300795352e7a56472ef1e2618eb8d15": {
+      "NAMESPACE": true,
+      "R/data_intervals.R": true,
+      "man/vi_partition_series.Rd": true,
+      "man/vi_prepare_interval.Rd": true,
+      "tests/testthat/test-data-intervals.R": true
+    }
+  },
+  "benchmark_scope": "91 selected tasks used exact317515b backend with separately frozen trial sources; not automatically recredited to new source",
+  "independent_review": "No further Codex overlay/Dots helper blocker; keyed-column issue reproduced. Read-only source review, not release approval.",
+  "observer_corrections": "Preserved first getRect observer error and initial single-chart interval observer failure; corrected grid-master and multi-widget observers pass. These were observer defects, not package failures."
+}
