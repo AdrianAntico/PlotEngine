@@ -14,12 +14,13 @@ results<-list()
 for(name in c("identity","custom")) {
  option<-get(name);before<-serialize(option,NULL)
  resolved<-tryCatch(vi_resolve_config(user=option),error=function(e)e)
- # This owner-native renderer diagnostic is deliberately separate from schema acceptance.
- widget<-vi_render(vi_chart(option));if(name=="identity")widget$dependencies<-c(widget$dependencies,list(dep))
+ # Current integration requires full resolver acceptance; historical raw diagnostics remain in evidence.
+ if(inherits(resolved,"error"))stop(conditionMessage(resolved))
+ widget<-vi_render(vi_chart(resolved$option));if(name=="identity")widget$dependencies<-c(widget$dependencies,list(dep))
  saveRDS(widget,file.path(out,"gallery",paste0("extension-",name,".rds")))
  reopened<-readRDS(file.path(out,"gallery",paste0("extension-",name,".rds")))
  stopifnot(identical(before,serialize(option,NULL)),identical(widget$x,reopened$x))
  htmlwidgets::saveWidget(reopened,file.path(out,"gallery",paste0("extension-",name,".html")),selfcontained=FALSE)
- results[[name]]<-list(resolver_accepted=!inherits(resolved,"error"),resolver_error=if(inherits(resolved,"error"))conditionMessage(resolved) else NULL,readback=TRUE,scope="raw owner renderer diagnostic; not a complete high-level/native resolver waiver")
+ results[[name]]<-list(resolver_accepted=!inherits(resolved,"error"),resolver_error=if(inherits(resolved,"error"))conditionMessage(resolved) else NULL,readback=TRUE,scope="complete native resolver then owner renderer; static extension lifecycle only")
 }
 jsonlite::write_json(results,file.path(out,"EXTENSION_RESULTS.json"),pretty=TRUE,auto_unbox=TRUE,null="null")

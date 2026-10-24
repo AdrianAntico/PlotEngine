@@ -174,8 +174,9 @@ vi_trial_widget <- function(x) {
   main$subtext<-paste(unique(vapply(opts,function(o){t<-component(o$title);if(is.null(t$subtext))"" else t$subtext},"")),collapse=" | ")
   if(!is.null(x$title))main$text<-x$title
   base$title<-list(main)
-  # Diagnostic native boundary only: the owner's full dataset resolver is blocked.
-  vi_render(vi_chart(base,controls=x$charts[[1]]$specification$controls))
+  # Complete native options must pass the owned resolver before rendering.
+  resolved<-vi_resolve_config(defaults=FALSE,user=base)$option
+  vi_render(vi_chart(resolved,controls=x$charts[[1]]$specification$controls))
 }
 vi_trial_save <- function(x,file) {
   if(inherits(x,"vi_chart_layout"))return(vi_save(x,file))
