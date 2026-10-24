@@ -47,3 +47,9 @@ This is the next practical stage, not completion of Issue13. A discoverable R/Sh
 ## Performance and qualification
 
 Profiling identified path-alias recomputation within winner-descendant scans, not data preparation, as the remaining ordinary overhead. The optimization vectorizes the exact same match predicate, computes one alias per lookup and preserves precedence, null/clear/replacement and winner reporting. No mutable data/result cache is used. Seven warm public 1000-row samples: median constructor .80s -> .13s; widget .80s -> .12s. This is a bounded R engineering measurement, not production/browser performance. Exact-source installed/browser results and remaining gaps accompany the implementation receipt.
+
+## Exact installed outcome
+
+Commit `cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157` passes 1581 expectations, zero errors/warnings/failures/skips and the inherited LICENSE note. Eleven retained Edge cases and five new cases pass on its exact installed archive. Actual live witnesses demonstrate same-instance values, zoom/event preservation, option callbacks, axes/background, series addition/replacement/removal, exact binary64, unsupported-append/target refusal and recovery, plus three-point inline scatter append. Frame metadata readback uses zero-tolerance value/attribute equality; data.table process-specific internal pointers are not scientific values. Fresh screenshots include the mixed dual-axis chart.
+
+The exact installed seven-sample 1000-row rerun measures median .12s construction and .12s widget creation, compared with .80s/.80s at64c445c. The earlier development pilot was .13s/.12s. Browser update timing is an observation, not a performance budget or readiness score. Two new-test development failures (an API name collision, then an incorrect expected condition class) were corrected; no production analytical tolerance was relaxed. Historical competitive scores and assessments remain preserved.

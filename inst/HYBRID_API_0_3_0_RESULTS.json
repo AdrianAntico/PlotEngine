@@ -1,0 +1,113 @@
+{
+  "installed_source": "cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157",
+  "check": {
+    "errors": 0,
+    "warnings": 0,
+    "inherited_LICENSE_notes": 1,
+    "expectations_passed": 1581,
+    "failures": 0,
+    "skips": 0
+  },
+  "browser": {
+    "retained_cases": 11,
+    "new_cases": 5,
+    "all_pass": true,
+    "engine": "ECharts 6.1.0 / Edge",
+    "source": "cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157"
+  },
+  "timing": {
+    "baseline_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",
+    "candidate_sha": "cb11298ce2d3ea3535e7cff1a8d63a2d07b7e157",
+    "rows": 1000,
+    "samples_per_source": 7,
+    "warmup": 1,
+    "scope": "warm public R calls, not browser latency or production qualification",
+    "baseline": [
+      {
+        "constructor": 0.81,
+        "widget": 0.8
+      },
+      {
+        "constructor": 0.78,
+        "widget": 0.79
+      },
+      {
+        "constructor": 0.8,
+        "widget": 0.82
+      },
+      {
+        "constructor": 0.79,
+        "widget": 0.8
+      },
+      {
+        "constructor": 0.78,
+        "widget": 0.75
+      },
+      {
+        "constructor": 0.8,
+        "widget": 0.81
+      },
+      {
+        "constructor": 0.8,
+        "widget": 0.78
+      }
+    ],
+    "candidate": [
+      {
+        "constructor": 0.12,
+        "widget": 0.13
+      },
+      {
+        "constructor": 0.12,
+        "widget": 0.13
+      },
+      {
+        "constructor": 0.12,
+        "widget": 0.13
+      },
+      {
+        "constructor": 0.13,
+        "widget": 0.12
+      },
+      {
+        "constructor": 0.13,
+        "widget": 0.12
+      },
+      {
+        "constructor": 0.12,
+        "widget": 0.11
+      },
+      {
+        "constructor": 0.12,
+        "widget": 0.11
+      }
+    ],
+    "median_before": {
+      "constructor": 0.8,
+      "widget": 0.8
+    },
+    "median_after": {
+      "constructor": 0.12,
+      "widget": 0.12
+    }
+  },
+  "owner_files_identical": {
+    "R/data_frames.R": "16381de05816b23d6edf8cc8864a67d9324fb05d",
+    "R/data_geometry.R": "34d83f0b8720757cdde975ee79f6deb5cd2b056f",
+    "R/payload.R": "262540e0812c6f29fe0517662c8add7234f45bda",
+    "inst/htmlwidgets/visualizationintelligence.js": "ab360cb47f26b27112551a2a13061bc1f8ad8ba8"
+  },
+  "resolver_change": "vectorize peer/drop-winner descendant matching; preserve scalar authority and all precedence",
+  "prepared_data_trust": true,
+  "api_direction": "hybrid: named + layers + full native",
+  "issue_13": "mandatory; JS adapter implemented/browser observed; R/Shiny bridge, atomic metadata/event replacement and independent acceptance incomplete",
+  "remaining_8_plus_gaps": [
+    "independent exact-source owner acceptance",
+    "first-use and accessibility evidence",
+    "production performance and large callback tables",
+    "incremental R/Shiny interface and metadata/event policies",
+    "comprehensive live-update acceptance"
+  ],
+  "workstation_autoplots_modified": false,
+  "canonical_release_promoted": false
+}
