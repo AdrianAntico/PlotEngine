@@ -64,3 +64,28 @@ test_that("display settings reject containers that change serialized shape", {
   expect_error(vi_axis(label=matrix("Week",1,1)),class="vi_parameter_error")
   expect_error(vi_tooltip(show=matrix(TRUE,1,1)),class="vi_parameter_error")
 })
+
+
+test_that("presentation resolution cannot silently replace analytical mappings", {
+  data<-vi_prepare_data(data.table::data.table(x=c("A","B"),value=c(2,3)),
+    metadata=list(source=list(id="literal-admission-witness")))
+  before<-vi_plot_option(vi_plot(data,"x","value",type="bar"))
+  guard<-VisualizationIntelligence:::.vi_config_mapping_check
+  styled<-before;styled$series[[1]]$itemStyle<-list(color="#1763b1")
+  styled$xAxis[[1]]$axisLabel<-list(rotate=30)
+  styled$title$text<-"Custom title"
+  expect_identical(guard(before,styled),styled)
+  for(change in list(
+    function(x){x$dataset<-list(source=list(list(x="A",value=999)));x},
+    function(x){x$series[[1]]$encode$y<-"x";x},
+    function(x){x$series[[1]]$coordinateSystem<-"polar";x},
+    function(x){x$xAxis[[1]]$type<-"time";x},
+    function(x){x$yAxis[[2]]<-list(type="value");x}))
+    expect_error(guard(before,change(before)),class="vi_parameter_error")
+  hidden<-before;hidden$title$subtext<-NULL
+  expect_error(guard(before,hidden),"source context",class="vi_parameter_error")
+  hidden<-before;hidden$title$show<-FALSE
+  expect_error(guard(before,hidden),"source context",class="vi_parameter_error")
+  subtitle<-before;subtitle$title$subtext<-paste("Local planning note",before$title$subtext,sep="\n")
+  expect_identical(guard(before,subtitle),subtitle)
+})

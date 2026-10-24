@@ -175,3 +175,42 @@ vi_config_update <- function(config,...) {
     paste("Available rendered targets:",if(length(targets))paste(targets,collapse=", ") else "none"))
   config
 }
+
+
+# Compare protected high-level mappings around the owner option resolver. This
+# checks admission only: it does not merge, resolve defaults or transform values.
+.vi_config_components <- function(x) {
+  if(is.null(x))return(list())
+  if(is.list(x)&&length(x)&&!is.null(names(x))&&all(nzchar(names(x))))return(list(x))
+  if(is.list(x)&&!is.data.frame(x))return(x)
+  .vi_parameter_error("native options","invalid component container",
+    "Keep the admitted chart structure or use the explicit native vi_chart() route")
+}
+.vi_config_projection <- function(option) {
+  take<-function(x,keys){out<-lapply(keys,function(k)x[[k]]);names(out)<-keys;out}
+  series_fields<-unique(c(.vi_structural_series_fields(),"renderItem","layout","min","max","sort"))
+  axis_fields<-c("type","id","data","gridIndex","gridId","polarIndex","polarId")
+  out<-list(dataset=option$dataset,
+    series=lapply(.vi_config_components(option$series),take,keys=series_fields))
+  for(n in c("xAxis","yAxis","angleAxis","radiusAxis","singleAxis","parallelAxis"))
+    out[[n]]<-lapply(.vi_config_components(option[[n]]),take,keys=axis_fields)
+  out$visualMap<-lapply(.vi_config_components(option$visualMap),take,
+    keys=c("type","dimension","seriesIndex","min","max","pieces","categories"))
+  out
+}
+.vi_config_mapping_check <- function(before,after) {
+  if(!identical(.vi_config_projection(before),.vi_config_projection(after)))
+    .vi_parameter_error("native options","cannot replace admitted data, roles, axes or analytical geometry",
+      "Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification")
+  # Required source/currentness and analytical qualifications may have a local
+  # subtitle prepended, but cannot be silently replaced by ordinary styling.
+  required<-before$title$subtext
+  if(!is.null(required)&&nzchar(required)) {
+    titles<-.vi_config_components(after$title)
+    retained<-vapply(titles,function(t)is.character(t$subtext)&&length(t$subtext)==1L&&
+      !is.na(t$subtext)&&grepl(required,t$subtext,fixed=TRUE)&&!identical(t$show,FALSE),logical(1))
+    if(!any(retained)) .vi_parameter_error("source context","cannot hide the retained source/currentness or analytical qualification",
+      "Customize the title or prepend a subtitle while retaining its required context")
+  }
+  invisible(after)
+}

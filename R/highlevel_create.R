@@ -46,9 +46,10 @@
   if(is.null(components)) {
     if(length(type)==1L)type<-rep(type,length(y))
     if(is.null(y_axis))y_axis<-rep(0L,length(y))
-    if(!is.numeric(y_axis)||length(y_axis)!=length(y))
+    if(!is.numeric(y_axis)||!is.null(dim(y_axis))||!is.null(attr(y_axis,"class"))||!is.null(names(y_axis))||length(y_axis)!=length(y))
       .vi_parameter_error("y_axis","requires one zero-based index per y column",
         "For revenue/rate use y_axis=c(0L,1L)")
+    .vi_hl_index(y_axis,"y_axis")
     components<-lapply(seq_along(y),function(i)vi_series(y[[i]],type[[i]],axis=y_axis[[i]]))
   }
   vi_compose(prepared,x,components,intervals=intervals,x_type=x_type,theme=NULL)
