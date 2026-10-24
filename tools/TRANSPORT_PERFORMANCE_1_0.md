@@ -125,3 +125,55 @@ Same frame as the table above, `x = 1..n`, `y = x/7 + 0.1`, one line series, fre
 | 100,000 | 0.17 | 34.5 | 30.5 | 2,430,147 | 1,601,096 |
 
 The 100,000-row row-object path in the table above was 20.86s, peak Ncells 123.9 Mb, peak Vcells 38.0 Mb, wire 3,430,135 bytes, object 47,208,224 bytes. The column payload matches the earlier column-option wire of 2,430,147 bytes. Values and order of `x` and `y` matched the frame. Installed tests: 115 tests, 0 failures, 1030 expectations.
+
+## Browser representation
+
+Measured on 2026-10-24 in headless Edge, canvas, `animation: false`, explicit axes, the pinned ECharts 6.1.0 file. Wall clock is `setOption`. Heap is `performance.memory.usedJSHeapSize`. Two line series, columns `x`, `y`, and `z`. Category series data repeats the category labels. Value series data is `[x, y]` and `[x, z]`. `flat-plus-dataset` is those category series plus the same column dataset.
+
+| n | Form | setOption ms | Heap bytes |
+| ---: | --- | ---: | ---: |
+| 6 | dataset, category | 34 | 6,209,362 |
+| 6 | series data, category | 5 | 5,892,658 |
+| 6 | dataset, value | 6 | 7,587,834 |
+| 6 | point pairs, value | 6 | 7,382,358 |
+| 20,000 | dataset, category | 58 | 16,839,133 |
+| 20,000 | series data, category | 52 | 25,579,884 |
+| 20,000 | dataset, value | 637 | 82,127,812 |
+| 20,000 | point pairs, value | 607 | 177,224,510 |
+| 20,000 | series data plus the same dataset | 51 | 185,376,446 |
+| 100,000 | dataset, category | 193 | 239,505,555 |
+| 100,000 | series data, category | 220 | 264,308,251 |
+| 100,000 | dataset, value | 3,082 | 412,771,803 |
+| 100,000 | point pairs, value | 3,050 | 848,062,194 |
+| 100,000 | series data plus the same dataset | 268 | 905,479,974 |
+
+Polyline vertex counts matched for the dataset and the series-data charts: 12 numbers at n = 6, 40,000 at n = 20,000, and 200,000 at n = 100,000. Series 0 category pixels matched at `[170, 258.1]` and `[670, 75.9]`. Series 0 value and point-pair pixels matched at `[220, 258.1]` and `[720, 75.9]`. A line series with neither `xAxis` nor `yAxis` throws in this ECharts build for a dataset and for `series.data`.
+
+At 20,000 and 100,000 rows a category dataset is already as fast as category series data, and it uses less heap. Value-axis point pairs take about the same `setOption` time as the dataset and hold more memory. The renderer does not rewrite a dataset into series vectors or point pairs. A chart that encodes a column by name keeps the dataset, because that encoding is the chart.
+
+One value-axis line, columns `x` and `y`, n = 100,000:
+
+| Form | setOption ms | Heap bytes | `data.count()` |
+| --- | ---: | ---: | ---: |
+| dataset | 1,568 | 184,031,011 | |
+| dataset, second run | 1,629 | 185,979,744 | 100,000 |
+| `sampling: "lttb"` | 33 | 203,758,614 | |
+| `sampling: "lttb"`, second run | 33 | 203,945,091 | 601 |
+| `progressive: 400`, `progressiveThreshold: 3000` | 1,459 | 376,559,738 | |
+| category dataset, one series | 144 | 401,447,566 | |
+
+`sampling: "lttb"` builds a data model of 601 points. Tooltip, click, and `getData` then see that model. The first spiked observation survived in this fixture only because it sat on a sampled index. Progressive rendering did not shorten `setOption`. Sampling stays a chart-author choice. The widget does not add it.
+
+The same session's series-data-plus-dataset chart held both models: 905,479,974 bytes and 268 ms at 100,000 category rows, against 264,308,251 bytes and 220 ms for the series data alone. Histogram, candlestick, graph, sankey, treemap, and sunburst series already carry their own `data` or `links`. On a replace render the browser now passes `setOption` a shallow copy that omits `dataset` when every series owns `data`, `nodes`, `links`, or `edges`, none encode a dimension by name, none set `datasetIndex` or `datasetId`, the dataset has no `transform`, `fromDatasetId`, or `fromTransformResult`, and `visualMap` is absent. The widget option object is unchanged, so the R object and the wire stay column datasets. Merge passes the option it received. A series that encodes a named column, including an uncertainty estimate beside custom series that already own rows, keeps the dataset.
+
+The competitive catalog already marks WebGL, maps, word cloud, liquid fill, and an external geometry library as weak for this package's analytical charts. This change does not add D3, echarts-gl, or another series type. D3 is not a dependency. Native option fields, JavaScript callbacks, and the 17-digit wire stay in place.
+
+The same headless Edge session then called the replace-path function on the real widget script. `gc()` ran before each `setOption`. Heap was read immediately after `setOption`, before `getOption()`. Category series already owned `y` and `z`.
+
+| Call | setOption ms | Heap before | Heap after | `data.count()` | `getOption().dataset` |
+| --- | ---: | ---: | ---: | ---: | --- |
+| omit the dataset, 100,000 | 276 | 6,593,309 | 34,898,643 | 100,000 | absent |
+| keep the dataset, 100,000 | 276 | 9,951,084 | 74,510,911 | 100,000 | present |
+| named `encode`, n = 6 | 9 | 8,932,988 | 5,907,799 | 6 | present |
+
+The copied option had no `dataset` property, the widget option still had its dataset, and the series array was the same reference. The named-encode option was returned unchanged. `setOption` time did not move. The unread dataset accounted for the extra heap after `gc()`.

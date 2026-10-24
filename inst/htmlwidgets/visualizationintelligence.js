@@ -122,6 +122,88 @@ HTMLWidgets.widget({
       observer.observe(el);
     }
 
+    /* vi-display-start */
+    function displayOption(option) {
+      if (!option || option.dataset == null) {
+        return option;
+      }
+      if (datasetPipeline(option.dataset) || option.visualMap != null || seriesNeedsDataset(option.series)) {
+        return option;
+      }
+      var copy = {};
+      for (var key in option) {
+        if (Object.prototype.hasOwnProperty.call(option, key) && key !== "dataset") {
+          copy[key] = option[key];
+        }
+      }
+      return copy;
+    }
+
+    function seriesNeedsDataset(series) {
+      if (!Array.isArray(series) || series.length === 0) {
+        return true;
+      }
+      for (var i = 0; i < series.length; i++) {
+        var item = series[i];
+        if (!item || typeof item !== "object") {
+          return true;
+        }
+        if (item.datasetIndex != null || item.datasetId != null) {
+          return true;
+        }
+        if (!ownsData(item)) {
+          return true;
+        }
+        if (encodeNames(item.encode)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function ownsData(item) {
+      return Array.isArray(item.data) || Array.isArray(item.nodes) ||
+        Array.isArray(item.links) || Array.isArray(item.edges);
+    }
+
+    function encodeNames(encode) {
+      if (!encode || typeof encode !== "object") {
+        return false;
+      }
+      for (var key in encode) {
+        if (!Object.prototype.hasOwnProperty.call(encode, key)) {
+          continue;
+        }
+        var value = encode[key];
+        if (typeof value === "string") {
+          return true;
+        }
+        if (Array.isArray(value)) {
+          for (var j = 0; j < value.length; j++) {
+            if (typeof value[j] === "string") {
+              return true;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    function datasetPipeline(dataset) {
+      var list = Array.isArray(dataset) ? dataset : [dataset];
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        if (!item || typeof item !== "object") {
+          return true;
+        }
+        if (item.transform != null || item.fromDatasetId != null || item.fromTransformResult != null) {
+          return true;
+        }
+      }
+      return false;
+    }
+    /* vi-display-end */
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -134,7 +216,7 @@ HTMLWidgets.widget({
         );
       }
       chart = echarts.init(el, controls.theme || null, initOpts);
-      chart.setOption((x && x.option) || {}, {notMerge: true});
+      chart.setOption(displayOption((x && x.option) || {}), {notMerge: true});
       var bound = bindHandlers(controls);
       var connected = applyGroup(controls);
       appliedWidth = 0;

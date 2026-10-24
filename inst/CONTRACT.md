@@ -239,10 +239,11 @@ There is no `x$opts` alias.
 The widget script, in order:
 
 1. When `controls.update` is `"merge"` and this element already has a chart,
-   calls `chart.setOption(option, {notMerge: false})`, removes the handlers
-   this widget bound on the previous render, binds the current handlers,
-   reapplies group and connect, and skips init. Merge keeps the renderer
-   and the theme from the existing chart.
+   calls `chart.setOption(option, {notMerge: false})` with the option it
+   received, including `dataset`. It removes the handlers this widget bound
+   on the previous render, binds the current handlers, reapplies group and
+   connect, and skips init. Merge keeps the renderer and the theme from the
+   existing chart. Merge does not omit `dataset`.
 2. Otherwise disposes an existing chart on that element.
 3. Copies `controls.init` into the `echarts.init` option object.
 4. Sets `renderer` from `controls.renderer` (`"canvas"` by default).
@@ -250,8 +251,15 @@ The widget script, in order:
 6. Calls `echarts.init(el, theme, initOpts)`. `theme` `NULL` becomes
    JavaScript `null`. The built-in theme name `"dark"` is a theme string,
    not a theme object.
-7. Calls `chart.setOption(option, {notMerge: true})` with the option object
-   it received. It does not clone the option through an evaluator.
+7. Calls `chart.setOption` with `{notMerge: true}`. On this replace path,
+   when every series already owns `data`, `nodes`, `links`, or `edges`,
+   none of those series encode a dimension by name or set `datasetIndex`
+   or `datasetId`, no dataset uses `transform`, `fromDatasetId`, or
+   `fromTransformResult`, and `visualMap` is absent, the object passed to
+   `setOption` is a shallow copy that omits `dataset`. The widget option
+   is unchanged. A series that encodes a column by name, selects a dataset,
+   or has no data of its own keeps `dataset`. The script does not clone
+   the option through an evaluator.
 8. Calls `chart.on(event, query, handler)` when `query` is a non-empty
    object. A null query, an array, or an empty object uses
    `chart.on(event, handler)`. An empty R query list is stored as `NULL`
