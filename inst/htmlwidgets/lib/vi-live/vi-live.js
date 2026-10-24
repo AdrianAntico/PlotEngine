@@ -2,7 +2,8 @@
 (function(root) {
   "use strict";
   var batchContext=null;
-  var states = new WeakMap(), queues = Object.create(null), registered = null;
+  var states = new WeakMap(), jobs = [], queueTimer = null, pumping = false, registered = null;
+  var mountTimeout = 5000, maxPending = 256;
   function object(value, label) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(label + ": object required");
   }
@@ -48,7 +49,8 @@
   function read(t, includeOption) {
     var s=state(t), out={revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
       chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
-      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:root.VISelection?root.VISelection.read(t.chart):null,batch:s.batch || null};
+      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:root.VISelection?root.VISelection.read(t.chart):null,batch:s.batch || null,
+      recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null};
     if (includeOption) {
       out.option=copy(t.chart.getOption());
       out.callback_readback='text descriptors; not executable';
@@ -154,24 +156,29 @@
     if(!Array.isArray(x.updates)||!x.updates.length)throw new Error('VI_BATCH: nonempty update array required');
     var targets=[],seen=new Set(),id=x.batch_id||('vi-batch-'+Date.now());
     try{x.updates.forEach(function(u){if(seen.has(u.id))throw new Error('VI_BATCH: duplicate target');seen.add(u.id);targets.push(preflight(u));});}
-    catch(e){x.updates.forEach(function(u){try{var t=target(u.id),s=state(t);s.batch={id:id,status:'refused',applied:[]};s.request={token:u.token,sequence:u.request};s.status='refused';s.stage='not_applied';s.error=String(e.message||e);emit(t,false);}catch(ignore){}});throw e;}
+    catch(e){refuse(x,String(e.message||e));throw e;}
     var context={targets:new Map()},applied=[],error=null;targets.forEach(function(t){state(t).batch={id:id,status:'applying',applied:[]};});batchContext=context;
     try{for(var i=0;i<x.updates.length;i++){run(x.updates[i]);applied.push(x.updates[i].id);}}catch(e){error=e;}
     batchContext=null;
-    targets.forEach(function(t,i){var s=state(t);s.batch={id:id,status:error?'partial':'applied',applied:applied.slice()};if(error&&applied.indexOf(t.el.id)<0&&s.status!=='failed'){s.request={token:x.updates[i].token,sequence:x.updates[i].request};s.status='refused';s.stage='not_applied';s.error='VI_BATCH: not applied after earlier engine failure';}emit(t,false);});
+    targets.forEach(function(t,i){t=target(t.el);var s=state(t);s.batch={id:id,status:error?'partial':'applied',applied:applied.slice()};if(error&&applied.indexOf(t.el.id)<0&&s.status!=='failed'){s.request={token:x.updates[i].token,sequence:x.updates[i].request};s.status='refused';s.stage='not_applied';s.error='VI_BATCH: not applied after earlier engine failure';}emit(t,false);});
     if(error)throw error;return {id:id,status:'applied',outputs:applied};
   }
   function run(x) {
     if(x.op==='batch')return batch(x);
     var t=target(x.id),s=state(t),mutating=false,known=false,complete=null;
+    // A stale packet must not replace the current successful request/status.
+    if(x.token && Number.isInteger(x.request) && (s.tokens[x.token] || 0)>=x.request) {
+      s.rejection={request:{token:x.token,sequence:x.request},error:'VI_UPDATE_STALE: duplicate/out-of-order request'};
+      emit(t,false);throw new Error(s.rejection.error);
+    }
     if(!batchContext&&(x.op==='chart'||x.op==='append'||(x.op==='patch'&&x.option&&('series' in x.option||'dataset' in x.option))))s.batch=null;
     s.request={token:x.token || null,sequence:x.request || null};
     try {
     if(x.token && Number.isInteger(x.request)) {
-      if((s.tokens[x.token] || 0)>=x.request)throw new Error('VI_UPDATE_STALE: duplicate/out-of-order request');
       s.tokens[x.token]=x.request;
     }
       if(x.op==='readback')return emit(t,true);
+      if(s.needsRecovery && x.op!=='chart')throw new Error('VI_UPDATE_RECOVERY: supply a complete chart after engine failure');
       if(x.op==='chart') {
         object(x.widget,'VI_UPDATE_WIDGET');object(x.widget.option,'VI_UPDATE_OPTION');
         var c=Object.assign({},x.widget.controls || {});
@@ -182,10 +189,17 @@
         var selectedKeys=root.VISelection&&x.preserve&&!x.reset?root.VISelection.capture(t.chart):[];
         var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
         s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
-        c.update='reset';
+        var recover=!!s.needsRecovery,oldId=t.chart.id;
+        c.update=recover?'replace':'reset';
         s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';
-        complete=watch(t,s);mutating=true;t.widget.renderValue({option:option,controls:c});
-        if(t.widget.getChart()!==t.chart)throw new Error('VI_UPDATE_IDENTITY: unexpected reinitialization');
+        if(recover && s.finish){t.chart.off('finished',s.finish);s.finish=null;}
+        complete=recover?null:watch(t,s);mutating=true;t.widget.renderValue({option:option,controls:c});
+        if(recover){
+          t.chart=t.widget.getChart();
+          if(!t.chart || t.chart.isDisposed())throw new Error('VI_UPDATE_RECOVERY: replacement instance unavailable');
+          s.chart=t.chart;s.needsRecovery=false;
+          s.recovery={reason:'engine-failure',remounted:true,previous_chart_id:oldId,chart_id:t.chart.id};
+        } else if(t.widget.getChart()!==t.chart)throw new Error('VI_UPDATE_IDENTITY: unexpected reinitialization');
         if(root.VISelection)root.VISelection.select(t.chart,selectedKeys,true,true);
         s.controls=c;s.initialized=true;known=!!x.metadata_known;
         s.metadata=known ? copy(x.metadata) : null;s.metadata_status=known ? 'current' : 'unknown';
@@ -217,32 +231,46 @@
     } catch(e) {
       s.status=mutating ? 'failed' : 'refused';s.stage='not_applied';s.error=String(e.message || e);
       if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
-      if(mutating){s.metadata=null;s.metadata_status='uncertain';}
+      if(mutating){s.metadata=null;s.metadata_status='uncertain';s.needsRecovery=true;}
       emit(t,false);throw e;
     }
   }
   function decodeFailure(e) {
-    if(e.vi_packet&&e.vi_packet.op==='batch') {
-      (e.vi_packet.updates||[]).forEach(function(u){try{var t=target(u.id),s=state(t);s.status='refused';s.stage='not_applied';s.error='VI_UPDATE_CALLBACK: '+e.message;s.request={token:u.token,sequence:u.request};s.batch={id:e.vi_packet.batch_id,status:'refused',applied:[]};emit(t,false);}catch(ignore){}});return;
-    }
-    if(e.vi_packet){try{var t=target(e.vi_packet.id),s=state(t);s.status='refused';s.stage='not_applied';s.error='VI_UPDATE_CALLBACK: '+e.message;s.request={token:e.vi_packet.token,sequence:e.vi_packet.request};emit(t,false);}catch(ignore){}}
+    if(e.vi_packet)refuse(e.vi_packet,'VI_UPDATE_CALLBACK: '+e.message);
+  }
+  function outputs(x) {return x.op==='batch' ? x.updates || [] : [x];}
+  function refuse(x,error) {
+    outputs(x).forEach(function(u){
+      var receipt={status:'refused',stage:'not_applied',error:error,request:{token:u.token,sequence:u.request}};
+      if(x.op==='batch')receipt.batch={id:x.batch_id,status:'refused',applied:[]};
+      try{
+        var t=target(u.id),s=state(t);
+        // Late queue refusal must not invalidate a newer applied state.
+        if(u.token && Number.isInteger(u.request) && (s.tokens[u.token]||0)>=u.request){s.rejection={request:receipt.request,error:error};emit(t,false);return;}
+        Object.assign(s,receipt);emit(t,false);
+      }catch(ignore){if(root.Shiny)root.Shiny.setInputValue(u.id+'_vi_state',stringify(receipt),{priority:'event'});}
+    });
   }
   function deliver(wire) {
     var x;
     try{x=decode(wire);}catch(e){decodeFailure(e);return;}
-    var id=x.id;if(typeof id!=='string')return;
-    if(!queues[id])queues[id]=[];queues[id].push({x:x,attempts:0});
-    if(queues[id].length===1)drain(id);
+    var ids=outputs(x).map(function(u){return u.id;});
+    if(!ids.length || ids.some(function(id){return typeof id!=='string';}))return;
+    if(jobs.length>=maxPending){refuse(x,'VI_UPDATE_QUEUE_FULL: pending mount queue is full; retry after targets mount');return;}
+    jobs.push({x:x,ids:ids,deadline:Date.now()+mountTimeout});pump();
   }
-  function drain(id) {
-    var q=queues[id],job=q && q[0];if(!job)return;
-    try{target(id);}catch(e){
-      if(job.attempts++<200){root.setTimeout(function(){drain(id);},25);return;}
-      if(root.Shiny)root.Shiny.setInputValue(id+'_vi_state',JSON.stringify({status:'refused',stage:'not_applied',error:'VI_UPDATE_TARGET: timeout waiting for live widget',request:{token:job.x.token,sequence:job.x.request}}),{priority:'event'});
-      q.shift();drain(id);return;
-    }
-    try{run(job.x);}catch(e){ /* refusal/failure is returned through the public state input */ }
-    q.shift();drain(id);
+  function pump() {
+    if(pumping)return;pumping=true;
+    if(queueTimer!==null){root.clearTimeout(queueTimer);queueTimer=null;}
+    var blocked=new Set();
+    try{for(var i=0;i<jobs.length;){
+      var job=jobs[i],waiting=job.ids.some(function(id){return blocked.has(id);});
+      if(!waiting){try{job.ids.forEach(target);}catch(e){waiting=true;}}
+      if(waiting && Date.now()<job.deadline){job.ids.forEach(function(id){blocked.add(id);});i++;continue;}
+      jobs.splice(i,1);
+      if(waiting)refuse(job.x,'VI_UPDATE_TARGET: timeout waiting for all live widgets');
+      else try{run(job.x);}catch(e){/* Public receipts report refusal/failure. */}
+    }}finally{pumping=false;if(jobs.length)queueTimer=root.setTimeout(pump,25);}
   }
   function register() {
     if(root.Shiny && root.Shiny!==registered && typeof root.Shiny.addCustomMessageHandler==='function') {

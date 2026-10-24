@@ -75,3 +75,17 @@ test_that("browser acknowledgements recover refused R templates without pretendi
  vi_state(p);expect_identical(p$chart$prepared$data$a,c(3,5))
  expect_identical(p$sequence,2L)
 })
+
+
+test_that("late failed or refused acknowledgements do not discard newer applied templates", {
+ s<-live_session();p<-vi_proxy("plot",s,vi_bar(data.frame(x=1,a=2),"x","a"))
+ vi_update(p,data=data.frame(x=1,a=3));vi_update(p,data=data.frame(x=1,a=4))
+ ack<-function(seq,status)jsonlite::toJSON(list(status=status,metadata_status="current",request=list(token=p$token,sequence=seq)),auto_unbox=TRUE)
+ s$input[['plot_vi_state']]<-ack(2,"applied");vi_state(p)
+ before<-serialize(p$chart,NULL)
+ for(status in c("failed","refused","applied")){
+  s$input[['plot_vi_state']]<-ack(1,status);vi_state(p)
+  expect_identical(serialize(p$chart,NULL),before);expect_identical(p$applied_sequence,2L)
+  expect_identical(p$applied_chart$prepared$data$a,4)
+ }
+})

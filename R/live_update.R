@@ -60,6 +60,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   }
   sequence<-request$sequence
   if(!is.numeric(sequence)||length(sequence)!=1L||is.na(sequence)||!is.finite(sequence)||sequence<1||sequence!=floor(sequence)||sequence>proxy$sequence)return(invisible(proxy))
+  if(sequence<proxy$applied_sequence)return(invisible(proxy))
   if(identical(ack$status,"applied")) {
     if(sequence==proxy$pending_sequence) {
       proxy$applied_chart<-proxy$pending_chart;proxy$applied_sequence<-sequence
