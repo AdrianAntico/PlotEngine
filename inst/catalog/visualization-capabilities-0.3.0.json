@@ -80,10 +80,11 @@
     {
       "id": "codex-api-030",
       "repository": "AdrianAntico/VisualizationIntelligence",
-      "commit": "78ee8aa521d67221a854afb479bc4b9e4da7235a",
-      "status": "Bounded settings/core implemented and installed; final frontend and Grok integration pending",
+      "commit": "b1c7fa5cfe28c7628191f09609914edc053b63d3",
+      "status": "Public hybrid implementation integrated in draft;140 installed tests1157 assertions and16 consumer controls pass; native dataset acceptance pending",
       "dots_commit": "0857b1f868752a689f4238b24f9cec38c972befa",
-      "rollback": "56708228bae0d43310344dc62cda74df78a2f642"
+      "rollback": "56708228bae0d43310344dc62cda74df78a2f642",
+      "grok_commit": "eddffbc0e6185534d66cb65c06b9629bbdd3d6f9"
     }
   ],
   "status_definitions": {
@@ -163,7 +164,9 @@
         "candidate_exports": [
           "vi_plot",
           "vi_grouped",
-          "vi_compose"
+          "vi_compose",
+          "vi_create",
+          "vi_configure"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
@@ -361,7 +364,9 @@
           "vi_plot",
           "vi_plot_option",
           "vi_widget",
-          "vi_bars"
+          "vi_bars",
+          "vi_create",
+          "vi_configure"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
@@ -606,7 +611,9 @@
           "vi_series_spec",
           "vi_plot",
           "vi_plot_option",
-          "vi_widget"
+          "vi_widget",
+          "vi_create",
+          "vi_configure"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
@@ -20960,9 +20967,7 @@
     "P1 grouped long-data,automatic facets,multigroup/secondary-table intervals and analytical adapters",
     "P2 specialized hierarchy/network/GL/assets and advanced lifecycle"
   ],
-  "unresolved_interfaces": [
-    "Grok/Codex agreement for admitted option base, theme/defaults, ordinary fragments, per-series styles and explicit native precedence."
-  ],
+  "unresolved_interfaces": [],
   "claims_excluded": [
     "All gallery examples are implemented",
     "One gallery example requires one R constructor",
@@ -20979,15 +20984,16 @@
     "Three working design trials and installed typed settings do not establish a completed 0.3 release or human usability superiority."
   ],
   "known_integration_blockers": [
-    "Final coherent public frontend and owner option-layer integration have not yet been qualified."
+    "Valid native dataset dimensions and list-of-row source are falsely refused by resolver at eddffbc. Dots independent exact-source acceptance remains PARTIAL.",
+    "Exact final-source installed/browser/fidelity/readback/independent qualification and canonical publisher receipts remain required."
   ],
   "benchmark_artifact": "inst/benchmarks/autoplots-maintained-0.2.0.json",
   "canonical_release_authority": "AnalyticsEcosystemGuide catalogs/ECOSYSTEM_RELEASE_REGISTRY.json with exact source/tree, sealed qualification, canonical publisher and fresh install receipts. This catalog is not release authority.",
   "parameter_management": {
     "version": "0.3.0",
-    "status": "USER_SETTINGS_AND_DATA_CORE_IMPLEMENTED_PRESENTATION_INTEGRATION_PENDING",
-    "selected_design": "PROVISIONAL_SMALL_HYBRID_WITH_TYPED_CONFIGURATION",
-    "comparison_artifacts": "inst/api-design-0.3.0/COMPARISON_RESULTS.json",
+    "status": "HYBRID_PUBLIC_API_IMPLEMENTED_DRAFT_INTEGRATION_NATIVE_DATASET_QUALIFICATION_PENDING",
+    "selected_design": "C_REFINED_WITH_B_TYPED_CORE",
+    "comparison_artifacts": "inst/api-design-0.3.0/DESIGN_SELECTION.json; inst/api-design-0.3.0/SELECTED_DESIGN.md; historical COMPARISON_RESULTS.json",
     "same_eight_task_recipe_success": 24,
     "browser_readbacks": 27,
     "typed_settings_exports": [
@@ -21004,22 +21010,24 @@
       "vi_prepare_plot_data"
     ],
     "data_scope": "Primary-table x/y/group mapping; specialized prepared network/hierarchy views retain their own admission. No duplicate transformations.",
-    "presentation_scope": "User settings validated independently; no claim that they are applied to every family until combined frontend/Grok qualification.",
+    "presentation_scope": "Ordinary Cartesian charts and existing specialized constructors consume reusable typed settings through the owned resolver. Native complete-option dataset admission remains blocked; no general family or release qualification claim.",
     "configuration_applicability": {
-      "cartesian": "Internal data-to-chart core implemented; full public frontend pending",
-      "specialized_prepared_families": "Existing 0.2 constructors unchanged; shared configuration application pending",
-      "native_options": "Existing vi_chart/vi_render escape hatch retained; new Grok layer integration pending",
-      "layouts": "Existing 0.2 board/layout APIs retained; per-child shared config application pending"
+      "cartesian": "vi_create(raw_or_prepared,x,y,...) supports bar/line/area/scatter, group preparation, mixed series and explicit axes; ordinary typed components and native presentation fragments.",
+      "specialized_prepared_families": "Existing specialized constructors use vi_configure(chart,config=...); retain original geometry/data/metadata admission.",
+      "native_options": "Owned vi_resolve_config handles presentation precedence/types. Complete native dataset dimensions/list-of-row source false refusals remain open at eddffbc; raw renderer success does not waive this gap.",
+      "layouts": "Existing board/layout APIs retain configured child charts; no automatic faceting or analytical computation."
     },
-    "precedence": "Local common-argument presence overrides reusable typed configuration; native/owner layer ordering remains under reconciliation.",
+    "precedence": "Explicit common-argument presence overrides a retained typed profile. Owner native ordering: clear > explicit root native > named series styles > shared native series > ordinary presentation family > admitted base > theme > defaults. One final owner resolution preserves clear/null intent.",
     "validation": "Nested components reconstructed at consumption; plain scalar/vector boundaries; unknown rendered series targets refuse with available-target hints.",
     "installed_scope_evidence": {
-      "tests": 105,
-      "assertions": 789,
+      "tests": 140,
+      "assertions": 1157,
       "failures": 0,
       "errors": 0,
       "test_warnings": 0,
-      "source": "78ee8aa521d67221a854afb479bc4b9e4da7235a"
+      "source": "b1c7fa5cfe28c7628191f09609914edc053b63d3",
+      "frozen_consumer_controls": "16/16 pass",
+      "scope": "Installed combined draft; native dataset interoperability and full final release remain unqualified."
     },
     "unmeasured": [
       "novice task-completion time",
@@ -21027,6 +21035,25 @@
       "accessibility",
       "performance"
     ],
-    "release_authority": "External canonical publisher receipt; this catalog is not a release claim."
+    "release_authority": "External canonical publisher receipt; this catalog is not a release claim.",
+    "public_exports": [
+      "vi_create",
+      "vi_configure",
+      "vi_configuration_report"
+    ],
+    "history_before_frontend_integration": [
+      {
+        "source": "78ee8aa521d67221a854afb479bc4b9e4da7235a",
+        "status": "USER_SETTINGS_AND_DATA_CORE_IMPLEMENTED_PRESENTATION_INTEGRATION_PENDING",
+        "evidence": {
+          "tests": 105,
+          "assertions": 789,
+          "failures": 0,
+          "errors": 0,
+          "test_warnings": 0,
+          "source": "78ee8aa521d67221a854afb479bc4b9e4da7235a"
+        }
+      }
+    ]
   }
 }

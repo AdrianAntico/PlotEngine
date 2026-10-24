@@ -1,11 +1,27 @@
 # VisualizationIntelligence parameter management 0.3.0
 
-Development status: typed user settings and the owner-backed data-to-chart core are implemented; final presentation integration and release qualification remain pending. The catalog retains all 146 capability records from 0.2.0. Parameter management is one shared system, not new chart-family counts. Historical catalogs are unchanged.
+The selected hybrid public API is implemented and integrated in the draft package.
+All146 capability IDs and historical catalogs remain preserved; a shared parameter
+system adds no chart-family counts. No final release qualification is implied.
 
-The provisional choice is a small hybrid interface backed by reusable typed settings. All three working designs support the same eight tasks, with 24 successful recipes, 67 R oracles and 27 saved/readback browser charts. See `inst/api-design-0.3.0/COMPARISON_RESULTS.md` for tradeoffs, measured burden, independent review and limitations. No human preference or usability superiority is established.
+`vi_create(data, x, y)` creates a retained Cartesian chart. Common title, theme,
+palette and label changes are direct; `vi_config()` and typed axis/legend/tooltip/
+series helpers make deeper settings reusable. `vi_configure()` adopts existing
+specialized charts. `vi_configuration_report()` exposes owned native diagnostics.
+The same eight tasks across all three working designs informed this selection;
+the rationale and preserved prototype counterexamples are under inst/api-design-0.3.0.
 
-`vi_config()` and its axis, legend, tooltip, label and named series-style components have discoverable named arguments and installed help. `vi_config_update()` derives validated replacements without modifying earlier configurations. Nested saved fields are reconstructed, malformed display containers refuse, and unknown rendered series-style targets have a useful error boundary. These checks do not by themselves establish rendered application.
+Dots owns explicit preparation and scientific contracts. Grok owns native option
+resolution/rendering. Codex's adapter introduces neither a new merge engine nor
+transformations. The reviewed combined draft b1c7fa5 passes140 installed tests,
+1157 assertions and16 frozen consumer controls. Ordinary high-level shapes attach
+validated payloads through the renderer after presentation resolution.
 
-Dots' qualified `vi_data_settings()` and `vi_prepare_plot_data()` control explicit retain/aggregate behavior, keys, statistics, missingness, roles and category levels. The internal chart core delegates grouping/composition to existing constructors. Scientific preparation and rendering remain owned by Dots and Grok. Prepared specialized families continue their existing admission; links-table weights are not relabeled as primary-table y coordinates.
+Open: the owned resolver still falsely refuses complete native dataset options
+with dimensions/list-of-row source at eddffbc. Raw rendering success does not
+close that interoperability gap. Dots' independent acceptance remains PARTIAL.
+Final immutable source, affected browser/scientific/readback review and canonical
+release receipts are still required. Workstation/AutoPlots migration is excluded.
 
-Existing 0.2 chart constructors, themes, layouts, interactions, analytical metadata and raw native access remain available. Configuration applicability and remaining integration work are machine-readable in the catalog's `parameter_management` object. Final source receipts, independent combined review, browser qualification and canonical publication remain separate requirements.
+See inst/HIGHLEVEL_API_0_3_0.md and inst/examples/highlevel-api-0.3.0.R for public
+examples, override/NULL behavior, native extension limits, and discovery.

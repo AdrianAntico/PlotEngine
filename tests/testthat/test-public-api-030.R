@@ -151,3 +151,13 @@ test_that("ordinary native styling cannot obviously hide required context", {
   recovered<-vi_create(dt,"x","value",config=vi_config(native=list(title=list(subtextStyle=list(color="#304050")))))
   expect_match(vi_plot_option(recovered)$title$subtext,"Source:",fixed=TRUE)
 })
+
+
+test_that("default capability discovery describes the selected API without count inflation", {
+  current<-vi_capability_catalog();historical<-vi_capability_catalog("0.2.0")
+  expect_identical(current$catalog_version,"0.3.0")
+  expect_identical(vapply(current$capabilities,`[[`,"","id"),vapply(historical$capabilities,`[[`,"","id"))
+  expect_identical(current$parameter_management$selected_design,"C_REFINED_WITH_B_TYPED_CORE")
+  expect_true(all(vapply(current$parameter_management$public_exports,exists,logical(1),envir=asNamespace("VisualizationIntelligence"),inherits=FALSE)))
+  expect_identical(attr(vi_capabilities(),"catalog_version"),"0.3.0")
+})

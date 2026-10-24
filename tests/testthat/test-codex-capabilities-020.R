@@ -183,7 +183,7 @@ testthat::test_that("hierarchy presentation distinguishes branches and preserves
 
 
 testthat::test_that("current catalog discovers real implementations and retains historical versions", {
- c<-vi_capability_catalog();testthat::expect_identical(c$catalog_version,"0.2.0")
+ c<-vi_capability_catalog("0.2.0");testthat::expect_identical(c$catalog_version,"0.2.0")
  testthat::expect_identical(vi_capability_catalog("0.1.1")$catalog_version,"0.1.1")
  for(id in c("echarts.sankey","echarts.sunburst","echarts.treemap","echarts.graph","echarts.candlestick","echarts.funnel","echarts.gauge","echarts.heatmap","compose.grouped","compose.mixed_axes","config.theme")) {
   r<-Filter(function(z)identical(z$id,id),c$capabilities)[[1]]
