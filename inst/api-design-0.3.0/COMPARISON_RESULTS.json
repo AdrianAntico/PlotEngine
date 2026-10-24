@@ -138,8 +138,8 @@
     "Split configuration consumption stages must be removed"
   ],
   "production_configuration_candidate": {
-    "installed_tests": 96,
-    "assertions": 725,
+    "installed_tests": 97,
+    "assertions": 739,
     "failed": 0,
     "errors": 0,
     "warnings": 0,

@@ -21,7 +21,7 @@ The provisional engineering choice is C backed by B configuration. This follows 
 
 Adversarial controls exposed shared prototype gaps:nested saved fields are not fully revalidated; unknown rendered series style targets are silently ignored; backend and option compilation consume settings at different times. A also has a single grid switch, so it cannot express independent x/y grid settings through its ordinary trial arguments, whereas B/C can. These findings are retained;they are not presented as release-ready behavior.
 
-New production user-setting helpers independently address nested reconstruction/revalidation and named-target errors. Isolated installation currently passes all96 tests/725 assertions, including all historical0.2 tests. This qualifies only that bounded settings implementation, not a0.3 release. Data preparation, option compilation, integration, final gallery, publication and readiness remain outstanding.
+New production user-setting helpers independently address nested reconstruction/revalidation and named-target errors. Isolated installation currently passes all97 tests/739 assertions, including all historical0.2 tests. This qualifies only that bounded settings implementation, not a0.3 release. Data preparation, option compilation, integration, final gallery, publication and readiness remain outstanding.
 
 Evidence:`C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-0.3.0-Codex`. See api-trials-attempt-2/RESULTS.json and ORACLES.json;browser/TRIAL_BROWSER_RESULTS.json;API_COMPARISON_INDEPENDENT_REVIEW.txt;PROTOTYPE_ADVERSARIAL_OBSERVATIONS_UNCONFOUNDED.json. Retained failed runs distinguish harness mistakes from prototype findings.
 

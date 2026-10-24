@@ -5,30 +5,30 @@
 }
 .vi_parameter_text <- function(x,field,nullable=TRUE) {
   if(is.null(x)&&nullable)return(invisible(x))
-  if(!is.character(x)||length(x)!=1L||is.na(x)||!nzchar(x))
+  if(!is.character(x)||!is.null(dim(x))||!is.null(attr(x,"class"))||length(x)!=1L||is.na(x)||!nzchar(x))
     .vi_parameter_error(field,"requires one nonempty string","Use a quoted label or column name")
   invisible(x)
 }
 .vi_parameter_flag <- function(x,field,nullable=FALSE) {
   if(is.null(x)&&nullable)return(invisible(x))
-  if(!is.logical(x)||length(x)!=1L||is.na(x))
+  if(!is.logical(x)||!is.null(dim(x))||!is.null(attr(x,"class"))||length(x)!=1L||is.na(x))
     .vi_parameter_error(field,"requires TRUE or FALSE","Supply one logical value")
   invisible(x)
 }
 .vi_parameter_number <- function(x,field,lower=-Inf,upper=Inf,nullable=TRUE,integer=FALSE) {
   if(is.null(x)&&nullable)return(invisible(x))
-  if(!is.numeric(x)||length(x)!=1L||!is.finite(x)||x<lower||x>upper||(integer&&x!=floor(x)))
+  if(!is.numeric(x)||!is.null(dim(x))||!is.null(attr(x,"class"))||length(x)!=1L||!is.finite(x)||x<lower||x>upper||(integer&&x!=floor(x)))
     .vi_parameter_error(field,paste0("requires one finite ",if(integer)"integer " else "number ","between ",lower," and ",upper),"Correct this setting and recreate the chart")
   invisible(x)
 }
 .vi_parameter_choice <- function(x,choices,field,nullable=FALSE) {
   if(is.null(x)&&nullable)return(invisible(x))
-  if(!is.character(x)||length(x)!=1L||is.na(x)||!x%in%choices)
+  if(!is.character(x)||!is.null(dim(x))||!is.null(attr(x,"class"))||length(x)!=1L||is.na(x)||!x%in%choices)
     .vi_parameter_error(field,"has an unsupported value",paste("Choose",paste(choices,collapse=", ")))
   invisible(x)
 }
 .vi_parameter_fields <- function(x,allowed,field,complete=FALSE) {
-  if(!is.list(x)||(length(x)&&(is.null(names(x))||anyNA(names(x))||any(!nzchar(names(x)))||anyDuplicated(names(x))))||
+  if(!is.list(x)||is.data.frame(x)||(length(x)&&(is.null(names(x))||anyNA(names(x))||any(!nzchar(names(x)))||anyDuplicated(names(x))))||
      any(!names(x)%in%allowed)||(complete&&!setequal(names(x),allowed)))
     .vi_parameter_error(field,"requires distinct known named settings",paste("Available:",paste(allowed,collapse=", ")))
   invisible(x)
@@ -133,7 +133,7 @@ vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=12,
                       labels=vi_labels(),zoom=FALSE,series=list(),native=list(),native_series=list()) {
   if(is.logical(title)) .vi_parameter_flag(title,"title") else .vi_parameter_text(title,"title")
   .vi_parameter_choice(theme,c("report","midnight","paper","presentation"),"theme")
-  if(!is.null(palette)&&(!is.character(palette)||!length(palette)||anyNA(palette)||any(!nzchar(palette))))
+  if(!is.null(palette)&&(!is.character(palette)||!is.null(dim(palette))||!is.null(names(palette))||!is.null(attr(palette,"class"))||!length(palette)||anyNA(palette)||any(!nzchar(palette))))
     .vi_parameter_error("palette","requires explicit display colors","Use c('#1763b1','#d87913')")
   .vi_parameter_number(font_size,"font_size",8,72,nullable=FALSE)
   .vi_parameter_text(background,"background");.vi_parameter_text(foreground,"foreground")
