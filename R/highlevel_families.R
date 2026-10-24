@@ -190,5 +190,5 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
   rows<-lapply(seq_along(v),function(i)list(match(as.character(d$data[[m$x]][i]),xs)-1L,match(as.character(d$data[[m$y]][i]),ys)-1L,v[[i]]))
   q<-.vi_family_series("heatmap",p$series_options,list(name=m$value,data=rows,label=list(show=p$labels)))
   extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(xs))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=12,inRange=list(color=unname(p$colors))))
-  .vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; no aggregation, binning or zero fill")
+  .vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
 }

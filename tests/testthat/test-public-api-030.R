@@ -161,3 +161,17 @@ test_that("default capability discovery describes the selected API without count
   expect_true(all(vapply(current$parameter_management$public_exports,exists,logical(1),envir=asNamespace("VisualizationIntelligence"),inherits=FALSE)))
   expect_identical(attr(vi_capabilities(),"catalog_version"),"0.3.0")
 })
+
+
+test_that("heatmap renderer wording is distinct from recorded upstream summaries", {
+  d<-data.table::data.table(x=c("A","A","B"),g=c("N","N","S"),v=c(2,4,8))
+  summary<-vi_create(d,"x","v",type="line",group="g",mode="aggregate",method="mean",missing="reject")$prepared
+  before<-serialize(summary,NULL)
+  h<-vi_configure(vi_heatmap(summary,"x","g","v"))
+  caption<-vi_plot_option(h)$title$subtext
+  expect_match(caption,"the renderer adds no aggregation",fixed=TRUE)
+  expect_match(caption,"Recorded preparation: v = mean(v)",fixed=TRUE)
+  expect_identical(before,serialize(summary,NULL))
+  expect_identical(h$prepared$metadata,summary$metadata)
+  expect_equal(h$prepared$data$v,c(3,8))
+})
