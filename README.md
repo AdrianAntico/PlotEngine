@@ -1,115 +1,1472 @@
 # VisualizationIntelligence
 
-VisualizationIntelligence transmits native Apache ECharts option lists from R
-to a locally pinned ECharts 6.1.0 htmlwidget. Indexes, option structure, and
-data values stay as the caller wrote them.
+VisualizationIntelligence 0.3.0 draws [Apache ECharts](https://echarts.apache.org/) 6.1.0 charts from R. Pass a `data.table`, or a native ECharts option, and the installed htmlwidget renders it. The figures on this page are screenshots and one animation of that widget.
 
-Canonical main is the qualified 0.2.0 package. This development branch contains
-the combined 0.3.0 high-level chart/configuration/data candidate and an
-[experimental competitive API study](inst/competitive-1.0/PROTOCOL.md).
-The candidate is not a qualified release: complete native dataset admission
-remains unresolved. API selection remains open.
+Prepared charts draw the rows, units, and currentness you supply. Fitting, binning, and missing scene entities stay with the caller. A caption such as `Source: quarters; currentness: unknown` is the metadata from the example, printed by the chart.
 
-The package includes maintained chart constructors, composition, themes,
-layouts and data preparation as well as the native renderer. Start with the
-[high-level API guide](inst/HIGHLEVEL_API_0_3_0.md); the examples below describe
-the lower-level rendering contract in [`CONTRACT.md`](CONTRACT.md), also installed
-at `system.file("CONTRACT.md", package = "VisualizationIntelligence")`.
-AnalyticsWorkstation integration remains a separately qualified migration.
 
-Rendering does not depend on the echarts4r or echarty R packages.
+This development candidate uses the selected hybrid API: named constructors, composable layers and full native ECharts access. See [the public API](inst/API_DIRECTION_0_3_0.md), [live updates](inst/LIVE_UPDATE_1_0.md), [scene/selection workflows](inst/PRODUCT_COMPLETION_1_1.md) and the [capability catalog](inst/catalog/OVERVIEW-0.3.0.md). Exact engineering results and limitations are separate from release qualification; AnalyticsWorkstation integration remains a separate migration.
+
+## Look first
+
+<p>
+<img src="man/figures/vi-hero.png" width="280" alt="Cafe orders: blue revenue bars and an orange visits line">
+<img src="man/figures/vi-pie.png" width="220" alt="Donut of shop, web, and wholesale orders">
+<img src="man/figures/vi-bars.png" width="280" alt="Actual and planned quarterly bars">
+<img src="man/figures/vi-mixed.png" width="280" alt="Bars, a line, a margin band, a target line, and a peak label">
+<img src="man/figures/vi-grouped.png" width="280" alt="North and South lines, with a gap in North at week 2">
+<img src="man/figures/vi-interval.png" width="280" alt="Estimate, observations, and a supplied prediction band">
+<img src="man/figures/vi-histogram.png" width="280" alt="Histogram of supplied ticket bins in minutes">
+<img src="man/figures/vi-heatmap.png" width="280" alt="Heatmap of supplied regional differences">
+<img src="man/figures/vi-candlestick.png" width="280" alt="Supplied open, close, low, and high prices">
+<img src="man/figures/vi-sankey.png" width="280" alt="Sankey of supplied flows">
+<img src="man/figures/vi-network.png" width="280" alt="Network laid out at supplied coordinates">
+<img src="man/figures/vi-treemap.png" width="280" alt="Treemap of a supplied budget hierarchy">
+<img src="man/figures/vi-sunburst.png" width="240" alt="Sunburst of the same supplied budget">
+<img src="man/figures/vi-funnel.png" width="220" alt="Funnel of supplied stage volumes">
+<img src="man/figures/vi-gauge.png" width="200" alt="Midnight gauge at -10 degrees Celsius">
+<img src="man/figures/vi-custom.png" width="280" alt="Custom series drawing supplied score ranges">
+<img src="man/figures/vi-zoom.png" width="280" alt="Line chart with a zoom slider and toolbox">
+<img src="man/figures/vi-scene.png" width="280" alt="Layered scoring pipeline with orthogonal connectors">
+<img src="man/figures/vi-board.png" width="300" alt="Board with lines, a heatmap, and a funnel">
+<img src="man/figures/vi-scene.gif" width="300" alt="The scoring pipeline animating as Review appears">
+</p>
+
+## Available in this version
+
+- Native ECharts options: bars, lines, pies, two axes, zoom, a toolbox, and click handlers.
+- Prepared charts: bars, lines, areas, scatters, histograms, densities, QQ plots, residuals, calibration and ROC coordinates, intervals, heatmaps, candlesticks, Sankey, networks, treemaps, sunbursts, funnels, and gauges.
+- A custom series whose painter is a JavaScript function you register by name.
+- Boards, tabs, and sections.
+- Process scenes from the nodes, edges, and groups you supply, including a transition when the next scene replaces the current chart.
+- Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
+
+Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.
+
+## Later
+
+These names are reserved so the map stays honest. They have no example because they are not on this public surface.
+
+- **Evolution Visualization.**
+- **The page-level live channel** (`window.VisualizationIntelligence`). Updating a chart that is already open is available today through `vi_controls()`, and the scene animation below is that reset path.
 
 ## Install
 
-From a local source tree, against a library you choose:
+From a local source tree, into a library you choose:
 
 ```r
 install.packages("path/to/VisualizationIntelligence", repos = NULL, type = "source")
 ```
 
-The package needs R (>= 4.1.0) and htmlwidgets. Tabular payloads may be data
-frames or data.tables. The renderer reads them with base R.
+R >= 4.1.0. The package imports htmlwidgets, data.table, htmltools, jsonlite, and tools. ECharts 6.1.0 is pinned inside the package.
 
-## Render an option list
+## Cafe orders
+
+<img src="man/figures/vi-hero.png" width="720" alt="Cafe orders: blue revenue bars and an orange visits line on a second axis">
+
+A native option plus a `data.table` payload. `yAxisIndex = 1L` stays the JSON number `1`. The click handler is JavaScript passed through `vi_on()`, not a string stored inside the option.
+
+<details>
+<summary>Copy this example</summary>
 
 ```r
-library(VisualizationIntelligence)
-
+orders <- data.table::data.table(
+  month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  revenue = c(42, 48, 45, 61, 58, 72),
+  visits = c(320, 340, 300, 410, 390, 460)
+)
+payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
 option <- list(
-  xAxis = list(type = "category", data = list("Jan", "1+2", "true", "Apr")),
+  backgroundColor = "#ffffff",
+  color = list("#1763b1", "#d87913"),
+  textStyle = list(fontFamily = "system-ui, sans-serif", color = "#18263b"),
+  title = list(text = "Cafe orders", left = "center", textStyle = list(fontSize = 18, fontWeight = "600")),
+  legend = list(top = 36),
+  tooltip = list(trigger = "axis"),
+  grid = list(top = 84, left = 64, right = 72, bottom = 48),
+  xAxis = list(type = "category"),
   yAxis = list(
-    list(type = "value", name = "Water"),
-    list(type = "value", name = "Temp")
+    list(type = "value", name = "Revenue"),
+    list(type = "value", name = "Visits")
   ),
   series = list(
-    list(type = "bar", name = "Rain", data = c(10, 20, 30, 40)),
-    list(type = "line", name = "Temp", yAxisIndex = 1L, data = c(2, 4, 6, 8))
-  )
+    list(type = "bar", name = "Revenue", encode = list(x = "month", y = "revenue")),
+    list(
+      type = "line", name = "Visits", yAxisIndex = 1L, smooth = TRUE,
+      encode = list(x = "month", y = "visits")
+    )
+  ),
+  animation = FALSE
 )
-
-vi_render(option, width = 960, height = 560)
+VisualizationIntelligence::vi_render(
+  VisualizationIntelligence::vi_chart(
+    option,
+    VisualizationIntelligence::vi_controls(on = VisualizationIntelligence::vi_on(
+      "click",
+      "function(params) { console.log(params.name); }"
+    ))
+  ),
+  payload,
+  width = 960,
+  height = 540
+)
 ```
 
-`yAxisIndex = 1L` is the second value axis. It is transmitted as the JSON
-number `1`.
+</details>
 
-## Attach a table
+## Orders by channel
+
+<img src="man/figures/vi-pie.png" width="480" alt="Donut chart of Shop, Web, and Wholesale orders">
+
+Pie is a native ECharts series drawn with `vi_render()`.
+
+<details>
+<summary>Copy this example</summary>
 
 ```r
-payload <- vi_payload(
-  data.frame(product = c("Matcha", "Walnut"), amount = c(43.3, 72.4)),
-  id = "products"
+slices <- data.table::data.table(
+  channel = c("Shop", "Web", "Wholesale"),
+  orders = c(46, 32, 18)
 )
+VisualizationIntelligence::vi_render(list(
+  backgroundColor = "#ffffff",
+  color = list("#1763b1", "#d87913", "#09846f"),
+  textStyle = list(fontFamily = "system-ui, sans-serif", color = "#18263b"),
+  title = list(text = "Orders by channel", left = "center"),
+  tooltip = list(trigger = "item"),
+  series = list(list(
+    type = "pie",
+    radius = c("38%", "66%"),
+    center = c("50%", "56%"),
+    data = lapply(seq_len(nrow(slices)), function(i) {
+      list(name = slices$channel[[i]], value = slices$orders[[i]])
+    })
+  )),
+  animation = FALSE
+), width = 720, height = 520)
+```
+
+</details>
+
+## Actual and planned
+
+<img src="man/figures/vi-bars.png" width="720" alt="Grouped bars of actual and planned revenue by quarter">
+
+`vi_bars()` reads a prepared table. Apply the report theme afterwards with `vi_style()`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+quarters <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    quarter = c("Q1", "Q2", "Q3", "Q4"),
+    actual = c(80, 110, 128, 105),
+    planned = c(90, 100, 120, 115)
+  ),
+  list(
+    source = list(id = "quarters"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("actual"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("planned"), unit = "USD")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_bars(
+  quarters, "quarter", c("actual", "planned"),
+  title = "Actual and planned"
+)
+chart <- VisualizationIntelligence::vi_style(
+  chart,
+  VisualizationIntelligence::vi_theme("report"),
+  options = list(animation = FALSE)
+)
+VisualizationIntelligence::vi_widget(chart, width = 960, height = 540)
+```
+
+</details>
+
+## Revenue and margin
+
+<img src="man/figures/vi-mixed.png" width="720" alt="Actual bars, planned line, margin area, a dashed target, and a Peak label on Q3">
+
+One prepared table, three series, a reference line at 100, and a label on Q3. Margin uses the second value axis, so its band fills that panel.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+wide <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    quarter = c("Q1", "Q2", "Q3", "Q4"),
+    actual = c(80, 110, 128, 105),
+    planned = c(90, 100, 120, 115),
+    margin = c(0.18, 0.23, 0.26, 0.21)
+  ),
+  list(
+    source = list(id = "mixed"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("actual"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("planned"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("margin"), unit = "ratio")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_compose(
+  wide, "quarter",
+  list(
+    VisualizationIntelligence::vi_series("actual", "bar"),
+    VisualizationIntelligence::vi_series("planned", "line"),
+    VisualizationIntelligence::vi_series("margin", "area", axis = 1L)
+  ),
+  title = "Revenue and margin",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+chart <- VisualizationIntelligence::vi_reference(
+  chart, 100, series = "actual", labels = "Target",
+  options = list(lineStyle = list(color = "#7654a7", type = "dashed"))
+)
+chart <- VisualizationIntelligence::vi_annotation(chart, "Q3", 128, "Peak", series = "actual")
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 560
+)
+```
+
+</details>
+
+## Regional orders
+
+<img src="man/figures/vi-grouped.png" width="720" alt="North and South order lines. North has no point at week 2">
+
+Long data from `vi_prepare_series()`. The missing North week stays a gap.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+long <- VisualizationIntelligence::vi_prepare_series(
+  data.table::data.table(
+    week = c("W1", "W2", "W3", "W4", "W5"),
+    North = c(7, NA, 9, 11, 10),
+    South = c(6, 7, 10, 9, 12)
+  ),
+  id = "week",
+  measure = c("North", "South"),
+  units = c(North = "count", South = "count"),
+  metadata = list(
+    source = list(id = "regions"),
+    currentness = "unknown",
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_grouped(
+  long, "week", "value", type = "line",
+  title = "Regional orders",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 540
+)
+```
+
+</details>
+
+## Supplied bins
+
+<img src="man/figures/vi-histogram.png" width="720" alt="Histogram of supplied bins from 0 to 60 minutes, counted in tickets">
+
+You supply the bin edges, the closure, and the counts. The chart does not choose a bin width.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+bins <- VisualizationIntelligence::vi_prepare_distribution(
+  data.table::data.table(
+    lower = c(0, 10, 20, 30, 40, 50),
+    upper = c(10, 20, 30, 40, 50, 60),
+    count = c(2, 8, 15, 11, 6, 2),
+    closure = "[)"
+  ),
+  "histogram",
+  list(
+    source = list(id = "ticket-bins"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("lower"), unit = "minutes"),
+      list(ref = VisualizationIntelligence::vi_ref("upper"), unit = "minutes"),
+      list(ref = VisualizationIntelligence::vi_ref("count"), unit = "tickets")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_distribution(bins, "histogram", title = "Supplied bins")
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 540
+)
+```
+
+</details>
+
+Density and QQ use the same constructor. A box, correlation, or violin table can be prepared and stored. Histogram, density, and QQ are the distribution charts this version draws.
+
+<details>
+<summary>Density, QQ, and a stored box shape</summary>
+
+```r
+density <- VisualizationIntelligence::vi_prepare_distribution(
+  data.table::data.table(x = c(0, 1, 2, 3), y = c(0.1, 0.4, 0.4, 0.1)),
+  "density",
+  list(
+    source = list(id = "density"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("x"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("y"), unit = "1/USD")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+VisualizationIntelligence::vi_distribution(density, "density", title = "Supplied density")
+```
+
+```r
+qq <- VisualizationIntelligence::vi_prepare_distribution(
+  data.table::data.table(
+    position = c(0.25, 0.5, 0.75),
+    theoretical = c(-0.67, 0, 0.67),
+    observed = c(-0.4, 0.1, 0.8)
+  ),
+  "qq",
+  list(
+    source = list(id = "qq"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("theoretical"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("observed"), unit = "USD")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+VisualizationIntelligence::vi_distribution(qq, "qq", title = "Supplied quantiles")
+```
+
+```r
+box <- VisualizationIntelligence::vi_prepare_distribution(
+  data.table::data.table(
+    lower_whisker = 1, q1 = 2, median = 3, q3 = 4, upper_whisker = 6
+  ),
+  "box",
+  list(
+    source = list(id = "box"),
+    currentness = "unknown",
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+box$metadata$shape
+```
+
+</details>
+
+## Supplied residuals
+
+<img src="man/figures/vi-residuals.png" width="720" alt="Residual scatter around zero against supplied fitted values">
+
+Residuals, calibration, and ROC coordinates are drawn as you supply them. The chart does not fit a line or compute a rate.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+residuals <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    fitted = c(2, 4, 6, 8, 10, 12, 14, 16),
+    residual = c(-1.2, 0.4, 0.8, -0.3, 0.2, -0.6, 0.9, -0.1)
+  ),
+  list(
+    source = list(id = "residuals"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("fitted"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("residual"), unit = "USD")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_diagnostic(
+  residuals, "fitted", "residual", kind = "residuals",
+  title = "Supplied residuals"
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 540
+)
+```
+
+</details>
+
+<details>
+<summary>Calibration and ROC coordinates</summary>
+
+```r
+rates <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(predicted = c(0.2, 0.5, 0.8), observed = c(0.1, 0.55, 0.7)),
+  list(
+    source = list(id = "rates"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("predicted"), unit = "rate"),
+      list(ref = VisualizationIntelligence::vi_ref("observed"), unit = "rate")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+VisualizationIntelligence::vi_diagnostic(
+  rates, "predicted", "observed", kind = "calibration",
+  title = "Supplied calibration"
+)
+```
+
+```r
+roc <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(threshold = c(0.1, 0.4, 0.9), detection = c(0.2, 0.6, 0.95)),
+  list(
+    source = list(id = "roc"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("threshold"), unit = "rate"),
+      list(ref = VisualizationIntelligence::vi_ref("detection"), unit = "rate")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+VisualizationIntelligence::vi_diagnostic(
+  roc, "threshold", "detection", kind = "roc",
+  title = "Supplied ROC coordinates"
+)
+```
+
+</details>
+
+## Supplied prediction interval
+
+<img src="man/figures/vi-interval.png" width="720" alt="Line, points, and a connected prediction band at level 0.8">
+
+The band is the lower and upper columns in the table. `vi_interval()` connects adjacent rows. `vi_uncertainty()` draws the same supplied endpoints on their own.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+interval_meta <- list(
+  source = list(id = "forecast"),
+  currentness = "unknown",
+  units = list(
+    list(ref = VisualizationIntelligence::vi_ref("estimate"), unit = "USD"),
+    list(ref = VisualizationIntelligence::vi_ref("observed"), unit = "USD"),
+    list(ref = VisualizationIntelligence::vi_ref("lower"), unit = "USD"),
+    list(ref = VisualizationIntelligence::vi_ref("upper"), unit = "USD")
+  ),
+  uncertainty = list(list(
+    id = "prediction",
+    target = VisualizationIntelligence::vi_ref("estimate"),
+    lower = VisualizationIntelligence::vi_ref("lower"),
+    upper = VisualizationIntelligence::vi_ref("upper"),
+    kind = "prediction",
+    level = 0.8
+  )),
+  limitations = "Literal illustrative inputs for the README."
+)
+forecast <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    step = 1:6,
+    estimate = c(10, 12, 13, 16, 15, 18),
+    observed = c(9, 12, 12, 15, 16, 17),
+    lower = c(8, 10, 11, 14, 13, 15),
+    upper = c(12, 15, 16, 19, 17, 21)
+  ),
+  interval_meta
+)
+chart <- VisualizationIntelligence::vi_compose(
+  forecast, "step",
+  list(
+    VisualizationIntelligence::vi_series("estimate", "line"),
+    VisualizationIntelligence::vi_series("observed", "scatter")
+  ),
+  intervals = list(VisualizationIntelligence::vi_interval("estimate", "prediction", connect = TRUE)),
+  x_type = "value",
+  title = "Supplied prediction interval",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 560
+)
+```
+
+</details>
+
+<details>
+<summary><code>vi_uncertainty()</code></summary>
+
+```r
+interval_meta <- list(
+  source = list(id = "forecast"),
+  currentness = "unknown",
+  units = list(
+    list(ref = VisualizationIntelligence::vi_ref("estimate"), unit = "USD"),
+    list(ref = VisualizationIntelligence::vi_ref("lower"), unit = "USD"),
+    list(ref = VisualizationIntelligence::vi_ref("upper"), unit = "USD")
+  ),
+  uncertainty = list(list(
+    id = "prediction",
+    target = VisualizationIntelligence::vi_ref("estimate"),
+    lower = VisualizationIntelligence::vi_ref("lower"),
+    upper = VisualizationIntelligence::vi_ref("upper"),
+    kind = "prediction",
+    level = 0.8
+  )),
+  limitations = "Literal illustrative inputs for the README."
+)
+forecast <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    step = 1:6,
+    estimate = c(10, 12, 13, 16, 15, 18),
+    lower = c(8, 10, 11, 14, 13, 15),
+    upper = c(12, 15, 16, 19, 17, 21)
+  ),
+  interval_meta
+)
+VisualizationIntelligence::vi_uncertainty(
+  forecast, "step", "estimate", "prediction",
+  connect = TRUE, title = "Supplied prediction interval"
+)
+```
+
+</details>
+
+## Supplied differences
+
+<img src="man/figures/vi-heatmap.png" width="720" alt="Blue-to-orange heatmap. South week 3 is absent and North week 4 is missing">
+
+The color domain is the one you pass. An absent South/week-3 row and a missing North/week-4 value both stay empty.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+cells <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    week = factor(c("W1", "W2", "W3", "W4", "W1", "W2", "W4"), levels = c("W1", "W2", "W3", "W4")),
+    region = factor(c("North", "North", "North", "North", "South", "South", "South"), levels = c("North", "South")),
+    difference = c(-2, 1, 3, NA, 0, -1, 4)
+  ),
+  list(
+    source = list(id = "cells"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("difference"), unit = "USD")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_heatmap(
+  cells, "week", "region", "difference",
+  domain = c(-3, 4),
+  colors = c("#1763b1", "#f8fafc", "#d87913"),
+  title = "Supplied differences",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 540
+)
+```
+
+</details>
+
+## Supplied prices
+
+<img src="man/figures/vi-candlestick.png" width="720" alt="Candlesticks for six supplied sessions, green up and red down">
+
+Open, close, low, and high come from the table. The value axis starts from the chart default, so the candles sit in the upper part of the panel.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+prices <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    day = as.Date(c("2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09")),
+    open = c(102, 108, 105, 112, 109, 114),
+    close = c(108, 104, 111, 109, 115, 112),
+    low = c(100, 102, 103, 107, 108, 110),
+    high = c(110, 110, 114, 114, 117, 118)
+  ),
+  list(
+    source = list(id = "prices"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("open"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("close"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("low"), unit = "USD"),
+      list(ref = VisualizationIntelligence::vi_ref("high"), unit = "USD")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_candlestick(
+  prices, "day",
+  title = "Supplied prices",
+  theme = VisualizationIntelligence::vi_theme("report"),
+  series_options = list(itemStyle = list(
+    color = "#09846f", color0 = "#b33d53",
+    borderColor = "#09846f", borderColor0 = "#b33d53"
+  ))
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 540
+)
+```
+
+</details>
+
+## Supplied flows
+
+<img src="man/figures/vi-sankey.png" width="720" alt="Sankey from Inbound into Research and Delivery, then to Complete">
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+flow_nodes <- data.table::data.table(
+  id = c("in", "research", "delivery", "out"),
+  label = c("Inbound", "Research", "Delivery", "Complete")
+)
+flow_links <- data.table::data.table(
+  source = c("in", "in", "research", "delivery"),
+  target = c("research", "delivery", "out", "out"),
+  flow = c(7.25, 4.75, 7.25, 4.75)
+)
+network <- VisualizationIntelligence::vi_prepare_network(
+  flow_nodes, flow_links,
+  list(
+    source = list(id = "flow"),
+    currentness = "unknown",
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_sankey(
+  network, weight = "flow", label = "label",
+  title = "Supplied flows",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 560
+)
+```
+
+</details>
+
+## Supplied positions
+
+<img src="man/figures/vi-network.png" width="720" alt="Four nodes at supplied x and y positions, with the same flows as links">
+
+`layout = "none"` keeps the coordinates on the node table.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+placed <- data.table::data.table(
+  id = c("in", "research", "delivery", "out"),
+  label = c("Inbound", "Research", "Delivery", "Complete"),
+  x = c(0, 1, 1, 2),
+  y = c(1, 0, 2, 1)
+)
+flow_links <- data.table::data.table(
+  source = c("in", "in", "research", "delivery"),
+  target = c("research", "delivery", "out", "out"),
+  flow = c(7.25, 4.75, 7.25, 4.75)
+)
+placed_net <- VisualizationIntelligence::vi_prepare_network(
+  placed, flow_links,
+  list(
+    source = list(id = "placed-flow"),
+    currentness = "unknown",
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_network(
+  placed_net, label = "label", weight = "flow",
+  layout = "none", x = "x", y = "y",
+  title = "Supplied positions",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 560
+)
+```
+
+</details>
+
+## Supplied allocation
+
+<img src="man/figures/vi-treemap.png" width="720" alt="Treemap of Budget split into Research and Delivery">
+
+<img src="man/figures/vi-sunburst.png" width="520" alt="Sunburst of the same Budget hierarchy">
+
+Child values sum to their parent. The hierarchy records that relationship; the chart does not invent a remainder.
+
+<details>
+<summary>Treemap</summary>
+
+```r
+hierarchy <- VisualizationIntelligence::vi_prepare_hierarchy(
+  data.table::data.table(
+    id = c("root", "research", "delivery", "lab", "field", "local", "remote"),
+    parent = c(NA, "root", "root", "research", "research", "delivery", "delivery"),
+    label = c("Budget", "Research", "Delivery", "Lab", "Field", "Local", "Remote"),
+    value = c(100, 40, 60, 25, 15, 35, 25)
+  ),
+  roots = "root",
+  additive = TRUE,
+  metadata = list(
+    source = list(id = "budget"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("value"), unit = "USD")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_treemap(
+  hierarchy, label = "label",
+  title = "Supplied allocation",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 960, height = 560
+)
+```
+
+</details>
+
+<details>
+<summary>Sunburst</summary>
+
+```r
+hierarchy <- VisualizationIntelligence::vi_prepare_hierarchy(
+  data.table::data.table(
+    id = c("root", "research", "delivery", "lab", "field", "local", "remote"),
+    parent = c(NA, "root", "root", "research", "research", "delivery", "delivery"),
+    label = c("Budget", "Research", "Delivery", "Lab", "Field", "Local", "Remote"),
+    value = c(100, 40, 60, 25, 15, 35, 25)
+  ),
+  roots = "root",
+  additive = TRUE,
+  metadata = list(
+    source = list(id = "budget"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("value"), unit = "USD")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_sunburst(
+  hierarchy, label = "label",
+  title = "Supplied allocation",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 720, height = 640
+)
+```
+
+</details>
+
+## Supplied stages
+
+<img src="man/figures/vi-funnel.png" width="420" alt="Funnel from Visit through Start and Verify to Complete">
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+stages <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    stage = c("Visit", "Start", "Verify", "Complete"),
+    volume = c(1000, 680, 520, 210)
+  ),
+  list(
+    source = list(id = "stages"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("volume"), unit = "count")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_funnel(
+  stages, "stage", "volume", sort = "none",
+  title = "Supplied stages",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+  width = 720, height = 560
+)
+```
+
+</details>
+
+## Shop temperature
+
+<img src="man/figures/vi-gauge.png" width="390" alt="Dark gauge with the needle at -10 degrees Celsius, scale from -40 to 60">
+
+One row, an explicit minimum, and an explicit maximum.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+indicator <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(label = "Temperature", temperature = -10),
+  list(
+    source = list(id = "temperature"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("temperature"), unit = "degC")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+midnight <- VisualizationIntelligence::vi_theme("midnight")
+chart <- VisualizationIntelligence::vi_gauge(
+  indicator, "temperature", min = -40, max = 60, label = "label",
+  title = "Shop temperature", theme = midnight,
+  series_options = list(detail = list(formatter = "{value} degC"))
+)
+VisualizationIntelligence::vi_widget(
+  VisualizationIntelligence::vi_style(chart, midnight, options = list(animation = FALSE)),
+  width = 720, height = 520
+)
+```
+
+</details>
+
+## Supplied score ranges
+
+<img src="man/figures/vi-custom.png" width="720" alt="Horizontal range bars for North, South, and West">
+
+The painter is a real JavaScript function. `register_series` registers it by name, and the series points `renderItem` at that name. `update = "reset"` replaces the option on the same chart instance when this widget is drawn again.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+painter <- htmlwidgets::JS(paste0(
+  "function(params, api) {",
+  "var y = api.value(1);",
+  "var a = api.coord([api.value(0), y]);",
+  "var b = api.coord([api.value(2), y]);",
+  "return {type:'rect', shape:{",
+  "x:Math.min(a[0], b[0]), y:a[1] - 16, width:Math.abs(b[0] - a[0]), height:32",
+  "}, style:api.style()};}"
+))
+ranges <- data.table::data.table(
+  lane = c("North", "South", "West"),
+  start = c(18, 30, 12),
+  end = c(74, 62, 48)
+)
+option <- list(
+  backgroundColor = "#ffffff",
+  color = list("#1763b1"),
+  textStyle = list(fontFamily = "system-ui, sans-serif", color = "#18263b"),
+  title = list(text = "Supplied score ranges", left = "center"),
+  grid = list(top = 72, left = 80, right = 32, bottom = 40),
+  xAxis = list(type = "value", min = 0, max = 100, name = "Score"),
+  yAxis = list(type = "category", data = as.list(ranges$lane)),
+  series = list(list(
+    type = "custom",
+    name = "Range",
+    renderItem = "viRange",
+    data = lapply(seq_len(nrow(ranges)), function(i) {
+      list(
+        value = c(ranges$start[[i]], i - 1, ranges$end[[i]], i - 1),
+        itemStyle = list(color = c("#1763b1", "#d87913", "#09846f")[[i]])
+      )
+    })
+  )),
+  animation = FALSE
+)
+VisualizationIntelligence::vi_render(
+  VisualizationIntelligence::vi_chart(option, VisualizationIntelligence::vi_controls(
+    update = "reset",
+    register_series = list(name = "viRange", render = painter)
+  )),
+  width = 960,
+  height = 480
+)
+```
+
+</details>
+
+## Revenue, with zoom
+
+<img src="man/figures/vi-zoom.png" width="720" alt="Revenue line with a data-zoom slider at about 70 percent and toolbox icons">
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+orders <- data.table::data.table(
+  month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  revenue = c(42, 48, 45, 61, 58, 72),
+  visits = c(320, 340, 300, 410, 390, 460)
+)
+payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
+option <- c(
+  list(
+    backgroundColor = "#ffffff",
+    color = list("#1763b1"),
+    textStyle = list(fontFamily = "system-ui, sans-serif"),
+    title = list(text = "Revenue, with zoom", left = "center"),
+    grid = list(top = 72, left = 56, right = 24, bottom = 80),
+    xAxis = list(type = "category"),
+    yAxis = list(type = "value"),
+    series = list(list(
+      type = "line", name = "Revenue", smooth = TRUE,
+      encode = list(x = "month", y = "revenue")
+    )),
+    animation = FALSE
+  ),
+  VisualizationIntelligence::vi_zoom_options(start = 0, end = 70),
+  VisualizationIntelligence::vi_toolbox_options()
+)
+VisualizationIntelligence::vi_render(option, payload, width = 960, height = 540)
+```
+
+</details>
+
+## One page, three charts
+
+<img src="man/figures/vi-board.png" width="760" alt="A two-column board: regional lines and a heatmap above a funnel">
+
+Below 720 pixels the board stacks to one column. Give the page more width than that when you want the columns.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+long <- VisualizationIntelligence::vi_prepare_series(
+  data.table::data.table(
+    week = c("W1", "W2", "W3", "W4", "W5"),
+    North = c(7, NA, 9, 11, 10),
+    South = c(6, 7, 10, 9, 12)
+  ),
+  id = "week", measure = c("North", "South"),
+  units = c(North = "count", South = "count"),
+  metadata = list(source = list(id = "regions"), currentness = "unknown", limitations = "Literal illustrative inputs for the README.")
+)
+grouped <- VisualizationIntelligence::vi_grouped(
+  long, "week", "value", type = "line",
+  title = "Regional orders", theme = VisualizationIntelligence::vi_theme("report")
+)
+cells <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(
+    week = factor(c("W1", "W2", "W3", "W4", "W1", "W2", "W4"), levels = c("W1", "W2", "W3", "W4")),
+    region = factor(c("North", "North", "North", "North", "South", "South", "South"), levels = c("North", "South")),
+    difference = c(-2, 1, 3, NA, 0, -1, 4)
+  ),
+  list(
+    source = list(id = "cells"), currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("difference"), unit = "USD")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+heat <- VisualizationIntelligence::vi_heatmap(
+  cells, "week", "region", "difference",
+  domain = c(-3, 4), colors = c("#1763b1", "#f8fafc", "#d87913"),
+  title = "Supplied differences", theme = VisualizationIntelligence::vi_theme("report")
+)
+stages <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(stage = c("Visit", "Start", "Verify", "Complete"), volume = c(1000, 680, 520, 210)),
+  list(
+    source = list(id = "stages"), currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("volume"), unit = "count")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+funnel <- VisualizationIntelligence::vi_funnel(
+  stages, "stage", "volume", title = "Supplied stages",
+  theme = VisualizationIntelligence::vi_theme("report")
+)
+board <- VisualizationIntelligence::vi_board(list(
+  VisualizationIntelligence::vi_panel(grouped, height = "300px"),
+  VisualizationIntelligence::vi_panel(heat, height = "300px"),
+  VisualizationIntelligence::vi_panel(funnel, height = "300px")
+), columns = 2)
+VisualizationIntelligence::vi_board_html(board)
+```
+
+</details>
+
+Printing a board, a set of tabs, a set of sections, or a chart layout opens the HTML. The examples call `vi_board_html()`, `vi_tabs_html()`, `vi_sections_html()`, and `vi_layout_widget()`.
+
+## Tabs and sections
+
+<img src="man/figures/vi-tabs.png" width="720" alt="Tabs with Regions selected, showing the regional order lines">
+
+<img src="man/figures/vi-sections.png" width="720" alt="Open sections: regional lines, then the scoring pipeline">
+
+<details>
+<summary>Tabs</summary>
+
+```r
+long <- VisualizationIntelligence::vi_prepare_series(
+  data.table::data.table(
+    week = c("W1", "W2", "W3", "W4", "W5"),
+    North = c(7, NA, 9, 11, 10),
+    South = c(6, 7, 10, 9, 12)
+  ),
+  id = "week", measure = c("North", "South"),
+  units = c(North = "count", South = "count"),
+  metadata = list(source = list(id = "regions"), currentness = "unknown", limitations = "Literal illustrative inputs for the README.")
+)
+grouped <- VisualizationIntelligence::vi_grouped(
+  long, "week", "value", type = "line",
+  title = "Regional orders", theme = VisualizationIntelligence::vi_theme("report")
+)
+scene <- VisualizationIntelligence::vi_scene(
+  data.table::data.table(
+    id = c("orders", "customers", "join", "clean", "score", "dashboard"),
+    label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
+    group = c("sources", "sources", "prepare", "prepare", "model", "publish")
+  ),
+  data.table::data.table(
+    id = c("orders-join", "customers-join", "join-clean", "clean-score", "score-dashboard"),
+    source = c("orders", "customers", "join", "clean", "score"),
+    target = c("join", "join", "clean", "score", "dashboard"),
+    route = "orthogonal",
+    label = c("extract", "extract", "fit", "train", "publish")
+  ),
+  data.table::data.table(
+    id = c("sources", "prepare", "model", "publish"),
+    label = c("Sources", "Prepare", "Model", "Publish")
+  ),
+  layout = "layered", title = "Scoring pipeline",
+  transition = FALSE, style = list(route = "orthogonal")
+)
+VisualizationIntelligence::vi_tabs_html(VisualizationIntelligence::vi_tabs(
+  list(Regions = grouped, Pipeline = scene),
+  height = "460px"
+))
+```
+
+</details>
+
+<details>
+<summary>Sections</summary>
+
+```r
+long <- VisualizationIntelligence::vi_prepare_series(
+  data.table::data.table(
+    week = c("W1", "W2", "W3", "W4", "W5"),
+    North = c(7, NA, 9, 11, 10),
+    South = c(6, 7, 10, 9, 12)
+  ),
+  id = "week", measure = c("North", "South"),
+  units = c(North = "count", South = "count"),
+  metadata = list(source = list(id = "regions"), currentness = "unknown", limitations = "Literal illustrative inputs for the README.")
+)
+grouped <- VisualizationIntelligence::vi_grouped(
+  long, "week", "value", type = "line",
+  title = "Regional orders", theme = VisualizationIntelligence::vi_theme("report")
+)
+scene <- VisualizationIntelligence::vi_scene(
+  data.table::data.table(
+    id = c("orders", "customers", "join", "clean", "score", "dashboard"),
+    label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
+    group = c("sources", "sources", "prepare", "prepare", "model", "publish")
+  ),
+  data.table::data.table(
+    id = c("orders-join", "customers-join", "join-clean", "clean-score", "score-dashboard"),
+    source = c("orders", "customers", "join", "clean", "score"),
+    target = c("join", "join", "clean", "score", "dashboard"),
+    route = "orthogonal",
+    label = c("extract", "extract", "fit", "train", "publish")
+  ),
+  data.table::data.table(
+    id = c("sources", "prepare", "model", "publish"),
+    label = c("Sources", "Prepare", "Model", "Publish")
+  ),
+  layout = "layered", title = "Scoring pipeline",
+  transition = FALSE, style = list(route = "orthogonal")
+)
+VisualizationIntelligence::vi_sections_html(VisualizationIntelligence::vi_sections(list(
+  Regions = list(grouped),
+  Pipeline = list(scene)
+), height = "420px", open = TRUE))
+```
+
+</details>
+
+## Scoring pipeline
+
+<img src="man/figures/vi-scene.png" width="720" alt="Layered pipeline: Sources, Prepare, Model, and Publish, with orthogonal labeled connectors">
+
+The still is one scene, with animation off. Nodes, edges, and groups are the whole diagram. A layered layout places anything that does not already have both coordinates.
+
+<img src="man/figures/vi-scene.gif" width="720" alt="Animation of the same pipeline as a Review step appears between Score and Dashboard">
+
+The animation is one live chart. `transition = TRUE` sets `update = "reset"` and ECharts `universalTransition`. The first scene is drawn, then the second scene replaces it on that same instance. In Shiny, return the next `vi_render()` from the same output. Two separate calls in the console are two widgets. The frames in the GIF were captured from the installed widget during that reset.
+
+<details>
+<summary>The still</summary>
+
+```r
+nodes <- data.table::data.table(
+  id = c("orders", "customers", "join", "clean", "score", "dashboard"),
+  label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
+  group = c("sources", "sources", "prepare", "prepare", "model", "publish")
+)
+edges <- data.table::data.table(
+  id = c("orders-join", "customers-join", "join-clean", "clean-score", "score-dashboard"),
+  source = c("orders", "customers", "join", "clean", "score"),
+  target = c("join", "join", "clean", "score", "dashboard"),
+  route = "orthogonal",
+  label = c("extract", "extract", "fit", "train", "publish")
+)
+groups <- data.table::data.table(
+  id = c("sources", "prepare", "model", "publish"),
+  label = c("Sources", "Prepare", "Model", "Publish")
+)
+VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scene(
+  nodes, edges, groups,
+  layout = "layered", title = "Scoring pipeline",
+  transition = FALSE, style = list(route = "orthogonal")
+), width = 960, height = 560)
+```
+
+</details>
+
+<details>
+<summary>The two scenes in the animation</summary>
+
+```r
+groups <- data.table::data.table(
+  id = c("sources", "prepare", "model", "publish"),
+  label = c("Sources", "Prepare", "Model", "Publish")
+)
+first <- VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scene(
+  data.table::data.table(
+    id = c("orders", "customers", "join", "clean", "score", "dashboard"),
+    label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
+    group = c("sources", "sources", "prepare", "prepare", "model", "publish")
+  ),
+  data.table::data.table(
+    id = c("orders-join", "customers-join", "join-clean", "clean-score", "score-dashboard"),
+    source = c("orders", "customers", "join", "clean", "score"),
+    target = c("join", "join", "clean", "score", "dashboard"),
+    route = "orthogonal"
+  ),
+  groups,
+  layout = "layered", title = "Scoring pipeline",
+  transition = TRUE, style = list(route = "orthogonal")
+), width = 960, height = 560)
+second <- VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scene(
+  data.table::data.table(
+    id = c("orders", "customers", "join", "clean", "score", "review", "dashboard"),
+    label = c("Orders", "Customers", "Join", "Clean", "Score", "Review", "Dashboard"),
+    group = c("sources", "sources", "prepare", "prepare", "model", "model", "publish")
+  ),
+  data.table::data.table(
+    id = c("orders-join", "customers-join", "join-clean", "clean-score", "score-review", "review-dashboard"),
+    source = c("orders", "customers", "join", "clean", "score", "review"),
+    target = c("join", "join", "clean", "score", "review", "dashboard"),
+    route = "orthogonal"
+  ),
+  groups,
+  layout = "layered", title = "Scoring pipeline",
+  transition = TRUE, style = list(route = "orthogonal")
+), width = 960, height = 560)
+second
+```
+
+</details>
+
+## Update a chart that is already open
+
+`merge` calls `setOption` on the current instance. `reset` replaces the option on that same instance when the renderer and theme are unchanged. `replace` disposes and creates the chart again. `replace_merge` is sent only with `merge`, and one component name stays a JSON array.
+
+`group` and `connect = TRUE` join charts with `echarts.connect()`. `register_theme` runs before init.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+orders <- data.table::data.table(month = c("Jan", "Feb", "Mar"), revenue = c(42, 48, 45))
+payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
 option <- list(
   xAxis = list(type = "category"),
   yAxis = list(type = "value"),
-  series = list(list(type = "bar", encode = list(x = "product", y = "amount")))
+  series = list(list(type = "bar", encode = list(x = "month", y = "revenue"))),
+  animation = FALSE
 )
-vi_render(option, payload)
+controls <- VisualizationIntelligence::vi_controls(
+  renderer = "canvas",
+  theme = "paper",
+  register_theme = list(name = "paper", theme = list(backgroundColor = "#ffffff")),
+  init = list(useDirtyRect = TRUE),
+  group = "orders",
+  connect = TRUE,
+  update = "merge",
+  replace_merge = "series",
+  on = VisualizationIntelligence::vi_on(
+    "click",
+    "function(params) { console.log(params.name); }",
+    query = list(seriesType = "bar")
+  )
+)
+VisualizationIntelligence::vi_render(
+  VisualizationIntelligence::vi_chart(option, controls),
+  payload,
+  width = 640,
+  height = 360
+)
 ```
 
-When `option$dataset` and `payload$dataset` are both set, `vi_render()` stops
-instead of merging them.
+</details>
 
-## Numbers and times
+## Prepare a table
 
-Finite doubles on the HTML and Shiny payload are written with 17
-significant digits. htmlwidgets 1.6.4 reads `TOJSON_ARGS` only from a
-child named `x`, and `htmlwidgets:::createPayload(widget)` is that object.
-A direct `htmlwidgets:::toJSON(widget$x)` call keeps the 16-digit default.
-This package does not replace `htmlwidgets:::toJSON`. The payload JSON
-number parses back to the same binary64 value in JavaScript, including
-`1 + 2^-52`, subnormals, and `.Machine$double.xmax`. `NA` becomes JSON
-`null`. `Inf`, `-Inf`, and `NaN` stop `vi_render()`, including `Date`,
-`POSIXct`, `difftime`, and complex values. The caller data is left
-unchanged. A `Date` is `YYYY-MM-DD`. A `POSIXct` value is UTC ISO-8601 with
-six fractional digits. Instants closer than one microsecond can move by at
-most one microsecond. The full rules are in `CONTRACT.md`.
+These helpers reshape and describe tables. `vi_prepare_pareto()` records absolute shares on the prepared table. Draw those columns with one of the chart constructors above.
 
-## Rendering and presentation 0.2.0
-
-`vi_controls(connect = TRUE, group = "compare")` assigns `chart.group` and
-calls `echarts.connect` for that group. With `connect` FALSE, `chart.group`
-is empty and `data-vi-group` still records the requested name.
-`update = "merge"` applies the next option to the live chart.
-`update = "replace"` disposes and inits, which remains the default.
-The widget observes its element and resizes from the element's pixel box.
-
-`vi_board()` places independent charts on a CSS grid. Positions are
-1-based cell coordinates. Each panel keeps its own option, renderer, and
-handlers. `link` copies the widgets onto one connected group. A container
-query stacks the cells when the board is at most 720px wide.
+<details>
+<summary>Copy this example</summary>
 
 ```r
-vi_board(list(
-  vi_panel(vi_render(rain), row = 1, col = 1, rowspan = 2, height = "520px"),
-  vi_panel(vi_render(temp), row = 1, col = 2, height = "250px"),
-  vi_panel(vi_render(note), row = 2, col = 2, height = "250px")
-), link = "board-link")
+raw <- data.table::data.table(
+  region = c("South", "North", "North"),
+  day = as.Date(c("2026-01-02", "2026-01-03", "2026-01-10")),
+  orders = c(6, 7, NA_real_),
+  returns = c(1, 0, 2)
+)
+info <- VisualizationIntelligence::vi_column_info(raw)
+picked <- VisualizationIntelligence::vi_select_columns(raw, c("region", "day", "orders"))
+ordered <- VisualizationIntelligence::vi_order_rows(picked, "region")
+leveled <- VisualizationIntelligence::vi_order_categories(ordered, "region", levels = c("North", "South"))
+marked <- VisualizationIntelligence::vi_missing_indicators(leveled, "orders")
+weeks <- VisualizationIntelligence::vi_calendar_groups(marked, "day", "week", "week")
+long <- VisualizationIntelligence::vi_pivot_longer(
+  raw, c("region", "day"), c("orders", "returns"),
+  units = c(orders = "count", returns = "count")
+)
+wide <- VisualizationIntelligence::vi_pivot_wider(long, c("region", "day"))
+totals <- VisualizationIntelligence::vi_group_summary(
+  data.table::data.table(region = c("North", "North", "South"), orders = c(7, 9, 6)),
+  "region", "orders", "sum", "omit"
+)
+stats <- VisualizationIntelligence::vi_group_statistics(
+  data.table::data.table(region = c("North", "North", "South"), orders = c(7, 9, 6)),
+  "region",
+  list(orders_sum = list(column = "orders", method = "sum")),
+  "omit",
+  units = c(orders = "count"),
+  source = list(id = "regions")
+)
+prepared <- VisualizationIntelligence::vi_prepare_data(
+  raw,
+  list(
+    source = list(id = "orders"),
+    currentness = "unknown",
+    units = list(
+      list(ref = VisualizationIntelligence::vi_ref("orders"), unit = "count"),
+      list(ref = VisualizationIntelligence::vi_ref("returns"), unit = "count")
+    ),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+VisualizationIntelligence::vi_validate_data(prepared)
+payload <- VisualizationIntelligence::vi_data_payload(prepared, id = "orders")
+pareto <- VisualizationIntelligence::vi_prepare_pareto(
+  data.table::data.table(id = c("A", "B", "C"), score = c(6, 3, 1)),
+  "score", 2L, "absolute",
+  list(
+    source = list(id = "scores"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("score"), unit = "USD")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+list(weeks = weeks, wide = wide, totals = totals, stats = stats$data, pareto = pareto$data, rows = nrow(payload$dataset))
 ```
 
-Brush, selection, and drill-down are native ECharts options plus `vi_on()`
-handlers. `CONTRACT.md` has the working calls.
+</details>
+
+## A prepared line, a layout, and a file
+
+`vi_plot()` is the retained line, bar, area, or scatter. `vi_layout()` places complete charts side by side and does not share a scale. `vi_save()` writes HTML plus the local widget files next to it.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+prepared <- VisualizationIntelligence::vi_prepare_data(
+  data.table::data.table(month = c("Jan", "Feb", "Mar"), revenue = c(42, 48, 45)),
+  list(
+    source = list(id = "orders"),
+    currentness = "unknown",
+    units = list(list(ref = VisualizationIntelligence::vi_ref("revenue"), unit = "USD")),
+    limitations = "Literal illustrative inputs for the README."
+  )
+)
+chart <- VisualizationIntelligence::vi_plot(prepared, "month", "revenue", type = "line", title = "Revenue")
+option <- VisualizationIntelligence::vi_plot_option(chart)
+layout <- VisualizationIntelligence::vi_layout(list(chart, chart), ncol = 2L, height = 420)
+tags <- VisualizationIntelligence::vi_layout_widget(layout)
+file <- tempfile(fileext = ".html")
+VisualizationIntelligence::vi_save(chart, file)
+list(title = option$title$text, file = file)
+```
+
+</details>
+
+## Build an option from parts
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+series <- VisualizationIntelligence::vi_series_spec(
+  "bar", data = c(42, 48), name = "Revenue"
+)
+option <- VisualizationIntelligence::vi_cartesian_option(
+  series,
+  VisualizationIntelligence::vi_axis_spec("category", "Month", data = c("Jan", "Feb")),
+  VisualizationIntelligence::vi_axis_spec("value", "USD"),
+  title = "Revenue"
+)
+colors <- VisualizationIntelligence::vi_palette("okabe_ito", 3)
+theme <- VisualizationIntelligence::vi_theme_options("light", palette = colors)
+marks <- VisualizationIntelligence::vi_mark_line_options(100, labels = "Target")
+kept <- VisualizationIntelligence::vi_array(42)
+list(title = option$title$text, colors = unname(colors), mark = names(marks), first = kept[[1L]])
+```
+
+</details>
+
+`vi_array()` keeps a length-one vector as a JSON array. A length-one number such as `yAxisIndex = 1L` should stay a bare number, so leave that as `1L`.
+
+## Check an option before you draw it
+
+`vi_resolve_config()` stacks defaults, a theme, a family, a reusable fragment, and your option. `vi_clear()` removes a key. `vi_null()` writes JSON null. `vi_replace()` substitutes a whole value. `vi_config_validate()` checks the result against the pinned ECharts 6.1.0 schema.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+family <- VisualizationIntelligence::vi_config_family("cartesian")
+reusable <- VisualizationIntelligence::vi_config_reuse("paper", list(backgroundColor = "#ffffff"))
+override <- VisualizationIntelligence::vi_series_override(
+  "Revenue",
+  list(itemStyle = list(color = VisualizationIntelligence::vi_null()))
+)
+fresh <- VisualizationIntelligence::vi_replace(list(
+  type = "bar", name = "Revenue",
+  data = VisualizationIntelligence::vi_array(c(42, 48))
+))
+resolved <- VisualizationIntelligence::vi_resolve_config(
+  user = list(
+    title = list(text = "Revenue"),
+    tooltip = list(trigger = "axis", confine = VisualizationIntelligence::vi_clear()),
+    series = list(fresh)
+  ),
+  family = family,
+  reusable = list(reusable),
+  series = list(override),
+  theme = VisualizationIntelligence::vi_theme("report"),
+  defaults = VisualizationIntelligence::vi_presentation_defaults(),
+  clear = "legend"
+)
+checked <- VisualizationIntelligence::vi_config_validate(resolved$option)
+keys <- VisualizationIntelligence::vi_config_keys("tooltip")
+schema <- VisualizationIntelligence::vi_config_schema()
+paper <- VisualizationIntelligence::vi_config_theme(
+  option = list(backgroundColor = "#ffffff"),
+  name = "paper"
+)
+list(title = resolved$option$title$text, schema = schema$echarts, theme = paper$name, trigger = "trigger" %in% keys, checked = checked)
+```
+
+</details>
+
+## Find a capability
+
+The catalog describes chart families and their status. A record is discovery, not a promise that a constructor exists. Draw with the functions above.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+catalog <- VisualizationIntelligence::vi_capability_catalog("0.2.0")
+found <- VisualizationIntelligence::vi_capabilities(search = "bar")
+list(version = catalog$catalog_version, matches = length(found))
+```
+
+</details>
+
+`print()` on a payload, a controls object, or a `vi_chart` prints one contract line. `print()` on a catalog search prints the matching records.
+
+<details>
+<summary>Print the contract line</summary>
+
+```r
+payload <- VisualizationIntelligence::vi_payload(
+  data.table::data.table(month = "Jan", revenue = 42),
+  id = "orders"
+)
+controls <- VisualizationIntelligence::vi_controls(update = "merge", replace_merge = "series")
+chart <- VisualizationIntelligence::vi_chart(list(
+  xAxis = list(type = "category", data = list("Jan")),
+  yAxis = list(type = "value"),
+  series = list(list(type = "bar", data = c(42)))
+), controls)
+writeLines(capture.output(print(payload)))
+writeLines(capture.output(print(controls)))
+writeLines(capture.output(print(chart)))
+```
+
+</details>
+
+## Shiny
+
+The package does not import shiny. The host application supplies it. These two calls build the output container and the render function.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+output_binding <- VisualizationIntelligence::visualizationintelligenceOutput("orders", height = "420px")
+renderer <- VisualizationIntelligence::renderVisualizationintelligence({
+  VisualizationIntelligence::vi_render(list(
+    xAxis = list(type = "category", data = list("Jan", "Feb")),
+    yAxis = list(type = "value"),
+    series = list(list(type = "bar", data = c(42, 48)))
+  ))
+})
+list(output = output_binding, renderer = renderer)
+```
+
+</details>
+
+## Where the rules live
+
+[`CONTRACT.md`](CONTRACT.md) is the rendering contract, also installed at `system.file("CONTRACT.md", package = "VisualizationIntelligence")`. This README shows the calls that work on the public surface. When a call changes, this page changes with it.
 
 ## Configuration 0.3.0
 
@@ -136,87 +1493,5 @@ the pinned ECharts 6.1.0 schema, not from one R argument per property.
 
 ## License
 
-R source is AGPL-3.0-or-later. The vendored `echarts.min.js` is Apache ECharts
-6.1.0, unmodified, under the Apache License 2.0. See `NOTICE`.
+VisualizationIntelligence is AGPL-3.0-or-later. The bundled ECharts 6.1.0 file is Apache-2.0. Its license ships at `inst/htmlwidgets/lib/echarts-6.1.0/LICENSE`.
 
-## Prepared charts and capability discovery
-
-High-level constructors consume the data owner's prepared envelope and call the
-owned renderer. The complete envelope remains separately inspectable in R.
-
-```r
-prepared <- vi_prepare_data(data.frame(month=c("Jan","Feb"), rain=c(10,-3)),
-  metadata=list(units=list(list(ref=vi_ref("rain"),unit="mm")),
-                source=list(id="supplied-example"),currentness="unknown"))
-chart <- vi_plot(prepared, "month", "rain", type="bar", title="Supplied rain")
-chart
-chart$prepared$metadata
-vi_capabilities(priority="P0")
-```
-
-See [high-level authoring](inst/CODEX_HIGHLEVEL.md) and the
-[versioned capability catalog](inst/catalog/README.md):146 reusable capabilities,
-436 gallery mappings (core and GL) and82 maintained AutoPlots export obligations.
-The initial prepared Cartesian subset and native option helpers are implemented;
-family-specific analytical adapters and extension-dependent views remain explicit
-roadmap items. The historical0.1.0wire failure is retained in [issue1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1);0.1.1native-payload policy and exact-source qualification are separate.
-This draft integration does not qualify the complete shared release or change
-AnalyticsWorkstation dependencies.
-
-
-## 0.1.1 capability expansion
-
-Prepared grouped/signed bars, supplied histogram/density/QQ and diagnostic views,
-explicit supplied uncertainty endpoints/bands, finite palettes and responsive
-independent small multiples now have public constructors. See
-[the coherent public API and boundaries](inst/CAPABILITIES_0_1_1.md),
-[installed examples](inst/examples/capabilities-0.1.1.R) and
-[the versioned capability/migration catalog](inst/catalog/README.md).
-Exact-source release qualification is recorded separately from implementation; the
-installed chart subset is evaluated separately. AnalyticsWorkstation is unchanged.
-
-
-## 0.2.0 high-level capabilities
-
-Prepared network/Sankey, treemap/sunburst, OHLC, funnel, explicit-domain gauge and
-categorical heatmap constructors join reusable mixed components, multiple axes,
-long grouped series, supplied interval composition, references/annotations and
-four reusable theme presets. `vi_layout()` keeps full child envelopes and delegates
-placement to the owned `vi_board()` infrastructure. See [public usage and metadata
-boundaries](inst/HIGHLEVEL_0_2_0.md), [installed working examples](inst/examples/capabilities-0.2.0.R),
-[current capability discovery](inst/catalog/OVERVIEW-0.2.0.md) and [actual maintained
-AutoPlots task comparisons](inst/benchmarks/README-0.2.0.md).
-
-Constructor data and domain violations refuse before redraw/save; no hidden
-aggregation, fitting, balancing or missing-value repair occurs. Native
-`vi_chart()` options remain available for deliberate mappings beyond these APIs.
-Canonical release qualification is recorded separately from candidate evidence.
-AnalyticsWorkstation and its AutoPlots dependency remain unchanged.
-
-
-## Draft hybrid public API 0.3.0
-
-The selected API is implemented in this draft branch. It is not a canonical
-release: final integration remains pending native-dataset schema qualification.
-
-```r
-library(VisualizationIntelligence)
-d <- data.table::data.table(product = c("Cedar", "Pine"), revenue = c(12450, 10820))
-chart <- vi_create(d, "product", "revenue")
-vi_configure(chart, theme = "midnight", title = "Revenue review")
-```
-
-See [the high-level API guide](inst/HIGHLEVEL_API_0_3_0.md) and
-[all eight executable task examples](inst/examples/highlevel-api-0.3.0.R).
-Configuration is reusable through `vi_config()` and typed helpers; full native
-options use Grok's resolver. Data preparation uses Dots' qualified helpers.
-Existing constructors and the0.2.0 rollback remain preserved. The historical
-comparison and integration patch remain under `inst/api-design-0.3.0`.
-
-## Direct plots and trusted analytical inputs
-
-`vi_bar(data,"x","y")`, `vi_line()`, `vi_area()` and `vi_scatter()` accept supplied tables and variables directly, with discoverable named styling settings. Existing `vi_create()`/`vi_series()` composition and full native options remain available. [Trust boundary, column transport and examples](inst/TRUSTED_INPUT_0_3_0.md). This is an integrated development candidate, not an8+ qualification or final API selection. [Permanent live updates: issue13](https://github.com/AdrianAntico/VisualizationIntelligence/issues/13) stays on the roadmap.
-
-High-level API direction and working layers/live-instance examples: [hybrid API](inst/API_DIRECTION_0_3_0.md).
-
-Public Shiny/live update and direct customization examples: [live API](inst/LIVE_UPDATE_1_0.md).
