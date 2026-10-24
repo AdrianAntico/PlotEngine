@@ -98,7 +98,8 @@ vi_prepare_plot_data <- function(data, x, y, series=NULL, mode="retain", by=NULL
         .vi_data_stop("UNIT_MAPPING", "units", "unit records must refer to retained keys or source measures")
       measure_units <- Filter(function(u)u$ref$column %in% sources,m$units)
       if (length(measure_units)) {
-        units <- setNames(vapply(measure_units,`[[`,character(1),"unit"),vapply(measure_units,function(u)u$ref$column,character(1)))
+        units <- vapply(measure_units,`[[`,character(1),"unit")
+        names(units) <- vapply(measure_units,function(u)u$ref$column,character(1))
         if (!all(sources %in% names(units))) .vi_data_stop("INVALID_UNITS","units","declare all source measure units or leave all unknown")
       }
     }
