@@ -241,3 +241,17 @@ The timed scenes are grids of supplied nodes and the edges between consecutive i
 Heap for the 200-node reset was 6,882,071 bytes before init, 7,539,825 bytes before the reset, and 10,816,243 bytes after it. For 800 nodes those heaps were 7,018,553, 10,749,325, and 20,623,959. Reset keeps the chart id. The higher heap after reset is the previous model still attached.
 
 `vi_tabs()` showed one bar chart and kept the other in the page with the HTML `hidden` attribute. Both charts received group `shared`. Before the click the visible chart was 734 pixels wide and the hidden chart's client width was 0. After the click the revealed chart was 734 pixels wide. D3 and echarts-gl were not loaded.
+
+## Scene layout and connectors
+
+Measured on 2026-10-24 in headless Edge, canvas, pinned ECharts 6.1.0. `gc()` ran before each timed `setOption`. Timed copies set `animation` false. `getOption()` stayed outside the timer.
+
+`layout = "layered"` places every node from the supplied edges. Rank is the longest path. A cycle still receives a finite rank. Nodes in one rank keep group order, then id order. A group `parent` nests that box inside another group, and the layered box is recomputed from the placed members. A straight edge still meets the rectangle boundaries. `route = "orthogonal"` leaves the facing side and bends once. The painter draws an arrow at the target. A layered node that omits `width` grows with its label. Visible text stays an ordinal dimension. D3 was not added: this rank is a walk over the supplied edges, and the pin remains ECharts 6.1.0.
+
+The witness is a scoring pipeline. `Prepare` and `Model` sit inside `Pipeline`. `Sources` and `Report` are peers. Frame 1 has Orders, Customers, Join, Clean, Score, and Dashboard. Frame 2 adds Review on the Score rank. On an 800 by 520 chart the Score center converted to `[534.9, 291.5]`. The reset moved it to `[534.9, 241.1]` and kept the chart id. Resizing to a chart width of 400 moved that center to `[263.1, 291.5]`, the same data coordinate on the narrower plot. The display list contained the full labels `Orders`, `Customers`, `Join`, `Clean`, `Score`, `Dashboard`, and `Review`, the group labels, the relationship labels `extract`, `fit`, `train`, `publish`, and `check`, and arrow polygons. Highlighting `Review` painted stroke `#b45309`. The reset `setOption` took 12.9 ms.
+
+A layered chain of 200 nodes and 199 edges is 399 data items. `setOption` took 35.5 ms and the display list held 800 elements: each node draws a label and each edge draws a line plus an arrow. This is a different paint from the straight-line table above.
+
+Twelve alternating resets of the two pipeline frames took 4.6 to 7.2 ms each. Heap after `gc()` moved from 6,144,531 bytes to 6,454,923 bytes. It did not double on each reset.
+
+Two copies of that scene on one board, linked as `shared`, both highlighted Score after a click on the first chart. Each chart was 719 pixels wide and both reported group `shared`.

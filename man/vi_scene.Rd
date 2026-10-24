@@ -13,29 +13,34 @@ vi_scene(
   y_range = NULL,
   style = NULL,
   title = NULL,
-  transition = TRUE
+  transition = TRUE,
+  layout = NULL
 )
 }
 \arguments{
-\item{nodes}{A data frame or a list of records with \code{id}, \code{x},
-and \code{y}. Optional fields are \code{label}, \code{width},
-\code{height}, \code{group}, \code{fill}, and \code{stroke}.}
+\item{nodes}{A data frame or a list of records with \code{id}. \code{x}
+and \code{y} are required when \code{layout} is \code{"supplied"}.
+Optional fields are \code{label}, \code{width}, \code{height},
+\code{group}, \code{fill}, and \code{stroke}.}
 
 \item{edges}{A data frame or list of records with \code{id}, \code{source},
-and \code{target}, or \code{NULL}. Optional \code{color} and \code{width}.}
+and \code{target}, or \code{NULL}. Optional \code{color}, \code{width},
+\code{route} (\code{"straight"} or \code{"orthogonal"}), and
+\code{label}.}
 
 \item{groups}{A data frame or list of records with \code{id}, or
-\code{NULL}. Optional \code{label}, \code{pad}, and a box whose \code{x}
-and \code{y} are the center and whose \code{width} and \code{height} use
-the same system as a node. A node \code{group} that is not listed still
-draws a box.}
+\code{NULL}. Optional \code{label}, \code{parent}, \code{pad},
+\code{fill}, \code{stroke}, and a box whose \code{x} and \code{y} are
+the center and whose \code{width} and \code{height} use the same system
+as a node. A node \code{group} that is not listed still draws a box.
+Layered placement recomputes group boxes from the placed nodes.}
 
 \item{annotations}{A data frame or list of records with \code{id},
 \code{text}, \code{x}, and \code{y}, or \code{NULL}. Optional
 \code{color}.}
 
 \item{x_range, y_range}{Two finite numbers, low then high, or \code{NULL}
-to pad the supplied geometry.}
+to pad the geometry.}
 
 \item{style}{Named presentation overrides. Unknown names are refused.}
 
@@ -44,21 +49,29 @@ to pad the supplied geometry.}
 \item{transition}{When \code{TRUE}, the chart updates with
 \code{update = "reset"} and \code{universalTransition}. When
 \code{FALSE}, the same reset runs with animation off.}
+
+\item{layout}{\code{"supplied"}, \code{"layered"}, or \code{NULL}.
+\code{NULL} uses supplied centers when every node has them, and layers
+otherwise.}
 }
 \value{
 A \code{vi_chart} of contract version \code{"0.1.1"}.
 }
 \description{
-Nodes, relationships, groups, and annotations are already positioned.
-\code{x} and \code{y} are centers in the supplied coordinate system.
-\code{width} and \code{height} use that same system. An edge is a straight
-segment between the rectangle boundaries of its source and target. A group
-box is the padded bounds of its member nodes, or the box supplied on that
+\code{x} and \code{y} are centers. When every node supplies them, those
+centers are kept. When \code{layout} is \code{"layered"}, or a node omits
+\code{x} or \code{y}, every node is placed in layers from the supplied
+edges and groups. A layered node that omits \code{width} grows with its
+label. \code{width} and \code{height} use that same coordinate
+system. A straight edge meets the rectangle boundaries. An orthogonal
+edge leaves the facing side and bends once. The painter draws an arrow
+unless \code{style$arrow} is \code{FALSE}. A group box is the padded
+bounds of its members and nested groups, or the box supplied on that
 group. The result is a \code{vi_chart} whose custom series are registered
 by name. Visible text is an ordinal dimension on each item's value, which
-the painter reads with the custom-series ordinal accessor. A later chart
-with the same ids replaces the scene on the current
-instance when \code{transition} is \code{TRUE}, and a caller-supplied
-\code{universalTransition} runs. This function does not place nodes, parse
-source text, or invent a missing entity.
+the painter reads with the custom-series ordinal accessor. Nodes and
+relationships select by name. A later chart with the same ids replaces
+the scene on the current instance when \code{transition} is \code{TRUE},
+and a caller-supplied \code{universalTransition} runs. This function does
+not invent a relationship, parse source text, or invent a missing entity.
 }

@@ -571,20 +571,30 @@ as supplied. These objects use `visualizationintelligence.tabs` and
 stays `0.1.1`. `vi_layout()` stays the prepared-chart layout.
 
 `vi_scene()` accepts supplied nodes, relationships, groups, and annotations
-and returns a `vi_chart` of version `0.1.1`. `x` and `y` are centers in the
-supplied coordinate system. `width` and `height` use that system. An edge is
-the straight segment between the rectangle boundaries of its source and
-target. A group box is the padded bounds of its member nodes, or the center
-and size supplied on that group. The chart registers painters
+and returns a `vi_chart` of version `0.1.1`. `x` and `y` are centers.
+`width` and `height` use that system. When every node supplies `x` and `y`,
+those centers are kept. `layout = "layered"`, or a node that omits `x` or
+`y`, places every node in layers from the supplied edges. A layered node
+that omits `width` grows with its label. Nodes in one layer
+keep group order, then id order. A group `parent` nests that box inside
+another group. Layered placement recomputes group boxes from the placed
+members and adds a label band on the top. A supplied layout keeps a supplied
+group box. A straight edge is the segment between the rectangle boundaries
+of its source and target. `route = "orthogonal"` leaves the facing side of
+the source and enters the facing side of the target through one bend. The
+painter draws an arrow at the target unless `style$arrow` is `FALSE`. An
+edge `label` is an ordinal dimension. The chart registers painters
 `vi.scene.node`, `vi.scene.edge`, `vi.scene.group`, and `vi.scene.note`.
 Each series `renderItem` is that name. Visible text for a node, group, or
 annotation is an ordinal dimension on that item's `value`. The painter
-reads it with `api.ordinalRawValue`. `update` is `"reset"`.
-`transition = TRUE` sets series `universalTransition` and `animation`.
-`transition = FALSE` leaves animation off. Series ids and data ids are the
-supplied ids. A later scene that omits an id omits that entity. The function
-keeps the supplied positions. It does not place nodes with a graph
-algorithm, parse source text, or invent a missing entity. It does not load
+reads it with `api.ordinalRawValue`. Nodes and relationships use
+`selectedMode` `"single"`, an emphasis stroke, and a tooltip. A chart in a
+linked group forwards the clicked `name` with `highlight` and `select`.
+`update` is `"reset"`. `transition = TRUE` sets series `universalTransition`,
+`animation`, and `animationDurationUpdate`. `transition = FALSE` leaves
+animation off. Series ids and data ids are the supplied ids. A later scene
+that omits an id omits that entity. The function does not invent a
+relationship, parse source text, or fill a missing entity. It does not load
 D3 or `echarts-gl`, and it does not set `progressive` or `large`.
 
 ```r
@@ -597,6 +607,25 @@ vi_scene(
   ),
   edges = data.frame(id = "ingest-score", source = "ingest", target = "score"),
   groups = data.frame(id = "pipeline", label = "Pipeline"),
+  title = "Scoring pipeline"
+)
+
+vi_scene(
+  nodes = data.frame(
+    id = c("orders", "join", "score"),
+    group = c("sources", "prepare", "model")
+  ),
+  edges = data.frame(
+    id = c("orders-join", "join-score"),
+    source = c("orders", "join"),
+    target = c("join", "score"),
+    route = c("orthogonal", "orthogonal")
+  ),
+  groups = data.frame(
+    id = c("sources", "prepare", "model"),
+    label = c("Sources", "Prepare", "Model")
+  ),
+  layout = "layered",
   title = "Scoring pipeline"
 )
 

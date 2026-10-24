@@ -214,4 +214,123 @@ test_that("scene input refuses broken geometry and the contract names the scene"
   expect_match(contract, "visualizationintelligence.tabs", fixed = TRUE)
   expect_match(contract, "The package does not load D3", fixed = TRUE)
   expect_match(contract, "It does not load", fixed = TRUE)
+  expect_match(contract, "selectedMode", fixed = TRUE)
+  expect_match(contract, "layout = \"layered\"", fixed = TRUE)
+})
+
+test_that("layered placement, nested groups, and orthogonal routes keep identities", {
+  chain <- vi_scene(
+    list(list(id = "a"), list(id = "b"), list(id = "c")),
+    edges = list(
+      list(id = "ab", source = "a", target = "b"),
+      list(id = "bc", source = "b", target = "c")
+    ),
+    layout = "layered",
+    transition = FALSE
+  )
+  nodes <- scene_series(chain, "vi-scene-nodes")$data
+  expect_equal(scene_numbers(nodes[[1]]$value, 2L), c(0, 0))
+  expect_equal(scene_numbers(nodes[[2]]$value, 2L), c(32, 0))
+  expect_equal(scene_numbers(nodes[[3]]$value, 2L), c(64, 0))
+  edge <- scene_series(chain, "vi-scene-edges")$data[[1]]
+  expect_equal(edge$value, c(8, 0, 24, 0, 1.5))
+  expect_null(scene_series(chain, "vi-scene-edges")$dimensions)
+  expect_identical(scene_series(chain, "vi-scene-nodes")$selectedMode, "single")
+  expect_identical(scene_series(chain, "vi-scene-nodes")$emphasis$itemStyle$borderColor, "#b45309")
+  expect_s3_class(chain$option$tooltip$formatter, "JS_EVAL")
+  expect_identical(chain$option$animationDurationUpdate, 0)
+  expect_false(chain$option$animation)
+
+  moving <- vi_scene(
+    list(list(id = "a", x = 100, y = 100), list(id = "b")),
+    edges = list(list(id = "ab", source = "a", target = "b", route = "orthogonal")),
+    layout = "layered"
+  )
+  expect_equal(scene_numbers(scene_series(moving, "vi-scene-nodes")$data[[1]]$value, 2L), c(0, 0))
+  expect_identical(moving$option$animationDurationUpdate, 450)
+
+  pair <- vi_scene(
+    list(
+      list(id = "m"),
+      list(id = "p", group = "lane")
+    ),
+    layout = "layered"
+  )
+  placed <- scene_series(pair, "vi-scene-nodes")$data
+  expect_equal(scene_numbers(placed[[1]]$value, 2L), c(0, -12.5))
+  expect_equal(scene_numbers(placed[[2]]$value, 2L), c(0, 12.5))
+
+  boxed <- vi_scene(list(list(id = "only", group = "box")), layout = "layered")
+  expect_equal(scene_numbers(scene_series(boxed, "vi-scene-groups")$data[[1]]$value, 4L), c(0, 2, 24, 22))
+
+  nested <- vi_scene(
+    list(list(id = "A", x = 0, y = 0, width = 10, height = 10, group = "child")),
+    groups = list(
+      list(id = "child", label = "Child", parent = "outer", pad = 2),
+      list(id = "outer", label = "Outer", pad = 2)
+    )
+  )
+  groups <- scene_series(nested, "vi-scene-groups")$data
+  expect_identical(groups[[1]]$id, "outer")
+  expect_equal(scene_numbers(groups[[1]]$value, 4L), c(0, 0, 18, 18))
+  expect_identical(groups[[2]]$id, "child")
+  expect_equal(scene_numbers(groups[[2]]$value, 4L), c(0, 0, 14, 14))
+
+  orthogonal <- vi_scene(
+    list(
+      list(id = "A", x = 0, y = 0, width = 10, height = 10),
+      list(id = "B", x = 30, y = 40, width = 10, height = 10)
+    ),
+    edges = list(list(id = "diag", source = "A", target = "B", route = "orthogonal", label = "feeds"))
+  )
+  diag <- scene_series(orthogonal, "vi-scene-edges")$data[[1]]
+  expect_equal(scene_numbers(diag$value, 6L), c(0, 5, 30, 35, 1.5, 2))
+  expect_identical(diag$value[[7]], "feeds")
+  expect_identical(diag$name, "feeds")
+  expect_identical(diag$id, "diag")
+  expect_true(scene_series(orthogonal, "vi-scene-edges")$itemPayload$arrow)
+
+  quiet_arrow <- vi_scene(
+    scene_pair(),
+    edges = list(list(id = "ab", source = "A", target = "B")),
+    style = list(arrow = FALSE)
+  )
+  expect_false(scene_series(quiet_arrow, "vi-scene-edges")$itemPayload$arrow)
+  expect_equal(scene_series(quiet_arrow, "vi-scene-edges")$data[[1]]$value, c(15, 10, 25, 10, 1.5))
+
+  renders <- vapply(orthogonal$controls$register_series, function(item) as.character(item$render), character(1))
+  blob <- paste(renders, collapse = "\n")
+  expect_match(blob, "polygon", fixed = TRUE)
+  expect_match(blob, "transition", fixed = TRUE)
+  expect_no_match(blob, "eval(", fixed = TRUE)
+
+  root <- normalizePath(testthat::test_path("..", ".."), winslash = "/")
+  widget <- paste(readLines(
+    file.path(root, "inst", "htmlwidgets", "visualizationintelligence.js"),
+    warn = FALSE
+  ), collapse = "\n")
+  expect_match(widget, "vi-share-selection", fixed = TRUE)
+
+  one <- list(list(id = "A", x = 1, y = 1), list(id = "B", x = 3, y = 1))
+  expect_error(vi_scene(list(list(id = "A"), list(id = "B")), layout = "supplied"), "required")
+  expect_error(vi_scene(one, layout = "radial"), "layout")
+  expect_error(
+    vi_scene(one, edges = list(list(id = "e", source = "A", target = "B", route = "curve"))),
+    "orthogonal"
+  )
+  expect_error(
+    vi_scene(one, groups = list(list(id = "child", parent = "missing"))),
+    "not a group"
+  )
+  expect_error(
+    vi_scene(
+      list(list(id = "A", x = 0, y = 0, group = "child")),
+      groups = list(
+        list(id = "child", parent = "outer"),
+        list(id = "outer", parent = "child")
+      )
+    ),
+    "cycle"
+  )
+  expect_error(vi_scene(one, style = list(arrow = "yes")), "arrow")
 })

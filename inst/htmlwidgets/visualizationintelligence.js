@@ -78,6 +78,29 @@ HTMLWidgets.widget({
           echarts.connect(controls.group);
           connected = true;
         }
+        // vi-share-selection: forward the clicked name. Connected charts
+        // apply highlight and select to that name, not the data index.
+        var share = function(params) {
+          if (!chartLive() || !params || !params.seriesName) {
+            return;
+          }
+          var identity = params.name || (params.data && params.data.id) || "";
+          if (!identity) {
+            return;
+          }
+          chart.dispatchAction({
+            type: "highlight",
+            seriesName: params.seriesName,
+            name: identity
+          });
+          chart.dispatchAction({
+            type: "select",
+            seriesName: params.seriesName,
+            name: identity
+          });
+        };
+        chart.on("click", share);
+        boundEvents.push({event: "click", handler: share});
       } else {
         chart.group = "";
       }
