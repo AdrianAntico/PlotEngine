@@ -1,7 +1,7 @@
 {
   "artifact_version": "1.0.0",
   "status": "PARTIAL_PRODUCT_READY_8_PLUS",
-  "runtime_source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+  "runtime_source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
   "base_source_sha": "16e8c7ff0f88f5b135bc361e868ce2a3255a687f",
   "grok_scene_source_sha": "37b20ca7b32248914c012a4539c93e038e0dd1cf",
   "owner_identity_artifact": "OWNER_SOURCE_IDENTITIES.json",
@@ -27,7 +27,7 @@
     "supplied_frames": "0.1.0"
   },
   "installed": {
-    "expectations_pass": 2021,
+    "expectations_pass": 2079,
     "failures": 0,
     "warnings": 0,
     "skips": 0,
@@ -42,9 +42,9 @@
     "engine": "ECharts 6.1.0",
     "browser": "headless Edge",
     "live_controls": 20,
-    "scene_composition_controls": 11,
+    "scene_composition_controls": 14,
     "saved_html_controls": 12,
-    "runtime_source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+    "runtime_source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
     "evidence_files": [
       "BROWSER.json",
       "SCENE_BROWSER.json",
@@ -53,15 +53,15 @@
     "scope": "Actual R/Shiny browser updates and standalone saved HTML, not R-object-only assertions"
   },
   "performance": {
-    "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
-    "ordinary_1000_median_seconds": 0.1,
-    "ordinary_and_widget_1000_median_seconds": 0.19,
+    "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
+    "ordinary_1000_median_seconds": 0.09,
+    "ordinary_and_widget_1000_median_seconds": 0.18,
     "scene_200_median_seconds": 0.02,
     "scene_update_200_median_seconds": 0.12,
-    "R_proxy_retained_before": 1177776,
-    "R_proxy_retained_after": 1177776,
-    "browser_40_changes_gc_heap_before": 11051212,
-    "browser_40_changes_gc_heap_after": 11153732,
+    "R_proxy_retained_before": 1194672,
+    "R_proxy_retained_after": 1194672,
+    "browser_40_changes_gc_heap_before": 11354368,
+    "browser_40_changes_gc_heap_after": 11454196,
     "scope": "7 warm R timings, nonretaining fake transport sink; real browser 40 small scene changes and explicit GC. No broad capacity/latency certification."
   },
   "independent_history": {
@@ -72,8 +72,9 @@
   },
   "permanent_requirement": "VI-UPDATE-1.0, Issue #13 remains mandatory; scoped engineering implemented; broader independent/production qualification partial",
   "remaining_gaps": [
-    "Self-links, empty node scenes, directional arrows, semantic edge labels, and group selection",
-    "No graph layout/inference; consumer supplies positioned nodes",
+    "Self-links, empty node scenes, curved feedback edges and group selection",
+    "No analytical relationship inference or frame estimation; graph placement is visual only",
+    "Name-linked selection requires corresponding unambiguous series/display names; not a general cross-chart entity join",
     "Selection resets on full model replacement; separate multi-output messages are not atomic",
     "Dataset append unsupported; native inline scatter/lines scope only",
     "Initialization renderer/theme changes require remount",
@@ -86,5 +87,6 @@
   ],
   "canonical_release_promoted": false,
   "local_evidence": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-product-completion-1.0-Codex",
-  "metadata_rule": "Native scene series/dataset overrides conservatively invalidate supplied-source metadata; complete known-scene recovery restores it on the same browser instance."
+  "metadata_rule": "Native scene series/dataset overrides conservatively invalidate supplied-source metadata; complete known-scene recovery restores it on the same browser instance.",
+  "grok_layout_source_sha": "075582960076831d1fb436a30775d4793b38d300"
 }

@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dotsâ†’Codexâ†’Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃ¢â€ â€™CodexÃ¢â€ â€™Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual Dotsâ†’Codexâ†’Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual DotsÃ¢â€ â€™CodexÃ¢â€ â€™Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -2740,7 +2740,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Supplied positioned process scenes through Grok registered custom series; direct Dots frame adapter and existing live protocol. Not arbitrary custom painter authoring parity.",
+        "scope": "Direct Dots supplied topology/frame adapter to Grok registered scenes, automatic visual placement or supplied coordinates, nested groups, routed arrows and supplied edge labels. Full analytical graph inference and arbitrary custom authoring parity excluded.",
         "evidence": [
           {
             "kind": "exact-installed-scene-and-public-live-browser",
@@ -2753,11 +2753,17 @@
             "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
             "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
             "scope": "2021 installed expectations;20 live+11 scene/composition+12 saved browser cases. Native component overrides report unknown metadata; known recovery restores it."
+          },
+          {
+            "kind": "direct-supplied-topology-owner-layout-and-selection",
+            "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+            "scope": "2079 installed expectations;46 actual browser cases. Supplied graph without coordinates, nested groups, routed arrows, semantic labels, physical linked selection, in-place navigation and native metadata recovery."
           }
         ],
         "remaining_gaps": [
-          "Self-links, empty node scenes, directional arrows, semantic edge labels and group selection remain unsupported.",
-          "No analytical graph layout/inference or whole-family/production qualification."
+          "Self-links, empty scenes, curved feedback edges and group selection.",
+          "Name-linked selection needs unambiguous matching display/series names; full-family/production qualification unclaimed."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_product_completion": {
@@ -2769,7 +2775,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456"
+        "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
       },
       "priority": {
         "band": "P1",
@@ -5890,7 +5896,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dotsâ†’Codexâ†’Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃ¢â€ â€™CodexÃ¢â€ â€™Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -7294,6 +7300,12 @@
             "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
             "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
             "scope": "2021 installed expectations;20 live+11 scene/composition+12 saved browser cases. Native component overrides report unknown metadata; known recovery restores it."
+          },
+          {
+            "kind": "direct-supplied-topology-owner-layout-and-selection",
+            "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
+            "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+            "scope": "2079 installed expectations;46 actual browser cases. Supplied graph without coordinates, nested groups, routed arrows, semantic labels, physical linked selection, in-place navigation and native metadata recovery."
           }
         ],
         "remaining_gaps": [
@@ -7303,7 +7315,7 @@
           "internal htmlwidgets serializer coupling and supported-platform coverage"
         ],
         "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE",
-        "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456"
+        "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
       },
       "priority": {
         "band": "P0",
@@ -21142,7 +21154,7 @@
       "retained_contract": "visualizationintelligence.payload0.1.1; visualizationintelligence.update1.0.0"
     },
     "product_completion": {
-      "runtime_source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+      "runtime_source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
       "artifact": "inst/PRODUCT_COMPLETION_1_0.md",
       "result": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
       "scope": "Selected hybrid API implemented for ordinary charts/layers and supplied scenes. Native option escape remains. No new analytical model."
