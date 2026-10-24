@@ -1,0 +1,228 @@
+{
+  "qualified_020_helper": {
+    "success": false,
+    "error": "CONFIG_INVALID: dataZoom[0].xAxisIndex expected an option object; dataZoom[1].xAxisIndex expected an option object"
+  },
+  "scalar_index": {
+    "success": true,
+    "option": {
+      "color": ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"],
+      "backgroundColor": "#ffffff",
+      "textStyle": {
+        "color": "#18263b",
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": 12
+      },
+      "title": {
+        "left": "center",
+        "top": 8,
+        "itemGap": 6,
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 18,
+          "fontWeight": "bold"
+        },
+        "subtextStyle": {
+          "color": "#50627a",
+          "fontSize": 12
+        }
+      },
+      "legend": {
+        "type": "scroll",
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 12
+        }
+      },
+      "tooltip": {
+        "confine": true,
+        "backgroundColor": "#ffffff",
+        "borderColor": "#d5e0ea",
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 12
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 24,
+        "right": 24,
+        "top": 56,
+        "bottom": 52
+      },
+      "animation": true,
+      "animationDuration": 400,
+      "animationEasing": "cubicOut",
+      "aria": {
+        "enabled": true,
+        "decal": {
+          "show": true
+        }
+      },
+      "dataZoom": [
+        {
+          "type": "slider",
+          "xAxisIndex": 0
+        }
+      ]
+    }
+  },
+  "array_index": {
+    "success": false,
+    "error": "CONFIG_INVALID: dataZoom[0].xAxisIndex expected an option object"
+  },
+  "multi_index": {
+    "success": false,
+    "error": "CONFIG_INVALID: dataZoom[0].xAxisIndex expected a single value"
+  },
+  "scalar_object": {
+    "success": true,
+    "option": {
+      "color": ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"],
+      "backgroundColor": "#ffffff",
+      "textStyle": {
+        "color": "#18263b",
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": {
+          "bad": 12
+        }
+      },
+      "title": {
+        "left": "center",
+        "top": 8,
+        "itemGap": 6,
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 18,
+          "fontWeight": "bold"
+        },
+        "subtextStyle": {
+          "color": "#50627a",
+          "fontSize": 12
+        }
+      },
+      "legend": {
+        "type": "scroll",
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 12
+        }
+      },
+      "tooltip": {
+        "confine": true,
+        "backgroundColor": "#ffffff",
+        "borderColor": "#d5e0ea",
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 12
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 24,
+        "right": 24,
+        "top": 56,
+        "bottom": 52
+      },
+      "animation": true,
+      "animationDuration": 400,
+      "animationEasing": "cubicOut",
+      "aria": {
+        "enabled": true,
+        "decal": {
+          "show": true
+        }
+      }
+    }
+  },
+  "nested_scalar_object": {
+    "success": true,
+    "option": {
+      "color": ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"],
+      "backgroundColor": "#ffffff",
+      "textStyle": {
+        "color": "#18263b",
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": 12
+      },
+      "title": {
+        "left": "center",
+        "top": 8,
+        "itemGap": 6,
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 18,
+          "fontWeight": "bold"
+        },
+        "subtextStyle": {
+          "color": "#50627a",
+          "fontSize": 12
+        }
+      },
+      "legend": {
+        "type": "scroll",
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 12
+        }
+      },
+      "tooltip": {
+        "confine": true,
+        "backgroundColor": "#ffffff",
+        "borderColor": "#d5e0ea",
+        "textStyle": {
+          "color": "#18263b",
+          "fontSize": 12
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 24,
+        "right": 24,
+        "top": 56,
+        "bottom": 52
+      },
+      "animation": true,
+      "animationDuration": 400,
+      "animationEasing": "cubicOut",
+      "aria": {
+        "enabled": true,
+        "decal": {
+          "show": true
+        }
+      },
+      "xAxis": [
+        {
+          "axisLine": {
+            "lineStyle": {
+              "color": "#50627a"
+            }
+          },
+          "axisTick": {
+            "lineStyle": {
+              "color": "#50627a"
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": {
+              "bad": 12
+            }
+          },
+          "nameLocation": "middle",
+          "nameGap": 36,
+          "nameTextStyle": {
+            "color": "#50627a",
+            "fontSize": 12
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#d5e0ea"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

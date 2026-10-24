@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "selected": "C_REFINED_WITH_B_TYPED_CORE",
+  "status": "IMPLEMENTED_SANDBOX_PENDING_QUALIFIED_OWNER_INTEGRATION",
+  "tasks_per_candidate": 8,
+  "candidate_count": 3,
+  "historical_candidate_browser_charts": 27,
+  "human_usability_measured": false,
+  "syntax_selection_based_on_formal_counts_only": false,
+  "report": "SELECTED_DESIGN.md",
+  "production_candidate": "integration-candidate/SOURCE_BINDING.json",
+  "known_limits": [
+    "Median summary convenience not provided",
+    "Historical AutoPlots theme comparison inconclusive due asset404",
+    "No complete accessibility/contrast or large-data performance evidence",
+    "Owner schema boundary defects block final integration qualification"
+  ]
+}
