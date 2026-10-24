@@ -14,7 +14,7 @@ Installed manifest6 sandbox:119 tests887 assertions, zero assertion failures,
 one known owner zoom-array error. Eight tasks/nine charts, standalone example,
 and RDS option/metadata readbacks pass. Actual browser6:9/9 task charts and7/7
 context/refusal/reopen/heatmap/third-axis/signed-bar controls, zero page errors.
-Earlier browser family adoption covers14 families/28 original-readback pages.
+Earlier browser family adoption covers14 maintained example charts/28 original-readback pages.
 Installed public5 grouped fractional-time/binary64 raw and processed bit witness
 passes. These different evidence scopes and failed runs are preserved separately.
 
