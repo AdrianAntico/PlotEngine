@@ -19,6 +19,7 @@ HTMLWidgets.widget({
     var sourceOption = null;
     var captionKey = "";
     var captionApplied = false;
+    var authoredView = null;
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -547,6 +548,66 @@ HTMLWidgets.widget({
         lines: {
           lineStyle: { width: 1.5, opacity: 0.85, curveness: 0.2 }
         },
+        visualMap: {
+          textStyle: { color: ink, fontFamily: viFont, fontSize: 12 },
+          inRange: { color: dark ? ["#1e3a5f", "#7cb4ff", "#ffb15a"] : ["#d6e4f0", "#1d4e89", "#e07a2f"] }
+        },
+        grid3D: {
+          environment: dark ? "#101826" : "#ffffff",
+          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          axisPointer: {
+            show: true,
+            lineStyle: { color: accent },
+            label: { textStyle: { color: ink, fontFamily: viFont, backgroundColor: dark ? "rgba(15,23,42,0.92)" : "rgba(255,255,255,0.94)" } }
+          },
+          splitLine: { lineStyle: { color: rule } },
+          light: {
+            main: { intensity: 1.12, shadow: false, alpha: 38, beta: 32 },
+            ambient: { intensity: 0.52 }
+          },
+          viewControl: {
+            projection: "perspective",
+            autoRotate: false,
+            damping: 0.82,
+            rotateSensitivity: 1,
+            zoomSensitivity: 1,
+            panSensitivity: 1,
+            minDistance: 40,
+            maxDistance: 480,
+            alpha: 24,
+            beta: 40
+          }
+        },
+        xAxis3D: {
+          nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
+          axisLabel: { color: ink, fontFamily: viFont, textStyle: { color: ink, fontFamily: viFont } },
+          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          splitLine: { lineStyle: { color: rule } }
+        },
+        yAxis3D: {
+          nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
+          axisLabel: { color: ink, fontFamily: viFont, textStyle: { color: ink, fontFamily: viFont } },
+          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          splitLine: { lineStyle: { color: rule } }
+        },
+        zAxis3D: {
+          nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
+          axisLabel: { color: ink, fontFamily: viFont, textStyle: { color: ink, fontFamily: viFont } },
+          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          splitLine: { lineStyle: { color: rule } }
+        },
+        scatter3D: {
+          symbolSize: 10,
+          itemStyle: { opacity: 0.9 },
+          emphasis: { itemStyle: { opacity: 1 }, label: { show: false } }
+        },
+        surface: {
+          shading: "lambert",
+          wireframe: { show: true, lineStyle: { width: 0.6, color: dark ? "rgba(232,238,246,0.22)" : "rgba(24,38,59,0.18)" } }
+        },
+        line3D: {
+          lineStyle: { width: 3 }
+        },
         animationDuration: 480,
         animationEasing: "cubicOut",
         animationDurationUpdate: 450
@@ -652,9 +713,64 @@ HTMLWidgets.widget({
       return copy;
     }
 
+    function viewPose(grid) {
+      if (!grid || typeof grid !== "object") return null;
+      var item = Array.isArray(grid) ? grid[0] : grid;
+      if (!item || typeof item !== "object") return null;
+      var view = item.viewControl || {};
+      return {
+        alpha: view.alpha == null ? null : view.alpha,
+        beta: view.beta == null ? null : view.beta,
+        distance: view.distance == null ? null : view.distance
+      };
+    }
+
+    function sameView(a, b) {
+      return !!a && !!b && a.alpha === b.alpha && a.beta === b.beta && a.distance === b.distance;
+    }
+
+    // A frame that repeats the authored camera keeps the pose the user is
+    // already holding. A frame that supplies a different pose uses that pose.
+    function keepSpatialCamera(option) {
+      var next = viewPose(option && option.grid3D);
+      if (!next) return option;
+      var live = null;
+      if (chartLive() && sameView(authoredView, next)) {
+        try {
+          var grid = chart.getModel().getComponent("grid3D", 0);
+          live = grid && grid.option && grid.option.viewControl;
+        } catch (ignore) {
+          live = null;
+        }
+      }
+      authoredView = next;
+      if (!live) return option;
+      var copy = {};
+      for (var key in option) {
+        if (Object.prototype.hasOwnProperty.call(option, key)) copy[key] = option[key];
+      }
+      var source = Array.isArray(option.grid3D) ? (option.grid3D[0] || {}) : option.grid3D;
+      var gridCopy = {};
+      for (var name in source) {
+        if (Object.prototype.hasOwnProperty.call(source, name)) gridCopy[name] = source[name];
+      }
+      var view = {};
+      var sourceView = source.viewControl || {};
+      for (var field in sourceView) {
+        if (Object.prototype.hasOwnProperty.call(sourceView, field)) view[field] = sourceView[field];
+      }
+      if (typeof live.alpha === "number") view.alpha = live.alpha;
+      if (typeof live.beta === "number") view.beta = live.beta;
+      if (typeof live.distance === "number") view.distance = live.distance;
+      if (Array.isArray(live.center)) view.center = live.center.slice();
+      gridCopy.viewControl = view;
+      copy.grid3D = gridCopy;
+      return copy;
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
-      return polishBars(shown, (controls && controls.theme) || "");
+      return keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""));
     }
 
     function ensureViThemes() {
@@ -726,6 +842,7 @@ HTMLWidgets.widget({
           chart.dispose();
         }
         chart = null;
+        authoredView = null;
         appliedWidth = 0;
         appliedHeight = 0;
         initChart(x, controls);
