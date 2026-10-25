@@ -1,0 +1,297 @@
+{
+  "checks": [
+    {
+      "name": "initial-ordinary-chart-has-local-gl-available",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954004194",
+        "type": "scatter",
+        "canvases": 1
+      }
+    },
+    {
+      "name": "public-frame-control-switches-to-painted-native-gl-on-the-same-instance",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954004194",
+        "negative": true,
+        "next": true,
+        "gl": true,
+        "paintedSamples": 8,
+        "canvases": 2,
+        "metadata": {
+          "frame": {
+            "index": 1,
+            "ref": {
+              "table": "data",
+              "column": "t"
+            },
+            "key": {
+              "t": [
+                5
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "input_rows": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "order": "input",
+            "missing_entities": "absent"
+          },
+          "geometry": {
+            "type": "supplied_points",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "z": "z",
+              "color": null,
+              "size": null,
+              "id": null
+            },
+            "input_rows": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "identities": null,
+            "size": "constant",
+            "interpolation": "none; points are the supplied rows"
+          }
+        }
+      }
+    },
+    {
+      "name": "gl-coordinates-retain-binary64-and-signed-zero",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954004194",
+        "negative": true,
+        "next": true,
+        "gl": true,
+        "paintedSamples": 8,
+        "canvases": 2,
+        "metadata": {
+          "frame": {
+            "index": 1,
+            "ref": {
+              "table": "data",
+              "column": "t"
+            },
+            "key": {
+              "t": [
+                5
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "input_rows": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "order": "input",
+            "missing_entities": "absent"
+          },
+          "geometry": {
+            "type": "supplied_points",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "z": "z",
+              "color": null,
+              "size": null,
+              "id": null
+            },
+            "input_rows": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "identities": null,
+            "size": "constant",
+            "interpolation": "none; points are the supplied rows"
+          }
+        }
+      }
+    },
+    {
+      "name": "twenty-four-dimensional-updates-reuse-one-instance-with-bounded-dom-canvases",
+      "pass": true,
+      "detail": [
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        },
+        {
+          "flat": {
+            "id": "ec_1792954004194",
+            "type": "scatter",
+            "canvases": 2
+          },
+          "space": {
+            "id": "ec_1792954004194",
+            "type": "scatter3D",
+            "canvases": 2
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

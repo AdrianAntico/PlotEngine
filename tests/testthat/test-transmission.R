@@ -50,7 +50,8 @@ test_that("saved HTML keeps indexes, canary strings, and the local ECharts file"
   )
   expect_match(saved$html, "echarts.min.js", fixed = TRUE)
   expect_no_match(saved$html, "echarts4r.js", fixed = TRUE)
-  expect_no_match(saved$html, "echarts-gl", fixed = TRUE)
+  # Current GL extension policy supports live 2D -> 3D without an async remount.
+  expect_match(saved$html, "echarts-gl-2.1.0/echarts-gl.min.js", fixed = TRUE)
   expect_match(saved$html, '"evals":[]', fixed = TRUE)
 })
 

@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "name": "tablist-name-panel-labels-and-single-roving-tab-stop",
+      "pass": true,
+      "detail": {
+        "label": "Visualization views",
+        "valid": true,
+        "stops": [
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "name": "arrow-right-activates-and-focuses-next-view",
+      "pass": true
+    },
+    {
+      "name": "arrow-navigation-wraps-without-exiting-tab-strip",
+      "pass": true
+    },
+    {
+      "name": "home-and-end-navigate-supplied-views",
+      "pass": true
+    },
+    {
+      "name": "keyboard-reveal-keeps-chart-identities-and-resizes-visible-view",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792953682426",
+          "width": 1262
+        },
+        {
+          "id": "ec_1792953682427",
+          "width": 1262
+        }
+      ]
+    },
+    {
+      "name": "tab-leaves-strip-for-the-labelled-visible-panel",
+      "pass": true,
+      "detail": {
+        "role": "tabpanel",
+        "label": "vi-tabs-1-tab-2"
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
