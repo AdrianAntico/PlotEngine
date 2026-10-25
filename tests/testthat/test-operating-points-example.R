@@ -16,5 +16,5 @@ test_that("operating-point example retains supplied metrics and counts", {
  expect_identical(roc$metadata$units$cells,"count")
  expect_match(roc$metadata$limitations,"No rates, precision, recall, totals, AUC")
  expect_identical(roc$option$series[[1]]$data,list(list(.3,.9),list(.1,.7),list(.02,.4)))
- expect_error(vi_frame_index(f$frames,data.table::data.table(model="Model A",threshold=.5)),"not registered|missing|not found|unavailable")
+ expect_identical(tryCatch(vi_frame_index(f$frames,data.table::data.table(model="Model A",threshold=.5)),error=function(e)e$code),"UNKNOWN_FRAME_KEY")
 })

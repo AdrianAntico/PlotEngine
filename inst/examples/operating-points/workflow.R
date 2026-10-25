@@ -3,7 +3,7 @@ library(VisualizationIntelligence)
 library(data.table)
 operating_fixture<-function(){
  d<-fread(system.file("examples","operating-points","states.csv",package="VisualizationIntelligence"))
- frames<-vi_prepare_frames(d,"threshold","model",scenario="model",state_kind="state_kind",
+ frames<-vi_prepare_frames(d,"threshold","result_id",scenario="model",state_kind="state_kind",
   metadata=list(source=list(id="illustrative supplied validation results"),units=list(rates="probability",cells="count"),
    limitations="No rates, precision, recall, totals, AUC, threshold choice or model ranking computed by VI"))
  contexts<-lapply(unique(d$model),function(name)d[d$model==name]);names(contexts)<-unique(d$model)
@@ -15,8 +15,8 @@ operating_fixture<-function(){
   current<-lapply(seq_len(nrow(frame$data)),function(i)list(name=paste(model,"threshold",frame$data$threshold[i]),value=list(frame$data[[x]][i],frame$data[[y]][i])))
   vi_chart(list(animation=FALSE,title=list(text=title,subtext=paste(model,"- supplied threshold",frame$metadata$frame$key$threshold)),
    grid=list(left=65,right=25,top=95,bottom=70,containLabel=TRUE),tooltip=list(trigger="item"),legend=list(top=55),
-   xAxis=list(type="value",min=0,max=1,name=x,nameLocation="middle",nameGap=35),
-   yAxis=list(type="value",min=0,max=1,name=y),
+   xAxis=list(type="value",min=0,max=1,name=if(x=="false_positive_rate")"False-positive rate" else "Recall",nameLocation="middle",nameGap=35),
+   yAxis=list(type="value",min=0,max=1,name=if(y=="true_positive_rate")"True-positive rate" else "Precision"),
    series=list(list(id="context",name="Supplied operating points",type="line",smooth=FALSE,showSymbol=TRUE,
     lineStyle=list(color="#94a3b8",type="dashed"),itemStyle=list(color="#64748b"),data=points),
     list(id="selected",name="Exact selected point",type="scatter",symbolSize=16,itemStyle=list(color="#2563eb"),data=current))),metadata=meaning(frame))
