@@ -40,7 +40,8 @@ testthat::test_that("probability charts use returned ordinates", {
   outside <- env$probability_curves[law == "truncated" & x == -2, density]
   testthat::expect_equal(outside, 0)
   testthat::expect_s3_class(env$probability_surface, "vi_chart")
-  testthat::expect_identical(env$probability_surface$option$viVisualMotion, "matched-vertices")
+  testthat::expect_identical(env$probability_surface$option$viVisualMotion, FALSE)
+  testthat::expect_identical(env$probability_motion$x$option$viVisualMotion, "matched-vertices")
   testthat::expect_s3_class(env$probability_board, "vi_board")
 })
 

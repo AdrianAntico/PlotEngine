@@ -847,7 +847,7 @@ VisualizationIntelligence::vi_board_html(network_board)
 
 **ProbabilityEngine, drawn by VI.** `pe_revision`, `pe_pdf`, `pe_cdf`, `pe_sf`, `pe_hazard`, `pe_quantile`, `pe_moments`, `pe_truncate`, and `pe_transform` supply the ordinates. The laws are a standard normal, the same law truncated to [-1.5, 1.5], and the affine image Y = 0.4 + 1.2X. The hazard panel keeps finite ordinates. The surface is `pe_pdf` over x and scale. The path is the same density at scales 0.6, 0.9, 1.25, and 1.6.
 
-The path glides. On the first paint toward scale 0.9 the player and the title name that scale, the drawn left endpoint is still the previous density, and the caption says the paint is visual. The vertex also carries the seek target. After the glide the caption leaves and the drawn endpoint matches the supplied density. Reduced motion snaps to the next scale with no caption. The runnable script is `inst/examples/probability-geometry.R`.
+The path passes `viVisualMotion = "matched-vertices"`. Ordinary 3D charts, including the surface on this board, keep the default and snap. On the first paint toward scale 0.9 the player and the title name that scale, the drawn left endpoint is still the previous density, and the caption says the paint is visual. The vertex also carries the seek target. After the glide the caption leaves and the drawn endpoint matches the supplied density. Reduced motion snaps to the next scale with no caption. The runnable script is `inst/examples/probability-geometry.R`.
 
 <details>
 <summary>Copy this example</summary>

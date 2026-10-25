@@ -120,7 +120,10 @@ probability_motion <- vi_evolution(
       title = paste0("Supplied density at scale ", format(sd, digits = 3)),
       x_label = "x", y_label = "y", z_label = "Density",
       xlim = c(-3.5, 3.5), ylim = c(-0.2, 0.2), zlim = c(0, 0.75),
-      native = list(grid3D = list(viewControl = list(distance = 170)))
+      native = list(
+        viVisualMotion = "matched-vertices",
+        grid3D = list(viewControl = list(distance = 170))
+      )
     )
   },
   probability_scale_frames,
