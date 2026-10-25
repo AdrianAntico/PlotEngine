@@ -20,6 +20,8 @@ HTMLWidgets.widget({
     var captionKey = "";
     var captionApplied = false;
     var authoredView = null;
+    var glideToken = 0;
+    var motionFrom = null;
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -768,9 +770,33 @@ HTMLWidgets.widget({
       return copy;
     }
 
+    // ECharts writes its visual-map state back onto the object it was given.
+    // A later frame that reuses that object draws the surface in default gray.
+    function detachVisualMap(option) {
+      if (!option || option.visualMap == null) return option;
+      var copy = {};
+      for (var key in option) {
+        if (Object.prototype.hasOwnProperty.call(option, key)) copy[key] = option[key];
+      }
+      try {
+        copy.visualMap = JSON.parse(JSON.stringify(option.visualMap));
+      } catch (ignore) {
+        copy.visualMap = option.visualMap;
+      }
+      return copy;
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
-      return keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""));
+      shown = keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""));
+      if (shown && Object.prototype.hasOwnProperty.call(shown, "viVisualMotion")) {
+        var quiet = {};
+        for (var key in shown) {
+          if (key !== "viVisualMotion" && Object.prototype.hasOwnProperty.call(shown, key)) quiet[key] = shown[key];
+        }
+        shown = quiet;
+      }
+      return detachVisualMap(shown);
     }
 
     function ensureViThemes() {
@@ -793,6 +819,7 @@ HTMLWidgets.widget({
       }
       chart = echarts.init(el, controls.theme || "vi", initOpts);
       chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true});
+      motionFrom = (x && x.option) || null;
       var bound = bindHandlers(controls);
       var connected = applyGroup(controls);
       appliedWidth = 0;
@@ -802,6 +829,141 @@ HTMLWidgets.widget({
       }
       mark(controls, bound, connected);
       observe();
+    }
+
+    function finite3(value) {
+      return Array.isArray(value) && value.length >= 3 &&
+        typeof value[0] === "number" && typeof value[1] === "number" && typeof value[2] === "number" &&
+        isFinite(value[0]) && isFinite(value[1]) && isFinite(value[2]);
+    }
+
+    function coordsOf(data) {
+      if (!Array.isArray(data) || !data.length) return null;
+      var rows = [];
+      for (var i = 0; i < data.length; i++) {
+        var item = data[i];
+        var value = Array.isArray(item) ? item : (item && Array.isArray(item.value) ? item.value : null);
+        if (!finite3(value)) return null;
+        var key = null;
+        if (item && !Array.isArray(item)) {
+          if (item.id != null && item.id !== "") key = String(item.id);
+          else if (item.name != null && item.name !== "") key = "name:" + String(item.name);
+        }
+        rows.push({x: value[0], y: value[1], z: value[2], key: key, template: item});
+      }
+      return rows;
+    }
+
+    function spatialKind(type) {
+      return type === "line3D" || type === "scatter3D" || type === "surface";
+    }
+
+    // Same supplied identity, same vertex count. A changed topology snaps.
+    function glidePlan(fromOption, toOption) {
+      if (!toOption || toOption.viVisualMotion !== "matched-vertices") return null;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+      var fromSeries = fromOption && Array.isArray(fromOption.series) ? fromOption.series : null;
+      var toSeries = Array.isArray(toOption.series) ? toOption.series : null;
+      if (!fromSeries || !toSeries) return null;
+      var fromBy = {};
+      var fromCount = 0;
+      for (var i = 0; i < fromSeries.length; i++) {
+        var prior = fromSeries[i];
+        if (!prior || !spatialKind(prior.type) || prior.id == null || prior.id === "") continue;
+        fromBy[String(prior.id)] = prior;
+        fromCount += 1;
+      }
+      var plans = [];
+      var vertices = 0;
+      var moved = false;
+      for (var k = 0; k < toSeries.length; k++) {
+        var next = toSeries[k];
+        if (!next || !spatialKind(next.type) || next.id == null || next.id === "") continue;
+        var prev = fromBy[String(next.id)];
+        if (!prev || prev.type !== next.type) return null;
+        if (next.type === "surface" && JSON.stringify(prev.dataShape || null) !== JSON.stringify(next.dataShape || null)) return null;
+        var fromRows = coordsOf(prev.data);
+        var toRows = coordsOf(next.data);
+        if (!fromRows || !toRows) return null;
+        var order = [];
+        var fromKeys = {};
+        var keyed = true;
+        for (var r = 0; r < fromRows.length; r++) {
+          if (!fromRows[r].key) { keyed = false; break; }
+          if (Object.prototype.hasOwnProperty.call(fromKeys, fromRows[r].key)) return null;
+          fromKeys[fromRows[r].key] = r;
+        }
+        if (keyed) {
+          var seen = {};
+          for (var t = 0; t < toRows.length; t++) {
+            if (!toRows[t].key || !Object.prototype.hasOwnProperty.call(fromKeys, toRows[t].key)) return null;
+            if (seen[toRows[t].key]) return null;
+            seen[toRows[t].key] = true;
+            order.push(fromKeys[toRows[t].key]);
+          }
+          if (order.length !== fromRows.length) return null;
+        } else if (fromRows.length !== toRows.length) {
+          return null;
+        } else {
+          for (var n = 0; n < toRows.length; n++) order.push(n);
+        }
+        for (var p = 0; p < toRows.length; p++) {
+          var origin = fromRows[order[p]];
+          if (origin.x !== toRows[p].x || origin.y !== toRows[p].y || origin.z !== toRows[p].z) moved = true;
+        }
+        vertices += toRows.length;
+        plans.push({index: k, fromRows: fromRows, toRows: toRows, order: order});
+        delete fromBy[String(next.id)];
+      }
+      if (Object.keys(fromBy).length || plans.length !== fromCount || !plans.length || !moved || vertices > 8000) return null;
+      return plans;
+    }
+
+    function paintGlide(base, plans, t) {
+      var copy = {};
+      for (var key in base) {
+        if (Object.prototype.hasOwnProperty.call(base, key)) copy[key] = base[key];
+      }
+      var series = base.series.slice();
+      for (var p = 0; p < plans.length; p++) {
+        var plan = plans[p];
+        var source = series[plan.index];
+        var data = new Array(plan.toRows.length);
+        for (var i = 0; i < plan.toRows.length; i++) {
+          var origin = plan.fromRows[plan.order[i]];
+          var dest = plan.toRows[i];
+          var x = origin.x + (dest.x - origin.x) * t;
+          var y = origin.y + (dest.y - origin.y) * t;
+          var z = origin.z + (dest.z - origin.z) * t;
+          var template = dest.template;
+          if (Array.isArray(template)) {
+            var row = template.slice();
+            row[0] = x;
+            row[1] = y;
+            row[2] = z;
+            data[i] = row;
+          } else {
+            var item = {};
+            for (var field in template) {
+              if (Object.prototype.hasOwnProperty.call(template, field)) item[field] = template[field];
+            }
+            var value = template.value.slice();
+            value[0] = x;
+            value[1] = y;
+            value[2] = z;
+            item.value = value;
+            data[i] = item;
+          }
+        }
+        var seriesCopy = {};
+        for (var name in source) {
+          if (Object.prototype.hasOwnProperty.call(source, name)) seriesCopy[name] = source[name];
+        }
+        seriesCopy.data = data;
+        series[plan.index] = seriesCopy;
+      }
+      copy.series = series;
+      return copy;
     }
 
     return {
@@ -814,6 +976,8 @@ HTMLWidgets.widget({
         registeredSeries = registerPainters(controls);
         var mode = updateMode(controls);
         if (mode === "merge" && chartLive()) {
+          glideToken += 1;
+          motionFrom = null;
           chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls));
           unbind();
           var bound = bindHandlers(controls);
@@ -826,7 +990,48 @@ HTMLWidgets.widget({
           return;
         }
         if (mode === "reset" && chartLive() && sameEngine(controls)) {
-          chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true});
+          var nextOption = (x && x.option) || {};
+          el.__viSuppliedFrame = nextOption;
+          var plan = glidePlan(motionFrom, nextOption);
+          var token = ++glideToken;
+          var keys = null;
+          function applySpatial(option) {
+            if (!chartLive() || token !== glideToken) return false;
+            chart.setOption(shownOption(option, controls, true), {notMerge: true});
+            motionFrom = option;
+            return true;
+          }
+          if (!plan) {
+            applySpatial(nextOption);
+          } else {
+            var started = (window.performance && performance.now) ? performance.now() : Date.now();
+            var glideMs = 1500;
+            var glideGap = 100;
+            var lastPaint = started;
+            applySpatial(paintGlide(nextOption, plan, 0));
+            function tick(now) {
+              if (token !== glideToken || !chartLive()) return;
+              if (keys === null && window.VISelection) {
+                try { keys = window.VISelection.capture(chart) || []; } catch (ignore) { keys = []; }
+              }
+              var elapsed = now - started;
+              if (elapsed >= glideMs) {
+                applySpatial(nextOption);
+                if (keys && keys.length && window.VISelection) {
+                  try { window.VISelection.select(chart, keys, true, true); } catch (ignore) {}
+                }
+                return;
+              }
+              if (now - lastPaint >= glideGap) {
+                lastPaint = now;
+                var u = elapsed / glideMs;
+                var eased = u * u * (3 - 2 * u);
+                applySpatial(paintGlide(nextOption, plan, eased));
+              }
+              requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          }
           unbind();
           var resetBound = bindHandlers(controls);
           var resetConnected = applyGroup(controls);
@@ -842,6 +1047,8 @@ HTMLWidgets.widget({
           chart.dispose();
         }
         chart = null;
+        glideToken += 1;
+        motionFrom = null;
         authoredView = null;
         appliedWidth = 0;
         appliedHeight = 0;
