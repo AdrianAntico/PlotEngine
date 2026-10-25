@@ -38,6 +38,9 @@
 \alias{Vectors}
 \alias{print.vi_display_chart}
 \alias{vi_spec_patch}
+\alias{vi_open}
+\alias{vi_spec_export}
+\alias{vi_spec_import}
 \title{One-call charts, portable designs and declarative visualization}
 \description{Named high-level constructors retain the existing VI chart lifecycle and render when printed. Specifications refer to external prepared datasets and compile through the same public constructors. Design registries are explicit immutable JSON-compatible values.}
 \details{See the installed \file{HUMAN_AGENT_EXPERIENCE.md} and \file{examples/human-agent-experience.R} for runnable examples. Existing vi_* interfaces remain compatible. Use args for constructor parameters and mapping for supplied column roles. Validation checks structure and column existence only; upstream consumers own analytical preparation. Registry import never evaluates code. JavaScript remains available through ordinary native R interfaces; portable specifications deliberately contain no executable callbacks.}

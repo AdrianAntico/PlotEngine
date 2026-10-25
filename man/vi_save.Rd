@@ -4,16 +4,18 @@
 \alias{vi_save}
 \title{Save a chart or layout with local assets}
 \usage{
-vi_save(x, file)
+vi_save(x, file, format = c("auto", "html", "rds"), overwrite = FALSE)
 }
 \arguments{
 \item{x}{Retained vi_visualization or vi_chart_layout; revalidated before export.}
 
-\item{file}{HTML output path.}
+\item{file}{HTML or editable RDS output path.}
+\item{format}{auto selects editable RDS for a .rds extension; otherwise HTML.}
+\item{overwrite}{Explicitly replace an existing file.}
 }
 \value{
 file invisibly. Dependencies are saved alongside the HTML; keep them
-  together for offline reopening. Retain saveRDS(x) separately for full metadata.
+  together for offline reopening. Use format="rds" and vi_open() to retain an editable visualization including metadata, supplied data and callbacks.
 }
 \description{
 Save a chart or layout with local assets

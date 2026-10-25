@@ -252,3 +252,7 @@ export(vi_spec_patch)
 
 export(vi_experience_tables)
 S3method(print,vi_experience_tables)
+
+export(vi_open)
+export(vi_spec_export)
+export(vi_spec_import)

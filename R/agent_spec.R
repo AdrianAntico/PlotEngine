@@ -207,3 +207,17 @@ vi_spec_patch <- function(spec,mapping=list(),args=list(),style=list(),native=li
  }
  vi_spec_validate(spec);spec
 }
+
+# Shared JSON carries external data references, never embedded observation tables.
+vi_spec_export <- function(spec,file=NULL) {
+ vi_spec_validate(spec)
+ text<-as.character(jsonlite::toJSON(spec,auto_unbox=TRUE,null="null",digits=17,pretty=TRUE))
+ if(!is.null(file)){.vi_hl_text(file,"file",FALSE);if(file.exists(file))stop("SPEC_EXPORT: file exists",call.=FALSE);writeLines(text,file,useBytes=TRUE)}
+ text
+}
+vi_spec_import <- function(text=NULL,file=NULL) {
+ if(!is.null(file)){if(!is.null(text))stop("SPEC_IMPORT: choose text or file",call.=FALSE);text<-paste(readLines(file,warn=FALSE,encoding="UTF-8"),collapse="\n")}
+ .vi_hl_text(text,"text",FALSE)
+ spec<-jsonlite::fromJSON(text,simplifyVector=FALSE)
+ vi_spec_validate(spec);spec
+}

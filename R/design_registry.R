@@ -97,15 +97,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$widgets<-lapply(chart$widgets,vi_design_apply,design=reference,registry=registry,native=native);return(chart)
  }
  if(inherits(chart,c("vi_board","vi_sections")))return(.vi_display_map(chart,function(w)vi_design_apply(w,reference,registry,native=native)))
- if(inherits(chart,"visualizationintelligence")) {
-  if(any(vapply(chart$jsHooks$render,function(h)grepl("registerFrames",h$code,fixed=TRUE),logical(1))))stop("Apply design before binding evolution/onRender hooks, or through spec style inheritance",call.=FALSE)
-  source<-vi_chart(chart$x$option)
-  source$controls<-chart$x$controls
-  styled<-vi_design_apply(source,reference,registry,native=native)
-  chart$x$option<-styled$option;chart$x$controls<-styled$controls
-  if(!is.null(styled$controls$register_theme))chart$x$controls$registerTheme<-styled$controls$register_theme
-  return(chart)
- }
+ if(inherits(chart,"visualizationintelligence"))return(.vi_widget_transform(chart,function(x)vi_design_apply(x,reference,registry,native=native)))
+
  option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  if(!is.list(option))stop("Use a retained or native VI chart",call.=FALSE)
  config<-if(inherits(chart,"vi_visualization"))chart$specification$configuration else NULL
