@@ -4,13 +4,13 @@
 \alias{vi_customize}
 \title{Customize ordinary chart presentation without nested option lists}
 \usage{
-vi_customize(chart, title = NULL, theme = NULL, palette = NULL, 
-    x_label = NULL, y_label = NULL, secondary_label = NULL, x_rotate = NULL, 
-    x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = NULL, 
-    zoom = NULL, labels = NULL, font_size = NULL, background = NULL, 
-    foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, 
-    native = NULL, color_by = NULL, size_by = NULL, label_by = NULL, 
-    tooltip_fields = NULL, color_limits = NULL, size_limits = NULL, 
+vi_customize(chart, title = NULL, theme = NULL, palette = NULL,
+    x_label = NULL, y_label = NULL, secondary_label = NULL, x_rotate = NULL,
+    x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = NULL,
+    zoom = NULL, labels = NULL, font_size = NULL, background = NULL,
+    foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL,
+    native = NULL, color_by = NULL, size_by = NULL, label_by = NULL,
+    tooltip_fields = NULL, color_limits = NULL, size_limits = NULL,
     size_range = NULL, color_scale = NULL)
 }
 \arguments{

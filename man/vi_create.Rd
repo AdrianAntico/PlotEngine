@@ -4,13 +4,13 @@
 \alias{vi_create}
 \title{Create a polished chart directly from tabular or prepared data}
 \usage{
-vi_create(data, x, y = NULL, type = "bar", group = NULL, y_axis = NULL, 
-    components = NULL, intervals = list(), mode = "retain", method = NULL, 
-    missing = NULL, data_settings = NULL, metadata = list(), 
-    x_type = NULL, title = TRUE, theme = NULL, palette = NULL, 
-    labels = NULL, config = vi_config(), controls = NULL, layers = NULL, 
-    color_by = NULL, size_by = NULL, label_by = NULL, tooltip_fields = NULL, 
-    color_limits = NULL, size_limits = NULL, size_range = c(6, 
+vi_create(data, x, y = NULL, type = "bar", group = NULL, y_axis = NULL,
+    components = NULL, intervals = list(), mode = "retain", method = NULL,
+    missing = NULL, data_settings = NULL, metadata = list(),
+    x_type = NULL, title = TRUE, theme = NULL, palette = NULL,
+    labels = NULL, config = vi_config(), controls = NULL, layers = NULL,
+    color_by = NULL, size_by = NULL, label_by = NULL, tooltip_fields = NULL,
+    color_limits = NULL, size_limits = NULL, size_range = c(6,
         24), color_scale = NULL)
 }
 \arguments{
