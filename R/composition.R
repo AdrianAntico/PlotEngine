@@ -26,12 +26,12 @@
   titles
 }
 
-.vi_composition_widgets <- function(charts, link, label) {
+.vi_composition_widgets <- function(charts, link, label, link_mode="all") {
   if (!is.list(charts) || is.data.frame(charts) || !length(charts)) {
     stop(sprintf("`%s` must be a nonempty list of charts.", label), call. = FALSE)
   }
   widgets <- lapply(unname(charts), function(chart) {
-    .vi_board_link_widget(.vi_board_materialize(chart), link)
+    .vi_board_link_widget(.vi_board_materialize(chart), link, link_mode)
   })
   ids <- vapply(widgets, function(widget) {
     id <- widget$elementId
@@ -104,13 +104,15 @@
 #' @param selected 1-based tab shown first.
 #' @param height CSS height of the visible panel.
 #' @param link A group id shared by every chart, or \code{NULL}.
+#' @param link_mode all shares native positional actions and supplied-identity selection; selection shares only supplied identities.
 #' @return A \code{vi_tabs} list of version \code{"0.3.0"}.
 #' @export
 vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
-                    link = NULL) {
+                    link = NULL, link_mode = c("all","selection")) {
+  link_mode <- match.arg(link_mode)
   link <- .vi_composition_link(link)
   height <- .vi_css_length(height, "height")
-  widgets <- .vi_composition_widgets(charts, link, "charts")
+  widgets <- .vi_composition_widgets(charts, link, "charts", link_mode)
   n <- length(widgets)
   titles <- .vi_composition_titles(titles, names(charts), n, "titles", "Chart")
   selected <- .vi_board_positive(selected, "selected")
@@ -125,6 +127,7 @@ vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
       titles = titles,
       selected = selected,
       height = height,
+      link_mode = link_mode,
       link = link
     ),
     class = c("vi_tabs", "list")
@@ -243,13 +246,15 @@ print.vi_tabs <- function(x, ...) {
 #' @param open \code{TRUE}, \code{FALSE}, or one logical value per section.
 #'   Used when \code{collapsible} is \code{TRUE}.
 #' @param link A group id shared by every chart, or \code{NULL}.
+#' @param link_mode all shares native positional actions and supplied-identity selection; selection shares only supplied identities.
 #' @param gap CSS gap inside each board.
 #' @param section_gap CSS gap between sections.
 #' @return A \code{vi_sections} list of version \code{"0.3.0"}.
 #' @export
 vi_sections <- function(sections, titles = NULL, columns = NULL, height = "400px",
                         collapsible = TRUE, open = TRUE, link = NULL,
-                        gap = "16px", section_gap = "16px") {
+                        gap = "16px", section_gap = "16px", link_mode = c("all","selection")) {
+  link_mode <- match.arg(link_mode)
   if (!is.list(sections) || is.data.frame(sections) || !length(sections)) {
     stop("`sections` must be a nonempty list of chart lists.", call. = FALSE)
   }
@@ -272,7 +277,7 @@ vi_sections <- function(sections, titles = NULL, columns = NULL, height = "400px
   boards <- lapply(seq_len(n), function(i) {
     charts <- .vi_section_charts(sections[[i]], i)
     panels <- lapply(charts, function(chart) vi_panel(chart, height = height))
-    vi_board(panels, columns = columns, link = link, gap = gap)
+    vi_board(panels, columns = columns, link = link, gap = gap, link_mode = link_mode)
   })
   structure(
     list(
@@ -283,6 +288,7 @@ vi_sections <- function(sections, titles = NULL, columns = NULL, height = "400px
       collapsible = collapsible,
       open = open,
       link = link,
+      link_mode = link_mode,
       section_gap = section_gap
     ),
     class = c("vi_sections", "list")

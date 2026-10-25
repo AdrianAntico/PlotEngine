@@ -13,10 +13,12 @@ vi_sections(
   open = TRUE,
   link = NULL,
   gap = "16px",
-  section_gap = "16px"
+  section_gap = "16px",
+  link_mode = c("all", "selection")
 )
 }
 \arguments{
+\item{link_mode}{all shares native positional actions and supplied-identity selection. selection shares only identities, suitable for differently ordered or differently coordinated tables.}
 \item{sections}{A nonempty list. Each element is one chart or a list of
 charts. Names become the section titles when \code{titles} is
 \code{NULL}.}

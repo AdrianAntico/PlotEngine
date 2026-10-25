@@ -9,10 +9,12 @@ vi_board(
   columns = NULL,
   link = NULL,
   min_column = "280px",
-  gap = "16px"
+  gap = "16px",
+  link_mode = c("all", "selection")
 )
 }
 \arguments{
+\item{link_mode}{all shares native positional actions and supplied-identity selection. selection shares only identities, suitable for differently ordered or differently coordinated tables.}
 \item{panels}{A nonempty list of \code{vi_panel()} cells or charts.}
 
 \item{columns}{Column count. For a placed board, \code{NULL} uses the

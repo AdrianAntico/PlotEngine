@@ -3,8 +3,10 @@
 \title{Generate comparable supplied-data chart panels}
 \usage{vi_facet(chart, by, columns = NULL,
  scales = c("fixed", "free", "free_x", "free_y"), height = "360px",
- titles = NULL, link = NULL, transport = "auto", gap = "16px", data = NULL, metadata = list())}
+ titles = NULL, link = NULL, transport = "auto", gap = "16px", data = NULL, metadata = list(),
+ link_mode = c("all", "selection"))}
 \arguments{
+\item{link_mode}{all shares native positional actions and supplied-identity selection. selection shares only identities, suitable for differently ordered or differently coordinated tables.}
 \item{chart}{A retained ordinary/grouped Cartesian chart or R builder receiving one owned supplied partition and returning a normal retained/native VI chart.}
 \item{by}{Supplied primary-table facet columns; typed tuples identify panels.}
 \item{data}{Supplied table or prepared envelope when chart is a function.}
