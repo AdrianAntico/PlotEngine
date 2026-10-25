@@ -30,7 +30,7 @@
 vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,height=NULL,
  title=NULL,node_fill=NULL,edge_color=NULL,label_color=NULL,background=NULL,
  x_range=NULL,y_range=NULL,transition=TRUE,annotations=NULL,native=list(),controls=NULL,
- layout=NULL,route="orthogonal",arrow=TRUE,edge_label=NULL,selection=c("multiple","single","none")) {
+ layout=NULL,route="orthogonal",arrow=TRUE,edge_label=NULL,selection=c("multiple","single","none"),node_width=NULL,node_height=NULL) {
   selection<-match.arg(selection)
   args<-as.list(environment());args$data<-NULL;args$index<-NULL
   .vi_process_scene_build(data,index,args)
@@ -99,7 +99,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     })
     nodes<-lapply(seq_len(nrow(nodes)),function(i){r<-as.list(nodes[i,,drop=FALSE]);if(is.na(r$group))r$group<-NULL;r})
   }
-  style<-args[c("node_fill","edge_color","label_color","background","route","arrow")]
+  style<-args[c("node_fill","edge_color","label_color","background","route","arrow","node_width","node_height")]
   style<-Filter(Negate(is.null),style);if(!length(style))style<-NULL
   chart<-vi_scene(nodes,edges,groups,args$annotations,args$x_range,args$y_range,
     style,args$title,args$transition,layout=args$layout,selection=if(is.null(args$selection))"multiple" else args$selection)
@@ -146,17 +146,49 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
   supported<-setdiff(names(formals(vi_customize)),c("chart",.vi_aesthetic_names,"on_click","on_hover"))
   if(length(setdiff(provided,supported)))stop("VI_CUSTOMIZE: use native options for this mapping",call.=FALSE)
   if("theme"%in%provided) {
-    t<-values$theme
+    t<-values$theme;initial_controls<-chart$controls
     if(is.character(t)&&t%in%c("report","midnight","paper","presentation","vi","vi-dark"))chart<-vi_design_apply(chart,vi_design(mode=if(t%in%c("midnight","vi-dark"))"dark" else "light",style=if(t=="presentation")"presentation" else if(t=="paper")"scientific" else "professional"))
-    else chart$option<-vi_resolve_config(defaults=chart$option,theme=t,allow_unknown=TRUE)$option
+    else chart$option<-.vi_native_resolve(chart$option,theme=t)
+    chart$controls<-initial_controls
   }
   patch<-list();option<-chart$option
+  if("palette"%in%provided&&!is.null(values$palette)) {
+   palette<-values$palette
+   if(!is.character(palette)||!length(palette)||anyNA(palette))stop("palette requires display colors",call.=FALSE)
+   if(!is.null(option$visualMap))patch$visualMap<-lapply(.vi_config_components(option$visualMap),function(v){v$inRange$color<-palette;v})
+   else patch$series<-lapply(seq_along(.vi_config_components(option$series)),function(i){
+    s<-.vi_config_components(option$series)[[i]];p<-list(type=s$type);color<-palette[[(i-1L)%%length(palette)+1L]]
+    if(s$type%in%c("bar","line","lines","scatter","boxplot","line3D","scatter3D")){p$itemStyle$color<-color;if(s$type%in%c("line","lines","line3D"))p$lineStyle$color<-color}
+    if(identical(s$id,"vi-scene-nodes")){
+     p$itemPayload<-list(fill=palette[[1L]])
+     option$series[[i]]$data<<-lapply(s$data,function(r){r$itemStyle$color<-palette[[1L]];r$itemStyle$fill<-palette[[1L]];r})
+    }
+    p
+   })
+   if(!is.null(chart$scene)){chart$scene$node_fill<-palette[[1L]];if(!is.null(chart$scene$design)){chart$scene$design$colors<-palette;chart$scene$design$harmony<-"preferred"}}
+  }
   component<-function(key,fn) {
     original<-option[[key]]
     if(is.null(original))return(NULL)
     single<-!is.null(names(original));items<-if(single)list(original) else original
     result<-lapply(seq_along(items),function(i)fn(items[[i]],i))
     if(single)result[[1]] else result
+  }
+  if(any(c("font_size","font_family","labels")%in%provided)) {
+   ss<-.vi_config_components(option$series)
+   if(is.null(patch$series))patch$series<-lapply(ss,function(s)list(type=s$type))
+   for(i in seq_along(ss))if(!is.null(ss[[i]]$itemPayload)&&!is.null(ss[[i]]$id)&&startsWith(ss[[i]]$id,"vi-scene-")) {
+    p<-if(length(patch$series)>=i)patch$series[[i]] else list()
+    if("labels"%in%provided)p$itemPayload$labelShow<-if(inherits(values$labels,"vi_labels"))!identical(values$labels$show,FALSE) else isTRUE(values$labels)
+    if(any(c("font_size","font_family")%in%provided)) {
+     prior<-ss[[i]]$itemPayload$font
+     size<-if("font_size"%in%provided)values$font_size else as.numeric(sub(".*?([0-9]+)px.*","\\1",prior))
+     family<-if("font_family"%in%provided)values$font_family else sub("^.*?[0-9]+px *","",prior)
+     p$itemPayload$font<-paste0("600 ",size,"px ",family)
+    }
+    if(length(patch$series)<length(ss))length(patch$series)<-length(ss)
+    patch$series[[i]]<-p
+   }
   }
   for(n in provided) {
     v<-values[[n]]
@@ -184,7 +216,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     }
     if(n=="labels") {
       label<-if(inherits(v,"vi_labels")) .vi_config_labels(v) else list(show=isTRUE(v))
-      patch$series<-component("series",function(s,i).vi_object_merge(s,list(label=label)))
+      patch$series<-lapply(seq_along(.vi_config_components(option$series)),function(i).vi_object_merge(if(length(patch$series)>=i)patch$series[[i]] else list(),list(label=label)))
     }
     if(n=="description")patch<-.vi_object_merge(patch,.vi_description_option(v))
     if(n=="tooltip_formatter")patch$tooltip$formatter<-if(is.null(v))vi_null() else vi_as_handler(v)
@@ -198,11 +230,12 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if("font_size"%in%provided){changes$axisLabel$fontSize<-values$font_size;changes$nameTextStyle$fontSize<-values$font_size}
     if("font_family"%in%provided){changes$axisLabel$fontFamily<-values$font_family;changes$nameTextStyle$fontFamily<-values$font_family}
     if("foreground"%in%provided){changes$axisLabel$color<-values$foreground;changes$nameTextStyle$color<-values$foreground}
-    if(length(changes))patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;.vi_object_merge(a,p)})
+    if(length(changes)||(dimension=="y"&&"secondary_label"%in%provided))patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;p})
   }
   if("native"%in%provided)patch<-.vi_object_merge(patch,values$native)
-  chart$option<-vi_resolve_config(user=patch,defaults=option,allow_unknown=TRUE)$option
+  chart$option<-.vi_native_resolve(option,user=patch)
   if(!is.null(chart$scene))chart$scene$native<-.vi_object_merge(chart$scene$native,patch)
+  chart$presentation_native<-.vi_object_merge(if(is.null(chart$presentation_native))list() else chart$presentation_native,patch)
   if("native"%in%provided&&any(c("series","dataset")%in%names(values$native)))chart$metadata<-NULL
   # These patches change presentation only; original scientific witnesses remain.
   chart

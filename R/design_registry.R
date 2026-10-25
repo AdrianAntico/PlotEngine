@@ -109,14 +109,21 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  if(!is.list(option))stop("Use a retained or native VI chart",call.=FALSE)
  config<-if(inherits(chart,"vi_visualization"))chart$specification$configuration else NULL
+ if(inherits(chart,"vi_chart")&&is.character(chart$presentation_native$color)){design$colors<-chart$presentation_native$color;design$harmony<-"preferred"}
  if(!is.null(config$palette))design$colors<-config$palette
  if(!is.null(config$palette))design$harmony<-"preferred"
  if(!is.null(config$font_size))design$font_size<-config$font_size
- dark<-design$mode=="dark";fg<-if(!is.null(config$foreground))config$foreground else if(dark)"#f1f5f9" else "#14253d"
+ dark<-design$mode=="dark"
+ if(is.null(design$font_family))design$font_family<-if(design$style=="scientific")"Georgia, serif" else "system-ui, sans-serif"
+ fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
  patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
   textStyle=list(color=fg),title=list(textStyle=list(color=fg),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a")),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
- if(!is.null(design$font_family))patch$textStyle$fontFamily<-design$font_family
+ if(!is.null(design$font_family)) {
+  patch$textStyle$fontFamily<-design$font_family
+  patch$title$textStyle$fontFamily<-design$font_family;patch$title$subtextStyle$fontFamily<-design$font_family
+  patch$legend$textStyle$fontFamily<-design$font_family;patch$tooltip$textStyle$fontFamily<-design$font_family
+ }
  if(is.null(design$font_family)&&design$style=="scientific")patch$textStyle$fontFamily<-"Georgia, serif"
  size<-if(!is.null(design$font_size))design$font_size else if(design$style=="presentation")18 else 13
  patch$textStyle$fontSize<-size
@@ -127,12 +134,13 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch$color<-lapply(palette,.vi_bar_gradient)
  } else if(!is.null(palette))patch$color<-unname(palette)
  patch$animation<-design$interaction=="interactive"
- if(design$interaction=="quiet")patch$tooltip<-list(show=FALSE)
+ patch$tooltip$show<-design$interaction=="interactive"
  gap<-switch(design$spacing,compact=24,roomy=64,normal=44)
+ if(!is.null(option$grid3D))patch$grid3D<-list(axisLabel=list(color=fg,fontSize=size),nameTextStyle=list(color=fg,fontSize=size))
  if(!is.null(option$grid))patch$grid<-list(left=gap,right=gap,top=gap+20,bottom=gap,containLabel=TRUE)
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
  axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
- axis$axisLine<-list(lineStyle=list(color=if(dark)"#64748b" else "#94a3b8"))
+ axis$axisLine<-list(lineStyle=list(color=if(design$contrast=="high"){if(dark)"#cbd5e1" else "#334155"} else if(dark)"#64748b" else "#94a3b8"))
  axis$splitLine$lineStyle<-list(color=if(dark)"#334155" else "#e2e8f0")
  if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
@@ -161,12 +169,16 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     col<-colors[[(i-1)%%length(colors)+1]]
     z$itemStyle<-list(color=if(design$fill=="gradient").vi_bar_gradient(col) else col)
    }
-   if(design$labels!="auto"&&is.null(config$labels$show))z$label<-list(show=design$labels=="all")
+   z$label<-list(color=if(is.null(config$labels$color))fg else config$labels$color,fontFamily=design$font_family,fontSize=if(is.null(config$labels$size))size else config$labels$size)
+   if(design$labels!="auto"&&is.null(config$labels$show))z$label$show<-design$labels=="all"
    z
   })
  }
  # Existing explicit root intent wins semantic defaults; final native wins both.
- prior<-if(inherits(chart,"vi_visualization"))chart$specification$configuration$native else list()
+ prior<-if(inherits(chart,"vi_visualization")) {
+  saved<-chart$specification[["design_base_native"]]
+  if(is.null(saved))chart$specification$configuration$native else saved
+ } else if(!is.null(chart$presentation_native))chart$presentation_native else if(!is.null(chart$scene$native))chart$scene$native else list()
  explicit<-.vi_object_merge(.vi_object_merge(design$native,if(is.null(prior))list() else prior),native)
  if(inherits(chart,"vi_visualization")) {
   controls<-chart$specification$controls
@@ -178,7 +190,9 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
   chart$specification$controls<-controls
+  chart$specification$design_base_native<-NULL
   chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_object_merge(patch,explicit))
+  chart$specification$design_base_native<-if(is.null(prior))list() else prior
  } else {
   patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
@@ -187,9 +201,9 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    chart$controls$theme<-paste0(entry$name,"@",entry$version)
    chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
   }
-  chart$option<-vi_resolve_config(defaults=option,user=.vi_object_merge(patch,explicit),allow_unknown=TRUE)$option
+  chart$option<-.vi_native_resolve(option,user=.vi_object_merge(patch,explicit))
   if(!is.null(chart$scene))chart$scene$design<-design
-  chart$option<-vi_resolve_config(defaults=chart$option,user=native,allow_unknown=TRUE)$option
+  chart$option<-.vi_native_resolve(chart$option,user=native)
  }
  chart
 }

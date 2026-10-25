@@ -118,10 +118,12 @@ Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
 }
 
 Surface3D <- function(dt,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL) {
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,camera_distance=240) {
  supplied<-setdiff(names(match.call()),c("","dt"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_surface_3d)))]
+ .vi_parameter_number(camera_distance,"camera_distance",40,480)
+ core$native<-.vi_object_merge(list(grid3D=list(viewControl=list(distance=camera_distance))),native)
  core$data<-dt
  chart<-do.call(vi_surface_3d,core)
  settings<-values[intersect(names(values),.vi_public_settings)]

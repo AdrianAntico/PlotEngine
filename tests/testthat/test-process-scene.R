@@ -59,7 +59,9 @@ test_that("process frames use the public bridge and retain native options and ev
  z<-vi_customize(c,title="Local",tooltip_formatter=NULL)
  expect_identical(z$option$title$text,"Local");expect_null(z$option$tooltip$formatter)
  expect_null(c$option$title)
- expect_error(vi_update(p,theme="paper"),"unsupported native")
+ vi_update(p,theme="paper")
+ expect_identical(p$chart$option$textStyle$fontFamily,"Georgia, serif")
+ expect_identical(p$chart$controls$theme,c$controls$theme)
  expect_error(vi_process_scene(f,x="missing",y="py"),"mapped node column")
 })
 test_that("supplied node frames reuse the scene and no historical frame data is retained", {

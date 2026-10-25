@@ -171,7 +171,7 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
  x_label=NULL,y_label=NULL,secondary_label=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,
  x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL,
  color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,color_limits=NULL,
- size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL) {
+ size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);provided<-names(match.call())
   if(is.null(chart))chart<-proxy$chart
   if(is.null(chart))stop("VI_UPDATE: supply chart or a proxy chart template",call.=FALSE)

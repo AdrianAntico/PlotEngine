@@ -51,7 +51,17 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   }
   provided<-setdiff(provided,c("on_click","on_hover"))
   if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
-  vi_configure(chart,config=.vi_customize_config(chart,values,provided))
+  out<-vi_configure(chart,config=.vi_customize_config(chart,values,provided))
+  if(!is.null(chart$specification[["design_base_native"]])) {
+   explicit<-list()
+   if("font_family"%in%provided){explicit$textStyle$fontFamily<-values$font_family;for(key in c("xAxis","yAxis"))explicit[[key]]<-list(axisLabel=list(fontFamily=values$font_family),nameTextStyle=list(fontFamily=values$font_family))}
+   if("padding"%in%provided&&!is.null(values$padding)){p<-values$padding;explicit$grid<-list(left=p+40,right=p,top=p+20,bottom=if(out$specification$configuration$legend$position=="bottom")p+40 else p,containLabel=TRUE)}
+   if("description"%in%provided)explicit<-.vi_object_merge(explicit,.vi_description_option(values$description))
+   if("tooltip_formatter"%in%provided)explicit$tooltip$formatter<-if(is.null(values$tooltip_formatter))vi_null() else vi_as_handler(values$tooltip_formatter)
+   if("native"%in%provided)explicit<-.vi_object_merge(explicit,values$native)
+   out$specification$design_base_native<-.vi_object_merge(chart$specification$design_base_native,explicit)
+  }
+  out
 }
 
 .vi_customize_config <- function(chart,values,provided) {

@@ -244,3 +244,8 @@ export(Display)
 
 export(Pie)
 export(Histogram)
+
+export(SurfaceViews)
+export(Vectors)
+
+export(vi_spec_patch)

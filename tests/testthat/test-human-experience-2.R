@@ -84,3 +84,83 @@ test_that("direct dimensions events and supplied histograms need no widgets or p
  expect_s3_class(Display(a,pie,columns=2),"vi_board")
  expect_identical(vi_customize(a,font_family="Georgia")$specification$configuration$native$xAxis[[1]]$axisLabel$fontFamily,"Georgia")
 })
+
+test_that("spec patching preserves unrelated required constructor choices",{
+ s<-vi_spec("Histogram","d",list(Lower="lo",Upper="hi",Count="n"),args=list(closure="left",title="Before"))
+ p<-vi_spec_patch(s,args=list(title="After"),style=list(mode="dark"))
+ expect_identical(p$args$closure,"left");expect_identical(p$args$title,"After")
+ expect_identical(s$args$title,"Before")
+ expect_error(vi_spec_patch(s,mapping=list(Lower=NULL)),"missing required")
+})
+test_that("horizontal zoom and supplied sections retain geometry",{
+ d<-data.frame(x=c("A","B"),y=c(1,2))
+ o<-vi_plot_option(Bars(d,"x","y",orientation="horizontal",zoom=TRUE))
+ expect_equal(unlist(o$dataZoom[[1]]$yAxisIndex),0)
+ field<-data.frame(x=c(0,1,0,1),y=c(0,0,1,1),v=c(0,.25,.5,1))
+ expect_s3_class(SurfaceViews(field,"x","y","v"),"vi_board")
+})
+
+test_that("reapplying a modified design replaces semantic defaults but retains explicit overrides",{
+ d<-data.frame(x=c("A","B"),y=c(1,2))
+ a<-vi_design_apply(Bars(d,"x","y"),vi_design(mode="light",colors="#123456",interaction="quiet"))
+ b<-vi_design_apply(a,vi_design(mode="dark",colors="#38bdf8",interaction="interactive"))
+ expect_identical(vi_plot_option(b)$backgroundColor,"#0f172a")
+ expect_true(vi_plot_option(b)$tooltip$show)
+ expect_identical(vi_plot_option(b)$series[[1]]$itemStyle$color,"#38bdf8")
+ c<-vi_customize(a,native=list(backgroundColor="pink"),font_family="Georgia")
+ c<-vi_design_apply(c,vi_design(mode="dark"))
+ expect_identical(vi_plot_option(c)$backgroundColor,"pink")
+ expect_identical(vi_plot_option(c)$textStyle$fontFamily,"Georgia")
+ expect_identical(vi_plot_option(a)$backgroundColor,"#ffffff")
+})
+
+test_that("native named styling keeps data out of future scene recipes",{
+ a<-Forest(data.frame(label="A",est=1,lo=.5,hi=1.5),"label","est","lo","hi")
+ before<-a$option$series[[1]]$data
+ b<-vi_customize(a,labels=FALSE,native=list(backgroundColor="pink"))
+ expect_identical(b$option$series[[1]]$data,before)
+ expect_null(b$presentation_native$series[[1]]$data)
+ b<-vi_design_apply(b,vi_design(mode="dark"))
+ expect_identical(b$option$backgroundColor,"pink")
+ expect_identical(b$option$series[[1]]$data,before)
+})
+
+test_that("named native palettes paint scientific marks and mapped domains",{
+ a<-Forest(data.frame(label="A",est=1,lo=.5,hi=1.5),"label","est","lo","hi",palette=c("#00aabb","#cc3300"))
+ expect_identical(a$option$series[[2]]$itemStyle$color,"#cc3300")
+ b<-vi_design_apply(a,vi_design(mode="dark",colors="#123456"))
+ expect_identical(b$option$series[[2]]$itemStyle$color,"#cc3300")
+ expect_identical(b$option$series[[2]]$data,a$option$series[[2]]$data)
+})
+
+test_that("styled 3D surfaces preserve native matrix geometry and domains",{
+ d<-data.frame(x=c(0,1,0,1),y=c(0,0,1,1),z=c(0,.25,.5,1))
+ plain<-Surface3D(d,"x","y","z")
+ styled<-Surface3D(d,"x","y","z",design=vi_design(mode="dark",colors=c("#38bdf8","#fbbf24")),font_size=15)
+ expect_identical(styled$option$series[[1]]$data,plain$option$series[[1]]$data)
+ expect_identical(styled$option$visualMap[[1]]$min,plain$option$visualMap$min)
+ expect_identical(styled$option$visualMap[[1]]$max,plain$option$visualMap$max)
+ expect_s3_class(vi_render(styled),"htmlwidget")
+})
+
+test_that("scene label visibility uses painter payloads without blanking supplied labels",{
+ nodes<-data.frame(id=c("A","B"),label=c("Input","Output"))
+ a<-Scene(nodes,data.frame(source="A",target="B"))
+ b<-vi_customize(a,labels=FALSE,font_size=18,font_family="Georgia")
+ for(s in b$option$series)expect_false(s$itemPayload$labelShow)
+ i<-which(vapply(b$option$series,function(s)s$id=="vi-scene-nodes",logical(1)))
+ expect_identical(b$option$series[[i]]$data,a$option$series[[i]]$data)
+ expect_identical(b$option$series[[i]]$itemPayload$font,"600 18px Georgia")
+})
+
+test_that("common named live settings produce supported messages without remount controls",{
+ d<-data.frame(id=c("A","B"),x=c("A","B"),y=c(1,2))
+ chart<-Bars(d,"x","y",orientation="horizontal")
+ session<-new.env();session$input<-list();session$ns<-identity;session$wire<-NULL;session$sendCustomMessage<-function(type,message)session$wire<-message
+ proxy<-vi_proxy("plot",session,chart)
+ vi_update(proxy,font_family="Georgia",padding=32,on_click=htmlwidgets::JS("function(p){return p.value;}"))
+ expect_true(is.character(session$wire))
+ expect_identical(proxy$chart$specification$configuration$native$textStyle$fontFamily,"Georgia")
+ expect_length(proxy$chart$specification$controls$on,1)
+ expect_identical(proxy$chart$specification$orientation,"horizontal")
+})

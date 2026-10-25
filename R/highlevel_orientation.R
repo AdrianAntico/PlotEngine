@@ -14,6 +14,11 @@
   series[[i]]<-s
  }
  option$series<-series
+ if(length(option$dataZoom))option$dataZoom<-lapply(.vi_config_components(option$dataZoom),function(z){
+  x<-z$xAxisIndex;z$xAxisIndex<-if(is.null(z$yAxisIndex))list() else z$yAxisIndex;z$yAxisIndex<-if(is.null(x))0L else x;z$orient<-"vertical"
+  if(identical(z$type,"slider")){z$left<-NULL;z$right<-2;z$top<-60;z$bottom<-50;z$height<-NULL;z$width<-18}
+  z
+ })
  if(length(native)) {
   after<-vi_resolve_config(defaults=option,user=native,allow_unknown=TRUE)$option
   .vi_config_mapping_check(option,after);option<-after

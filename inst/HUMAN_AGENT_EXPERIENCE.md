@@ -1,3 +1,5 @@
+[Human Experience 2.0](HUMAN_EXPERIENCE_2.md) extends these interfaces with direct families, consistent native customization, profile modification and one-call evolution.
+
 # Human and agent experience 1.0
 
 `Bars(dt, XVar, YVar)`, `Lines()`, `Areas()` and `Points()` are one-call retained charts that display automatically. They expose familiar column mappings and named axes, limits, labels, legends, colors, tooltips, padding, typography and mixed `layers`. `Forest()`, `Ternary()` and `Surface3D()` share the exact scientific owner's parameters. Existing `vi_*` APIs are retained.

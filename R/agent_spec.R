@@ -8,7 +8,7 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
 }
 .vi_spec_constructor <- function(family) {
  # Only exported chart constructors are callable. Arbitrary R calls/eval are absent.
- ordinary<-c("Bars","Lines","Areas","Points","Forest","Ternary","Surface3D","Heatmap","Candles","Funnel","Gauge","Diagnostics","Boxes","Scene","Transitions","Evolution","Pie","Histogram")
+ ordinary<-c("Bars","Lines","Areas","Points","Forest","Ternary","Surface3D","Heatmap","Candles","Funnel","Gauge","Diagnostics","Boxes","Scene","Transitions","Evolution","Pie","Histogram","SurfaceViews","Vectors")
  allowed<-c(ordinary,"vi_bar","vi_line","vi_area","vi_scatter","vi_create","vi_chart_layers",
  "vi_forest","vi_ternary","vi_surface_3d","vi_points_3d","vi_path_3d","vi_vectors_3d",
  "vi_vector_field","vi_contour_geometry","vi_surface_views","vi_interval_fan","vi_event_time_views",
@@ -197,4 +197,13 @@ vi_spec_update <- function(proxy,spec,data=list(),designs=NULL,...) {
   if(inherits(chart,"vi_visualization"))chart$specification$controls<-new else chart$controls<-new
  }
  vi_update(proxy,chart=chart,...)
+}
+
+# Small object patches preserve unrelated constructor choices; no second compiler.
+vi_spec_patch <- function(spec,mapping=list(),args=list(),style=list(),native=list(),interactions=list()) {
+ for(field in c("mapping","args","style","native","interactions")) {
+  patch<-get(field);.vi_hl_named(patch,field)
+  spec[[field]]<-.vi_object_merge(if(is.null(spec[[field]]))list() else spec[[field]],patch)
+ }
+ vi_spec_validate(spec);spec
 }
