@@ -1,0 +1,21 @@
+{
+  "tested_source": "45c672e8590f5976249809502c460e93bd56a6b8",
+  "engine": "6.1.0",
+  "checks": {
+    "initial_survival_values": true,
+    "selected_incidence_values": true,
+    "pointwise_interval_endpoints": true,
+    "no_interpolated_uncertainty_band": true,
+    "right_continuous_native_step": true,
+    "actual_horizontal_then_vertical_geometry": true,
+    "supplied_risk_counts": true,
+    "risk_counts_unconnected": true,
+    "all_interval_and_risk_graphics_drawn": true,
+    "exact_horizontal_alignment": true,
+    "same_instances": true,
+    "current_cohort_cause_metadata": true,
+    "interval_meaning_retained": true,
+    "saved_reopened": true
+  },
+  "pending": "Shared interval tooltip correction and focused endpoint/kind/level replay owned by Codex"
+}
