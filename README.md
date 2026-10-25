@@ -23,7 +23,7 @@ The [full gallery](GALLERY.md) is the catalog: every picture is a screenshot of 
 
 Process diagrams, supplied scientific geometry, and a coordinated transition board are ordinary public calls. Endpoints, contour vertices, and transition values stay the rows you pass. The package does not invent the points in between.
 
-More of the same standard of finish: [distributions](GALLERY.md#distribution-and-uncertainty), [hierarchies and flows](GALLERY.md#partitions-flows-and-measures), [radar, boxplot, calendar, tree, and a parallel ensemble](GALLERY.md#native-families-and-a-parallel-ensemble), [evolution over supplied frames](GALLERY.md#evolution-over-supplied-frames), [supplied field cross-sections](GALLERY.md#supplied-field-and-cross-sections), [supplied interval fans](GALLERY.md#supplied-interval-fan), and [pages of linked charts](GALLERY.md#linked-revenue-and-visits).
+More of the same standard of finish: [distributions](GALLERY.md#distribution-and-uncertainty), [hierarchies and flows](GALLERY.md#partitions-flows-and-measures), [radar, boxplot, calendar, tree, and a parallel ensemble](GALLERY.md#native-families-and-a-parallel-ensemble), [evolution over supplied frames](GALLERY.md#evolution-over-supplied-frames), [supplied field cross-sections](GALLERY.md#supplied-field-and-cross-sections), [supplied interval fans](GALLERY.md#supplied-interval-fan), [supplied 3D states](GALLERY.md#supplied-spatial-states), and [pages of linked charts](GALLERY.md#linked-revenue-and-visits).
 
 ## One chart
 
@@ -39,8 +39,14 @@ VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_create(
 ))
 ```
 
-`vi_controls(theme = "vi-dark")` is the dark pair. Native ECharts options go through `vi_chart()`. The [gallery](GALLERY.md) has the rest of the constructors, including scenes, boards, vector fields, contours, and transition views.
+`vi_controls(theme = "vi-dark")` is the dark pair. Native ECharts options go through `vi_chart()`. The [gallery](GALLERY.md) has the rest of the constructors, including scenes, boards, vector fields, contours, transition views, and cartesian 3D.
+
+## Supplied 3D
+
+<img src="man/figures/vi-surface-3d.png" width="640" alt="Supplied response surface with two modes, navy in the low values and amber at the peaks">
+
+`vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` take a table and column names. A supplied frame player can rebuild the same surface as the rows change. The [spatial gallery](GALLERY.md#supplied-spatial-states) has the dark theme, the point cloud, the paths, the vector field, and the forecast frames.
 
 ## Not in this gallery
 
-Geographic maps are not registered. `echarts-gl` is not bundled, so 3D and globe examples are out. Pictorial bar, theme river, and the Apache data-transform pages are not demonstrated. The coverage list is at the top of the [gallery](GALLERY.md).
+Geographic maps are not registered. Globe, bar3D, graphGL, and ray-marched volume are not in this build. Pictorial bar, theme river, and the Apache data-transform pages are not demonstrated. The coverage list is at the top of the [gallery](GALLERY.md).

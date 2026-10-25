@@ -180,6 +180,10 @@ export(vi_play)
 export(vi_pause)
 export(vi_vector_field)
 export(vi_contour_geometry)
+export(vi_points_3d)
+export(vi_surface_3d)
+export(vi_path_3d)
+export(vi_vectors_3d)
 
 export(vi_transition_views)
 
