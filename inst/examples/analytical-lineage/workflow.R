@@ -13,7 +13,7 @@ lineage_fixture<-function(){
  process<-vi_process_structure(vi_prepare_relationship_frames(frames,lf,"source","target"),node_type="type",node_label="label",relationship_type="relationship",group="group",groups=groups,
  metadata=list(meaning="Supplied directional dependencies; not inferred from arbitrary source code"))
  controls<-vi_controls(group="lineage-components",connect=FALSE)
- scene<-vi_process_scene(process,x="x",y="y",title="Supplied analytical lineage",x_range=c(-150,1240),y_range=c(-100,410),transition=FALSE,controls=controls)
+ scene<-vi_process_scene(process,x="x",y="y",width="width",height="height",title="Supplied analytical lineage",x_range=c(-150,1240),y_range=c(-100,410),transition=FALSE,controls=controls)
  builders<-list(duration=function(part)vi_selection(vi_bar(part,"label","duration_seconds",title="Supplied stage durations",x_label="Supplied stage",y_label="Seconds",x_rotate=35,y_min=0,y_max=70,legend="none",labels=FALSE,controls=controls),"id"),
  memory=function(part)vi_selection(vi_bar(part,"label","memory_mb",title="Supplied stage memory",x_label="Supplied stage",y_label="MB",x_rotate=35,y_min=0,y_max=450,legend="none",labels=FALSE,controls=controls),"id"))
  list(nodes=nodes,links=links,registry=registry,frames=frames,process=process,scene=scene,builders=builders)

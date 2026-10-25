@@ -1,45 +1,45 @@
-scenario,time,state_kind,id,label,type,group,x,y,duration_seconds,memory_mb
-observed,0,observed,transactions,Transactions,dataset,acquire,0,60,12,140
-observed,0,observed,customers,Customer registry,dataset,acquire,0,220,5,60
-observed,0.75,observed,transactions,Transactions,dataset,acquire,0,60,12,140
-observed,0.75,observed,customers,Customer registry,dataset,acquire,0,220,5,60
-observed,0.75,observed,join,Supplied join,transformation,prepare,180,140,18,210
-observed,0.75,observed,features,Feature table,dataset,prepare,360,140,25,180
-observed,3.5,observed,transactions,Transactions,dataset,acquire,0,60,12,140
-observed,3.5,observed,customers,Customer registry,dataset,acquire,0,220,5,60
-observed,3.5,observed,join,Supplied join,transformation,prepare,180,140,18,210
-observed,3.5,observed,features,Feature table,dataset,prepare,360,140,25,180
-observed,3.5,observed,model_a,Model A result,model,models,540,60,42,320
-observed,3.5,observed,model_b,Model B result,model,models,540,220,55,380
-observed,8,observed,transactions,Transactions,dataset,acquire,0,60,12,140
-observed,8,observed,customers,Customer registry,dataset,acquire,0,220,5,60
-observed,8,observed,join,Supplied join,transformation,prepare,180,140,18,210
-observed,8,observed,features,Feature table,dataset,prepare,360,140,25,180
-observed,8,observed,model_a,Model A result,model,models,540,60,42,320
-observed,8,observed,model_b,Model B result,model,models,540,220,55,380
-observed,8,observed,compare,Supplied comparison,analytical stage,evaluate,720,140,8,80
-observed,8,observed,decision,Decision record,decision,decision_group,900,140,2,30
-observed,8,observed,report,Report,consumer,deliver,1080,80,4,45
-observed,8,observed,audit,Lineage audit,consumer,deliver,1080,240,3,25
-candidate,0,simulated,transactions,Transactions,dataset,acquire,0,60,12,140
-candidate,0,simulated,customers,Customer registry,dataset,acquire,0,220,5,60
-candidate,0.75,simulated,transactions,Transactions,dataset,acquire,0,60,12,140
-candidate,0.75,simulated,customers,Customer registry,dataset,acquire,0,220,5,60
-candidate,0.75,simulated,join,Supplied join,transformation,prepare,180,140,18,210
-candidate,0.75,simulated,features,Feature table,dataset,prepare,360,140,25,180
-candidate,3.5,simulated,transactions,Transactions,dataset,acquire,0,60,12,140
-candidate,3.5,simulated,customers,Customer registry,dataset,acquire,0,220,5,60
-candidate,3.5,simulated,join,Supplied join,transformation,prepare,180,140,18,210
-candidate,3.5,simulated,features,Feature table,dataset,prepare,360,140,25,180
-candidate,3.5,simulated,model_a,Model A result,model,models,540,60,42,320
-candidate,3.5,simulated,robust,Robust model result,model,models,540,220,63,410
-candidate,8,simulated,audit,Lineage audit,consumer,deliver,1080,240,3,25
-candidate,8,simulated,report,Report,consumer,deliver,1080,80,4,45
-candidate,8,simulated,decision,Decision record,decision,decision_group,900,140,2,30
-candidate,8,simulated,compare,Supplied comparison,analytical stage,evaluate,720,140,8,80
-candidate,8,simulated,robust,Robust model result,model,models,540,220,63,410
-candidate,8,simulated,model_a,Model A result,model,models,540,60,42,320
-candidate,8,simulated,features,Feature table,dataset,prepare,360,140,25,180
-candidate,8,simulated,join,Supplied join,transformation,prepare,180,140,18,210
-candidate,8,simulated,customers,Customer registry,dataset,acquire,0,220,5,60
-candidate,8,simulated,transactions,Transactions,dataset,acquire,0,60,12,140
+scenario,time,state_kind,id,label,type,group,x,y,duration_seconds,memory_mb,width,height
+observed,0,observed,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+observed,0,observed,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+observed,0.75,observed,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+observed,0.75,observed,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+observed,0.75,observed,join,Supplied join,transformation,prepare,180,140,18,210,160,55
+observed,0.75,observed,features,Feature table,dataset,prepare,360,140,25,180,160,55
+observed,3.5,observed,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+observed,3.5,observed,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+observed,3.5,observed,join,Supplied join,transformation,prepare,180,140,18,210,160,55
+observed,3.5,observed,features,Feature table,dataset,prepare,360,140,25,180,160,55
+observed,3.5,observed,model_a,Model A result,model,models,540,60,42,320,160,55
+observed,3.5,observed,model_b,Model B result,model,models,540,220,55,380,160,55
+observed,8,observed,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+observed,8,observed,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+observed,8,observed,join,Supplied join,transformation,prepare,180,140,18,210,160,55
+observed,8,observed,features,Feature table,dataset,prepare,360,140,25,180,160,55
+observed,8,observed,model_a,Model A result,model,models,540,60,42,320,160,55
+observed,8,observed,model_b,Model B result,model,models,540,220,55,380,160,55
+observed,8,observed,compare,Supplied comparison,analytical stage,evaluate,720,140,8,80,160,55
+observed,8,observed,decision,Decision record,decision,decision_group,900,140,2,30,160,55
+observed,8,observed,report,Report,consumer,deliver,1080,80,4,45,160,55
+observed,8,observed,audit,Lineage audit,consumer,deliver,1080,240,3,25,160,55
+candidate,0,simulated,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+candidate,0,simulated,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+candidate,0.75,simulated,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+candidate,0.75,simulated,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+candidate,0.75,simulated,join,Supplied join,transformation,prepare,180,140,18,210,160,55
+candidate,0.75,simulated,features,Feature table,dataset,prepare,360,140,25,180,160,55
+candidate,3.5,simulated,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
+candidate,3.5,simulated,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+candidate,3.5,simulated,join,Supplied join,transformation,prepare,180,140,18,210,160,55
+candidate,3.5,simulated,features,Feature table,dataset,prepare,360,140,25,180,160,55
+candidate,3.5,simulated,model_a,Model A result,model,models,540,60,42,320,160,55
+candidate,3.5,simulated,robust,Robust model result,model,models,540,220,63,410,160,55
+candidate,8,simulated,audit,Lineage audit,consumer,deliver,1080,240,3,25,160,55
+candidate,8,simulated,report,Report,consumer,deliver,1080,80,4,45,160,55
+candidate,8,simulated,decision,Decision record,decision,decision_group,900,140,2,30,160,55
+candidate,8,simulated,compare,Supplied comparison,analytical stage,evaluate,720,140,8,80,160,55
+candidate,8,simulated,robust,Robust model result,model,models,540,220,63,410,160,55
+candidate,8,simulated,model_a,Model A result,model,models,540,60,42,320,160,55
+candidate,8,simulated,features,Feature table,dataset,prepare,360,140,25,180,160,55
+candidate,8,simulated,join,Supplied join,transformation,prepare,180,140,18,210,160,55
+candidate,8,simulated,customers,Customer registry,dataset,acquire,0,220,5,60,160,55
+candidate,8,simulated,transactions,Transactions,dataset,acquire,0,60,12,140,160,55
