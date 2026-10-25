@@ -4,6 +4,8 @@ test_that("supplied rectangles and draws retain exact values and typed identitie
  m<-list(source=list(id="supplied regions"),regions=list(list(id=1,kind="joint credible rectangle",level=.9),list(id=1+2^-52,kind="decision constraint")))
  z<-vi_rectangle_regions(d,"xl","xu","yl","yu","id","label",p,"x","y","id",metadata=m)
  expect_s3_class(z,"vi_chart");expect_length(z$option$series[[1]]$markArea$data,2)
+ expect_identical(z$option$series[[1]]$markArea$data[[1]][[1]]$viBounds,list(-2,3,0,4))
+ expect_identical(z$option$series[[1]]$markArea$data[[2]][[1]]$viBounds,list(-1,2,.5,3))
  expect_identical(z$option$series[[1]]$markArea$data[[1]][[1]]$xAxis,-2)
  expect_identical(z$option$series[[1]]$markArea$data[[2]][[2]]$yAxis,3)
  expect_identical(z$option$series[[1]]$data[[2]]$value,list(1+2^-52,3))

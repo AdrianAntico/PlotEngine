@@ -9,6 +9,6 @@ make_rectangle_chart<-function(scenario="reference",include_decision=TRUE){
  m<-list(source=list(id="illustrative supplied parameter results"),scenario=scenario,regions=records,
   limitations="Rectangles and draws are separately supplied; no coverage estimation, membership classification or marginal-to-joint inference")
  vi_rectangle_regions(d,"x_lower","x_upper","y_lower","y_upper","id","label",p,"alpha","beta","id",
-  title=paste("Supplied parameter regions ?",scenario),x_label="alpha",y_label="beta",metadata=m,
+  title=paste("Supplied parameter regions -",scenario),x_label="alpha",y_label="beta",metadata=m,
   native=list(xAxis=list(min=-1.5,max=3.5),yAxis=list(min=0,max=4)))
 }
