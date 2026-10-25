@@ -96,3 +96,19 @@ test_that("explicit mixed layer colors survive semantic defaults",{
  b<-vi_design_apply(a,vi_design(colors="#0077bb"))
  expect_identical(vi_plot_option(b)$series[[2]]$itemStyle$color,"red")
 })
+
+test_that("spec identity selection uses the same supplied-key lifecycle",{
+ d<-data.table::data.table(id=c("A","B"),x=1:2,y=c(2,3))
+ s<-vi_spec("Bars","d",list(XVar="x",YVar="y"),interactions=list(selection=list(keys="id",scope="entity")))
+ chart<-vi_spec_render(s,list(d=d),render=FALSE)
+ expect_s3_class(vi_render(chart),"htmlwidget")
+ expect_error(vi_spec_modify(s,interactions=list(selection=list(missing=TRUE))),"unknown selection")
+})
+
+test_that("registered theme definitions survive composition traversal",{
+ d<-data.table::data.table(x=1:2,y=2:3)
+ r<-vi_design_register(vi_design_registry(),"shared",kind="theme",native=list(backgroundColor="#112233"))
+ b<-vi_design_apply(vi_board(list(Bars(d,"x","y"))),"shared",r)
+ expect_identical(b$panels[[1]]$widget$x$controls$registerTheme$name,"shared@1.0")
+ expect_identical(b$panels[[1]]$widget$x$option$backgroundColor,"#112233")
+})

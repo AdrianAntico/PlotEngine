@@ -7,7 +7,7 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
  }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=if(identical(legend,"bottom"))padding+40 else padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
@@ -23,7 +23,7 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=
  }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=if(identical(legend,"bottom"))padding+40 else padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
@@ -39,7 +39,7 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
  }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=if(identical(legend,"bottom"))padding+40 else padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
@@ -55,7 +55,7 @@ Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=
  }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=if(identical(legend,"bottom"))padding+40 else padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
