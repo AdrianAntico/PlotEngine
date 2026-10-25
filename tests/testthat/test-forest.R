@@ -33,3 +33,18 @@ test_that("forest keeps technical representation limits explicit", {
  expect_identical(z$option$series[[2]]$data[[1]]$value[[1]],NA_real_)
  e<-d[0];expect_length(vi_forest(e,"label","effect","lo","hi")$option$series[[1]]$data,0)
 })
+
+
+test_that("forest inspection exposes supplied identities without replacing native row IDs", {
+ d<-data.table::data.table(id=c(1,1+2^-52),label=c("same","same"),estimate=c(-0,.5),lower=c(-.1,.3),upper=c(.1,.7))
+ before<-data.table::copy(d);z<-vi_forest(d,"label","estimate","lower","upper",id="id")
+ expect_identical(z$option$series[[2]]$data[[1]]$viIdentity,1)
+ expect_identical(z$option$series[[2]]$data[[2]]$viIdentity,1+2^-52)
+ expect_identical(z$option$series[[1]]$data[[4]]$viIdentity,1+2^-52)
+ expect_identical(z$option$series[[2]]$data[[2]]$id,"effect-1")
+ expect_identical(1/z$option$series[[2]]$data[[1]]$viEstimate,-Inf)
+ expect_identical(d,before)
+ d$id[1]<-99;expect_identical(z$option$series[[2]]$data[[1]]$viIdentity,1)
+ no_id<-vi_forest(d,"label","estimate","lower","upper")
+ expect_false("viIdentity"%in%names(no_id$option$series[[2]]$data[[1]]))
+})

@@ -29,9 +29,13 @@ vi_forest <- function(data,label,estimate,lower,upper,id=NULL,
  if(!is.null(id)&&(length(id)!=1L||anyDuplicated(keys)))
   .vi_data_stop("FOREST_ID","id","select unique supplied identities; display labels may repeat")
  desc<-paste0(kind,if(is.null(level))"; level unspecified" else paste0("; level ",level))
- items<-lapply(seq_len(n),function(i)list(id=paste0("effect-",i-1L),name=labels[i],
-  viMeaning=desc,viEstimate=data[[estimate]][i],viLower=data[[lower]][i],viUpper=data[[upper]][i],
-  value=list(data[[estimate]][i],i-1L)))
+ items<-lapply(seq_len(n),function(i){
+  item<-list(id=paste0("effect-",i-1L),name=labels[i],viMeaning=desc,
+   viEstimate=data[[estimate]][i],viLower=data[[lower]][i],viUpper=data[[upper]][i],
+   value=list(data[[estimate]][i],i-1L))
+  if(!is.null(id))item$viIdentity<-keys[[i]]
+  item
+ })
  segments<-list();k<-0L
  for(i in which(!is.na(data[[lower]]))) {
   a<-data[[lower]][i];b<-data[[upper]][i];y<-i-1L
@@ -39,7 +43,7 @@ vi_forest <- function(data,label,estimate,lower,upper,id=NULL,
    k<-k+1L;segments[[k]]<-c(items[[i]][setdiff(names(items[[i]]),c("id","value"))],list(id=paste0("interval-",i-1L,"-",k),coords=coords))
   }
  }
- formatter<-htmlwidgets::JS("function(p){var d=p.data;function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function v(x){return x===null||x===undefined?'not supplied':e(x);}return e(d.name)+'<br/>'+e(d.viMeaning)+'<br/>Estimate: '+v(d.viEstimate)+'<br/>Lower: '+v(d.viLower)+'<br/>Upper: '+v(d.viUpper);}")
+ formatter<-htmlwidgets::JS("function(p){var d=p.data;function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function v(x){return x===null||x===undefined?'not supplied':Object.is(x,-0)?'-0':e(x);}return e(d.name)+(Object.prototype.hasOwnProperty.call(d,'viIdentity')?'<br/>Supplied ID: '+v(d.viIdentity):'')+'<br/>'+e(d.viMeaning)+'<br/>Estimate: '+v(d.viEstimate)+'<br/>Lower: '+v(d.viLower)+'<br/>Upper: '+v(d.viUpper);}")
  series<-list(list(id="supplied-effect-intervals",name=kind,type="lines",coordinateSystem="cartesian2d",polyline=FALSE,large=FALSE,
   lineStyle=list(color=color,width=line_width,curveness=0,opacity=1),data=segments,tooltip=list(formatter=formatter)),
   list(id="supplied-effect-estimates",name="Supplied estimates",type="scatter",symbolSize=point_size,itemStyle=list(color=color),data=items,tooltip=list(formatter=formatter)))

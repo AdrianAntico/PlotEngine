@@ -18,6 +18,6 @@
 \item{metadata}{Upstream metadata for raw input. Prepared input retains existing metadata.}
 \item{native,controls}{Existing native option overrides and VI controls.}
 }
-\description{Draws horizontal supplied endpoints and estimates in original row order through native Cartesian lines and scatter. No pooled estimate, ranking, significance classification, interval estimation or transformation is computed.}
+\description{Supplied identities, when mapped, are shown in point and interval tooltips to distinguish repeated display labels. Draws horizontal supplied endpoints and estimates in original row order through native Cartesian lines and scatter. No pooled estimate, ranking, significance classification, interval estimation or transformation is computed.}
 \details{Complete finite endpoint pairs are drawn. Both missing endpoints mean no interval glyph, not zero uncertainty. An ordinary missing estimate retains its row and any supplied interval. One-sided, infinite and NaN coordinates explicitly refuse because this adapter has no open-ended glyph. Labels map to distinct display row positions even when their text repeats. Row identities and supplied metadata are retained; automatic linked entity selection and reordered persistent selection are not asserted by this adapter.}
 \value{An ordinary vi_chart using the existing rendering, export and live-update lifecycle.}
