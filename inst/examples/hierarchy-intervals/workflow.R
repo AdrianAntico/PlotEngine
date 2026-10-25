@@ -9,7 +9,7 @@ hierarchy_interval_views<-function(scenario="Reference",branch="Operations") {
  prepared<-vi_prepare_hierarchy(points,roots="portfolio",additive=TRUE,metadata=list(source=source,scenario=scenario,
   meaning="Area encodes supplied point value only. Separate interval export is always shown in the companion view; no uncertainty removed from a prepared envelope."))
  tree<-vi_treemap(prepared,label="label",title=paste(scenario,"supplied point hierarchy"),options=list(animation=FALSE),
-  series_options=list(nodeClick=FALSE,breadcrumb=list(show=FALSE),left=15,right=15,top=110,bottom=30,label=list(fontSize=15,formatter="{b}\n{c}"),upperLabel=list(show=TRUE,height=30)))
+  series_options=list(nodeClick=FALSE,breadcrumb=list(show=FALSE),left=15,right=15,top=110,bottom=30,label=list(fontSize=15,formatter=htmlwidgets::JS("function(p){return p.name?p.name+\"\\n\"+p.value:\"\";}")),upperLabel=list(show=TRUE,height=30,formatter=htmlwidgets::JS("function(p){return p.name?p.name+\": \"+p.value:\"\";}"))))
  tree<-vi_customize(tree,description=paste("Supplied additive point hierarchy.",paste(paste(points$id,points$value),collapse="; "),"Area represents point values only. Supplied intervals are in the companion view."),
   tooltip_formatter=htmlwidgets::JS("function(p){function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}return e(p.data.id)+'<br/>'+e(p.name)+'<br/>Supplied point value: '+e(p.value)+'<br/>Area does not encode uncertainty; see companion intervals.';}"))
  intervals<-vi_forest(bounds,"label","estimate","lower","upper",id="id",kind="supplied uncertainty interval",level=.9,
