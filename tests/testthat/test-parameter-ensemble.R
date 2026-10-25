@@ -1,0 +1,32 @@
+test_that("ensembles preserve parameter order, values, cohort keys and caller ownership", {
+ d<-data.table::data.table(draw=c(3L,1L,2L),cohort=c("B","A","B"),a=c(1+2^-52,-0,4),b=c(10,20,30),unused=c(90,91,92))
+ before<-data.table::copy(d)
+ p<-vi_data_snapshot(d,list(source=list(id="owner"),units=list(list(ref=vi_ref("a"),unit="kg"))))
+ c<-vi_parallel(p,c("b","a"),id="draw",group="cohort",labels=c("B units","A kg"))
+ expect_identical(c$option$parallelAxis[[1]]$dim,0L)
+ expect_identical(c$option$parallelAxis[[2]]$name,"A kg")
+ expect_identical(c$option$dataset[[1]]$source$b,d$b)
+ expect_identical(c$option$dataset[[2]]$transform$config[["="]],"B")
+ expect_identical(c$metadata$ensemble$input_rows,list(c(1L,3L),2L))
+ expect_identical(c$metadata$ensemble$identities,d$draw)
+ expect_identical(c$metadata$units,p$metadata$units)
+ expect_identical(sprintf("%a",c$option$dataset[[1]]$source$a),sprintf("%a",d$a))
+ expect_s3_class(vi_render(c),"htmlwidget")
+ c$metadata$ensemble$groups[,cohort:="changed"];c$option$dataset[[1]]$source$b[1]<-99
+ expect_equal(d,before);expect_equal(p$data,before)
+})
+test_that("parallel representation refuses incomplete coordinates and preserves empty input", {
+ d<-data.frame(a=c(1,2),b=c(3,NA_real_))
+ expect_error(vi_parallel(d,c("a","b")),class="vi_data_error")
+ d$b<-c(3,4)
+ expect_error(vi_parallel(d,"a"),class="vi_data_error")
+ expect_error(vi_parallel(d,c("a","b"),labels="one"),class="vi_data_error")
+ c<-vi_parallel(d[0,],c("a","b"));expect_length(c$option$dataset[[1]]$source$a,0)
+ expect_s3_class(vi_render(c),"htmlwidget")
+})
+
+test_that("native axis arrays replace generated axes", {
+ axes<-list(list(dim=0L,min=0,max=10),list(dim=1L,min=-5,max=5))
+ z<-vi_parallel(data.frame(a=1,b=2),c("a","b"),native=list(parallelAxis=axes))
+ expect_identical(z$option$parallelAxis,axes)
+})

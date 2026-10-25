@@ -1,0 +1,5 @@
+variable,label,min,max
+rate,Rate (/day),0,0.5
+capacity,Capacity (units),0,200
+lag,Lag (days),0,5
+loss,Supplied loss,0,35

@@ -32,7 +32,17 @@
 .vi_scientific_finish <- function(option,native,controls,metadata) {
   if(!is.list(native)||is.data.frame(native)||(length(native)&&is.null(names(native))))
     .vi_data_stop("INVALID_OPTIONS","native","use a named native option list")
-  vi_chart(utils::modifyList(option,native,keep.null=TRUE),controls,metadata=metadata)
+  merge_options <- function(base, override) {
+    for(n in names(override)) {
+      value <- override[[n]]
+      if(is.list(value) && length(value) && !is.null(names(value)) &&
+         is.list(base[[n]]) && !is.null(names(base[[n]])))
+        base[n] <- list(merge_options(base[[n]],value))
+      else base[n] <- list(value)
+    }
+    base
+  }
+  vi_chart(merge_options(option,native),controls,metadata=metadata)
 }
 vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
                             x_label=x,y_label=y,color="#1d4e89",width=1.5,
