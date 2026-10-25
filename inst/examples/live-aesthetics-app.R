@@ -5,6 +5,7 @@ chart<-vi_scatter(d,"x","y",title="Supplied observations",zoom=TRUE)
 ui<-fluidPage(titlePanel("Customize the live chart through named arguments"),
  actionButton("map","Map supplied color, size and labels"),actionButton("refresh","Replace observations"),
  actionButton("clear","Clear mappings"),actionButton("invalid","Try an unavailable column"),
+ actionButton("describe","Use an authored accessible description"),actionButton("auto_description","Restore native description"),
  visualizationintelligenceOutput("plot",height="500px"),textOutput("error"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  output$plot<-renderVisualizationintelligence(vi_widget(chart))
@@ -18,6 +19,8 @@ server<-function(input,output,session){
  observeEvent(input$refresh,vi_update(p,data=d[c(3,1,2)],metadata=list(source=list(id="reordered-supplied-observations")),
   tooltip_formatter="function(p){return p.value.id+': '+(Object.is(p.value.y,-0)?'-0':String(p.value.y));}"))
  observeEvent(input$clear,vi_update(p,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,tooltip_formatter=NULL,title="Mappings cleared"))
+ observeEvent(input$describe,vi_update(p,description="Three supplied observations A, B and C. Values and display mappings are supplied by the analyst."))
+ observeEvent(input$auto_description,vi_update(p,description=NULL))
  observeEvent(input$invalid,tryCatch(vi_update(p,size_by="unavailable"),error=function(e)error(conditionMessage(e))))
 }
 shinyApp(ui,server)

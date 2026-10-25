@@ -27,7 +27,7 @@ vi_create(data, x, y = NULL, type = "bar", group = NULL, y_axis = NULL,
 
 \item{group}{Optional explicit long-series grouping column.}
 
-\item{y_axis}{Native zero-based axis indexes, one per y. Unknown/unlike units
+\item{y_axis}{left/right names or native zero-based axis indexes, one per y. Unknown/unlike units
 are retained as supplied; analytical unit compatibility belongs upstream.}
 
 \item{stack}{NULL/FALSE for unstacked; TRUE or a name explicitly stacks direct bar/line/area measures or long bar/area groups. For components, set stack on each layer.}

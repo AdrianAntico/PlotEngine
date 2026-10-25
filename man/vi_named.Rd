@@ -68,7 +68,7 @@ vi_scatter(data, x, y, symbol_size = 8, symbol = "circle", group = NULL,
 
 \item{group}{Optional long-series grouping column.}
 
-\item{y_axis}{Optional zero-based axis index per measure.}
+\item{y_axis}{Optional left/right name or native zero-based index per measure.}
 
 \item{title}{TRUE for generated title, FALSE/NULL to hide it, or literal text.}
 

@@ -11,9 +11,10 @@ vi_customize(chart, title = NULL, theme = NULL, palette = NULL,
     foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL,
     native = NULL, color_by = NULL, size_by = NULL, label_by = NULL,
     tooltip_fields = NULL, color_limits = NULL, size_limits = NULL,
-    size_range = NULL, color_scale = NULL)
+    size_range = NULL, color_scale = NULL, description = NULL)
 }
 \arguments{
+\item{description}{Caller-authored accessible chart description. NULL restores native generation. This is scoped label customization, not full accessibility qualification.}
 \item{color_by, size_by, label_by, tooltip_fields}{Supplied display columns; explicit NULL removes a mapping.}
 \item{color_limits, size_limits, size_range, color_scale}{Optional native display scale settings.}
 

@@ -18,7 +18,7 @@ vi_series(
 
 \item{type}{line,bar,area or scatter. Area uses a native line with areaStyle.}
 
-\item{axis}{Explicit native zero-based y axis.}
+\item{axis}{left or right for common value axes, or a native zero-based index.}
 
 \item{name}{Literal display name; NULL uses the column.}
 
