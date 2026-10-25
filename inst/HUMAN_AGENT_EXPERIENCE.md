@@ -38,7 +38,9 @@ Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `sc
 
 Explicit singleton `{javascript: "function(p){...}"}` nodes in native/interaction fields become htmlwidgets JS callbacks. This is executable JavaScript supplied by the caller, just like the native R interface; do not render untrusted callback specifications. There is no R expression evaluator. Future Python/Polars consumers can use the same JSON representation; no Python implementation is included.
 
-`vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `vi_spec_update(proxy,spec,data)` delegates to the supported `vi_update` acknowledgement lifecycle. Displays use existing `vi_update_many`; a spec does not create a new application state manager.
+`vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `interactions=list(selection=list(keys="id",scope="entity"))` uses the same supplied-identity selection lifecycle. Event records accept explicit JavaScript nodes through existing vi_controls. Semantic style updates preserve the chart initialization controls; explicitly changing initialization-only native themes still requires a remount.
+
+`vi_spec_update(proxy,spec,data)` delegates to the supported `vi_update` acknowledgement lifecycle. Displays use existing `vi_update_many`; a spec does not create a new application state manager.
 
 ## Installed runnable demonstrations
 

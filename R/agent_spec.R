@@ -33,6 +33,11 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  if(is.list(x))return(lapply(x,.vi_spec_refs,data=data))
  x
 }
+.vi_spec_controls <- function(interactions,data) {
+ interactions$selection<-NULL
+ if(!length(interactions))return(NULL)
+ do.call(vi_controls,.vi_spec_refs(interactions,data))
+}
 vi_spec_validate <- function(spec,data=NULL) {
  .vi_portable(spec,"spec")
  .vi_hl_named(spec,"spec")
@@ -78,7 +83,11 @@ vi_spec_validate <- function(spec,data=NULL) {
  }
  if(!is.null(spec$design)).vi_hl_text(spec$design,"design",FALSE)
  if(length(spec$style))do.call(vi_design,spec$style)
- if(length(setdiff(names(spec$interactions),names(formals(vi_controls)))))stop("SPEC_INTERACTION: use named vi_controls settings",call.=FALSE)
+ if(length(setdiff(names(spec$interactions),c(names(formals(vi_controls)),"selection"))))stop("SPEC_INTERACTION: use named vi_controls settings",call.=FALSE)
+ if(!is.null(spec$interactions$selection)) {
+  .vi_hl_named(spec$interactions$selection,"selection")
+  if(length(setdiff(names(spec$interactions$selection),setdiff(names(formals(vi_selection)),"chart"))))stop("SPEC_SELECTION: unknown selection argument",call.=FALSE)
+ }
  invisible(TRUE)
 }
 .vi_spec_compile <- function(spec,data,designs,inherited=list()) {
@@ -96,7 +105,7 @@ vi_spec_validate <- function(spec,data=NULL) {
   if(spec$family=="tabs")return(do.call(vi_tabs,c(list(charts=charts),args)))
   return(do.call(vi_sections,c(list(sections=charts),args)))
  }
- if(spec$family=="native")chart<-vi_chart(.vi_spec_refs(spec$native,data),if(length(spec$interactions))do.call(vi_controls,.vi_spec_refs(spec$interactions,data)) else NULL)
+ if(spec$family=="native")chart<-vi_chart(.vi_spec_refs(spec$native,data),.vi_spec_controls(spec$interactions,data))
  else {
   fun<-.vi_spec_constructor(spec$family);fields<-names(formals(fun))
   mapping<-lapply(spec$mapping,function(x)if(is.list(x))unlist(x,use.names=FALSE) else x)
@@ -111,13 +120,18 @@ vi_spec_validate <- function(spec,data=NULL) {
   dname<-intersect(c("data","dt"),fields)
   if(length(dname))args[dname[[1L]]]<-list(data[[spec$data]])
   if(length(spec$layers))args$layers<-lapply(spec$layers,function(x)do.call(vi_layer,.vi_spec_refs(x,data)))
-  if(length(spec$interactions))args$controls<-do.call(vi_controls,.vi_spec_refs(spec$interactions,data))
+  if(length(spec$interactions))args$controls<-.vi_spec_controls(spec$interactions,data)
   # Apply native extensions at the existing constructor boundary when supported.
   if(length(spec$native)) {
    key<-intersect(c("native","options"),fields)
    if(length(key))args[[key[[1L]]]]<-.vi_spec_refs(spec$native,data)
   }
   chart<-do.call(fun,args)
+ }
+ if(!is.null(spec$interactions$selection)) {
+  selection<-spec$interactions$selection
+  if(is.list(selection$keys))selection$keys<-unlist(selection$keys,use.names=FALSE)
+  chart<-do.call(vi_selection,c(list(chart=chart),selection))
  }
  if(is.list(chart)&&!inherits(chart,c("vi_visualization","vi_chart","htmlwidget","vi_board","vi_tabs","vi_sections"))&&length(chart)) {
   chart<-vi_board(lapply(chart,function(x)if(length(style))vi_design_apply(x,do.call(vi_design,style)) else x))
