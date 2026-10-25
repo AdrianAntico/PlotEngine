@@ -100,7 +100,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
 #' @export
 vi_state <- function(proxy) {
   .vi_proxy_check(proxy);value<-proxy$session$input[[proxy$input_id]]
-  if(is.null(value))return(proxy$ack)
+  if(is.null(value))return(NULL)
   ack<-.vi_parse_ack(value)
   .vi_accept_ack(proxy,ack);proxy$ack
 }
