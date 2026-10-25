@@ -32,3 +32,10 @@ test_that("argument guidance is the actual public signature and caller-owned", {
  a<-vi_discover();a$examples[[1]]<-"changed"
  expect_false(identical(vi_discover()$examples[[1]],"changed"))
 })
+
+test_that("unavailable discoveries do not offer a misleading construction recipe", {
+ records<-vi_discover("forecast",include_unavailable=TRUE,compact=TRUE,limit=100)
+ unavailable<-Filter(function(r)!length(r$constructors),records)
+ expect_true(length(unavailable)>0L)
+ expect_true(all(vapply(unavailable,function(r)identical(r$workflow$status,"not_executable"),logical(1))))
+})

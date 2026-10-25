@@ -118,6 +118,7 @@ print.vi_discovery <- function(x,...) {
 }
 
 .vi_discovery_workflow <- function(catalog,routes) {
+  if(!length(routes))return(list(status="not_executable",next_step="No constructor is advertised. Use an implemented supplied-data capability; do not infer missing analytical results."))
   guide<-catalog$discovery_contract$agent_workflow
   supported<-unique(unlist(lapply(routes,`[[`,"supported_interactions"),use.names=FALSE))
   fields<-c("construction","modification","portable")
