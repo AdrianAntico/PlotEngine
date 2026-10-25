@@ -87,8 +87,10 @@ testthat::test_that("ode and eigen outputs are the plotted mathematical states",
 })
 
 testthat::test_that("a glide can name the supplied rows while the paint is visual", {
+  widget_path <- file.path("..", "..", "inst", "htmlwidgets", "visualizationintelligence.js")
+  if (!file.exists(widget_path)) widget_path <- system.file("htmlwidgets", "visualizationintelligence.js", package = "VisualizationIntelligence", mustWork = TRUE)
   widget <- paste(readLines(
-    file.path("..", "..", "inst", "htmlwidgets", "visualizationintelligence.js"),
+    widget_path,
     warn = FALSE
   ), collapse = "\n")
   testthat::expect_match(widget, "__viSuppliedRows", fixed = TRUE)

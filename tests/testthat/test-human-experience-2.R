@@ -141,7 +141,7 @@ test_that("styled 3D surfaces preserve native matrix geometry and domains",{
  expect_identical(styled$option$visualMap[[1]]$min,plain$option$visualMap$min)
  expect_identical(styled$option$visualMap[[1]]$max,plain$option$visualMap$max)
  expect_s3_class(vi_render(styled),"htmlwidget")
- expect_equal(styled$option$grid3D[[1]]$viewControl$distance,320)
+ expect_equal(styled$option$grid3D$viewControl$distance,320)
  explicit<-Surface3D(d,"x","y","z",camera_distance=280,native=list(grid3D=list(viewControl=list(distance=300))))
  expect_equal(explicit$option$grid3D$viewControl$distance,300)
 })
@@ -166,4 +166,20 @@ test_that("common named live settings produce supported messages without remount
  expect_identical(proxy$chart$specification$configuration$native$textStyle$fontFamily,"Georgia")
  expect_length(proxy$chart$specification$controls$on,1)
  expect_identical(proxy$chart$specification$orientation,"horizontal")
+})
+
+test_that("scene presentation themes remain compatible across repeated frame updates",{
+ nodes<-data.table::data.table(t=c(0,0,1,1),id=c("A","B","B","C"),x=c(0,100,100,200),y=0,label=c("A","B","B","C"))
+ frames<-vi_prepare_frames(nodes,"t","id")
+ chart<-Scene(frames)
+ controls<-chart$controls
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)NULL
+ proxy<-vi_proxy("scene",session,chart)
+ for(i in 1:3){vi_update(proxy,data=vi_frame_data(frames,2),theme="midnight",labels=FALSE);expect_identical(proxy$chart$controls$theme,controls$theme)}
+ expect_false(proxy$chart$option$series[[1]]$itemPayload$labelShow)
+})
+test_that("four-sided padding stays scalar on every axis",{
+ a<-vi_plot_option(Bars(data.frame(x="A",y=1),"x","y",padding=c(10,20,30,40),legend="bottom"))
+ expect_equal(a$grid$top,30);expect_equal(a$grid$right,20);expect_equal(a$grid$bottom,70);expect_equal(a$grid$left,80)
+ expect_error(Bars(data.frame(x="A",y=1),"x","y",padding=c(1,2)),"one or four")
 })

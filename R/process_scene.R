@@ -140,6 +140,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
   chart$scene<-args
   class(chart)<-c("vi_process_scene",class(chart))
   if(!is.null(args$design))chart<-vi_design_apply(chart,args$design)
+  if(!is.null(args$initialization_controls))chart$controls<-args$initialization_controls
   chart
 }
 
@@ -151,6 +152,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(is.character(t)&&t%in%c("report","midnight","paper","presentation","vi","vi-dark"))chart<-vi_design_apply(chart,vi_design(mode=if(t%in%c("midnight","vi-dark"))"dark" else "light",style=if(t=="presentation")"presentation" else if(t=="paper")"scientific" else "professional"))
     else chart$option<-.vi_native_resolve(chart$option,theme=t)
     chart$controls<-initial_controls
+    if(!is.null(chart$scene))chart$scene$initialization_controls<-initial_controls
   }
   patch<-list();option<-chart$option
   if("palette"%in%provided&&!is.null(values$palette)) {
@@ -208,7 +210,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
       if(v%in%c("top","bottom"))patch$legend<-.vi_object_merge(patch$legend,list(left="center",top=if(v=="top")48 else vi_clear(),bottom=if(v=="bottom")12 else vi_clear(),orient="horizontal"))
       if(v%in%c("left","right")){patch$legend$orient<-"vertical";patch$legend$top<-"middle";patch$legend[[v]]<-12}
     }
-    if(n=="padding"&&!is.null(v)){.vi_parameter_number(v,"padding",0);patch$grid<-list(left=v+40,right=v,top=v+20,bottom=if(identical(values$legend,"bottom"))v+40 else v,containLabel=TRUE)}
+    if(n=="padding"&&!is.null(v))patch$grid<-.vi_display_grid(v,identical(values$legend,"bottom"))
     if(n=="tooltip_digits"&&!is.null(v)){.vi_parameter_number(v,"tooltip_digits",0,20,integer=TRUE);patch$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",v))}
     if(n=="zoom") {
       .vi_parameter_flag(v,"zoom",TRUE)

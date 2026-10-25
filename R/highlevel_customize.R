@@ -1,3 +1,8 @@
+.vi_display_grid <- function(padding,legend_bottom=FALSE) {
+ if(!is.numeric(padding)||!length(padding)%in%c(1L,4L)||anyNA(padding)||any(!is.finite(padding))||any(padding<0))stop("padding requires one or four nonnegative finite numbers",call.=FALSE)
+ p<-rep(padding,length.out=4L)
+ list(left=p[[4L]]+40,right=p[[2L]],top=p[[1L]]+20,bottom=p[[3L]]+if(legend_bottom)40 else 0,containLabel=TRUE)
+}
 .vi_description_option <- function(description) {
   .vi_parameter_text(description,"description")
   list(aria=list(enabled=TRUE,label=list(enabled=TRUE,description=if(is.null(description))vi_null() else description)))
@@ -58,7 +63,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if(!is.null(chart$specification[["design_base_native"]])) {
    explicit<-list()
    if("font_family"%in%provided){explicit$textStyle$fontFamily<-values$font_family;for(key in c("xAxis","yAxis"))explicit[[key]]<-list(axisLabel=list(fontFamily=values$font_family),nameTextStyle=list(fontFamily=values$font_family))}
-   if("padding"%in%provided&&!is.null(values$padding)){p<-values$padding;explicit$grid<-list(left=p+40,right=p,top=p+20,bottom=if(out$specification$configuration$legend$position=="bottom")p+40 else p,containLabel=TRUE)}
+   if("padding"%in%provided&&!is.null(values$padding)){explicit$grid<-.vi_display_grid(values$padding,out$specification$configuration$legend$position=="bottom")}
    if("description"%in%provided)explicit<-.vi_object_merge(explicit,.vi_description_option(values$description))
    if("tooltip_formatter"%in%provided)explicit$tooltip$formatter<-if(is.null(values$tooltip_formatter))vi_null() else vi_as_handler(values$tooltip_formatter)
    if("native"%in%provided)explicit<-.vi_object_merge(explicit,values$native)
@@ -88,7 +93,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("tooltip_digits"%in%provided){args<-unclass(config$tooltip);args["digits"]<-list(tooltip_digits);changes$tooltip<-do.call(vi_tooltip,args)}
   if("tooltip_formatter"%in%provided&&!is.null(tooltip_formatter)&&identical(config$tooltip$trigger,"auto")) {args<-unclass(if(is.null(changes$tooltip))config$tooltip else changes$tooltip);args$trigger<-"item";changes$tooltip<-do.call(vi_tooltip,args)}
   patch<-config$native
-  if("padding"%in%provided){.vi_parameter_number(values$padding,"padding",0);p<-values$padding;if(!is.null(p))patch<-.vi_object_merge(patch,list(grid=list(left=p+40,right=p,top=p+20,bottom=if(config$legend$position=="bottom")p+40 else p,containLabel=TRUE)))}
+  if("padding"%in%provided&&!is.null(values$padding))patch<-.vi_object_merge(patch,list(grid=.vi_display_grid(values$padding,config$legend$position=="bottom")))
   if("font_family"%in%provided){.vi_hl_text(values$font_family,"font_family");patch<-.vi_object_merge(patch,list(textStyle=list(fontFamily=if(is.null(values$font_family))vi_null() else values$font_family)))}
   if("font_family"%in%provided&&!is.null(values$font_family)) {
     option<-vi_plot_option(chart)
