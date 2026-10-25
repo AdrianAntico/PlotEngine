@@ -5,18 +5,23 @@
 vi_evolution(chart, frames, index = 1L, labels = NULL, interval = 1000,
   loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL,
   transport = "auto", width = NULL, height = NULL, elementId = NULL,
-  navigation = "auto", frame_order = "time")
+  navigation = "auto", frame_order = "time",
+  time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
 vi_bind_frames(proxy, frames, chart = NULL, index = 1L, labels = NULL,
   interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
   playback_group = NULL, transport = "auto",
-  navigation = "auto", frame_order = "time")
+  navigation = "auto", frame_order = "time",
+  time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
 vi_seek(proxy, index = NULL, frame_key = NULL, time = NULL, scenario = NULL)
 vi_play(proxy, interval = NULL, loop = NULL)
 vi_pause(proxy)
 }
 \arguments{
+\item{keys}{Identity column names for a raw table.}
+\item{frame_registry}{Optional explicit raw-table registry, including empty supplied states.}
+\item{metadata}{Optional supplied raw-table metadata. Role arguments must be omitted for existing frame containers.}
 \item{chart}{Retained chart/process scene, or a deterministic function receiving one existing selected supplied frame and returning a normal vi_visualization or vi_chart.}
-\item{frames}{Existing supplied or relationship/process frames.}
+\item{frames}{Existing supplied or relationship/process frames, or a raw supplied table with named roles.}
 \item{index}{One-based supplied frame position.}
 \item{labels}{Optional readable label per registered frame.}
 \item{interval}{Playback milliseconds, at least16.}
@@ -28,8 +33,8 @@ vi_pause(proxy)
 \item{width, height, elementId}{Standard widget placement.}
 \item{proxy}{A VI proxy; optional frames in vi_proxy synchronize R templates lazily.}
 \item{frame_key}{One exact supplied key table, instead of index.}
-\item{time}{One exact supplied time value, retaining its R storage and class.}
-\item{scenario}{One value for a single scenario role, or a named list of supplied scenario values. Omitted roles use the acknowledged browser frame. Await its receipt before partial-key commands; unavailable exact keys are refused.}
+\item{time}{For raw-table construction/binding, the supplied time column name. In vi_seek, one exact supplied time value retaining its R storage and class.}
+\item{scenario}{For raw-table construction/binding, optional supplied scenario column names. In vi_seek, one value for a single scenario role, or a named list of supplied scenario values. Omitted roles use the acknowledged browser frame. Await its receipt before partial-key commands; unavailable exact keys are refused.}
 }
 \description{Uses existing native options, metadata and live updates. Playback selects supplied states only, including registered empty states; no interpolation or scientific inference.}
 \value{vi_evolution returns a normal htmlwidget; Shiny commands return their proxy invisibly. Observe vi_state for actual browser application and playback state.}

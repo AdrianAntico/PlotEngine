@@ -1,3 +1,13 @@
+# Public role convenience delegates one ownership snapshot to the semantic owner.
+.vi_evolution_frames <- function(frames,time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),provided=character()) {
+ roles<-intersect(provided,c("time","keys","scenario","frame_registry","metadata"))
+ if(is.data.frame(frames)) {
+  if(is.null(time)||is.null(keys))stop("VI_EVOLUTION: raw tables require time and keys column names",call.=FALSE)
+  return(vi_prepare_frames(frames,frame=time,keys=keys,scenario=if(is.null(scenario))character() else scenario,frame_registry=frame_registry,metadata=metadata))
+ }
+ if(length(roles))stop("VI_EVOLUTION: supply frame roles only with a raw table, not an existing frame container",call.=FALSE)
+ frames
+}
 # Public evolution uses existing supplied frames, chart options and live messages.
 .vi_frame_source <- function(frames) {
  if(inherits(frames,"vi_relationship_frames"))return(frames$nodes)
@@ -109,7 +119,7 @@
 }
 #' Navigate and play supplied analytical states through the common chart lifecycle
 #' @param chart A retained chart/process scene, or a deterministic function receiving one existing supplied frame and returning a normal retained/native VI chart. Scientific states are supplied.
-#' @param frames Existing supplied frames or relationship/process frames.
+#' @param frames Existing supplied frames or relationship/process frames, or a raw supplied table with named time/keys roles.
 #' @param index One-based initial supplied frame position.
 #' @param labels Optional readable labels, one per registered frame.
 #' @param interval Playback interval in milliseconds, at least16.
@@ -121,9 +131,13 @@
 #' @param width,height,elementId Standard widget placement settings.
 #' @param navigation auto separates supplied scenarios and time; frames retains flat navigation.
 #' @param frame_order time orders supplied keys within a scenario; supplied keeps registry order.
+#' @param time,keys,scenario For raw tables, supplied time, identity and optional scenario column names, passed to vi_prepare_frames.
+#' @param frame_registry Optional explicit supplied registry for a raw table, including empty states.
+#' @param metadata Optional supplied raw-table metadata. Omit role arguments for existing frame containers.
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
 #' @export
-vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time") {
+vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
+ frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
  first<-.vi_frame_chart(chart,frames,index)
  option<-if(inherits(first,"vi_visualization"))vi_plot_option(first) else NULL
  widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
@@ -133,10 +147,11 @@ vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FA
 }
 #' Bind supplied frame navigation to an already rendered Shiny chart
 #' @param proxy A vi_proxy; optional frames in vi_proxy links standalone player readback.
-#' @param frames,chart,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation,frame_order Same as vi_evolution.
+#' @param frames,chart,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation,frame_order,time,keys,scenario,frame_registry,metadata Same as vi_evolution.
 #' @return Proxy invisibly; vi_state reports actual browser application and playback state.
 #' @export
-vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time") {
+vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
+ frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-if(is.function(proxy$frame_template))proxy$frame_template else proxy$chart
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation=navigation,frame_order=frame_order)
  if(is.null(proxy$frame_pending_sequence))proxy$frame_applied_binding<-.vi_frame_binding(proxy)

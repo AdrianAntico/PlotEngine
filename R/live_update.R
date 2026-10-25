@@ -17,11 +17,13 @@
 #' Target an existing live chart in a Shiny consumer
 #' @param output_id Output id, local to the supplied Shiny session/module.
 #' @param session Shiny session; NULL uses the current reactive domain.
-#' @param frames Optional supplied frames matching an evolution widget, for lazy R-template synchronization.
+#' @param frames Optional supplied frames matching an evolution widget, or a raw table with named roles, for lazy R-template synchronization.
+#' @param time,keys,scenario,frame_registry,metadata Raw-table frame roles and metadata passed to the existing vi_prepare_frames helper. Omit for existing containers.
 #' @param chart Optional retained chart template, or a deterministic frame builder when frames is supplied.
 #' @return A proxy environment. Sending a command queues work; vi_state() reports actual browser acknowledgement.
 #' @export
-vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL) {
+vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
+  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
   .vi_parameter_text(output_id,"output_id",FALSE)
   if(is.null(session)) {
     if(!requireNamespace("shiny",quietly=TRUE))stop("VI_PROXY: supply a Shiny session",call.=FALSE)
