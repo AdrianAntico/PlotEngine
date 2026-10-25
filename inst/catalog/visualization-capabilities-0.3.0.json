@@ -21431,7 +21431,7 @@
   "parameter_management": {
     "version": "0.3.0",
     "status": "SELECTED_HYBRID_IMPLEMENTED_ACTIVE_DEVELOPMENT",
-    "selected_design": "NAMED_CONSTRUCTORS_COMPOSABLE_LAYERS_NATIVE_ECHARTS",
+    "selected_design": "C_REFINED_WITH_B_TYPED_CORE",
     "comparison_artifacts": "inst/api-design-0.3.0/DESIGN_SELECTION.json; inst/api-design-0.3.0/SELECTED_DESIGN.md; historical COMPARISON_RESULTS.json",
     "same_eight_task_recipe_success": 24,
     "browser_readbacks": 27,
@@ -21654,7 +21654,8 @@
       "runtime_source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f",
       "artifact": "inst/ACCELERATED_DEVELOPMENT.md",
       "scope": "Named aesthetics, supplied scientific/transition/ensemble workflows, coordinated frame playback and measured presentation reuse."
-    }
+    },
+    "selected_design_description": "Named constructors, composable layers and full native ECharts access"
   },
   "history_integration_blockers": [
     {
