@@ -39,10 +39,12 @@ vi_update(
   size_limits = NULL,
   size_range = NULL,
   color_scale = NULL,
-  native = NULL
+  native = NULL,
+  description = NULL
 )
 }
 \arguments{
+\item{description}{Caller-authored accessible chart description. NULL restores native generation. This is scoped label customization, not full accessibility qualification.}
 \item{proxy}{A vi_proxy.}
 
 \item{chart}{Optional complete retained chart, native chart or VI widget.}

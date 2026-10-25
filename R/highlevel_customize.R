@@ -1,3 +1,7 @@
+.vi_description_option <- function(description) {
+  .vi_parameter_text(description,"description")
+  list(aria=list(enabled=TRUE,label=list(enabled=TRUE,description=if(is.null(description))vi_null() else description)))
+}
 #' Customize ordinary chart presentation without nested option lists
 #'
 #' Only supplied arguments change. Existing native settings, callbacks and
@@ -15,6 +19,7 @@
 #' @param tooltip_formatter Explicit JavaScript formatter; NULL removes a prior native formatter.
 #' @param color_by,size_by,label_by,tooltip_fields Supplied column mappings; explicit NULL removes one.
 #' @param color_limits,size_limits,size_range,color_scale Native display scale settings.
+#' @param description Caller-authored accessible chart description. NULL restores native generation; this is not a full accessibility audit.
 #' @param native Optional advanced native root override, merged with existing native intent.
 #' @return A new retained chart. This alone does not update a live browser.
 #' @export
@@ -22,7 +27,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
- color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL) {
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL) {
   provided<-names(match.call())
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
   aesthetic_fields<-intersect(provided,.vi_aesthetic_names)
@@ -33,7 +38,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
 }
 
 .vi_customize_config <- function(chart,values,provided) {
-  labels<-legend<-tooltip_digits<-tooltip_formatter<-native<-NULL
+  labels<-legend<-tooltip_digits<-tooltip_formatter<-description<-native<-NULL
   list2env(values,envir=environment())
   if(!inherits(chart,"vi_visualization"))stop("VI_CUSTOMIZE: use a retained chart",call.=FALSE)
   config<-chart$specification$configuration
@@ -53,9 +58,10 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("tooltip_digits"%in%provided){args<-unclass(config$tooltip);args["digits"]<-list(tooltip_digits);changes$tooltip<-do.call(vi_tooltip,args)}
   if("tooltip_formatter"%in%provided&&!is.null(tooltip_formatter)&&identical(config$tooltip$trigger,"auto")) {args<-unclass(if(is.null(changes$tooltip))config$tooltip else changes$tooltip);args$trigger<-"item";changes$tooltip<-do.call(vi_tooltip,args)}
   patch<-config$native
+  if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))
   if("tooltip_formatter"%in%provided)patch<-.vi_object_merge(patch,list(tooltip=list(formatter=if(is.null(tooltip_formatter))vi_null() else vi_as_handler(tooltip_formatter))))
   if("native"%in%provided){.vi_hl_named(native,"native");patch<-.vi_object_merge(patch,native)}
-  if(any(c("tooltip_formatter","native")%in%provided))changes$native<-patch
+  if(any(c("tooltip_formatter","description","native")%in%provided))changes$native<-patch
   if(length(changes))config<-do.call(vi_config_update,c(list(config=config),changes))
   config
 }

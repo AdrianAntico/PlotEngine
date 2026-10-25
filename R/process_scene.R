@@ -142,7 +142,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
 
 .vi_native_customize <- function(chart,values,provided) {
   supported<-c("title","background","foreground","font_size","palette","x_label","y_label",
-    "x_rotate","x_min","x_max","y_min","y_max","tooltip_formatter","native")
+    "x_rotate","x_min","x_max","y_min","y_max","tooltip_formatter","native","description")
   if(length(setdiff(provided,supported)))stop("VI_CUSTOMIZE: unsupported native chart shortcut; use native options",call.=FALSE)
   patch<-list()
   for(n in provided) {
@@ -156,6 +156,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(n=="y_label")patch$yAxis$name<-v
     if(n=="x_rotate")patch$xAxis$axisLabel$rotate<-v
     if(n%in%c("x_min","x_max","y_min","y_max"))patch[[if(substr(n,1,1)=="x")"xAxis" else "yAxis"]][[substring(n,3)]]<-v
+    if(n=="description")patch<-.vi_object_merge(patch,.vi_description_option(v))
     if(n=="tooltip_formatter")patch$tooltip<-list(formatter=if(is.null(v))vi_null() else vi_as_handler(v))
   }
   if("native"%in%provided)patch<-.vi_object_merge(patch,values$native)

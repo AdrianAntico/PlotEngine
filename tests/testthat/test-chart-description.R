@@ -1,0 +1,18 @@
+test_that("authored descriptions share native and retained customization without changing values", {
+ d<-data.frame(x=1:2,y=c(1+2^-52,-1/Inf));c<-vi_scatter(d,"x","y");before<-serialize(c,NULL)
+ described<-vi_customize(c,description="Supplied observations: no inferred estimates")
+ o<-vi_plot_option(described);expect_identical(o$aria$label$description,"Supplied observations: no inferred estimates");expect_true(o$aria$enabled)
+ expect_identical(serialize(c,NULL),before);expect_identical(described$prepared$data$y,d$y)
+ cleared<-vi_plot_option(vi_customize(described,description=NULL));expect_null(cleared$aria$label$description)
+ native<-vi_chart(list(series=list(list(type="scatter",data=list(list(1,2))))),metadata=list(source=list(id="supplied")))
+ n<-vi_customize(native,description="Native supplied coordinates")
+ expect_identical(n$option$aria$label$description,"Native supplied coordinates");expect_identical(n$metadata,native$metadata)
+ expect_null(vi_customize(n,description=NULL)$option$aria$label$description)
+ win<-vi_customize(c,description="Shortcut",native=list(aria=list(label=list(description="Explicit native intent"))))
+ expect_identical(vi_plot_option(win)$aria$label$description,"Explicit native intent")
+ expect_error(vi_customize(c,description=""),"description")
+ expect_error(vi_customize(native,description=c("one","two")),"description")
+ s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
+ p<-vi_proxy("plot",s,c);vi_update(p,description="Live supplied observations")
+ expect_identical(jsonlite::fromJSON(s$wire,simplifyVector=FALSE)$x$widget$option$aria$label$description,"Live supplied observations")
+})
