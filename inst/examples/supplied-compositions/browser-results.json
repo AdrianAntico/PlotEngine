@@ -1,0 +1,37 @@
+{
+  "tested_source": "c40e9899deb366710eed7dd07660a8aebdd35733",
+  "installed_expectations": 27,
+  "live_checks": {
+    "supplied_seven_points": true,
+    "exact_a_corner": true,
+    "exact_b_corner": true,
+    "c_corner": true,
+    "actual_corner_geometry": true,
+    "component_labels": true,
+    "same_instances": true,
+    "scenario_order": true,
+    "exact_original_components": true,
+    "inspection_values": true,
+    "physical_tooltip_exact": true,
+    "pure_component_inspection": true,
+    "source_and_contract": true
+  },
+  "portable_checks": {
+    "two_saved_scenarios": true,
+    "original_fraction_values": true,
+    "alternative_fraction_values": true,
+    "typed_identity_order": true,
+    "supplied_labels": true
+  },
+  "history": [
+    "Original transparent corner marker also hid its labels; fixed before final execution.",
+    "Native series hover dimmed coordinate labels; final adapter explicitly keeps focus none.",
+    "Original screenshot captured bar entrance animation; final check waits for settled actual bar geometry."
+  ],
+  "limits": [
+    "Caller supplies already prepared fractional barycentric coordinates; no sum validation, normalization, clamping or estimation.",
+    "Native coordinates use a declared affine display projection; original components remain exact tooltip dimensions.",
+    "No linked point selection claim; example uses explicit supplied identity inspection.",
+    "Container aspect ratio can change triangle shape; no metric-distance or angle inference."
+  ]
+}
