@@ -27,12 +27,29 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
- color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL) {
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL) {
   provided<-names(match.call())
+  if(inherits(chart,"vi_visualization")&&identical(chart$specification[["orientation"]],"horizontal")) {
+    supplied<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
+    args<-mget(supplied,envir=environment(),inherits=FALSE)
+    chart$specification$orientation<-NULL
+    if("native"%in%supplied){chart$specification$orientation_native<-.vi_object_merge(if(is.null(chart$specification$orientation_native))list() else chart$specification$orientation_native,native);args$native<-NULL}
+    swap<-c(x_label="y_label",y_label="x_label",x_min="y_min",y_min="x_min",x_max="y_max",y_max="x_max")
+    at<-match(names(args),names(swap));names(args)[!is.na(at)]<-unname(swap[at[!is.na(at)]])
+    out<-do.call(vi_customize,c(list(chart=chart),args));out$specification$orientation<-"horizontal";return(out)
+  }
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
   aesthetic_fields<-intersect(provided,.vi_aesthetic_names)
   if(inherits(chart,"vi_chart")&&length(aesthetic_fields))stop("VI_AESTHETICS: use a retained data chart for column mappings",call.=FALSE)
   if(length(aesthetic_fields))for(n in aesthetic_fields)chart$specification$aesthetics[n]<-list(values[[n]])
+  for(event in intersect(provided,c("on_click","on_hover"))) {
+    control<-if(inherits(chart,"vi_chart"))vi_as_controls(chart$controls) else vi_as_controls(chart$specification$controls)
+    name<-if(event=="on_click")"click" else "mouseover"
+    control$on<-Filter(function(x)!identical(x$event,name),control$on)
+    if(!is.null(values[[event]]))control$on<-c(control$on,list(vi_on(name,values[[event]])))
+    if(inherits(chart,"vi_chart"))chart$controls<-control else chart$specification$controls<-control
+  }
+  provided<-setdiff(provided,c("on_click","on_hover"))
   if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
   vi_configure(chart,config=.vi_customize_config(chart,values,provided))
 }
@@ -58,10 +75,16 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("tooltip_digits"%in%provided){args<-unclass(config$tooltip);args["digits"]<-list(tooltip_digits);changes$tooltip<-do.call(vi_tooltip,args)}
   if("tooltip_formatter"%in%provided&&!is.null(tooltip_formatter)&&identical(config$tooltip$trigger,"auto")) {args<-unclass(if(is.null(changes$tooltip))config$tooltip else changes$tooltip);args$trigger<-"item";changes$tooltip<-do.call(vi_tooltip,args)}
   patch<-config$native
+  if("padding"%in%provided){.vi_parameter_number(values$padding,"padding",0);p<-values$padding;if(!is.null(p))patch<-.vi_object_merge(patch,list(grid=list(left=p+40,right=p,top=p+20,bottom=if(config$legend$position=="bottom")p+40 else p,containLabel=TRUE)))}
+  if("font_family"%in%provided){.vi_hl_text(values$font_family,"font_family");patch<-.vi_object_merge(patch,list(textStyle=list(fontFamily=if(is.null(values$font_family))vi_null() else values$font_family)))}
+  if("font_family"%in%provided&&!is.null(values$font_family)) {
+    option<-vi_plot_option(chart)
+    for(key in intersect(c("xAxis","yAxis"),names(option)))patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(a){a$axisLabel$fontFamily<-values$font_family;a$nameTextStyle$fontFamily<-values$font_family;a})
+  }
   if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))
   if("tooltip_formatter"%in%provided)patch<-.vi_object_merge(patch,list(tooltip=list(formatter=if(is.null(tooltip_formatter))vi_null() else vi_as_handler(tooltip_formatter))))
   if("native"%in%provided){.vi_hl_named(native,"native");patch<-.vi_object_merge(patch,native)}
-  if(any(c("tooltip_formatter","description","native")%in%provided))changes$native<-patch
+  if(any(c("tooltip_formatter","description","native","padding","font_family")%in%provided))changes$native<-patch
   if(length(changes))config<-do.call(vi_config_update,c(list(config=config),changes))
   config
 }

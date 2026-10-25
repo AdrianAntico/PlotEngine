@@ -137,33 +137,74 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     chart$option$series[[i]]<-se
   }
   chart$scene<-args
-  class(chart)<-c("vi_process_scene",class(chart));chart
+  class(chart)<-c("vi_process_scene",class(chart))
+  if(!is.null(args$design))chart<-vi_design_apply(chart,args$design)
+  chart
 }
 
 .vi_native_customize <- function(chart,values,provided) {
-  supported<-c("title","background","foreground","font_size","palette","x_label","y_label",
-    "x_rotate","x_min","x_max","y_min","y_max","tooltip_formatter","native","description")
-  if(length(setdiff(provided,supported)))stop("VI_CUSTOMIZE: unsupported native chart shortcut; use native options",call.=FALSE)
-  patch<-list()
+  supported<-setdiff(names(formals(vi_customize)),c("chart",.vi_aesthetic_names,"on_click","on_hover"))
+  if(length(setdiff(provided,supported)))stop("VI_CUSTOMIZE: use native options for this mapping",call.=FALSE)
+  if("theme"%in%provided) {
+    t<-values$theme
+    if(is.character(t)&&t%in%c("report","midnight","paper","presentation","vi","vi-dark"))chart<-vi_design_apply(chart,vi_design(mode=if(t%in%c("midnight","vi-dark"))"dark" else "light",style=if(t=="presentation")"presentation" else if(t=="paper")"scientific" else "professional"))
+    else chart$option<-vi_resolve_config(defaults=chart$option,theme=t,allow_unknown=TRUE)$option
+  }
+  patch<-list();option<-chart$option
+  component<-function(key,fn) {
+    original<-option[[key]]
+    if(is.null(original))return(NULL)
+    single<-!is.null(names(original));items<-if(single)list(original) else original
+    result<-lapply(seq_along(items),function(i)fn(items[[i]],i))
+    if(single)result[[1]] else result
+  }
   for(n in provided) {
     v<-values[[n]]
-    if(n=="title")patch$title<-list(text=if(is.null(v))"" else v)
+    if(n=="title")patch$title<-list(text=if(is.null(v)||identical(v,FALSE))"" else v)
     if(n=="background")patch$backgroundColor<-v
-    if(n=="palette")patch$color<-as.list(v)
+    if(n=="palette")patch$color<-unname(v)
     if(n=="font_size")patch$textStyle$fontSize<-v
-    if(n=="foreground")patch$textStyle$color<-v
-    if(n=="x_label")patch$xAxis$name<-v
-    if(n=="y_label")patch$yAxis$name<-v
-    if(n=="x_rotate")patch$xAxis$axisLabel$rotate<-v
-    if(n%in%c("x_min","x_max","y_min","y_max"))patch[[if(substr(n,1,1)=="x")"xAxis" else "yAxis"]][[substring(n,3)]]<-v
+    if(n=="font_family")patch$textStyle$fontFamily<-v
+    if(n=="foreground") {
+      patch$textStyle$color<-v;patch$title$textStyle$color<-v
+      patch$legend$textStyle$color<-v;patch$tooltip$textStyle$color<-v
+    }
+    if(n=="legend") {
+      .vi_parameter_choice(v,c("auto","top","bottom","left","right","none"),"legend")
+      patch$legend<-.vi_object_merge(if(is.null(patch$legend))list() else patch$legend,list(show=v!="none"))
+      if(v%in%c("top","bottom"))patch$legend<-.vi_object_merge(patch$legend,list(left="center",top=if(v=="top")48 else vi_clear(),bottom=if(v=="bottom")12 else vi_clear(),orient="horizontal"))
+      if(v%in%c("left","right")){patch$legend$orient<-"vertical";patch$legend$top<-"middle";patch$legend[[v]]<-12}
+    }
+    if(n=="padding"&&!is.null(v)){.vi_parameter_number(v,"padding",0);patch$grid<-list(left=v+40,right=v,top=v+20,bottom=if(identical(values$legend,"bottom"))v+40 else v,containLabel=TRUE)}
+    if(n=="tooltip_digits"&&!is.null(v)){.vi_parameter_number(v,"tooltip_digits",0,20,integer=TRUE);patch$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",v))}
+    if(n=="zoom") {
+      .vi_parameter_flag(v,"zoom",TRUE)
+      if(isTRUE(v)&&is.null(option$xAxis))stop("VI_CUSTOMIZE: zoom needs Cartesian 2D axes",call.=FALSE)
+      patch$dataZoom<-if(isTRUE(v))vi_zoom_options()$dataZoom else vi_clear()
+    }
+    if(n=="labels") {
+      label<-if(inherits(v,"vi_labels")) .vi_config_labels(v) else list(show=isTRUE(v))
+      patch$series<-component("series",function(s,i).vi_object_merge(s,list(label=label)))
+    }
     if(n=="description")patch<-.vi_object_merge(patch,.vi_description_option(v))
-    if(n=="tooltip_formatter")patch$tooltip<-list(formatter=if(is.null(v))vi_null() else vi_as_handler(v))
+    if(n=="tooltip_formatter")patch$tooltip$formatter<-if(is.null(v))vi_null() else vi_as_handler(v)
+  }
+  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
+    dimension<-substr(key,1,1)
+    changes<-list()
+    if(paste0(dimension,"_label")%in%provided)changes$name<-values[[paste0(dimension,"_label")]]
+    if(dimension=="x"&&"x_rotate"%in%provided)changes$axisLabel$rotate<-values$x_rotate
+    for(bound in c("min","max"))if(paste0(dimension,"_",bound)%in%provided)changes[bound]<-list(values[[paste0(dimension,"_",bound)]])
+    if("font_size"%in%provided){changes$axisLabel$fontSize<-values$font_size;changes$nameTextStyle$fontSize<-values$font_size}
+    if("font_family"%in%provided){changes$axisLabel$fontFamily<-values$font_family;changes$nameTextStyle$fontFamily<-values$font_family}
+    if("foreground"%in%provided){changes$axisLabel$color<-values$foreground;changes$nameTextStyle$color<-values$foreground}
+    if(length(changes))patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;.vi_object_merge(a,p)})
   }
   if("native"%in%provided)patch<-.vi_object_merge(patch,values$native)
-  chart$option<-vi_resolve_config(user=patch,defaults=chart$option,allow_unknown=TRUE)$option
-  # Retain only explicit presentation overrides across a later frame selection.
+  chart$option<-vi_resolve_config(user=patch,defaults=option,allow_unknown=TRUE)$option
   if(!is.null(chart$scene))chart$scene$native<-.vi_object_merge(chart$scene$native,patch)
-  if(any(c("series","dataset")%in%names(patch)))chart$metadata<-NULL
+  if("native"%in%provided&&any(c("series","dataset")%in%names(values$native)))chart$metadata<-NULL
+  # These patches change presentation only; original scientific witnesses remain.
   chart
 }
 

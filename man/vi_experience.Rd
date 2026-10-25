@@ -19,6 +19,21 @@
 \alias{vi_spec_inspect}
 \alias{vi_spec_modify}
 \alias{vi_spec_update}
+\alias{Heatmap}
+\alias{Candles}
+\alias{Funnel}
+\alias{Gauge}
+\alias{Diagnostics}
+\alias{Boxes}
+\alias{Scene}
+\alias{Transitions}
+\alias{Evolution}
+\alias{vi_design_modify}
+\alias{vi_design_update}
+\alias{vi_design_combine}
+\alias{Display}
+\alias{Pie}
+\alias{Histogram}
 \title{One-call charts, portable designs and declarative visualization}
 \description{Named high-level constructors retain the existing VI chart lifecycle and render when printed. Specifications refer to external prepared datasets and compile through the same public constructors. Design registries are explicit immutable JSON-compatible values.}
 \details{See the installed \file{HUMAN_AGENT_EXPERIENCE.md} and \file{examples/human-agent-experience.R} for runnable examples. Existing vi_* interfaces remain compatible. Use args for constructor parameters and mapping for supplied column roles. Validation checks structure and column existence only; upstream consumers own analytical preparation. Registry import never evaluates code. JavaScript remains available through ordinary native R interfaces; portable specifications deliberately contain no executable callbacks.}

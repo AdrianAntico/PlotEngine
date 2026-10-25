@@ -162,6 +162,8 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   .vi_widget_option(x,vi_plot_option(x),width,height,transport,elementId)
 }
 .vi_widget_option <- function(x,option,width=NULL,height=NULL,transport="auto",elementId=NULL) {
+  if(is.null(width))width<-x$display$width
+  if(is.null(height))height<-x$display$height
   option <- .vi_selection_option(option,x)
   payload <- .vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL

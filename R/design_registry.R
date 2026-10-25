@@ -48,7 +48,8 @@ vi_design_export <- function(registry,path=NULL) {
  }
  as.character(text)
 }
-vi_design_import <- function(text) {
+vi_design_import <- function(text=NULL,path=NULL) {
+ if(!is.null(path)) {if(!is.null(text))stop("Choose JSON text or path",call.=FALSE);text<-paste(readLines(path,warn=FALSE,encoding="UTF-8"),collapse="\n")}
  if(length(text)!=1L||!is.character(text))stop("Supply JSON text",call.=FALSE)
  registry<-jsonlite::fromJSON(text,simplifyVector=FALSE)
  # Normalize JSON arrays for scalar/vector semantic settings at their consumer.
@@ -81,6 +82,10 @@ vi_design <- function(mode=c("light","dark"),colors=NULL,
  grDevices::hsv((h+offsets)%%1,sat,max(.55,v))
 }
 vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()) {
+ if(inherits(chart,"vi_visualization")&&identical(chart$specification[["orientation"]],"horizontal")) {
+  chart$specification$orientation<-NULL
+  out<-vi_design_apply(chart,design,registry,native);out$specification$orientation<-"horizontal";return(out)
+ }
  reference<-design
  if(is.character(design)) {
   entry<-vi_design_inspect(registry,design)
@@ -175,14 +180,37 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$specification$controls<-controls
   chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_object_merge(patch,explicit))
  } else {
+  patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
    explicit<-.vi_object_merge(entry$native,explicit)
    chart$controls$theme<-paste0(entry$name,"@",entry$version)
    chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
   }
-  chart$option<-vi_resolve_config(defaults=option,theme=vi_config_theme(option=patch,axis=axis,series=series),user=explicit,allow_unknown=TRUE)$option
+  chart$option<-vi_resolve_config(defaults=option,user=.vi_object_merge(patch,explicit),allow_unknown=TRUE)$option
+  if(!is.null(chart$scene))chart$scene$design<-design
   chart$option<-vi_resolve_config(defaults=chart$option,user=native,allow_unknown=TRUE)$option
  }
  chart
+}
+
+# Derivation is explicit and immutable; changing one setting retains the rest.
+vi_design_modify <- function(design,...,registry=NULL) {
+ if(is.character(design))design<-do.call(vi_design,vi_design_inspect(registry,design)$settings)
+ patch<-list(...);.vi_hl_named(patch,"design changes")
+ for(n in names(patch))design[n]<-list(patch[[n]])
+ do.call(vi_design,design)
+}
+vi_design_update <- function(registry,name,settings=list(),native=list(),version=NULL) {
+ entry<-vi_design_inspect(registry,name)
+ .vi_hl_named(settings,"settings");.vi_hl_named(native,"native")
+ vi_design_register(registry,name,.vi_object_merge(entry$settings,settings),
+   .vi_object_merge(entry$native,native),entry$kind,if(is.null(version))entry$version else version,replace=TRUE)
+}
+vi_design_combine <- function(registry,names) {
+ if(!is.character(names)||!length(names)||anyNA(names))stop("Supply design names in precedence order",call.=FALSE)
+ settings<-native<-list()
+ for(name in names){entry<-vi_design_inspect(registry,name);settings<-.vi_object_merge(settings,entry$settings);native<-.vi_object_merge(native,entry$native)}
+ settings$native<-.vi_object_merge(native,if(is.null(settings$native))list() else settings$native)
+ do.call(vi_design,settings)
 }

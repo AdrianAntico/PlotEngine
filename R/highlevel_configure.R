@@ -210,8 +210,8 @@
 #' @export
 vi_plot_option <- function(x) .vi_chart_try({
   if(!inherits(x,"vi_visualization"))stop("Requires vi_visualization.",call.=FALSE)
-  if(is.null(x$specification$configuration))return(.vi_plot_option_base(x))
-  .vi_config_resolve_chart(x)$option
+  out<-if(is.null(x$specification$configuration)).vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
+  .vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
 })
 #' Apply or update reusable configuration on any retained chart
 #'
