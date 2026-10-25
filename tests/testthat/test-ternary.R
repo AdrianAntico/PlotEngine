@@ -11,6 +11,7 @@ test_that("ternary preserves supplied values and only projects display coordinat
  expect_identical(z$metadata$source$id,"upstream");expect_identical(d,original)
  d$a[1]<-.9;expect_identical(points[[1]]$value[[3]],1)
  expect_length(z$option$series[[2]]$data,9)
+ expect_identical(z$option$series[[3]]$itemStyle$opacity,1)
  expect_identical(z$option$series[[2]]$lineStyle$curveness,0)
 })
 test_that("ternary trusts upstream values and preserves native override and empty cases", {
