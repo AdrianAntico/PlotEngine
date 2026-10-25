@@ -1,0 +1,32 @@
+test_that("supplied fields and sparse cross-sections preserve values and ownership", {
+ d<-data.table::data.table(x=c(2,0,1,0,2),y=c(1,0,0,1,0),v=c(-.25,0,NA,1+2^-52,.8),unused=1:5)
+ original<-data.table::copy(d)
+ z<-vi_surface_views(d,"x","y","v",x_values=0:2,y_values=0:1,at_x=1,at_y=1,domain=c(-1,1),metadata=list(source=list(id="upstream")))
+ expect_named(z,c("surface","x_section","y_section"))
+ expect_identical(vapply(z$surface$option$series[[1]]$data,function(a)a$value[[3]],numeric(1)),d$v)
+ expect_identical(z$x_section$metadata$surface$input_rows,c(4L,NA_integer_,1L))
+ expect_identical(z$y_section$metadata$surface$input_rows,c(3L,NA_integer_))
+ expect_identical(z$y_section$metadata$surface$supplied_missing,c(TRUE,FALSE))
+ expect_identical(z$x_section$option$series[[1]]$data[[1]][[2]],1+2^-52)
+ expect_false(z$x_section$option$series[[1]]$connectNulls)
+ expect_identical(z$surface$metadata$source$id,"upstream")
+ expect_s3_class(vi_render(z$surface),"htmlwidget")
+ z$surface$metadata$surface$x_values[1]<-99
+ expect_identical(d,original)
+})
+test_that("unmappable cells refuse without inventing a surface", {
+ d<-data.frame(x=c(0,1),y=c(0,0),v=c(.2,.4))
+ expect_error(vi_surface_views(d,"x","y","v",x_values=c(0,1,3)),class="vi_data_error")
+ expect_error(vi_surface_views(rbind(d,d[1,]),"x","y","v"),class="vi_data_error")
+ expect_error(vi_surface_views(d,"x","y","v",at_x=4),class="vi_data_error")
+ expect_error(vi_surface_views(d,"x","y","v",x_values=0),class="vi_data_error")
+})
+
+test_that("prepared and empty supplied registries retain their meaning", {
+ p<-vi_prepare_data(data.frame(x=0,y=0,v=0),metadata=list(source=list(id="owner")))
+ z<-vi_surface_views(p,"x","y","v",x_values=0:1,y_values=0:1)
+ expect_identical(z$surface$metadata$source$id,"owner")
+ e<-vi_surface_views(data.frame(x=numeric(),y=numeric(),v=numeric()),"x","y","v",x_values=0:1,y_values=0:1)
+ expect_length(e$surface$option$series[[1]]$data,0)
+ expect_identical(e$x_section$metadata$surface$input_rows,c(NA_integer_,NA_integer_))
+})
