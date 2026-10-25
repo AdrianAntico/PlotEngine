@@ -1,0 +1,17 @@
+scenario,id,count
+Reference,intake:eligible,90
+Reference,intake:other,10
+Reference,action:treated,60
+Reference,action:continue,25
+Reference,action:exit,15
+Reference,outcome:response,50
+Reference,outcome:continue,25
+Reference,outcome:exit,25
+Intervention,intake:eligible,90
+Intervention,intake:other,10
+Intervention,action:treated,70
+Intervention,action:continue,19
+Intervention,action:exit,11
+Intervention,outcome:response,60
+Intervention,outcome:continue,20
+Intervention,outcome:exit,20
