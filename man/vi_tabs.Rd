@@ -4,9 +4,11 @@
 \alias{vi_tabs}
 \title{Place charts on a tab strip.}
 \usage{
-vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL)
+vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL,
+ link_mode = c("all", "selection"))
 }
 \arguments{
+\item{link_mode}{all shares native positional actions and supplied-identity selection. selection shares only identities, suitable for differently ordered or differently coordinated tables.}
 \item{charts}{A nonempty list of visualizationintelligence widgets,
 \code{vi_chart} values, \code{vi_visualization} values, or named
 ECharts option lists.}

@@ -73,7 +73,7 @@
   )
 }
 
-.vi_board_link_widget <- function(widget, link) {
+.vi_board_link_widget <- function(widget, link, link_mode="all") {
   if (is.null(link)) {
     return(widget)
   }
@@ -86,7 +86,7 @@
     )
   }
   widget$x$controls$group <- link
-  widget$x$controls$connect <- TRUE
+  widget$x$controls$connect <- identical(link_mode,"all")
   widget
 }
 
@@ -161,12 +161,14 @@ vi_panel <- function(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L,
 #'   furthest occupied column. For a flowing board, \code{NULL} sizes columns
 #'   with \code{minmax(min_column, 1fr)}; a count uses that many equal columns.
 #' @param link A group id shared by every panel, or \code{NULL}.
+#' @param link_mode all shares native positional actions and supplied-identity selection; selection shares only supplied identities. Use selection for differently ordered or differently coordinated tables.
 #' @param min_column Minimum column size for a flowing board.
 #' @param gap CSS gap between cells.
 #' @return A \code{vi_board} of version \code{"0.2.0"}.
 #' @export
 vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
-                     gap = "16px") {
+                     gap = "16px", link_mode = c("all","selection")) {
+  link_mode <- match.arg(link_mode)
   if (!is.list(panels) || is.data.frame(panels) || !length(panels)) {
     stop("`panels` must be a nonempty list of vi_panel() cells or charts.", call. = FALSE)
   }
@@ -211,7 +213,7 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
     }
   }
   resolved <- lapply(panels, function(panel) {
-    widget <- .vi_board_link_widget(.vi_board_materialize(panel$chart), link)
+    widget <- .vi_board_link_widget(.vi_board_materialize(panel$chart), link, link_mode)
     list(
       widget = widget,
       row = panel$row,
@@ -241,6 +243,7 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
       panels = resolved,
       columns = columns,
       link = link,
+      link_mode = link_mode,
       min_column = min_column,
       gap = gap,
       mode = mode

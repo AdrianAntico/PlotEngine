@@ -126,13 +126,15 @@
 #' @param height Panel CSS height.
 #' @param titles Optional readable panel titles, one per observed facet.
 #' @param link Optional existing board interaction group.
+#' @param link_mode all shares native positional actions and identities; selection shares only identities.
 #' @param transport auto, columns or callback-compatible rows.
 #' @param gap Existing board CSS spacing.
 #' @param data Supplied table or prepared envelope when chart is a function.
 #' @param metadata Optional supplied metadata for a raw input table.
 #' @return An ordinary vi_board with facets$keys/ids/charts for source inspection and vi_update_many. No observations are estimated or aggregated.
 #' @export
-vi_facet <- function(chart,by,columns=NULL,scales=c("fixed","free","free_x","free_y"),height="360px",titles=NULL,link=NULL,transport="auto",gap="16px",data=NULL,metadata=list()) {
+vi_facet <- function(chart,by,columns=NULL,scales=c("fixed","free","free_x","free_y"),height="360px",titles=NULL,link=NULL,transport="auto",gap="16px",data=NULL,metadata=list(),link_mode=c("all","selection")) {
+ link_mode<-match.arg(link_mode)
  builder<-is.function(chart)
  if(builder){
   if(is.null(data))stop("VI_FACET: a chart builder requires supplied data",call.=FALSE)
@@ -200,11 +202,11 @@ vi_facet <- function(chart,by,columns=NULL,scales=c("fixed","free","free_x","fre
   }
  }
  panels<-lapply(widgets,function(w)vi_panel(w,height=height));names(panels)<-titles
- out<-vi_board(panels,columns=columns,link=link,gap=gap)
+ out<-vi_board(panels,columns=columns,link=link,gap=gap,link_mode=link_mode)
  charts<-lapply(seq_along(children),function(i){
   c<-children[[i]];w<-out$panels[[i]]$widget
   controls<-vi_as_controls(if(inherits(c,"vi_visualization"))c$specification$controls else c$controls)
-  if(!is.null(link)){controls$group<-link;controls$connect<-TRUE}
+  if(!is.null(link)){controls$group<-link;controls$connect<-identical(link_mode,"all")}
   meta<-if(inherits(c,"vi_visualization"))c$prepared$metadata else c$metadata
   vi_chart(w$x$option,controls,metadata=meta)
  })
