@@ -57,7 +57,7 @@ vi_selection <- function(chart,keys=NULL,kind=c("node","relationship"),mode=c("m
 #' @return Proxy invisibly. vi_state reports actual active and latent identities.
 #' @export
 vi_select <- function(proxy,entities=character(),kind=c("node","relationship","group"),selected=TRUE,replace=FALSE) {
-  .vi_proxy_check(proxy);kind<-match.arg(kind);.vi_parameter_flag(selected,"selected");.vi_parameter_flag(replace,"replace")
+  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);kind<-match.arg(kind);.vi_parameter_flag(selected,"selected");.vi_parameter_flag(replace,"replace")
   if(!length(entities))return(.vi_send(proxy,"selection",keys=list(),selected=selected,replace=replace))
   c<-proxy$chart
   if(inherits(c,"vi_process_scene")) {

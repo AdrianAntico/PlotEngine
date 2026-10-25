@@ -1,0 +1,37 @@
+evolution_frames <- function(){
+ d<-data.frame(t=c(1L,1L,3L,3L),id=c("A","B","A","C"),x=c(1,2,1,3),y=c(2,4,6,8))
+ vi_prepare_frames(d,"t","id",frame_registry=data.frame(t=1:3))
+}
+test_that("evolution keeps registered empty states and the existing native wire", {
+ f<-evolution_frames();chart<-vi_selection(vi_bar(vi_frame_data(f,1),"x","y"),"id")
+ before<-serialize(f,NULL);w<-vi_evolution(chart,f,labels=c("Initial","Empty","Recovery"))
+ expect_s3_class(w,"visualizationintelligence");expect_length(w$jsHooks$render,2)
+ wire<-jsonlite::fromJSON(w$jsHooks$render[[2]]$data$wire,simplifyVector=FALSE)
+ expect_identical(wire$x$version,"1.0.0");expect_identical(wire$x$op,"frames");expect_length(wire$x$spec$frames,3)
+ expect_null(wire$x$spec$frames[[1]]$widget);expect_length(wire$x$spec$frames[[2]]$widget$option$dataset$source$x,0)
+ expect_identical(wire$x$spec$frames[[2]]$metadata$frame$index,1L);expect_identical(serialize(f,NULL),before)
+ expect_error(vi_evolution(chart,f,labels="short"),"label")
+})
+test_that("Shiny frame commands remain public messages and align exact supplied keys", {
+ f<-evolution_frames();c<-vi_selection(vi_bar(vi_frame_data(f,1),"x","y"),"id")
+ s<-new.env();s$input<-list();s$ns<-identity;s$wire<-NULL;s$sendCustomMessage<-function(type,message)s$wire<-message
+ p<-vi_proxy("plot",s,c,frames=f);vi_bind_frames(p,f,show_controls=FALSE)
+ expect_identical(jsonlite::fromJSON(s$wire)$x$op,"frames")
+ vi_seek(p,frame_key=data.frame(t=3L));expect_identical(jsonlite::fromJSON(s$wire)$x$index,3L)
+ vi_play(p,interval=100,loop=TRUE);expect_identical(jsonlite::fromJSON(s$wire)$x$command,"play")
+ vi_pause(p);expect_identical(jsonlite::fromJSON(s$wire)$x$command,"pause")
+ expect_error(vi_seek(p,index=0),"index")
+ expect_error(vi_play(p,interval=0),"interval")
+})
+test_that("browser frame acknowledgements lazily synchronize R customization templates", {
+ f<-evolution_frames();c<-vi_selection(vi_bar(vi_frame_data(f,1),"x","y"),"id")
+ s<-new.env();s$input<-list();s$ns<-identity;s$wire<-NULL;s$sendCustomMessage<-function(type,message)s$wire<-message
+ p<-vi_proxy("plot",s,c,frames=f)
+ accept<-VisualizationIntelligence:::.vi_accept_ack
+ accept(p,list(status="applied",chart_id="one",revision=4L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[3],index=3L)))
+ expect_true(p$frame_dirty);vi_update(p,title="Current phase")
+ packet<-jsonlite::fromJSON(s$wire,simplifyVector=FALSE)
+ expect_identical(unlist(packet$x$widget$option$dataset$source$y),c(6L,8L));expect_false(p$frame_dirty)
+ accept(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[1],index=1L)))
+ expect_identical(p$frame_position,3L);expect_false(p$frame_dirty)
+})
