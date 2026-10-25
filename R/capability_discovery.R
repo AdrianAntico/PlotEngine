@@ -45,7 +45,7 @@ vi_discover <- function(intent, limit=5L, include_unavailable=FALSE) {
       limits=r$implementation$remaining_gaps)
     scores <- c(scores,score)
   }
-  if(length(results))results <- results[head(order(-scores,seq_along(scores)),limit)]
+  if(length(results))results <- results[utils::head(order(-scores,seq_along(scores)),limit)]
   structure(results,class=c("vi_discovery","list"),catalog_version=catalog$catalog_version,
     discovery_version="1.0.0",intent=intent)
 }
