@@ -1,0 +1,60 @@
+{
+  "before": {
+    "projection": "perspective",
+    "autoRotate": false,
+    "damping": 0.82,
+    "rotateSensitivity": 1,
+    "zoomSensitivity": 1,
+    "panSensitivity": 1,
+    "alpha": 45,
+    "beta": 72,
+    "distance": 255,
+    "minDistance": 40,
+    "maxDistance": 480,
+    "autoRotateDirection": "cw",
+    "autoRotateSpeed": 10,
+    "autoRotateAfterStill": 3,
+    "panMouseButton": "middle",
+    "rotateMouseButton": "left",
+    "orthographicSize": 150,
+    "maxOrthographicSize": 400,
+    "minOrthographicSize": 20,
+    "center": [
+      2,
+      3,
+      4
+    ],
+    "minAlpha": -90,
+    "maxAlpha": 90
+  },
+  "after": {
+    "projection": "perspective",
+    "autoRotate": false,
+    "damping": 0.82,
+    "rotateSensitivity": 1,
+    "zoomSensitivity": 1,
+    "panSensitivity": 1,
+    "alpha": 45,
+    "beta": 72,
+    "distance": 255,
+    "minDistance": 40,
+    "maxDistance": 480,
+    "center": [
+      2,
+      3,
+      4
+    ],
+    "autoRotateDirection": "cw",
+    "autoRotateSpeed": 10,
+    "autoRotateAfterStill": 3,
+    "panMouseButton": "middle",
+    "rotateMouseButton": "left",
+    "orthographicSize": 150,
+    "maxOrthographicSize": 400,
+    "minOrthographicSize": 20,
+    "minAlpha": -90,
+    "maxAlpha": 90
+  },
+  "id": "ec_1792952513229",
+  "reused": true
+}

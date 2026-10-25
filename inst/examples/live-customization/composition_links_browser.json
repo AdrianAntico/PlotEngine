@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "tabs-physical-identity-selection-reaches-reordered-peer",
+      "pass": true
+    },
+    {
+      "name": "tabs-reveal-retains-instances-and-identity-only-selection",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792953397308",
+          "group": "",
+          "selected": 1
+        },
+        {
+          "id": "ec_1792953397309",
+          "group": "",
+          "selected": 1
+        }
+      ]
+    },
+    {
+      "name": "sections-physical-identity-selection-reaches-reordered-peer",
+      "pass": true
+    },
+    {
+      "name": "sections-reveal-retains-instances-and-identity-only-selection",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792953397656",
+          "group": "",
+          "selected": 1
+        },
+        {
+          "id": "ec_1792953397657",
+          "group": "",
+          "selected": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

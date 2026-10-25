@@ -76,7 +76,7 @@ testthat::test_that("catalog covers gallery and maintained analytical obligation
   implemented <- Filter(function(r) length(r$api$candidate_exports) > 0, c$capabilities)
   testthat::expect_true(all(vapply(implemented, function(r) all(vapply(r$api$candidate_exports, exists, logical(1), envir = asNamespace("VisualizationIntelligence"), inherits = FALSE)), logical(1))))
   extensions <- vi_capabilities(status = "EXTENSION_DEFERRED")
-  testthat::expect_true(length(extensions) >= 11L)
+  testthat::expect_true(all(c("echarts.globe","echarts.map3D","echarts.flowGL") %in% vapply(extensions, `[[`, "", "id")))
   testthat::expect_true(any(vapply(vi_capabilities(search = "Forecast"), function(r) r$kind == "analytical_adapter", logical(1))))
   testthat::expect_error(vi_capabilities(priority = "P9"), "Unknown")
   testthat::expect_output(print(vi_capabilities(family = "line"), n = 1), "Additional records")

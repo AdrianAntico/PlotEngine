@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "name": "retained-public-renderer-paints-both-reordered-panels",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792953394203",
+          "group": "",
+          "declared": "supplied-identities",
+          "connected": "false"
+        },
+        {
+          "id": "ec_1792953394204",
+          "group": "",
+          "declared": "supplied-identities",
+          "connected": "false"
+        }
+      ]
+    },
+    {
+      "name": "identity-group-is-declared-without-native-action-connection",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792953394203",
+          "group": "",
+          "declared": "supplied-identities",
+          "connected": "false"
+        },
+        {
+          "id": "ec_1792953394204",
+          "group": "",
+          "declared": "supplied-identities",
+          "connected": "false"
+        }
+      ]
+    },
+    {
+      "name": "physical-selection-links-exact-identity-across-reordered-rows",
+      "pass": true,
+      "detail": [
+        {
+          "state": {
+            "keys": [
+              "node:19:character:character2:VB"
+            ],
+            "active": [
+              "node:19:character:character2:VB"
+            ],
+            "latent": []
+          },
+          "marks": [
+            {
+              "name": "A",
+              "selected": false
+            },
+            {
+              "name": "B",
+              "selected": true
+            },
+            {
+              "name": "C",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "state": {
+            "keys": [
+              "node:19:character:character2:VB"
+            ],
+            "active": [
+              "node:19:character:character2:VB"
+            ],
+            "latent": []
+          },
+          "marks": [
+            {
+              "name": "C"
+            },
+            {
+              "name": "A"
+            },
+            {
+              "name": "B",
+              "selected": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "native-positional-tooltips-stay-local",
+      "pass": true,
+      "detail": {
+        "peerTips": 0
+      }
+    },
+    {
+      "name": "complete-chart-update-preserves-identity-only-selection-and-instance",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792953394204",
+        "state": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

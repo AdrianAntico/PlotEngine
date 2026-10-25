@@ -1,3 +1,11 @@
+## Four-hour product sprint: implemented public workflows
+
+Current implementation through `a91941d12576f0650b05936436b7c6dd85bf19df`: scenario/time playback, ordinary R frame builders, mixed named layers, grouped/stacked constructors, supplied-data facets, repeated/latent entity selection, identity-only board/tab/section/facet linking and named live aesthetics. Integrated owner work adds 3D supplied geometry, interval fans/forest plots, surface sections, event-time views, rectangle regions, phase/operating-point/response-surface/density workflows.
+
+[Runnable public workflows, measured performance and current limits](../FOUR_HOUR_PRODUCT_SPRINT.md). The authoritative JSON/RDS updates existing reusable capability records; all 146 IDs and historical assessments remain. Engineering browser receipts are scoped to their recorded source. Product-Ready 8+ remains PARTIAL pending exact-source independent acceptance and the remaining consumer/accessibility/production gaps.
+
+Earlier snapshots below are historical evidence.
+
 ## Product Completion1.1 current engineering increment
 
 Runtime `7f4d2646a0322a5ce581476799b61982faface6e` adds self/feedback/empty scenes, selectable nested groups, typed identity linking, latent selection through frames and public coordinated R/Shiny updates. Named APIs are `vi_selection()`, `vi_select()` and `vi_update_many()`. Installed2122 expectations and37 actual browser cases pass. See [workflows and limits](../PRODUCT_COMPLETION_1_1.md) and [measured results](../PRODUCT_COMPLETION_1_1_RESULTS.json). Product-Ready8+ remains PARTIAL; no release promotion.

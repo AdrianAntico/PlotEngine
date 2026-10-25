@@ -1,3 +1,5 @@
+Current installed catalog: **0.3.0**, with [implemented workflow overview](OVERVIEW-0.3.0.md) and [sprint examples](../FOUR_HOUR_PRODUCT_SPRINT.md). `vi_capabilities()` uses this current catalog. The 0.1.1 inventory below is retained historical context; its GL/live-link deferrals do not describe the subsequently implemented scoped 3D and update capabilities.
+
 # VisualizationIntelligence capability catalog 0.1.1
 
 Primary reference: [Apache ECharts gallery](https://echarts.apache.org/examples/en/). The catalog groups reusable capabilities and combinations; one example does not imply one constructor.

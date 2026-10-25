@@ -4,7 +4,7 @@
   "package_version_target": "0.3.0",
   "title": "VisualizationIntelligence visualization-capability catalog",
   "scope": "Versioned package documentation/discovery artifact; not scientific authority or runtime admission registry.",
-  "captured_utc": "2026-10-25T01:10:45.256103+00:00",
+  "captured_utc": "2026-10-25T18:32:55.847221+00:00",
   "sources": [
     {
       "id": "echarts-gallery",
@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2Codex\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual Dots\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2Codex\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -1137,27 +1137,26 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "prepared_constructor",
+        "route": "hybrid_public_api",
         "candidate_exports": [
-          "vi_heatmap"
+          "vi_heatmap",
+          "vi_surface_views"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "x",
-          "y",
-          "value"
+          "Explicit supplied x/y/z grid and selected exact coordinate; scientific owner supplies response values."
         ],
         "transformations": [
-          "Explicit duplicate/missing-cell policy and color domain; zero is not missing."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -1177,7 +1176,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Supplied rectangular surface maps and exact selected row/column sections; integrated response-surface scenario workflow.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -1208,12 +1207,19 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/response-surface/browser-results.json",
+            "scope": "Supplied rectangular surface maps and exact selected row/column sections; integrated response-surface scenario workflow.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Categorical unique cells only; absent/missing cells stay gaps. No aggregation, continuous spatial binning, calendar/geo heatmap adapter or automatic zero-centering."
+          "Equal-spaced rectangular grid for supplied surface views; no interpolation, derivative or marginal calculations."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
           "scope": "Native option-authoring helper only",
@@ -1234,11 +1240,72 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Categorical unique cells only; absent/missing cells stay gaps. No aggregation, continuous spatial binning, calendar/geo heatmap adapter or automatic zero-centering."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
+            "scope": "Native option-authoring helper only",
+            "evidence": [
+              {
+                "kind": "installed-tests",
+                "scope": "Canonical renderer plus Codex subset:29 tests,188 assertions; no failures/errors/warnings.",
+                "retained_path": "canonical-candidate-2/TEST_RESULT.json"
+              },
+              {
+                "kind": "independent-read-only-review",
+                "scope": "Four findings repaired; no remaining blocker in native option-authoring/catalog subset. Prepared-data integration excluded."
+              }
+            ],
+            "remaining_gaps": [
+              "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
+              "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -3392,28 +3459,27 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer."
+          "Bundled echarts-gl 2.1.0 over ECharts 6.1.0; WebGL browser."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "native_option",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_points_3d"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "x",
-          "y",
-          "z",
-          "optional size/color/group"
+          "Supplied finite numeric Cartesian coordinates and optional style/identity columns."
         ],
         "transformations": [
-          "Preserve supplied triples; no fitted embedding."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -3432,18 +3498,36 @@
         ]
       },
       "implementation": {
-        "status": "EXTENSION_DEFERRED",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Supplied Cartesian 3D points with numeric color/size and native camera options.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/response-surface/browser-results.json",
+            "scope": "Supplied Cartesian 3D points with numeric color/size and native camera options.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "WebGL required; volumetric density and general GL tooltip/identity-selection qualification are not claimed."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "EXTENSION_DEFERRED",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
-        "band": "P2",
-        "reason": "Gallery breadth and analytical/Product relevance; no one-example/one-constructor rule."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -3483,26 +3567,27 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer."
+          "Bundled echarts-gl 2.1.0 over ECharts 6.1.0; WebGL browser."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "native_option",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_surface_3d"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "supplied x/y/z mesh or parametric coordinates",
-          "mesh topology"
+          "Supplied finite numeric Cartesian coordinates and optional style/identity columns."
         ],
         "transformations": [
-          "No scientific surface estimation or interpolation in Codex."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -3521,18 +3606,36 @@
         ]
       },
       "implementation": {
-        "status": "EXTENSION_DEFERRED",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Supplied complete rectangular 3D surface with native mesh connections and coordinated scenario example.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/response-surface/browser-results.json",
+            "scope": "Supplied complete rectangular 3D surface with native mesh connections and coordinated scenario example.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Complete rectangular grid with at least two coordinates per axis; missing/duplicate cells refuse. No interpolation of analytical states."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "EXTENSION_DEFERRED",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
-        "band": "P2",
-        "reason": "Gallery breadth and analytical/Product relevance; no one-example/one-constructor rule."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -3709,25 +3812,28 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer."
+          "Bundled echarts-gl 2.1.0 over ECharts 6.1.0; WebGL browser."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "native_option",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_path_3d",
+          "vi_vectors_3d"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "ordered x/y/z coordinates"
+          "Supplied finite numeric Cartesian coordinates and optional style/identity columns."
         ],
         "transformations": [
-          "No curve fitting or generated time points."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -3746,18 +3852,36 @@
         ]
       },
       "implementation": {
-        "status": "EXTENSION_DEFERRED",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Supplied ordered 3D paths and straight vector endpoints.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/response-surface/browser-results.json",
+            "scope": "Supplied ordered 3D paths and straight vector endpoints.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Vertex order is supplied; vectors use native line3D and endpoint marks, not unsupported Cartesian lines3D."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "EXTENSION_DEFERRED",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
-        "band": "P2",
-        "reason": "Gallery breadth and analytical/Product relevance; no one-example/one-constructor rule."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -4156,29 +4280,33 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_series",
           "vi_compose",
-          "vi_grouped"
+          "vi_grouped",
+          "vi_bar",
+          "vi_line",
+          "vi_area",
+          "vi_layer",
+          "vi_chart_layers",
+          "vi_customize"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "x",
-          "y",
-          "group"
+          "Prepared wide or long table, supplied variables/group roles; explicit layers and axes."
         ],
         "transformations": [
-          "Explicit baseline, sign and stack; no interval inference."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -4199,7 +4327,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -4230,12 +4358,19 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/layered-workbench/browser-results.json",
+            "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Canonical publication is governed separately; unrestricted option parity not claimed."
+          "Native overrides remain available for uncommon options; no percentage normalization or analytical aggregation."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
           "scope": "Native option-authoring helper only",
@@ -4256,11 +4391,72 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Canonical publication is governed separately; unrestricted option parity not claimed."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
+            "scope": "Native option-authoring helper only",
+            "evidence": [
+              {
+                "kind": "installed-tests",
+                "scope": "Canonical renderer plus Codex subset:29 tests,188 assertions; no failures/errors/warnings.",
+                "retained_path": "canonical-candidate-2/TEST_RESULT.json"
+              },
+              {
+                "kind": "independent-read-only-review",
+                "scope": "Four findings repaired; no remaining blocker in native option-authoring/catalog subset. Prepared-data integration excluded."
+              }
+            ],
+            "remaining_gaps": [
+              "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
+              "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -4531,27 +4727,31 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
-          "vi_grouped"
+          "vi_grouped",
+          "vi_bar",
+          "vi_line",
+          "vi_area",
+          "vi_layer",
+          "vi_chart_layers",
+          "vi_customize"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "x",
-          "y",
-          "group"
+          "Prepared wide or long table, supplied variables/group roles; explicit layers and axes."
         ],
         "transformations": [
-          "Stable tuple identity; no pasted-label collisions."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -4572,7 +4772,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -4603,12 +4803,19 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/layered-workbench/browser-results.json",
+            "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "One explicit long group column; other nonconstant declared group roles refuse. Grouped uncertainty remains unsupported."
+          "Native overrides remain available for uncommon options; no percentage normalization or analytical aggregation."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "ROADMAP",
           "scope": "Explicit roadmap; not an implemented high-level API",
@@ -4618,11 +4825,61 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "One explicit long group column; other nonconstant declared group roles refuse. Grouped uncertainty remains unsupported."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -4642,29 +4899,33 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_series",
           "vi_compose",
-          "vi_grouped"
+          "vi_grouped",
+          "vi_bar",
+          "vi_line",
+          "vi_area",
+          "vi_layer",
+          "vi_chart_layers",
+          "vi_customize"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "x",
-          "y",
-          "stack group"
+          "Prepared wide or long table, supplied variables/group roles; explicit layers and axes."
         ],
         "transformations": [
-          "Preserve signed values and declared stacking policy."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -4684,7 +4945,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -4715,12 +4976,19 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/layered-workbench/browser-results.json",
+            "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Native samesign bar/area stacks require known compatible units; numeric/time long stacks require identical ordered x domains. Percent/wiggle stacks not inferred."
+          "Native overrides remain available for uncommon options; no percentage normalization or analytical aggregation."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
           "scope": "Explicit signed samesign stacking; no percent normalization or aggregation.",
@@ -4738,11 +5006,69 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Native samesign bar/area stacks require known compatible units; numeric/time long stacks require identical ordered x domains. Percent/wiggle stacks not inferred."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+            "scope": "Explicit signed samesign stacking; no percent normalization or aggregation.",
+            "evidence": [
+              {
+                "kind": "installed-and-browser-engineering",
+                "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
+                "retained_path": "0.1.1 source-bound report and receipts after freezing."
+              }
+            ],
+            "remaining_gaps": [
+              "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
+              "Independent final frozen-source review/affected challenges and canonical release gate admission.",
+              "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+            ],
+            "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -5619,30 +5945,31 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_compose",
           "vi_interval",
-          "vi_uncertainty"
+          "vi_uncertainty",
+          "vi_interval_fan",
+          "vi_forest",
+          "vi_event_time_views",
+          "vi_rectangle_regions"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "x",
-          "estimate",
-          "lower",
-          "upper"
+          "Explicit estimates/endpoints/kind/level, supplied event-time values, or rectangle endpoints. No confidence/probability meaning inferred."
         ],
         "transformations": [
-          "Kind/level/target supplied; no CI calculation or assumed point containment."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -5662,7 +5989,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Multiple supplied interval bands, categorical horizontal forest intervals, right-continuous event-time views and axis-aligned supplied rectangle regions, using existing native/custom geometry.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -5693,12 +6020,20 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/supplied-forest/browser-results.json",
+            "scope": "Multiple supplied interval bands, categorical horizontal forest intervals, right-continuous event-time views and axis-aligned supplied rectangle regions, using existing native/custom geometry.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Supplied interval endpoints and declared kind/level only; straight adjacent-row connection explicit; no fitting or containment assumption."
+          "Forest: missing pair draws no glyph; one-sided/unbounded endpoints unsupported.",
+          "Rectangles only; arbitrary contour rings, holes and probability integration are not claimed."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
           "scope": "Existing validated primary-table interval ID; explicit straight adjacency, gaps retained; no interval estimation.",
@@ -5716,11 +6051,69 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Supplied interval endpoints and declared kind/level only; straight adjacent-row connection explicit; no fitting or containment assumption."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+            "scope": "Existing validated primary-table interval ID; explicit straight adjacency, gaps retained; no interval estimation.",
+            "evidence": [
+              {
+                "kind": "installed-and-browser-engineering",
+                "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
+                "retained_path": "0.1.1 source-bound report and receipts after freezing."
+              }
+            ],
+            "remaining_gaps": [
+              "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
+              "Independent final frozen-source review/affected challenges and canonical release gate admission.",
+              "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+            ],
+            "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -5740,29 +6133,31 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_compose",
           "vi_interval",
-          "vi_uncertainty"
+          "vi_uncertainty",
+          "vi_interval_fan",
+          "vi_forest",
+          "vi_event_time_views",
+          "vi_rectangle_regions"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "start",
-          "end",
-          "optional estimate"
+          "Explicit estimates/endpoints/kind/level, supplied event-time values, or rectangle endpoints. No confidence/probability meaning inferred."
         ],
         "transformations": [
-          "Explicit bounds and units; no interval estimation."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -5782,7 +6177,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Multiple supplied interval bands, categorical horizontal forest intervals, right-continuous event-time views and axis-aligned supplied rectangle regions, using existing native/custom geometry.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -5813,12 +6208,20 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/supplied-forest/browser-results.json",
+            "scope": "Multiple supplied interval bands, categorical horizontal forest intervals, right-continuous event-time views and axis-aligned supplied rectangle regions, using existing native/custom geometry.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Canonical publication is governed separately; unrestricted option parity not claimed."
+          "Forest: missing pair draws no glyph; one-sided/unbounded endpoints unsupported.",
+          "Rectangles only; arbitrary contour rings, holes and probability integration are not claimed."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
           "scope": "Independent supplied endpoint glyphs with explicit kind/level; no point containment assumption.",
@@ -5836,11 +6239,69 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Canonical publication is governed separately; unrestricted option parity not claimed."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+            "scope": "Independent supplied endpoint glyphs with explicit kind/level; no point containment assumption.",
+            "evidence": [
+              {
+                "kind": "installed-and-browser-engineering",
+                "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
+                "retained_path": "0.1.1 source-bound report and receipts after freezing."
+              }
+            ],
+            "remaining_gaps": [
+              "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
+              "Independent final frozen-source review/affected challenges and canonical release gate admission.",
+              "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+            ],
+            "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -5930,28 +6391,32 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_compose",
-          "vi_series"
+          "vi_series",
+          "vi_bar",
+          "vi_line",
+          "vi_area",
+          "vi_layer",
+          "vi_chart_layers",
+          "vi_customize"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement."
       },
       "data": {
         "roles": [
-          "shared x",
-          "multiple supplied y",
-          "units"
+          "Prepared wide or long table, supplied variables/group roles; explicit layers and axes."
         ],
         "transformations": [
-          "No silent shared scale across unlike units; preserve0-based native references."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -5973,7 +6438,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -6004,12 +6469,19 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/layered-workbench/browser-results.json",
+            "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Canonical publication is governed separately; unrestricted option parity not claimed."
+          "Native overrides remain available for uncommon options; no percentage normalization or analytical aggregation."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
           "scope": "Prepared primary-table line/bar/scatter and explicit mixed-y/native-axis composition. Retains full copied envelope and revalidates on every option inspection/draw.",
@@ -6030,7 +6502,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual Dots\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2Codex\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -6040,11 +6512,82 @@
           ],
           "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Canonical publication is governed separately; unrestricted option parity not claimed."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
+            "scope": "Prepared primary-table line/bar/scatter and explicit mixed-y/native-axis composition. Retains full copied envelope and revalidates on every option inspection/draw.",
+            "evidence": [
+              {
+                "kind": "installed-tests",
+                "scope": "Canonical renderer plus Codex subset:29 tests,188 assertions; no failures/errors/warnings.",
+                "retained_path": "canonical-candidate-2/TEST_RESULT.json"
+              },
+              {
+                "kind": "independent-read-only-review",
+                "scope": "Four findings repaired; no remaining blocker in native option-authoring/catalog subset. Prepared-data integration excluded."
+              },
+              {
+                "kind": "actual-browser",
+                "scope": "ECharts6.1.0 mixed dual-axis/native arrays/real click/legend/wheel; supplied box summaries/donut/singleton.",
+                "retained_path": "browser/CANONICAL2-MIXED.txt and browser/CANONICAL2-SPECIALIZED.txt"
+              },
+              {
+                "kind": "prepared-installed-and-browser",
+                "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
+                "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
+              }
+            ],
+            "remaining_gaps": [
+              "Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.",
+              "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
+            ],
+            "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -6138,23 +6681,28 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "composition",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_facet",
+          "vi_partition_series",
+          "vi_board",
+          "vi_update_many"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "facet/group tuples"
+          "Supplied facet columns, x/y/group roles and optional identities/interval endpoints."
         ],
         "transformations": [
-          "Dots owns grouping; scales/order explicit; no data completion."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -6166,7 +6714,8 @@
         ],
         "interactions": [
           "legend/tooltip where meaningful",
-          "explicit native component references"
+          "explicit native component references",
+          "link_mode=selection: supplied identity linking without native positional actions"
         ],
         "configuration": [
           "grid",
@@ -6175,17 +6724,36 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Partition-first chart builders or retained Cartesian charts produce an existing responsive board and ordinary charts keyed by typed facet IDs. Fixed/free axes, stable group colors and exact category remapping.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/supplied-facets/browser-results.json",
+            "scope": "Partition-first chart builders or retained Cartesian charts produce an existing responsive board and ordinary charts keyed by typed facet IDs. Fixed/free axes, stable group colors and exact category remapping.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Only observed panels; empty facet registry refuses. Native builders require scales=free; no automatic native axis inference.",
+          "Consumers align evolving panels by typed facets$ids, not row position."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
         "band": "P0",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -6213,10 +6781,10 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
         "route": "hybrid_public_api",
@@ -6232,10 +6800,10 @@
       },
       "data": {
         "roles": [
-          "Existing supplied frames, relationship/process frames and stable supplied keys; explicit empty registry supported."
+          "Existing supplied frame registry, typed scenario/time and stable identities; builder returns an ordinary VI chart."
         ],
         "transformations": [
-          "No implicit time completion/refitting; real controls qualification."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -6257,17 +6825,24 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Bounded supplied-state navigation and playback for retained charts and process scenes.",
+        "scope": "Scenario-scoped timeline controls, supplied-time ordering, play/pause/step, exact irregular time selection, empty states and deterministic R frame builders through one existing player.",
         "evidence": [
           {
             "kind": "accelerated-development-installed-and-browser",
             "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
             "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/scenario-evolution/browser-results.json",
+            "scope": "Scenario-scoped timeline controls, supplied-time ordering, play/pause/step, exact irregular time selection, empty states and deterministic R frame builders through one existing player.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Preloaded bounded frames; server-driven updates for unbounded streams.",
-          "Shared views must contain every requested key; no inferred states."
+          "Bounded precompiled states; large or unbounded streams use server-driven updates.",
+          "Playback interval is uniform across supplied states, not proportional to elapsed scientific time. No interpolation or nearest-state inference."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -6285,11 +6860,43 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Bounded supplied-state navigation and playback for retained charts and process scenes.",
+          "evidence": [
+            {
+              "kind": "accelerated-development-installed-and-browser",
+              "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+              "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+            }
+          ],
+          "remaining_gaps": [
+            "Preloaded bounded frames; server-driven updates for unbounded streams.",
+            "Shared views must contain every requested key; no inferred states."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+          "history_before_accelerated_development": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [
+              {
+                "kind": "accelerated-development-installed-and-browser",
+                "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+                "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+              }
+            ],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        }
       },
       "priority": {
-        "band": "P1",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -6526,26 +7133,27 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
         "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_scatter",
-          "vi_customize"
+          "vi_customize",
+          "vi_update"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation."
       },
       "data": {
         "roles": [
-          "Supplied fields and optional caller-authored JS callback."
+          "Supplied color/size/label/tooltip columns; optional explicit display scales and native callbacks."
         ],
         "transformations": [
-          "Trigger,formatting,crosshair and native references."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -6566,16 +7174,24 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Named tooltip fields and explicit JavaScript callbacks retain native customization.",
+        "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
         "evidence": [
           {
             "kind": "accelerated-development-installed-and-browser",
             "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
             "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/live-customization/aesthetics_shiny.json",
+            "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Legacy object-row callbacks use compatibility transport; explicit columns use native arrays."
+          "Callbacks select compatibility object rows automatically; explicit column callbacks are available.",
+          "Ordinary full updates reuse browser instances; concurrent timeout/recovery and sustained memory readiness remain broader qualification work."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -6593,11 +7209,42 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Named tooltip fields and explicit JavaScript callbacks retain native customization.",
+          "evidence": [
+            {
+              "kind": "accelerated-development-installed-and-browser",
+              "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+              "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+            }
+          ],
+          "remaining_gaps": [
+            "Legacy object-row callbacks use compatibility transport; explicit columns use native arrays."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+          "history_before_accelerated_development": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [
+              {
+                "kind": "accelerated-development-installed-and-browser",
+                "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+                "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+              }
+            ],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -7029,25 +7676,30 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_OWNER_AND_COMBINED_BROWSER_EVIDENCE"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "native_option",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_controls",
           "vi_on",
-          "vi_render"
+          "vi_render",
+          "vi_selection",
+          "vi_select",
+          "vi_events"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER"
       },
       "data": {
-        "roles": [],
+        "roles": [
+          "Stable supplied typed identity columns; scope=entity permits repeated marks."
+        ],
         "transformations": [
-          "Grok vi_on/vi_controls; actual clicks required, not handler counts."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -7067,18 +7719,26 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Owned native renderer/board subset replayed on combined implementation; not every interaction or accessible Product control.",
+        "scope": "Repeated-entity/grouped selection, latent registered identities, nested group selection and identity-only linking independently of positional ECharts connections.",
         "evidence": [
           {
             "kind": "owned-renderer-qualification-replayed",
             "retained_path": "candidate-11/renderer-owner/qualification.json",
             "scope": "18pages,no failures; element resize,boards,opt-in linking,brush,click/drill,merge/replace andrefusal recovery."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/live-customization/identity_only_browser.json",
+            "scope": "Repeated-entity/grouped selection, latent registered identities, nested group selection and identity-only linking independently of positional ECharts connections.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Complete human keyboard/touch/accessibility, load/performance and arbitrary family lifecycle qualification remain separate. Streaming appendData and data semantics are not inferred."
+          "Native connect=TRUE tooltip/actions remain positional; use connect=FALSE with shared group for differently ordered tables.",
+          "Keyboard/screen-reader/contrast qualification remains open."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "ROADMAP",
           "scope": "Explicit roadmap; not an implemented high-level API",
@@ -7088,11 +7748,36 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Owned native renderer/board subset replayed on combined implementation; not every interaction or accessible Product control.",
+          "evidence": [
+            {
+              "kind": "owned-renderer-qualification-replayed",
+              "retained_path": "candidate-11/renderer-owner/qualification.json",
+              "scope": "18pages,no failures; element resize,boards,opt-in linking,brush,click/drill,merge/replace andrefusal recovery."
+            }
+          ],
+          "remaining_gaps": [
+            "Complete human keyboard/touch/accessibility, load/performance and arbitrary family lifecycle qualification remain separate. Streaming appendData and data semantics are not inferred."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED",
+          "history_0_1_1": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
-        "band": "P1",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -7243,15 +7928,15 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
           "Renderer lifecycle/action/DOM contract needed beyond current native option pass-through."
         ],
-        "qualification": "BOUNDED_OWNER_AND_COMBINED_BROWSER_EVIDENCE"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "native_option",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_controls",
           "vi_on",
@@ -7264,9 +7949,11 @@
         "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER"
       },
       "data": {
-        "roles": [],
+        "roles": [
+          "Stable supplied typed identity columns; scope=entity permits repeated marks."
+        ],
         "transformations": [
-          "Observed renderer assigns group only; connection/lifecycle requires Grok support."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -7278,7 +7965,8 @@
         ],
         "interactions": [
           "legend/tooltip where meaningful",
-          "explicit native component references"
+          "explicit native component references",
+          "link_mode=selection: supplied identity linking without native positional actions"
         ],
         "configuration": [
           "controls.group",
@@ -7287,7 +7975,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Typed supplied identities link scenes and opt-in ordinary Cartesian charts independent of repeated labels and row ordering; nested group expansion, latent selection and native callback coordination.",
+        "scope": "Repeated-entity/grouped selection, latent registered identities, nested group selection and identity-only linking independently of positional ECharts connections.",
         "evidence": [
           {
             "kind": "owned-renderer-qualification-replayed",
@@ -7299,17 +7987,20 @@
             "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
             "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
             "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/live-customization/identity_only_browser.json",
+            "scope": "Repeated-entity/grouped selection, latent registered identities, nested group selection and identity-only linking independently of positional ECharts connections.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
-          "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
-          "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
-          "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
-          "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
-          "Existing POSIXct/int64 and private serializer limitations remain."
+          "Native connect=TRUE tooltip/actions remain positional; use connect=FALSE with shared group for differently ordered tables.",
+          "Keyboard/screen-reader/contrast qualification remains open."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "ROADMAP",
           "scope": "Explicit roadmap; not an implemented high-level API",
@@ -7320,7 +8011,7 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
         "history_before_product_completion_1_1": {
           "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
           "scope": "Owned native renderer/board subset replayed on combined implementation; not every interaction or accessible Product control.",
@@ -7328,11 +8019,56 @@
             "Complete human keyboard/touch/accessibility, load/performance and arbitrary family lifecycle qualification remain separate. Streaming appendData and data semantics are not inferred."
           ],
           "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        },
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Typed supplied identities link scenes and opt-in ordinary Cartesian charts independent of repeated labels and row ordering; nested group expansion, latent selection and native callback coordination.",
+          "evidence": [
+            {
+              "kind": "owned-renderer-qualification-replayed",
+              "retained_path": "candidate-11/renderer-owner/qualification.json",
+              "scope": "18pages,no failures; element resize,boards,opt-in linking,brush,click/drill,merge/replace andrefusal recovery."
+            },
+            {
+              "kind": "installed-and-actual-browser-product-completion-1.1",
+              "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+              "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
+              "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
+            }
+          ],
+          "remaining_gaps": [
+            "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
+            "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
+            "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
+            "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
+            "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
+            "Existing POSIXct/int64 and private serializer limitations remain."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED",
+          "history_0_1_1": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [],
+            "remaining_gaps": [
+              "Renderer lifecycle/action/DOM contract needed beyond current native option pass-through.",
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+          "history_before_product_completion_1_1": {
+            "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+            "scope": "Owned native renderer/board subset replayed on combined implementation; not every interaction or accessible Product control.",
+            "remaining_gaps": [
+              "Complete human keyboard/touch/accessibility, load/performance and arbitrary family lifecycle qualification remain separate. Streaming appendData and data semantics are not inferred."
+            ],
+            "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+          }
         }
       },
       "priority": {
-        "band": "P1",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -7441,15 +8177,15 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSIBLE_WITH_OWNED_PUBLIC_UPDATE_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
           "Existing getChart and Grok in-place reset/merge; public R/Shiny and JavaScript bridge"
         ],
-        "qualification": "BUILDER_INSTALLED_AND_BROWSER_OBSERVED; independent acceptance pending"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_proxy",
           "vi_update",
@@ -7465,15 +8201,18 @@
           "vi_patch",
           "vi_live",
           "vi_update_many",
-          "vi_select"
+          "vi_select",
+          "vi_scatter"
         ],
         "native_access": "Public update/append/action/apply/state plus complete vi_chart/vi_render",
         "prepared_data_bridge": "RAW_TABLES_OR_OPTIONAL_PREPARED_ENVELOPES"
       },
       "data": {
-        "roles": [],
+        "roles": [
+          "Supplied color/size/label/tooltip columns; optional explicit display scales and native callbacks."
+        ],
         "transformations": [
-          "No estimation or analytical rescans; supplied data and metadata transmitted at17digits; explicit frame selection only"
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -7494,7 +8233,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists. Public vi_update_many preflights same-session coordinated scene/chart frame updates, retains common batch receipts and reports partial engine failures explicitly.",
+        "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
         "evidence": [
           {
             "kind": "exact-installed-and-browser",
@@ -7525,18 +8264,21 @@
             "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
             "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
             "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/live-customization/aesthetics_shiny.json",
+            "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
-          "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
-          "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
-          "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
-          "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
-          "Existing POSIXct/int64 and private serializer limitations remain."
+          "Callbacks select compatibility object rows automatically; explicit column callbacks are available.",
+          "Ordinary full updates reuse browser instances; concurrent timeout/recovery and sustained memory readiness remain broader qualification work."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE",
-        "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
         "history_before_product_completion_1_1": {
           "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
           "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists.",
@@ -7547,11 +8289,68 @@
             "internal htmlwidgets serializer coupling and supported-platform coverage"
           ],
           "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
+        },
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists. Public vi_update_many preflights same-session coordinated scene/chart frame updates, retains common batch receipts and reports partial engine failures explicitly.",
+          "evidence": [
+            {
+              "kind": "exact-installed-and-browser",
+              "source_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
+              "retained_path": "inst/LIVE_UPDATE_1_0_RESULTS.json",
+              "scope": "1736expectations;20Shiny+11retained browser controls;0errors/warnings;2disclosedNOTEs"
+            },
+            {
+              "kind": "exact-installed-scene-and-public-live-browser",
+              "source_sha": "31b48020433e4b7e282985f7abea3d86d098e804",
+              "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+              "scope": "2018 installed expectations; process frame, scene callbacks and same-instance navigation; tabs/sections and connected native actions; saved scene readback. Builder observation, not broad qualification."
+            },
+            {
+              "kind": "native-scene-metadata-invalidation-and-recovery",
+              "source_sha": "91ca5df8e6999a8a6b8c462a2fc6dbb708616456",
+              "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+              "scope": "2021 installed expectations;20 live+11 scene/composition+12 saved browser cases. Native component overrides report unknown metadata; known recovery restores it."
+            },
+            {
+              "kind": "direct-supplied-topology-owner-layout-and-selection",
+              "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
+              "retained_path": "inst/PRODUCT_COMPLETION_1_0_RESULTS.json",
+              "scope": "2079 installed expectations;46 actual browser cases. Supplied graph without coordinates, nested groups, routed arrows, semantic labels, physical linked selection, in-place navigation and native metadata recovery."
+            },
+            {
+              "kind": "installed-and-actual-browser-product-completion-1.1",
+              "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+              "retained_path": "inst/PRODUCT_COMPLETION_1_1_RESULTS.json",
+              "scope": "2122 installed expectations;37 actual browser cases. Self/feedback/empty scenes, nested group/typed identity selection, latent frame selection, coordinated update receipts and partial recovery. Builder observations only."
+            }
+          ],
+          "remaining_gaps": [
+            "Arbitrary engine/JavaScript failure can leave a partial batch; explicit known-chart recovery, no rollback guarantee.",
+            "Same-session multi-output receipts; no cross-session or atomic Shiny observer transaction.",
+            "Ordinary identity convenience limited to ungrouped direct primary-table Cartesian data; transformed/grouped/native pipeline mappings need explicit handling.",
+            "Group membership intent has no tri-state child exclusion; latent intent persists until explicit clear.",
+            "Independent exact-new-source acceptance, accessibility, supported-platform/high-load/concurrency/long-run memory remain open.",
+            "Existing POSIXct/int64 and private serializer limitations remain."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_PUBLIC_BRIDGE",
+          "source_sha": "7f4d2646a0322a5ce581476799b61982faface6e",
+          "history_before_product_completion_1_1": {
+            "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+            "scope": "Public R/Shiny and JS update/append/action/state; same-instance full chart changes, series/events/metadata and declared state policy. Independent qualification remains separate. Supplied process scenes and node/relationship frames share this same public lifecycle; composition group persists.",
+            "remaining_gaps": [
+              "independent exact-source Dots acceptance of permanent requirement",
+              "first-use/accessibility and broader competitive usability evidence",
+              "production and large-callback workload performance",
+              "internal htmlwidgets serializer coupling and supported-platform coverage"
+            ],
+            "source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d"
+          }
         }
       },
       "priority": {
         "band": "P0",
-        "reason": "Permanent VI-UPDATE-1.0 product-readiness requirement, Issue13"
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -7780,10 +8579,10 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
         "route": "hybrid_public_api",
@@ -7791,17 +8590,18 @@
           "vi_evolution",
           "vi_seek",
           "vi_play",
-          "vi_pause"
+          "vi_pause",
+          "vi_bind_frames"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation."
       },
       "data": {
         "roles": [
-          "Existing ordered frame registry; typed keys align different view orders."
+          "Existing supplied frame registry, typed scenario/time and stable identities; builder returns an ordinary VI chart."
         ],
         "transformations": [
-          "Real next/previous/play interactions and exact frame identity."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -7821,16 +8621,24 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Keyboard-operable frame selector, slider, previous/next and shared play/pause clock.",
+        "scope": "Scenario-scoped timeline controls, supplied-time ordering, play/pause/step, exact irregular time selection, empty states and deterministic R frame builders through one existing player.",
         "evidence": [
           {
             "kind": "accelerated-development-installed-and-browser",
             "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
             "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/scenario-evolution/browser-results.json",
+            "scope": "Scenario-scoped timeline controls, supplied-time ordering, play/pause/step, exact irregular time selection, empty states and deterministic R frame builders through one existing player.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Saved widgets restart at authored state; complete accessibility audit remains open."
+          "Bounded precompiled states; large or unbounded streams use server-driven updates.",
+          "Playback interval is uniform across supplied states, not proportional to elapsed scientific time. No interpolation or nearest-state inference."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -7848,11 +8656,42 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Keyboard-operable frame selector, slider, previous/next and shared play/pause clock.",
+          "evidence": [
+            {
+              "kind": "accelerated-development-installed-and-browser",
+              "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+              "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+            }
+          ],
+          "remaining_gaps": [
+            "Saved widgets restart at authored state; complete accessibility audit remains open."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+          "history_before_accelerated_development": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [
+              {
+                "kind": "accelerated-development-installed-and-browser",
+                "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+                "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+              }
+            ],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        }
       },
       "priority": {
-        "band": "P1",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -8105,16 +8944,17 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
         "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_scatter",
-          "vi_customize"
+          "vi_customize",
+          "vi_update"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation.",
@@ -8126,10 +8966,10 @@
       },
       "data": {
         "roles": [
-          "Supplied color/size columns; no analytical normalization."
+          "Supplied color/size/label/tooltip columns; optional explicit display scales and native callbacks."
         ],
         "transformations": [
-          "Dimension/series reference,domain,unit,midpoint and missing meaning."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -8149,16 +8989,24 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Named color/size maps, domains, color palettes and symbol ranges, with transported dimension rebinding.",
+        "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
         "evidence": [
           {
             "kind": "accelerated-development-installed-and-browser",
             "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
             "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/live-customization/aesthetics_shiny.json",
+            "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Color/size-varying frames retain per-frame presentation compilation."
+          "Callbacks select compatibility object rows automatically; explicit column callbacks are available.",
+          "Ordinary full updates reuse browser instances; concurrent timeout/recovery and sustained memory readiness remain broader qualification work."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -8176,11 +9024,42 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Named color/size maps, domains, color palettes and symbol ranges, with transported dimension rebinding.",
+          "evidence": [
+            {
+              "kind": "accelerated-development-installed-and-browser",
+              "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+              "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+            }
+          ],
+          "remaining_gaps": [
+            "Color/size-varying frames retain per-frame presentation compilation."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+          "history_before_accelerated_development": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [
+              {
+                "kind": "accelerated-development-installed-and-browser",
+                "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+                "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+              }
+            ],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -8216,10 +9095,10 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
         "route": "hybrid_public_api",
@@ -8227,7 +9106,9 @@
           "vi_scatter",
           "vi_bar",
           "vi_line",
-          "vi_area"
+          "vi_area",
+          "vi_update",
+          "vi_customize"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation.",
@@ -8239,10 +9120,10 @@
       },
       "data": {
         "roles": [
-          "Supplied label and tooltip columns."
+          "Supplied color/size/label/tooltip columns; optional explicit display scales and native callbacks."
         ],
         "transformations": [
-          "Literal text and explicit truncation/overlap policy."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -8264,16 +9145,24 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Named label_by and tooltip_fields for ordinary chart construction.",
+        "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
         "evidence": [
           {
             "kind": "accelerated-development-installed-and-browser",
             "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
             "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/live-customization/aesthetics_shiny.json",
+            "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Dense label readability remains the caller/native-layout responsibility."
+          "Callbacks select compatibility object rows automatically; explicit column callbacks are available.",
+          "Ordinary full updates reuse browser instances; concurrent timeout/recovery and sustained memory readiness remain broader qualification work."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -8291,11 +9180,42 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Named label_by and tooltip_fields for ordinary chart construction.",
+          "evidence": [
+            {
+              "kind": "accelerated-development-installed-and-browser",
+              "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+              "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+            }
+          ],
+          "remaining_gaps": [
+            "Dense label readability remains the caller/native-layout responsibility."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+          "history_before_accelerated_development": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [
+              {
+                "kind": "accelerated-development-installed-and-browser",
+                "retained_path": "inst/ACCELERATED_DEVELOPMENT.md",
+                "scope": "Source-bound builder checks and owner contributions; independent acceptance is not transferred."
+              }
+            ],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "0db73dc0382b276550b221a2ca48fddf92e97f1f"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -9411,16 +10331,22 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "EXPRESSED_AND_RENDERED_BOUNDED_FIXTURES",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "BOUNDED_INSTALLED_BROWSER_OBSERVED; formal release receipt separate; no whole-family certification"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "reusable_composition",
+        "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_series",
-          "vi_style"
+          "vi_style",
+          "vi_bar",
+          "vi_line",
+          "vi_area",
+          "vi_layer",
+          "vi_chart_layers",
+          "vi_customize"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Publicschema0.1.0 owner validator/payload; original tables/metadata retained and revalidated. Renderingcontract0.1.1 native17digits; Grokboard0.2 placement.",
@@ -9431,9 +10357,11 @@
         }
       },
       "data": {
-        "roles": [],
+        "roles": [
+          "Prepared wide or long table, supplied variables/group roles; explicit layers and axes."
+        ],
         "transformations": [
-          "Presentation only; no implicit mathematical transform."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -9455,7 +10383,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+        "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
         "evidence": [
           {
             "kind": "installed-tests",
@@ -9486,12 +10414,19 @@
             "kind": "combined-installed-and-owner-replay",
             "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
             "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/layered-workbench/browser-results.json",
+            "scope": "Named grouped/stacked constructors plus mixed bar/line/area/scatter layers, multiple axes, per-layer colors/line/symbol/label styles and supplied uncertainty.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Canonical publication is governed separately; unrestricted option parity not claimed."
+          "Native overrides remain available for uncommon options; no percentage normalization or analytical aggregation."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_0_1_1": {
           "status": "ROADMAP",
           "scope": "Explicit roadmap; not an implemented high-level API",
@@ -9501,11 +10436,61 @@
           ],
           "prepared_constructor_status": "NOT_IMPLEMENTED"
         },
-        "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "0.2.0 bounded prepared public subset with installed/saved-browser evidence; full-family and production qualification excluded.",
+          "evidence": [
+            {
+              "kind": "installed-tests",
+              "retained_path": "candidate-9/TEST_RESULT.json",
+              "scope": "84tests614assertions,zero failures/errors/warnings."
+            },
+            {
+              "kind": "R-CMD-check",
+              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
+            },
+            {
+              "kind": "saved-browser-and-RDS-readback",
+              "retained_path": "browser/families-candidate9.txt",
+              "scope": "14examples+14readbacks,passing frozen data-role assertions; graph labels,hierarchy palette anddarkgauge visually checked."
+            },
+            {
+              "kind": "processed-value-fidelity-and-refusal-recovery",
+              "retained_path": "browser/review-controls-candidate7b.txt",
+              "scope": "Earlier source repair controls for typedtimes,alignedstack totals,tree mass,OHLCroles,binary64; exact finalcombinedreplaypending."
+            },
+            {
+              "kind": "maintained-user-task-comparison",
+              "retained_path": "inst/benchmarks/autoplots-maintained-0.2.0.json",
+              "scope": "Five actual maintained common-task browser comparisons plus new-convenience inventory; no blanket parity claim."
+            },
+            {
+              "kind": "combined-installed-and-owner-replay",
+              "retained_path": "candidate-11/TEST_RESULT.json; candidate-11/renderer-owner/qualification.json",
+              "scope": "92tests699assertions;18rendererpages; exact combinedimplementationa341bdf. Final release receipt is separate."
+            }
+          ],
+          "remaining_gaps": [
+            "Canonical publication is governed separately; unrestricted option parity not claimed."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
+          "history_0_1_1": {
+            "status": "ROADMAP",
+            "scope": "Explicit roadmap; not an implemented high-level API",
+            "evidence": [],
+            "remaining_gaps": [
+              "High-level convenience/composition and installed qualification remain to be implemented."
+            ],
+            "prepared_constructor_status": "NOT_IMPLEMENTED"
+          },
+          "source_sha": "a341bdf0038630f736f5ed2d326a248bf4607cf2"
+        }
       },
       "priority": {
         "band": "P0",
-        "reason": "Demonstrated 0.2.0 analytical task/composition value; qualified integrated release still required."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -9673,14 +10658,17 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "OPTION_LIST_EXPRESSIBLE_PENDING_RENDERED_QUALIFICATION",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "native_option",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_grouped",
+          "vi_bar"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER",
         "parameter_system": {
@@ -9690,9 +10678,11 @@
         }
       },
       "data": {
-        "roles": [],
+        "roles": [
+          "Prepared supplied group/x/y columns."
+        ],
         "transformations": [
-          "Renderer support and loss-of-detail explicit; no performance claim from options."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -9713,17 +10703,35 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Grouped series partitioning reuses one coerced/indexed group column rather than repeated full-data scans.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/layered-workbench/grouped-performance.json",
+            "scope": "Grouped series partitioning reuses one coerced/indexed group column rather than repeated full-data scans.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Measured one focused 20k-row/1000-factor-group workload, not a cross-package or universal performance claim."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
-        "band": "P1",
-        "reason": "Useful reusable analytical presentation; implement after the core integrated vertical slice."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": []
     },
@@ -9870,7 +10878,8 @@
         ],
         "interactions": [
           "legend/tooltip where meaningful",
-          "explicit native component references"
+          "explicit native component references",
+          "link_mode=selection: supplied identity linking without native positional actions"
         ],
         "configuration": [
           "layout containers"
@@ -10064,30 +11073,29 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
           "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "analytical_adapter",
+        "route": "hybrid_public_api",
         "candidate_exports": [
-          "vi_distribution"
+          "vi_distribution",
+          "vi_facet",
+          "vi_update_many"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "supplied evaluation coordinate",
-          "supplied density",
-          "group",
-          "density method/normalization/units"
+          "Supplied density ordinates and scenario/profile/model identifiers."
         ],
         "transformations": [
-          "Consume supplied density coordinates, bandwidth/method and normalization meaning. No density estimation in Codex."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -10107,24 +11115,47 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Single-group supplied ordered density coordinates; no density estimation.",
+        "scope": "Six-panel supplied prior/alternative density comparison; fixed scales, exact ordinates and typed-panel live updates.",
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
             "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/supplied-density/browser-results.json",
+            "scope": "Six-panel supplied prior/alternative density comparison; fixed scales, exact ordinates and typed-panel live updates.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
-          "Independent final frozen-source review/affected challenges and canonical release gate admission.",
-          "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+          "No density fitting, normalization, posterior calculation or model selection."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Single-group supplied ordered density coordinates; no density estimation.",
+          "evidence": [
+            {
+              "kind": "installed-and-browser-engineering",
+              "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
+              "retained_path": "0.1.1 source-bound report and receipts after freezing."
+            }
+          ],
+          "remaining_gaps": [
+            "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
+            "Independent final frozen-source review/affected challenges and canonical release gate admission.",
+            "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
         "band": "P0",
-        "reason": "Preserves maintained analytical communication value that a gallery primitive does not supply ready-made."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -11194,28 +12225,28 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
           "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "analytical_adapter",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_surface_views",
+          "vi_heatmap"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "feature one value",
-          "feature two value",
-          "supplied dependence estimate",
-          "model/response scale"
+          "Explicit supplied x/y/z grid and selected exact coordinate; scientific owner supplies response values."
         ],
         "transformations": [
-          "Exact two-feature grid/effect values with duplicate/missing-cell policy; no model evaluation or inferred interpolation."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -11234,18 +12265,36 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Supplied rectangular surface maps and exact selected row/column sections; integrated response-surface scenario workflow.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/response-surface/browser-results.json",
+            "scope": "Supplied rectangular surface maps and exact selected row/column sections; integrated response-surface scenario workflow.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Equal-spaced rectangular grid for supplied surface views; no interpolation, derivative or marginal calculations."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization.",
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
-        "band": "P1",
-        "reason": "Preserves maintained analytical communication value that a gallery primitive does not supply ready-made."
+        "band": "P0",
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -11348,30 +12397,29 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
           "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "analytical_adapter",
+        "route": "hybrid_public_api",
         "candidate_exports": [
-          "vi_diagnostic"
+          "vi_diagnostic",
+          "vi_heatmap",
+          "vi_evolution"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "supplied false-positive rate",
-          "supplied true-positive rate",
-          "optional threshold",
-          "positive-class/model identity"
+          "Supplied thresholds, model/scenario coordinates, rates and cell counts."
         ],
         "transformations": [
-          "Exact FPR/TPR, thresholds/positive class/owner AUC when supplied; no ROC/AUC estimation or default recomputation."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -11391,24 +12439,47 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Supplied single-series FPR/TPR coordinates; domain admission, no ROC or threshold computation.",
+        "scope": "Operating-point workflow coordinates supplied ROC/PR coordinates and confusion counts through exact supplied threshold/model/scenario navigation.",
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",
             "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
             "retained_path": "0.1.1 source-bound report and receipts after freezing."
+          },
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/operating-points/browser-results.json",
+            "scope": "Operating-point workflow coordinates supplied ROC/PR coordinates and confusion counts through exact supplied threshold/model/scenario navigation.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
           }
         ],
         "remaining_gaps": [
-          "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
-          "Independent final frozen-source review/affected challenges and canonical release gate admission.",
-          "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+          "No AUC, rates, rankings or optimal operating point calculated; workflow is an example, not a new estimator/constructor."
         ],
-        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+          "scope": "Supplied single-series FPR/TPR coordinates; domain admission, no ROC or threshold computation.",
+          "evidence": [
+            {
+              "kind": "installed-and-browser-engineering",
+              "scope": "Historical pre-correction development observation:50tests357assertions; supplied values,unequal-width geometry,missingness/time glyphs,responsive layouts and legend interaction. That source did not qualify wire fidelity; current native payload policy and exact-source receipts are separate.",
+              "retained_path": "0.1.1 source-bound report and receipts after freezing."
+            }
+          ],
+          "remaining_gaps": [
+            "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.",
+            "Independent final frozen-source review/affected challenges and canonical release gate admission.",
+            "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+          ],
+          "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
         "band": "P0",
-        "reason": "Preserves maintained analytical communication value that a gallery primitive does not supply ready-made."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -11434,28 +12505,29 @@
         "version_note": "Gallery snapshot is not pinned-build qualification; since metadata retained in example crosswalk."
       },
       "renderer": {
-        "expressibility": "REQUIRES_ADDITIONAL_ASSET_OR_INTERFACE",
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
         "observed_pin": "6.1.0",
         "requirements": [
           "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization."
         ],
-        "qualification": "NOT_YET_QUALIFIED_FOR_THIS_CAPABILITY"
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
       },
       "api": {
-        "route": "analytical_adapter",
-        "candidate_exports": [],
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_diagnostic",
+          "vi_heatmap",
+          "vi_evolution"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "vi_prepared_data schema0.1.0 via vi_validate_data/vi_data_payload; family-specific implementation status remains separate."
       },
       "data": {
         "roles": [
-          "actual class",
-          "predicted class",
-          "supplied cell count/proportion",
-          "normalization/denominator"
+          "Supplied thresholds, model/scenario coordinates, rates and cell counts."
         ],
         "transformations": [
-          "Explicit actual/predicted axis orientation, full label identity and counts/proportions/denominator meaning; no class-metric computation."
+          "Supplied analytical results; only structural/transport safeguards and visual placement/scales. No analytical estimation."
         ],
         "preparation_owner": "Dots; scientific estimators remain external owners",
         "scientific_rule": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
@@ -11474,18 +12546,36 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Operating-point workflow coordinates supplied ROC/PR coordinates and confusion counts through exact supplied threshold/model/scenario navigation.",
+        "evidence": [
+          {
+            "kind": "four-hour-product-sprint",
+            "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+            "retained_path": "inst/examples/operating-points/browser-results.json",
+            "scope": "Operating-point workflow coordinates supplied ROC/PR coordinates and confusion counts through exact supplied threshold/model/scenario navigation.",
+            "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "No AUC, rates, rankings or optimal operating point calculated; workflow is an example, not a new estimator/constructor."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization.",
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80"
       },
       "priority": {
         "band": "P0",
-        "reason": "Preserves maintained analytical communication value that a gallery primitive does not supply ready-made."
+        "reason": "Working analyst workflow; remaining limitations are explicit in implementation.remaining_gaps."
       },
       "autoplots_sources": [
         {
@@ -21402,9 +22492,9 @@
     "status": "INVENTORIED_NOT_ALL_PORTED_OR_CONTRAST_QUALIFIED"
   },
   "roadmap_order": [
-    "P0 qualify integrated renderer/data/prepared subset and original wire witnesses",
-    "P1 grouped long-data,automatic facets,multigroup/secondary-table intervals and analytical adapters",
-    "P2 specialized hierarchy/network/GL/assets and advanced lifecycle"
+    "P0 independent exact-source acceptance and consumer update timeout/recovery/memory qualification",
+    "P0 accessible ordinary chart/scene/player interaction and serializer compatibility",
+    "P1 remaining native families, geographic assets and scientific adapters driven by practical user tasks"
   ],
   "unresolved_interfaces": [],
   "claims_excluded": [
@@ -21672,5 +22762,14 @@
         "Exact final-source installed/browser/fidelity/readback/independent qualification and canonical publisher receipts remain required."
       ]
     }
-  ]
+  ],
+  "product_sprint": {
+    "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+    "runtime_increment": "a5a3048",
+    "overview": "inst/FOUR_HOUR_PRODUCT_SPRINT.md",
+    "selected_api": "Familiar named constructors plus composable layers and full native ECharts access.",
+    "acceptance": "Engineering progress; Product-Ready 8+ independent acceptance is source-specific and remains PARTIAL.",
+    "mandatory_requirement": "VI-UPDATE-1.0 / Issue #13 remains open for independent product-readiness qualification.",
+    "composition_source_sha": "a91941d12576f0650b05936436b7c6dd85bf19df"
+  }
 }
