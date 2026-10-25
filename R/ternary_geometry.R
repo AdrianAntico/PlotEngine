@@ -35,7 +35,7 @@ vi_ternary <- function(data,a,b,c,id=NULL,labels=c(a,b,c),
     list(value=list(.5,h),label=list(show=TRUE,formatter=labels[3],position="top",color="#334155",fontWeight="bold")))),
   list(id="supplied-compositions",name="Supplied fractions",type="scatter",dimensions=dimensions,
    encode=list(x=0L,y=1L,tooltip=list(2L,3L,4L)),symbolSize=point_size,
-   itemStyle=list(color=color,opacity=.9),data=items))
+   itemStyle=list(color=color,opacity=.9),emphasis=list(focus="none"),data=items))
  m<-z$metadata;m$geometry<-list(type="supplied_ternary",mapping=list(a=a,b=b,c=c,id=id),
   labels=labels,input_rows=seq_len(nrow(d)),identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
   projection="x=b+c/2; y=sqrt(3)*c/2",contract="Caller supplies fractional barycentric coordinates with a+b+c=1; no sum check, normalization, clamping or estimation is performed.")

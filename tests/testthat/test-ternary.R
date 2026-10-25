@@ -2,6 +2,7 @@ test_that("ternary preserves supplied values and only projects display coordinat
  d<-data.table::data.table(id=c(11L,12L,13L,21L),a=c(1,0,0,.6),b=c(0,1,0,.3),c=c(0,0,1,.1))
  original<-data.table::copy(d);z<-vi_ternary(d,"a","b","c",id="id",metadata=list(source=list(id="upstream")))
  points<-z$option$series[[4]]$data
+ expect_identical(z$option$series[[4]]$emphasis$focus,"none")
  expect_s3_class(z,"vi_chart");expect_identical(points[[1]]$value,list(0,0,1,0,0))
  expect_identical(points[[2]]$value,list(1,0,0,1,0))
  expect_equal(points[[3]]$value,list(.5,sqrt(3)/2,0,0,1),tolerance=0)
