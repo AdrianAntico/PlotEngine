@@ -14,33 +14,39 @@
 }
 
 #' Link ordinary charts by supplied entity columns
-#' @param chart A retained ordinary Cartesian chart or process scene.
+#' @param chart A retained ordinary/grouped Cartesian chart or process scene.
 #' @param keys Identity column names in the supplied primary table.
 #' @param kind node or relationship, matching process-scene entity roles.
 #' @param mode multiple, single or none.
+#' @param scope row requires unique row identities (default); entity allows the same supplied entity on multiple marks. Selection then applies to all its marks.
 #' @return Retained chart with identity-based selection. No browser update occurs yet.
 #' @export
-vi_selection <- function(chart,keys=NULL,kind=c("node","relationship"),mode=c("multiple","single","none")) {
-  kind<-match.arg(kind);mode<-match.arg(mode)
+vi_selection <- function(chart,keys=NULL,kind=c("node","relationship"),mode=c("multiple","single","none"),scope=c("row","entity")) {
+  kind<-match.arg(kind);mode<-match.arg(mode);scope<-match.arg(scope)
   if(inherits(chart,"vi_process_scene")) {
     for(i in seq_along(chart$option$series))if(!is.null(chart$option$series[[i]]$selectedMode))chart$option$series[[i]]$selectedMode<-if(mode=="none")FALSE else mode
     chart$scene$selection<-mode;return(chart)
   }
-  if(!inherits(chart,"vi_visualization")||!is.null(chart$specification$group))stop("VI_SELECTION: use an ungrouped retained Cartesian chart or process scene",call.=FALSE)
+  if(!inherits(chart,"vi_visualization"))stop("VI_SELECTION: use a retained Cartesian chart or process scene",call.=FALSE)
   .vi_columns(chart$prepared$data,keys)
   if(!length(keys))stop("VI_SELECTION: supply identity columns",call.=FALSE)
-  chart$specification$selection<-list(keys=keys,kind=kind,mode=mode);chart
+  chart$specification$selection<-list(keys=keys,kind=kind,mode=mode,scope=scope);chart
 }
 
 .vi_selection_option <- function(option,chart) {
   s<-chart$specification$selection
   if(is.null(s))return(option)
+  .vi_parameter_choice(s$mode,c("multiple","single","none"),"selection mode")
+  if(!is.null(s$scope)).vi_parameter_choice(s$scope,c("row","entity"),"selection scope")
   keys<-.vi_entity_keys(chart$prepared$data,s$keys,s$kind)
-  if(anyDuplicated(keys))stop("VI_SELECTION: keys must uniquely identify supplied rows",call.=FALSE)
-  if(!is.null(option$dataset)||any(vapply(option$series,function(s)!is.null(s$data)||is.null(s$encode),logical(1))))stop("VI_SELECTION: identity mapping requires direct primary-table Cartesian series",call.=FALSE)
+  if(!identical(s$scope,"entity")&&anyDuplicated(keys))stop("VI_SELECTION: keys must uniquely identify supplied rows; use scope='entity' for repeated entities",call.=FALSE)
+  if(!is.null(option$dataset))stop("VI_SELECTION: identity mapping requires the supplied primary table",call.=FALSE)
+  if(identical(chart$specification$kind,"grouped"))return(.vi_grouped_selection(option,chart,keys))
+  targets<-which(vapply(option$series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1)))
+  if(!length(targets))stop("VI_SELECTION: identity mapping requires direct primary-table Cartesian series",call.=FALSE)
   column<-".vi_selection_key"
   while(column%in%names(chart$prepared$data))column<-paste0(column,"_")
-  for(i in seq_along(option$series)) {
+  for(i in targets) {
     option$series[[i]]$viKeyDimension<-column
     option$series[[i]]$selectedMode<-if(s$mode=="none")FALSE else s$mode
   }
@@ -63,6 +69,12 @@ vi_select <- function(proxy,entities=character(),kind=c("node","relationship","g
   if(inherits(c,"vi_process_scene")) {
     if(kind=="group") {d<-c$metadata$process$groups;keys<-c$metadata$process$group_id$column} else {d<-c$metadata$identities[[if(kind=="node")"nodes" else "links"]];keys<-names(d)}
   } else if(inherits(c,"vi_visualization")&&!is.null(c$specification$selection)) {d<-c$prepared$data;keys<-c$specification$selection$keys} else stop("VI_SELECT: requires supplied scene identities or vi_selection",call.=FALSE)
+  # A bound supplied registry can identify an entity temporarily absent from
+  # the current frame. Selecting it records a latent identity, not a new row.
+  if(!is.null(proxy$frame_source)&&kind!="group"){
+    source<-if(inherits(proxy$frame_source,"vi_relationship_frames")&&kind=="relationship")proxy$frame_source$links else .vi_frame_source(proxy$frame_source)
+    if(all(keys%in%names(source$entity_keys)))d<-source$entity_keys
+  }
   if(is.null(d)||!length(keys))stop("VI_SELECT: requested identities are unavailable",call.=FALSE)
   if(!is.data.frame(entities)) {
     if(length(keys)!=1L)stop("VI_SELECT: composite keys require a data frame",call.=FALSE)
@@ -81,6 +93,34 @@ vi_select <- function(proxy,entities=character(),kind=c("node","relationship","g
     ds$source<-lapply(seq_along(ds$source),function(i){row<-ds$source[[i]];row[[column]]<-keys[i];row})
   } else ds$source[[column]]<-as.list(keys)
   option$dataset<-ds
-  for(i in seq_along(option$series))option$series[[i]]$encode$itemName<-column
+  for(i in seq_along(option$series))if(identical(option$series[[i]]$viKeyDimension,column)){
+    q<-option$series[[i]]
+    # Readable supplied labels stay names. Internal identity is a separate
+    # dimension, never a replacement for caller itemName/tooltip intent.
+    if(is.null(q$encode$itemName)&&!is.null(q$encode$label))q$encode$itemName<-q$encode$label
+    if(is.null(q$encode$tooltip))q$encode$tooltip<-as.list(q$encode$y)
+    option$series[[i]]<-q
+  }
   option
+}
+
+
+.vi_grouped_selection <- function(option,chart,keys) {
+ d<-chart$prepared$data;s<-chart$specification;selection<-s$selection
+ if(!nrow(d))return(option)
+ groups<-vapply(option$series,function(q)q$name,character(1))
+ rows<-unname(split(seq_len(nrow(d)),factor(as.character(d[[s$group]]),levels=groups)))
+ categories<-if(s$x_type=="category").vi_category_levels(d[[s$x]],"x") else NULL
+ for(i in seq_along(option$series)){
+  at<-rows[[i]]
+  if(!is.null(categories))at<-at[match(categories,as.character(d[[s$x]][at]))]
+  q<-option$series[[i]]
+  if(length(at)!=length(q$data))stop("VI_SELECTION: grouped source rows no longer match rendered marks",call.=FALSE)
+  q$data<-lapply(seq_along(at),function(j)c(q$data[[j]],list(if(is.na(at[j]))NA_character_ else keys[at[j]])))
+  q$dimensions<-list("coordinate","value",".vi_selection_key")
+  q$viKeyDimension<-2L;q$selectedMode<-if(selection$mode=="none")FALSE else selection$mode
+  if(is.null(q$encode$tooltip))q$encode$tooltip<-list(1L)
+  option$series[[i]]<-q
+ }
+ option
 }

@@ -5,8 +5,14 @@
  function items(c){var out=[];c.getModel().getSeries().forEach(function(s){
    if(!s.get('selectedMode'))return;
    var d=s.getData(),dimension=s.get('viKeyDimension');
-   for(var i=0;i<d.count();i++){var raw=d.getRawDataItem(i),key=raw&&raw.viKey;if(!key&&dimension)key=d.getName(i);
-     if(key)out.push({key:String(key),parent:raw&&raw.viGroup,series:s.seriesIndex,index:i,name:d.getName(i),id:d.getId(i),selected:s.isSelected(i)});
+   for(var i=0;i<d.count();i++){var raw=d.getRawDataItem(i),key=raw&&raw.viKey;if(!key&&dimension!==undefined&&dimension!==null){
+     var at=d.getDimensionIndex(dimension),value=d.get(dimension,i);
+     if(typeof value==='string')key=value;
+     else if(Array.isArray(raw))key=raw[at];
+     else if(raw&&typeof raw==='object'&&Object.prototype.hasOwnProperty.call(raw,dimension))key=raw[dimension];
+     else if(raw&&Array.isArray(raw.value))key=raw.value[at];
+   }
+     if(typeof key==='string'&&key)out.push({key:String(key),parent:raw&&raw.viGroup,series:s.seriesIndex,index:i,name:d.getName(i),id:d.getId(i),selected:s.isSelected(i)});
    }
  });return out;}
  function state(c){var s=states.get(c);if(!s){s={roots:new Set(items(c).filter(function(i){return i.selected;}).map(function(i){return i.key;})),active:[]};states.set(c,s);}return s;}

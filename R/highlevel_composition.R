@@ -237,6 +237,11 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     if(s$stack){q$stack<-if(is.null(s$stack_name))"supplied-groups" else s$stack_name;q$stackStrategy<-"samesign"}
     q
   })
+  if(!length(series)){
+    # A registered empty state has no supplied groups or observations. One
+    # unnamed empty drawing series keeps native axes/lifecycle available.
+    empty<-vi_series_spec(native,encode=list(x=0L,y=1L));empty$data<-list();series<-list(empty)
+  }
   o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),vi_axis_spec("value",.vi_label_unit(d,s$y)),title=s$title,options=s$options)
   .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; the renderer adds no aggregation or zero fill")
 }

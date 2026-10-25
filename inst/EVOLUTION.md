@@ -21,3 +21,5 @@ The default `navigation="auto"` separates scenario choice from supplied-time cho
 The slider addresses supplied states, not elapsed-time distance. Actual irregular coordinates appear in the selector, status and readback `playback$navigation`. `interval` controls presentation cadence uniformly between supplied states. Use `navigation="frames"` for the original flat registry navigation. Both modes retain global one-based `index` and exact typed `key` in readback and public seek commands.
 
 Run `inst/examples/scenario-evolution.R` for an offline coordinated process/state-space display, including irregular times, multiple scenarios and an explicit empty state. It needs no Shiny server.
+
+Repeated supplied entities can use `vi_selection(...,scope="entity")`. The player preserves those identities across repeated observations, grouped marks, registered empty states and reordered returning groups. A bound supplied entity registry permits explicit selection of a temporarily absent known entity, recording a latent selection without inventing an observation. See `inst/examples/entity-evolution.R` and its Shiny companion.

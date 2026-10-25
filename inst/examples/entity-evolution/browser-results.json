@@ -1,0 +1,75 @@
+{
+  "scope": "Codex installed builder observations; no independent acceptance transfer",
+  "installed_expectations": {
+    "selection_entities": 21,
+    "completion_11": 41,
+    "evolution": 51,
+    "layer_convenience": 42
+  },
+  "browser": {
+    "ENTITIES_BROWSER": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "one-player-controls-three-native-views",
+          "pass": true
+        },
+        {
+          "name": "one-scene-entity-selects-all-repeated-and-grouped-marks",
+          "pass": true
+        },
+        {
+          "name": "display-names-remain-readable-not-internal-selection-keys",
+          "pass": true
+        },
+        {
+          "name": "identity-transport-keeps-binary64-nextafter-and-negative-zero",
+          "pass": true
+        },
+        {
+          "name": "absent-entity-becomes-latent-in-every-view",
+          "pass": true
+        },
+        {
+          "name": "explicit-empty-scene-grouped-and-scatter-states-share-lifecycle",
+          "pass": true
+        },
+        {
+          "name": "returning-entity-reselects-after-group-and-row-reordering",
+          "pass": true
+        },
+        {
+          "name": "saved-supplied-readback-remains-keyed-after-return",
+          "pass": true
+        }
+      ],
+      "errors": []
+    },
+    "ENTITIES_SHINY": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "R-selects-known-registry-entity-while-all-current-marks-absent",
+          "pass": true
+        },
+        {
+          "name": "R-requested-latent-entity-selects-returning-reordered-marks",
+          "pass": true
+        },
+        {
+          "name": "legacy-object-row-callbacks-keep-exact-values-with-new-key-reader",
+          "pass": true
+        },
+        {
+          "name": "actual-consumer-JavaScript-tooltip-uses-readable-supplied-row",
+          "pass": true
+        },
+        {
+          "name": "physical-toggle-callback-and-linked-deselection-survive-frame-restoration",
+          "pass": true
+        }
+      ],
+      "errors": []
+    }
+  }
+}
