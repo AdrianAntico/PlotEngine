@@ -1,0 +1,1455 @@
+{
+  "tested_source": "48e8c08b258a5876753a8af0ee6d22dd7953f8ce",
+  "owner_identity_link_source": "e87531a611293b9e7ecd2550adcca5ed841add80",
+  "installed_expectations": 15,
+  "live_checks": {
+    "supplied_initial_residuals": true,
+    "physical_selection_all_peers": true,
+    "reordered_qq_selected": true,
+    "reordered_influence_selected": true,
+    "same_four_instances": true,
+    "model_b_values": true,
+    "identity_survives_reorder": true,
+    "missing_influence_not_zero": true,
+    "current_metadata": true,
+    "supplied_absence_explicit": true,
+    "no_estimation_claim": true,
+    "exact_tooltip": true,
+    "no_index_based_peer_tooltips": true
+  },
+  "portable_checks": {
+    "four_retained_charts": true,
+    "physical_identity_link": true,
+    "no_native_positional_connection": true,
+    "exact_supplied_qq": true,
+    "current_supplied_metadata": true
+  },
+  "live_values": {
+    "checks": {
+      "supplied_initial_residuals": true,
+      "physical_selection_all_peers": true,
+      "reordered_qq_selected": true,
+      "reordered_influence_selected": true,
+      "same_four_instances": true,
+      "model_b_values": true,
+      "identity_survives_reorder": true,
+      "missing_influence_not_zero": true,
+      "current_metadata": true,
+      "supplied_absence_explicit": true,
+      "no_estimation_claim": true,
+      "exact_tooltip": true,
+      "no_index_based_peer_tooltips": true
+    },
+    "initial": {
+      "residuals": {
+        "id": "ec_1792953154315",
+        "values": [
+          [
+            10,
+            0.4
+          ],
+          [
+            12,
+            -0.8
+          ],
+          [
+            14,
+            1.2
+          ],
+          [
+            16,
+            -0.3
+          ],
+          [
+            18,
+            0.1
+          ],
+          [
+            20,
+            -1.5
+          ],
+          [
+            22,
+            0.7
+          ],
+          [
+            24,
+            0.2
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154315",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "residuals",
+            "supplied_observations": [
+              "obs-01",
+              "obs-02",
+              "obs-03",
+              "obs-04",
+              "obs-05",
+              "obs-06",
+              "obs-07",
+              "obs-08"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "qq": {
+        "id": "ec_1792953154314",
+        "values": [
+          [
+            -1.5,
+            -1.5
+          ],
+          [
+            -0.9,
+            -0.8
+          ],
+          [
+            -0.5,
+            -0.3
+          ],
+          [
+            -0.15,
+            0.1
+          ],
+          [
+            0.15,
+            0.2
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            0.9,
+            0.7
+          ],
+          [
+            1.5,
+            1.2
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154314",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "qq",
+            "supplied_observations": [
+              "obs-06",
+              "obs-02",
+              "obs-04",
+              "obs-05",
+              "obs-08",
+              "obs-01",
+              "obs-07",
+              "obs-03"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "scale": {
+        "id": "ec_1792953154313",
+        "values": [
+          [
+            10,
+            0.63
+          ],
+          [
+            12,
+            0.89
+          ],
+          [
+            14,
+            1.1
+          ],
+          [
+            16,
+            0.55
+          ],
+          [
+            18,
+            0.32
+          ],
+          [
+            20,
+            1.22
+          ],
+          [
+            22,
+            0.84
+          ],
+          [
+            24,
+            0.45
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154313",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "scale",
+            "supplied_observations": [
+              "obs-01",
+              "obs-02",
+              "obs-03",
+              "obs-04",
+              "obs-05",
+              "obs-06",
+              "obs-07",
+              "obs-08"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "influence": {
+        "id": "ec_1792953154312",
+        "values": [
+          [
+            0.05,
+            0.01
+          ],
+          [
+            0.22,
+            0.18
+          ],
+          [
+            0.3,
+            0.4
+          ],
+          [
+            0.08,
+            0.02
+          ],
+          [
+            0.12,
+            0.06
+          ],
+          [
+            0.16,
+            0.09
+          ],
+          [
+            0.06,
+            0.005
+          ],
+          [
+            0.1,
+            0.015
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154312",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "influence",
+            "supplied_observations": [
+              "obs-08",
+              "obs-03",
+              "obs-06",
+              "obs-01",
+              "obs-07",
+              "obs-02",
+              "obs-05",
+              "obs-04"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      }
+    },
+    "selected": {
+      "residuals": {
+        "id": "ec_1792953154315",
+        "values": [
+          [
+            10,
+            0.4
+          ],
+          [
+            12,
+            -0.8
+          ],
+          [
+            14,
+            1.2
+          ],
+          [
+            16,
+            -0.3
+          ],
+          [
+            18,
+            0.1
+          ],
+          [
+            20,
+            -1.5
+          ],
+          [
+            22,
+            0.7
+          ],
+          [
+            24,
+            0.2
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154315",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "residuals",
+            "supplied_observations": [
+              "obs-01",
+              "obs-02",
+              "obs-03",
+              "obs-04",
+              "obs-05",
+              "obs-06",
+              "obs-07",
+              "obs-08"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "qq": {
+        "id": "ec_1792953154314",
+        "values": [
+          [
+            -1.5,
+            -1.5
+          ],
+          [
+            -0.9,
+            -0.8
+          ],
+          [
+            -0.5,
+            -0.3
+          ],
+          [
+            -0.15,
+            0.1
+          ],
+          [
+            0.15,
+            0.2
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            0.9,
+            0.7
+          ],
+          [
+            1.5,
+            1.2
+          ]
+        ],
+        "selected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          true
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154314",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "qq",
+            "supplied_observations": [
+              "obs-06",
+              "obs-02",
+              "obs-04",
+              "obs-05",
+              "obs-08",
+              "obs-01",
+              "obs-07",
+              "obs-03"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "scale": {
+        "id": "ec_1792953154313",
+        "values": [
+          [
+            10,
+            0.63
+          ],
+          [
+            12,
+            0.89
+          ],
+          [
+            14,
+            1.1
+          ],
+          [
+            16,
+            0.55
+          ],
+          [
+            18,
+            0.32
+          ],
+          [
+            20,
+            1.22
+          ],
+          [
+            22,
+            0.84
+          ],
+          [
+            24,
+            0.45
+          ]
+        ],
+        "selected": [
+          null,
+          null,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154313",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "scale",
+            "supplied_observations": [
+              "obs-01",
+              "obs-02",
+              "obs-03",
+              "obs-04",
+              "obs-05",
+              "obs-06",
+              "obs-07",
+              "obs-08"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "influence": {
+        "id": "ec_1792953154312",
+        "values": [
+          [
+            0.05,
+            0.01
+          ],
+          [
+            0.22,
+            0.18
+          ],
+          [
+            0.3,
+            0.4
+          ],
+          [
+            0.08,
+            0.02
+          ],
+          [
+            0.12,
+            0.06
+          ],
+          [
+            0.16,
+            0.09
+          ],
+          [
+            0.06,
+            0.005
+          ],
+          [
+            0.1,
+            0.015
+          ]
+        ],
+        "selected": [
+          null,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792953154312",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "A",
+            "diagnostic": "influence",
+            "supplied_observations": [
+              "obs-08",
+              "obs-03",
+              "obs-06",
+              "obs-01",
+              "obs-07",
+              "obs-02",
+              "obs-05",
+              "obs-04"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      }
+    },
+    "changed": {
+      "residuals": {
+        "id": "ec_1792953154315",
+        "values": [
+          [
+            23,
+            0.1
+          ],
+          [
+            19,
+            -0.9
+          ],
+          [
+            15,
+            -0.2
+          ],
+          [
+            11,
+            -0.4
+          ],
+          [
+            21,
+            0.3
+          ],
+          [
+            17,
+            0.05
+          ],
+          [
+            13,
+            0.7
+          ],
+          [
+            9,
+            0.2
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "residuals-vi-proxy-a100a1b2db1",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "render_finished",
+          "chart_id": "ec_1792953154315",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "B",
+            "diagnostic": "residuals",
+            "supplied_observations": [
+              "obs-08",
+              "obs-06",
+              "obs-04",
+              "obs-02",
+              "obs-07",
+              "obs-05",
+              "obs-03",
+              "obs-01"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-a10018d720d2",
+            "status": "applied",
+            "applied": [
+              "residuals",
+              "qq",
+              "scale",
+              "influence"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "qq": {
+        "id": "ec_1792953154314",
+        "values": [
+          [
+            -1.5,
+            -0.9
+          ],
+          [
+            -0.9,
+            -0.4
+          ],
+          [
+            -0.5,
+            -0.2
+          ],
+          [
+            -0.15,
+            0.05
+          ],
+          [
+            0.15,
+            0.1
+          ],
+          [
+            0.5,
+            0.2
+          ],
+          [
+            0.9,
+            0.3
+          ],
+          [
+            1.5,
+            0.7
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "qq-vi-proxy-a100492f7122",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "render_finished",
+          "chart_id": "ec_1792953154314",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "B",
+            "diagnostic": "qq",
+            "supplied_observations": [
+              "obs-06",
+              "obs-02",
+              "obs-04",
+              "obs-05",
+              "obs-08",
+              "obs-01",
+              "obs-07",
+              "obs-03"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-a10018d720d2",
+            "status": "applied",
+            "applied": [
+              "residuals",
+              "qq",
+              "scale",
+              "influence"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "scale": {
+        "id": "ec_1792953154313",
+        "values": [
+          [
+            13,
+            0.84
+          ],
+          [
+            9,
+            0.45
+          ],
+          [
+            21,
+            0.55
+          ],
+          [
+            17,
+            0.22
+          ],
+          [
+            11,
+            0.63
+          ],
+          [
+            23,
+            0.32
+          ],
+          [
+            15,
+            0.45
+          ],
+          [
+            19,
+            0.95
+          ]
+        ],
+        "selected": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "scale-vi-proxy-a100227799c",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "render_finished",
+          "chart_id": "ec_1792953154313",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "B",
+            "diagnostic": "scale",
+            "supplied_observations": [
+              "obs-03",
+              "obs-01",
+              "obs-07",
+              "obs-05",
+              "obs-02",
+              "obs-08",
+              "obs-04",
+              "obs-06"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-a10018d720d2",
+            "status": "applied",
+            "applied": [
+              "residuals",
+              "qq",
+              "scale",
+              "influence"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      },
+      "influence": {
+        "id": "ec_1792953154312",
+        "values": [
+          [
+            0.04,
+            0.003
+          ],
+          [
+            0.24,
+            0.15
+          ],
+          [
+            0.07,
+            0.009
+          ],
+          [
+            0.1,
+            0.02
+          ],
+          [
+            0.13,
+            0.04
+          ],
+          [
+            0.05,
+            0.001
+          ],
+          [
+            0.08,
+            0.008
+          ]
+        ],
+        "selected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "influence-vi-proxy-a1003eabc38",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "render_finished",
+          "chart_id": "ec_1792953154312",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "illustrative upstream model diagnostics"
+            },
+            "model": "B",
+            "diagnostic": "influence",
+            "supplied_observations": [
+              "obs-08",
+              "obs-06",
+              "obs-01",
+              "obs-07",
+              "obs-02",
+              "obs-05",
+              "obs-04"
+            ],
+            "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [
+              "node:19:character:character7:Vobs-03"
+            ],
+            "active": [],
+            "latent": [
+              "node:19:character:character7:Vobs-03"
+            ]
+          },
+          "batch": {
+            "id": "vi-batch-a10018d720d2",
+            "status": "applied",
+            "applied": [
+              "residuals",
+              "qq",
+              "scale",
+              "influence"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      }
+    },
+    "tooltip": "Explore supplied model diagnostics\n\nSelect a supplied observation to inspect its marks across four differently ordered diagnostic views. Switching models retains identity. Model B has no supplied influence result for obs-03; absence is not zero influence. All coordinates come from upstream results; VI fits no model or diagnostic.\n\nSupplied model\nModel A\nModel B\nShow supplied diagnostics\n1.50\ny\nobservation\nobs-03\nx\n1.5\ny\n0.7"
+  },
+  "portable_values": {
+    "checks": {
+      "four_retained_charts": true,
+      "physical_identity_link": true,
+      "no_native_positional_connection": true,
+      "exact_supplied_qq": true,
+      "current_supplied_metadata": true
+    },
+    "panels": [
+      {
+        "nativeGroup": "",
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream model diagnostics"
+          },
+          "model": "A",
+          "diagnostic": "residuals",
+          "supplied_observations": [
+            "obs-01",
+            "obs-02",
+            "obs-03",
+            "obs-04",
+            "obs-05",
+            "obs-06",
+            "obs-07",
+            "obs-08"
+          ],
+          "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+        },
+        "selected": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "values": [
+          [
+            10,
+            0.4
+          ],
+          [
+            12,
+            -0.8
+          ],
+          [
+            14,
+            1.2
+          ],
+          [
+            16,
+            -0.3
+          ],
+          [
+            18,
+            0.1
+          ],
+          [
+            20,
+            -1.5
+          ],
+          [
+            22,
+            0.7
+          ],
+          [
+            24,
+            0.2
+          ]
+        ]
+      },
+      {
+        "nativeGroup": "",
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream model diagnostics"
+          },
+          "model": "A",
+          "diagnostic": "qq",
+          "supplied_observations": [
+            "obs-06",
+            "obs-02",
+            "obs-04",
+            "obs-05",
+            "obs-08",
+            "obs-01",
+            "obs-07",
+            "obs-03"
+          ],
+          "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+        },
+        "selected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          true
+        ],
+        "values": [
+          [
+            -1.5,
+            -1.5
+          ],
+          [
+            -0.9,
+            -0.8
+          ],
+          [
+            -0.5,
+            -0.3
+          ],
+          [
+            -0.15,
+            0.1
+          ],
+          [
+            0.15,
+            0.2
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            0.9,
+            0.7
+          ],
+          [
+            1.5,
+            1.2
+          ]
+        ]
+      },
+      {
+        "nativeGroup": "",
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream model diagnostics"
+          },
+          "model": "A",
+          "diagnostic": "scale",
+          "supplied_observations": [
+            "obs-01",
+            "obs-02",
+            "obs-03",
+            "obs-04",
+            "obs-05",
+            "obs-06",
+            "obs-07",
+            "obs-08"
+          ],
+          "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+        },
+        "selected": [
+          null,
+          null,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "values": [
+          [
+            10,
+            0.63
+          ],
+          [
+            12,
+            0.89
+          ],
+          [
+            14,
+            1.1
+          ],
+          [
+            16,
+            0.55
+          ],
+          [
+            18,
+            0.32
+          ],
+          [
+            20,
+            1.22
+          ],
+          [
+            22,
+            0.84
+          ],
+          [
+            24,
+            0.45
+          ]
+        ]
+      },
+      {
+        "nativeGroup": "",
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream model diagnostics"
+          },
+          "model": "A",
+          "diagnostic": "influence",
+          "supplied_observations": [
+            "obs-08",
+            "obs-03",
+            "obs-06",
+            "obs-01",
+            "obs-07",
+            "obs-02",
+            "obs-05",
+            "obs-04"
+          ],
+          "limitations": "Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."
+        },
+        "selected": [
+          null,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "values": [
+          [
+            0.05,
+            0.01
+          ],
+          [
+            0.22,
+            0.18
+          ],
+          [
+            0.3,
+            0.4
+          ],
+          [
+            0.08,
+            0.02
+          ],
+          [
+            0.12,
+            0.06
+          ],
+          [
+            0.16,
+            0.09
+          ],
+          [
+            0.06,
+            0.005
+          ],
+          [
+            0.1,
+            0.015
+          ]
+        ]
+      }
+    ]
+  },
+  "original_outcomes": [
+    "Initial example vi_render(retained) produced zero native series; switched to existing vi_widget and added compilation check",
+    "connectTRUE linked identity selection but also positional tooltips across unrelated rows",
+    "connectFALSE initially removed shared group and physical peer selection timed out; Codex owner seam now preserves declared identity group independently",
+    "All original logs/screenshots retained locally; no original failure counted as pass"
+  ],
+  "limits": [
+    "No diagnostic computation, model ranking or classification",
+    "Native generated ARIA still exposes technical identity keys; full human accessibility not qualified",
+    "Tooltips deliberately local; supplied-identity selection is coordinated"
+  ]
+}

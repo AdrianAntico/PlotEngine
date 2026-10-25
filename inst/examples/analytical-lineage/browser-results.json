@@ -1,0 +1,40 @@
+{
+  "tested_source": "48e8c08b258a5876753a8af0ee6d22dd7953f8ce",
+  "owner_identity_link_source": "e87531a611293b9e7ecd2550adcca5ed841add80",
+  "installed_expectations": 16,
+  "live_checks": {
+    "initial_ten_nodes": true,
+    "initial_ten_relationships": true,
+    "nested_groups": true,
+    "readable_stage_labels": true,
+    "selection_all_views": true,
+    "candidate_membership": true,
+    "supplied_reversed_order": true,
+    "supplied_resource_values": true,
+    "same_instances": true,
+    "selection_identity_survives": true,
+    "empty_no_phantom_data": true,
+    "empty_metadata": true,
+    "empty_selection_latent": true,
+    "selection_restored": true,
+    "observed_simulated_distinct": true,
+    "irregular_exact_navigation": true
+  },
+  "portable_checks": {
+    "three_saved_players": true,
+    "original_supplied_nodes": true,
+    "same_saved_instances": true,
+    "scenario_metadata": true,
+    "registered_empty": true
+  },
+  "history": [
+    "Initial browser inspection assumed empty edge series remained present; corrected inspection counts absence as zero without changing expected behavior.",
+    "Initial reload inspection raced widget mount; corrected readiness wait. Original logs retained locally.",
+    "Initial supplied node dimensions were too small; explicit supplied width/height added before final source execution."
+  ],
+  "limits": [
+    "Illustrative supplied workflow over existing process/player/chart primitives; no inferred dependencies, estimates or resource measurements.",
+    "Dense nested-group captions and long category labels can crowd at compact sizes; not general layout or accessibility qualification.",
+    "Exact source execution; later main merges do not inherit execution credit."
+  ]
+}
