@@ -4,7 +4,7 @@
 \title{Index supplied analytical frames without estimating transitions}
 \usage{
 vi_prepare_frames(data, frame, keys, metadata = list(), scenario = character(),
-                  state_kind = NULL, entities = NULL)
+                  state_kind = NULL, entities = NULL, frame_registry = NULL)
 vi_frame_data(x, index)
 }
 \arguments{
@@ -24,13 +24,20 @@ Append new identities to a shared registry to preserve existing indexes.}
 \item{metadata}{Common metadata using the prepared-data reference convention.
 The name \code{frame} is reserved. Metadata must apply unchanged to each subset;
 row-aligned geometry or secondary-table mappings are not partitioned.}
+\item{frame_registry}{Optional data.frame or data.table of frame/scenario key
+tuples, in the desired frame order. Only those columns are retained, with storage
+and classes matching data. Unique registered frames may have no observations;
+all supplied rows must map to a registered frame. NULL uses observed tuples in
+first-occurrence order, as before. No time points or states are inferred.}
 \item{x}{A \code{vi_supplied_frames} object.}
-\item{index}{One-based position in first-occurrence frame order.}
+\item{index}{One-based position in supplied registry order, or first-occurrence
+frame order when no frame registry is supplied.}
 }
 \description{Owns one supplied table and indexes typed frame/entity tuples.
 Materializes a single frame on request. No aggregation, interpolation, estimation,
 state prediction or playback is performed. Supplied analytical validity belongs upstream.}
-\details{Frame and entity keys retain their types and first-occurrence order.
+\details{Frame and entity keys retain their types and supplied registry order
+when present, otherwise first-occurrence order.
 Rows within each frame retain input order. Missing key values are literal tuple
 members. A duplicate frame/entity tuple is refused because its identity mapping is
 ambiguous. Absent entities are not filled with zeros or carried forward.
@@ -43,6 +50,10 @@ Only primary tabular states and common metadata are supported. This helper does
 not partition graph links, box outlier mappings or arbitrary row-aligned metadata.
 Irregular time coordinates retain their supplied types, precision and order;
 there is no regularization, chronological sorting or missing-time insertion.
+An explicitly registered empty frame returns a zero-row table with the original
+column types and common metadata, its supplied frame key, and empty entity/row
+indexes. It is distinct from an unregistered time point. Relationship frames can
+use the same registry to represent empty topology without fabricated nodes or links.
 Scenario tuples identify independent supplied branches, not a generated branch
 tree. State-kind labels may differ between entities in a frame. Purely visual
 interpolation is never created by these helpers or relabeled as observation.}
@@ -70,4 +81,7 @@ registry <- data.frame(id = c("a", "b", "not-yet-present"))
 frames <- vi_prepare_frames(branched, "time", "id", scenario = "branch",
   state_kind = "origin", entities = registry)
 vi_frame_data(frames, 3)$metadata$frame
+schedule <- data.frame(time = c(2, 1.5, 1))
+frames <- vi_prepare_frames(states, "time", "id", frame_registry = schedule)
+vi_frame_data(frames, 2)$data # explicitly supplied empty state
 }

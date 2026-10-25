@@ -1,6 +1,6 @@
 # Supplied states only: one owned table, indexes, and lazy frame materialization.
 vi_prepare_frames <- function(data,frame,keys,metadata=list(),scenario=character(),
-                              state_kind=NULL,entities=NULL) {
+                              state_kind=NULL,entities=NULL,frame_registry=NULL) {
   .vi_table_check(data)
   .vi_columns(data,frame);.vi_columns(data,keys);.vi_columns(data,scenario,empty=TRUE)
   if(length(frame)!=1L||length(intersect(c(frame,keys),scenario))||frame%in%keys)
@@ -22,7 +22,18 @@ vi_prepare_frames <- function(data,frame,keys,metadata=list(),scenario=character
   frame_columns <- c(scenario,frame)
   if(anyDuplicated(d,by=c(frame_columns,keys)))
     .vi_data_stop("DUPLICATE_FRAME_ENTITY","keys","an entity tuple must identify at most one row within each frame")
-  frame_keys <- unique(d[,frame_columns,with=FALSE])
+  if(is.null(frame_registry)) frame_keys <- unique(d[,frame_columns,with=FALSE]) else {
+    .vi_table_check(frame_registry);.vi_columns(frame_registry,frame_columns)
+    # Retain only supplied keys, including explicitly empty states. No filling,
+    # regularization or copy of unrelated registry payload is needed.
+    frame_keys <- if(data.table::is.data.table(frame_registry))frame_registry[,frame_columns,with=FALSE] else
+      data.table::as.data.table(frame_registry[frame_columns])
+    for(k in frame_columns) if(!identical(typeof(frame_keys[[k]]),typeof(d[[k]]))||
+                              !identical(class(frame_keys[[k]]),class(d[[k]])))
+      .vi_data_stop("FRAME_KEY_TYPE",k,"registry and supplied frame keys must have matching storage and classes")
+    if(anyDuplicated(frame_keys,by=frame_columns))
+      .vi_data_stop("DUPLICATE_FRAME_KEY","frame_registry","registry frame tuples must be unique")
+  }
   if(is.null(entities)) entity_keys <- unique(d[,keys,with=FALSE]) else {
     .vi_table_check(entities);.vi_columns(entities,keys)
     # Project only identity columns; unrelated registry payload is never copied.
@@ -35,6 +46,8 @@ vi_prepare_frames <- function(data,frame,keys,metadata=list(),scenario=character
       .vi_data_stop("DUPLICATE_ENTITY_KEY","entities","registry tuples must be unique")
   }
   frame_index <- frame_keys[d,on=frame_columns,which=TRUE]
+  if(anyNA(frame_index))
+    .vi_data_stop("UNKNOWN_FRAME_KEY","frame_registry","every supplied row must have a registry frame")
   entity_index <- as.integer(entity_keys[d,on=keys,which=TRUE]-1L)
   if(anyNA(entity_index))
     .vi_data_stop("UNKNOWN_ENTITY_KEY","entities","every supplied entity must have a registry identity")
