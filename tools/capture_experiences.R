@@ -48,6 +48,16 @@ local({
   math <- load_example("mathematical-structure.R")
   note("source frontier")
   frontier <- load_example("decision-frontier.R")
+  note("source ranking")
+  ranking <- load_example("ranking-stability.R")
+  note("source measurement")
+  measurement <- load_example("measurement-architecture.R")
+  note("source structural")
+  structural <- load_example("structural-decomposition.R")
+  note("source survey")
+  survey <- load_example("survey-population.R")
+  note("source financial")
+  financial <- load_example("financial-claim.R")
   note("source motion")
   motion <- load_example("mathematical-evolution.R")
 
@@ -58,6 +68,11 @@ local({
     forecast = save_page(forecast$forecast_board, "forecast"),
     math = save_page(math$math_board, "math"),
     frontier = save_page(frontier$frontier_board, "frontier"),
+    ranking = save_page(ranking$ranking_board, "ranking"),
+    measurement = save_page(measurement$measurement_board, "measurement"),
+    structural = save_page(structural$structural_board, "structural"),
+    survey = save_page(survey$survey_board, "survey"),
+    financial = save_page(financial$financial_board, "financial"),
     motion = save_page(motion$motion_board, "motion")
   )
 
@@ -104,7 +119,7 @@ local({
     path
   }
   state_expr <- function(id) {
-    sprintf("(function(){ var el = document.getElementById('%s'); var chart = HTMLWidgets.getInstance(el).getChart(); var option = chart.getOption(); var blob = ''; try { blob = JSON.stringify(option.graphic || null); } catch (e) { blob = ''; } var series = option.series || []; var surfaceArray = null; var lineVisual = null; var lineSupplied = null; var linePaint = null; for (var i = 0; i < series.length; i++) { var row = series[i].data && series[i].data[0]; if (!row) continue; var visual = Array.isArray(row) ? [row[0], row[1], row[2]] : (row.value ? [row.value[0], row.value[1], row.value[2]] : null); if (series[i].type === 'surface' && surfaceArray === null) surfaceArray = Array.isArray(row); if ((series[i].type === 'line3D' || series[i].type === 'scatter3D') && lineVisual === null) { lineVisual = visual; lineSupplied = row.supplied || null; linePaint = row.viPaint || null; } } var status = el.previousElementSibling ? el.previousElementSibling.querySelector('[role=status]') : null; return {phase: el.__viMotionPhase || null, t: (typeof el.__viMotionT === 'number' ? el.__viMotionT : null), caption: blob.indexOf('Visual paint') >= 0, surfaceArray: surfaceArray, lineVisual: lineVisual, lineSupplied: lineSupplied, linePaint: linePaint, label: status ? status.textContent : null, errors: (window.__viErrors || []).slice(0, 6)}; })()", id)
+    sprintf("(function(){ var el = document.getElementById('%s'); var chart = HTMLWidgets.getInstance(el).getChart(); var option = chart.getOption(); var blob = ''; try { blob = JSON.stringify(option.graphic || null); } catch (e) { blob = ''; } var series = option.series || []; var surfaceArray = null; var lineVisual = null; var lineSupplied = null; var linePaint = null; for (var i = 0; i < series.length; i++) { var row = series[i].data && series[i].data[0]; if (!row) continue; var visual = Array.isArray(row) ? [row[0], row[1], row[2]] : (row.value ? [row.value[0], row.value[1], row.value[2]] : null); if (series[i].type === 'surface' && surfaceArray === null) surfaceArray = Array.isArray(row); if ((series[i].type === 'line3D' || series[i].type === 'scatter3D') && lineVisual === null) { lineVisual = visual; lineSupplied = row.supplied || null; linePaint = row.viPaint || null; } } var status = el.previousElementSibling ? el.previousElementSibling.querySelector('[role=status]') : null; var rows = el.__viSuppliedRows; return {phase: el.__viMotionPhase || null, t: (typeof el.__viMotionT === 'number' ? el.__viMotionT : null), caption: blob.indexOf('Visual paint') >= 0, surfaceArray: surfaceArray, lineVisual: lineVisual, lineSupplied: lineSupplied, linePaint: linePaint, suppliedRows: (rows && rows.length) ? rows.length : 0, label: status ? status.textContent : null, errors: (window.__viErrors || []).slice(0, 6)}; })()", id)
   }
   click_next <- function(id) {
     pull(sprintf("document.getElementById('%s').previousElementSibling.querySelectorAll('button')[2].click(); 'clicked'", id))
@@ -182,6 +197,32 @@ local({
   report$frontier_ready <- open_page(pages$frontier, 1400)
   shot("vi-decision-frontier.png")
 
+  note("open ranking")
+  report$ranking_ready <- open_page(pages$ranking, 1700)
+  report$ranking_elapsed <- ranking$ranking_elapsed
+  shot("vi-ranking-stability.png")
+
+  note("open measurement")
+  report$measurement_ready <- open_page(pages$measurement, 1400)
+  report$measurement_elapsed <- measurement$measurement_elapsed
+  shot("vi-measurement-architecture.png")
+
+  note("open structural")
+  report$structural_ready <- open_page(pages$structural, 1400)
+  report$structural_elapsed <- structural$structural_elapsed
+  shot("vi-structural-decomposition.png")
+
+  note("open survey")
+  report$survey_ready <- open_page(pages$survey, 1400)
+  report$survey_elapsed <- survey$survey_elapsed
+  shot("vi-survey-population.png")
+
+  note("open financial")
+  report$financial_ready <- open_page(pages$financial, 1800)
+  report$financial_elapsed <- financial$financial_elapsed
+  report$financial_heap <- pull("(performance && performance.memory) ? performance.memory.usedJSHeapSize : null")
+  shot("vi-financial-claim.png")
+
   note("open motion")
   report$motion_ready <- open_page(pages$motion, 1900)
   Sys.sleep(1)
@@ -203,7 +244,10 @@ local({
     "vi-network-diffusion.png", "vi-network-diffusion-step.png",
     "vi-probability-geometry.png", "vi-probability-motion-mid.png",
     "vi-regime-forecast.png", "vi-regime-forecast-quiet.png",
-    "vi-mathematical-structure.png", "vi-decision-frontier.png"
+    "vi-mathematical-structure.png", "vi-decision-frontier.png",
+    "vi-ranking-stability.png", "vi-measurement-architecture.png",
+    "vi-structural-decomposition.png", "vi-survey-population.png",
+    "vi-financial-claim.png"
   )
   report$figures <- file.info(file.path(fig, names))$size
   names(report$figures) <- names
@@ -217,7 +261,12 @@ local({
     supplied <- as.numeric(unlist(supplied))
     length(visual) == 3L && length(supplied) == 3L && any(abs(visual - supplied) > 1e-8)
   }
-  if (any(vapply(report[c("inquiry_ready", "network_ready", "probability_ready", "forecast_ready", "math_ready", "frontier_ready", "motion_ready")], function(x) !is.numeric(x) || x < 1, logical(1)))) {
+  ready_names <- c(
+    "inquiry_ready", "network_ready", "probability_ready", "forecast_ready",
+    "math_ready", "frontier_ready", "ranking_ready", "measurement_ready",
+    "structural_ready", "survey_ready", "financial_ready", "motion_ready"
+  )
+  if (any(vapply(report[ready_names], function(x) !is.numeric(x) || x < 1, logical(1)))) {
     fail <- c(fail, "widgets")
   }
   if (any(!is.finite(report$figures)) || any(report$figures < 20000)) fail <- c(fail, "screenshot size")
@@ -226,6 +275,8 @@ local({
   if (!isTRUE(report$probability_mid$caption)) fail <- c(fail, "probability caption")
   if (!moved(report$probability_mid$lineVisual, report$probability_mid$lineSupplied)) fail <- c(fail, "probability supplied")
   if (!identical(report$probability_mid$linePaint, "visual")) fail <- c(fail, "probability paint")
+  if (!is.numeric(report$probability_mid$suppliedRows) || report$probability_mid$suppliedRows < 1) fail <- c(fail, "probability supplied rows")
+  if (!is.numeric(report$probability_landed$suppliedRows) || report$probability_landed$suppliedRows != 0) fail <- c(fail, "probability landed rows")
   if (!identical(report$probability_landed$phase, "supplied")) fail <- c(fail, "probability landed phase")
   if (isTRUE(report$probability_landed$caption)) fail <- c(fail, "probability landed caption")
   landed_visual <- as.numeric(unlist(report$probability_landed$lineVisual))
@@ -234,6 +285,7 @@ local({
   if (!identical(report$probability_reduced$phase, "supplied")) fail <- c(fail, "probability reduced")
   if (isTRUE(report$probability_reduced$caption)) fail <- c(fail, "probability reduced caption")
   if (!identical(report$motion_mid$phase, "visual") || !isTRUE(report$motion_mid$caption)) fail <- c(fail, "motion caption")
+  if (!is.numeric(report$motion_mid$suppliedRows) || report$motion_mid$suppliedRows < 1) fail <- c(fail, "motion supplied rows")
   if (!is.numeric(report$motion_mid_pixels) || report$motion_mid_pixels < 1) fail <- c(fail, "motion webgl")
   if (!identical(report$motion_landed$phase, "supplied") || isTRUE(report$motion_landed$caption)) fail <- c(fail, "motion landed")
   if (!isTRUE(report$motion_mid$surfaceArray)) fail <- c(fail, "surface array")

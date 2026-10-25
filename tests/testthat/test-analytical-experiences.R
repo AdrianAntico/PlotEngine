@@ -17,6 +17,9 @@ testthat::test_that("scoping gold graphs become a scene board", {
   testthat::expect_true(env$scope_outcome_dt[inquiry == "simpler" & outcome == "o_v1", feasible] == 1L)
   testthat::expect_true(env$scope_outcome_dt[inquiry == "missing" & outcome == "o_site", feasible] == 0L)
   testthat::expect_true(nrow(env$scope_scenes$simpler$edges) >= 1L)
+  testthat::expect_true(all(env$scope_scenes$simpler$edges$label %in% c("needs", "realizes", "repairs")))
+  testthat::expect_true(any(env$scope_scenes$simpler$edges$relation == "NECESSARY_FOR"))
+  testthat::expect_false(grepl("dominated", env$scope_scenes$simpler$title, fixed = TRUE))
   testthat::expect_s3_class(env$scope_board, "vi_board")
 })
 
@@ -55,6 +58,8 @@ testthat::test_that("markov fits keep an identified regime distinct from a refus
   testthat::expect_true(isTRUE(env$forecast_fit$quiet$single_regime))
   testthat::expect_null(env$forecast_fit$quiet$transition)
   testthat::expect_true(all(env$forecast_sigma$sigma > 0))
+  testthat::expect_true(all(env$forecast_sigma_limits$ymin < env$forecast_sigma_limits$sigma_min))
+  testthat::expect_true(all(env$forecast_sigma_limits$pad_is_visual))
   testthat::expect_s3_class(env$forecast_board, "vi_board")
 })
 
@@ -79,4 +84,98 @@ testthat::test_that("ode and eigen outputs are the plotted mathematical states",
   testthat::expect_true(env$math_eigen$residual$max < 1e-8)
   testthat::expect_true(all(is.finite(env$math_steps$derivative)))
   testthat::expect_s3_class(env$math_board, "vi_board")
+})
+
+testthat::test_that("a glide can name the supplied rows while the paint is visual", {
+  widget <- paste(readLines(
+    file.path("..", "..", "inst", "htmlwidgets", "visualizationintelligence.js"),
+    warn = FALSE
+  ), collapse = "\n")
+  testthat::expect_match(widget, "__viSuppliedRows", fixed = TRUE)
+  testthat::expect_match(widget, "phase === \"visual\" && plan", fixed = TRUE)
+})
+
+testthat::test_that("ranking probabilities stay attached to the returned items", {
+  testthat::skip_if_not(requireNamespace("RankingIntelligence", quietly = TRUE))
+  env <- source_example("ranking-stability.R")
+  testthat::expect_identical(env$ranking_point$order[[1]], "noisy_star")
+  testthat::expect_false(isTRUE(env$ranking_revision$payload$is_decision_authorization))
+  testthat::expect_false(isTRUE(env$ranking_copula$independence))
+  testthat::expect_true(isTRUE(env$ranking_best$independence))
+  testthat::expect_equal(
+    env$ranking_interval$lower,
+    as.numeric(env$ranking_copula$interval$q025)
+  )
+  testthat::expect_equal(
+    sum(env$ranking_best$probabilities),
+    1,
+    tolerance = 1e-8
+  )
+  testthat::expect_s3_class(env$ranking_compiled, "vi_visualization")
+  testthat::expect_s3_class(env$ranking_board, "vi_board")
+  testthat::expect_true(is.finite(env$ranking_elapsed))
+})
+
+testthat::test_that("measurement charts use the returned artifacts", {
+  testthat::skip_if_not(requireNamespace("MeasurementIntelligence", quietly = TRUE))
+  env <- source_example("measurement-architecture.R")
+  testthat::expect_equal(
+    env$measurement_reliability[label == "alpha", value],
+    env$measurement_alpha$payload$alpha
+  )
+  testthat::expect_equal(sum(env$measurement_shares$variance_share), 1, tolerance = 1e-8)
+  testthat::expect_true(env$measurement_omitted > 0L)
+  testthat::expect_true(all(env$measurement_rasch_ability[finite == TRUE, is.finite(ability)]))
+  testthat::expect_identical(env$measurement_qualification$payload$relation, "QUALIFIES")
+  testthat::expect_identical(env$measurement_qualification$confidence, "not_established")
+  testthat::expect_s3_class(env$measurement_compiled, "vi_visualization")
+  testthat::expect_s3_class(env$measurement_board, "vi_board")
+})
+
+testthat::test_that("structural loadings are the fit and a weak block is refused", {
+  testthat::skip_if_not(requireNamespace("StructuralIntelligence", quietly = TRUE))
+  env <- source_example("structural-decomposition.R")
+  testthat::expect_true(isTRUE(env$structural_strong$ok))
+  testthat::expect_true(isTRUE(env$structural_strong$claimed_signal))
+  testthat::expect_false(isTRUE(env$structural_strong$pca_path))
+  testthat::expect_equal(
+    env$structural_loadings[scenario == "strong" & indicator == "x1", loading],
+    env$structural_strong$loadings_x[[1]]
+  )
+  testthat::expect_true(env$structural_strong$beta_hat != env$structural_mild$beta_hat)
+  testthat::expect_identical(env$structural_weak$code, "WEAKLY_IDENTIFIED")
+  testthat::expect_s3_class(env$structural_compiled, "vi_visualization")
+  testthat::expect_s3_class(env$structural_board, "vi_board")
+})
+
+testthat::test_that("survey totals and standard errors are the returned estimates", {
+  testthat::skip_if_not(requireNamespace("SurveyIntelligence", quietly = TRUE))
+  env <- source_example("survey-population.R")
+  matched <- env$survey_results[design == "weights sum to N" & method == "horvitz_thompson"]
+  heavy_ht <- env$survey_results[design == "weights above N" & method == "horvitz_thompson"]
+  heavy_hj <- env$survey_results[design == "weights above N" & method == "hajek"]
+  plain <- env$survey_results[design == "weights sum to N" & method == "horvitz_thompson_no_psu"]
+  testthat::expect_equal(matched$total, env$survey_matched$horvitz_thompson$pop_total_hat)
+  testthat::expect_true(heavy_ht$total != heavy_hj$total)
+  testthat::expect_true(matched$se != plain$se)
+  testthat::expect_identical(env$survey_heavy$greg$method_note, "stratum_hajek")
+  testthat::expect_s3_class(env$survey_compiled, "vi_visualization")
+  testthat::expect_s3_class(env$survey_board, "vi_board")
+})
+
+testthat::test_that("financial charts preserve closed form, paths, and risk measures", {
+  testthat::skip_if_not(requireNamespace("FinancialIntelligence", quietly = TRUE))
+  env <- source_example("financial-claim.R")
+  cell <- env$financial_grid[spot == "100" & volatility == "0.20", value]
+  testthat::expect_equal(cell, env$financial_bs$value)
+  testthat::expect_equal(nrow(env$financial_paths), 80L)
+  testthat::expect_true(all(is.finite(env$financial_paths$discounted_payoff)))
+  testthat::expect_true(all(env$financial_measures$measure %in% c(
+    "VOLATILITY", "DOWNSIDE_PROB", "VAR", "ES", "HITTING"
+  )))
+  testthat::expect_identical(env$financial_risk$pnl_definition, "MARK_TO_MODEL_VS_MEAN")
+  testthat::expect_true(isTRUE(env$financial_risk$uncertainty_axes$PROCESS))
+  testthat::expect_s3_class(env$financial_compiled, "vi_visualization")
+  testthat::expect_s3_class(env$financial_board, "vi_board")
+  testthat::expect_true(is.finite(env$financial_elapsed))
 })

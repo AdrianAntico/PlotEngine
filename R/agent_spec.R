@@ -8,7 +8,7 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
 }
 .vi_spec_constructor <- function(family) {
  # Only exported chart constructors are callable. Arbitrary R calls/eval are absent.
- ordinary<-c("Bars","Lines","Areas","Points","Forest","Ternary","Surface3D")
+ ordinary<-c("Bars","Lines","Areas","Points","Forest","Ternary","Surface3D","Heatmap","Candles","Funnel","Gauge","Diagnostics","Boxes","Scene","Transitions","Evolution","Pie","Histogram")
  allowed<-c(ordinary,"vi_bar","vi_line","vi_area","vi_scatter","vi_create","vi_chart_layers",
  "vi_forest","vi_ternary","vi_surface_3d","vi_points_3d","vi_path_3d","vi_vectors_3d",
  "vi_vector_field","vi_contour_geometry","vi_surface_views","vi_interval_fan","vi_event_time_views",
@@ -110,7 +110,7 @@ vi_spec_validate <- function(spec,data=NULL) {
   fun<-.vi_spec_constructor(spec$family);fields<-names(formals(fun))
   mapping<-lapply(spec$mapping,function(x)if(is.list(x))unlist(x,use.names=FALSE) else x)
   arguments<-.vi_spec_refs(spec$args,data)
-  vector_arguments<-c("intervals","palette","colors","variables","at_x","at_y","xlim","ylim","zlim","labels","domain","dimensions","size_range","color_limits","size_limits","color_scale","y_axis")
+  vector_arguments<-c("intervals","palette","colors","variables","at_x","at_y","xlim","ylim","zlim","labels","domain","dimensions","size_range","color_limits","size_limits","color_scale","y_axis","keys","scenario")
   for(n in intersect(names(arguments),vector_arguments)) {
    v<-arguments[[n]]
    if(is.list(v)&&is.null(names(v))&&length(v)&&all(vapply(v,function(z)is.atomic(z)&&length(z)==1L,logical(1))))

@@ -225,3 +225,22 @@ export(vi_spec_update)
 
 export(vi_discover)
 S3method(print,vi_discovery)
+
+export(Heatmap)
+export(Candles)
+export(Funnel)
+export(Gauge)
+export(Diagnostics)
+export(Boxes)
+export(Scene)
+export(Transitions)
+export(Evolution)
+export(vi_design_modify)
+export(vi_design_update)
+export(vi_design_combine)
+S3method(print,vi_display_chart)
+
+export(Display)
+
+export(Pie)
+export(Histogram)

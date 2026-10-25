@@ -1037,6 +1037,7 @@ HTMLWidgets.widget({
           motionFrom = null;
           el.__viMotionPhase = "supplied";
           el.__viMotionT = 1;
+          el.__viSuppliedRows = null;
           chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls));
           unbind();
           var bound = bindHandlers(controls);
@@ -1060,6 +1061,13 @@ HTMLWidgets.widget({
             motionFrom = option;
             el.__viMotionPhase = phase;
             el.__viMotionT = at;
+            if (phase === "visual" && plan) {
+              el.__viSuppliedRows = plan.map(function(item) {
+                return item.toRows.map(function(row) { return [row.x, row.y, row.z]; });
+              });
+            } else {
+              el.__viSuppliedRows = null;
+            }
             return true;
           }
           if (!plan) {
@@ -1112,6 +1120,7 @@ HTMLWidgets.widget({
         motionFrom = null;
         el.__viMotionPhase = "supplied";
         el.__viMotionT = 1;
+        el.__viSuppliedRows = null;
         authoredView = null;
         appliedWidth = 0;
         appliedHeight = 0;

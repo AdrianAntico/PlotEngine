@@ -775,7 +775,7 @@ This example explicitly opts into `native=list(viVisualMotion="matched-vertices"
 
 **VI, on ECharts and ECharts-GL.** One supplied `scenario` and `time` drives six charts. The density is a `surface`. The field is one `line3D` per supplied segment plus the endpoint `scatter3D`. The trajectories are `line3D`. The process scene is the existing graph. The matrix is a native heatmap. The outcomes are a native line. D3 is not part of this build.
 
-The 3D series glide when the next frame repeats their ids and their vertex count. The paint between those frames is visual. The frame that commits is the option built from the supplied rows. During the paint, each of those charts shows the caption "Visual paint. The supplied frame is the seek target." A path or point vertex carries that seek target beside the drawn coordinates. A surface keeps array rows, so its color scale stays on the height, and the caption carries the distinction for the surface. The player, the heatmap, and the line name the seek target immediately. When the glide commits, the caption leaves and the option is the supplied frame. A path whose vertex count changes, a series that appears or disappears, `native = list(viVisualMotion = FALSE)`, and a browser set to reduced motion all replace the chart immediately, with no caption.
+The 3D series glide when the next frame repeats their ids and their vertex count. The paint between those frames is visual. The frame that commits is the option built from the supplied rows. During the paint, each of those charts shows the caption "Visual paint. The supplied frame is the seek target." A path or point vertex carries that seek target beside the drawn coordinates. A surface keeps array rows, so its color scale stays on the height. While the phase is visual, the chart element also keeps `__viSuppliedRows`, the seek-target triples for every gliding series, including the surface. `getOption()` during the glide still returns the visual coordinates. After commit, snap, init, merge, or dispose that field is cleared. The player, the heatmap, and the line name the seek target immediately. When the glide commits, the caption leaves and the option is the supplied frame. A path whose vertex count changes, a series that appears or disappears, `native = list(viVisualMotion = FALSE)`, and a browser set to reduced motion all replace the chart immediately, with no caption.
 
 In headless Chrome with the GPU left on, Next returned in 78.5 ms while the density center was still the previous supplied height. A later read during the glide was between the two supplied heights, and the committed center matched the supplied center. The live camera survived a later seek: alpha was set to 61, the next supplied frame committed, and alpha still read 61. `performance.memory.usedJSHeapSize` stayed at 23,100,000 bytes. The glide lasts 1500 ms and paints about every 100 ms. More than 8,000 matched vertices snap instead of gliding. The runnable script is `inst/examples/mathematical-evolution.R`.
 
@@ -795,9 +795,11 @@ VisualizationIntelligence::vi_board_html(motion_board)
 
 These boards call installed package outputs and draw those returned values. Layered scene positions are a reading of the returned edges. The packages do not supply x and y.
 
-Called here: ScopingIntelligence 0.2.1, NetworkIntelligence 0.3.0, ProbabilityEngine 2.5.3, ForecastIntelligence 0.5.1, MathematicalIntelligence 0.3.0, and DecisionIntelligence 0.1.5. The frontier fixture also loads ResponseIntelligence 0.3.6.
+Called here: ScopingIntelligence 0.2.1, NetworkIntelligence 0.3.0, ProbabilityEngine 2.5.3, ForecastIntelligence 0.5.1, MathematicalIntelligence 0.3.0, DecisionIntelligence 0.1.5, RankingIntelligence 0.4.0, MeasurementIntelligence 0.5.0, StructuralIntelligence 0.1.0, SurveyIntelligence 0.1.0, and FinancialIntelligence 0.4.4. The frontier fixture also loads ResponseIntelligence 0.3.6. These are the installed copies. The GitHub checkouts of the five newer packages are ahead of these installs, and the examples call only the installed functions that returned.
 
-RankingIntelligence 0.4.0, MeasurementIntelligence 0.5.0, StructuralIntelligence 0.1.0, SurveyIntelligence 0.1.0, and FinancialIntelligence 0.4.4 were not called. Installed ForecastIntelligence has no `fi_msgarch`. Installed NetworkIntelligence has no `ni_example_network`; the diffusion graph is the edge table in the example.
+Each of the five newer boards also compiles one `vi_spec("Bars", ...)` with `vi_spec_render(..., render = FALSE)`. That is the public construction route for the same returned table. Capability catalog 0.3.0 has no records for these experience ids, so an agent cannot yet discover the board from `vi_capabilities` alone. Where a bar prints a number, that print is a short reading. The series value is the returned number. The tooltip shows six digits.
+
+Installed ForecastIntelligence has no `fi_msgarch`. Installed NetworkIntelligence has no `ni_example_network`; the diffusion graph is the edge table in the example. Installed SurveyIntelligence GREG takes no auxiliary regressor. `fi_cross_method` and the portfolio book (`fi_book`, `fi_joint_simulate`, `fi_portfolio_risk`) were not called. One earlier `fi_cross_method` probe took about 47 seconds and returned a PDE value near 16.4 beside the closed form 10.45058, so that comparison is not on this board.
 
 ### Inquiry architecture — ScopingIntelligence
 
@@ -805,7 +807,7 @@ RankingIntelligence 0.4.0, MeasurementIntelligence 0.5.0, StructuralIntelligence
 
 <img src="man/figures/vi-inquiry-scope-infeasible.png" width="720" alt="Infeasible original inquiry: a refuted condition, an open repair, and the contain path">
 
-**ScopingIntelligence, drawn by VI.** Three gold graphs share one player: simpler path, infeasible original, and missing knowledge. Node color is the returned status. The short mark is `set` for established, `open` for unresolved, `named` for declared, `proposed`, `alt` for alternative, and `refuted`. Edge color is the returned relation. The title is the returned terminal, the best feasible path, and the replacement reason when one was returned. The bars are returned outcome feasibility and path cost rank for all three inquiries at once.
+**ScopingIntelligence, drawn by VI.** Three gold graphs share one player: simpler path, infeasible original, and missing knowledge. Node color is the returned status. The short mark is `set` for established, `open` for unresolved, `named` for declared, `proposed`, `alt` for alternative, and `refuted`. Edge color is the returned relation. The drawn label is the short reading: `needs` for `NECESSARY_FOR`, `realizes` for `REALIZES`, and `repairs` for `REPAIRS`. The full relation stays on the edge row. The title is the returned terminal and the best feasible path. The replacement reason stays with the scene and is not drawn on the chart. Needs and repairs stay on the edge row and are drawn by color, navy and gold, because those strokes share a small condition block. Teal realizes edges keep the word where the stroke is long. A color key sits under the graph. The edge geometry is unchanged. The bars are returned outcome feasibility and path cost rank for all three inquiries at once.
 
 On the simpler graph the terminal is `original_achievable`, `o_v1` is feasible, and `p_patch` replaces `p_rewrite` because its cost is low rather than extreme. On the infeasible graph the terminal is `original_infeasible_intent_preserving_search` and the best returned path is `p_contain`. The missing-knowledge frame leaves `o_site` blocked. The runnable script is `inst/examples/inquiry-scope.R`.
 
@@ -861,13 +863,13 @@ VisualizationIntelligence::vi_board_html(probability_board)
 
 ### Regime forecast — ForecastIntelligence
 
-<img src="man/figures/vi-regime-forecast.png" width="720" alt="Separated series with two identified regimes, the returned transition matrix, and a nearly flat GARCH sigma near 1.39">
+<img src="man/figures/vi-regime-forecast.png" width="720" alt="Separated series with two identified regimes, the returned transition matrix, and returned sigma from 1.387 to 1.398. The axis pad is visual.">
 
-<img src="man/figures/vi-regime-forecast-quiet.png" width="720" alt="Quiet series with one regime, no transition matrix, and a GARCH sigma near 0.012">
+<img src="man/figures/vi-regime-forecast-quiet.png" width="720" alt="Quiet series with one regime, no transition matrix, and returned sigma from 0.012074 to 0.012075. The axis pad is visual.">
 
 **ForecastIntelligence, drawn by VI.** Both series are deterministic inputs. `fi_fit_markov_switching` returns the regime path, `p_stay`, and a transition matrix only when the fit identifies one. `fi_garch_fit` and `fi_garch_forecast` return the sigma path.
 
-The separated series is identified as `REGIME_STRUCTURE_IDENTIFIED`, two regimes, `p_stay` 0.9775. The heatmap cells are that returned matrix, rounded to four decimals, with the from-state on the vertical axis. The quiet series is `NO_REGIME_STRUCTURE`, one regime, `p_stay` 1, and the fit returns no transition matrix, so the panel is the stay probability alone. Both GARCH paths are nearly flat: about 1.39 on the separated series and about 0.012 on the quiet series. The runnable script is `inst/examples/regime-forecast.R`.
+The separated series is identified as `REGIME_STRUCTURE_IDENTIFIED`, two regimes, `p_stay` 0.9775. The heatmap cells are that returned matrix, rounded to four decimals, with the from-state on the vertical axis. The quiet series is `NO_REGIME_STRUCTURE`, one regime, `p_stay` 1, and the fit returns no transition matrix, so the panel is the stay probability alone. Returned sigma on the separated series runs from 1.38670731 to 1.39846558. Returned sigma on the quiet series runs from 0.01207444 to 0.01207502. The y window adds a pad around those returned ends, and the chart title says that pad is visual. The sigma values themselves are unchanged. The runnable script is `inst/examples/regime-forecast.R`.
 
 <details>
 <summary>Copy this example</summary>
@@ -913,6 +915,104 @@ VisualizationIntelligence::vi_board_html(frontier_board)
 
 </details>
 
+### Ranking stability — RankingIntelligence
+
+<img src="man/figures/vi-ranking-stability.png" width="720" alt="Point scores beside P(best), pairwise probabilities, independence against a supplied copula, and the returned copula interval">
+
+**RankingIntelligence 0.4.0, drawn by VI.** `rk_fixture_point_vs_uncertainty` supplies the items. `rk_rank`, `rk_p_best`, `rk_expected_rank`, and `rk_p_gt` return the order, the probability of being best, the expected rank, and the pairwise probabilities, each probability call at `n_grid = 256`. The point order is noisy_star 2.4, solid_a 1.05, solid_b 0.95. Independence P(best) is noisy_star 0.1659, solid_a 0.2326, solid_b 0.6015. Expected rank is noisy_star 2.373, solid_a 1.777, solid_b 1.849. The point leader is noisy_star, the P(best) leader is solid_b, and the expected-rank leader is solid_a. The heatmap is the returned pairwise matrix, rounded to four decimals, on the domain 0 to 1.
+
+The Gaussian correlation is an input, not a fixture output: the off-diagonals are 0.85, 0.20, and 0.15. `rk_p_best_gaussian_copula` at 2000 draws and seed 11 returns noisy_star 0.0095, solid_a 0.0095, solid_b 0.981, with standard errors 0.002169, 0.002169, and 0.003053. The forest draws the returned interval ends q025 0.005249, 0.005249, 0.975 and q975 0.01375, 0.01375, 0.987. Independence on `rk_p_best` is true. Independence on the copula return is false. No interval is drawn for the independence probabilities. `rk_ranking_revision` reports `is_decision_authorization` false. A ranking is not a decision authorization.
+
+`rk_fixture_heterogeneous` needs ProbabilityEngine. Its point order and its P(best) order agree: gamma, then normal, then student. Returned P(best) is normal 0.1452, gamma 0.7549, student 0.09981. The point scores are gamma 2, normal 0.4, student 0. Hover a bar, a heatmap cell, or a forest interval to read the returned value. Printed bar labels are a short reading; the series keeps the returned number, and the tooltip shows six digits. The whole ranking block returned in about 0.01 seconds. The runnable script is `inst/examples/ranking-stability.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/ranking-stability.R")
+VisualizationIntelligence::vi_board_html(ranking_board)
+```
+
+</details>
+
+### Measurement architecture — MeasurementIntelligence
+
+<img src="man/figures/vi-measurement-architecture.png" width="720" alt="Returned reliability, variance shares, corrected item-total correlations, and finite abilities from the fictional measurement examples">
+
+**MeasurementIntelligence 0.5.0, drawn by VI.** `meas_example` supplies the scale, proxy, ratings, and IRT tables. The package message is that all of them are fictional demonstration data. `meas_cronbach`, `meas_split_half`, `meas_icc`, `meas_dimensionality`, `meas_item_total`, `meas_proxy`, `meas_rasch_fit`, `meas_2pl_fit`, and `meas_qualify_downstream` return the artifacts. Each scale call passes `item_cols` and `respondent_id`. The ratings ICC uses `respondent_id = "target_id"`.
+
+Returned scale alpha is 0.9600814. Split-half Spearman-Brown is 0.9061362. Scale ICC(1) is 0.8429789. Proxy correlation is 0.9523810. Ratings ICC(1) is 0.25. The chart categories are the short names alpha, split-half, scale icc1, proxy r, and ratings icc1. The first variance share is 0.9012848, the unidimensional hint is true, and the math residual max is about 1.63e-15. The qualification relation is `QUALIFIES` and the confidence is `not_established`. Alpha is not construct validity. A high alpha is not proof of unidimensionality. The proxy correlation is not causal. ICC(1,1) is not ICC(2,1) or ICC(3,1).
+
+Ten Rasch abilities are non-finite and are omitted. The ability panel is a scatter, so those respondents are gaps. Rasch item difficulties are all 0, and their missing standard errors are not drawn. Every 2PL discrimination is 1.71. The amber points are the returned 2PL EAP abilities. EAP is not the Rasch MLE. The block returned in about 0.25 seconds. The runnable script is `inst/examples/measurement-architecture.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/measurement-architecture.R")
+VisualizationIntelligence::vi_board_html(measurement_board)
+```
+
+</details>
+
+### Structural decomposition — StructuralIntelligence
+
+<img src="man/figures/vi-structural-decomposition.png" width="720" alt="Returned loadings and beta for two supplied indicator tables, beside three supplied indicator series">
+
+**StructuralIntelligence 0.1.0, drawn by VI.** The only calculator called is `sti_fit_sem`. The indicator tables are supplied. Strong and mild fits return. The weak table is refused with code `WEAKLY_IDENTIFIED` and the message that measurement is too weak for a directed latent path claim. No zero beta is drawn for that refusal.
+
+Strong beta is 0.6994253. Mild beta is 0.2494963. Strong loadings on x are 1, 1.001, and 0.9051. Strong loadings on y are 1, 0.8575, and 0.7857. Mild loadings on x match the strong table. Mild loadings on y are 1, 0.8806, and 0.8027. Both accepted fits report `claimed_signal` true, `claimed_identifiable` true, and `pca_path` false. The line is the supplied strong x1, strong y1, and mild y1 series. Factor scores were not returned, and the title says so. The block returned in about 0.03 seconds. The runnable script is `inst/examples/structural-decomposition.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/structural-decomposition.R")
+VisualizationIntelligence::vi_board_html(structural_board)
+```
+
+</details>
+
+### Population totals — SurveyIntelligence
+
+<img src="man/figures/vi-survey-population.png" width="720" alt="Supplied stratum weights, returned population totals, and the change in the Horvitz-Thompson standard error">
+
+**SurveyIntelligence 0.1.0, drawn by VI.** The sample, weights, strata, and PSUs are supplied: twelve responses, weights that sum to 280, three strata, and two PSUs in each stratum. `svi_ht_total`, `svi_hajek_total`, and `svi_greg_total` return the totals. A second Horvitz-Thompson call omits stratum and PSU. Installed GREG takes no auxiliary regressor. Its returned `method_note` is `stratum_hajek`.
+
+When the weights sum to 280, HT, Hajek, and GREG all return total 3815, standard error 741.6703, and N-hat 280. The same HT call without stratum and PSU still returns 3815, with standard error 556.3847. The picture is that change in the returned standard error. No interval is constructed from it.
+
+When every weight is doubled and `n_pop` stays 280, HT returns 7630, Hajek returns 3815, and GREG returns 7630. Each of those three standard errors is 1483.3405. N-hat is 560. HT without stratum and PSU returns 7630 with standard error 1125.1568. The note `stratum_hajek` does not mean the GREG total equals the Hajek total on this heavy design. The weight bars are the design. The other bars are returned estimates. The runnable script is `inst/examples/survey-population.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/survey-population.R")
+VisualizationIntelligence::vi_board_html(survey_board)
+```
+
+</details>
+
+### Claim, sensitivity, and path risk — FinancialIntelligence
+
+<img src="man/figures/vi-financial-claim.png" width="720" alt="Eighty returned discounted payoffs, a grid of closed-form call values, call put and forward, analytic and finite-move greeks, and two returned probability measures">
+
+**FinancialIntelligence 0.4.4, drawn by VI.** The claim is a terminal call at spot 100, strike 100, rate 0.05, volatility 0.20, and horizon 1. `fi_bs` returns call 10.45058, put 5.573526, and forward 4.877058. `fi_claim_sensitivities` returns the analytic greeks and the finite moves: delta 0.6368307 and 0.6461246, vega 37.52403 and 37.57037, theta -6.414028 and -6.411157, rho 53.23248 and 53.29960. The pairing is finite `dV_dstate` with delta, `dV_dvol` with vega, `dV_dtime` with theta, and `dV_drate` with rho.
+
+`fi_claim_mc` at 80 paths and seed 11 returns mean 9.035011, median 2.510192, and standard error 1.4613. The Monte Carlo mean is a separate return from the closed form. Each cell of the heatmap is one more `fi_bs` call, spots 80 to 120 by 10 and volatilities 0.10, 0.15, 0.20, 0.30, and 0.40. The cell at spot 100 and volatility 0.20 equals the closed-form call. The returned grid runs from 0.1475703 to 32.23429. The color scale uses that returned range. Cell labels are off, because a full returned value does not fit the cell; hover reads it.
+
+`fi_risk` is called on the returned payoffs with `alpha = 0.95` and the process axis set true. The definition is `MARK_TO_MODEL_VS_MEAN` and the convention is `POSITIVE_LOSS`. Returned volatility is 12.98832, downside probability is 0, VaR is 0, expected shortfall is 0, and the hitting measure is 0.46250. The probability chart draws only downside probability and hitting, on 0 to 1, because volatility would flatten those two probabilities. Volatility, VaR, and expected shortfall stay in the title. A zero VaR on this definition is not a claim of no risk. A price is not permission to trade. The package calls in this example took 28 seconds, almost all of it the 80-path claim. In headless Chrome, `performance.memory.usedJSHeapSize` read 64,000,000 bytes after this board. Printed bar labels are a short reading. The series keeps the returned number, and the tooltip shows six digits. The runnable script is `inst/examples/financial-claim.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/financial-claim.R")
+VisualizationIntelligence::vi_board_html(financial_board)
+```
+
+</details>
+
 ## Available in this version
 
 - Native ECharts options: bars, lines, pies, radar, boxplot, calendar heatmap, tree, two axes, zoom, a toolbox, and click handlers.
@@ -928,8 +1028,8 @@ VisualizationIntelligence::vi_board_html(frontier_board)
 - Parallel coordinates for a supplied numeric ensemble (`vi_parallel()`).
 - Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame. A function from a supplied frame to a chart rebuilds a cartesian 3D view for each registered state.
 - Cartesian 3D for supplied grids, point clouds, paths, and endpoint vectors (`vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, `vi_vectors_3d()`), drawn by vendored ECharts-GL 2.1.0.
-- Matched-vertex motion between supplied 3D frames. The same scenario and time can drive a surface, a field, trajectories, a process scene, a heatmap, and a line. The 3D vertices glide; the committed option is the supplied frame. During the glide the caption says the paint is visual and the supplied frame is the seek target.
-- Analytical boards for a returned scoping graph, an associative diffusion, probability geometry, a regime forecast, a linear structure, and a direct-spend frontier. Each example calls the installed package that produced the numbers.
+- Matched-vertex motion between supplied 3D frames. The same scenario and time can drive a surface, a field, trajectories, a process scene, a heatmap, and a line. The 3D vertices glide; the committed option is the supplied frame. During the glide the caption says the paint is visual and the supplied frame is the seek target. `__viSuppliedRows` holds those seek-target triples, including surfaces, and is cleared when the supplied frame commits. `getOption()` during the glide still returns the visual coordinates.
+- Analytical boards for a returned scoping graph, an associative diffusion, probability geometry, a regime forecast, a linear structure, a direct-spend frontier, a ranking under independence and a supplied copula, a measurement architecture, a structural decomposition, design-based population totals, and a terminal-call claim. Each example calls the installed package that produced the numbers.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
 
 Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.

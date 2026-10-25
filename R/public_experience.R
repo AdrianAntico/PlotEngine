@@ -1,6 +1,15 @@
 # One-call names share the retained hybrid chart and printing lifecycle.
 
-Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL) {
+Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,orientation=c("vertical","horizontal")) {
+ orientation<-match.arg(orientation)
+ physical_native<-NULL
+ if(orientation=="horizontal") {
+  if(is.null(x_label))x_label<-if(length(YVar)>1L)"Value" else YVar
+  if(is.null(y_label))y_label<-XVar
+  z<-x_label;x_label<-y_label;y_label<-z
+  z<-x_min;x_min<-y_min;y_min<-z;z<-x_max;x_max<-y_max;y_max<-z
+  physical_native<-native;native<-list()
+ }
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -12,11 +21,17 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
   native<-.vi_object_merge(patch,native)
  }
  chart <- vi_bar(data=dt,x=XVar,y=YVar,bar_width=bar_width,stack=stack,group=group,y_axis=y_axis,title=title,theme=theme,palette=palette,x_label=x_label,y_label=y_label,x_min=x_min,x_max=x_max,y_min=y_min,y_max=y_max,legend=legend,zoom=zoom,labels=labels,font_size=font_size,background=background,foreground=foreground,native=native,series_options=series_options,metadata=metadata,controls=controls,layers=layers,secondary_label=secondary_label,x_rotate=x_rotate,tooltip_digits=tooltip_digits,tooltip_formatter=tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
- if(!is.null(design)) chart <- vi_design_apply(chart,design)
+ if(!is.null(design)) chart <- vi_design_apply(chart,design,registry)
+ chart$specification$orientation<-orientation
+ chart$specification$orientation_native<-physical_native
+ if(!is.null(width))chart$display$width<-width
+ if(!is.null(height))chart$display$height<-height
+ if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
+ if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
  chart
 }
 
-Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL) {
+Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -28,11 +43,15 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=
   native<-.vi_object_merge(patch,native)
  }
  chart <- vi_line(data=dt,x=XVar,y=YVar,smooth=smooth,show_symbol=show_symbol,line_width=line_width,group=group,y_axis=y_axis,title=title,theme=theme,palette=palette,x_label=x_label,y_label=y_label,x_min=x_min,x_max=x_max,y_min=y_min,y_max=y_max,legend=legend,zoom=zoom,labels=labels,font_size=font_size,background=background,foreground=foreground,native=native,series_options=series_options,metadata=metadata,controls=controls,layers=layers,secondary_label=secondary_label,x_rotate=x_rotate,tooltip_digits=tooltip_digits,tooltip_formatter=tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
- if(!is.null(design)) chart <- vi_design_apply(chart,design)
+ if(!is.null(design)) chart <- vi_design_apply(chart,design,registry)
+ if(!is.null(width))chart$display$width<-width
+ if(!is.null(height))chart$display$height<-height
+ if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
+ if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
  chart
 }
 
-Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL) {
+Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -44,11 +63,15 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
   native<-.vi_object_merge(patch,native)
  }
  chart <- vi_area(data=dt,x=XVar,y=YVar,smooth=smooth,show_symbol=show_symbol,line_width=line_width,opacity=opacity,stack=stack,group=group,y_axis=y_axis,title=title,theme=theme,palette=palette,x_label=x_label,y_label=y_label,x_min=x_min,x_max=x_max,y_min=y_min,y_max=y_max,legend=legend,zoom=zoom,labels=labels,font_size=font_size,background=background,foreground=foreground,native=native,series_options=series_options,metadata=metadata,controls=controls,layers=layers,secondary_label=secondary_label,x_rotate=x_rotate,tooltip_digits=tooltip_digits,tooltip_formatter=tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
- if(!is.null(design)) chart <- vi_design_apply(chart,design)
+ if(!is.null(design)) chart <- vi_design_apply(chart,design,registry)
+ if(!is.null(width))chart$display$width<-width
+ if(!is.null(height))chart$display$height<-height
+ if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
+ if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
  chart
 }
 
-Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL) {
+Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -60,7 +83,11 @@ Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=
   native<-.vi_object_merge(patch,native)
  }
  chart <- vi_scatter(data=dt,x=XVar,y=YVar,symbol_size=symbol_size,symbol=symbol,group=group,y_axis=y_axis,title=title,theme=theme,palette=palette,x_label=x_label,y_label=y_label,x_min=x_min,x_max=x_max,y_min=y_min,y_max=y_max,legend=legend,zoom=zoom,labels=labels,font_size=font_size,background=background,foreground=foreground,native=native,series_options=series_options,metadata=metadata,controls=controls,layers=layers,secondary_label=secondary_label,x_rotate=x_rotate,tooltip_digits=tooltip_digits,tooltip_formatter=tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields,color_by=color_by,size_by=size_by,color_limits=color_limits,size_limits=size_limits,size_range=size_range,color_scale=color_scale)
- if(!is.null(design)) chart <- vi_design_apply(chart,design)
+ if(!is.null(design)) chart <- vi_design_apply(chart,design,registry)
+ if(!is.null(width))chart$display$width<-width
+ if(!is.null(height))chart$display$height<-height
+ if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
+ if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
  chart
 }
 
@@ -68,23 +95,35 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
                       kind="supplied interval",level=NULL,reference=NULL,
                       title="Supplied effect intervals",x_label=estimate,
                       color="#2563eb",point_size=9,line_width=2,xlim=NULL,
-                      metadata=list(),native=list(),controls=NULL) {
- args<-as.list(match.call())[-1L];args[["dt"]]<-NULL
- args<-c(list(data=dt),lapply(args,eval,envir=parent.frame()))
- do.call(vi_forest,args)
+                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL) {
+ supplied<-setdiff(names(match.call()),c("","dt"))
+ values<-mget(supplied,envir=environment(),inherits=FALSE)
+ core<-values[intersect(names(values),names(formals(vi_forest)))]
+ core$data<-dt
+ chart<-do.call(vi_forest,core)
+ settings<-values[intersect(names(values),.vi_public_settings)]
+ do.call(.vi_public_finish,c(list(chart=chart),settings))
 }
 
 Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
                        title="Supplied compositions",color="#2563eb",point_size=11,
-                       grid=TRUE,metadata=list(),native=list(),controls=NULL) {
- args<-as.list(match.call())[-1L];args[["dt"]]<-NULL
- args<-c(list(data=dt),lapply(args,eval,envir=parent.frame()))
- do.call(vi_ternary,args)
+                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL) {
+ supplied<-setdiff(names(match.call()),c("","dt"))
+ values<-mget(supplied,envir=environment(),inherits=FALSE)
+ core<-values[intersect(names(values),names(formals(vi_ternary)))]
+ core$data<-dt
+ chart<-do.call(vi_ternary,core)
+ settings<-values[intersect(names(values),setdiff(.vi_public_settings,"labels"))]
+ do.call(.vi_public_finish,c(list(chart=chart),settings))
 }
 
 Surface3D <- function(dt,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list()) {
- args<-as.list(match.call())[-1L];args[["dt"]]<-NULL
- args<-c(list(data=dt),lapply(args,eval,envir=parent.frame()))
- do.call(vi_surface_3d,args)
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL) {
+ supplied<-setdiff(names(match.call()),c("","dt"))
+ values<-mget(supplied,envir=environment(),inherits=FALSE)
+ core<-values[intersect(names(values),names(formals(vi_surface_3d)))]
+ core$data<-dt
+ chart<-do.call(vi_surface_3d,core)
+ settings<-values[intersect(names(values),.vi_public_settings)]
+ do.call(.vi_public_finish,c(list(chart=chart),settings))
 }
