@@ -15,7 +15,7 @@ vi_capabilities(
 \arguments{
 \item{kind, family, status, priority}{Optional character filters; vectors select a union.}
 
-\item{search}{Optional literal case-insensitive search of id,label and AutoPlots names.}
+\item{search}{Optional literal case-insensitive search of id, label, public API names, supplied roles, implementation scope and AutoPlots names.}
 }
 \value{
 A list of full capability records with catalog version, suitable for discovery.

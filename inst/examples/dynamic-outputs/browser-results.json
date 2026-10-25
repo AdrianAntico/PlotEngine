@@ -1,0 +1,259 @@
+{
+  "checks": [
+    {
+      "name": "coordinated-batch-does-not-mutate-ready-peer-before-all-targets-mount",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792955590345",
+        "state": {
+          "revision": 0,
+          "request": null,
+          "status": "mounted",
+          "stage": "model_applied",
+          "chart_id": "ec_1792955590345",
+          "metadata_status": "current",
+          "metadata": [],
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        },
+        "title": "Initial supplied values",
+        "next": false,
+        "negative": false,
+        "values": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "name": "queued-batch-applies-to-both-mounted-targets-with-one-batch-receipt",
+      "pass": true,
+      "detail": {
+        "ready": {
+          "id": "ec_1792955590345",
+          "state": {
+            "revision": 1,
+            "request": {
+              "token": "ready_plot-vi-proxy-775c409d7e04",
+              "sequence": 1
+            },
+            "status": "applied",
+            "stage": "model_applied",
+            "chart_id": "ec_1792955590345",
+            "metadata_status": "current",
+            "metadata": {
+              "source": {
+                "id": "replacement"
+              }
+            },
+            "handlers": 0,
+            "state_policy": {
+              "zoom": "reset-incompatible",
+              "legend": "surviving-names",
+              "selection": "supplied-identities-preserved"
+            },
+            "error": null,
+            "selection": {
+              "keys": [],
+              "active": [],
+              "latent": []
+            },
+            "batch": {
+              "id": "vi-batch-775c654719bd",
+              "status": "applied",
+              "applied": [
+                "ready_plot",
+                "late_plot"
+              ]
+            },
+            "recovery_required": false,
+            "recovery": null,
+            "rejection": null,
+            "playback": null
+          },
+          "title": "Exact supplied replacement",
+          "next": true,
+          "negative": true,
+          "values": [
+            1.0000000000000002,
+            0
+          ]
+        },
+        "late": {
+          "id": "ec_1792955590346",
+          "state": {
+            "revision": 1,
+            "request": {
+              "token": "late_plot-vi-proxy-775c79a4477",
+              "sequence": 1
+            },
+            "status": "applied",
+            "stage": "model_applied",
+            "chart_id": "ec_1792955590346",
+            "metadata_status": "current",
+            "metadata": {
+              "source": {
+                "id": "replacement"
+              }
+            },
+            "handlers": 0,
+            "state_policy": {
+              "zoom": "reset-incompatible",
+              "legend": "surviving-names",
+              "selection": "supplied-identities-preserved"
+            },
+            "error": null,
+            "selection": {
+              "keys": [],
+              "active": [],
+              "latent": []
+            },
+            "batch": {
+              "id": "vi-batch-775c654719bd",
+              "status": "applied",
+              "applied": [
+                "ready_plot",
+                "late_plot"
+              ]
+            },
+            "recovery_required": false,
+            "recovery": null,
+            "rejection": null,
+            "playback": null
+          },
+          "title": "Exact supplied replacement",
+          "next": true,
+          "negative": true,
+          "values": [
+            1.0000000000000002,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "absent-output-queue-does-not-block-an-unrelated-mounted-chart",
+      "pass": true
+    },
+    {
+      "name": "mount-timeout-produces-an-explicit-not-applied-R-receipt",
+      "pass": true,
+      "detail": {
+        "status": "refused",
+        "stage": "not_applied",
+        "error": "VI_UPDATE_TARGET: timeout waiting for all live widgets",
+        "request": {
+          "token": "recover_plot-vi-proxy-775c5f563f5e",
+          "sequence": 1
+        }
+      }
+    },
+    {
+      "name": "consumer-can-mount-and-retry-after-timeout-with-exact-values",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792955590347",
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "recover_plot-vi-proxy-775c5f563f5e",
+            "sequence": 2
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792955590347",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "replacement"
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        },
+        "title": "Exact supplied replacement",
+        "next": true,
+        "negative": true,
+        "values": [
+          1.0000000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "name": "recovery-keeps-unrelated-live-instance-and-presentation",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792955590345",
+        "state": {
+          "revision": 2,
+          "request": {
+            "token": "ready_plot-vi-proxy-775c409d7e04",
+            "sequence": 2
+          },
+          "status": "applied",
+          "stage": "render_finished",
+          "chart_id": "ec_1792955590345",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "replacement"
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        },
+        "title": "Mounted chart remains responsive",
+        "next": true,
+        "negative": true,
+        "values": [
+          1.0000000000000002,
+          0
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

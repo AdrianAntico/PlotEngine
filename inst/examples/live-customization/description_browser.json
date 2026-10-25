@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "name": "named-live-description-becomes-the-actual-accessible-chart-label",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792955184227",
+        "role": "img",
+        "negative": true,
+        "next": true,
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "plot-vi-proxy-79e42089cf8",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792955184227",
+          "metadata_status": "current",
+          "metadata": [],
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "percentage-preserved",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      }
+    },
+    {
+      "name": "description-only-update-preserves-original-supplied-values",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792955184227",
+        "role": "img",
+        "negative": true,
+        "next": true,
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": "plot-vi-proxy-79e42089cf8",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792955184227",
+          "metadata_status": "current",
+          "metadata": [],
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "percentage-preserved",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": null
+        }
+      }
+    },
+    {
+      "name": "explicit-null-restores-native-generation-on-the-same-instance",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792955184227",
+        "label": "This is a chart about \"Supplied observations\" with type Scatter plot named y.The data is as follows: 1, 1.0000000000000002, 2, 0, 3, 4. ",
+        "description": null
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
