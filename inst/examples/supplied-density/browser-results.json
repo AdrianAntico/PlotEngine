@@ -1,0 +1,937 @@
+{
+  "tested_source": "e0aeeae26640dac527bf41ce02f677b250aacfee",
+  "engine": "6.1.0",
+  "installed_expectations": 20,
+  "live_checks": {
+    "initial_prior": true,
+    "initial_model_a": true,
+    "initial_model_b": true,
+    "alternative_model_a": true,
+    "alternative_model_b": true,
+    "unchanged_prior": true,
+    "same_three_instances": true,
+    "fixed_comparable_bounds": true,
+    "exact_coordinate_order": true,
+    "source_row_witnesses": true,
+    "current_scenario": true,
+    "no_estimation_claim": true,
+    "readable_panel_titles": true,
+    "exact_tooltip": true
+  },
+  "portable_checks": {
+    "six_supplied_panels": true,
+    "typed_scenario_profile_keys": true,
+    "fixed_common_bounds": true,
+    "literal_last_profile": true,
+    "global_source_rows": true,
+    "distinct_readable_titles": true
+  },
+  "live_values": {
+    "checks": {
+      "initial_prior": true,
+      "initial_model_a": true,
+      "initial_model_b": true,
+      "alternative_model_a": true,
+      "alternative_model_b": true,
+      "unchanged_prior": true,
+      "same_three_instances": true,
+      "fixed_comparable_bounds": true,
+      "exact_coordinate_order": true,
+      "source_row_witnesses": true,
+      "current_scenario": true,
+      "no_estimation_claim": true,
+      "readable_panel_titles": true,
+      "exact_tooltip": true
+    },
+    "a": {
+      "prior": {
+        "id": "ec_1792952143123",
+        "title": "profile=Prior",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.05
+          ],
+          [
+            -1,
+            0.25
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            1,
+            0.25
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "reference",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 1,
+            "by": [
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "profile": "Prior"
+            },
+            "input_rows": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        },
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "color": "#1d4e89",
+        "area": 0.25
+      },
+      "model_a": {
+        "id": "ec_1792952143122",
+        "title": "profile=Model A",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -1,
+            0.1
+          ],
+          [
+            0,
+            0.3
+          ],
+          [
+            1,
+            0.4
+          ],
+          [
+            2,
+            0.2
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "reference",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 2,
+            "by": [
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "profile": "Model A"
+            },
+            "input_rows": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        },
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "color": "#e07a2f",
+        "area": 0.25
+      },
+      "model_b": {
+        "id": "ec_1792952143121",
+        "title": "profile=Model B",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.25
+          ],
+          [
+            -1,
+            0.2
+          ],
+          [
+            0,
+            0.1
+          ],
+          [
+            1,
+            0.2
+          ],
+          [
+            2,
+            0.25
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "reference",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 3,
+            "by": [
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "profile": "Model B"
+            },
+            "input_rows": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        },
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "color": "#0e8f7a",
+        "area": 0.25
+      }
+    },
+    "b": {
+      "prior": {
+        "id": "ec_1792952143123",
+        "title": "profile=Prior",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.05
+          ],
+          [
+            -1,
+            0.25
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            1,
+            0.25
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "alternative",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 1,
+            "by": [
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "profile": "Prior"
+            },
+            "input_rows": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        },
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "color": "#1d4e89",
+        "area": 0.25
+      },
+      "model_a": {
+        "id": "ec_1792952143122",
+        "title": "profile=Model A",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.02
+          ],
+          [
+            -1,
+            0.15
+          ],
+          [
+            0,
+            0.35
+          ],
+          [
+            1,
+            0.35
+          ],
+          [
+            2,
+            0.13
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "alternative",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 2,
+            "by": [
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "profile": "Model A"
+            },
+            "input_rows": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        },
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "color": "#e07a2f",
+        "area": 0.25
+      },
+      "model_b": {
+        "id": "ec_1792952143121",
+        "title": "profile=Model B",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.1
+          ],
+          [
+            -1,
+            0.3
+          ],
+          [
+            0,
+            0.2
+          ],
+          [
+            1,
+            0.3
+          ],
+          [
+            2,
+            0.1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "alternative",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 3,
+            "by": [
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "profile": "Model B"
+            },
+            "input_rows": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        },
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "color": "#0e8f7a",
+        "area": 0.25
+      }
+    },
+    "tooltip": "Compare supplied density profiles\n\nPrior and model-result ordinates are supplied upstream. All panels share the same coordinate scales. VI does not estimate, normalize, rank models or compute a posterior. Lines connect supplied ordinates visually.\n\nSupplied scenario\nReference\nAlternative\nCompare supplied profiles\n2.00\nModel A\n0.13"
+  },
+  "portable_values": {
+    "checks": {
+      "six_supplied_panels": true,
+      "typed_scenario_profile_keys": true,
+      "fixed_common_bounds": true,
+      "literal_last_profile": true,
+      "global_source_rows": true,
+      "distinct_readable_titles": true
+    },
+    "panels": [
+      {
+        "title": "scenario=reference, profile=Prior",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.05
+          ],
+          [
+            -1,
+            0.25
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            1,
+            0.25
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "all supplied scenarios",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 1,
+            "by": [
+              {
+                "table": "data",
+                "column": "scenario"
+              },
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "scenario": "reference",
+              "profile": "Prior"
+            },
+            "input_rows": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        }
+      },
+      {
+        "title": "scenario=reference, profile=Model A",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -1,
+            0.1
+          ],
+          [
+            0,
+            0.3
+          ],
+          [
+            1,
+            0.4
+          ],
+          [
+            2,
+            0.2
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "all supplied scenarios",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 2,
+            "by": [
+              {
+                "table": "data",
+                "column": "scenario"
+              },
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "scenario": "reference",
+              "profile": "Model A"
+            },
+            "input_rows": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        }
+      },
+      {
+        "title": "scenario=reference, profile=Model B",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.25
+          ],
+          [
+            -1,
+            0.2
+          ],
+          [
+            0,
+            0.1
+          ],
+          [
+            1,
+            0.2
+          ],
+          [
+            2,
+            0.25
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "all supplied scenarios",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 3,
+            "by": [
+              {
+                "table": "data",
+                "column": "scenario"
+              },
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "scenario": "reference",
+              "profile": "Model B"
+            },
+            "input_rows": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        }
+      },
+      {
+        "title": "scenario=alternative, profile=Prior",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.05
+          ],
+          [
+            -1,
+            0.25
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            1,
+            0.25
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "all supplied scenarios",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 4,
+            "by": [
+              {
+                "table": "data",
+                "column": "scenario"
+              },
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "scenario": "alternative",
+              "profile": "Prior"
+            },
+            "input_rows": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        }
+      },
+      {
+        "title": "scenario=alternative, profile=Model A",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.02
+          ],
+          [
+            -1,
+            0.15
+          ],
+          [
+            0,
+            0.35
+          ],
+          [
+            1,
+            0.35
+          ],
+          [
+            2,
+            0.13
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "all supplied scenarios",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 5,
+            "by": [
+              {
+                "table": "data",
+                "column": "scenario"
+              },
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "scenario": "alternative",
+              "profile": "Model A"
+            },
+            "input_rows": [
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        }
+      },
+      {
+        "title": "scenario=alternative, profile=Model B",
+        "values": [
+          [
+            -3,
+            0
+          ],
+          [
+            -2,
+            0.1
+          ],
+          [
+            -1,
+            0.3
+          ],
+          [
+            0,
+            0.2
+          ],
+          [
+            1,
+            0.3
+          ],
+          [
+            2,
+            0.1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bounds": [
+          -3,
+          3,
+          0,
+          0.45
+        ],
+        "metadata": {
+          "source": {
+            "id": "illustrative upstream density profiles"
+          },
+          "scenario": "all supplied scenarios",
+          "limitations": "Literal supplied ordinates; no fitting, normalization, posterior computation or model ranking by VI",
+          "partition": {
+            "index": 6,
+            "by": [
+              {
+                "table": "data",
+                "column": "scenario"
+              },
+              {
+                "table": "data",
+                "column": "profile"
+              }
+            ],
+            "key": {
+              "scenario": "alternative",
+              "profile": "Model B"
+            },
+            "input_rows": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "order": "first occurrence; original row order within each series"
+          }
+        }
+      }
+    ]
+  },
+  "limits": [
+    "No fitting, normalization, posterior computation or model ranking",
+    "Literal ordinate connections and filled areas are visual, not newly estimated values",
+    "Profile/source rows in live views are relative to the selected supplied scenario input; six-panel export retains full fixture row witnesses",
+    "No broad performance or human accessibility qualification"
+  ],
+  "original_diagnostics": [
+    "Initial screenshot captured entrance animation before completion. Settled screenshot and native line paths retained separately; no missing-data claim inferred from an incomplete animation."
+  ]
+}
