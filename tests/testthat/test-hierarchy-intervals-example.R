@@ -9,11 +9,11 @@ test_that("separate supplied hierarchy and interval exports retain meaning and i
  expect_identical(root$children[[1]]$children[[1]]$name,root$children[[2]]$children[[1]]$name)
  expect_true(v$hierarchy$prepared$metadata$hierarchy$additive)
  expect_match(o$aria$label$description,"Area represents point values only",fixed=TRUE)
- f<-vi_plot_option(v$intervals)
+ f<-v$intervals$option
  expect_length(f$series[[1]]$data,6L);expect_length(f$series[[2]]$data,3L)
  expect_true(is.na(f$series[[2]]$data[[3]]$viLower));expect_identical(f$series[[2]]$data[[3]]$viEstimate,25L)
  expect_identical(v$intervals$metadata$effect_intervals$identities,c("operations","ops:delivery","ops:support"))
- w<-hierarchy_interval_views("Alternative","Research");q<-vi_plot_option(w$intervals)
+ w<-hierarchy_interval_views("Alternative","Research");q<-w$intervals$option
  expect_identical(vapply(q$series[[2]]$data,function(z)z$viEstimate,integer(1)),c(50L,30L,20L))
  expect_identical(q$series[[2]]$data[[1]]$viLower,36L);expect_identical(q$series[[2]]$data[[1]]$viUpper,71L)
  expect_identical(w$intervals$metadata$effect_intervals$level,.9)
