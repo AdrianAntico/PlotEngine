@@ -13,6 +13,6 @@ response_views<-function(scenario="baseline",at_x=1,at_y=2) {
  sections<-vi_surface_views(d,"exposure","duration","elasticity",x_values=0:3,y_values=c(0,2,4,6),at_x=at_x,at_y=at_y,
  x_label="Supplied exposure",y_label="Supplied duration (days)",value_label="Supplied elasticity",domain=c(-1,1.2),palette=c("#2563eb","#f8fafc","#dc2626"),metadata=m)
  spatial<-vi_surface_3d(d,"exposure","duration","elasticity",title="Supplied response surface",x_label="Exposure",y_label="Duration (days)",z_label="Elasticity",
- xlim=c(0,3),ylim=c(0,6),zlim=c(-1,1.2),native=list(grid3D=list(viewControl=list(distance=280)),visualMap=list(min=-1,max=1.2,inRange=list(color=c("#2563eb","#f8fafc","#dc2626")))),metadata=m)
+ xlim=c(0,3),ylim=c(0,6),zlim=c(-1,1.2),native=list(grid3D=list(viewControl=list(distance=280)),visualMap=list(min=-1,max=1.2,text=c("1.2","-1"),inRange=list(color=c("#2563eb","#f8fafc","#dc2626")))),metadata=m)
  c(list(spatial=spatial),sections)
 }
