@@ -48,3 +48,15 @@ test_that("shared frame presentation equals uncached compilation without data ca
  mapped<-vi_scatter(vi_frame_data(f,1),"x","y",color_by="y")
  args[[1]]<-mapped;expect_identical(do.call(build,args)$compilation,"per-frame")
 })
+
+
+test_that("refused frame rebinding restores the acknowledged supplied collection", {
+ f<-evolution_frames();c<-vi_line(vi_frame_data(f,1),"x","y")
+ s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)NULL
+ p<-vi_proxy("plot",s,c,frames=f);p$frame_collection<-"original"
+ short<-vi_prepare_frames(data.frame(t=3L,id="A",x=1,y=6),"t","id")
+ vi_bind_frames(p,short)
+ VisualizationIntelligence:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="original",key=VisualizationIntelligence:::.vi_frame_keys(f)[1],index=1L)))
+ expect_identical(p$frame_source,f);expect_identical(p$frame_collection,"original");expect_null(p$frame_pending_sequence)
+ vi_seek(p,frame_key=data.frame(t=2L));expect_identical(p$sequence,2L)
+})
