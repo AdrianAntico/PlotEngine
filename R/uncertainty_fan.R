@@ -3,7 +3,10 @@
 vi_interval_fan <- function(data,x,y,intervals,x_type=c("value","time"),
                             title=NULL,palette=c("#64748b","#2563eb","#0e7490"),
                             line_color="#172554",line_width=2,connect=TRUE,
-                            native=list(),controls=NULL) {
+                            native=list(),controls=NULL,metadata=list()) {
+  if(inherits(data,"vi_prepared_data")) {
+    if(length(metadata)).vi_data_stop("METADATA_REPLACEMENT","metadata","prepared input retains its metadata")
+  } else data <- vi_data_snapshot(data,metadata)
   .vi_chart_structure(data)
   x_type <- match.arg(x_type)
   if(!is.character(intervals)||!length(intervals)||anyNA(intervals)||

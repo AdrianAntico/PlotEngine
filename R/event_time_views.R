@@ -1,7 +1,10 @@
 # Supplied event-time functions; no survival or competing-risk estimator.
 vi_event_time_views <- function(data,time,value,at_risk=NULL,interval=NULL,
                                 title="Supplied event-time function",value_label=value,
-                                color="#2563eb",native=list(),controls=NULL) {
+                                color="#2563eb",native=list(),controls=NULL,metadata=list()) {
+  if(inherits(data,"vi_prepared_data")) {
+    if(length(metadata)).vi_data_stop("METADATA_REPLACEMENT","metadata","prepared input retains its metadata")
+  } else data <- vi_data_snapshot(data,metadata)
   .vi_chart_structure(data)
   .vi_columns(data$data,c(time,value,at_risk))
   if(anyDuplicated(c(time,value,at_risk)))

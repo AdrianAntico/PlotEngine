@@ -37,3 +37,12 @@ test_that("supplied row order and separate series remain explicit", {
  d$data[,scenario:=c("a","b","a","b")];d$metadata$roles$group<-list(vi_ref("scenario"))
  expect_error(vi_interval_fan(d,"t","estimate","wide"),class="vi_chart_error")
 })
+
+test_that("raw supplied tables use one trusted snapshot and retain envelope equivalence", {
+ d<-fan_fixture();raw<-data.table::copy(d$data);before<-data.table::copy(raw)
+ a<-vi_interval_fan(d,"t","estimate",c("wide","central"))
+ b<-vi_interval_fan(raw,"t","estimate",c("wide","central"),metadata=d$metadata)
+ expect_identical(a,b);expect_identical(raw,before)
+ raw[,estimate:=0];expect_identical(b$option$series[[5]]$data[[1]],list(0,1+2^-52))
+ expect_error(vi_interval_fan(d,"t","estimate","wide",metadata=list(source="replacement")),class="vi_data_error")
+})

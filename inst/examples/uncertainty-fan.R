@@ -11,9 +11,8 @@ make_views<-function(scenario="baseline",show="both") {
   limitations="Illustrative supplied results; no estimation, calibration or future-state inference by VI",
   units=lapply(c("estimate","lower90","upper90","lower50","upper50"),function(n)list(ref=vi_ref(n),unit="units")),
   uncertainty=list(interval("outer","lower90","upper90",.9),interval("central","lower50","upper50",.5)))
- prepared<-vi_prepare_data(d,meta)
  ids<-if(show=="both")c("outer","central") else "central"
- fan<-vi_interval_fan(prepared,"time","estimate",ids,title="Supplied predictive intervals",palette=c("#64748b","#2563eb"),
+ fan<-vi_interval_fan(d,"time","estimate",ids,title="Supplied predictive intervals",palette=c("#64748b","#2563eb"),metadata=meta,
   native=list(xAxis=list(name="Supplied time (days)",min=0,max=9),yAxis=list(min=0,max=45)))
  trajectories<-vi_line(p,"time","value",group="draw",title="Supplied simulation trajectories",x_label="Supplied time (days)",y_label="Supplied value (units)",
   x_min=0,x_max=9,y_min=0,y_max=45,metadata=list(source=list(id="illustrative upstream simulated paths"),scenario=scenario,state_kind="supplied_simulated",

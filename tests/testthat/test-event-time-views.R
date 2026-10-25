@@ -28,3 +28,12 @@ test_that("technical step shape safeguards do not validate upstream probabilitie
  d$data[,group:=c("a","a","b","b")];d$metadata$roles$group<-list(vi_ref("group"))
  expect_error(vi_event_time_views(d,"t","value"),class="vi_chart_error")
 })
+
+test_that("raw tables retain supplied metadata and caller isolation", {
+ d<-event_fixture();raw<-data.table::copy(d$data)
+ a<-vi_event_time_views(d,"t","value","risk","ci")
+ b<-vi_event_time_views(raw,"t","value","risk","ci",metadata=d$metadata)
+ expect_identical(a,b);raw[,value:=0]
+ expect_identical(b$curve$option$series[[2]]$data[[1]],list(0,1))
+ expect_error(vi_event_time_views(d,"t","value",metadata=list(source="replacement")),class="vi_data_error")
+})
