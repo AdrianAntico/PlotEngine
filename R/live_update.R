@@ -1,8 +1,8 @@
-.vi_chart_message <- function(chart,reset,preserve,transport) {
+.vi_chart_message <- function(chart,reset,preserve,transport,widget=NULL) {
   if(inherits(chart,"vi_visualization")) {
-    w<-vi_widget(chart,transport=transport);metadata<-chart$prepared$metadata;known<-TRUE
+    w<-if(is.null(widget))vi_widget(chart,transport=transport) else widget;metadata<-chart$prepared$metadata;known<-TRUE
   } else {
-    w<-if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
+    w<-if(!is.null(widget))widget else if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
     if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
     metadata<-chart$metadata;known<-!is.null(metadata)
   }
@@ -17,10 +17,11 @@
 #' Target an existing live chart in a Shiny consumer
 #' @param output_id Output id, local to the supplied Shiny session/module.
 #' @param session Shiny session; NULL uses the current reactive domain.
+#' @param frames Optional supplied frames matching an evolution widget, for lazy R-template synchronization.
 #' @param chart Optional retained chart template for data/style/layer updates.
 #' @return A proxy environment. Sending a command queues work; vi_state() reports actual browser acknowledgement.
 #' @export
-vi_proxy <- function(output_id,session=NULL,chart=NULL) {
+vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL) {
   .vi_parameter_text(output_id,"output_id",FALSE)
   if(is.null(session)) {
     if(!requireNamespace("shiny",quietly=TRUE))stop("VI_PROXY: supply a Shiny session",call.=FALSE)
@@ -33,6 +34,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   out$ack<-NULL;out$ack_sequence<-0L
   out$applied_chart<-chart;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
   out$token<-paste0(output_id,"-",basename(tempfile("vi-proxy-")))
+  if(!is.null(frames)){.vi_frame_source(frames);if(is.null(chart))stop("VI_PROXY: frames require a chart template",call.=FALSE);out$frame_source<-frames;out$frame_template<-chart;out$frame_keys<-.vi_frame_keys(frames)}
   class(out)<-"vi_proxy"
   if(requireNamespace("shiny",quietly=TRUE)&&inherits(session,c("ShinySession","session_proxy")))
     shiny::observeEvent(session$input[[out$input_id]],{
@@ -51,9 +53,11 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   tryCatch(jsonlite::fromJSON(value,simplifyVector=FALSE),error=function(e)invalid)
 }
 .vi_accept_ack <- function(proxy,ack) {
+  prior<-proxy$ack
+  if(!is.null(prior)&&identical(ack$chart_id,prior$chart_id)&&is.numeric(ack$revision)&&length(ack$revision)==1L&&is.numeric(prior$revision)&&length(prior$revision)==1L&&ack$revision<prior$revision)return(invisible(proxy))
   request<-ack$request
   if(is.null(request)||!identical(request$token,proxy$token)) {
-    proxy$ack<-ack
+    .vi_playback_receipt(proxy,ack);proxy$ack<-ack
     if(identical(ack$metadata_status,"uncertain")||identical(ack$metadata_status,"unknown")) {
       proxy$applied_chart<-NULL
       if(proxy$pending_sequence<=proxy$applied_sequence)proxy$chart<-NULL
@@ -63,7 +67,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   sequence<-request$sequence
   if(!is.numeric(sequence)||length(sequence)!=1L||is.na(sequence)||!is.finite(sequence)||sequence<1||sequence!=floor(sequence)||sequence>proxy$sequence)return(invisible(proxy))
   if(sequence<max(proxy$applied_sequence,proxy$ack_sequence))return(invisible(proxy))
-  proxy$ack<-ack;proxy$ack_sequence<-sequence
+  .vi_playback_receipt(proxy,ack);proxy$ack<-ack;proxy$ack_sequence<-sequence
   if(identical(ack$status,"applied")) {
     if(sequence==proxy$pending_sequence) {
       proxy$applied_chart<-proxy$pending_chart;proxy$applied_sequence<-sequence
@@ -158,7 +162,7 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
  transport="auto",title=NULL,theme=NULL,palette=NULL,labels=NULL,legend=NULL,zoom=NULL,
  x_label=NULL,y_label=NULL,secondary_label=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,
  x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL) {
-  .vi_proxy_check(proxy);provided<-names(match.call())
+  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);provided<-names(match.call())
   if(is.null(chart))chart<-proxy$chart
   if(is.null(chart))stop("VI_UPDATE: supply chart or a proxy chart template",call.=FALSE)
   if(!is.null(data)&&inherits(chart,"vi_process_scene")) {
@@ -266,7 +270,7 @@ vi_append <- function(proxy,data,series=0L,metadata=NULL) {
 #' @return Proxy invisibly; series identity is stable by name.
 #' @export
 vi_add_series <- function(proxy,y,type="line",axis=0L,name=NULL,stack=NULL,options=list()) {
-  .vi_proxy_check(proxy);c<-proxy$chart
+  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);c<-proxy$chart
   if(is.null(c$specification$composition$series))stop("VI_ADD_SERIES: requires a retained layered Cartesian template",call.=FALSE)
   layers<-c(c$specification$composition$series,list(vi_series(y,type,axis,name,stack,options)))
   chart<-.vi_live_recompose(c,layers)
@@ -278,7 +282,7 @@ vi_add_series <- function(proxy,y,type="line",axis=0L,name=NULL,stack=NULL,optio
 #' @return Proxy invisibly. Removing all clears the queued R template; supply a complete chart to resume.
 #' @export
 vi_remove_series <- function(proxy,series) {
-  .vi_proxy_check(proxy);c<-proxy$chart;layers<-c$specification$composition$series
+  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);c<-proxy$chart;layers<-c$specification$composition$series
   if(is.null(layers)||!is.character(series)||!length(series)||anyNA(series))stop("VI_REMOVE_SERIES: select existing series names",call.=FALSE)
   names<-vapply(layers,`[[`,"","name")
   if(length(setdiff(series,names)))stop("VI_REMOVE_SERIES: unknown series name",call.=FALSE)
@@ -299,7 +303,7 @@ vi_remove_series <- function(proxy,series) {
 #' @return Proxy invisibly. No prediction or interpolation occurs.
 #' @export
 vi_update_frame <- function(proxy,frames,index) {
-  .vi_proxy_check(proxy)
+  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
   if(inherits(proxy$chart,"vi_process_scene")) {
     chart<-.vi_process_scene_build(frames,index,proxy$chart$scene)
     chart$controls$on<-proxy$chart$controls$on
@@ -324,7 +328,7 @@ vi_update_frame <- function(proxy,frames,index) {
 #' @export
 vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRUE,reset=FALSE,transport="auto") {
   if(!is.list(proxies)||!length(proxies))stop("VI_UPDATE_MANY: nonempty proxy list required",call.=FALSE)
-  lapply(proxies,.vi_proxy_check);.vi_parameter_flag(preserve,"preserve");.vi_parameter_flag(reset,"reset")
+  lapply(proxies,.vi_proxy_check);lapply(proxies,.vi_frame_proxy_sync);.vi_parameter_flag(preserve,"preserve");.vi_parameter_flag(reset,"reset")
   ids<-vapply(proxies,`[[`,"","id")
   if(anyDuplicated(ids)||any(!vapply(proxies,function(p)identical(p$session,proxies[[1]]$session),logical(1))))stop("VI_UPDATE_MANY: unique outputs on one session required",call.=FALSE)
   if(!is.null(charts)&&!is.null(frames))stop("VI_UPDATE_MANY: choose charts or frames",call.=FALSE)

@@ -1,0 +1,99 @@
+# Public evolution uses existing supplied frames, chart options and live messages.
+.vi_frame_source <- function(frames) {
+ if(inherits(frames,"vi_relationship_frames"))return(frames$nodes)
+ if(inherits(frames,"vi_supplied_frames"))return(frames)
+ stop("VI_EVOLUTION: use supplied frames or relationship/process frames",call.=FALSE)
+}
+.vi_frame_keys <- function(frames){f<-.vi_frame_source(frames);.vi_entity_keys(f$frame_keys,c(f$scenario,f$frame),"frame")}
+.vi_frame_chart <- function(chart,frames,index) {
+ if(inherits(chart,"vi_process_scene")){out<-.vi_process_scene_build(frames,index,chart$scene);out$controls$on<-chart$controls$on;return(out)}
+ if(!inherits(chart,"vi_visualization"))stop("VI_EVOLUTION: supply a retained chart or process scene",call.=FALSE)
+ out<-chart;out$prepared<-vi_frame_data(frames,index);out
+}
+.vi_frame_proxy_sync <- function(proxy) {
+ if(!isTRUE(proxy$frame_dirty)||is.null(proxy$frame_source))return(invisible(proxy))
+ out<-.vi_frame_chart(proxy$frame_template,proxy$frame_source,proxy$frame_position)
+ if(inherits(out,"vi_process_scene")&&inherits(proxy$chart,"vi_process_scene"))out$controls$on<-proxy$chart$controls$on
+ if(inherits(out,"vi_visualization")&&inherits(proxy$chart,"vi_visualization"))out$specification$controls<-proxy$chart$specification$controls
+ proxy$chart<-out;proxy$applied_chart<-out;proxy$frame_dirty<-FALSE;invisible(proxy)
+}
+.vi_playback_receipt <- function(proxy,ack) {
+ p<-ack$playback
+ if(is.null(proxy$frame_source)||is.null(p)||is.null(p$id)||is.null(p$key))return(invisible(NULL))
+ at<-match(p$key,proxy$frame_keys)
+ if(is.na(at))return(invisible(NULL))
+ if(is.null(proxy$frame_collection))proxy$frame_collection<-p$id
+ if(!identical(proxy$frame_collection,p$id))return(invisible(NULL))
+ if(!identical(proxy$frame_position,at)){proxy$frame_position<-at;proxy$frame_dirty<-TRUE}
+ invisible(NULL)
+}
+.vi_evolution_spec <- function(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=NULL) {
+ f<-.vi_frame_source(frames);count<-nrow(f$frame_keys)
+ if(!count)stop("VI_EVOLUTION: at least one supplied registered frame is required",call.=FALSE)
+ .vi_parameter_number(index,"index",1,count,integer=TRUE);.vi_parameter_number(interval,"interval",16)
+ for(n in c("loop","autoplay","show_controls")) .vi_parameter_flag(get(n),n)
+ .vi_parameter_text(playback_group,"playback_group")
+ if(is.null(labels))labels<-vapply(seq_len(count),function(i)paste(vapply(names(f$frame_keys),function(k)paste0(k,"=",as.character(f$frame_keys[[k]][i])),""),collapse=", "),"")
+ if(!is.character(labels)||length(labels)!=count||anyNA(labels))stop("VI_EVOLUTION: one readable label per supplied frame required",call.=FALSE)
+ messages<-lapply(seq_len(count),function(i){c<-.vi_frame_chart(chart,frames,i);.vi_chart_message(c,FALSE,TRUE,transport,widget=if(i==index)initial_widget else NULL)})
+ common<-messages[[1]]$widget$controls
+ if(all(vapply(messages,function(m)identical(m$widget$controls,common),logical(1))))for(i in seq_along(messages))messages[[i]]$widget$controls<-NULL else common<-NULL
+ if(!is.null(initial_widget))messages[[index]]$widget<-NULL
+ list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group)
+}
+#' Navigate and play supplied analytical states through the common chart lifecycle
+#' @param chart A retained chart or process scene; scientific states are supplied.
+#' @param frames Existing supplied frames or relationship/process frames.
+#' @param index One-based initial supplied frame position.
+#' @param labels Optional readable labels, one per registered frame.
+#' @param interval Playback interval in milliseconds, at least16.
+#' @param loop Whether playback wraps at the last frame.
+#' @param autoplay Start automatically; FALSE respects motion preferences by default.
+#' @param show_controls Show keyboard-operable frame/play controls.
+#' @param playback_group Optional shared playback group; frames align by typed keys, not positions.
+#' @param transport auto, columns or rows.
+#' @param width,height,elementId Standard widget placement settings.
+#' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
+#' @export
+vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL) {
+ first<-.vi_frame_chart(chart,frames,index);widget<-vi_widget(first,width=width,height=height,transport=transport,elementId=elementId)
+ spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget)
+ wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
+ htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
+}
+#' Bind supplied frame navigation to an already rendered Shiny chart
+#' @param proxy A vi_proxy; optional frames in vi_proxy links standalone player readback.
+#' @param frames,chart,index,labels,interval,loop,autoplay,show_controls,playback_group,transport Same as vi_evolution.
+#' @return Proxy invisibly; vi_state reports actual browser application and playback state.
+#' @export
+vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto") {
+ .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-proxy$chart
+ spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport)
+ .vi_send(proxy,"frames",spec=spec)
+ proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;invisible(proxy)
+}
+#' Seek an existing supplied frame in a Shiny evolution widget
+#' @param proxy A bound vi_proxy.
+#' @param index One-based supplied frame position.
+#' @param frame_key Optional exact supplied key table, using vi_frame_index; choose index or key.
+#' @return Proxy invisibly; no intermediate analytical state is estimated.
+#' @export
+vi_seek <- function(proxy,index=NULL,frame_key=NULL) {
+ .vi_proxy_check(proxy)
+ if(!is.null(frame_key)){if(!is.null(index)||is.null(proxy$frame_source))stop("VI_SEEK: choose one index or a key with bound frames",call.=FALSE);index<-vi_frame_index(proxy$frame_source,frame_key)}
+ .vi_parameter_number(index,"index",1,integer=TRUE)
+ if(is.null(index))stop("VI_SEEK: supply one index or exact frame key",call.=FALSE)
+ .vi_send(proxy,"playback",command="seek",index=as.integer(index))
+}
+#' Start playback of supplied frames in Shiny
+#' @param proxy A bound vi_proxy.
+#' @param interval Optional new interval in milliseconds, at least16.
+#' @param loop Optional wrap setting; NULL keeps the registered setting.
+#' @return Proxy invisibly; playback advances supplied states only.
+#' @export
+vi_play <- function(proxy,interval=NULL,loop=NULL){.vi_parameter_number(interval,"interval",16);.vi_parameter_flag(loop,"loop",TRUE);.vi_send(proxy,"playback",command="play",interval=interval,loop=loop)}
+#' Pause supplied frame playback in Shiny
+#' @param proxy A bound vi_proxy.
+#' @return Proxy invisibly; current supplied frame stays visible.
+#' @export
+vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")

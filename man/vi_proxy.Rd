@@ -4,9 +4,10 @@
 \alias{vi_proxy}
 \title{Target an existing live chart in a Shiny consumer}
 \usage{
-vi_proxy(output_id, session = NULL, chart = NULL)
+vi_proxy(output_id, session = NULL, chart = NULL, frames = NULL)
 }
 \arguments{
+\item{frames}{Optional supplied frames matching an evolution widget, for lazy current-frame R-template synchronization.}
 \item{output_id}{Output id, local to the supplied Shiny session/module.}
 
 \item{session}{Shiny session; NULL uses the current reactive domain.}

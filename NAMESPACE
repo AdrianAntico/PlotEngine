@@ -173,6 +173,11 @@ export(vi_update_many)
 export(vi_frame_transition)
 export(vi_relationship_transition)
 
+export(vi_evolution)
+export(vi_bind_frames)
+export(vi_seek)
+export(vi_play)
+export(vi_pause)
 export(vi_vector_field)
 export(vi_contour_geometry)
 

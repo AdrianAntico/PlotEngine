@@ -50,7 +50,7 @@
     var s=state(t), out={revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
       chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
       handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:root.VISelection?root.VISelection.read(t.chart):null,batch:s.batch || null,
-      recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null};
+      recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null,playback:root.VIPlayer?root.VIPlayer.state(t.el):null};
     if (includeOption) {
       out.option=copy(t.chart.getOption());
       out.callback_readback='text descriptors; not executable';
@@ -178,10 +178,18 @@
       s.tokens[x.token]=x.request;
     }
       if(x.op==='readback')return emit(t,true);
-      if(s.needsRecovery && x.op!=='chart')throw new Error('VI_UPDATE_RECOVERY: supply a complete chart after engine failure');
-      if(x.op==='chart') {
+      if(s.needsRecovery && !['chart','frames','playback'].includes(x.op))throw new Error('VI_UPDATE_RECOVERY: supply a complete chart after engine failure');
+      if(x.op==='frames') {
+        root.VIPlayer.attach(t.el,x.spec,x.initial,{update:root.VisualizationIntelligence.updateMany,state:root.VisualizationIntelligence.state,emit:function(el){return emit(target(el),false);}});
+        t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
+      } else if(x.op==='playback') {
+        if(x.command==='seek')root.VIPlayer.seek(t.el,x.index);else if(x.command==='play')root.VIPlayer.play(t.el,{interval:x.interval,loop:x.loop});else if(x.command==='pause')root.VIPlayer.pause(t.el);else throw Error('VI_PLAYBACK: unknown command');
+        t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
+      } else if(x.op==='chart') {
         object(x.widget,'VI_UPDATE_WIDGET');object(x.widget.option,'VI_UPDATE_OPTION');
         var c=Object.assign({},x.widget.controls || {});
+        if(x.player_frame)c.on=s.controls.on;
+
         // Placement owns the connection group. A retained standalone chart
         // template must not silently disconnect its board/tab consumer.
         if(c.group==null && controlsFromDOM(t.el).group){c.group=controlsFromDOM(t.el).group;c.connect=controlsFromDOM(t.el).connect;}
@@ -192,6 +200,7 @@
         var recover=!!s.needsRecovery,oldId=t.chart.id;
         c.update=recover?'replace':'reset';
         s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';
+        if(!x.player_frame&&root.VIPlayer&&root.VIPlayer.has(t.el))root.VIPlayer.pause(t.el);
         if(recover && s.finish){t.chart.off('finished',s.finish);s.finish=null;}
         complete=recover?null:watch(t,s);mutating=true;t.widget.renderValue({option:option,controls:c});
         if(recover){
@@ -203,6 +212,7 @@
         if(root.VISelection)root.VISelection.select(t.chart,selectedKeys,true,true);
         s.controls=c;s.initialized=true;known=!!x.metadata_known;
         s.metadata=known ? copy(x.metadata) : null;s.metadata_status=known ? 'current' : 'unknown';
+        if(!x.player_frame&&root.VIPlayer)root.VIPlayer.synchronize(t.el,s.metadata);
       } else if(x.op==='selection') {
         if(!root.VISelection)throw new Error('VI_SELECTION: mechanism unavailable');
         mutating=true;root.VISelection.select(t.chart,x.keys,x.selected,x.replace);
@@ -229,6 +239,7 @@
       // Acknowledgement is explicitly model application, not a claim of animation completion.
       var result=emit(t,false);if(complete)complete(s.revision);return result;
     } catch(e) {
+      if(['frames','playback'].includes(x.op)){t=target(t.el);s=state(t);if(s.needsRecovery)mutating=true;}
       s.status=mutating ? 'failed' : 'refused';s.stage='not_applied';s.error=String(e.message || e);
       if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
       if(mutating){s.metadata=null;s.metadata_status='uncertain';s.needsRecovery=true;}
@@ -279,7 +290,12 @@
   }
   root.VisualizationIntelligence={
     attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.error=null;s.stage='model_applied';s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';s.status='mounted';if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
-    updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset};})});},
+    updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset,player_frame:u.player_frame};})});},
+    registerFrames:function(value,wire,initial){var x=decode(wire);x.id=target(value).el.id;x.initial=initial;return run(x);},
+    seek:function(value,index){var t=target(value);return run({id:t.el.id,op:'playback',command:'seek',index:index});},
+    play:function(value,settings){var t=target(value);settings=settings||{};return run({id:t.el.id,op:'playback',command:'play',interval:settings.interval,loop:settings.loop});},
+    pause:function(value){var t=target(value);return run({id:t.el.id,op:'playback',command:'pause'});},
+    frameState:function(value){return root.VIPlayer.state(target(value).el);},
     select:function(value,keys,settings){var t=target(value);settings=settings||{};return run({id:t.el.id,op:'selection',keys:keys,selected:settings.selected!==false,replace:!!settings.replace});},
     getChart:function(value){return target(value).chart;},
     state:function(value,includeOption){return read(target(value),includeOption);},

@@ -4,6 +4,8 @@ VisualizationIntelligence 0.3.0 draws [Apache ECharts](https://echarts.apache.or
 
 An omitted theme uses the built-in theme `vi`. `vi_controls(theme = "vi-dark")` selects the matching dark theme. A field you set replaces that default.
 
+The [Apache ECharts example gallery](https://echarts.apache.org/examples/en/) is the rendering reference for the same engine. A VI chart is the R call below its picture: a table or a native option, the harbor theme already applied, and supplied rows left as supplied. Linked pages, scene transitions, vector fields, contour paths, and a transition-system board are ordinary public calls.
+
 Prepared charts draw the rows, units, and currentness you supply. Fitting, binning, and missing scene entities stay with the caller. A caption such as `Source: quarters; currentness: unknown` is the metadata from the example, printed by the chart.
 
 This development candidate uses the selected hybrid API: named constructors, composable layers and full native ECharts access. See [the public API](inst/API_DIRECTION_0_3_0.md), [live updates](inst/LIVE_UPDATE_1_0.md), [scene/selection workflows](inst/PRODUCT_COMPLETION_1_1.md) and the [capability catalog](inst/catalog/OVERVIEW-0.3.0.md). Exact engineering results and limitations are separate from release qualification; AnalyticsWorkstation integration remains a separate migration.
@@ -56,6 +58,187 @@ Previews use one width. The light and dark cafe charts lead. Each picture is the
 <img src="man/figures/vi-sections.png" width="240" alt="Open sections: regional lines, then the scoring pipeline">
 </p>
 
+### Supplied geometry and linked views
+
+<p>
+<img src="man/figures/vi-flow.png" width="240" alt="Supplied flow arrows with two phase trajectories">
+<img src="man/figures/vi-contours.png" width="240" alt="Supplied contour paths: one outer boundary and two disconnected modes">
+<img src="man/figures/vi-linked.png" width="240" alt="Linked revenue bars and visits line sharing one category axis">
+<img src="man/figures/vi-transitions.png" width="240" alt="Transition matrix, directed graph, holding curve, and population curve">
+</p>
+
+## Supplied flow field
+
+<img src="man/figures/vi-flow.png" width="720" alt="Navy arrows for a supplied flow field, with amber and teal phase trajectories">
+
+Endpoints and path vertices are the rows you pass. The arrows are the segment from each start to each end. The dashed lines keep the supplied order of each trajectory. Nothing in between is filled in.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+field <- data.table::data.table(
+  id = sprintf("v%02d", 1:12),
+  x = c(0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3),
+  y = c(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2),
+  xend = c(0.35, 1.05, 1.70, 2.45, 0.60, 1.20, 1.85, 2.40, 0.55, 1.20, 1.75, 2.40),
+  yend = c(0.55, 0.65, 0.55, 0.25, 1.25, 1.25, 0.85, 0.65, 1.75, 1.45, 1.40, 1.65)
+)
+flow <- VisualizationIntelligence::vi_vector_field(
+  field, "x", "y", "xend", "yend", id = "id",
+  title = "Supplied flow field and phase trajectories",
+  x_label = "State x (m)", y_label = "State y (m)",
+  xlim = c(-0.2, 3.2), ylim = c(-0.2, 2.3),
+  metadata = list(
+    source = list(id = "illustrative upstream export"),
+    currentness = "unknown",
+    meaning = "Endpoints supplied by the owner. Observed A and simulated B stay separate paths."
+  )
+)
+flow$option$title$subtext <- "Source: illustrative upstream export; currentness: unknown"
+paths <- list(
+  "observed A" = list(color = "#e07a2f", x = c(0.10, 0.35, 0.70, 1.05, 1.30), y = c(0.15, 0.45, 0.80, 1.02, 1.12)),
+  "simulated B" = list(color = "#0e8f7a", x = c(2.90, 2.55, 2.20, 1.85, 1.60), y = c(1.90, 1.65, 1.35, 1.13, 1.05))
+)
+for (name in names(paths)) {
+  path <- paths[[name]]
+  flow$option$series[[length(flow$option$series) + 1L]] <- list(
+    id = name, name = name, type = "line", smooth = FALSE,
+    symbol = "circle", symbolSize = 7,
+    lineStyle = list(width = 2.5, type = "dashed", color = path$color),
+    itemStyle = list(color = path$color),
+    data = Map(function(x, y) list(x, y), path$x, path$y)
+  )
+}
+VisualizationIntelligence::vi_render(flow, width = 960, height = 540)
+```
+
+</details>
+
+## Supplied contour paths
+
+<img src="man/figures/vi-contours.png" width="720" alt="A navy outer contour and two amber inner contours that do not touch">
+
+Each path is the vertex order you supply, including the repeated first point that closes it. The two inner paths share a level label and stay separate polygons.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+contours <- data.table::data.table(
+  path = c(rep("outer", 10), rep("mode A", 7), rep("mode B", 7)),
+  level = c(rep("90% supplied mass", 10), rep("50% supplied mass", 14)),
+  x = c(-2, -1.5, -0.3, 1, 2, 2.2, 1.5, 0.2, -1.1, -2,
+        -1, -0.6, 0.1, 0.5, 0.2, -0.4, -1,
+        0.5, 0.7, 1.25, 1.6, 1.35, 0.8, 0.5),
+  y = c(-1, -2, -2.1, -1.4, -0.2, 1, 2.1, 2.3, 1.5, -1,
+        -0.6, -1.1, -0.8, 0, 0.5, 0.3, -0.6,
+        0.8, 0.3, 0.4, 1, 1.6, 1.5, 0.8)
+)
+chart <- VisualizationIntelligence::vi_contour_geometry(
+  contours, "x", "y", "path", "level",
+  title = "Supplied joint uncertainty: disconnected modes",
+  x_label = "Parameter alpha", y_label = "Parameter beta",
+  xlim = c(-2.5, 2.6), ylim = c(-2.5, 2.7),
+  metadata = list(
+    source = list(id = "illustrative supplied boundary export"),
+    currentness = "unknown",
+    uncertainty = list(meaning = "Owner-labelled boundaries. No density is calculated here.")
+  )
+)
+chart$option$title$subtext <- "Source: illustrative supplied boundary export; currentness: unknown"
+VisualizationIntelligence::vi_render(chart, width = 960, height = 540)
+```
+
+</details>
+
+## Linked revenue and visits
+
+<img src="man/figures/vi-linked.png" width="760" alt="Two charts of the same months, linked so a hover on one highlights the other">
+
+`link` puts both charts in one ECharts group and connects them. Hovering a month on either panel shows that month on the other. The picture is the resting page.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+orders <- data.table::data.table(
+  month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  revenue = c(42, 48, 45, 61, 58, 72),
+  visits = c(320, 340, 300, 410, 390, 460)
+)
+meta <- list(
+  source = list(id = "orders"), currentness = "unknown",
+  units = list(
+    list(ref = VisualizationIntelligence::vi_ref("revenue"), unit = "USD"),
+    list(ref = VisualizationIntelligence::vi_ref("visits"), unit = "count")
+  ),
+  limitations = "Literal illustrative inputs for the README."
+)
+revenue <- VisualizationIntelligence::vi_create(
+  orders, "month", "revenue", type = "bar", title = "Revenue", metadata = meta
+)
+visits <- VisualizationIntelligence::vi_create(
+  orders, "month", "visits", type = "line", title = "Visits", metadata = meta
+)
+VisualizationIntelligence::vi_board_html(VisualizationIntelligence::vi_board(list(
+  VisualizationIntelligence::vi_panel(revenue, height = "420px"),
+  VisualizationIntelligence::vi_panel(visits, height = "420px")
+), columns = 2, link = "cafe"))
+```
+
+</details>
+
+## Supplied transition system
+
+<img src="man/figures/vi-transitions.png" width="760" alt="Four coordinated views of one supplied transition system, focused on Active">
+
+One call draws the matrix, the directed graph, the holding curve, and the population curve. A focus highlights that state's outgoing edges and draws that state's curves. Explicit zeros stay visible. Pairs you leave out stay out.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+states <- data.table::data.table(
+  id = c("active", "paused", "completed"),
+  label = c("Active", "Paused", "Completed")
+)
+transitions <- data.table::data.table(
+  from = c("active", "active", "active", "paused", "paused", "paused", "completed"),
+  to = c("active", "paused", "completed", "active", "paused", "completed", "completed"),
+  value = c(0.7, 0.3, 0, 0.2, 0.6, 0.2, 1)
+)
+holding <- data.table::data.table(
+  state = c("active", "active", "active", "active", "paused", "paused", "paused", "paused"),
+  duration = c(0, 0.5, 2, 5, 0, 0.5, 2, 5),
+  value = c(0, 0.4, 0.22, 0.03, 0, 0.1, 0.3, 0.12)
+)
+populations <- data.table::data.table(
+  state = rep(c("active", "paused", "completed"), each = 4),
+  time = rep(c(0, 1, 2.5, 5), 3),
+  value = c(100, 70, 52, 36, 0, 30, 34, 28, 0, 0, 14, 36)
+)
+views <- VisualizationIntelligence::vi_transition_views(
+  states, transitions, holding, populations,
+  focus = "active",
+  value_label = "Supplied interval probability",
+  holding_label = "Supplied density",
+  population_label = "Supplied population",
+  time_label = "Elapsed days",
+  value_limits = c(0, 1),
+  metadata = list(
+    source = list(id = "illustrative upstream export"),
+    currentness = "unknown",
+    meaning = "Supplied probabilities, densities, and counts. Absent pairs stay absent."
+  )
+)
+VisualizationIntelligence::vi_board_html(
+  VisualizationIntelligence::vi_board(views, columns = 2)
+)
+```
+
+</details>
+
 ## Available in this version
 
 - Native ECharts options: bars, lines, pies, two axes, zoom, a toolbox, and click handlers.
@@ -63,6 +246,9 @@ Previews use one width. The light and dark cafe charts lead. Each picture is the
 - A custom series whose painter is a JavaScript function you register by name.
 - Boards, tabs, and sections.
 - Process scenes from the nodes, edges, and groups you supply, including a transition when the next scene replaces the current chart.
+- Supplied vector fields and contour paths. Vertices and endpoints stay yours; the chart draws the segments.
+- A board `link` that connects the panels' tooltips.
+- A transition-system board: matrix, directed graph, holding curve, and population curve from one supplied registry.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
 
 Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.
