@@ -1,0 +1,15 @@
+scenario,id,parent,label,value
+Reference,portfolio,,Portfolio,100
+Reference,operations,portfolio,Operations,60
+Reference,research,portfolio,Research,40
+Reference,ops:delivery,operations,Delivery,35
+Reference,ops:support,operations,Support,25
+Reference,research:delivery,research,Delivery,30
+Reference,research:exploration,research,Exploration,10
+Alternative,portfolio,,Portfolio,120
+Alternative,operations,portfolio,Operations,70
+Alternative,research,portfolio,Research,50
+Alternative,ops:delivery,operations,Delivery,45
+Alternative,ops:support,operations,Support,25
+Alternative,research:delivery,research,Delivery,30
+Alternative,research:exploration,research,Exploration,20
