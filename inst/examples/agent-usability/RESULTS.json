@@ -1,0 +1,73 @@
+{
+  "source": "e0ce7901a1878249e5be6650810781439986514d",
+  "baseline": "34b4f416db99dd257e73b02de58457a00b8a74f0",
+  "focused_tests": {
+    "test-agent-discovery.R": {
+      "passed": 35,
+      "failed": 0,
+      "errors": 0
+    },
+    "test-intent-discovery.R": {
+      "passed": 200,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "browser_checks": {
+    "advanced": 20,
+    "convenience_exact_values": 2,
+    "failed": 0
+  },
+  "metrics": {
+    "effects": {
+      "full_bytes": 2976,
+      "compact_bytes": 894,
+      "selected_capabilities": 1,
+      "unfiltered_capabilities": 16,
+      "constructor": "vi_forest",
+      "tokens": null,
+      "tokens_status": "unmeasured; no tokenizer",
+      "method": "Identical filtered result set, compact vs full UTF-8 JSON; no whitespace, auto_unbox TRUE, digits17"
+    },
+    "posterior": {
+      "full_bytes": 3658,
+      "compact_bytes": 955,
+      "selected_capabilities": 1,
+      "unfiltered_capabilities": 2,
+      "constructor": "vi_contour_geometry",
+      "tokens": null,
+      "tokens_status": "unmeasured; no tokenizer",
+      "method": "Identical filtered result set, compact vs full UTF-8 JSON; no whitespace, auto_unbox TRUE, digits17"
+    },
+    "phase": {
+      "full_bytes": 2850,
+      "compact_bytes": 1079,
+      "selected_capabilities": 1,
+      "unfiltered_capabilities": 2,
+      "constructor": "vi_vector_field",
+      "tokens": null,
+      "tokens_status": "unmeasured; no tokenizer",
+      "method": "Identical filtered result set, compact vs full UTF-8 JSON; no whitespace, auto_unbox TRUE, digits17"
+    }
+  },
+  "construction": {
+    "advanced_first_valid": 3,
+    "modified_effect_first_valid": true
+  },
+  "diagnostics": [
+    "Initial convenience test expected Heatmap vi_chart; corrected to existing vi_visualization, no runtime change.",
+    "Initial convenience CLI export refused nonexistent parent directory; example now creates it and installed rerun succeeds.",
+    "Initial scene screenshot captured entrance animation; final screenshot waits for settled paint."
+  ],
+  "limits": [
+    "No measured token or cognitive effort claim.",
+    "Compatibility is declared metadata, not inferred analytical validity.",
+    "No broad concurrency, sustained memory, GPU or accessibility qualification."
+  ],
+  "source_files": {
+    "R/capability_discovery.R": "605e2b44757df30764286ceb3a99ca54d0dec0eaee5ad3d290efe6cad9749bbf",
+    "inst/catalog/visualization-capabilities-0.3.0.json": "af50c9db6185f79ba15b8ac81b4ec1e30f2a284922556df71a1c1353ddae1f8c",
+    "inst/examples/agent-usability/workflow.R": "220ebf94bb87acd8c0df9d1333f51aedca65999f0da9e261be524fae003baa46",
+    "inst/examples/agent-convenience.R": "074407d396f60dcbd16d2d36fea0651ea2774c8c0d4c3a7d68e21b073d4477a0"
+  }
+}

@@ -1,0 +1,1913 @@
+{
+  "checks": {
+    "effects_painted": true,
+    "effects_changed_painted": true,
+    "posterior_painted": true,
+    "original_estimates": true,
+    "modified_mapping": true,
+    "modified_dark_paint": true,
+    "posterior_vertices": true,
+    "posterior_draws": true,
+    "scene_three_views": true,
+    "physical_identity_link": true,
+    "shared_exact_half": true,
+    "reordered_points": true,
+    "supplied_vector_endpoints": true,
+    "identity_retained": true,
+    "absent_membership": true,
+    "absent_selection_latent": true,
+    "exact_scenario_time": true,
+    "alternative_values": true,
+    "same_instances": true,
+    "supplied_state_meaning": true
+  },
+  "snapshots": {
+    "effects": [
+      {
+        "id": "htmlwidget-2079e4233a6cd7ea5434",
+        "instance": "ec_1792963847306",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-1",
+                "coords": [
+                  [
+                    0.6,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-2",
+                "coords": [
+                  [
+                    0.6,
+                    -0.12
+                  ],
+                  [
+                    0.6,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-3",
+                "coords": [
+                  [
+                    1,
+                    -0.12
+                  ],
+                  [
+                    1,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-4",
+                "coords": [
+                  [
+                    1.1,
+                    1
+                  ],
+                  [
+                    1.6,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-5",
+                "coords": [
+                  [
+                    1.1,
+                    0.88
+                  ],
+                  [
+                    1.1,
+                    1.12
+                  ]
+                ]
+              },
+              {
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-6",
+                "coords": [
+                  [
+                    1.6,
+                    0.88
+                  ],
+                  [
+                    1.6,
+                    1.12
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "id": "effect-0",
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "value": [
+                  0.8,
+                  0
+                ]
+              },
+              {
+                "id": "effect-1",
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "value": [
+                  1.3,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            [
+              0.8,
+              0
+            ],
+            [
+              1.3,
+              1
+            ]
+          ]
+        ],
+        "metadata": {
+          "effect_intervals": {
+            "mapping": {
+              "label": "term",
+              "estimate": "effect",
+              "lower": "lower",
+              "upper": "upper",
+              "id": null
+            },
+            "identities": [
+              1,
+              2
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "kind": "supplied interval",
+            "level": null,
+            "reference": null,
+            "meaning": "Supplied row order and endpoints; missing interval is not zero uncertainty. No pooling, ranking, significance test or interval estimation."
+          }
+        },
+        "selection": {
+          "keys": [],
+          "active": [],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      }
+    ],
+    "effects_changed": [
+      {
+        "id": "htmlwidget-d356dc21114344256973",
+        "instance": "ec_1792963847590",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.9,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-1",
+                "coords": [
+                  [
+                    0.6,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.9,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-2",
+                "coords": [
+                  [
+                    0.6,
+                    -0.12
+                  ],
+                  [
+                    0.6,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.9,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-3",
+                "coords": [
+                  [
+                    1,
+                    -0.12
+                  ],
+                  [
+                    1,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.2,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-4",
+                "coords": [
+                  [
+                    1.1,
+                    1
+                  ],
+                  [
+                    1.6,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.2,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-5",
+                "coords": [
+                  [
+                    1.1,
+                    0.88
+                  ],
+                  [
+                    1.1,
+                    1.12
+                  ]
+                ]
+              },
+              {
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.2,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-6",
+                "coords": [
+                  [
+                    1.6,
+                    0.88
+                  ],
+                  [
+                    1.6,
+                    1.12
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "id": "effect-0",
+                "name": "A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.9,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "value": [
+                  0.9,
+                  0
+                ]
+              },
+              {
+                "id": "effect-1",
+                "name": "B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.2,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "value": [
+                  1.2,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            [
+              0.9,
+              0
+            ],
+            [
+              1.2,
+              1
+            ]
+          ]
+        ],
+        "metadata": {
+          "effect_intervals": {
+            "mapping": {
+              "label": "term",
+              "estimate": "adjusted",
+              "lower": "lower",
+              "upper": "upper",
+              "id": null
+            },
+            "identities": [
+              1,
+              2
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "kind": "supplied interval",
+            "level": null,
+            "reference": null,
+            "meaning": "Supplied row order and endpoints; missing interval is not zero uncertainty. No pooling, ranking, significance test or interval estimation."
+          }
+        },
+        "selection": {
+          "keys": [],
+          "active": [],
+          "latent": []
+        },
+        "background": "#0f172a",
+        "canvas": 2
+      }
+    ],
+    "posterior": [
+      {
+        "id": "htmlwidget-581c422fbd238e0525dc",
+        "instance": "ec_1792963847873",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "path-1",
+                "name": "boundary",
+                "value": "0.7",
+                "coords": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "name": "A",
+                "value": [
+                  0.2,
+                  0.3
+                ]
+              },
+              {
+                "name": "B",
+                "value": [
+                  0.6,
+                  0.7
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            [
+              0.2,
+              0.3
+            ],
+            [
+              0.6,
+              0.7
+            ]
+          ]
+        ],
+        "metadata": {
+          "geometry": {
+            "type": "supplied_contour_vertices",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "path": "path",
+              "level": "level"
+            },
+            "paths": {
+              "keys": {
+                "level": [
+                  0.7
+                ],
+                "path": [
+                  "boundary"
+                ]
+              },
+              "input_rows": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ]
+            },
+            "interpolation": "visual connections only; vertices and closure are supplied",
+            "kind": "supplied density ordinate",
+            "points": {
+              "mapping": {
+                "x": "x",
+                "y": "y",
+                "id": "id"
+              },
+              "input_rows": [
+                1,
+                2
+              ],
+              "identities": [
+                "A",
+                "B"
+              ],
+              "metadata": [],
+              "relationship": "Supplied overlay only; no inferred containment, pairing, probability mass or coverage."
+            }
+          }
+        },
+        "selection": {
+          "keys": [],
+          "active": [],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      }
+    ],
+    "initial": [
+      {
+        "id": "htmlwidget-70f8616399ed047bd50a",
+        "instance": "ec_1792963848155",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "vector-1",
+                "name": "A",
+                "coords": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0.5,
+                    1.5
+                  ]
+                ]
+              },
+              {
+                "id": "vector-2",
+                "name": "B",
+                "coords": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1.5,
+                    2.5
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          },
+          "geometry": {
+            "type": "supplied_vector_endpoints",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "xend": "xend",
+              "yend": "yend",
+              "id": "id"
+            },
+            "input_rows": [
+              1,
+              2
+            ],
+            "identities": [
+              "A",
+              "B"
+            ],
+            "interpolation": "visual segment only; no analytical intermediate states"
+          }
+        },
+        "selection": {
+          "keys": [],
+          "active": [],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      },
+      {
+        "id": "htmlwidget-739a224aa982fc2ef826",
+        "instance": "ec_1792963848156",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [],
+          "active": [],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      },
+      {
+        "id": "htmlwidget-40d7453934bcd20ade7f",
+        "instance": "ec_1792963848157",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              20
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [],
+          "active": [],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      }
+    ],
+    "selected": [
+      {
+        "id": "htmlwidget-70f8616399ed047bd50a",
+        "instance": "ec_1792963848155",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "vector-1",
+                "name": "A",
+                "coords": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0.5,
+                    1.5
+                  ]
+                ]
+              },
+              {
+                "id": "vector-2",
+                "name": "B",
+                "coords": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1.5,
+                    2.5
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          },
+          "geometry": {
+            "type": "supplied_vector_endpoints",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "xend": "xend",
+              "yend": "yend",
+              "id": "id"
+            },
+            "input_rows": [
+              1,
+              2
+            ],
+            "identities": [
+              "A",
+              "B"
+            ],
+            "interpolation": "visual segment only; no analytical intermediate states"
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [],
+          "latent": [
+            "node:19:character:character2:VB"
+          ]
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      },
+      {
+        "id": "htmlwidget-739a224aa982fc2ef826",
+        "instance": "ec_1792963848156",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      },
+      {
+        "id": "htmlwidget-40d7453934bcd20ade7f",
+        "instance": "ec_1792963848157",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              20
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1
+            ],
+            "input_rows": [
+              1,
+              2
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      }
+    ],
+    "half": [
+      {
+        "id": "htmlwidget-70f8616399ed047bd50a",
+        "instance": "ec_1792963848155",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "vector-1",
+                "name": "B",
+                "coords": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2.5,
+                    4.5
+                  ]
+                ]
+              },
+              {
+                "id": "vector-2",
+                "name": "A",
+                "coords": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1.5,
+                    3.5
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 1,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0.5
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              1,
+              0
+            ],
+            "input_rows": [
+              3,
+              4
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          },
+          "geometry": {
+            "type": "supplied_vector_endpoints",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "xend": "xend",
+              "yend": "yend",
+              "id": "id"
+            },
+            "input_rows": [
+              1,
+              2
+            ],
+            "identities": [
+              "B",
+              "A"
+            ],
+            "interpolation": "visual segment only; no analytical intermediate states"
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [],
+          "latent": [
+            "node:19:character:character2:VB"
+          ]
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      },
+      {
+        "id": "htmlwidget-739a224aa982fc2ef826",
+        "instance": "ec_1792963848156",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 1,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0.5
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              1,
+              0
+            ],
+            "input_rows": [
+              3,
+              4
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      },
+      {
+        "id": "htmlwidget-40d7453934bcd20ade7f",
+        "instance": "ec_1792963848157",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              2,
+              25
+            ],
+            [
+              1,
+              15
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 1,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0.5
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              1,
+              0
+            ],
+            "input_rows": [
+              3,
+              4
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      }
+    ],
+    "last": [
+      {
+        "id": "htmlwidget-70f8616399ed047bd50a",
+        "instance": "ec_1792963848155",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "vector-1",
+                "name": "A",
+                "coords": [
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    3.5,
+                    5.5
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 2,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                3
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": 0,
+            "input_rows": 5,
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          },
+          "geometry": {
+            "type": "supplied_vector_endpoints",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "xend": "xend",
+              "yend": "yend",
+              "id": "id"
+            },
+            "input_rows": 1,
+            "identities": "A",
+            "interpolation": "visual segment only; no analytical intermediate states"
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [],
+          "latent": [
+            "node:19:character:character2:VB"
+          ]
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      },
+      {
+        "id": "htmlwidget-739a224aa982fc2ef826",
+        "instance": "ec_1792963848156",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              3,
+              5
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 2,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                3
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": 0,
+            "input_rows": 5,
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [],
+          "latent": [
+            "node:19:character:character2:VB"
+          ]
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      },
+      {
+        "id": "htmlwidget-40d7453934bcd20ade7f",
+        "instance": "ec_1792963848157",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              3,
+              18
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 2,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                3
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": 0,
+            "input_rows": 5,
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [],
+          "latent": [
+            "node:19:character:character2:VB"
+          ]
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      }
+    ],
+    "alternative": [
+      {
+        "id": "htmlwidget-70f8616399ed047bd50a",
+        "instance": "ec_1792963848155",
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "vector-1",
+                "name": "B",
+                "coords": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    4.5,
+                    6.5
+                  ]
+                ]
+              },
+              {
+                "id": "vector-2",
+                "name": "A",
+                "coords": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2.5,
+                    4.5
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 4,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "alternative"
+              ],
+              "time": [
+                2
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              1,
+              0
+            ],
+            "input_rows": [
+              8,
+              9
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          },
+          "geometry": {
+            "type": "supplied_vector_endpoints",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "xend": "xend",
+              "yend": "yend",
+              "id": "id"
+            },
+            "input_rows": [
+              1,
+              2
+            ],
+            "identities": [
+              "B",
+              "A"
+            ],
+            "interpolation": "visual segment only; no analytical intermediate states"
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [],
+          "latent": [
+            "node:19:character:character2:VB"
+          ]
+        },
+        "background": "#ffffff",
+        "canvas": 2
+      },
+      {
+        "id": "htmlwidget-739a224aa982fc2ef826",
+        "instance": "ec_1792963848156",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              4,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 4,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "alternative"
+              ],
+              "time": [
+                2
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              1,
+              0
+            ],
+            "input_rows": [
+              8,
+              9
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      },
+      {
+        "id": "htmlwidget-40d7453934bcd20ade7f",
+        "instance": "ec_1792963848157",
+        "series": [
+          {
+            "type": "scatter"
+          }
+        ],
+        "points": [
+          [
+            [
+              4,
+              29
+            ],
+            [
+              2,
+              19
+            ]
+          ]
+        ],
+        "metadata": {
+          "state_kind": "simulated",
+          "source": {
+            "id": "explicit synthetic upstream states"
+          },
+          "frame": {
+            "index": 4,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "alternative"
+              ],
+              "time": [
+                2
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              1,
+              0
+            ],
+            "input_rows": [
+              8,
+              9
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          }
+        },
+        "selection": {
+          "keys": [
+            "node:19:character:character2:VB"
+          ],
+          "active": [
+            "node:19:character:character2:VB"
+          ],
+          "latent": []
+        },
+        "background": "#ffffff",
+        "canvas": 1
+      }
+    ]
+  }
+}

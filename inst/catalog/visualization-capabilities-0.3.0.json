@@ -339,7 +339,29 @@
                 "y": "value"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "supplied_frames",
+              "identity_selection"
+            ],
+            "interaction_requirements": {
+              "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.",
+              "identity_selection": "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+            },
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -406,7 +428,8 @@
             "limits": "Explicitly select target/group. Canonical R/forecast_engine_local.R inspected; uncertainty meaning and predictive_distribution remain owner supplied; not executed here.",
             "owner_rule": "VI consumes supplied results; the named package retains computation and scientific meaning."
           }
-        ]
+        ],
+        "related": []
       }
     },
     {
@@ -609,7 +632,29 @@
                 "y": "value"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "supplied_frames",
+              "identity_selection"
+            ],
+            "interaction_requirements": {
+              "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.",
+              "identity_selection": "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+            },
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -648,7 +693,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -773,7 +819,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -967,7 +1014,29 @@
                 "y": "outcome"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "supplied_frames",
+              "identity_selection"
+            ],
+            "interaction_requirements": {
+              "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.",
+              "identity_selection": "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+            },
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -1020,6 +1089,12 @@
             "status": "SOURCE_INSPECTED",
             "limits": "Retain frontier lineage/trust/feasibility. Rendering is not a recommendation or permission to execute. R/vnext_frontier_optimization.R inspected; not executed here.",
             "owner_rule": "VI consumes supplied results; the named package retains computation and scientific meaning."
+          }
+        ],
+        "related": [
+          {
+            "id": "echarts.parallel",
+            "relationship": "compare_supplied_dimensions"
           }
         ]
       }
@@ -1138,7 +1213,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -1285,7 +1361,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -1378,7 +1455,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -1496,7 +1574,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -1712,11 +1791,69 @@
         "groups": [
           "heatmap"
         ],
-        "intents": [],
-        "constructors": [],
-        "construction_status": "CATALOG_ONLY",
-        "workflows": [],
-        "ecosystem": []
+        "intents": [
+          {
+            "id": "echarts.heatmap.supplied",
+            "phrases": [
+              "supplied heatmap cells"
+            ]
+          }
+        ],
+        "constructors": [
+          {
+            "name": "Heatmap",
+            "mapping_roles": [
+              "XVar",
+              "YVar",
+              "ZVar"
+            ],
+            "required_args": [],
+            "input_structure": "Supplied x/y cells and values; no grid estimation or aggregation.",
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "Heatmap",
+              "data": "supplied",
+              "mapping": {
+                "XVar": "x",
+                "YVar": "y",
+                "ZVar": "value"
+              },
+              "args": {}
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "XVar",
+              "YVar",
+              "ZVar"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "Supplied x/y cells and values; no grid estimation or aggregation."
+              }
+            ]
+          }
+        ],
+        "construction_status": "SHARED_SPEC_TEMPLATE",
+        "workflows": [
+          {
+            "id": "agent-convenience",
+            "entry": "examples/agent-convenience.R",
+            "description": "Discover and render supplied cell values and bin counts through shared specs."
+          }
+        ],
+        "ecosystem": [],
+        "related": [],
+        "required_inputs": [
+          "Supplied x/y cells and values; no grid estimation or aggregation."
+        ]
       }
     },
     {
@@ -1893,7 +2030,21 @@
               "data": "supplied",
               "mapping": {},
               "args": {}
-            }
+            },
+            "input_kind": "prepared_network",
+            "required_roles": [],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "prepared_network",
+                "structure": "vi_prepare_network output: supplied nodes and links"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -1932,7 +2083,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -2017,7 +2169,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -2107,7 +2260,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -2275,7 +2429,21 @@
               "data": "supplied",
               "mapping": {},
               "args": {}
-            }
+            },
+            "input_kind": "prepared_hierarchy",
+            "required_roles": [],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "prepared_hierarchy",
+                "structure": "vi_prepare_hierarchy output with explicitly supplied additive values"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -2323,7 +2491,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -2457,7 +2626,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -2625,7 +2795,23 @@
                 ]
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "variables"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -2674,7 +2860,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -2845,7 +3032,21 @@
               "data": "supplied",
               "mapping": {},
               "args": {}
-            }
+            },
+            "input_kind": "prepared_network",
+            "required_roles": [],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "prepared_network",
+                "structure": "vi_prepare_network output: supplied nodes and links"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -2896,7 +3097,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3024,7 +3226,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3160,7 +3363,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3257,7 +3461,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3346,7 +3551,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3436,7 +3642,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3532,7 +3739,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3618,7 +3826,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -3863,7 +4072,24 @@
               "data": "supplied",
               "mapping": {},
               "args": {}
-            }
+            },
+            "input_kind": "prepared_process",
+            "required_roles": [],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "identity_selection"
+            ],
+            "interaction_requirements": {
+              "identity_selection": "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+            },
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "prepared_process",
+                "structure": "vi_prepare_process or selected relationship frame with supplied process metadata"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -3928,6 +4154,12 @@
             "status": "SOURCE_INSPECTED",
             "limits": "Canonical relation direction/status/lifecycle must remain explicit. R/substrate.R inspected; process-table projection is an explicit future adapter opportunity, not an implemented automatic converter.",
             "owner_rule": "VI consumes supplied results; the named package retains computation and scientific meaning."
+          }
+        ],
+        "related": [
+          {
+            "id": "echarts.graph",
+            "relationship": "view_supplied_relationships"
           }
         ]
       }
@@ -4022,7 +4254,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4107,7 +4340,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4192,7 +4426,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4275,7 +4510,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4370,7 +4606,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4473,7 +4710,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4587,7 +4825,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4754,7 +4993,25 @@
                 "z": "z"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "z"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -4801,7 +5058,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4889,7 +5147,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -4976,7 +5235,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5142,7 +5402,26 @@
                 "path": "path"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "z",
+              "path"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -5189,7 +5468,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5275,7 +5555,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5358,7 +5639,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5446,7 +5728,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5533,7 +5816,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5622,7 +5906,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5841,7 +6126,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -5942,7 +6228,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6032,7 +6319,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6113,7 +6401,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6297,7 +6586,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6503,7 +6793,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6582,7 +6873,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6658,7 +6950,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6736,7 +7029,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6858,7 +7152,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -6948,7 +7243,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7049,7 +7345,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7145,7 +7442,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7223,7 +7521,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7319,7 +7618,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7395,7 +7695,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7473,7 +7774,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7750,7 +8052,24 @@
                   ]
                 }
               }
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "table plus supplied uncertainty references"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -7799,7 +8118,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -7998,7 +8318,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -8077,7 +8398,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -8306,7 +8628,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -8389,7 +8712,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -8553,7 +8877,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -8817,7 +9142,33 @@
                 "interval": 500,
                 "loop": false
               }
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "a",
+              "b",
+              "c"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "supplied_frames"
+            ],
+            "interaction_requirements": {
+              "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+            },
+            "external_inputs": [
+              {
+                "reference": "initial",
+                "kind": "table",
+                "structure": "initial fractional composition table plus explicit supplied scenario/time state table"
+              },
+              {
+                "reference": "states",
+                "kind": "table",
+                "structure": "Supplied states with explicit time, entity and scenario columns"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -8884,7 +9235,17 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": [
+          {
+            "id": "analytical.phase_space",
+            "relationship": "view_supplied_state_geometry"
+          },
+          {
+            "id": "analytical.ternary",
+            "relationship": "view_supplied_compositions"
+          }
+        ]
       }
     },
     {
@@ -8974,7 +9335,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9052,7 +9414,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9130,7 +9493,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9282,7 +9646,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9364,7 +9729,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9468,7 +9834,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9567,7 +9934,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9660,7 +10028,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9769,7 +10138,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9901,7 +10271,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -9977,7 +10348,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10053,7 +10425,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10225,7 +10598,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10322,7 +10696,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10541,7 +10916,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10623,7 +10999,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10700,7 +11077,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10783,7 +11161,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -10982,7 +11361,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11141,7 +11521,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11228,7 +11609,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11389,7 +11771,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11550,7 +11933,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11635,7 +12019,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11722,7 +12107,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11867,7 +12253,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -11949,7 +12336,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12092,7 +12480,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12224,7 +12613,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12346,7 +12736,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12427,7 +12818,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12537,7 +12929,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12619,7 +13012,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12723,7 +13117,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12802,7 +13197,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -12994,7 +13390,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13077,7 +13474,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13162,7 +13560,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13268,7 +13667,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13365,7 +13765,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13621,7 +14022,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13706,7 +14108,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -13862,7 +14265,21 @@
               "args": {
                 "kind": "density"
               }
-            }
+            },
+            "input_kind": "prepared_distribution",
+            "required_roles": [],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "prepared_distribution",
+                "structure": "vi_prepare_distribution output with density x/y"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -13923,6 +14340,12 @@
             "status": "SOURCE_INSPECTED",
             "limits": "Check owner refusal before visualization; continuous density is not atom mass. Canonical R/pe.R inspected; installed2.5.3 runtime separately observed, not attributed to canonical SHA.",
             "owner_rule": "VI consumes supplied results; the named package retains computation and scientific meaning."
+          }
+        ],
+        "related": [
+          {
+            "id": "analytical.joint_geometry",
+            "relationship": "compare_supplied_joint_geometry"
           }
         ]
       }
@@ -14053,7 +14476,21 @@
               "args": {
                 "kind": "qq"
               }
-            }
+            },
+            "input_kind": "prepared_distribution",
+            "required_roles": [],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "prepared_distribution",
+                "structure": "vi_prepare_distribution output with supplied theoretical/observed quantiles"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -14103,7 +14540,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14197,11 +14635,69 @@
         "groups": [
           "analytical"
         ],
-        "intents": [],
-        "constructors": [],
-        "construction_status": "CATALOG_ONLY",
-        "workflows": [],
-        "ecosystem": []
+        "intents": [
+          {
+            "id": "analytical.histogram.supplied",
+            "phrases": [
+              "supplied histogram bins"
+            ]
+          }
+        ],
+        "constructors": [
+          {
+            "name": "Histogram",
+            "mapping_roles": [
+              "Lower",
+              "Upper",
+              "Count"
+            ],
+            "required_args": [],
+            "input_structure": "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting.",
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "Histogram",
+              "data": "supplied",
+              "mapping": {
+                "Lower": "lower",
+                "Upper": "upper",
+                "Count": "count"
+              },
+              "args": {}
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "Lower",
+              "Upper",
+              "Count"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting."
+              }
+            ]
+          }
+        ],
+        "construction_status": "SHARED_SPEC_TEMPLATE",
+        "workflows": [
+          {
+            "id": "agent-convenience",
+            "entry": "examples/agent-convenience.R",
+            "description": "Discover and render supplied cell values and bin counts through shared specs."
+          }
+        ],
+        "ecosystem": [],
+        "related": [],
+        "required_inputs": [
+          "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting."
+        ]
       }
     },
     {
@@ -14289,7 +14785,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14377,7 +14874,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14465,7 +14963,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14552,7 +15051,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14642,7 +15142,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14730,7 +15231,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -14877,7 +15379,24 @@
               "args": {
                 "kind": "residuals"
               }
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -14927,7 +15446,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15024,7 +15544,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15112,7 +15633,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15200,7 +15722,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15288,7 +15811,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15394,7 +15918,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15482,7 +16007,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15652,7 +16178,24 @@
               "args": {
                 "kind": "roc"
               }
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -15699,7 +16242,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15806,7 +16350,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15894,7 +16439,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -15981,7 +16527,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16069,7 +16616,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16157,7 +16705,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16246,7 +16795,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16335,7 +16885,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16423,7 +16974,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16512,7 +17064,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16600,7 +17153,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16689,7 +17243,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16777,7 +17332,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16865,7 +17421,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -16953,7 +17510,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17040,7 +17598,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17128,7 +17687,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17216,7 +17776,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17303,7 +17864,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17392,7 +17954,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17481,7 +18044,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17567,7 +18131,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17654,7 +18219,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17735,7 +18301,8 @@
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -17876,7 +18443,28 @@
                 "c": "c"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "a",
+              "b",
+              "c"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "supplied_frames"
+            ],
+            "interaction_requirements": {
+              "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+            },
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -17923,7 +18511,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -18077,7 +18666,26 @@
                 "upper": "upper"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "label",
+              "estimate",
+              "lower",
+              "upper"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -18132,7 +18740,13 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": [
+          {
+            "id": "analytical.joint_geometry",
+            "relationship": "compare_multivariate_uncertainty"
+          }
+        ]
       }
     },
     {
@@ -18266,7 +18880,24 @@
                 "value": "value"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "time",
+              "value"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -18315,7 +18946,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     },
     {
@@ -18470,7 +19102,29 @@
                 "yend": "yend"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "xend",
+              "yend"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view",
+              "supplied_frames"
+            ],
+            "interaction_requirements": {
+              "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+            },
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -18519,7 +19173,17 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": [
+          {
+            "id": "echarts.scatter",
+            "relationship": "inspect_supplied_entities"
+          },
+          {
+            "id": "compose.timeline",
+            "relationship": "navigate_supplied_states"
+          }
+        ]
       }
     },
     {
@@ -18710,7 +19374,26 @@
                 "level": "level"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "path",
+              "level"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           },
           {
             "name": "vi_rectangle_regions",
@@ -18736,7 +19419,27 @@
                 "region": "region"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x_lower",
+              "x_upper",
+              "y_lower",
+              "y_upper",
+              "region"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -18795,7 +19498,17 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": [
+          {
+            "id": "analytical.density",
+            "relationship": "compare_supplied_marginals"
+          },
+          {
+            "id": "echarts.scatter",
+            "relationship": "inspect_supplied_draws"
+          }
+        ]
       }
     },
     {
@@ -18943,7 +19656,25 @@
                 "value": "value"
               },
               "args": {}
-            }
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "value"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ]
           }
         ],
         "dimensions_geometry": {
@@ -19002,7 +19733,8 @@
             ]
           }
         },
-        "ecosystem": []
+        "ecosystem": [],
+        "related": []
       }
     }
   ],
@@ -27530,6 +28262,14 @@
       "repository": "AdrianAntico/AnalyticsEcosystemGuide",
       "source_sha": "b9c23aa35102c4570a462c0ff6d57a1219f67c5f",
       "path": "ECOSYSTEM_ARCHITECTURE.md"
+    },
+    "compatibility": {
+      "version": "1.1.0",
+      "roles": "Caller-declared available constructor mapping-role names, never inferred column meanings; all required primary roles must be available.",
+      "input_kind": "Explicit primary input representation; no table inspection or automatic preparation.",
+      "interactions": "Only declared supported IDs are filterable; requirements remain visible.",
+      "related": "Explicit complementary capability IDs for inspection; no automatic analytical inference or recursive expansion.",
+      "compact": "Optional executable cards retain minimal shared specs, input requirements and limits. Existing full results remain default."
     }
   }
 }
