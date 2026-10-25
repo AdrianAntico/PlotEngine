@@ -1,0 +1,17 @@
+{
+  "tested_source": "d95489617008042f36ad0ea172f54b91d57c3a14",
+  "installed_expectations": 4,
+  "browser_checks": {
+    "outer_endpoint_kind_level": true,
+    "central_endpoint_kind_level": true,
+    "band_not_scalar_tooltip": true,
+    "event_endpoint_kind_level": true,
+    "fan_metadata_current": true,
+    "event_metadata_current": true
+  },
+  "visible_output": {
+    "fan": "Inspect supplied uncertainty and simulation paths\n\nIntervals and trajectories are separate supplied results. Bands join adjacent supplied coordinates visually; they do not estimate quantiles or generate future observations.\n\nSupplied scenario\nbaseline\nintervention\nDisplayed intervals\n90% and 50%\n50% only\nInspect supplied results\n0.50\nouter (prediction; 90%)\nlower [outer; prediction; level 0.9]\n8\nupper\n17\nestimate\n12\ncentral (prediction; 50%)\nlower [central; prediction; level 0.5]\n10\nupper\n14\nestimate\n12\nestimate\n12",
+    "event": "Inspect supplied competing-event results\n\nRight-continuous supplied functions, pointwise interval endpoints and supplied risk counts. No estimator or event allocation is computed by VI.\n\nSupplied cohort\nstandard\nalternative\nSupplied function\nsurvival\nevent_A\nevent_B\nInspect supplied results\n3.50\npointwise endpoints\nlower [pointwise; confidence; level 0.95]\n0.73\nupper\n0.89\nestimate\n0.82\nvalue\n0.82"
+  },
+  "original_event_result": "45c672e showed only pointwise endpoints 0.89 and value0.82; lower/kind/level were absent. Original log retained."
+}
