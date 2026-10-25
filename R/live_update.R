@@ -30,6 +30,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   if(!is.null(chart)&&!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_PROXY: chart must be a retained VI chart",call.=FALSE)
   out<-new.env(parent=emptyenv());out$id<-if(is.function(session$ns))session$ns(output_id) else output_id
   out$session<-session;out$chart<-chart;out$sequence<-0L;out$input_id<-paste0(output_id,"_vi_state")
+  out$ack<-NULL;out$ack_sequence<-0L
   out$applied_chart<-chart;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
   out$token<-paste0(output_id,"-",basename(tempfile("vi-proxy-")))
   class(out)<-"vi_proxy"
@@ -52,6 +53,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
 .vi_accept_ack <- function(proxy,ack) {
   request<-ack$request
   if(is.null(request)||!identical(request$token,proxy$token)) {
+    proxy$ack<-ack
     if(identical(ack$metadata_status,"uncertain")||identical(ack$metadata_status,"unknown")) {
       proxy$applied_chart<-NULL
       if(proxy$pending_sequence<=proxy$applied_sequence)proxy$chart<-NULL
@@ -60,7 +62,8 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
   }
   sequence<-request$sequence
   if(!is.numeric(sequence)||length(sequence)!=1L||is.na(sequence)||!is.finite(sequence)||sequence<1||sequence!=floor(sequence)||sequence>proxy$sequence)return(invisible(proxy))
-  if(sequence<proxy$applied_sequence)return(invisible(proxy))
+  if(sequence<max(proxy$applied_sequence,proxy$ack_sequence))return(invisible(proxy))
+  proxy$ack<-ack;proxy$ack_sequence<-sequence
   if(identical(ack$status,"applied")) {
     if(sequence==proxy$pending_sequence) {
       proxy$applied_chart<-proxy$pending_chart;proxy$applied_sequence<-sequence
@@ -97,9 +100,9 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL) {
 #' @export
 vi_state <- function(proxy) {
   .vi_proxy_check(proxy);value<-proxy$session$input[[proxy$input_id]]
-  if(is.null(value))return(NULL)
+  if(is.null(value))return(proxy$ack)
   ack<-.vi_parse_ack(value)
-  .vi_accept_ack(proxy,ack);ack
+  .vi_accept_ack(proxy,ack);proxy$ack
 }
 #' Request current browser option and metadata readback
 #' @param proxy A vi_proxy.

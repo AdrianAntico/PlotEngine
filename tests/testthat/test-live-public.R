@@ -84,7 +84,8 @@ test_that("late failed or refused acknowledgements do not discard newer applied 
  s$input[['plot_vi_state']]<-ack(2,"applied");vi_state(p)
  before<-serialize(p$chart,NULL)
  for(status in c("failed","refused","applied")){
-  s$input[['plot_vi_state']]<-ack(1,status);vi_state(p)
+  s$input[['plot_vi_state']]<-ack(1,status);current<-vi_state(p)
+  expect_identical(current$request$sequence,2L);expect_identical(current$status,"applied")
   expect_identical(serialize(p$chart,NULL),before);expect_identical(p$applied_sequence,2L)
   expect_identical(p$applied_chart$prepared$data$a,4)
  }
