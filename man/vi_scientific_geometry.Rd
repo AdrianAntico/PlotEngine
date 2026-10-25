@@ -4,12 +4,12 @@
 \title{Visualize Supplied Vector Fields and Joint Contour Geometry}
 \usage{
 vi_vector_field(data, x, y, xend, yend, id = NULL, title = NULL,
-  x_label = x, y_label = y, color = "#2563eb", width = 1.5,
+  x_label = x, y_label = y, color = "#1d4e89", width = 1.5,
   arrow_size = 8, xlim = NULL, ylim = NULL, native = list(),
   controls = NULL, metadata = list())
 vi_contour_geometry(data, x, y, path, level, title = NULL,
   x_label = x, y_label = y,
-  colors = c("#2563eb", "#d97706", "#16a34a", "#9333ea"),
+  colors = c("#1d4e89", "#e07a2f", "#0e8f7a", "#6b46c1"),
   width = 2, xlim = NULL, ylim = NULL, native = list(),
   controls = NULL, metadata = list())
 }

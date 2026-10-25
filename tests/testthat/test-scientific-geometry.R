@@ -4,6 +4,10 @@ test_that("vector endpoints, identities and metadata survive native chart creati
  c<-vi_vector_field(d,"x","y","xe","ye",id="id",metadata=m)
  expect_s3_class(c,"vi_chart");expect_identical(c$option$series[[1]]$data[[1]]$coords[[1]],list(d$x[1],0))
  expect_identical(c$option$series[[1]]$symbol,list("none","arrow"))
+ expect_identical(c$option$series[[1]]$lineStyle$color,"#1d4e89")
+ expect_null(c$option$dataZoom)
+ expect_identical(c$option$legend$top,60)
+ expect_identical(c$option$grid$top,96)
  expect_identical(c$metadata$source,m$source);expect_identical(c$metadata$geometry$identities,d$id)
  w<-vi_render(c);expect_identical(w$x$option$series[[1]]$data,c$option$series[[1]]$data)
  c$option$series[[1]]$data[[1]]$coords[[1]][[1]]<-99

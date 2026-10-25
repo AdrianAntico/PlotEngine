@@ -19,12 +19,14 @@
   list(data=data,metadata=metadata)
 }
 .vi_scientific_option <- function(series,title,x_label,y_label,xlim,ylim) {
+  # Inside zoom and a bottom slider are available through native=.
+  # They are not on by default: a slider sits on the axis name.
+  # Legend top 60 sits under a one-line provenance subtitle; grid top clears it.
   list(animation=FALSE,title=list(text=title),
-    grid=list(left=75,right=35,top=80,bottom=65,containLabel=TRUE),
-    xAxis=list(type="value",min=xlim[1],max=xlim[2],name=x_label,nameLocation="middle",nameGap=35,scale=TRUE),
-    yAxis=list(type="value",min=ylim[1],max=ylim[2],name=y_label,nameLocation="middle",nameGap=45,scale=TRUE),
-    tooltip=list(trigger="item"),legend=list(top=35),
-    dataZoom=list(list(type="inside",xAxisIndex=0L),list(type="slider",xAxisIndex=0L,bottom=5)),
+    grid=list(left=28,right=28,top=96,bottom=52,containLabel=TRUE),
+    xAxis=list(type="value",min=xlim[1],max=xlim[2],name=x_label,nameLocation="middle",nameGap=32,scale=TRUE),
+    yAxis=list(type="value",min=ylim[1],max=ylim[2],name=y_label,nameLocation="middle",nameGap=40,scale=TRUE),
+    tooltip=list(trigger="item"),legend=list(top=60),
     series=series)
 }
 .vi_scientific_finish <- function(option,native,controls,metadata) {
@@ -33,7 +35,7 @@
   vi_chart(utils::modifyList(option,native,keep.null=TRUE),controls,metadata=metadata)
 }
 vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
-                            x_label=x,y_label=y,color="#2563eb",width=1.5,
+                            x_label=x,y_label=y,color="#1d4e89",width=1.5,
                             arrow_size=8,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list()) {
   z <- .vi_scientific_input(data,c(x,y,xend,yend),metadata);d <- z$data
   if(!is.null(id)).vi_columns(d,id)
@@ -54,7 +56,7 @@ vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
   .vi_scientific_finish(.vi_scientific_option(list(s),title,x_label,y_label,xlim,ylim),native,controls,m)
 }
 vi_contour_geometry <- function(data,x,y,path,level,title=NULL,x_label=x,y_label=y,
-                                colors=c("#2563eb","#d97706","#16a34a","#9333ea"),
+                                colors=c("#1d4e89","#e07a2f","#0e8f7a","#6b46c1"),
                                 width=2,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list()) {
   z <- .vi_scientific_input(data,c(x,y),metadata);d <- z$data
   .vi_columns(d,path);.vi_columns(d,level)
