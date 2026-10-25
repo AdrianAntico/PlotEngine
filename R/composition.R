@@ -26,26 +26,42 @@
   titles
 }
 
+# Reuse existing display objects; only copy small placement/control structures.
+.vi_display_map <- function(display,fn) {
+  if(inherits(display,"vi_board")) {
+    display$panels<-lapply(display$panels,function(panel){panel$widget<-fn(panel$widget);panel})
+    return(display)
+  }
+  if(inherits(display,"vi_sections")) {
+    display$boards<-lapply(display$boards,.vi_display_map,fn=fn)
+    return(display)
+  }
+  fn(display)
+}
+.vi_display_widgets <- function(display) {
+  if(inherits(display,"vi_board"))return(lapply(display$panels,`[[`,"widget"))
+  if(inherits(display,"vi_sections"))return(unlist(lapply(display$boards,.vi_display_widgets),recursive=FALSE))
+  list(display)
+}
 .vi_composition_widgets <- function(charts, link, label, link_mode="all") {
   if (!is.list(charts) || is.data.frame(charts) || !length(charts)) {
     stop(sprintf("`%s` must be a nonempty list of charts.", label), call. = FALSE)
   }
-  widgets <- lapply(unname(charts), function(chart) {
-    .vi_board_link_widget(.vi_board_materialize(chart), link, link_mode)
-  })
-  ids <- vapply(widgets, function(widget) {
-    id <- widget$elementId
-    if (is.null(id) || !nzchar(id)) "" else as.character(id)
-  }, character(1))
-  repeated <- unique(ids[nzchar(ids) & duplicated(ids)])
-  if (length(repeated)) {
-    for (i in seq_along(widgets)) {
-      id <- widgets[[i]]$elementId
-      if (!is.null(id) && id %in% repeated) {
-        widgets[[i]]$elementId <- NULL
+  widgets <- lapply(unname(charts),function(chart) {
+    if(inherits(chart,c("vi_board","vi_sections"))) {
+      resolved<-.vi_display_map(chart,function(w).vi_board_link_widget(.vi_board_materialize(w),link,link_mode))
+      if(!is.null(link)) {
+        resolved$link<-link;resolved$link_mode<-link_mode
+        if(inherits(resolved,"vi_sections"))resolved$boards<-lapply(resolved$boards,function(b){b$link<-link;b$link_mode<-link_mode;b})
       }
+      return(resolved)
     }
-  }
+    .vi_board_link_widget(.vi_board_materialize(chart),link,link_mode)
+  })
+  leaves<-unlist(lapply(widgets,.vi_display_widgets),recursive=FALSE)
+  ids<-vapply(leaves,function(w)if(is.null(w$elementId))"" else as.character(w$elementId),"")
+  repeated<-unique(ids[nzchar(ids)&duplicated(ids)])
+  if(length(repeated))widgets<-lapply(widgets,.vi_display_map,fn=function(w){if(!is.null(w$elementId)&&w$elementId%in%repeated)w$elementId<-NULL;w})
   widgets
 }
 
@@ -96,14 +112,14 @@
 #' resize, and each chart uses its own client size. \code{link} follows
 #' \code{vi_board()}: the caller's chart is unchanged.
 #'
-#' @param charts A nonempty list of visualizationintelligence widgets,
+#' @param charts A nonempty list of existing vi_board/vi_sections displays, visualizationintelligence widgets,
 #'   \code{vi_chart} values, \code{vi_visualization} values, or named
 #'   ECharts option lists.
 #' @param titles Tab labels. \code{NULL} uses the list names, or
 #'   \code{"Chart 1"} and so on.
 #' @param label Accessible name for the tab strip. Arrow keys, Home and End activate tabs while keeping chart instances.
 #' @param selected 1-based tab shown first.
-#' @param height CSS height of the visible panel.
+#' @param height CSS height of the visible panel, or auto. Existing boards/sections default to auto height when omitted; direct widgets use 400px under auto. Fixed composed panels scroll instead of clipping.
 #' @param link A group id shared by every chart, or \code{NULL}.
 #' @param link_mode all shares native positional actions and supplied-identity selection; selection shares only supplied identities.
 #' @return A \code{vi_tabs} list of version \code{"0.3.0"}.
@@ -113,7 +129,9 @@ vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
   link_mode <- match.arg(link_mode)
   .vi_parameter_text(label,"label",FALSE)
   link <- .vi_composition_link(link)
-  height <- .vi_css_length(height, "height")
+  composed<-is.list(charts)&&any(vapply(charts,inherits,logical(1),c("vi_board","vi_sections")))
+  if(missing(height)&&composed)height<-"auto"
+  if(!identical(height,"auto"))height <- .vi_css_length(height, "height")
   widgets <- .vi_composition_widgets(charts, link, "charts", link_mode)
   n <- length(widgets)
   titles <- .vi_composition_titles(titles, names(charts), n, "titles", "Chart")
@@ -170,7 +188,7 @@ vi_tabs_html <- function(x) {
       tabindex = 0L,
       `data-vi-tab-panel` = i - 1L,
       hidden = if (i == x$selected) NULL else NA,
-      style = paste0("height:", x$height, ";"),
+      style = paste0("height:",if(identical(x$height,"auto")&&inherits(x$widgets[[i]],"htmlwidget"))"400px" else x$height,";",if(inherits(x$widgets[[i]],c("vi_board","vi_sections")))"overflow:auto;" else ""),
       x$widgets[[i]]
     )
   })

@@ -81,7 +81,7 @@ test_that("tabs keep one panel visible, link a copy, and leave the caller unchan
   expect_error(vi_tabs(list(bar_option("A")), selected = 2L), "selected")
   expect_error(vi_tabs(list(bar_option("A")), selected = 0), "positive integer")
   expect_error(vi_tabs(data.frame(x = 1)), "nonempty list")
-  expect_error(vi_tabs(list(vi_board(list(bar_option("A"))))), "one chart")
+  expect_s3_class(vi_tabs(list(vi_board(list(bar_option("A"))))), "vi_tabs")
   expect_error(vi_tabs(list(bar_option("A"), bar_option("B")), titles = "Only"), "titles")
   expect_error(vi_tabs(list(bar_option("A")), link = ""), "link")
   expect_error(vi_tabs(list(bar_option("A")), height = "400"), "height")
