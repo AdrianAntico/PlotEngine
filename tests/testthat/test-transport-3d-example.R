@@ -1,7 +1,7 @@
 test_that("supplied 3D transport keeps distinct geometry, exact states and changing identities", {
  source(system.file("examples","transport-3d","workflow.R",package="VisualizationIntelligence"),local=TRUE)
  f<-transport_fixture();expect_named(f$builders,c("vectors","paths","particles"))
- i<-vi_frame_index(f$frames$particles,list(scenario="Intervention",time=4))
+ i<-vi_frame_index(f$frames$particles,data.frame(scenario="Intervention",time=4))
  p<-vi_frame_data(f$frames$particles,i);expect_identical(p$data$id,c(101L,303L,404L))
  expect_identical(p$data$z,c(1.2,1.7,1.4));expect_true(all(p$data$state_kind=="simulated"))
  chart<-f$builders$particles(p);expect_identical(chart$metadata$geometry$identities,p$data$id)
@@ -13,7 +13,7 @@ test_that("supplied 3D transport keeps distinct geometry, exact states and chang
  expect_identical(paths$metadata$geometry$paths$keys$id,c(101L,303L,404L))
  for(n in names(f$frames)) {
   expect_identical(f$frames[[n]]$frame_keys,f$frames$particles$frame_keys)
-  e<-vi_frame_data(f$frames[[n]],vi_frame_index(f$frames[[n]],list(scenario="Intervention",time=7)))
+  e<-vi_frame_data(f$frames[[n]],vi_frame_index(f$frames[[n]],data.frame(scenario="Intervention",time=7)))
   expect_identical(nrow(e$data),0L);expect_s3_class(f$builders[[n]](e),"vi_chart")
  }
  before<-data.table::copy(p$data);f$builders$particles(p);expect_identical(p$data,before)

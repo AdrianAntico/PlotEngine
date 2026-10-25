@@ -1,7 +1,7 @@
 library(shiny)
 library(VisualizationIntelligence)
 source(system.file("examples","transport-3d","workflow.R",package="VisualizationIntelligence"))
-f<-transport_fixture();i<-vi_frame_index(f$frames$vectors,list(scenario="Observed",time=4))
+f<-transport_fixture();i<-vi_frame_index(f$frames$vectors,data.frame(scenario="Observed",time=4))
 ui<-fluidPage(h2("Explore supplied 3D transport snapshots"),p("Vectors are supplied endpoint pairs; paths are supplied ordered vertices; points are exact current particle states. They share exact irregular scenario/time keys, not inferred dynamics. Endpoint dots mark vector ends; no analytical arrow or velocity calculation is implied."),
  actionButton("observed","Observed at time 4"),actionButton("intervention","Intervention at time 4"),actionButton("empty","Registered empty time 7"),
  fluidRow(column(6,visualizationintelligenceOutput("vectors",height="540px")),column(6,visualizationintelligenceOutput("paths",height="540px"))),
