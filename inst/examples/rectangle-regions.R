@@ -1,0 +1,6 @@
+library(VisualizationIntelligence)
+source(system.file("examples","rectangle-regions","workflow.R",package="VisualizationIntelligence"))
+chart<-make_rectangle_chart();a<-commandArgs(trailingOnly=TRUE);out<-if(length(a))a[1] else tempdir()
+dir.create(out,recursive=TRUE,showWarnings=FALSE)
+htmlwidgets::saveWidget(vi_render(chart),file.path(out,"regions.html"),selfcontained=FALSE)
+saveRDS(chart,file.path(out,"regions.rds"));stopifnot(identical(chart,readRDS(file.path(out,"regions.rds"))))

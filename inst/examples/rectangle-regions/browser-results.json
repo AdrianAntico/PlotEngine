@@ -1,0 +1,18 @@
+{
+  "tested_source": "eff36ca17ad9f1b4960fc02d7f08a7495bf6ea13",
+  "engine": "6.1.0",
+  "checks": {
+    "initial_supplied_draws": true,
+    "selected_supplied_draws": true,
+    "initial_three_actual_rectangles": true,
+    "selected_two_actual_rectangles": true,
+    "supplied_shifted_bounds": true,
+    "drawn_supplied_points": true,
+    "exact_visible_bounds_tooltip": true,
+    "same_instance": true,
+    "current_metadata": true,
+    "region_and_draw_identities": true,
+    "supplied_region_meaning": true,
+    "saved_reopened": true
+  }
+}
