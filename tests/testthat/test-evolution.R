@@ -70,3 +70,35 @@ test_that("overlapping rebind refusal does not invent an unacknowledged R source
  VisualizationIntelligence:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="unretained-intermediate",key="other",index=1L)))
  expect_null(p$frame_source);expect_null(p$frame_collection);expect_null(p$frame_pending_sequence)
 })
+
+
+test_that("scenario navigation orders only supplied registry keys and preserves typed time", {
+ d<-data.frame(policy=c("base","base","alt","alt"),t=c(10,0,0,4.5),id="A",x=1,y=1:4)
+ f<-vi_prepare_frames(d,"t","id",scenario="policy");before<-serialize(f,NULL)
+ nav<-VisualizationIntelligence:::.vi_frame_navigation(f)
+ expect_identical(unlist(nav$positions[[1]]),c(2L,1L));expect_identical(unlist(nav$positions[[2]]),c(3L,4L))
+ expect_identical(unlist(nav$time_labels),c("10","0","0","4.5"))
+ expect_identical(nav$time_keys[[2]],nav$time_keys[[3]])
+ expect_identical(serialize(f,NULL),before)
+ expect_identical(unlist(VisualizationIntelligence:::.vi_frame_navigation(f,frame_order="supplied")$positions[[1]]),1:2)
+ expect_null(VisualizationIntelligence:::.vi_frame_navigation(f,"frames"))
+ expect_error(vi_evolution(vi_line(vi_frame_data(f,1),"x","y"),f,navigation="guess"),"arg")
+ f$frame_keys$t<-as.POSIXct("2026-10-25",tz="UTC")+f$frame_keys$t
+ expect_match(VisualizationIntelligence:::.vi_frame_navigation(f)$time_labels[[1]],"2026-10-25")
+})
+
+
+test_that("named Shiny navigation uses exact supplied roles and acknowledged current state", {
+ f<-vi_prepare_frames(data.frame(policy=c("base","base","stress"),t=c(0,.25,.25),id="A",x=1,y=1:3),"t","id",scenario="policy")
+ c<-vi_line(vi_frame_data(f,1),"x","y");s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
+ p<-vi_proxy("plot",s,c,frames=f)
+ expect_error(vi_seek(p,time=.25),"await")
+ vi_seek(p,time=.25,scenario="stress");expect_identical(jsonlite::fromJSON(s$wire)$x$index,3L)
+ p$frame_position<-3L
+ vi_seek(p,scenario=list(policy="base"));expect_identical(jsonlite::fromJSON(s$wire)$x$index,2L)
+ vi_seek(p,time=.25);expect_identical(jsonlite::fromJSON(s$wire)$x$index,3L)
+ expect_error(vi_seek(p,time=0),"frame_key")
+ expect_error(vi_seek(p,time=1:2),"one supplied")
+ expect_error(vi_seek(p,index=1,time=.25),"without index")
+ expect_error(vi_seek(p,time=.25,scenario=list(unknown="base")),"scenario")
+})

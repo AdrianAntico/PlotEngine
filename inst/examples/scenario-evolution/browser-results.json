@@ -1,0 +1,77 @@
+{
+  "scope": "Codex builder observation, installed main91955b0 plus scenario/time patch; no independent acceptance transfer",
+  "installed_expectations": {
+    "evolution": 51,
+    "surface": 17
+  },
+  "browser": {
+    "SCENARIO_BROWSER": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "offline-coordinated-scenario-mount",
+          "pass": true
+        },
+        {
+          "name": "physical-selection-coordinates-ordinary-and-scene",
+          "pass": true
+        },
+        {
+          "name": "irregular-quarter-time-is-supplied-not-interpolated",
+          "pass": true
+        },
+        {
+          "name": "scenario-change-retains-exact-supplied-time-and-selection",
+          "pass": true
+        },
+        {
+          "name": "scenario-step-skips-unregistered-time-without-inventing-state",
+          "pass": true
+        },
+        {
+          "name": "registered-empty-state-retains-identity-and-current-metadata",
+          "pass": true
+        },
+        {
+          "name": "missing-scenario-time-selects-first-supplied-state",
+          "pass": true
+        },
+        {
+          "name": "playback-stops-within-chosen-scenario-and-reuses-instances",
+          "pass": true
+        },
+        {
+          "name": "keyboard-timeline-addresses-supplied-time",
+          "pass": true
+        }
+      ],
+      "errors": []
+    },
+    "SCENARIO_SHINY": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "R-Shiny-named-time-and-scenario-update-actual-live-charts",
+          "pass": true
+        },
+        {
+          "name": "partial-key-uses-acknowledged-browser-scenario",
+          "pass": true
+        },
+        {
+          "name": "unavailable-time-refuses-without-changing-live-data-or-instance",
+          "pass": true
+        },
+        {
+          "name": "named-key-recovery-renders-registered-empty-state",
+          "pass": true
+        },
+        {
+          "name": "R-customization-uses-current-empty-frame-not-stale-template",
+          "pass": true
+        }
+      ],
+      "errors": []
+    }
+  }
+}

@@ -4,11 +4,13 @@
 \usage{
 vi_evolution(chart, frames, index = 1L, labels = NULL, interval = 1000,
   loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL,
-  transport = "auto", width = NULL, height = NULL, elementId = NULL)
+  transport = "auto", width = NULL, height = NULL, elementId = NULL,
+  navigation = "auto", frame_order = "time")
 vi_bind_frames(proxy, frames, chart = NULL, index = 1L, labels = NULL,
   interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
-  playback_group = NULL, transport = "auto")
-vi_seek(proxy, index = NULL, frame_key = NULL)
+  playback_group = NULL, transport = "auto",
+  navigation = "auto", frame_order = "time")
+vi_seek(proxy, index = NULL, frame_key = NULL, time = NULL, scenario = NULL)
 vi_play(proxy, interval = NULL, loop = NULL)
 vi_pause(proxy)
 }
@@ -21,10 +23,14 @@ vi_pause(proxy)
 \item{loop, autoplay, show_controls}{Logical playback and keyboard-control settings.}
 \item{playback_group}{Shared playback name; views align typed frame keys, not row positions.}
 \item{transport}{auto, columns or rows.}
+\item{navigation}{auto provides scenario-scoped time navigation; frames retains a flat frame list.}
+\item{frame_order}{time orders the supplied time keys within each scenario; supplied keeps registry order.}
 \item{width, height, elementId}{Standard widget placement.}
 \item{proxy}{A VI proxy; optional frames in vi_proxy synchronize R templates lazily.}
 \item{frame_key}{One exact supplied key table, instead of index.}
+\item{time}{One exact supplied time value, retaining its R storage and class.}
+\item{scenario}{One value for a single scenario role, or a named list of supplied scenario values. Omitted roles use the acknowledged browser frame. Await its receipt before partial-key commands; unavailable exact keys are refused.}
 }
 \description{Uses existing native options, metadata and live updates. Playback selects supplied states only, including registered empty states; no interpolation or scientific inference.}
 \value{vi_evolution returns a normal htmlwidget; Shiny commands return their proxy invisibly. Observe vi_state for actual browser application and playback state.}
-\details{Frame options are preloaded. Common renderer controls are shared; no historical playback cache is accumulated. Presentation is captured at registration; rebind to change every frame. Explicit motion defaults are off. Use public JavaScript registerFrames, seek, play, pause and frameState for external consumers.}
+\details{Scenario changes retain an exactly matching supplied time when available; otherwise they choose the first supplied state in the selected scenario. Playback and stepping stay within that scenario. Irregular times are shown exactly as supplied; interval controls display cadence, without interpolating states or implying proportional elapsed time. Frame options are preloaded. Common renderer controls are shared; no historical playback cache is accumulated. Presentation is captured at registration; rebind to change every frame. Explicit motion defaults are off. Use public JavaScript registerFrames, seek, play, pause and frameState for external consumers.}

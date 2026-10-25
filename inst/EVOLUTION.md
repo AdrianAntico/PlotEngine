@@ -13,3 +13,11 @@ This is bounded preloaded playback, not an unbounded streaming store or cross-se
 Ordinary ungrouped Cartesian frame collections reuse fixed presentation within one player construction. Data, transport metadata and identity maps are still built separately per supplied frame. Scenes, dynamic color/size mappings, grouped charts and specialized compositions retain per-frame compilation; no global configuration or dataset cache is introduced.
 
 Wait for the applied vi_state receipt when replacing a frame collection before queueing another collection replacement. The proxy retains only the latest requested and acknowledged bindings. If an unretained intermediate collection is current after overlapping rebinds, R-side frame mapping becomes unknown rather than inventing a source; rebind the intended collection to restore typed-key R navigation. Browser index controls remain available.
+
+## Scenario and irregular-time navigation
+
+The default `navigation="auto"` separates scenario choice from supplied-time choice. Playback, stepping and looping stay in the selected scenario. `frame_order="time"` sorts only the small key registry, including Date/POSIXct keys; `frame_order="supplied"` keeps its authored order. Scenario changes keep an exactly matching supplied time when available, otherwise select the first supplied state. No nearest-time matching, inferred state, regularization or interpolation occurs. Explicit registered empty states remain navigable.
+
+The slider addresses supplied states, not elapsed-time distance. Actual irregular coordinates appear in the selector, status and readback `playback$navigation`. `interval` controls presentation cadence uniformly between supplied states. Use `navigation="frames"` for the original flat registry navigation. Both modes retain global one-based `index` and exact typed `key` in readback and public seek commands.
+
+Run `inst/examples/scenario-evolution.R` for an offline coordinated process/state-space display, including irregular times, multiple scenarios and an explicit empty state. It needs no Shiny server.
