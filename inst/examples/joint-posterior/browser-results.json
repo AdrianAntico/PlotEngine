@@ -1,0 +1,38 @@
+{
+  "tested_source": "663eb812e339e9bc4087b63888f5b453b2bc4d1f",
+  "installed_expectations": {
+    "overlay_and_example": 32,
+    "existing_scientific_geometry": 33
+  },
+  "live_checks": {
+    "two_supplied_boundaries": true,
+    "ten_original_draws": true,
+    "closed_supplied_vertex_order": true,
+    "kind_level_labels": true,
+    "same_three_instances": true,
+    "scenario_metadata": true,
+    "reversed_draw_identity": true,
+    "exact_draw_values": true,
+    "exact_alternative_boundary": true,
+    "exact_supplied_alpha": true,
+    "exact_supplied_beta": true,
+    "physical_draw_tooltip": true,
+    "source_rows_and_no_containment": true
+  },
+  "portable_checks": {
+    "three_saved_views": true,
+    "supplied_closed_boundary": true,
+    "ten_exact_draws": true,
+    "same_declared_scenario": true,
+    "supplied_meaning": true
+  },
+  "history": [
+    "An initial task-owned browser inspection script had a syntax error before executing; original script/log retained locally. Corrected script uses unchanged expected values."
+  ],
+  "limits": [
+    "Supplied outlines only; no fill, holes, inferred containment or verified probability mass.",
+    "Marginal ordinates supplied independently, not calculated from draws.",
+    "No estimation, normalization, nearest correspondence or scientific validation.",
+    "Exact source execution; later merges do not inherit test credit."
+  ]
+}
