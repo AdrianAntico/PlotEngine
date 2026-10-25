@@ -10,7 +10,7 @@ The rendering engine is Apache ECharts 6.1.0. A native option can request series
 
 Demonstrated native families: bar, line, scatter, pie, candlestick, heatmap, graph, treemap, sunburst, sankey, funnel, gauge, custom, radar, boxplot, calendar heatmap, and tree.
 
-Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, linked charts, a transition-system board, parallel-coordinate ensembles, and evolution playback over supplied frames.
+Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, supplied interval fans, linked charts, a transition-system board, parallel-coordinate ensembles, and evolution playback over supplied frames.
 
 Not demonstrated, and not bundled: geographic maps (no GeoJSON is registered) and every `echarts-gl` chart (bar3D, scatter3D, surface, globe, graphGL). Pictorial bar, theme river, and the Apache data-transform example pages are also absent. Do not read this gallery as a copy of every page at https://echarts.apache.org/examples/en/.
 
@@ -93,6 +93,7 @@ Previews use one width. The light and dark cafe charts lead. Each picture is the
 <img src="man/figures/vi-parallel.png" width="240" alt="Parallel coordinates of a supplied parameter ensemble">
 <img src="man/figures/vi-evolution.png" width="240" alt="Supplied-state bar chart with frame controls">
 <img src="man/figures/vi-surface.png" width="240" alt="Supplied density grid and two cross-section lines">
+<img src="man/figures/vi-fan.png" width="240" alt="Supplied interval fan and simulation trajectories">
 </p>
 
 ## Supplied flow field
@@ -475,6 +476,65 @@ VisualizationIntelligence::vi_board_html(
 
 </details>
 
+## Supplied interval fan
+
+**VI.** `vi_interval_fan()` draws the interval endpoints you supply. The bands connect adjacent rows. The trajectories underneath are a separate supplied table. The package does not estimate quantiles or fill a path.
+
+<img src="man/figures/vi-fan.png" width="760" alt="Supplied 90 and 50 percent interval bands above three supplied trajectories">
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+summary <- data.table::data.table(
+  time = c(0, 0.5, 2, 5, 9),
+  estimate = c(10, 12, 16, 21, 25),
+  lower90 = c(7, 8, 9, 10, 8),
+  upper90 = c(14, 17, 24, 35, 44),
+  lower50 = c(9, 10, 13, 16, 18),
+  upper50 = c(12, 14, 20, 28, 34)
+)
+paths <- data.table::data.table(
+  draw = rep(c("draw-1", "draw-2", "draw-3"), each = 5),
+  time = rep(c(0, 0.5, 2, 5, 9), 3),
+  value = c(10, 11, 14, 17, 20, 10, 13, 18, 24, 32, 10, 12, 17, 22, 27)
+)
+interval <- function(id, lo, hi, level) {
+  list(
+    id = id, target = VisualizationIntelligence::vi_ref("estimate"),
+    lower = VisualizationIntelligence::vi_ref(lo), upper = VisualizationIntelligence::vi_ref(hi),
+    kind = "prediction", level = level
+  )
+}
+prepared <- VisualizationIntelligence::vi_prepare_data(summary, list(
+  source = list(id = "illustrative supplied scenario results"),
+  uncertainty = list(
+    interval("outer", "lower90", "upper90", 0.9),
+    interval("central", "lower50", "upper50", 0.5)
+  )
+))
+fan <- VisualizationIntelligence::vi_interval_fan(
+  prepared, "time", "estimate", c("outer", "central"),
+  title = "Supplied predictive intervals",
+  palette = c("#64748b", "#2563eb"),
+  native = list(
+    xAxis = list(name = "Supplied time (days)", min = 0, max = 9),
+    yAxis = list(min = 0, max = 45)
+  )
+)
+trajectories <- VisualizationIntelligence::vi_line(
+  paths, "time", "value", group = "draw",
+  title = "Supplied simulation trajectories",
+  x_label = "Supplied time (days)", y_label = "Supplied value (units)",
+  x_min = 0, x_max = 9, y_min = 0, y_max = 45
+)
+VisualizationIntelligence::vi_board_html(
+  VisualizationIntelligence::vi_board(list(fan = fan, trajectories = trajectories), columns = 1)
+)
+```
+
+</details>
+
 ## Available in this version
 
 - Native ECharts options: bars, lines, pies, radar, boxplot, calendar heatmap, tree, two axes, zoom, a toolbox, and click handlers.
@@ -486,6 +546,7 @@ VisualizationIntelligence::vi_board_html(
 - A board `link` that connects the panels' tooltips.
 - A transition-system board: matrix, directed graph, holding curve, and population curve from one supplied registry.
 - A supplied scalar field with the two selected cross-sections (`vi_surface_views()`). Absent cells and explicit missing values stay broken on the line.
+- A supplied interval fan (`vi_interval_fan()`) beside separately supplied trajectories.
 - Parallel coordinates for a supplied numeric ensemble (`vi_parallel()`).
 - Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.

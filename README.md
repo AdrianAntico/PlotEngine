@@ -23,7 +23,7 @@ The [full gallery](GALLERY.md) is the catalog: every picture is a screenshot of 
 
 Process diagrams, supplied scientific geometry, and a coordinated transition board are ordinary public calls. Endpoints, contour vertices, and transition values stay the rows you pass. The package does not invent the points in between.
 
-More of the same standard of finish: [distributions](GALLERY.md#distribution-and-uncertainty), [hierarchies and flows](GALLERY.md#partitions-flows-and-measures), [radar, boxplot, calendar, tree, and a parallel ensemble](GALLERY.md#native-families-and-a-parallel-ensemble), [evolution over supplied frames](GALLERY.md#evolution-over-supplied-frames), [supplied field cross-sections](GALLERY.md#supplied-field-and-cross-sections), and [pages of linked charts](GALLERY.md#linked-revenue-and-visits).
+More of the same standard of finish: [distributions](GALLERY.md#distribution-and-uncertainty), [hierarchies and flows](GALLERY.md#partitions-flows-and-measures), [radar, boxplot, calendar, tree, and a parallel ensemble](GALLERY.md#native-families-and-a-parallel-ensemble), [evolution over supplied frames](GALLERY.md#evolution-over-supplied-frames), [supplied field cross-sections](GALLERY.md#supplied-field-and-cross-sections), [supplied interval fans](GALLERY.md#supplied-interval-fan), and [pages of linked charts](GALLERY.md#linked-revenue-and-visits).
 
 ## One chart
 

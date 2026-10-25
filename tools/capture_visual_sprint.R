@@ -194,4 +194,39 @@ local({
     palette = c("#f1f5f9", "#60a5fa", "#172554")
   )
   shoot("vi-surface", vi_board_html(vi_board(surface, columns = 1)), "900,1280")
+
+  band <- data.table(
+    time = c(0, 0.5, 2, 5, 9),
+    estimate = c(10, 12, 16, 21, 25),
+    lower90 = c(7, 8, 9, 10, 8),
+    upper90 = c(14, 17, 24, 35, 44),
+    lower50 = c(9, 10, 13, 16, 18),
+    upper50 = c(12, 14, 20, 28, 34)
+  )
+  paths <- data.table(
+    draw = rep(c("draw-1", "draw-2", "draw-3"), each = 5),
+    time = rep(c(0, 0.5, 2, 5, 9), 3),
+    value = c(10, 11, 14, 17, 20, 10, 13, 18, 24, 32, 10, 12, 17, 22, 27)
+  )
+  interval <- function(id, lo, hi, level) {
+    list(id = id, target = vi_ref("estimate"), lower = vi_ref(lo), upper = vi_ref(hi),
+      kind = "prediction", level = level)
+  }
+  prepared <- vi_prepare_data(band, list(
+    source = list(id = "illustrative supplied scenario results"),
+    uncertainty = list(interval("outer", "lower90", "upper90", 0.9), interval("central", "lower50", "upper50", 0.5))
+  ))
+  fan <- vi_interval_fan(
+    prepared, "time", "estimate", c("outer", "central"),
+    title = "Supplied predictive intervals",
+    palette = c("#64748b", "#2563eb"),
+    native = list(xAxis = list(name = "Supplied time (days)", min = 0, max = 9), yAxis = list(min = 0, max = 45))
+  )
+  trajectories <- vi_line(
+    paths, "time", "value", group = "draw",
+    title = "Supplied simulation trajectories",
+    x_label = "Supplied time (days)", y_label = "Supplied value (units)",
+    x_min = 0, x_max = 9, y_min = 0, y_max = 45
+  )
+  shoot("vi-fan", vi_board_html(vi_board(list(fan = fan, trajectories = trajectories), columns = 1)), "900,1100")
 })
