@@ -1,0 +1,25 @@
+test_that("portable export preserves the authored widget and integrity inventory", {
+ skip_if_not_installed("digest")
+ parent<-tempdir();path<-tempfile("vi-test-export-",tmpdir=parent)
+ c<-vi_scatter(data.frame(x=1:2,y=c(1+2^-52,-0)),"x","y")
+ before<-serialize(c,NULL);r<-vi_export(c,path,title="Buyer display")
+ expect_true(file.exists(r$index));expect_identical(serialize(c,NULL),before)
+ m<-jsonlite::fromJSON(r$manifest,simplifyVector=FALSE)
+ expect_identical(m$contract,"visualizationintelligence.export")
+ for(f in m$files)expect_identical(digest::digest(file=file.path(path,f$path),algo="sha256",serialize=FALSE),f$sha256)
+ expect_true(file.exists(file.path(path,"notices","VisualizationIntelligence-LICENSE")))
+ expect_true(any(grepl("echarts.*LICENSE",vapply(m$files,`[[`,"","path"))))
+ bytes<-readBin(r$index,"raw",file.info(r$index)$size)
+ expect_error(vi_export(c,path),"new output directory")
+ expect_identical(readBin(r$index,"raw",file.info(r$index)$size),bytes)
+})
+test_that("compositions export through their existing public materializer", {
+ skip_if_not_installed("digest")
+ c<-vi_bar(data.frame(x=c("A","B"),y=c(2,4)),"x","y")
+ for(display in list(vi_board(list(c)),vi_tabs(list(c)),vi_sections(list(list(c))))) {
+  r<-vi_export(display,tempfile("vi-composition-export-"))
+  expect_true(file.exists(r$index));expect_true(file.exists(r$manifest))
+ }
+ path<-tempfile("vi-invalid-export-");expect_error(vi_export(list(),path),"requires a VI")
+ expect_false(dir.exists(path))
+})
