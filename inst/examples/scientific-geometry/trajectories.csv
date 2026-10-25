@@ -1,0 +1,11 @@
+path,time,x,y
+observed A,0,0.1,0.15
+observed A,0.5,0.35,0.45
+observed A,1.4,0.7,0.8
+observed A,2.2,1.05,1.02
+observed A,4,1.3,1.12
+simulated B,0,2.9,1.9
+simulated B,0.7,2.55,1.65
+simulated B,1.8,2.2,1.35
+simulated B,3,1.85,1.13
+simulated B,5,1.6,1.05

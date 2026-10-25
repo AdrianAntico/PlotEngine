@@ -172,3 +172,6 @@ export(vi_update_many)
 
 export(vi_frame_transition)
 export(vi_relationship_transition)
+
+export(vi_vector_field)
+export(vi_contour_geometry)

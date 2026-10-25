@@ -1,0 +1,25 @@
+path,level,x,y
+outer,90% supplied mass,-2,-1
+outer,90% supplied mass,-1.5,-2
+outer,90% supplied mass,-0.3,-2.1
+outer,90% supplied mass,1,-1.4
+outer,90% supplied mass,2,-0.2
+outer,90% supplied mass,2.2,1
+outer,90% supplied mass,1.5,2.1
+outer,90% supplied mass,0.2,2.3
+outer,90% supplied mass,-1.1,1.5
+outer,90% supplied mass,-2,-1
+mode A,50% supplied mass,-1,-0.6
+mode A,50% supplied mass,-0.6,-1.1
+mode A,50% supplied mass,0.1,-0.8
+mode A,50% supplied mass,0.5,0
+mode A,50% supplied mass,0.2,0.5
+mode A,50% supplied mass,-0.4,0.3
+mode A,50% supplied mass,-1,-0.6
+mode B,50% supplied mass,0.5,0.8
+mode B,50% supplied mass,0.7,0.3
+mode B,50% supplied mass,1.25,0.4
+mode B,50% supplied mass,1.6,1
+mode B,50% supplied mass,1.35,1.6
+mode B,50% supplied mass,0.8,1.5
+mode B,50% supplied mass,0.5,0.8
