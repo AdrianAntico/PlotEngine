@@ -87,6 +87,8 @@ test_that("a supplied scene clips edges, pads groups, and keeps ids", {
   blob <- paste(renders, collapse = "\n")
   expect_no_match(blob, "eval(", fixed = TRUE)
   expect_no_match(blob, "d3.", fixed = TRUE)
+  expect_match(renders[[2]], "getWidth()", fixed = TRUE)
+  expect_match(renders[[2]], "overflow:'none'", fixed = TRUE)
   expect_no_match(blob, "echarts-gl", fixed = TRUE)
 })
 
