@@ -1,0 +1,471 @@
+{
+  "source_sha": "7ce6c0b48c5b67cf41f34d22c7d8c702ccd5d296",
+  "images": [
+    {
+      "document": "README.md",
+      "path": "man/figures/vi-hero.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "README.md",
+      "path": "man/figures/vi-hero-dark.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "README.md",
+      "path": "man/figures/vi-scene.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "README.md",
+      "path": "man/figures/vi-flow.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "README.md",
+      "path": "man/figures/vi-transitions.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "README.md",
+      "path": "man/figures/vi-surface-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-hero.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-hero-dark.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-bars.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-mixed.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-grouped.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-zoom.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-histogram.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-residuals.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-interval.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-heatmap.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-candlestick.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-sankey.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-network.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-treemap.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-sunburst.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-funnel.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-gauge.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-pie.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-custom.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-scene.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-scene.gif",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-board.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-tabs.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-sections.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-flow.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-contours.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-linked.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-transitions.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-radar.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-boxplot.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-calendar.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-tree.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-parallel.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-evolution.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-surface.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-fan.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-surface-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-surface-3d-dark.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-points-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-paths-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-vectors-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-evolution-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-network-evolution.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-flow.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-contours.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-linked.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-transitions.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-radar.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-boxplot.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-calendar.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-tree.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-parallel.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-evolution.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-surface.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-fan.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-surface-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-surface-3d-dark.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-points-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-paths-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-vectors-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-evolution-3d.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-evolution-3d-next.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-network-evolution.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-hero.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-hero-dark.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-pie.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-bars.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-mixed.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-grouped.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-histogram.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-residuals.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-interval.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-heatmap.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-candlestick.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-sankey.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-network.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-treemap.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-sunburst.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-funnel.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-gauge.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-custom.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-zoom.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-board.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-tabs.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-sections.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-scene.png",
+      "tracked_exact_case": true
+    },
+    {
+      "document": "GALLERY.md",
+      "path": "man/figures/vi-scene.gif",
+      "tracked_exact_case": true
+    }
+  ],
+  "missing": []
+}
