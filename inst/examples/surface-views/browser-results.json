@@ -1,0 +1,22 @@
+{
+  "tested_source": "d8f0d7cb09b03242b0220d2995bbc8861dd68800",
+  "engine": "6.1.0",
+  "checks": {
+    "density_values_and_source_order": true,
+    "elasticity_values_and_source_order": true,
+    "explicit_zero_drawn": true,
+    "supplied_missing_not_drawn": true,
+    "absent_cell_not_filled": true,
+    "absent_section_row_retained": true,
+    "missing_section_gap": true,
+    "selected_horizontal_values": true,
+    "selected_vertical_values": true,
+    "same_three_instances": true,
+    "all_metadata_current": true,
+    "all_updates_applied": true,
+    "visible_tooltip_exact": true,
+    "saved_board_reopened": true
+  },
+  "installed_expectations": 17,
+  "scope": "Supplied regular-grid field workflow; no estimation or marginalization. Browser 404 was favicon only."
+}
