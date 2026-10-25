@@ -2,6 +2,7 @@ test_that("staged cohort flows retain supplied identities, weights and independe
  source(system.file("examples","staged-flows","workflow.R",package="VisualizationIntelligence"),local=TRUE)
  v<-staged_flow_views();o<-vi_plot_option(v$flow)
  expect_s3_class(o$tooltip$formatter,"JS_EVAL")
+ expect_match(o$aria$label$description,"intake:eligible to action:treated : 60",fixed=TRUE)
  expect_length(o$series[[1]]$data,8);expect_length(o$series[[1]]$links,12)
  expect_identical(o$series[[1]]$data[[4]]$id,"action:continue")
  expect_identical(o$series[[1]]$data[[7]]$id,"outcome:continue")
