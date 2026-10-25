@@ -52,6 +52,7 @@ vi_spec_validate <- function(spec,data=NULL) {
   if(length(spec$mapping)||length(spec$layers)||!is.null(spec$data))stop("SPEC_NATIVE: use args data_ref in native options; mappings belong to constructors",call.=FALSE)
  } else {
   fun<-.vi_spec_constructor(spec$family);fields<-names(formals(fun))
+  if(length(spec$layers)&&!"layers"%in%fields)stop("SPEC_LAYER: constructor does not accept layers",call.=FALSE)
   bad<-setdiff(c(names(spec$mapping),names(spec$args)),fields)
   if(length(bad))stop("SPEC_ARGUMENT: unknown constructor arguments: ",paste(bad,collapse=", "),call.=FALSE)
   required<-fields[vapply(formals(fun),function(x)identical(x,quote(expr=)),logical(1))]
@@ -59,7 +60,7 @@ vi_spec_validate <- function(spec,data=NULL) {
   absent<-setdiff(required,c(names(spec$mapping),names(spec$args)))
   if(length(absent))stop("SPEC_MAPPING: missing required inputs: ",paste(absent,collapse=", "),call.=FALSE)
   if(is.null(spec$data)&&any(c("data","dt")%in%fields))stop("SPEC_DATA: constructor requires an external data reference",call.=FALSE)
-  if(!is.null(data)) {
+  if(!is.null(data)&&!is.null(spec$data)) {
    if(!is.list(data)||is.null(names(data)))stop("SPEC_DATA: supply a named external dataset list",call.=FALSE)
    if(!spec$data%in%names(data))stop("SPEC_DATA: missing dataset ",spec$data,call.=FALSE)
    d<-data[[spec$data]]
@@ -90,6 +91,7 @@ vi_spec_validate <- function(spec,data=NULL) {
  if(length(spec$children)) {
   charts<-lapply(spec$children,function(child){if(is.null(child$design))child$design<-spec$design;.vi_spec_compile(child,data,designs,style)})
   args<-spec$args
+  if(is.list(args$titles))args$titles<-unlist(args$titles,use.names=FALSE)
   if(spec$family=="board")return(do.call(vi_board,c(list(panels=charts),args)))
   if(spec$family=="tabs")return(do.call(vi_tabs,c(list(charts=charts),args)))
   return(do.call(vi_sections,c(list(sections=charts),args)))
@@ -98,10 +100,17 @@ vi_spec_validate <- function(spec,data=NULL) {
  else {
   fun<-.vi_spec_constructor(spec$family);fields<-names(formals(fun))
   mapping<-lapply(spec$mapping,function(x)if(is.list(x))unlist(x,use.names=FALSE) else x)
-  args<-c(mapping,.vi_spec_refs(spec$args,data))
+  arguments<-.vi_spec_refs(spec$args,data)
+  vector_arguments<-c("intervals","palette","colors","variables","at_x","at_y","xlim","ylim","zlim","labels","domain","dimensions","size_range","color_limits","size_limits","color_scale","y_axis")
+  for(n in intersect(names(arguments),vector_arguments)) {
+   v<-arguments[[n]]
+   if(is.list(v)&&is.null(names(v))&&length(v)&&all(vapply(v,function(z)is.atomic(z)&&length(z)==1L,logical(1))))
+    arguments[[n]]<-unlist(v,use.names=FALSE)
+  }
+  args<-c(mapping,arguments)
   dname<-intersect(c("data","dt"),fields)
   if(length(dname))args[dname[[1L]]]<-list(data[[spec$data]])
-  if(length(spec$layers))args$layers<-lapply(spec$layers,function(x)do.call(vi_layer,x))
+  if(length(spec$layers))args$layers<-lapply(spec$layers,function(x)do.call(vi_layer,.vi_spec_refs(x,data)))
   if(length(spec$interactions))args$controls<-do.call(vi_controls,.vi_spec_refs(spec$interactions,data))
   # Apply native extensions at the existing constructor boundary when supported.
   if(length(spec$native)) {
@@ -127,6 +136,7 @@ vi_spec_validate <- function(spec,data=NULL) {
   fr<-spec$frames;.vi_hl_named(fr,"frames")
   if(is.null(fr$data_ref))stop("SPEC_FRAMES: use external data_ref",call.=FALSE)
   ref<-fr$data_ref;fr$data_ref<-NULL
+  for(n in c("keys","scenario","labels"))if(is.list(fr[[n]]))fr[[n]]<-unlist(fr[[n]],use.names=FALSE)
   if(!ref%in%names(data))stop("SPEC_FRAMES: missing external frame reference",call.=FALSE)
   recipe<-spec;recipe$frames<-NULL
   # Scientific native constructors must rebuild from each supplied owner frame;
@@ -163,5 +173,14 @@ vi_spec_modify <- function(spec,...) {
 vi_spec_update <- function(proxy,spec,data=list(),...) {
  chart<-vi_spec_render(spec,data,render=FALSE)
  if(!inherits(chart,c("vi_visualization","vi_chart")))stop("SPEC_UPDATE: update one chart per proxy; use vi_update_many for displays",call.=FALSE)
+ # Semantic designs are option updates, not engine initialization changes.
+ # Explicit native interaction/theme initialization retains the existing refusal.
+ if((length(spec$style)||!is.null(spec$design))&&is.null(spec$interactions$theme)) {
+  old<-if(inherits(proxy$chart,"vi_visualization"))proxy$chart$specification$controls else proxy$chart$controls
+  new<-if(inherits(chart,"vi_visualization"))chart$specification$controls else chart$controls
+  old<-vi_as_controls(old);new<-vi_as_controls(new)
+  new$theme<-old$theme;new$register_theme<-old$register_theme
+  if(inherits(chart,"vi_visualization"))chart$specification$controls<-new else chart$controls<-new
+ }
  vi_update(proxy,chart=chart,...)
 }

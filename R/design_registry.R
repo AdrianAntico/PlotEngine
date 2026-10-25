@@ -103,8 +103,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  if(!is.list(option))stop("Use a retained or native VI chart",call.=FALSE)
  dark<-design$mode=="dark";fg<-if(dark)"#f1f5f9" else "#14253d"
- patch<-list()
+ patch<-list(backgroundColor=if(dark)"#0f172a" else "#ffffff",
+  textStyle=list(color=fg),title=list(textStyle=list(color=fg),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a")),
+  legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
  if(!is.null(design$font_family))patch$textStyle$fontFamily<-design$font_family
+ if(is.null(design$font_family)&&design$style=="scientific")patch$textStyle$fontFamily<-"Georgia, serif"
  size<-if(!is.null(design$font_size))design$font_size else if(design$style=="presentation")18 else 13
  patch$textStyle$fontSize<-size
  if(design$contrast=="high")patch$textStyle$color<-fg
@@ -118,11 +121,39 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  gap<-switch(design$spacing,compact=24,roomy=64,normal=44)
  if(!is.null(option$grid))patch$grid<-list(left=gap,right=gap,top=gap+20,bottom=gap,containLabel=TRUE)
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
- if(design$contrast=="high")axis$axisLabel$color<-fg
+ axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
+ axis$axisLine<-list(lineStyle=list(color=if(dark)"#64748b" else "#94a3b8"))
+ axis$splitLine$lineStyle<-list(color=if(dark)"#334155" else "#e2e8f0")
+ if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
+ for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
+  prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
+  patch[[key]]<-if(single).vi_object_merge(prior_axis,axis) else lapply(prior_axis,function(a).vi_object_merge(a,axis))
+ }
  # Role patches are resolved by the existing configuration owner, without copying
  # supplied series/data into a second native configuration representation.
  series<-list()
  if(design$labels!="auto")series$label<-list(show=design$labels=="all")
+ # Replace generated Cartesian fills through the owner's component merge. These
+ # are presentation-only patches: data, encode and coordinates are never stored.
+ if(inherits(chart,"vi_visualization")&&!is.null(option$series)) {
+  ss<-.vi_config_components(option$series);config<-chart$specification$configuration
+  colors<-if(length(palette))palette else if(is.character(option$color))option$color else c("#1d4e89","#e07a2f")
+  patch$series<-lapply(seq_along(ss),function(i){
+   item<-ss[[i]];z<-list(type=item$type)
+   if(!is.null(item$name))z$name<-item$name
+   explicit_color<-config$native_series$itemStyle$color
+   if(!is.null(item$name)&&!is.null(config$series[[item$name]]$color))explicit_color<-config$series[[item$name]]$color
+   parts<-chart$specification$composition$series
+   component<-if(length(parts)>=i)parts[[i]] else NULL
+   if(!is.null(component$options$itemStyle$color))explicit_color<-component$options$itemStyle$color
+   if(identical(item$type,"bar")&&is.null(explicit_color)) {
+    col<-colors[[(i-1)%%length(colors)+1]]
+    z$itemStyle<-list(color=if(design$fill=="gradient").vi_bar_gradient(col) else col)
+   }
+   if(design$labels!="auto"&&is.null(config$labels$show))z$label<-list(show=design$labels=="all")
+   z
+  })
+ }
  # Existing explicit root intent wins semantic defaults; final native wins both.
  prior<-if(inherits(chart,"vi_visualization"))chart$specification$configuration$native else list()
  explicit<-.vi_object_merge(.vi_object_merge(design$native,if(is.null(prior))list() else prior),native)
@@ -131,20 +162,18 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(is.null(controls))controls<-vi_controls()
   controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+   patch<-.vi_object_merge(patch,entry$native)
    controls$theme<-paste0(entry$name,"@",entry$version)
    controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
   chart$specification$controls<-controls
-  chart<-vi_customize(chart,theme=vi_config_theme(option=patch,axis=axis,series=series),native=explicit)
+  chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_object_merge(patch,explicit))
  } else {
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+   explicit<-.vi_object_merge(entry$native,explicit)
    chart$controls$theme<-paste0(entry$name,"@",entry$version)
    chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
-  }
-  if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   controls$theme<-paste0(entry$name,"@",entry$version)
-   controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
   chart$option<-vi_resolve_config(defaults=option,theme=vi_config_theme(option=patch,axis=axis,series=series),user=explicit,allow_unknown=TRUE)$option
   chart$option<-vi_resolve_config(defaults=chart$option,user=native,allow_unknown=TRUE)$option

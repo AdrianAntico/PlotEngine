@@ -3,7 +3,7 @@ test_that("one-call constructors preserve exact retained APIs and autocomplete",
  expect_true(all(c("dt","XVar","YVar","layers","native","x_label","legend")%in%names(formals(Bars))))
  a<-Bars(d,"q",c("actual","plan"),title="Two measures")
  expect_s3_class(a,"vi_visualization")
- expect_equal(vi_plot_option(a),vi_plot_option(vi_bar(d,"q",c("actual","plan"),title="Two measures")))
+ expect_equal(vi_plot_option(a),vi_plot_option(vi_bar(d,"q",c("actual","plan"),title="Two measures",x_label="q",y_label="Value")))
  b<-Lines(d,"q","actual",layers=list(vi_layer("plan",type="bar",axis="right")))
  expect_equal(length(vi_plot_option(b)$series),2)
  expect_identical(d$actual,c(1,1+.Machine$double.eps))
@@ -19,9 +19,10 @@ test_that("designs are immutable portable deterministic and session-local",{
  d<-data.table::data.table(x=1:2,y=c(1,2));a<-Bars(d,"x","y")
  b<-vi_design_apply(a,"team",s)
  expect_identical(b$specification$controls$theme,"vi-dark")
+ expect_identical(vi_plot_option(b)$backgroundColor,"#0f172a")
  expect_identical(a$specification$controls,NULL)
  expect_equal(vi_plot_option(b)$series[[1]]$data,vi_plot_option(a)$series[[1]]$data)
- expect_false("series"%in%names(b$specification$configuration$native))
+ expect_true(all(vapply(b$specification$configuration$native$series,function(s)is.null(s$data)&&is.null(s$encode),logical(1))))
  expect_equal(vi_design_apply(a,vi_design(),native=list(backgroundColor="pink"))$specification$configuration$native$backgroundColor,"pink")
 })
 test_that("specs compile external data through existing API and refuse structural mistakes",{
@@ -67,4 +68,31 @@ test_that("designs apply through display lifecycle and actual registered themes"
  expect_equal(gradient$color[[1]]$type,"linear")
  native<-vi_spec("native",native=list(xAxis=list(type="category",data=c("A","B")),yAxis=list(type="value"),series=list(list(type="bar",data=c(1,2))),tooltip=list(formatter=list(javascript="function(p){return 'VALUE-'+p.value;}"))))
  expect_s3_class(vi_spec_render(native)$x$option$tooltip$formatter,"JS_EVAL")
+})
+
+test_that("scientific JSON specs rebuild supplied frames and normalize declared vectors",{
+ d<-data.table::data.table(t=rep(c(0,3),each=2),id=rep(1:2,2),label=rep(c("A","B"),2),est=c(1,2,2,3),lo=c(.5,1.5,1.5,2.5),hi=c(1.5,2.5,2.5,3.5))
+ s<-vi_spec("vi_forest","first",list(label="label",estimate="est",lower="lo",upper="hi"),frames=list(data_ref="states",time="t",keys="id"))
+ wire<-jsonlite::fromJSON(jsonlite::toJSON(s,auto_unbox=TRUE,null="null"),simplifyVector=FALSE)
+ expect_s3_class(vi_spec_render(wire,list(first=d[t==0],states=d)),"htmlwidget")
+ c<-vi_spec("tabs",children=list(vi_spec("Bars","d",list(XVar="label",YVar="est"))),args=list(titles=list("One")))
+ expect_s3_class(vi_spec_render(c,list(d=d[t==0])),"vi_tabs")
+})
+
+test_that("semantic palettes paint actual bar fills and explicit colors win",{
+ d<-data.table::data.table(x=c("A","B"),y=c(1,2))
+ a<-vi_design_apply(Bars(d,"x","y"),vi_design(colors="#0077bb",fill="flat",labels="none"))
+ o<-vi_plot_option(a)
+ expect_identical(o$series[[1]]$itemStyle$color,"#0077bb")
+ expect_false(o$series[[1]]$label$show)
+ expect_identical(o$series[[1]]$encode$y,"y")
+ b<-vi_design_apply(Bars(d,"x","y",series_options=list(itemStyle=list(color="red"))),vi_design(colors="#0077bb"))
+ expect_identical(vi_plot_option(b)$series[[1]]$itemStyle$color,"red")
+})
+
+test_that("explicit mixed layer colors survive semantic defaults",{
+ d<-data.table::data.table(x=1:2,y=1:2,z=3:4)
+ a<-Bars(d,"x","y",layers=list(vi_layer("z",type="bar",color="red")))
+ b<-vi_design_apply(a,vi_design(colors="#0077bb"))
+ expect_identical(vi_plot_option(b)$series[[2]]$itemStyle$color,"red")
 })

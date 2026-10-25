@@ -1,9 +1,13 @@
 # One-call names share the retained hybrid chart and printing lifecycle.
 
 Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL) {
+ if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
+  if(is.null(x_label))x_label<-XVar
+  if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
+ }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
@@ -13,9 +17,13 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
 }
 
 Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL) {
+ if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
+  if(is.null(x_label))x_label<-XVar
+  if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
+ }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
@@ -25,9 +33,13 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=
 }
 
 Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL) {
+ if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
+  if(is.null(x_label))x_label<-XVar
+  if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
+ }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
@@ -37,9 +49,13 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
 }
 
 Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL) {
+ if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
+  if(is.null(x_label))x_label<-XVar
+  if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
+ }
  if(!is.null(padding)||!is.null(font_family)) {
   patch<-list()
-  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
+  if(!is.null(padding)){.vi_parameter_number(padding,"padding",0);patch$grid<-list(left=padding+40,right=padding,top=padding+20,bottom=padding,containLabel=TRUE)}
   if(!is.null(font_family)){.vi_hl_text(font_family,"font_family",FALSE);patch$textStyle$fontFamily<-font_family}
   native<-.vi_object_merge(patch,native)
  }
