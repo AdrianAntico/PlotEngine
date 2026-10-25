@@ -1,0 +1,7 @@
+scenario,id,label,x_lower,x_upper,y_lower,y_upper,kind,level
+reference,outer,90% supplied joint rectangle,-1.2,2.4,0.4,3.8,joint credible rectangle,0.9
+reference,inner,50% supplied joint rectangle,-0.3,1.4,1.1,2.9,joint credible rectangle,0.5
+reference,decision,Supplied admissible decision region,0,2,1,3,decision constraint,
+shifted,outer,90% supplied joint rectangle,-0.5,3.1,0.1,3.3,joint credible rectangle,0.9
+shifted,inner,50% supplied joint rectangle,0.4,2.1,0.8,2.4,joint credible rectangle,0.5
+shifted,decision,Supplied admissible decision region,0,2,1,3,decision constraint,

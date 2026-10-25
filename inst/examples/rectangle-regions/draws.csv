@@ -1,0 +1,17 @@
+scenario,id,alpha,beta
+reference,d1,-0.8,1.2
+reference,d2,-0.2,2.5
+reference,d3,0.3,1.5
+reference,d4,0.7,2.2
+reference,d5,1.1,2.8
+reference,d6,1.8,3.3
+reference,d7,2.3,0.7
+reference,d8,0.5,2
+shifted,d1,-0.1,0.9
+shifted,d2,0.5,2
+shifted,d3,1,1.2
+shifted,d4,1.4,1.8
+shifted,d5,1.8,2.3
+shifted,d6,2.5,2.8
+shifted,d7,3,0.4
+shifted,d8,1.2,1.6
