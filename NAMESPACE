@@ -189,3 +189,4 @@ export(vi_surface_views)
 export(vi_export)
 
 export(vi_interval_fan)
+export(vi_event_time_views)
