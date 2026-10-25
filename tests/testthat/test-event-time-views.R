@@ -37,3 +37,11 @@ test_that("raw tables retain supplied metadata and caller isolation", {
  expect_identical(b$curve$option$series[[2]]$data[[1]],list(0,1))
  expect_error(vi_event_time_views(d,"t","value",metadata=list(source="replacement")),class="vi_data_error")
 })
+
+test_that("risk panel shares the exact time scale and horizontal bounds", {
+ d<-event_fixture();z<-vi_event_time_views(d,"t","value","risk",native=list(xAxis=list(min=-1,max=9,name="months"),grid=list(left=90,right=50)))
+ expect_identical(z$risk$option$xAxis,z$curve$option$xAxis)
+ expect_identical(z$risk$option$grid$left,90)
+ expect_identical(z$risk$option$grid$right,50)
+ expect_false(z$risk$option$grid$containLabel)
+})

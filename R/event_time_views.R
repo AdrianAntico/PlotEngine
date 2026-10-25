@@ -23,8 +23,8 @@ vi_event_time_views <- function(data,time,value,at_risk=NULL,interval=NULL,
     domain="only supplied time range; no extrapolation",input_rows=seq_len(nrow(d)),
     meaning="supplied function values and risk counts; no estimator or probability transformation")
   option<-list(animation=FALSE,title=list(text=title,subtext="Supplied right-continuous function; no estimation or extrapolation"),
-    tooltip=list(trigger="axis"),grid=list(left=75,right=35,top=85,bottom=65,containLabel=TRUE),
-    xAxis=list(type="value",name=time,nameLocation="middle",nameGap=35),
+    tooltip=list(trigger="axis"),grid=list(left=75,right=35,top=85,bottom=65,containLabel=FALSE),
+    xAxis=list(type="value",name=time,nameLocation="middle",nameGap=35,min=if(nrow(d))d[[time]][1L] else 0,max=if(nrow(d))d[[time]][nrow(d)] else 1),
     yAxis=list(type="value",name=value_label),series=list())
   if(!is.null(interval)) {
     ids<-vapply(data$metadata$uncertainty,function(u)u$id,character(1));idx<-match(interval,ids)
@@ -41,10 +41,12 @@ vi_event_time_views <- function(data,time,value,at_risk=NULL,interval=NULL,
   out<-list(curve=curve)
   if(!is.null(at_risk)) {
     risk_option<-list(animation=FALSE,title=list(text="Supplied numbers at risk",subtext="Counts shown only at supplied times; no inferred risk sets"),
-      tooltip=list(trigger="item"),grid=list(left=75,right=35,top=75,bottom=65,containLabel=TRUE),
-      xAxis=option$xAxis,yAxis=list(type="value",name=at_risk),
+      tooltip=list(trigger="item"),grid=list(left=75,right=35,top=75,bottom=65,containLabel=FALSE),
+      xAxis=curve$option$xAxis,yAxis=list(type="value",name=at_risk),
       series=list(list(id="event-risk",name=at_risk,type="scatter",symbolSize=9,data=points(at_risk),
         itemStyle=list(color=color),label=list(show=TRUE,position="top",formatter=htmlwidgets::JS("function(p){return String(p.value[1]);}")))))
+    risk_option$grid$left<-curve$option$grid$left;risk_option$grid$right<-curve$option$grid$right
+    risk_option$grid$containLabel<-curve$option$grid$containLabel
     out$risk<-.vi_scientific_finish(risk_option,list(),controls,meta)
   }
   out
