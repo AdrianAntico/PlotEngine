@@ -47,31 +47,36 @@ vi_update(proxy, label_by=NULL)  # Explicit removal
 
 Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))` for portable displays. Owner app scripts such as phase-explorer, operating-points, supplied-forest, response-surface, supplied-density, supplied-compositions, joint-posterior, transport-3d, staged-flows and hierarchy-intervals start their own Shiny server: run their installed path with Rscript (and optional port), as shown in their corresponding README. The direct-evolution, dynamic-outputs, live-aesthetics, entity-evolution and scenario-evolution app scripts return a Shiny app object and support `shiny::runApp(system.file("examples/NAME-app.R",package="VisualizationIntelligence"))`. Do not wrap a self-running owner script in another runApp call.
 
-| Experience | Example |
-| --- | --- |
-| Complete board/report workspace with shared playback and mobile sizing | `tabbed-workspace.R` |
-| Direct table/date/scenario creation and Shiny rebinding | `direct-evolution-app.R` |
-| Dynamically mounted outputs, batching, timeout and retry | `dynamic-outputs-app.R` |
-| Supplied 2D/3D changes through one player | `dimensional-evolution.R` |
-| Scenario/time/empty-state evolution | `scenario-evolution.R`, `scenario-evolution-app.R` |
-| Mixed named layers and uncertainty | `layered-workbench.R` |
-| Repeated/grouped process/entity selection | `entity-evolution.R`, `entity-evolution-app.R` |
-| Native frame builders | `frame-builders.R` |
-| Fixed/free supplied-data facets | `supplied-facets.R` |
-| Identity-only boards, tabs and sections | `identity-only-links.R` |
-| Named live mapping, callbacks and refusal recovery | `live-aesthetics-app.R` |
-| Supplied phase trajectories/vectors and state markers | `phase-explorer.R`, `phase-explorer-app.R` |
-| Supplied threshold/scenario ROC, PR and counts | `operating-points.R`, `operating-points-app.R` |
-| 3D response surface, map and exact cross-sections | `response-surface.R`, `response-surface-app.R` |
-| Six-panel supplied density comparison | `supplied-density.R`, `supplied-density-app.R` |
-| Supplied diagnostics with reordered/absent observation identities | `supplied-diagnostics.R`, `supplied-diagnostics-app.R` |
-| Nested analytical lineage with supplied changing dependencies | `analytical-lineage.R`, `analytical-lineage-app.R` |
-| Supplied ternary compositions and selected component inspection | `supplied-compositions.R`, `supplied-compositions-app.R` |
-| Supplied joint boundaries, original draws and marginal curves | `joint-posterior.R`, `joint-posterior-app.R` |
-| Supplied 3D vector/path/particle evolution | `transport-3d.R`, `transport-3d-app.R` |
-| Supplied cohort/stage flows with original counts | `staged-flows.R`, `staged-flows-app.R` |
-| Supplied hierarchy point values with explicit companion intervals | `hierarchy-intervals.R`, `hierarchy-intervals-app.R` |
-| Supplied categorical estimates/endpoints | `supplied-forest.R`, `supplied-forest-app.R` |
+| Experience | Runnable entry/app | Evidence and actual images |
+| --- | --- | --- |
+| Complete tabbed workspace | [R entry](examples/tabbed-workspace.R) | [run/limits](examples/tabbed-workspace/README.md) ? [source receipt](examples/tabbed-workspace/browser-results.json) ? [actual image](examples/tabbed-workspace/mobile.png) |
+| Direct table/date/scenario evolution | [Shiny app](examples/direct-evolution-app.R) | [run/limits](examples/direct-evolution/README.md) ? [source receipt](examples/direct-evolution/browser-results.json) |
+| Dynamic mount, batch, timeout and recovery | [Shiny app](examples/dynamic-outputs-app.R) | [run/limits](examples/dynamic-outputs/README.md) ? [source receipt](examples/dynamic-outputs/browser-results.json) |
+| Scenario/time evolution | [R entry](examples/scenario-evolution.R) ? [Shiny app](examples/scenario-evolution-app.R) | [run/limits](examples/scenario-evolution/README.md) ? [source receipt](examples/scenario-evolution/browser-results.json) |
+| Mixed layers, axes and uncertainty | [R entry](examples/layered-workbench.R) | [run/limits](examples/layered-workbench/README.md) ? [source receipt](examples/layered-workbench/browser-results.json) |
+| Repeated entity/process selection | [R entry](examples/entity-evolution.R) ? [Shiny app](examples/entity-evolution-app.R) | [run/limits](examples/entity-evolution/README.md) ? [source receipt](examples/entity-evolution/browser-results.json) |
+| Native frame builders | [R entry](examples/frame-builders.R) | [run/limits](examples/frame-builders/README.md) ? [source receipt](examples/frame-builders/browser-results.json) |
+| Supplied-data facets | [R entry](examples/supplied-facets.R) | [run/limits](examples/supplied-facets/README.md) ? [source receipt](examples/supplied-facets/browser-results.json) |
+| Named live customization | [Shiny app](examples/live-aesthetics-app.R) | [run/limits](examples/live-customization/README.md) ? [source receipt](examples/live-customization/aesthetics_shiny.json) |
+| Identity-only boards/tabs/sections | [R entry](examples/identity-only-links.R) | [run/limits](examples/live-customization/README.md) ? [source receipt](examples/live-customization/aesthetics_shiny.json) |
+| Supplied 2D/3D lifecycle | [R entry](examples/dimensional-evolution.R) | [run/limits](examples/dimensional-evolution/README.md) ? [source receipt](examples/dimensional-evolution/browser-results.json) ? [actual image](examples/dimensional-evolution/supplied-3d.png) |
+| Surface maps and exact sections | [R entry](examples/surface-views.R) ? [Shiny app](examples/surface-views-app.R) | [run/limits](examples/surface-views/README.md) ? [source receipt](examples/surface-views/browser-results.json) ? [actual image](examples/surface-views/density.png) |
+| Supplied interval fans | [R entry](examples/uncertainty-fan.R) ? [Shiny app](examples/uncertainty-fan-app.R) | [run/limits](examples/uncertainty-fan/README.md) ? [source receipt](examples/uncertainty-fan/browser-results.json) ? [actual image](examples/uncertainty-fan/baseline.png) |
+| Supplied event-time/risk views | [R entry](examples/event-time-views.R) ? [Shiny app](examples/event-time-views-app.R) | [run/limits](examples/event-time-views/README.md) ? [source receipt](examples/event-time-views/browser-results.json) ? [actual image](examples/event-time-views/incidence.png) |
+| Supplied rectangle regions | [R entry](examples/rectangle-regions.R) ? [Shiny app](examples/rectangle-regions-app.R) | [run/limits](examples/rectangle-regions/README.md) ? [source receipt](examples/rectangle-regions/browser-results.json) ? [actual image](examples/rectangle-regions/reference.png) |
+| Supplied categorical estimates/intervals | [R entry](examples/supplied-forest.R) ? [Shiny app](examples/supplied-forest-app.R) | [run/limits](examples/supplied-forest/README.md) ? [source receipt](examples/supplied-forest/browser-results.json) ? [actual image](examples/supplied-forest/alternative.png) |
+| Supplied phase-space evolution | [R entry](examples/phase-explorer.R) ? [Shiny app](examples/phase-explorer-app.R) | [run/limits](examples/phase-explorer/README.md) ? [source receipt](examples/phase-explorer/browser-results.json) ? [actual image](examples/phase-explorer/phase-simulated.png) |
+| Supplied operating-point navigation | [R entry](examples/operating-points.R) ? [Shiny app](examples/operating-points-app.R) | [run/limits](examples/operating-points/README.md) ? [source receipt](examples/operating-points/browser-results.json) ? [actual image](examples/operating-points/model-b.png) |
+| Supplied response surface/sections | [R entry](examples/response-surface.R) ? [Shiny app](examples/response-surface-app.R) | [run/limits](examples/response-surface/README.md) ? [source receipt](examples/response-surface/browser-results.json) ? [actual image](examples/response-surface/intervention.png) |
+| Supplied density comparison | [R entry](examples/supplied-density.R) ? [Shiny app](examples/supplied-density-app.R) | [run/limits](examples/supplied-density/README.md) ? [source receipt](examples/supplied-density/browser-results.json) ? [actual image](examples/supplied-density/alternative.png) |
+| Supplied diagnostics/observation inspection | [R entry](examples/supplied-diagnostics.R) ? [Shiny app](examples/supplied-diagnostics-app.R) | [run/limits](examples/supplied-diagnostics/README.md) ? [source receipt](examples/supplied-diagnostics/browser-results.json) ? [actual image](examples/supplied-diagnostics/model-b.png) |
+| Nested analytical lineage | [R entry](examples/analytical-lineage.R) ? [Shiny app](examples/analytical-lineage-app.R) | [run/limits](examples/analytical-lineage/README.md) ? [source receipt](examples/analytical-lineage/browser-results.json) ? [actual image](examples/analytical-lineage/candidate.png) |
+| Supplied ternary compositions | [R entry](examples/supplied-compositions.R) ? [Shiny app](examples/supplied-compositions-app.R) | [run/limits](examples/supplied-compositions/README.md) ? [source receipt](examples/supplied-compositions/browser-results.json) ? [actual image](examples/supplied-compositions/alternative.png) |
+| Supplied joint boundaries/draws/marginals | [R entry](examples/joint-posterior.R) ? [Shiny app](examples/joint-posterior-app.R) | [run/limits](examples/joint-posterior/README.md) ? [source receipt](examples/joint-posterior/browser-results.json) ? [actual image](examples/joint-posterior/alternative.png) |
+| Supplied 3D vectors/paths/particles | [R entry](examples/transport-3d.R) ? [Shiny app](examples/transport-3d-app.R) | [run/limits](examples/transport-3d/README.md) ? [source receipt](examples/transport-3d/browser-results.json) ? [actual image](examples/transport-3d/intervention.png) |
+| Supplied staged cohort flows | [R entry](examples/staged-flows.R) ? [Shiny app](examples/staged-flows-app.R) | [run/limits](examples/staged-flows/README.md) ? [source receipt](examples/staged-flows/browser-results.json) ? [actual image](examples/staged-flows/edge-tooltip.png) |
+| Hierarchy points with companion intervals | [R entry](examples/hierarchy-intervals.R) ? [Shiny app](examples/hierarchy-intervals-app.R) | [run/limits](examples/hierarchy-intervals/README.md) ? [source receipt](examples/hierarchy-intervals/browser-results.json) ? [actual image](examples/hierarchy-intervals/alternative.png) |
+| Opt-in visual 3D motion gallery | [R example](examples/mathematical-evolution.R) | [initial](../man/figures/vi-motion-board.png) ? [mid-glide](../man/figures/vi-motion-board-mid.png) ? [landed](../man/figures/vi-motion-board-landed.png) |
 
 Owner examples retain their own exact-source browser receipts alongside the workflow; their independent evidence is not transferred to newer commits. Existing transition-system, parameter-ensemble, scientific geometry, event-time, rectangle and surface examples remain available. No scientific states, probabilities, estimates, densities or diagnostic statistics are calculated by these workflows.
 
@@ -82,6 +87,8 @@ For one 20,000-row / 1,000-factor-group constructor workload, replacing repeated
 ## Verification snapshot
 
 Committed `9118750f6be5eaf812ff4b5b8c5e582657ba34d5` passes R CMD check with **2,928 expectations, zero errors/warnings/skips and three notes** (LICENSE metadata, private htmlwidgets serializer, and the 3D surface data.table NSE binding). Later public increments have their own focused installed and actual browser receipts; this earlier package-wide check is not transferred to their newer source. Final-source results are recorded separately when run.
+
+Spatial visual gliding is an explicit opt-in (`native=list(viVisualMotion="matched-vertices")`). Ordinary 3D updates keep supplied coordinate readback immediately. In opted-in motion, native model/callback coordinates can be transient paint; its broader public readback contract remains unqualified. The gallery example explicitly opts in.
 
 ## Remaining product-readiness limits
 

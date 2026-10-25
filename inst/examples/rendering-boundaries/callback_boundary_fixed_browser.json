@@ -1,0 +1,12 @@
+{
+  "checks": [
+    {
+      "name": "native-visual-map-detachment-preserves-JavaScript-formatters",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true,
+  "formatterType": "function",
+  "callback": "VALUE-3"
+}

@@ -778,11 +778,18 @@ HTMLWidgets.widget({
       for (var key in option) {
         if (Object.prototype.hasOwnProperty.call(option, key)) copy[key] = option[key];
       }
-      try {
-        copy.visualMap = JSON.parse(JSON.stringify(option.visualMap));
-      } catch (ignore) {
-        copy.visualMap = option.visualMap;
+      // Detach mutable presentation containers without serializing away JS callbacks.
+      function clone(value) {
+        if (Array.isArray(value)) return value.map(clone);
+        if (value && typeof value === "object" &&
+            (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
+          var out = {};
+          Object.keys(value).forEach(function(key) { out[key] = clone(value[key]); });
+          return out;
+        }
+        return value;
       }
+      copy.visualMap = clone(option.visualMap);
       return copy;
     }
 

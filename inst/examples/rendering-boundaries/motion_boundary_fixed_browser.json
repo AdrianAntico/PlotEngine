@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "name": "ordinary-spatial-update-readback-is-immediately-the-supplied-target",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true,
+  "paint": 5,
+  "supplied": 5,
+  "metadata": {
+    "index": 1,
+    "ref": {
+      "table": "data",
+      "column": "t"
+    },
+    "key": {
+      "t": [
+        5
+      ]
+    },
+    "keys": [
+      {
+        "table": "data",
+        "column": "id"
+      }
+    ],
+    "entity_index": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "input_rows": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "order": "input",
+    "missing_entities": "absent"
+  },
+  "stage": "model_applied",
+  "status": "applied",
+  "publicOptionIsSupplied": true
+}
