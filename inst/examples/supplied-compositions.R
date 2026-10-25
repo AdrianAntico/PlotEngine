@@ -1,0 +1,5 @@
+library(VisualizationIntelligence)
+source(system.file("examples","supplied-compositions","workflow.R",package="VisualizationIntelligence"))
+board<-vi_board(list(Reference=composition_chart(),Alternative=composition_chart("Alternative")),columns=2)
+a<-commandArgs(trailingOnly=TRUE)
+if(length(a))vi_export(board,a[[1]],title="Supplied three-component compositions") else vi_board_html(board)

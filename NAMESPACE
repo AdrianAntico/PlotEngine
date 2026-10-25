@@ -199,3 +199,5 @@ export(vi_rectangle_regions)
 
 export(vi_facet)
 export(vi_forest)
+
+export(vi_ternary)

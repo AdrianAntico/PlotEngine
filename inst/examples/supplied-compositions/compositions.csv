@@ -1,0 +1,15 @@
+scenario,id,a,b,c
+Reference,11,1,0,0
+Reference,12,0,1,0
+Reference,13,0,0,1
+Reference,21,0.6,0.3,0.1
+Reference,22,0.2,0.5,0.3
+Reference,23,0.15,0.15,0.7
+Reference,24,0.4,0.4,0.2
+Alternative,24,0.2,0.5,0.3
+Alternative,23,0.1,0.2,0.7
+Alternative,22,0.3,0.4,0.3
+Alternative,21,0.45,0.35,0.2
+Alternative,13,0,0,1
+Alternative,12,0,1,0
+Alternative,11,1,0,0
