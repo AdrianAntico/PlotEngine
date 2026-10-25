@@ -86,6 +86,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$specification$orientation<-NULL
   out<-vi_design_apply(chart,design,registry,native);out$specification$orientation<-"horizontal";return(out)
  }
+ if(inherits(chart,"vi_proxy"))return(.vi_proxy_restyle(chart,design=design,registry=registry,native=native))
  reference<-design
  if(is.character(design)) {
   entry<-vi_design_inspect(registry,design)
@@ -158,9 +159,15 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    parts<-chart$specification$composition$series
    component<-if(length(parts)>=i)parts[[i]] else NULL
    if(!is.null(component$options$itemStyle$color))explicit_color<-component$options$itemStyle$color
-   if(identical(item$type,"bar")&&is.null(explicit_color)) {
+   if(identical(item$type,"line")&&!is.null(config$native_series$lineStyle$color))explicit_color<-config$native_series$lineStyle$color
+   if(!is.null(component$options$lineStyle$color))explicit_color<-component$options$lineStyle$color
+   if(item$type%in%c("bar","line","scatter")&&is.null(explicit_color)) {
     col<-colors[[(i-1)%%length(colors)+1]]
-    z$itemStyle<-list(color=if(design$fill=="gradient").vi_bar_gradient(col) else col)
+    z$itemStyle<-list(color=if(design$fill=="gradient"&&item$type=="bar").vi_bar_gradient(col) else col)
+    if(item$type=="line") {
+     z$lineStyle<-list(color=col)
+     if(!is.null(item$areaStyle))z$areaStyle<-list(color=if(design$fill=="gradient").vi_bar_gradient(col) else col)
+    }
    }
    z$label<-list(color=if(is.null(config$labels$color))fg else config$labels$color,fontFamily=design$font_family,fontSize=if(is.null(config$labels$size))size else config$labels$size)
    if(design$labels!="auto"&&is.null(config$labels$show))z$label$show<-design$labels=="all"

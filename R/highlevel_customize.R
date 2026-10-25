@@ -31,12 +31,20 @@
 #' @param padding Display margins in pixels: one value or top, right, bottom, left.
 #' @param font_family Display font family.
 #' @param on_click,on_hover JavaScript event handlers; explicit NULL removes the named handler.
+#' @param x_formatter,y_formatter,z_formatter Axis label template or JavaScript; NULL clears it.
+#' @param z_label,z_min,z_max 3D vertical axis display title and bounds.
+#' @param label_overlap Hide overlapping native labels where supported.
+#' @param label_width Maximum mark label width in pixels; supplied labels stay intact.
 vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y_label=NULL,
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
- color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL) {
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL) {
   provided<-names(match.call())
+  if(inherits(chart,"vi_proxy")) {
+    fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
+    return(do.call(vi_update,c(list(proxy=chart),mget(fields,envir=environment(),inherits=FALSE))))
+  }
   if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections"))) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     values<-mget(fields,envir=environment(),inherits=FALSE)
@@ -50,7 +58,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     args<-mget(supplied,envir=environment(),inherits=FALSE)
     chart$specification$orientation<-NULL
     if("native"%in%supplied){chart$specification$orientation_native<-.vi_object_merge(if(is.null(chart$specification$orientation_native))list() else chart$specification$orientation_native,native);args$native<-NULL}
-    swap<-c(x_label="y_label",y_label="x_label",x_min="y_min",y_min="x_min",x_max="y_max",y_max="x_max")
+    swap<-c(x_formatter="y_formatter",y_formatter="x_formatter",x_label="y_label",y_label="x_label",x_min="y_min",y_min="x_min",x_max="y_max",y_max="x_max")
     at<-match(names(args),names(swap));names(args)[!is.na(at)]<-unname(swap[at[!is.na(at)]])
     out<-do.call(vi_customize,c(list(chart=chart),args));out$specification$orientation<-"horizontal";return(out)
   }
@@ -69,7 +77,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
   out<-vi_configure(chart,config=.vi_customize_config(chart,values,provided))
   if(!is.null(chart$specification[["design_base_native"]])) {
-   explicit<-list()
+   explicit<-.vi_presentation_patch(vi_plot_option(chart),values,provided)
    if("font_family"%in%provided){explicit$textStyle$fontFamily<-values$font_family;for(key in c("xAxis","yAxis"))explicit[[key]]<-list(axisLabel=list(fontFamily=values$font_family),nameTextStyle=list(fontFamily=values$font_family))}
    if("padding"%in%provided&&!is.null(values$padding)){explicit$grid<-.vi_display_grid(values$padding,out$specification$configuration$legend$position=="bottom")}
    if("description"%in%provided)explicit<-.vi_object_merge(explicit,.vi_description_option(values$description))
@@ -100,7 +108,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("secondary_label"%in%provided)changes$secondary_axis<-axis(config$secondary_axis,c(secondary_label="label"))
   if("tooltip_digits"%in%provided){args<-unclass(config$tooltip);args["digits"]<-list(tooltip_digits);changes$tooltip<-do.call(vi_tooltip,args)}
   if("tooltip_formatter"%in%provided&&!is.null(tooltip_formatter)&&identical(config$tooltip$trigger,"auto")) {args<-unclass(if(is.null(changes$tooltip))config$tooltip else changes$tooltip);args$trigger<-"item";changes$tooltip<-do.call(vi_tooltip,args)}
-  patch<-config$native
+  patch<-.vi_object_merge(config$native,.vi_presentation_patch(vi_plot_option(chart),values,provided))
   if("padding"%in%provided&&!is.null(values$padding))patch<-.vi_object_merge(patch,list(grid=.vi_display_grid(values$padding,config$legend$position=="bottom")))
   if("font_family"%in%provided){.vi_hl_text(values$font_family,"font_family");patch<-.vi_object_merge(patch,list(textStyle=list(fontFamily=if(is.null(values$font_family))vi_null() else values$font_family)))}
   if("font_family"%in%provided&&!is.null(values$font_family)) {
@@ -110,7 +118,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))
   if("tooltip_formatter"%in%provided)patch<-.vi_object_merge(patch,list(tooltip=list(formatter=if(is.null(tooltip_formatter))vi_null() else vi_as_handler(tooltip_formatter))))
   if("native"%in%provided){.vi_hl_named(native,"native");patch<-.vi_object_merge(patch,native)}
-  if(any(c("tooltip_formatter","description","native","padding","font_family")%in%provided))changes$native<-patch
+  if(any(c("tooltip_formatter","description","native","padding","font_family","x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width")%in%provided))changes$native<-patch
   if(length(changes))config<-do.call(vi_config_update,c(list(config=config),changes))
   config
 }

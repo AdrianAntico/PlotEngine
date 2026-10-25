@@ -44,10 +44,23 @@ vi_update(
   padding = NULL,
   font_family = NULL,
   on_click = NULL,
-  on_hover = NULL
+  on_hover = NULL,
+  x_formatter = NULL,
+  y_formatter = NULL, secondary_formatter = NULL,
+  z_formatter = NULL,
+  z_label = NULL,
+  z_min = NULL,
+  z_max = NULL,
+  label_overlap = NULL,
+  label_width = NULL
 )
 }
 \arguments{
+\item{x_formatter, y_formatter, z_formatter}{Native axis label template such as "{value} kg", or JavaScript. NULL clears the formatter.}
+\item{secondary_formatter}{Separate formatter for the second value axis in a mixed chart.}
+\item{z_label, z_min, z_max}{Named 3D vertical axis title and display bounds.}
+\item{label_overlap}{Hide overlapping native labels where supported.}
+\item{label_width}{Maximum mark label width in pixels, with truncation; supplied labels remain intact.}
 \item{padding}{Display margins in pixels: one value or top, right, bottom, left.}
 \item{font_family}{Display font family.}
 \item{on_click, on_hover}{JavaScript event handlers; explicit NULL removes the named handler.}

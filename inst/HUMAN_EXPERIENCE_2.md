@@ -1,5 +1,7 @@
 # Human Experience 2.0
 
+The [Product Experience 3.0 guide](PRODUCT_EXPERIENCE_3.md) describes the current extensions, including post-binding restyling and cycle-safe automatic layout. The examples and limitations below describe the 2.0 baseline.
+
 The public names accept prepared tables and explicit variables. Charts render automatically when printed; the retained/native object remains usable by existing composition, export, callbacks and live updates.
 
 ```r

@@ -38,7 +38,7 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  if(!length(interactions))return(NULL)
  do.call(vi_controls,.vi_spec_refs(interactions,data))
 }
-vi_spec_validate <- function(spec,data=NULL) {
+vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
  .vi_portable(spec,"spec")
  .vi_hl_named(spec,"spec")
  allowed<-c("contract","version","family","data","mapping","args","layers","style","native","children","interactions","frames","design")
@@ -52,7 +52,7 @@ vi_spec_validate <- function(spec,data=NULL) {
  if(length(intersect(names(spec$args),c(reserved,names(spec$mapping)))))stop("SPEC_ARGUMENT: reserved or duplicated constructor argument",call.=FALSE)
  if(length(spec$children)) {
   if(!spec$family%in%c("board","tabs","sections"))stop("SPEC_COMPOSITION: children need board, tabs or sections",call.=FALSE)
-  for(child in spec$children)vi_spec_validate(child,data)
+  for(child in spec$children)vi_spec_validate(child,data,designs)
  } else if(spec$family=="native") {
   if(length(spec$mapping)||length(spec$layers)||!is.null(spec$data))stop("SPEC_NATIVE: use args data_ref in native options; mappings belong to constructors",call.=FALSE)
  } else {
@@ -81,7 +81,7 @@ vi_spec_validate <- function(spec,data=NULL) {
   .vi_hl_named(layer,"layer")
   if(length(setdiff(names(layer),names(formals(vi_layer)))))stop("SPEC_LAYER: unknown layer setting",call.=FALSE)
  }
- if(!is.null(spec$design)).vi_hl_text(spec$design,"design",FALSE)
+ if(!is.null(spec$design)){.vi_hl_text(spec$design,"design",FALSE);if(!is.null(designs))vi_design_inspect(designs,spec$design)}
  if(length(spec$style))do.call(vi_design,spec$style)
  if(length(setdiff(names(spec$interactions),c(names(formals(vi_controls)),"selection"))))stop("SPEC_INTERACTION: use named vi_controls settings",call.=FALSE)
  if(!is.null(spec$interactions$selection)) {
@@ -91,6 +91,26 @@ vi_spec_validate <- function(spec,data=NULL) {
  invisible(TRUE)
 }
 .vi_spec_compile <- function(spec,data,designs,inherited=list()) {
+ if(!is.null(spec$frames)) {
+  fr<-spec$frames;.vi_hl_named(fr,"frames")
+  if(is.null(fr$data_ref)||!fr$data_ref%in%names(data))stop("SPEC_FRAMES: missing external frame reference",call.=FALSE)
+  if(length(spec$children))stop("SPEC_FRAMES: put frames on display children",call.=FALSE)
+  ref<-fr$data_ref;fr$data_ref<-NULL
+  for(n in c("keys","scenario","labels"))if(is.list(fr[[n]]))fr[[n]]<-unlist(fr[[n]],use.names=FALSE)
+  roles<-intersect(names(fr),c("time","keys","scenario","frame_registry","metadata"))
+  frames<-do.call(.vi_evolution_frames,c(list(frames=data[[ref]],provided=roles),fr[roles]));fr[roles]<-NULL
+  index<-if(is.null(fr$index))1L else fr$index
+  first<-if(inherits(frames,"vi_relationship_frames"))vi_relationship_frame(frames,index) else vi_frame_data(frames,index)
+  recipe<-spec;recipe$frames<-NULL;inputs<-data
+  if(!is.null(spec$data))inputs[spec$data]<-list(first)
+  chart<-.vi_spec_compile(recipe,inputs,designs,inherited)
+  if(inherits(chart,"vi_chart")&&!inherits(chart,"vi_process_scene")) {
+   if(is.null(spec$data))stop("SPEC_FRAMES: native options need a constructor with a supplied data reference",call.=FALSE)
+   chart<-local({template<-recipe;sources<-data;reference<-spec$data;registry<-designs;parent_style<-inherited
+    function(frame){sources[reference]<-list(frame);.vi_spec_compile(template,sources,registry,parent_style)}})
+  }
+  return(do.call(vi_evolution,c(list(chart=chart,frames=frames),fr)))
+ }
  style<-.vi_object_merge(inherited,if(is.null(spec$style))list() else spec$style)
  if(!is.null(spec$design)) {
   entry<-vi_design_inspect(designs,spec$design)
@@ -146,36 +166,22 @@ vi_spec_validate <- function(spec,data=NULL) {
    }
   }
  }
- if(!is.null(spec$frames)) {
-  fr<-spec$frames;.vi_hl_named(fr,"frames")
-  if(is.null(fr$data_ref))stop("SPEC_FRAMES: use external data_ref",call.=FALSE)
-  ref<-fr$data_ref;fr$data_ref<-NULL
-  for(n in c("keys","scenario","labels"))if(is.list(fr[[n]]))fr[[n]]<-unlist(fr[[n]],use.names=FALSE)
-  if(!ref%in%names(data))stop("SPEC_FRAMES: missing external frame reference",call.=FALSE)
-  recipe<-spec;recipe$frames<-NULL
-  # Scientific native constructors must rebuild from each supplied owner frame;
-  # retained ordinary charts keep their more efficient existing frame adapter.
-  if(inherits(chart,"vi_chart")&&!inherits(chart,"vi_process_scene")) {
-   if(is.null(spec$data))stop("SPEC_FRAMES: native options need a constructor with a supplied data reference",call.=FALSE)
-   snapshot<-data
-   chart<-local({template<-recipe;inputs<-snapshot;reference<-spec$data
-    function(frame){inputs[reference]<-list(frame);.vi_spec_compile(template,inputs,designs,inherited)}})
-  }
-  chart<-do.call(vi_evolution,c(list(chart=chart,frames=data[[ref]]),fr))
- }
+
  chart
 }
 vi_spec_render <- function(spec,data=list(),designs=NULL,render=TRUE) {
- vi_spec_validate(spec,data)
+ vi_spec_validate(spec,data,designs)
  chart<-.vi_spec_compile(spec,data,designs)
  if(isTRUE(render)&&inherits(chart,c("vi_visualization","vi_chart")))return(vi_render(chart))
  chart
 }
-vi_spec_inspect <- function(spec) {
- vi_spec_validate(spec)
+vi_spec_inspect <- function(spec,data=NULL,designs=NULL) {
+ vi_spec_validate(spec,data,designs)
  list(contract=spec$contract,version=spec$version,family=spec$family,data=spec$data,
  mapping=spec$mapping,arguments=names(spec$args),children=length(spec$children),
- external_data=TRUE,live_update=FALSE)
+ external_data=TRUE,live_update=FALSE,binding="unbound specification",
+ update_api=if(length(spec$children))"vi_update_many" else "vi_spec_update",
+ arguments_values=spec$args,style=spec$style,design=spec$design,frames=spec$frames,interactions=spec$interactions)
 }
 vi_spec_modify <- function(spec,...) {
  patch<-list(...)

@@ -16,6 +16,7 @@
    p<-s$itemPayload;p$font<-font;p$labelShow<-design$labels!="none"
    if(s$id=="vi-scene-nodes") {
     p$fill<-if(length(palette))colors[[1]] else if(dark)"#38bdf8" else p$fill;p$label<-if(dark)"#0f172a" else "#ffffff"
+    if(is.list(p$fill)&&!is.null(p$fill$colorStops))p$fill<-utils::tail(p$fill$colorStops,1L)[[1L]]$color
     if(design$fill=="gradient")p$fill<-.vi_bar_gradient(p$fill)
     pseries$data<-lapply(s$data,function(r){r$itemStyle$color<-p$fill;r$itemStyle$fill<-p$fill;r$itemStyle$stroke<-if(dark)"#7dd3fc" else "#164e63";r})
    }

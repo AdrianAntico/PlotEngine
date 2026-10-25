@@ -42,7 +42,9 @@
     }
     base
   }
-  vi_chart(merge_options(option,native),controls,metadata=metadata)
+  chart<-vi_chart(merge_options(option,native),controls,metadata=metadata)
+  chart$presentation_native<-native
+  chart
 }
 vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
                             x_label=x,y_label=y,color="#1d4e89",width=1.5,
@@ -63,7 +65,9 @@ vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
     mapping=list(x=x,y=y,xend=xend,yend=yend,id=id),input_rows=seq_len(nrow(d)),
     identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
     interpolation="visual segment only; no analytical intermediate states")
-  .vi_scientific_finish(.vi_scientific_option(list(s),title,x_label,y_label,xlim,ylim),native,controls,m)
+  chart<-.vi_scientific_finish(.vi_scientific_option(list(s),title,x_label,y_label,xlim,ylim),native,controls,m)
+  if(!missing(color))chart$presentation_native<-.vi_object_merge(list(series=list(list(type="lines",lineStyle=list(color=color)))),native)
+  chart
 }
 vi_contour_geometry <- function(data,x,y,path,level,title=NULL,x_label=x,y_label=y,
                                 colors=c("#1d4e89","#e07a2f","#0e8f7a","#6b46c1"),

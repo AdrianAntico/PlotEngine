@@ -25,7 +25,7 @@ Process diagrams, supplied scientific geometry, and a coordinated transition boa
 
 More of the same standard of finish: [distributions](GALLERY.md#distribution-and-uncertainty), [hierarchies and flows](GALLERY.md#partitions-flows-and-measures), [radar, boxplot, calendar, tree, and a parallel ensemble](GALLERY.md#native-families-and-a-parallel-ensemble), [evolution over supplied frames](GALLERY.md#evolution-over-supplied-frames), [supplied field cross-sections](GALLERY.md#supplied-field-and-cross-sections), [supplied interval fans](GALLERY.md#supplied-interval-fan), [supplied 3D states](GALLERY.md#supplied-spatial-states), and [pages of linked charts](GALLERY.md#linked-revenue-and-visits).
 
-The [high-level API guide](inst/HUMAN_EXPERIENCE_2.md) covers one-call charts, reusable designs, supplied scientific views, composition, and live customization, with [runnable examples](inst/examples/human-experience-2.R).
+The [high-level API guide](inst/PRODUCT_EXPERIENCE_3.md) covers one-call charts, reusable designs, supplied scientific views, composition, and live customization, with [runnable examples](inst/examples/product-experience-3.R).
 
 ## One chart
 

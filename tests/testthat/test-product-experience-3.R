@@ -52,3 +52,72 @@ test_that("editable save and spec JSON reopen through the same lifecycle",{
  expect_s3_class(vi_spec_render(parsed,list(supplied=d)),"htmlwidget")
  expect_error(vi_spec_import('{"contract":"unknown"}'),"SPEC")
 })
+
+test_that("common named formatting respects physical axes and native overrides",{
+ d<-data.frame(x=c("A","B"),y=c(1,2))
+ a<-vi_plot_option(Bars(d,"x","y",orientation="horizontal",x_formatter="{value} kg",labels=TRUE,label_overlap=TRUE,label_width=70))
+ axes<-VisualizationIntelligence:::.vi_config_components
+ expect_identical(axes(a$xAxis)[[1]]$axisLabel$formatter,"{value} kg")
+ expect_true(a$series[[1]]$labelLayout$hideOverlap);expect_equal(a$series[[1]]$label$width,70)
+ b<-vi_customize(Bars(d,"x","y"),y_formatter="{value}%",native=list(yAxis=list(axisLabel=list(formatter="explicit"))))
+ expect_identical(axes(vi_plot_option(b)$yAxis)[[1]]$axisLabel$formatter,"explicit")
+ f<-data.frame(x=c(0,1,0,1),y=c(0,0,1,1),z=c(0,.25,.5,1))
+ surface<-vi_customize(Surface3D(f,"x","y","z",z_formatter="{value} m"),z_label="Supplied",z_min=-1,z_max=2)
+ expect_identical(axes(surface$option$zAxis3D)[[1]]$name,"Supplied")
+ expect_identical(axes(surface$option$zAxis3D)[[1]]$axisLabel$formatter,"{value} m")
+ expect_equal(axes(surface$option$zAxis3D)[[1]]$min,-1)
+ expect_error(vi_customize(Pie(d,"x","y"),x_formatter="{value}"),"matching axis")
+})
+test_that("bound live collection customization updates every future frame",{
+ d<-data.frame(t=c(0,0,3,3),id=c("A","B","A","B"),y=c(1,2,3,4))
+ f<-vi_prepare_frames(d,"t","id");chart<-Bars(vi_frame_data(f,1),"id","y")
+ session<-new.env();session$input<-list();session$ns<-identity;session$wire<-NULL;session$sendCustomMessage<-function(type,message)session$wire<-message
+ proxy<-vi_proxy("plot",session,chart);vi_bind_frames(proxy,f,interval=230,loop=TRUE)
+ vi_customize(proxy,title="All future states",y_formatter="{value}%",font_family="Georgia")
+ packet<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ expect_identical(packet$op,"frames");expect_equal(packet$spec$interval,230);expect_true(packet$spec$loop)
+ for(m in packet$spec$frames)expect_identical(m$widget$option$title$text,"All future states")
+ vi_design_apply(proxy,vi_design(mode="dark",colors="#38bdf8"))
+ packet<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ expect_identical(packet$spec$frames[[2]]$widget$option$backgroundColor,"#0f172a")
+ expect_identical(packet$spec$keys,as.list(VisualizationIntelligence:::.vi_frame_keys(f)))
+})
+test_that("validator accepts the same explicit design registry as rendering",{
+ r<-vi_design_register(vi_design_registry(),"team",list(mode="dark"))
+ s<-vi_spec("Bars","d",mapping=list(XVar="x",YVar="y"),design="team")
+ expect_true(vi_spec_validate(s,data=list(d=data.frame(x="A",y=1)),designs=r))
+ expect_error(vi_spec_validate(vi_spec_modify(s,design="missing"),designs=r),"Unknown design")
+})
+
+test_that("semantic and explicit scientific colors survive registered designs",{
+ d<-data.frame(x=c(0,1),y=c(1,2),xend=c(1,2),yend=c(2,3))
+ a<-vi_design_apply(vi_scatter(d,"x","y"),vi_design(colors="#b45309"))
+ expect_identical(vi_plot_option(a)$series[[1]]$itemStyle$color,"#b45309")
+ b<-vi_design_apply(vi_vector_field(d,"x","y","xend","yend",color="#b45309"),vi_design(colors="#185c74"))
+ expect_identical(b$option$series[[1]]$lineStyle$color,"#b45309")
+ expect_identical(b$option$series[[1]]$data[[1]]$coords,list(list(0,1),list(1,2)))
+})
+test_that("scientific frame specs compile only the selected supplied grid",{
+ d<-data.frame(t=rep(c(0,3),each=4),id=rep(1:4,2),x=rep(c(0,1,0,1),2),y=rep(c(0,0,1,1),2),z=c(0,.25,.5,1,0,.5,1,2))
+ s<-vi_spec("Surface3D","field",mapping=list(x="x",y="y",z="z"),frames=list(data_ref="field",time="t",keys="id"),style=list(mode="dark"))
+ w<-vi_spec_render(s,list(field=d))
+ packet<-player_packet(w)
+ expect_s3_class(w,"htmlwidget");expect_length(w$x$option$series[[1]]$data[,1],4)
+ expect_length(packet$spec$frames,2);expect_equal(packet$spec$frames[[2]]$widget$option$series[[1]]$data[[4]][[3]],2)
+})
+
+test_that("mixed primary and secondary formatters stay separate",{
+ d<-data.frame(x=c("A","B"),y=c(10,20),rate=c(.1,.2))
+ a<-vi_plot_option(Bars(d,"x","y",layers=list(vi_layer("rate",type="line",axis="right")),y_formatter="{value} orders",secondary_formatter="{value} ratio"))
+ axes<-VisualizationIntelligence:::.vi_config_components(a$yAxis)
+ expect_identical(axes[[1]]$axisLabel$formatter,"{value} orders")
+ expect_identical(axes[[2]]$axisLabel$formatter,"{value} ratio")
+})
+
+test_that("explicit presentation intent survives native and retained materialization",{
+ d<-data.frame(x=c(0,1),y=c(1,2),xend=c(1,2),yend=c(2,3))
+ a<-vi_render(vi_vector_field(d,"x","y","xend","yend",color="#b45309"))
+ expect_identical(vi_design_apply(a,vi_design(colors="#185c74"))$x$option$series[[1]]$lineStyle$color,"#b45309")
+ b<-vi_widget(Bars(d,"x","y",palette="#b45309"))
+ expect_identical(vi_design_apply(b,vi_design(colors="#185c74"))$x$option$series[[1]]$itemStyle$color,"#b45309")
+})

@@ -31,9 +31,10 @@ test_that("browser frame acknowledgements lazily synchronize R customization tem
  accept(p,list(status="applied",chart_id="one",revision=4L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[3],index=3L)))
  expect_true(p$frame_dirty);vi_update(p,title="Current phase")
  packet<-jsonlite::fromJSON(s$wire,simplifyVector=FALSE)
- expect_identical(unlist(packet$x$widget$option$dataset$source$y),c(6L,8L));expect_false(p$frame_dirty)
+ expect_identical(packet$x$op,"frames");expect_identical(packet$x$spec$index,3L)
+ expect_identical(unlist(packet$x$spec$frames[[3]]$widget$option$dataset$source$y),c(6L,8L));expect_false(p$frame_dirty)
  accept(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[1],index=1L)))
- expect_identical(p$frame_position,3L);expect_false(p$frame_dirty)
+ expect_null(p$frame_position);expect_false(p$frame_dirty)
 })
 
 

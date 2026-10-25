@@ -174,7 +174,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     original<-option[[key]]
     if(is.null(original))return(NULL)
     single<-!is.null(names(original));items<-if(single)list(original) else original
-    result<-lapply(seq_along(items),function(i)fn(items[[i]],i))
+    result<-lapply(seq_along(items),function(i).vi_object_merge(items[[i]],fn(items[[i]],i)))
     if(single)result[[1]] else result
   }
   if(any(c("font_size","font_family","labels")%in%provided)) {
@@ -235,6 +235,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if("foreground"%in%provided){changes$axisLabel$color<-values$foreground;changes$nameTextStyle$color<-values$foreground}
     if(length(changes)||(dimension=="y"&&"secondary_label"%in%provided))patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;p})
   }
+  patch<-.vi_object_merge(patch,.vi_presentation_patch(option,values,provided))
   if("native"%in%provided)patch<-.vi_object_merge(patch,values$native)
   chart$option<-.vi_native_resolve(option,user=patch)
   if(!is.null(chart$scene))chart$scene$native<-.vi_object_merge(chart$scene$native,patch)

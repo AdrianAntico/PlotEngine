@@ -43,10 +43,12 @@ vi_layout_widget <- function(x) .vi_chart_try({
 #' @export
 print.vi_chart_layout <- function(x,...) {print(vi_layout_widget(x),...);invisible(x)}
 #' Save a chart or layout with local assets
-#' @param x Retained vi_visualization or vi_chart_layout; revalidated before export.
-#' @param file HTML output path.
+#' @param x A VI chart, player, layout, board, tabs or sections.
+#' @param file HTML or editable RDS output path.
+#' @param format auto chooses editable RDS for a .rds extension; otherwise HTML.
+#' @param overwrite Explicitly replace an existing file.
 #' @return file invisibly. Dependencies are saved alongside the HTML; keep them
-#'   together for offline reopening. Retain saveRDS(x) separately for full metadata.
+#'   together for HTML reopening. RDS retains the editable object for vi_open().
 #' @export
 vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_chart_try({
   .vi_hl_text(file,"file",FALSE);format<-match.arg(format)

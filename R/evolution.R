@@ -63,11 +63,11 @@
  proxy$chart<-out;proxy$applied_chart<-out;proxy$frame_dirty<-FALSE;invisible(proxy)
 }
 .vi_frame_binding <- function(proxy) {
- keys<-c("frame_source","frame_template","frame_keys","frame_collection")
+ keys<-c("frame_source","frame_template","frame_keys","frame_collection","frame_settings")
  stats::setNames(lapply(keys,function(k)proxy[[k]]),keys)
 }
 .vi_frame_binding_set <- function(proxy,binding) {
- for(k in c("frame_source","frame_template","frame_keys","frame_collection"))proxy[[k]]<-binding[[k]]
+ for(k in c("frame_source","frame_template","frame_keys","frame_collection","frame_settings"))proxy[[k]]<-binding[[k]]
  proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
  invisible(proxy)
 }
@@ -143,7 +143,9 @@ vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FA
  widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option,navigation=navigation,frame_order=frame_order,initial_chart=first)
  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
- htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
+ widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
+ attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_frame_presentation")<-lapply(spec$frames,function(m)attr(m$widget,"vi_presentation_native"))
+ widget
 }
 #' Bind supplied frame navigation to an already rendered Shiny chart
 #' @param proxy A vi_proxy; optional frames in vi_proxy links standalone player readback.
@@ -156,6 +158,7 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation=navigation,frame_order=frame_order)
  if(is.null(proxy$frame_pending_sequence))proxy$frame_applied_binding<-.vi_frame_binding(proxy)
  .vi_send(proxy,"frames",spec=spec)
+ proxy$frame_settings<-mget(c("labels","interval","loop","autoplay","show_controls","playback_group","transport","navigation","frame_order"),envir=environment(),inherits=FALSE)
  proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
  proxy$frame_pending_sequence<-proxy$sequence;invisible(proxy)
 }
@@ -202,3 +205,53 @@ vi_play <- function(proxy,interval=NULL,loop=NULL){.vi_parameter_number(interval
 #' @return Proxy invisibly; current supplied frame stays visible.
 #' @export
 vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
+
+# Presentation edits reuse the supplied collection and its exact key navigation.
+.vi_proxy_restyle <- function(proxy,values=list(),design=NULL,registry=NULL,native=list()) {
+ .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
+ transform<-function(x) {
+  before<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls
+  if(!is.null(design)) {
+   x<-vi_design_apply(x,design,registry,native=native)
+   controls<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls
+   # Semantic presentation cannot change the existing engine initialization.
+   controls$theme<-before$theme;controls$register_theme<-before$register_theme
+   if(inherits(x,"vi_visualization"))x$specification$controls<-controls else {x$controls<-controls;if(!is.null(x$scene))x$scene$initialization_controls<-controls}
+  }
+  if(length(values))x<-do.call(vi_customize,c(list(chart=x),values))
+  x
+ }
+ if(is.null(proxy$frame_source))return(vi_update(proxy,chart=transform(proxy$chart)))
+ template<-proxy$frame_template
+ if(!is.function(template))template<-transform(template) else {
+  # Flatten repeated edits into one bounded recipe; no chain of old closures.
+  base<-attr(template,"vi_style_base");prior<-attr(template,"vi_style_args")
+  if(is.null(base)){base<-template;prior<-list(values=list(),design=NULL,registry=NULL,native=list())}
+  for(n in names(values))prior$values[n]<-list(values[[n]])
+  if(!is.null(design)){prior$design<-design;prior$registry<-registry;prior$native<-native}
+  template<-local({builder<-base;args<-prior
+   function(frame){
+    x<-builder(frame);before<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls
+    if(!is.null(args$design)) {
+     x<-vi_design_apply(x,args$design,args$registry,native=args$native)
+     controls<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls
+     controls$theme<-before$theme;controls$register_theme<-before$register_theme
+     if(inherits(x,"vi_visualization"))x$specification$controls<-controls else {x$controls<-controls;if(!is.null(x$scene))x$scene$initialization_controls<-controls}
+    }
+    if(length(args$values))x<-do.call(vi_customize,c(list(chart=x),args$values))
+    x
+   }
+  })
+  attr(template,"vi_style_base")<-base;attr(template,"vi_style_args")<-prior
+ }
+ if(any(c("on_click","on_hover")%in%names(values))) {
+  sample<-.vi_frame_chart(template,proxy$frame_source,if(is.null(proxy$frame_position))1L else proxy$frame_position)
+  controls<-if(inherits(sample,"vi_visualization"))sample$specification$controls else sample$controls
+  vi_events(proxy,on=controls$on)
+ }
+ settings<-proxy$frame_settings
+ if(is.null(settings))settings<-list()
+ p<-proxy$ack$playback
+ if(!is.null(p)){settings$autoplay<-isTRUE(p$playing);if(!is.null(p$interval))settings$interval<-p$interval;if(!is.null(p$loop))settings$loop<-p$loop}
+ do.call(vi_bind_frames,c(list(proxy=proxy,frames=proxy$frame_source,chart=template,index=if(is.null(proxy$frame_position))1L else proxy$frame_position),settings))
+}

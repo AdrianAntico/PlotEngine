@@ -170,6 +170,7 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   widget<-vi_render(vi_chart(option, x$specification$controls), payload,width=width,height=height,elementId=elementId)
   widget$x$option<-.vi_selection_dataset(widget$x$option,selection)
   widget$x$option<-.vi_aesthetic_dataset(widget$x$option,x)
+  attr(widget$x,"vi_presentation_native")<-.vi_chart_presentation_intent(x)
   vi_live(widget,x$prepared$metadata)
 }
 #' Render a prepared chart when printed

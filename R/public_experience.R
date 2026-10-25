@@ -1,6 +1,6 @@
 # One-call names share the retained hybrid chart and printing lifecycle.
 
-Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,orientation=c("vertical","horizontal")) {
+Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,orientation=c("vertical","horizontal")) {
  orientation<-match.arg(orientation)
  physical_native<-NULL
  if(orientation=="horizontal") {
@@ -28,10 +28,12 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
+ extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
  chart
 }
 
-Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL) {
+Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -48,10 +50,12 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
+ extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
  chart
 }
 
-Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL) {
+Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -68,10 +72,12 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
+ extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
  chart
 }
 
-Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL) {
+Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -88,6 +94,8 @@ Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
+ extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
  chart
 }
 
@@ -95,7 +103,7 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
                       kind="supplied interval",level=NULL,reference=NULL,
                       title="Supplied effect intervals",x_label=estimate,
                       color="#2563eb",point_size=9,line_width=2,xlim=NULL,
-                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL) {
+                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL) {
  supplied<-setdiff(names(match.call()),c("","dt"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_forest)))]
@@ -107,7 +115,7 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
 
 Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
                        title="Supplied compositions",color="#2563eb",point_size=11,
-                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL) {
+                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL) {
  supplied<-setdiff(names(match.call()),c("","dt"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_ternary)))]
@@ -118,7 +126,7 @@ Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
 }
 
 Surface3D <- function(dt,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,camera_distance=320) {
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=320) {
  supplied<-setdiff(names(match.call()),c("","dt"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_surface_3d)))]
@@ -126,6 +134,6 @@ Surface3D <- function(dt,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label
  core$native<-.vi_object_merge(list(grid3D=list(viewControl=list(distance=camera_distance))),native)
  core$data<-dt
  chart<-do.call(vi_surface_3d,core)
- settings<-values[intersect(names(values),.vi_public_settings)]
+ settings<-values[intersect(names(values),c(.vi_public_settings,"z_formatter"))]
  do.call(.vi_public_finish,c(list(chart=chart),settings))
 }

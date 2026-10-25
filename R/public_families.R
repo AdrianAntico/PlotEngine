@@ -6,7 +6,7 @@
 print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
 .vi_public_finish <- function(chart,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,
  labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,
- tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+ tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,z_formatter=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  if(!is.null(design))chart<-vi_design_apply(chart,design,registry)
  fields<-setdiff(names(formals(.vi_public_finish)),c("chart","design","registry","width","height"))
  values<-mget(fields,envir=environment(),inherits=FALSE)
@@ -19,36 +19,36 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
 }
 
 
-Heatmap <- function(dt,XVar,YVar,ZVar,title=NULL,domain=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Heatmap <- function(dt,XVar,YVar,ZVar,title=NULL,domain=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_heatmap(dt,XVar,YVar,ZVar,title=title,domain=domain)
- do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "width", "height", "native"),envir=environment(),inherits=FALSE)))
+ do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
-Candles <- function(dt,XVar,Open="open",Close="close",Low="low",High="high",title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Candles <- function(dt,XVar,Open="open",Close="close",Low="low",High="high",title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_candlestick(dt,XVar,open=Open,close=Close,low=Low,high=High,title=title)
- do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "width", "height", "native"),envir=environment(),inherits=FALSE)))
+ do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
-Funnel <- function(dt,LabelVar,ValueVar,title=NULL,sort="none",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Funnel <- function(dt,LabelVar,ValueVar,title=NULL,sort="none",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_funnel(dt,LabelVar,ValueVar,title=title,sort=sort)
- do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "width", "height", "native"),envir=environment(),inherits=FALSE)))
+ do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
-Gauge <- function(dt,ValueVar,min,max,LabelVar=NULL,title=NULL,columns=3,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Gauge <- function(dt,ValueVar,min,max,LabelVar=NULL,title=NULL,columns=3,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  if(is.data.frame(dt)&&nrow(dt)>1L) {
   settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
   return(vi_board(lapply(seq_len(nrow(dt)),function(i)do.call(.vi_public_finish,c(list(chart=vi_gauge(dt[i,,drop=FALSE],ValueVar,min,max,label=LabelVar,title=title)),settings))),columns=columns))
  }
  chart<-vi_gauge(dt,ValueVar,min,max,label=LabelVar,title=title)
- do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "width", "height", "native"),envir=environment(),inherits=FALSE)))
+ do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
-Diagnostics <- function(dt,XVar,YVar,kind="residuals",title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Diagnostics <- function(dt,XVar,YVar,kind="residuals",title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_diagnostic(dt,XVar,YVar,kind=kind,title=title)
- do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "width", "height", "native"),envir=environment(),inherits=FALSE)))
+ do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
-Boxes <- function(dt,LabelVar,Lower,Q1,Median,Q3,Upper,title="Supplied box summaries",id=LabelVar,outliers=NULL,outlier_id=id,outlier_value="value",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Boxes <- function(dt,LabelVar,Lower,Q1,Median,Q3,Upper,title="Supplied box summaries",id=LabelVar,outliers=NULL,outlier_id=id,outlier_value="value",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  z<-.vi_scientific_input(dt,c(Lower,Q1,Median,Q3,Upper),list());.vi_columns(z$data,LabelVar)
  values<-lapply(seq_len(nrow(z$data)),function(i)as.list(unname(vapply(c(Lower,Q1,Median,Q3,Upper),function(n)z$data[[n]][i],numeric(1)))))
  series<-list(list(type="boxplot",data=values))
@@ -62,27 +62,27 @@ Boxes <- function(dt,LabelVar,Lower,Q1,Median,Q3,Upper,title="Supplied box summa
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=48,node_height=6,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=48,node_height=6,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  if(is.data.frame(relationships)&&!"id"%in%names(relationships)){relationships<-as.data.frame(relationships);relationships$id<-paste0("relationship-",seq_len(nrow(relationships)))}
  chart<-if(inherits(nodes,c("vi_relationship_frames","vi_relationship_frame","vi_supplied_frames")))vi_process_scene(nodes,title=title,layout=layout,route=route,selection=selection,annotations=annotations,node_width=node_width,node_height=node_height) else vi_scene(nodes,edges=relationships,groups=groups,annotations=annotations,title=title,layout=layout,selection=selection,style=list(route=route,node_width=node_width,node_height=node_height))
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=NULL,display=c("board","tabs"),columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=NULL,display=c("board","tabs"),columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  views<-vi_transition_views(states,transitions,holding,populations,focus)
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  views<-lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings)))
  if(match.arg(display)=="tabs")vi_tabs(views,titles=names(views)) else vi_board(views,columns=columns)
 }
 
-Evolution <- function(dt,XVar,YVar,time,keys,scenario=NULL,type=c("line","bar","area","scatter"),layers=list(),interval=1000,loop=FALSE,autoplay=FALSE,playback_group=NULL,frame_registry=NULL,index=1L,navigation="auto",frame_order="time",selection=TRUE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Evolution <- function(dt,XVar,YVar,time,keys,scenario=NULL,type=c("line","bar","area","scatter"),layers=list(),interval=1000,loop=FALSE,autoplay=FALSE,playback_group=NULL,frame_registry=NULL,index=1L,navigation="auto",frame_order="time",selection=TRUE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  type<-match.arg(type);settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  builder<-local({xx<-XVar;yy<-YVar;tt<-type;ll<-layers;ss<-settings;ids<-keys;select<-selection;heading<-title
   function(frame){fn<-switch(tt,line=vi_line,bar=vi_bar,area=vi_area,scatter=vi_scatter);chart<-fn(frame,xx,yy,layers=ll,title=heading);chart<-do.call(.vi_public_finish,c(list(chart=chart),ss));if(isTRUE(select))chart<-vi_selection(chart,ids,scope="entity");chart}})
  vi_evolution(builder,dt,time=time,keys=keys,scenario=scenario,interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group,frame_registry=frame_registry,index=index,navigation=navigation,frame_order=frame_order)
 }
 
-.vi_public_settings <- c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "width", "height", "native")
+.vi_public_settings <- c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native")
 
 Display <- function(...,columns=NULL,height=400,design=NULL,registry=NULL,link=NULL,link_mode=c("selection","all"),gap="16px") {
  charts<-list(...)
@@ -92,7 +92,7 @@ Display <- function(...,columns=NULL,height=400,design=NULL,registry=NULL,link=N
  vi_board(lapply(charts,function(c)vi_panel(c,height=height)),columns=columns,link=link,link_mode=match.arg(link_mode),gap=gap)
 }
 
-Pie <- function(dt,LabelVar,ValueVar,hole=0,rose=FALSE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Pie <- function(dt,LabelVar,ValueVar,hole=0,rose=FALSE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  z<-.vi_scientific_input(dt,ValueVar,list());.vi_columns(z$data,LabelVar)
  .vi_parameter_number(hole,"hole",0,90)
  if(!identical(rose,FALSE)&&!rose%in%c("radius","area"))stop("rose must be FALSE, radius or area",call.=FALSE)
@@ -102,7 +102,7 @@ Pie <- function(dt,LabelVar,ValueVar,hole=0,rose=FALSE,title=NULL,design=NULL,re
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-Histogram <- function(dt,Lower,Upper,Count,closure="unspecified",ClosureVar=NULL,title="Supplied histogram",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Histogram <- function(dt,Lower,Upper,Count,closure="unspecified",ClosureVar=NULL,title="Supplied histogram",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  z<-.vi_scientific_input(dt,c(Lower,Upper,Count),list())
  if(length(z$metadata$uncertainty))stop("Histogram: supplied interval annotations require their explicit geometry adapter",call.=FALSE)
  closures<-if(is.null(ClosureVar))rep(closure,nrow(z$data)) else { .vi_columns(z$data,ClosureVar);z$data[[ClosureVar]] }
@@ -116,13 +116,13 @@ Histogram <- function(dt,Lower,Upper,Count,closure="unspecified",ClosureVar=NULL
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  views<-vi_surface_views(dt,XVar,YVar,ZVar,at_x=at_x,at_y=at_y)
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  vi_board(lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings))),columns=columns)
 }
 
-Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,width=NULL,height=NULL,native=list()) {
+Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }

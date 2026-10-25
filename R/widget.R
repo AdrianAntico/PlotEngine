@@ -110,6 +110,7 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   # htmlwidgets 1.6.4 reads TOJSON_ARGS only from a child named x.
   # createPayload(widget) is that object. Do not replace htmlwidgets:::toJSON.
   attr(data, "TOJSON_ARGS") <- vi_json_args()
+  attr(data, "vi_presentation_native") <- chart$presentation_native
   widget <- htmlwidgets::createWidget(
     name = "visualizationintelligence",
     x = data,

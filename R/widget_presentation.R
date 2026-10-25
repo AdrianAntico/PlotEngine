@@ -46,3 +46,17 @@
  widget$x<-initial
  widget
 }
+
+.vi_chart_presentation_intent <- function(chart) {
+ if(!inherits(chart,"vi_visualization"))return(chart$presentation_native)
+ config<-chart$specification$configuration
+ out<-chart$specification[["design_base_native"]]
+ if(is.null(out))out<-config$native
+ if(is.null(out))out<-list()
+ if(!is.null(config$palette))out$color<-config$palette
+ if(!is.null(config$font_size)) {
+  out$textStyle$fontSize<-config$font_size
+  for(key in c("xAxis","yAxis"))if(is.null(out[[key]]))out[[key]]<-list(axisLabel=list(fontSize=config$font_size),nameTextStyle=list(fontSize=config$font_size))
+ }
+ out
+}

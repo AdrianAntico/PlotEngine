@@ -169,13 +169,21 @@ vi_live <- function(widget,metadata=NULL) {
 #' @param padding Display margins in pixels: one value or top, right, bottom, left.
 #' @param font_family Display font family.
 #' @param on_click,on_hover JavaScript event handlers; explicit NULL removes the named handler.
+#' @param x_formatter,y_formatter,z_formatter Axis label template or JavaScript; NULL clears it.
+#' @param z_label,z_min,z_max 3D vertical axis display title and bounds.
+#' @param label_overlap Hide overlapping native labels where supported.
+#' @param label_width Maximum mark label width in pixels; supplied labels stay intact.
 vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,preserve=TRUE,
  transport="auto",title=NULL,theme=NULL,palette=NULL,labels=NULL,legend=NULL,zoom=NULL,
  x_label=NULL,y_label=NULL,secondary_label=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,
  x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL,
  color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,color_limits=NULL,
- size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL) {
+ size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);provided<-names(match.call())
+  if(!any(c("chart","data","metadata")%in%provided)&&!is.null(proxy$frame_source)) {
+    fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
+    if(length(fields))return(.vi_proxy_restyle(proxy,mget(fields,envir=environment(),inherits=FALSE)))
+  }
   if(is.null(chart))chart<-proxy$chart
   if(is.null(chart))stop("VI_UPDATE: supply chart or a proxy chart template",call.=FALSE)
   if(!is.null(data)&&inherits(chart,"vi_process_scene")) {
