@@ -155,7 +155,7 @@ vi_normalize_on <- function(on) {
 #' @param register_theme A list with \code{name} and \code{theme}. The theme
 #'   object is registered before \code{echarts.init}.
 #' @param init Named list of extra \code{echarts.init} options.
-#' @param group Value assigned to \code{chart.group}.
+#' @param group Shared identity-selection group. With connect=TRUE it also assigns \code{chart.group} for native ECharts action linking.
 #' @param connect When \code{TRUE}, the widget sets \code{chart.group} and calls
 #'   \code{echarts.connect(group)}. \code{TRUE} requires \code{group}.
 #'   \code{NULL} is stored as \code{FALSE}. \code{FALSE} sets \code{chart.group}

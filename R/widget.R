@@ -80,7 +80,7 @@ vi_as_chart <- function(chart) {
 #' the 16-digit default. \code{Inf}, \code{-Inf}, and \code{NaN} stop the
 #' render. \code{NA} is transmitted as JSON null.
 #'
-#' @param chart A \code{vi_chart()} value or a named ECharts option list.
+#' @param chart A retained \code{vi_visualization}, a \code{vi_chart()} value or a named ECharts option list.
 #' @param payload A \code{vi_payload()} value, or \code{NULL}.
 #' @param width Widget width passed to htmlwidgets.
 #' @param height Widget height passed to htmlwidgets.
@@ -92,6 +92,10 @@ vi_as_chart <- function(chart) {
 #' @importFrom htmlwidgets JS createWidget shinyRenderWidget shinyWidgetOutput sizingPolicy
 #' @export
 vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL) {
+  if(inherits(chart,"vi_visualization")) {
+    if(!is.null(payload))stop("VI_RENDER: a retained chart already owns its supplied data; omit payload",call.=FALSE)
+    return(vi_widget(chart,width=width,height=height,elementId=elementId))
+  }
   spec <- vi_as_chart(chart)
   option <- spec[["option"]]
   if (!is.null(payload)) {

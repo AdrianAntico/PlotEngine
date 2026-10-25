@@ -158,12 +158,17 @@ vi_live <- function(widget,metadata=NULL) {
 #' @param x_rotate Optional x tick-label rotation.
 #' @param x_min,x_max,y_min,y_max Explicit display bounds.
 #' @param font_size,background,foreground Base typography and display colors.
+#' @param color_by,size_by,label_by,tooltip_fields Supplied column mappings; explicit NULL removes a mapping.
+#' @param color_limits,size_limits,size_range,color_scale Native display scale settings.
+#' @param native Advanced native option override, including JavaScript callbacks.
 #' @return Proxy invisibly after enqueue. vi_state() reports actual browser success/failure.
 #' @export
 vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,preserve=TRUE,
  transport="auto",title=NULL,theme=NULL,palette=NULL,labels=NULL,legend=NULL,zoom=NULL,
  x_label=NULL,y_label=NULL,secondary_label=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,
- x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL) {
+ x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL,
+ color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,color_limits=NULL,
+ size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);provided<-names(match.call())
   if(is.null(chart))chart<-proxy$chart
   if(is.null(chart))stop("VI_UPDATE: supply chart or a proxy chart template",call.=FALSE)
@@ -181,13 +186,8 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
     chart$prepared$metadata<-data.table::copy(if(is.null(metadata))list() else metadata)
     .vi_chart_structure(chart$prepared)
   }
-  fields<-intersect(provided,c("title","theme","palette","labels","legend","zoom","x_label","y_label","secondary_label","tooltip_digits","tooltip_formatter","x_rotate","x_min","x_max","y_min","y_max","font_size","background","foreground"))
-  if(length(fields)&&inherits(chart,"vi_chart")) {
-    chart<-.vi_native_customize(chart,mget(fields,envir=environment(),inherits=FALSE),fields)
-  } else if(length(fields)) {
-    chart$specification$configuration<-.vi_customize_config(chart,mget(fields,envir=environment(),inherits=FALSE),fields)
-    chart$specification$presentation<-NULL
-  }
+  fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
+  if(length(fields))chart<-do.call(vi_customize,c(list(chart=chart),mget(fields,envir=environment(),inherits=FALSE)))
   .vi_update_chart(proxy,chart,reset,preserve,transport)
 }
 #' Apply an advanced native option patch to a live chart

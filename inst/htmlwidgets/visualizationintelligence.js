@@ -87,7 +87,7 @@ HTMLWidgets.widget({
       }
       // vi-share-selection: supplied identities are authoritative; names are display only.
       if(window.VISelection) {
-        VISelection.ready(chart);
+        VISelection.ready(chart,controls.group || '');
         var share=function(params){if(chartLive())VISelection.click(chart,params);};
         chart.on('click',share);boundEvents.push({event:'click',handler:share});
       }
