@@ -11,5 +11,5 @@ charts <- lapply(names(queries),function(n){
 names(charts) <- names(queries)
 stopifnot(identical(inputs,before))
 args <- commandArgs(trailingOnly=TRUE)
-if(length(args))for(n in names(charts))vi_export(charts[[n]],file.path(args[1],n))
+if(length(args)){dir.create(args[1],recursive=TRUE,showWarnings=FALSE);for(n in names(charts))vi_export(charts[[n]],file.path(args[1],n))}
 invisible(charts)
