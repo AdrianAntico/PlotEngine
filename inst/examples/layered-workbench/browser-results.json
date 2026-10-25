@@ -1,0 +1,41 @@
+{
+  "scope": "installed Codex builder observation before integration with concurrent main777ffc2; no independent acceptance transfer",
+  "pass": true,
+  "checks": [
+    {
+      "name": "native-mixed-types-dual-axes-and-discoverable-layer-styles",
+      "pass": true
+    },
+    {
+      "name": "supplied-connected-intervals-and-reference-in-mixed-chart",
+      "pass": true
+    },
+    {
+      "name": "direct-long-grouped-stacking-preserves-supplied-values",
+      "pass": true
+    },
+    {
+      "name": "ordinary-constructor-plus-layer-needs-no-preparation-envelope",
+      "pass": true
+    },
+    {
+      "name": "native-legend-interaction-reuses-stacked-instance",
+      "pass": true
+    },
+    {
+      "name": "tooltip-functions-and-current-metadata-survive-portable-reopening",
+      "pass": true
+    },
+    {
+      "name": "axis-tooltip-shows-exact-lower-upper-estimate-and-meaning",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "installed_expectations": {
+    "layer_convenience": 42,
+    "public_api": 80,
+    "capabilities_011": 60,
+    "uncertainty_fan": 22
+  }
+}

@@ -11,7 +11,7 @@ vi_create(data, x, y = NULL, type = "bar", group = NULL, y_axis = NULL,
     labels = NULL, config = vi_config(), controls = NULL, layers = NULL,
     color_by = NULL, size_by = NULL, label_by = NULL, tooltip_fields = NULL,
     color_limits = NULL, size_limits = NULL, size_range = c(6,
-        24), color_scale = NULL)
+        24), color_scale = NULL, stack = NULL)
 }
 \arguments{
 \item{color_by, size_by, label_by, tooltip_fields}{Supplied display columns.}
@@ -29,6 +29,8 @@ vi_create(data, x, y = NULL, type = "bar", group = NULL, y_axis = NULL,
 
 \item{y_axis}{Native zero-based axis indexes, one per y. Unknown/unlike units
 are retained as supplied; analytical unit compatibility belongs upstream.}
+
+\item{stack}{NULL/FALSE for unstacked; TRUE or a name explicitly stacks direct bar/line/area measures or long bar/area groups. For components, set stack on each layer.}
 
 \item{components}{Optional list of vi_series() components instead of y/type/axes.}
 

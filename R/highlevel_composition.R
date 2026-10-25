@@ -200,7 +200,10 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
   if(!s$type%in%c("line","bar","area","scatter")||length(s$type)!=1L) .vi_chart_stop("GROUP_TYPE","type","unsupported grouped representation")
   .vi_one_column(d,s$group);.vi_one_column(d,s$y);.vi_family_numeric(d,s$y,missing=TRUE)
   if(s$group%in%c(s$x,s$y)) .vi_chart_stop("GROUP_MAPPING","group","group and coordinates must be distinct")
-  groups<-.vi_category_levels(d$data[[s$group]],"group");groups<-groups[groups%in%as.character(d$data[[s$group]])]
+  group_values<-as.character(d$data[[s$group]])
+  groups<-.vi_category_levels(d$data[[s$group]],"group");groups<-groups[groups%in%group_values]
+  # Index supplied rows once; never rescan/coerce the full grouping column per series.
+  group_rows<-unname(split(seq_len(nrow(d$data)),factor(group_values,levels=groups)))
   declared<-d$metadata$roles$group
   if(!is.null(declared)) {
     refs<-if(all(c("table","column")%in%names(declared)))list(declared) else declared
@@ -215,11 +218,11 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
   vi_series(s$y,s$type,options=s$series_options)
   cats<-if(s$x_type=="category").vi_category_levels(d$data[[s$x]],"x") else NULL
   if(s$stack&&s$x_type!="category") {
-    domains<-lapply(groups,function(g)d$data[[s$x]][as.character(d$data[[s$group]])==g])
+    domains<-lapply(group_rows,function(at)d$data[[s$x]][at])
     if(any(vapply(domains,function(z)!identical(z,domains[[1L]]),logical(1)))) .vi_chart_stop("STACK_X_DOMAIN","x","numeric/time stacks require identical ordered x coordinates in every group; prepare alignment explicitly")
   }
-  series<-lapply(groups,function(g) {
-    at<-which(as.character(d$data[[s$group]])==g);xs<-d$data[[s$x]][at];ys<-d$data[[s$y]][at]
+  series<-lapply(seq_along(groups),function(i) {
+    g<-groups[[i]];at<-group_rows[[i]];xs<-d$data[[s$x]][at];ys<-d$data[[s$y]][at]
     if(s$x_type=="category") {
       positions<-match(cats,as.character(xs));points<-lapply(seq_along(cats),function(i)list(i-1L,if(is.na(positions[i]))NA_real_ else ys[[positions[i]]]))
     } else {
@@ -231,7 +234,7 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     q$data<-points
     if(s$type=="area"&&is.null(q$areaStyle))q$areaStyle<-list(opacity=.22)
     if(native=="line")q$connectNulls<-FALSE
-    if(s$stack){q$stack<-"supplied-groups";q$stackStrategy<-"samesign"}
+    if(s$stack){q$stack<-if(is.null(s$stack_name))"supplied-groups" else s$stack_name;q$stackStrategy<-"samesign"}
     q
   })
   o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),vi_axis_spec("value",.vi_label_unit(d,s$y)),title=s$title,options=s$options)

@@ -64,7 +64,7 @@ vi_scatter(data, x, y, symbol_size = 8, symbol = "circle", group = NULL,
 
 \item{bar_width}{Optional nonnegative native bar width in pixels.}
 
-\item{stack}{NULL/FALSE for unstacked; TRUE or a name for a named stack.}
+\item{stack}{NULL/FALSE for unstacked; TRUE or a name for a named stack. Long-format group stacking is supported for bars and areas.}
 
 \item{group}{Optional long-series grouping column.}
 

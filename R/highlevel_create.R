@@ -19,8 +19,12 @@ out<-lapply(components,function(p) {
 # This internal core is independent of the pending presentation-owner boundary.
 .vi_create_chart <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,
                              components=NULL,intervals=list(),data_settings=vi_data_settings(),
-                             metadata=list(),x_type=NULL,compile=TRUE) {
+                             metadata=list(),x_type=NULL,compile=TRUE,stack=NULL) {
   .vi_parameter_text(x,"x",FALSE);.vi_parameter_text(group,"group")
+  if(identical(stack,FALSE))stack<-NULL
+  if(isTRUE(stack))stack<-"values"
+  .vi_parameter_text(stack,"stack")
+  if(!is.null(stack)&&!is.null(components)).vi_parameter_error("stack","conflicts with component stack settings","Set stack on each vi_layer() or use direct y mappings")
   if(!is.null(components)) {
     if(!is.null(y)||!is.null(y_axis)||!identical(type,"bar")||!is.null(group))
       .vi_parameter_error("components","conflicts with direct y/type/axis/group mappings",
@@ -50,7 +54,7 @@ out<-lapply(components,function(p) {
     x_type<-if(inherits(v,c("Date","POSIXct")))"time" else if(is.character(v)||is.factor(v))"category" else "value"
   }
   .vi_parameter_choice(x_type,c("category","value","time"),"x_type")
-  if(!is.null(group))return(.vi_extended_chart(prepared,list(kind="grouped",x=x,y=y,group=group,type=type[[1L]],x_type=x_type,stack=FALSE,series_options=list(),title=NULL,options=list(),controls=NULL),owned=TRUE,compile=compile))
+  if(!is.null(group))return(.vi_extended_chart(prepared,list(kind="grouped",x=x,y=y,group=group,type=type[[1L]],x_type=x_type,stack=!is.null(stack),stack_name=stack,series_options=list(),title=NULL,options=list(),controls=NULL),owned=TRUE,compile=compile))
   if(is.null(components)) {
     if(length(type)==1L)type<-rep(type,length(y))
     if(is.null(y_axis))y_axis<-rep(0L,length(y))
@@ -58,7 +62,7 @@ out<-lapply(components,function(p) {
       .vi_parameter_error("y_axis","requires one zero-based index per y column",
         "For revenue/rate use y_axis=c(0L,1L)")
     .vi_hl_index(y_axis,"y_axis")
-    components<-lapply(seq_along(y),function(i)vi_series(y[[i]],type[[i]],axis=y_axis[[i]]))
+    components<-lapply(seq_along(y),function(i)vi_series(y[[i]],type[[i]],axis=y_axis[[i]],stack=stack))
   }
   .vi_extended_chart(prepared,list(kind="cartesian",x=x,y=y,type=vapply(components,function(p)if(p$type=="area")"line" else p$type,""),y_axis=vapply(components,`[[`,0L,"axis"),x_type=x_type,title=NULL,options=list(),controls=NULL,composition=list(series=unname(components),intervals=unname(intervals))),owned=TRUE,compile=compile)
 }
@@ -77,6 +81,7 @@ out<-lapply(components,function(p) {
 #' @param group Optional explicit long-series grouping column.
 #' @param y_axis Native zero-based axis indexes, one per y. Unknown/unlike units
 #'   are retained as supplied; analytical unit compatibility belongs upstream.
+#' @param stack NULL/FALSE for unstacked; TRUE or a name explicitly stacks direct bar/line/area measures or long bar/area groups. Component stacks are set on their layers.
 #' @param layers Discoverable alias for components; cannot be combined with components.
 #' @param components Optional list of vi_series() components instead of y/type/axes.
 #' @param intervals Optional list of vi_interval() supplied uncertainty components.
@@ -109,7 +114,7 @@ vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components
                       intervals=list(),mode="retain",method=NULL,missing=NULL,
                       data_settings=NULL,metadata=list(),x_type=NULL,title=TRUE,
                       theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL,layers=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
-                      color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL) {
+                      color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,stack=NULL) {
   provided<-names(match.call())
   if(!is.null(layers)) {
     if(!is.null(components)) .vi_parameter_error("layers","conflicts with components","Choose layers or components")
@@ -130,7 +135,7 @@ vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components
         statistics=statistics,missing=missing)
     }
     config<-.vi_config_common(config,provided,title,theme,palette,labels)
-    chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type,compile=FALSE)
+    chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type,compile=FALSE,stack=stack)
     chart$specification$controls<-controls
     chart$specification$aesthetics<-mget(.vi_aesthetic_names,envir=environment(),inherits=FALSE)
     chart$specification$configuration<-config

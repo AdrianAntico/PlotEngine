@@ -122,7 +122,15 @@
   })
   position<-config$legend$position
   ordinary$legend<-list(show=if(position=="auto")length(unique(targets[nzchar(targets)]))>1L else position!="none")
-  if(position=="bottom")ordinary$legend<-list(show=TRUE,top=vi_clear(),bottom=12,left="center")
+  if(position=="bottom"){
+    ordinary$legend<-list(show=TRUE,top=vi_clear(),bottom=12,left="center")
+    # Leave room for tick labels, axis title and the legend. Native user grid
+    # options still take precedence over this common presentation default.
+    if(length(base$grid)){
+      pads<-lapply(.vi_config_components(base$grid),function(g)list(bottom=if(is.numeric(g$bottom)&&length(g$bottom)==1L)max(g$bottom,88) else 88))
+      ordinary$grid<-if(length(pads)==1L&&!is.null(names(base$grid)))pads[[1L]] else pads
+    }
+  }
   if(position=="top")ordinary$legend<-list(show=TRUE,bottom=vi_clear(),top=72,left="center")
   if(position%in%c("left","right")){ordinary$legend$orient<-"vertical";ordinary$legend$top<-"middle";ordinary$legend[[position]]<-12}
   if(!is.null(preparation)&&position%in%c("auto","top")&&isTRUE(ordinary$legend$show)) {
@@ -150,8 +158,8 @@
     item<-series[[i]];prior<-preview_series[[i]];patch<-list(type=item$type)
     if(!is.null(item$name))patch$name<-item$name
     patch$label<-.vi_config_labels(config$labels)
-    if(item$type=="bar"&&is.null(config$labels$show))patch$label$show<-TRUE
-    if(item$type=="bar"&&is.null(config$labels$position))patch$label$position<-"outside"
+    if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-TRUE
+    if(item$type=="bar"&&is.null(config$labels$position)&&is.null(item$label$position))patch$label$position<-"outside"
     if(item$type%in%c("treemap","sunburst","heatmap")) {
       if(is.null(prior$label$textBorderColor))patch$label$textBorderColor<-bg
       if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-3

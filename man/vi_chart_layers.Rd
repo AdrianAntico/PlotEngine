@@ -19,7 +19,11 @@ vi_chart_layers(
   secondary_label = NULL,
   native = list(),
   metadata = list(),
-  controls = NULL
+  controls = NULL,
+  x_rotate = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL,
+  font_size = NULL, background = NULL, foreground = NULL,
+  tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL,
+  tooltip_fields = NULL, intervals = list()
 )
 }
 \arguments{
@@ -32,6 +36,13 @@ vi_chart_layers(
 \item{title, theme, palette, labels, legend, zoom}{Common presentation settings.}
 
 \item{x_label, y_label, secondary_label}{Axis titles.}
+
+\item{x_rotate}{Optional x-axis tick rotation.}
+\item{x_min, x_max, y_min, y_max}{Explicit display bounds.}
+\item{font_size, background, foreground}{Common typography and colors.}
+\item{tooltip_digits, tooltip_formatter}{Display precision or explicit JavaScript formatter.}
+\item{label_by, tooltip_fields}{Supplied label and tooltip columns.}
+\item{intervals}{Existing supplied vi_interval components; no estimation.}
 
 \item{native}{Complete native root presentation options, including callbacks.}
 

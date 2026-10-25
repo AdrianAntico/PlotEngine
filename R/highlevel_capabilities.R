@@ -191,13 +191,14 @@ vi_uncertainty <- function(data,x,y,interval,x_type=c("value","time"),connect=FA
   endpoint <- lapply(seq_len(n),function(i)list(xv[[i]],lo[[i]],hi[[i]],d$data[[s$y]][[i]]))
   whisker <- htmlwidgets::JS("function(p,api){var x=api.value(0),l=api.value(1),h=api.value(2);if(x==null||(typeof x==='number'&&!isFinite(x))||l==null||h==null||!isFinite(l)||!isFinite(h))return null;var a=api.coord([x,l]),b=api.coord([x,h]);if(!a.concat(b).every(isFinite))return null;return{type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:a[0]-4,y1:a[1],x2:a[0]+4,y2:a[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:b[0]-4,y1:b[1],x2:b[0]+4,y2:b[1]},style:{stroke:api.visual('color')}}]};}")
   # Values are admitted by Dots; retain native typed x in glyph records for Grok.
-  ends <- vi_series_spec("custom",name=paste(u$id,"endpoints"),encode=list(x=0L,y=list(1L,2L)),options=list(renderItem=whisker,clip=TRUE))
+  interval_label<-paste0("lower [",u$id,"; ",if(is.null(u$kind))"kind unspecified" else u$kind,"; level ",if(is.null(u$level))"unspecified" else format(u$level,digits=8),"]")
+  ends <- vi_series_spec("custom",name=paste(u$id,"endpoints"),encode=list(x=0L,y=list(1L,2L),tooltip=list(1L,2L,3L)),options=list(renderItem=whisker,clip=TRUE,dimensions=list("coordinate",interval_label,"upper","estimate")))
   ends$data <- endpoint
   series <- list(ends)
   if(s$connect&&n>1L) {
     segments <- lapply(seq_len(n-1L),function(i)list(xv[[i]],xv[[i+1L]],lo[[i]],hi[[i]],lo[[i+1L]],hi[[i+1L]],d$data[[s$y]][[i]],d$data[[s$y]][[i+1L]]))
     polygon <- htmlwidgets::JS("function(p,api){var v=[];for(var i=0;i<8;i++){var z=api.value(i);if(z==null||(typeof z==='number'&&!isFinite(z)))return null;v.push(z);}var pts=[api.coord([v[0],v[2]]),api.coord([v[0],v[3]]),api.coord([v[1],v[5]]),api.coord([v[1],v[4]])];if(!pts.every(function(a){return a.every(isFinite);}))return null;return{type:'polygon',shape:{points:pts},style:{fill:api.visual('color'),opacity:0.18}};}")
-    band <- vi_series_spec("custom",name=paste(u$id,"straight band"),encode=list(x=list(0L,1L),y=list(2L,3L,4L,5L)),options=list(renderItem=polygon,clip=TRUE,silent=TRUE))
+    band <- vi_series_spec("custom",name=paste(u$id,"straight band"),encode=list(x=list(0L,1L),y=list(2L,3L,4L,5L)),options=list(renderItem=polygon,clip=TRUE,silent=TRUE,tooltip=list(show=FALSE,trigger="none")))
     band$data <- segments;series <- c(list(band),series)
   }
   estimate <- vi_series_spec(if(s$connect)"line" else "scatter",name=s$y,encode=list(x=s$x,y=s$y),options=list(connectNulls=FALSE))

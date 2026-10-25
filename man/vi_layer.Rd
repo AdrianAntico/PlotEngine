@@ -15,7 +15,9 @@ vi_layer(
   line_width = NULL,
   opacity = NULL,
   symbol_size = NULL,
-  options = list()
+  options = list(),
+  color = NULL, line_type = NULL, bar_width = NULL, symbol = NULL,
+  labels = NULL, label_position = NULL
 )
 }
 \arguments{
@@ -33,9 +35,16 @@ vi_layer(
 
 \item{line_width}{Optional nonnegative line width.}
 
-\item{opacity}{Optional area opacity in [0,1].}
+\item{opacity}{Optional area fill, line or item opacity in [0,1].}
 
 \item{symbol_size}{Optional nonnegative symbol size.}
+
+\item{color}{Optional literal layer color.}
+\item{line_type}{solid, dashed or dotted for line/area layers.}
+\item{bar_width}{Optional bar width in pixels.}
+\item{symbol}{Optional native symbol.}
+\item{labels}{Optional logical layer-label visibility.}
+\item{label_position}{Optional native label position.}
 
 \item{options}{Native series options, overriding named style values.}
 }

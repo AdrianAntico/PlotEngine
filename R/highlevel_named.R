@@ -22,16 +22,7 @@
     config$native_series<-series_options
     return(create(data,x,components=c(parts,layers),metadata=metadata,config=config,controls=controls))
   }
-  if(!is.null(stack)&&!identical(stack,FALSE)) {
-    if(!is.null(group)).vi_parameter_error("stack","grouped named stacking is not yet exposed","Use vi_grouped() or reusable vi_series() components")
-    if(isTRUE(stack))stack<-"values"
-    .vi_parameter_text(stack,"stack",FALSE)
-    axes<-if(is.null(y_axis))rep(0L,length(y)) else y_axis
-    if(length(axes)!=length(y)).vi_parameter_error("y_axis","requires one axis per y","Supply y_axis for each measure")
-    parts<-lapply(seq_along(y),function(i)vi_series(y[[i]],type,axis=axes[[i]],stack=stack))
-    return(create(data,x,components=parts,metadata=metadata,config=config,controls=controls))
-  }
-  create(data,x,y,type=type,group=group,y_axis=y_axis,metadata=metadata,config=config,controls=controls)
+  create(data,x,y,type=type,group=group,y_axis=y_axis,metadata=metadata,config=config,controls=controls,stack=stack)
 }
 
 #' Create ordinary plots directly from supplied data and variable names
