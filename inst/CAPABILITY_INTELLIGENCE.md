@@ -35,6 +35,25 @@ Canonical ownership is read from AnalyticsEcosystemGuide `b9c23aa35102c4570a462c
 
 The five current canonical mappings are source-inspected. The optional runtime example separately records installed package versions; installed packages without a verified RemoteSha receive no execution credit for a canonical SHA. Refusals and owner limitations must remain visible. No other package was modified.
 
+## Ecosystem experiences
+
+Catalog 0.3.0 now carries eleven `COMPOSED_SPEC` records, `experience.inquiry` through `experience.financial`. Each one names the installed package version observed by the gallery, the returned fields, and the limits of that board. `vi_discover()` on a phrase such as "ranking uncertainty changes the preferred alternative" returns the board specification first. The experience id is ambiguous, so render `constructors[[1]]$minimal_spec` rather than calling `vi_spec()` on the id.
+
+```r
+hit <- vi_discover("survey estimates under different weighting assumptions")
+tables <- vi_experience_tables("experience.survey", list(estimates = calls))
+board <- vi_spec_render(hit[[1]]$constructors[[1]]$minimal_spec, tables, render = FALSE)
+bar <- hit[[1]]$constructors[[2]]$minimal_spec
+bar$args$title <- "Returned totals under the supplied weights"
+vi_spec_render(vi_spec_modify(bar, args = bar$args), tables)
+```
+
+`vi_experience_tables()` copies fields the caller already received. It does not call the Intelligence package. The package call remains the workflow example, for instance `examples/ranking-stability.R`. `examples/ecosystem-agent.R` discovers ranking, mathematical structure, structural decomposition, survey totals, and a forecast sigma chart, renders them, and changes a title and a visual axis window without a second analytical call.
+
+A discovered board is the current supplied state. Players, layered inquiry switching, and the forecast scenario pad stay in the workflow examples. `sigma_limits$ymin` and `ymax` include a visual pad; `sigma_min` and `sigma_max` are the returned ends. The pad is not applied until the specification sets those limits. `native` belongs on the specification, beside `args`. The compiler rejects it as a constructor argument.
+
+Rendered discoveries are `man/figures/vi-discovered-ranking.png`, `vi-discovered-ranking-title.png`, `vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`. Default bar labels can collide when a panel prints many full-precision loadings. The series values stay the returned numbers, and `tooltip_digits` stays 6. Set `labels` to false on that chart when the tooltip should carry the reading.
+
 ## Boundaries
 
 Matching is deterministic lexical retrieval over declared metadata, not exhaustive natural-language understanding. Minimal templates require explicit external supplied inputs and may require an existing prepared network/hierarchy/distribution envelope. Rendering compatibility, identity linking, native extensions, themes and evolution remain constructor-specific. An example or discoverability result does not establish broad Product-Ready 8+, accessibility, performance or scientific qualification. Existing arbitrary filled-ring/holes and opt-in 3D motion-readback limits remain unchanged.

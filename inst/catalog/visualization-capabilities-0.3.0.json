@@ -7,6 +7,12 @@
   "captured_utc": "2026-10-25T19:41:36.304722+00:00",
   "sources": [
     {
+      "id": "dots-ecosystem-experiences-3.0",
+      "repository": "AdrianAntico/VisualizationIntelligence",
+      "gallery_commit": "bf917661610aeabab2adcc0c17c2811aceee3458",
+      "status": "Eleven installed analytical experiences appended to catalog 0.3.0. Each record points at the gallery example that called the installed package."
+    },
+    {
       "id": "echarts-gallery",
       "url": "https://echarts.apache.org/examples/en/",
       "bundle_url": "https://echarts.apache.org/examples/js/example-bundle.js?_v_=86c67d3afb",
@@ -19736,6 +19742,4599 @@
         "ecosystem": [],
         "related": []
       }
+    },
+    {
+      "id": "experience.ranking",
+      "label": "Ranking uncertainty and stability",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_bar",
+          "vi_heatmap",
+          "vi_forest"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "comparison",
+          "pairs",
+          "settings",
+          "interval"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Point order, P(best), expected rank, pairwise probabilities, and a supplied-copula interval from RankingIntelligence returns.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "rk_rank; rk_p_best; rk_expected_rank; rk_p_gt; rk_p_best_gaussian_copula",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "No interval is drawn for the independence probabilities.",
+          "A ranking is not a decision authorization.",
+          "The Gaussian correlation is the caller's input to the copula call."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.ranking.intent",
+            "phrases": [
+              "ranking uncertainty changes the preferred alternative",
+              "probabilistic ranking stability",
+              "RankingIntelligence P(best) and expected rank"
+            ],
+            "purpose": "Compare returned ranking uncertainty"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "comparison",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "comparison"
+              },
+              {
+                "name": "pairs",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "pairs"
+              },
+              {
+                "name": "settings",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "settings"
+              },
+              {
+                "name": "interval",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "interval"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "value",
+              "group",
+              "label",
+              "estimate",
+              "lower",
+              "upper"
+            ],
+            "required_args": [],
+            "input_structure": "coordinated ranking board",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "value",
+              "group",
+              "label",
+              "estimate",
+              "lower",
+              "upper"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "comparison",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "pairs",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "settings",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "interval",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "item",
+                    "y": [
+                      "point",
+                      "p_best"
+                    ]
+                  },
+                  "args": {
+                    "y_axis": [
+                      0,
+                      1
+                    ],
+                    "secondary_label": "P(best)",
+                    "title": "Returned point and P(best). Expected rank stays in the table.",
+                    "x_label": "Item",
+                    "y_label": "Point",
+                    "legend": "bottom",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "comparison"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "item",
+                    "y": "expected_rank"
+                  },
+                  "args": {
+                    "title": "Returned expected rank",
+                    "x_label": "Item",
+                    "y_label": "Expected rank",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "comparison"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_heatmap",
+                  "mapping": {
+                    "x": "other",
+                    "y": "item",
+                    "value": "probability"
+                  },
+                  "args": {
+                    "labels": false,
+                    "title": "Returned P(item > other). Hover reads the returned probability.",
+                    "colors": [
+                      "#e7eef8",
+                      "#1d4e89"
+                    ]
+                  },
+                  "data": "pairs"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "item",
+                    "y": "probability",
+                    "group": "setting"
+                  },
+                  "args": {
+                    "title": "Independence and the supplied copula",
+                    "x_label": "Item",
+                    "y_label": "P(best)",
+                    "legend": "bottom",
+                    "palette": [
+                      "#1d4e89",
+                      "#e07a2f"
+                    ],
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "settings"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_forest",
+                  "mapping": {
+                    "label": "item",
+                    "estimate": "probability",
+                    "lower": "lower",
+                    "upper": "upper"
+                  },
+                  "args": {
+                    "kind": "returned copula interval",
+                    "title": "Copula P(best) and the returned interval ends",
+                    "x_label": "P(best)"
+                  },
+                  "data": "interval"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "point and P(best)",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "comparison",
+                "kind": "table",
+                "structure": "point and P(best)"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "item",
+                "y": [
+                  "point",
+                  "p_best"
+                ]
+              },
+              "args": {
+                "y_axis": [
+                  0,
+                  1
+                ],
+                "secondary_label": "P(best)",
+                "title": "Returned point and P(best). Expected rank stays in the table.",
+                "x_label": "Item",
+                "y_label": "Point",
+                "legend": "bottom",
+                "tooltip_digits": 6
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "comparison"
+            }
+          },
+          {
+            "name": "vi_heatmap",
+            "mapping_roles": [
+              "x",
+              "y",
+              "value"
+            ],
+            "required_args": [],
+            "input_structure": "pairwise probabilities",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "value"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "pairs",
+                "kind": "table",
+                "structure": "pairwise probabilities"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_heatmap",
+              "mapping": {
+                "x": "other",
+                "y": "item",
+                "value": "probability"
+              },
+              "args": {
+                "labels": false,
+                "title": "Returned P(item > other). Hover reads the returned probability.",
+                "colors": [
+                  "#e7eef8",
+                  "#1d4e89"
+                ]
+              },
+              "data": "pairs"
+            }
+          },
+          {
+            "name": "vi_forest",
+            "mapping_roles": [
+              "label",
+              "estimate",
+              "lower",
+              "upper"
+            ],
+            "required_args": [],
+            "input_structure": "returned copula interval",
+            "input_kind": "table",
+            "required_roles": [
+              "label",
+              "estimate",
+              "lower",
+              "upper"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "interval",
+                "kind": "table",
+                "structure": "returned copula interval"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_forest",
+              "mapping": {
+                "label": "item",
+                "estimate": "probability",
+                "lower": "lower",
+                "upper": "upper"
+              },
+              "args": {
+                "kind": "returned copula interval",
+                "title": "Copula P(best) and the returned interval ends",
+                "x_label": "P(best)"
+              },
+              "data": "interval"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "comparison",
+            "pairs",
+            "settings",
+            "interval"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "ranking-stability",
+            "entry": "examples/ranking-stability.R"
+          },
+          {
+            "id": "ecosystem-agent",
+            "entry": "examples/ecosystem-agent.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "RankingIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "rk_rank; rk_p_best; rk_expected_rank; rk_p_gt; rk_p_best_gaussian_copula",
+            "output_path": "order and scores; probabilities; expected_rank; matrix; copula probabilities and interval q025/q975",
+            "field_map": {
+              "item": "returned id",
+              "point": "point$scores",
+              "p_best": "best$probabilities",
+              "expected_rank": "expected$expected_rank",
+              "probability": "pairs$matrix or copula$probabilities",
+              "lower": "copula$interval$q025",
+              "upper": "copula$interval$q975"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "Heterogeneous returns are optional as results$hetero_point and results$hetero_best. Installed version observed by the gallery example: 0.4.0. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. RankingIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.measurement",
+      "label": "Reliability and agreement",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_bar",
+          "vi_scatter"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "reliability",
+          "shares",
+          "items",
+          "abilities",
+          "omitted"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Reliability, variance shares, corrected item-total correlations, and returned abilities from MeasurementIntelligence.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "meas_cronbach; meas_split_half; meas_icc; meas_dimensionality; meas_item_total; meas_proxy; meas_rasch_fit; meas_2pl_fit",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "Non-finite Rasch abilities are omitted from the scatter and retained in the omitted table.",
+          "No Wald interval is drawn.",
+          "EAP is not the Rasch MLE.",
+          "The installed examples are fictional demonstration data."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.measurement.intent",
+            "phrases": [
+              "reliability and agreement measures for this instrument",
+              "measurement architecture alpha and ICC",
+              "MeasurementIntelligence returned reliability"
+            ],
+            "purpose": "Read returned reliability and agreement"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "reliability",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "reliability"
+              },
+              {
+                "name": "shares",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "shares"
+              },
+              {
+                "name": "items",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "items"
+              },
+              {
+                "name": "abilities",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "abilities"
+              },
+              {
+                "name": "omitted",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "omitted"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "measurement board",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "reliability",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "shares",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "items",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "abilities",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "label",
+                    "y": "value"
+                  },
+                  "args": {
+                    "title": "Returned reliability and agreement. Alpha is not validity.",
+                    "x_label": "Measure",
+                    "y_label": "Returned value",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "reliability"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "component",
+                    "y": "variance_share"
+                  },
+                  "args": {
+                    "title": "Returned variance shares",
+                    "x_label": "Component",
+                    "y_label": "Variance share",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "shares"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "item",
+                    "y": "correlation"
+                  },
+                  "args": {
+                    "title": "Returned corrected item-total correlations",
+                    "x_label": "Item",
+                    "y_label": "Correlation",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "items"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_scatter",
+                  "mapping": {
+                    "x": "respondent",
+                    "y": "ability",
+                    "group": "model"
+                  },
+                  "args": {
+                    "title": "Returned finite Rasch MLEs and 2PL EAP abilities",
+                    "x_label": "Respondent",
+                    "y_label": "Ability",
+                    "legend": "bottom",
+                    "symbol_size": 9
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "abilities"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "reliability bars",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "reliability",
+                "kind": "table",
+                "structure": "reliability bars"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "label",
+                "y": "value"
+              },
+              "args": {
+                "title": "Returned reliability and agreement. Alpha is not validity.",
+                "x_label": "Measure",
+                "y_label": "Returned value",
+                "tooltip_digits": 6
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "reliability"
+            }
+          },
+          {
+            "name": "vi_scatter",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned abilities",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "abilities",
+                "kind": "table",
+                "structure": "returned abilities"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_scatter",
+              "mapping": {
+                "x": "respondent",
+                "y": "ability",
+                "group": "model"
+              },
+              "args": {
+                "title": "Returned finite Rasch MLEs and 2PL EAP abilities",
+                "x_label": "Respondent",
+                "y_label": "Ability",
+                "legend": "bottom",
+                "symbol_size": 9
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "abilities"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "reliability",
+            "shares",
+            "items",
+            "abilities",
+            "omitted"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "measurement-architecture",
+            "entry": "examples/measurement-architecture.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "MeasurementIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "meas_cronbach; meas_split_half; meas_icc; meas_dimensionality; meas_item_total; meas_proxy; meas_rasch_fit; meas_2pl_fit",
+            "output_path": "payload alpha, spearman_brown, icc1, variance_share, corrected_correlation, ability, ability_finite_mle",
+            "field_map": {
+              "value": "one returned coefficient per row",
+              "variance_share": "dimensionality$payload$variance_share",
+              "ability": "finite Rasch MLE or 2PL EAP",
+              "finite": "rasch$payload$ability_finite_mle"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "Qualification relation and confidence stay on the package object. The chart title does not promote alpha to validity. Installed version observed by the gallery example: 0.5.0. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. MeasurementIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.structural",
+      "label": "Structural decomposition and identification",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_bar",
+          "vi_line"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "loadings",
+          "beta",
+          "indicators",
+          "refused"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Returned loadings and beta from sti_fit_sem. A refused fit is recorded by its code and is not drawn as a zero beta.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "sti_fit_sem",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "Factor scores are absent unless a future fit returns them.",
+          "The indicator line requires results$indicators, which are supplied values.",
+          "Installed StructuralIntelligence 0.1.0 exposes sti_fit_sem as the path calculator used here."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.structural.intent",
+            "phrases": [
+              "explain structural decomposition and identification limitations",
+              "returned structural loadings and beta",
+              "StructuralIntelligence path fit"
+            ],
+            "purpose": "Explain a returned structural decomposition"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "loadings",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "loadings"
+              },
+              {
+                "name": "beta",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "beta"
+              },
+              {
+                "name": "indicators",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "indicators"
+              },
+              {
+                "name": "refused",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "refused"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "loadings and beta",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "loadings",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "beta",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "indicator",
+                    "y": "loading",
+                    "group": "scenario"
+                  },
+                  "args": {
+                    "title": "Returned loadings. A refused fit has no bar.",
+                    "x_label": "Indicator",
+                    "y_label": "Loading",
+                    "legend": "bottom",
+                    "palette": [
+                      "#1d4e89",
+                      "#0e8f7a"
+                    ],
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "loadings"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "scenario",
+                    "y": "beta"
+                  },
+                  "args": {
+                    "title": "Returned beta. Identification limits stay with the refusal code.",
+                    "x_label": "Supplied table",
+                    "y_label": "Beta",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "beta"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "returned beta",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "beta",
+                "kind": "table",
+                "structure": "returned beta"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "scenario",
+                "y": "beta"
+              },
+              "args": {
+                "title": "Returned beta. Identification limits stay with the refusal code.",
+                "x_label": "Supplied table",
+                "y_label": "Beta",
+                "tooltip_digits": 6
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "beta"
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "supplied indicators",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "indicators",
+                "kind": "table",
+                "structure": "supplied indicators"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "index",
+                "y": "value",
+                "group": "series"
+              },
+              "args": {
+                "title": "Supplied indicators. Factor scores were not returned.",
+                "x_label": "Row",
+                "y_label": "Supplied value",
+                "legend": "bottom"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "indicators"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "loadings",
+            "beta",
+            "indicators",
+            "refused"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "structural-decomposition",
+            "entry": "examples/structural-decomposition.R"
+          },
+          {
+            "id": "ecosystem-agent",
+            "entry": "examples/ecosystem-agent.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "StructuralIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "sti_fit_sem",
+            "output_path": "loadings_x; loadings_y; beta_hat; refused$code",
+            "field_map": {
+              "loading": "loadings_x or loadings_y",
+              "beta": "beta_hat",
+              "code": "refused$code"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "Pass accepted fits in results$fits. Pass a refusal separately as results$refused. Installed version observed by the gallery example: 0.1.0. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. StructuralIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.survey",
+      "label": "Survey totals under supplied weights",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_bar"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "estimates",
+          "sample"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Population totals, standard errors, and N-hat copied from SurveyIntelligence total calls.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "svi_ht_total; svi_hajek_total; svi_greg_total",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "No Wald interval is constructed from the standard error.",
+          "A method note is copied and does not mean two estimators are equal.",
+          "Installed GREG takes no auxiliary regressor.",
+          "The supplied sample chart remains in the workflow example."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.survey.intent",
+            "phrases": [
+              "survey estimates under different weighting assumptions",
+              "survey population totals and standard errors",
+              "SurveyIntelligence Horvitz-Thompson Hajek GREG"
+            ],
+            "purpose": "Compare returned survey totals"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "estimates",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "estimates"
+              },
+              {
+                "name": "sample",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "sample"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "totals and standard errors",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "estimates",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "method",
+                    "y": "total",
+                    "group": "design"
+                  },
+                  "args": {
+                    "title": "Returned population totals",
+                    "x_label": "Estimator",
+                    "y_label": "Population total",
+                    "legend": "bottom",
+                    "palette": [
+                      "#1d4e89",
+                      "#c4962c"
+                    ]
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "estimates"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "method",
+                    "y": "se",
+                    "group": "design"
+                  },
+                  "args": {
+                    "title": "Returned standard errors. No interval was constructed.",
+                    "x_label": "Estimator",
+                    "y_label": "Standard error",
+                    "legend": "bottom",
+                    "palette": [
+                      "#1d4e89",
+                      "#c4962c"
+                    ],
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "estimates"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned totals",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "estimates",
+                "kind": "table",
+                "structure": "returned totals"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "method",
+                "y": "total",
+                "group": "design"
+              },
+              "args": {
+                "title": "Returned population totals",
+                "x_label": "Estimator",
+                "y_label": "Population total",
+                "legend": "bottom",
+                "palette": [
+                  "#1d4e89",
+                  "#c4962c"
+                ]
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "estimates"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "estimates",
+            "sample"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "survey-population",
+            "entry": "examples/survey-population.R"
+          },
+          {
+            "id": "ecosystem-agent",
+            "entry": "examples/ecosystem-agent.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "SurveyIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "svi_ht_total; svi_hajek_total; svi_greg_total",
+            "output_path": "pop_total_hat; se; N_hat; method_note",
+            "field_map": {
+              "total": "pop_total_hat",
+              "se": "se",
+              "n_hat": "N_hat",
+              "note": "method_note"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "Each results$estimates element carries the caller design name, method name, and the fit object. Installed version observed by the gallery example: 0.1.0. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. SurveyIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.financial",
+      "label": "Claim value, sensitivity, and path risk",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_line",
+          "vi_heatmap",
+          "vi_bar"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "prices",
+          "paths",
+          "greeks",
+          "measures",
+          "probability_measures",
+          "grid"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Closed form, path payoffs, greeks, a supplied grid of returned prices, and returned risk measures from FinancialIntelligence.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "fi_bs; fi_claim_sensitivities; fi_claim_mc; fi_risk",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "The Monte Carlo mean is not the closed form.",
+          "fi_cross_method and the portfolio book are not part of this experience.",
+          "A price or a zero VaR is not permission to trade.",
+          "The grid is a table of returned calls the caller already made."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.financial.intent",
+            "phrases": [
+              "explore financial risk and sensitivity of these supplied results",
+              "financial claim greeks and path risk",
+              "FinancialIntelligence closed form and risk measures"
+            ],
+            "purpose": "Explore returned claim risk and sensitivity"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "prices",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "prices"
+              },
+              {
+                "name": "paths",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "paths"
+              },
+              {
+                "name": "greeks",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "greeks"
+              },
+              {
+                "name": "measures",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "measures"
+              },
+              {
+                "name": "probability_measures",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "probability_measures"
+              },
+              {
+                "name": "grid",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "grid"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "value",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "claim board",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "value",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "paths",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "grid",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "prices",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "greeks",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "probability_measures",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "path",
+                    "y": "discounted_payoff"
+                  },
+                  "args": {
+                    "show_symbol": false,
+                    "title": "Returned discounted payoffs. The closed form is a separate panel.",
+                    "x_label": "Path",
+                    "y_label": "Discounted payoff"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "paths"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_heatmap",
+                  "mapping": {
+                    "x": "volatility",
+                    "y": "spot",
+                    "value": "value"
+                  },
+                  "args": {
+                    "labels": false,
+                    "title": "Each cell is a returned closed-form value. Hover reads it.",
+                    "colors": [
+                      "#e7eef8",
+                      "#1d4e89"
+                    ]
+                  },
+                  "data": "grid"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "contract",
+                    "y": "value"
+                  },
+                  "args": {
+                    "title": "Returned call, put, and forward",
+                    "x_label": "Closed form",
+                    "y_label": "Value",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "prices"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "greek",
+                    "y": "value",
+                    "group": "source"
+                  },
+                  "args": {
+                    "title": "Analytic greeks and the package finite moves",
+                    "x_label": "Greek",
+                    "y_label": "Returned derivative",
+                    "legend": "bottom",
+                    "palette": [
+                      "#1d4e89",
+                      "#e07a2f"
+                    ],
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "greeks"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "measure",
+                    "y": "value"
+                  },
+                  "args": {
+                    "y_min": 0,
+                    "y_max": 1,
+                    "title": "Returned downside probability and hitting. Other measures stay in the measures table.",
+                    "x_label": "Probability measure",
+                    "y_label": "Returned value",
+                    "tooltip_digits": 6
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "probability_measures"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "closed form",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "prices",
+                "kind": "table",
+                "structure": "closed form"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "contract",
+                "y": "value"
+              },
+              "args": {
+                "title": "Returned call, put, and forward",
+                "x_label": "Closed form",
+                "y_label": "Value",
+                "tooltip_digits": 6
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "prices"
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "returned payoffs",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "paths",
+                "kind": "table",
+                "structure": "returned payoffs"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "path",
+                "y": "discounted_payoff"
+              },
+              "args": {
+                "show_symbol": false,
+                "title": "Returned discounted payoffs. The closed form is a separate panel.",
+                "x_label": "Path",
+                "y_label": "Discounted payoff"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "paths"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "prices",
+            "paths",
+            "greeks",
+            "measures",
+            "probability_measures",
+            "grid"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "financial-claim",
+            "entry": "examples/financial-claim.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "FinancialIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "fi_bs; fi_claim_sensitivities; fi_claim_mc; fi_risk",
+            "output_path": "call, put, forward; analytic and finite_move greeks; mc values and summary; risk measures; grid value",
+            "field_map": {
+              "value": "closed form, greek, grid cell, or risk measure",
+              "discounted_payoff": "mc$values"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "Pair finite dV_dstate with delta, dV_dvol with vega, dV_dtime with theta, and dV_drate with rho. That pairing is the returned layout used by the gallery. Installed version observed by the gallery example: 0.4.4. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. FinancialIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.probability",
+      "label": "Probability ordinates",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_line"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "curves",
+          "hazard",
+          "quantiles"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Density, distribution, and survival ordinates the caller already evaluated with ProbabilityEngine.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "pe_pdf; pe_cdf; pe_sf; pe_hazard; pe_quantile",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "VI does not evaluate a density. The caller passes the returned ordinates.",
+          "Non-finite hazard rows are omitted from the hazard table.",
+          "The density-path glide remains the workflow example and is opt-in visual paint."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.probability.intent",
+            "phrases": [
+              "returned probability density distribution and survival",
+              "ProbabilityEngine ordinates",
+              "scientific density geometry"
+            ],
+            "purpose": "Draw returned probability ordinates"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "curves",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "curves"
+              },
+              {
+                "name": "hazard",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "hazard"
+              },
+              {
+                "name": "quantiles",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "quantiles"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "ordinate board",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "curves",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "x",
+                    "y": "density",
+                    "group": "law"
+                  },
+                  "args": {
+                    "title": "Returned density ordinates",
+                    "x_label": "x",
+                    "y_label": "Density",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "curves"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "x",
+                    "y": "cdf",
+                    "group": "law"
+                  },
+                  "args": {
+                    "title": "Returned distribution ordinates",
+                    "x_label": "x",
+                    "y_label": "CDF",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "curves"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "x",
+                    "y": "survival",
+                    "group": "law"
+                  },
+                  "args": {
+                    "title": "Returned survival ordinates",
+                    "x_label": "x",
+                    "y_label": "Survival",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "curves"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned density",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "curves",
+                "kind": "table",
+                "structure": "returned density"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "x",
+                "y": "density",
+                "group": "law"
+              },
+              "args": {
+                "title": "Returned density ordinates",
+                "x_label": "x",
+                "y_label": "Density",
+                "legend": "bottom"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "curves"
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "finite hazard",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "hazard",
+                "kind": "table",
+                "structure": "finite hazard"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "x",
+                "y": "hazard",
+                "group": "law"
+              },
+              "args": {
+                "title": "Finite returned hazard ordinates",
+                "x_label": "x",
+                "y_label": "Hazard",
+                "legend": "bottom"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "hazard"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "curves",
+            "hazard",
+            "quantiles"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "probability-geometry",
+            "entry": "examples/probability-geometry.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "ProbabilityEngine",
+            "source_sha": "unverified-install",
+            "entry_point": "pe_pdf; pe_cdf; pe_sf; pe_hazard; pe_quantile",
+            "output_path": "ordinates aligned to the caller evaluation grid",
+            "field_map": {
+              "x": "evaluation grid",
+              "density": "pe_pdf",
+              "cdf": "pe_cdf",
+              "survival": "pe_sf",
+              "hazard": "pe_hazard",
+              "quantile": "pe_quantile"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "Quantiles are optional as results$quantiles. The hazard constructor uses only finite returned rows. Installed version observed by the gallery example: 2.5.3. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. ProbabilityEngine retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.mathematical",
+      "label": "Returned trajectories, eigenvalues, and step sensitivity",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_line",
+          "vi_scatter"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "states",
+          "series",
+          "spectrum",
+          "steps"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "ODE states, eigenvalue parts, and step-sensitivity derivatives from MathematicalIntelligence.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "mathi_ode; mathi_eigensystem; mathi_step_sensitivity",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "The phase chart uses the first two returned states.",
+          "Real and imaginary parts are parts of the returned complex values.",
+          "Eigenvectors drawn from the origin remain in the workflow example, where the origin is a visual anchor."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.mathematical.intent",
+            "phrases": [
+              "returned mathematical trajectory eigenvalues and step sensitivity",
+              "MathematicalIntelligence ODE and eigensystem",
+              "scientific ode phase portrait"
+            ],
+            "purpose": "Draw a returned mathematical solution"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "states",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "states"
+              },
+              {
+                "name": "series",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "series"
+              },
+              {
+                "name": "spectrum",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "spectrum"
+              },
+              {
+                "name": "steps",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "steps"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "mathematical board",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "states",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "series",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "spectrum",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "steps",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "y1",
+                    "y": "y2",
+                    "group": "method"
+                  },
+                  "args": {
+                    "title": "Returned states. The first two coordinates are drawn.",
+                    "x_label": "State 1",
+                    "y_label": "State 2",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "states"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "t",
+                    "y": "value",
+                    "group": "series"
+                  },
+                  "args": {
+                    "title": "Returned state against time",
+                    "x_label": "Time",
+                    "y_label": "State",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "series"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_scatter",
+                  "mapping": {
+                    "x": "real",
+                    "y": "imag",
+                    "group": "pair"
+                  },
+                  "args": {
+                    "title": "Real and imaginary parts of the returned eigenvalues",
+                    "x_label": "Real",
+                    "y_label": "Imaginary",
+                    "legend": "bottom",
+                    "symbol_size": 16
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "spectrum"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "scale",
+                    "y": "derivative"
+                  },
+                  "args": {
+                    "title": "Returned derivative against step scale",
+                    "x_label": "Step scale",
+                    "y_label": "Derivative"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "steps"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "state against time",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "series",
+                "kind": "table",
+                "structure": "state against time"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "t",
+                "y": "value",
+                "group": "series"
+              },
+              "args": {
+                "title": "Returned state against time",
+                "x_label": "Time",
+                "y_label": "State",
+                "legend": "bottom"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "series"
+            }
+          },
+          {
+            "name": "vi_scatter",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned eigenvalues",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "spectrum",
+                "kind": "table",
+                "structure": "returned eigenvalues"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_scatter",
+              "mapping": {
+                "x": "real",
+                "y": "imag",
+                "group": "pair"
+              },
+              "args": {
+                "title": "Real and imaginary parts of the returned eigenvalues",
+                "x_label": "Real",
+                "y_label": "Imaginary",
+                "legend": "bottom",
+                "symbol_size": 16
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "spectrum"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "states",
+            "series",
+            "spectrum",
+            "steps"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "mathematical-structure",
+            "entry": "examples/mathematical-structure.R"
+          },
+          {
+            "id": "ecosystem-agent",
+            "entry": "examples/ecosystem-agent.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "MathematicalIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "mathi_ode; mathi_eigensystem; mathi_step_sensitivity",
+            "output_path": "payload$times; payload$y; payload$values; payload$scales; payload$derivatives",
+            "field_map": {
+              "t": "payload$times",
+              "y1": "first column of payload$y",
+              "real": "Re(payload$values)",
+              "imag": "Im(payload$values)",
+              "derivative": "payload$derivatives"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "results$runs is a named list of ODE returns. results$eigen and results$sensitivity are the other two returns. Installed version observed by the gallery example: 0.3.0. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. MathematicalIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.decision",
+      "label": "Returned resource frontier",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_line",
+          "vi_scatter"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "states",
+          "selections"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Frontier states and explicit selections from DecisionIntelligence.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "aq_opt_build_frontier; aq_opt_select",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "Rows are ordered by the returned resource so the line follows that coordinate.",
+          "A selected state is not permission to act.",
+          "Rendering the frontier is not an authorization to spend."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.decision.intent",
+            "phrases": [
+              "returned resource outcome frontier",
+              "DecisionIntelligence frontier selection",
+              "selected frontier state"
+            ],
+            "purpose": "Draw a returned frontier"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "states",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "states"
+              },
+              {
+                "name": "selections",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "selections"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "frontier board",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "states",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "selections",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "resource",
+                    "y": "outcome"
+                  },
+                  "args": {
+                    "title": "Returned frontier. A selected state is not permission to act.",
+                    "x_label": "Resource",
+                    "y_label": "Outcome"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "states"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "resource",
+                    "y": "marginal"
+                  },
+                  "args": {
+                    "title": "Returned marginal outcome",
+                    "x_label": "Resource",
+                    "y_label": "Marginal"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "states"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_scatter",
+                  "mapping": {
+                    "x": "resource",
+                    "y": "outcome",
+                    "group": "choice"
+                  },
+                  "args": {
+                    "title": "Returned selections",
+                    "x_label": "Selected resource",
+                    "y_label": "Selected outcome",
+                    "legend": "bottom",
+                    "symbol_size": 16
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "selections"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "returned frontier",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "states",
+                "kind": "table",
+                "structure": "returned frontier"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "resource",
+                "y": "outcome"
+              },
+              "args": {
+                "title": "Returned frontier. A selected state is not permission to act.",
+                "x_label": "Resource",
+                "y_label": "Outcome"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "states"
+            }
+          },
+          {
+            "name": "vi_scatter",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned selections",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "selections",
+                "kind": "table",
+                "structure": "returned selections"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_scatter",
+              "mapping": {
+                "x": "resource",
+                "y": "outcome",
+                "group": "choice"
+              },
+              "args": {
+                "title": "Returned selections",
+                "x_label": "Selected resource",
+                "y_label": "Selected outcome",
+                "legend": "bottom",
+                "symbol_size": 16
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "selections"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "states",
+            "selections"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "decision-frontier",
+            "entry": "examples/decision-frontier.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "DecisionIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "aq_opt_build_frontier; aq_opt_select",
+            "output_path": "states$resource, outcome, marginal; selected resource and outcome",
+            "field_map": {
+              "resource": "states$resource or selected$resource",
+              "outcome": "states$outcome or selected$outcome",
+              "marginal": "states$marginal"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "The caller names each selection. VI does not choose a new resource. Installed version observed by the gallery example: 0.1.5. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. DecisionIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.network",
+      "label": "Diffusion on a supplied graph",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_line",
+          "vi_bar",
+          "vi_scene"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "counts",
+          "reach",
+          "betweenness",
+          "edges",
+          "scene_nodes"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Returned diffusion states, reach, and betweenness. The scene uses the supplied edges.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "ni_diffusion; ni_diffusion_ensemble; ni_centrality; ni_components",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "State counts are a tally of returned rows.",
+          "Reach is not rounded.",
+          "The step player remains the workflow example.",
+          "Edge weight is not treated as a transmission probability."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.network.intent",
+            "phrases": [
+              "network diffusion reach and betweenness",
+              "NetworkIntelligence returned trajectory",
+              "supplied graph diffusion states"
+            ],
+            "purpose": "Draw a returned diffusion"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "counts",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "counts"
+              },
+              {
+                "name": "reach",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "reach"
+              },
+              {
+                "name": "betweenness",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "betweenness"
+              },
+              {
+                "name": "edges",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "edges"
+              },
+              {
+                "name": "scene_nodes",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "scene_nodes"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "diffusion summaries",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "counts",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "reach",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "betweenness",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "time",
+                    "y": "nodes",
+                    "group": "series"
+                  },
+                  "args": {
+                    "title": "Counts of returned node states",
+                    "x_label": "Step",
+                    "y_label": "Nodes",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "counts"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "node",
+                    "y": "reach_frequency"
+                  },
+                  "args": {
+                    "title": "Returned ensemble reach",
+                    "x_label": "Node",
+                    "y_label": "Reach frequency",
+                    "y_min": 0,
+                    "y_max": 1
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "reach"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "node",
+                    "y": "betweenness"
+                  },
+                  "args": {
+                    "title": "Returned betweenness",
+                    "x_label": "Node",
+                    "y_label": "Betweenness"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "betweenness"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y"
+            ],
+            "required_args": [],
+            "input_structure": "returned betweenness",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "betweenness",
+                "kind": "table",
+                "structure": "returned betweenness"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "node",
+                "y": "betweenness"
+              },
+              "args": {
+                "title": "Returned betweenness",
+                "x_label": "Node",
+                "y_label": "Betweenness"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "betweenness"
+            }
+          },
+          {
+            "name": "vi_scene",
+            "mapping_roles": [
+              "nodes",
+              "edges"
+            ],
+            "required_args": [],
+            "input_structure": "supplied structure",
+            "input_kind": "table",
+            "required_roles": [
+              "nodes",
+              "edges"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "scene_nodes",
+                "kind": "table",
+                "structure": "one inquiry or diffusion scene"
+              },
+              {
+                "reference": "edges",
+                "kind": "table",
+                "structure": "supplied endpoints"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_scene",
+              "mapping": {},
+              "args": {
+                "nodes": {
+                  "data_ref": "scene_nodes"
+                },
+                "edges": {
+                  "data_ref": "edges"
+                },
+                "layout": "layered",
+                "transition": false,
+                "title": "Supplied edges and returned component encoding when components were passed.",
+                "style": {
+                  "route": "orthogonal",
+                  "background": "#f5f7fb",
+                  "label_color": "#f8fafc"
+                }
+              }
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "counts",
+            "reach",
+            "betweenness",
+            "edges",
+            "scene_nodes"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "network-diffusion",
+            "entry": "examples/network-diffusion.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "NetworkIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "ni_diffusion; ni_diffusion_ensemble; ni_centrality; ni_components",
+            "output_path": "payload$trajectory; payload$reach_frequency; payload$betweenness; payload$components",
+            "field_map": {
+              "time": "trajectory t",
+              "state": "trajectory state",
+              "reach_frequency": "reach_frequency",
+              "betweenness": "betweenness"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "results$runs names the calls the caller made. results$edges are the supplied endpoints. results$components is optional. Installed version observed by the gallery example: 0.3.0. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. NetworkIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.forecast",
+      "label": "Regime path and returned sigma",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_line"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "series",
+          "sigma",
+          "sigma_limits",
+          "transition"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Supplied series, returned regime path, and returned sigma from ForecastIntelligence.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "fi_fit_markov_switching; fi_garch_fit; fi_garch_forecast",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "sigma_limits ymin and ymax include a visual pad. sigma_min and sigma_max are the returned ends.",
+          "The discovered sigma chart does not apply that pad. Set y_min and y_max from one scenario when you want the visual window.",
+          "Installed ForecastIntelligence has no fi_msgarch.",
+          "A shared axis is a comparison, not a claim that the scenarios share a scale."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.forecast.intent",
+            "phrases": [
+              "returned regime path and sigma forecast",
+              "ForecastIntelligence Markov switching and GARCH sigma",
+              "quiet and separated forecast sigma"
+            ],
+            "purpose": "Draw a returned forecast path"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "series",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "series"
+              },
+              {
+                "name": "sigma",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "sigma"
+              },
+              {
+                "name": "sigma_limits",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "sigma_limits"
+              },
+              {
+                "name": "transition",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "transition"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "series and sigma",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "series",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "sigma",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "t",
+                    "y": "value",
+                    "group": "scenario"
+                  },
+                  "args": {
+                    "title": "Supplied series with the returned regime on each row",
+                    "x_label": "Time",
+                    "y_label": "Supplied value",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "series"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_line",
+                  "mapping": {
+                    "x": "horizon",
+                    "y": "sigma",
+                    "group": "scenario"
+                  },
+                  "args": {
+                    "title": "Returned sigma. A shared axis can compress a much smaller returned range.",
+                    "x_label": "Horizon",
+                    "y_label": "Sigma",
+                    "legend": "bottom",
+                    "show_symbol": true
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "sigma"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_line",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned sigma",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "sigma",
+                "kind": "table",
+                "structure": "returned sigma"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_line",
+              "mapping": {
+                "x": "horizon",
+                "y": "sigma",
+                "group": "scenario"
+              },
+              "args": {
+                "title": "Returned sigma. A shared axis can compress a much smaller returned range.",
+                "x_label": "Horizon",
+                "y_label": "Sigma",
+                "legend": "bottom",
+                "show_symbol": true
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "sigma"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "series",
+            "sigma",
+            "sigma_limits",
+            "transition"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "regime-forecast",
+            "entry": "examples/regime-forecast.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "ForecastIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "fi_fit_markov_switching; fi_garch_fit; fi_garch_forecast",
+            "output_path": "regime_path; sigma; transition matrix when the fit returns one",
+            "field_map": {
+              "value": "caller series",
+              "regime": "returned regime_path",
+              "sigma": "returned sigma",
+              "probability": "returned transition cell"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "results$scenarios names each caller series and carries regime, sigma, and an optional transition matrix. Installed version observed by the gallery example: 0.5.1. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. ForecastIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
+    },
+    {
+      "id": "experience.inquiry",
+      "label": "Inquiry scope and feasibility",
+      "kind": "analytical_experience",
+      "family": "ecosystem",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "dataset",
+          "series",
+          "grid"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "The experience reuses the pinned ECharts renderer. It does not add a series type."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_GALLERY_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_experience_tables",
+          "vi_discover",
+          "vi_spec",
+          "vi_spec_render",
+          "vi_spec_modify",
+          "vi_board",
+          "vi_bar",
+          "vi_scene"
+        ],
+        "native_access": "Existing vi_chart, vi_spec native, and board composition. No second renderer.",
+        "prepared_data_bridge": "vi_experience_tables copies returned fields into data.tables. vi_spec_render draws those tables."
+      },
+      "data": {
+        "roles": [
+          "outcomes",
+          "paths",
+          "scene_nodes",
+          "scene_edges"
+        ],
+        "transformations": [
+          "Copy returned fields into tables. Count returned rows only where a chart needs a tally. No analytical estimation."
+        ],
+        "preparation_owner": "Dots; the named Intelligence package retains the calculation",
+        "scientific_rule": "Preserve supplied numbers, units, ordering, identities, uncertainty, and provenance. Visual encoding and axis pads stay labeled as visual."
+      },
+      "presentation": {
+        "themes": [
+          "vi_theme report/midnight/paper/presentation",
+          "vi_spec style and vi_design"
+        ],
+        "interactions": [
+          "tooltip",
+          "legend",
+          "board layout",
+          "workflow players where the example supplies them"
+        ],
+        "configuration": [
+          "vi_spec_modify replaces presentation arguments without repeating the package call"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Returned inquiry status, relations, outcome feasibility, and path cost rank from ScopingIntelligence.",
+        "evidence": [
+          {
+            "kind": "ecosystem-experiences-5.0",
+            "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458",
+            "retained_path": "scp_graph_nodes; scp_graph_edges; scp_scope",
+            "scope": "Gallery board drawn from the installed package returns named in the experience.",
+            "independent_acceptance": "Installed runtime observation. No canonical RemoteSha is claimed for the source package."
+          }
+        ],
+        "remaining_gaps": [
+          "The scene is the first inquiry in the supplied list. The player that switches inquiries is the workflow example.",
+          "Needs and repairs stay on the edge row. Color is a visual encoding of the returned relation.",
+          "Layered positions are a layout of the returned edges."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "source_sha": "bf917661610aeabab2adcc0c17c2811aceee3458"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "An agent can discover the experience and render supplied package results through the existing specification."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "ecosystem_experience"
+        ],
+        "intents": [
+          {
+            "id": "experience.inquiry.intent",
+            "phrases": [
+              "inquiry feasibility and path cost",
+              "ScopingIntelligence returned scope",
+              "process conditions and repairs"
+            ],
+            "purpose": "Draw a returned inquiry"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "results",
+            "structure": "named list of package returns and supplied tables",
+            "roles": [
+              {
+                "name": "outcomes",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "outcomes"
+              },
+              {
+                "name": "paths",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "paths"
+              },
+              {
+                "name": "scene_nodes",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "scene_nodes"
+              },
+              {
+                "name": "scene_edges",
+                "required": true,
+                "representation": "see experience tables",
+                "example": "scene_edges"
+              }
+            ],
+            "supplied_semantics": "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the specification are the projected names."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_board",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "feasibility and cost rank",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "outcomes",
+                "kind": "table",
+                "structure": "projected experience table"
+              },
+              {
+                "reference": "paths",
+                "kind": "table",
+                "structure": "projected experience table"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "board",
+              "mapping": {},
+              "args": {
+                "columns": 2
+              },
+              "children": [
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "outcome",
+                    "y": "feasible",
+                    "group": "inquiry"
+                  },
+                  "args": {
+                    "title": "Returned outcome feasibility",
+                    "x_label": "Outcome",
+                    "y_label": "Feasible is 1 and blocked is 0",
+                    "y_min": 0,
+                    "y_max": 1,
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "outcomes"
+                },
+                {
+                  "contract": "visualizationintelligence.spec",
+                  "version": "1.0",
+                  "family": "vi_bar",
+                  "mapping": {
+                    "x": "path",
+                    "y": "cost_rank",
+                    "group": "inquiry"
+                  },
+                  "args": {
+                    "title": "Returned path cost rank",
+                    "x_label": "Path",
+                    "y_label": "Cost rank",
+                    "legend": "bottom"
+                  },
+                  "native": {
+                    "animation": false
+                  },
+                  "data": "paths"
+                }
+              ]
+            }
+          },
+          {
+            "name": "vi_bar",
+            "mapping_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "required_args": [],
+            "input_structure": "returned feasibility",
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "group"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "outcomes",
+                "kind": "table",
+                "structure": "returned feasibility"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_bar",
+              "mapping": {
+                "x": "outcome",
+                "y": "feasible",
+                "group": "inquiry"
+              },
+              "args": {
+                "title": "Returned outcome feasibility",
+                "x_label": "Outcome",
+                "y_label": "Feasible is 1 and blocked is 0",
+                "y_min": 0,
+                "y_max": 1,
+                "legend": "bottom"
+              },
+              "native": {
+                "animation": false
+              },
+              "data": "outcomes"
+            }
+          },
+          {
+            "name": "vi_scene",
+            "mapping_roles": [
+              "nodes",
+              "edges"
+            ],
+            "required_args": [],
+            "input_structure": "one inquiry scene",
+            "input_kind": "table",
+            "required_roles": [
+              "nodes",
+              "edges"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "scene_nodes",
+                "kind": "table",
+                "structure": "one inquiry or diffusion scene"
+              },
+              {
+                "reference": "edges",
+                "kind": "table",
+                "structure": "supplied endpoints"
+              }
+            ],
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_scene",
+              "mapping": {},
+              "args": {
+                "nodes": {
+                  "data_ref": "scene_nodes"
+                },
+                "edges": {
+                  "data_ref": "scene_edges"
+                },
+                "layout": "layered",
+                "transition": false,
+                "title": "First returned inquiry. Needs and repairs are color; realizes keeps the word.",
+                "style": {
+                  "route": "orthogonal",
+                  "background": "#f5f7fb",
+                  "label_color": "#f8fafc"
+                },
+                "annotations": [
+                  {
+                    "id": "key-needs",
+                    "text": "navy needs",
+                    "x": 0,
+                    "y": -78,
+                    "color": "#1d4e89"
+                  },
+                  {
+                    "id": "key-repairs",
+                    "text": "gold repairs",
+                    "x": 42,
+                    "y": -78,
+                    "color": "#c4962c"
+                  },
+                  {
+                    "id": "key-realizes",
+                    "text": "teal realizes",
+                    "x": 86,
+                    "y": -78,
+                    "color": "#0e8f7a"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "outcomes",
+            "paths",
+            "scene_nodes",
+            "scene_edges"
+          ],
+          "option_paths": [
+            "dataset",
+            "series"
+          ]
+        },
+        "construction_status": "COMPOSED_SPEC",
+        "workflows": [
+          {
+            "id": "inquiry-scope",
+            "entry": "examples/inquiry-scope.R"
+          }
+        ],
+        "composition": {
+          "route": "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables.",
+          "limits": "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+        },
+        "time_scenario": {
+          "route": "Workflow examples own the players. A discovered board is one supplied state.",
+          "limits": "No interpolated analytical state is created between returned frames."
+        },
+        "customization": {
+          "route": "vi_spec_modify on the returned specification, then vi_spec_render with the same tables.",
+          "supported": {
+            "themes": [
+              "existing vi_theme and vi_design values"
+            ],
+            "interactions": [
+              "tooltip",
+              "legend"
+            ],
+            "configuration": [
+              "title",
+              "axis labels",
+              "legend",
+              "palette",
+              "y limits"
+            ]
+          }
+        },
+        "ecosystem": [
+          {
+            "package": "ScopingIntelligence",
+            "source_sha": "unverified-install",
+            "entry_point": "scp_graph_nodes; scp_graph_edges; scp_scope",
+            "output_path": "node status and type; edge relation; evaluated feasibility; path cost rank; terminal",
+            "field_map": {
+              "feasible": "evaluated$feasible",
+              "cost_rank": "path$cost_rank",
+              "relation": "edge$relation",
+              "status": "node$status"
+            },
+            "status": "INSTALLED_RUNTIME_OBSERVED",
+            "limits": "results$inquiries is a named list. Each item carries nodes, edges, scope, and paths from the package. Installed version observed by the gallery example: 0.2.1. unverified-install is not a git SHA.",
+            "owner_rule": "VI copies returned fields. ScopingIntelligence retains the calculation and its scientific meaning."
+          }
+        ],
+        "related": []
+      }
     }
   ],
   "gallery_crosswalk": [
@@ -28236,7 +32835,7 @@
     "acceptance": "Engineering progress; Product-Ready 8+ independent acceptance is source-specific and remains PARTIAL.",
     "mandatory_requirement": "VI-UPDATE-1.0 / Issue #13 remains open for independent product-readiness qualification.",
     "composition_source_sha": "a91941d12576f0650b05936436b7c6dd85bf19df",
-    "current_capability_records": 152,
+    "current_capability_records": 163,
     "historical_capability_ids_preserved": 146,
     "latest_public_increments": {
       "direct_table_roles": "8c8b0ea",
@@ -28256,7 +32855,8 @@
     "limitations": [
       "A template names example columns: explicitly bind or modify mappings for your supplied data.",
       "WORKFLOW_ONLY and CATALOG_ONLY records do not claim standalone shared-spec construction.",
-      "Existing evidence keeps its original tested source; discovery metadata is not new scientific qualification."
+      "Existing evidence keeps its original tested source; discovery metadata is not new scientific qualification.",
+      "COMPOSED_SPEC is a board of existing constructors over copied package returns. Render the returned specification. The experience id is ambiguous and is not a new chart type."
     ],
     "ownership_source": {
       "repository": "AdrianAntico/AnalyticsEcosystemGuide",

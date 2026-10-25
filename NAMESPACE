@@ -249,3 +249,6 @@ export(SurfaceViews)
 export(Vectors)
 
 export(vi_spec_patch)
+
+export(vi_experience_tables)
+S3method(print,vi_experience_tables)

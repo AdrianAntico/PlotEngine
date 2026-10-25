@@ -797,7 +797,13 @@ These boards call installed package outputs and draw those returned values. Laye
 
 Called here: ScopingIntelligence 0.2.1, NetworkIntelligence 0.3.0, ProbabilityEngine 2.5.3, ForecastIntelligence 0.5.1, MathematicalIntelligence 0.3.0, DecisionIntelligence 0.1.5, RankingIntelligence 0.4.0, MeasurementIntelligence 0.5.0, StructuralIntelligence 0.1.0, SurveyIntelligence 0.1.0, and FinancialIntelligence 0.4.4. The frontier fixture also loads ResponseIntelligence 0.3.6. These are the installed copies. The GitHub checkouts of the five newer packages are ahead of these installs, and the examples call only the installed functions that returned.
 
-Each of the five newer boards also compiles one `vi_spec("Bars", ...)` with `vi_spec_render(..., render = FALSE)`. That is the public construction route for the same returned table. Capability catalog 0.3.0 has no records for these experience ids, so an agent cannot yet discover the board from `vi_capabilities` alone. Where a bar prints a number, that print is a short reading. The series value is the returned number. The tooltip shows six digits.
+Each of the five newer boards also compiles one `vi_spec("Bars", ...)` with `vi_spec_render(..., render = FALSE)`. The same eleven experiences are records in capability catalog 0.3.0. `vi_discover()` returns a board specification and the required inputs. `vi_experience_tables()` copies the package returns into those tables. Where a gallery bar prints a number, that print is a short reading. The series value is the returned number. The tooltip shows six digits.
+
+`examples/ecosystem-agent.R` discovers the ranking, mathematical, structural, survey, and forecast records from those same returns. The ranking board below is that discovered specification. A following `vi_spec_modify()` changes the title and leaves the returned probabilities in place. The same run writes `man/figures/vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`.
+
+<img src="man/figures/vi-discovered-ranking.png" width="720" alt="Discovered ranking board from the returned point, P(best), expected rank, pairwise probabilities, and copula interval">
+
+<img src="man/figures/vi-discovered-ranking-title.png" width="720" alt="The same returned point and P(best) after the discovered chart title was replaced">
 
 Installed ForecastIntelligence has no `fi_msgarch`. Installed NetworkIntelligence has no `ni_example_network`; the diffusion graph is the edge table in the example. Installed SurveyIntelligence GREG takes no auxiliary regressor. `fi_cross_method` and the portfolio book (`fi_book`, `fi_joint_simulate`, `fi_portfolio_risk`) were not called. One earlier `fi_cross_method` probe took about 47 seconds and returned a PDE value near 16.4 beside the closed form 10.45058, so that comparison is not on this board.
 

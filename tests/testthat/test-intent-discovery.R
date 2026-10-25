@@ -25,8 +25,11 @@ test_that("every discovered workflow reference is installed and all sixteen scie
    "supplied-diagnostics","analytical-lineage","supplied-compositions","joint-posterior",
    "transport-3d","staged-flows","hierarchy-intervals")
   expect_true(all(expected%in%ids))
-  for(w in workflows) for(path in c(w$entry,w$app,w$receipt,unlist(w$renders)))
-    expect_true(nzchar(system.file(path,package="VisualizationIntelligence")),info=path)
+  for(w in workflows) {
+    paths <- c(w$entry, w$app, w$receipt, unlist(w$renders, use.names = FALSE))
+    paths <- paths[nzchar(paths)]
+    for(path in paths) expect_true(nzchar(system.file(path, package = "VisualizationIntelligence")), info = path)
+  }
 })
 
 test_that("discovery is a fresh catalog read and templates render supplied values", {
