@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualizationintelligence.org/schema/spec-1.0",
+  "title": "VisualizationIntelligence specification 1.0",
+  "type": "object",
+  "required": [
+    "contract",
+    "version",
+    "family"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "visualizationintelligence.spec"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "design": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mapping": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "args": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "style": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "native": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "interactions": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "#"
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "frames": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

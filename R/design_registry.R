@@ -1,0 +1,153 @@
+# Explicit immutable values; registries never live in a package/global environment.
+.vi_portable <- function(x,path="definition") {
+ if(is.null(x))return(invisible(TRUE))
+ if(is.function(x)||is.environment(x)||inherits(x,c("JS_EVAL","data.frame"))||isS4(x))
+  stop(path,": portable definitions contain JSON values, not code or data tables",call.=FALSE)
+ if(is.list(x)) {
+  if(!is.null(names(x))&&(anyNA(names(x))||any(!nzchar(names(x)))||anyDuplicated(names(x))))stop(path,": object names must be unique",call.=FALSE)
+  for(i in seq_along(x)).vi_portable(x[[i]],paste0(path,"/",i))
+ } else if(!(is.character(x)||is.logical(x)||is.numeric(x))||anyNA(x)||
+           (is.numeric(x)&&any(!is.finite(x)))||!is.null(attributes(x)))
+  stop(path,": use finite plain JSON values; explicit NULL is supported",call.=FALSE)
+ invisible(TRUE)
+}
+vi_design_registry <- function() list(contract="visualizationintelligence.designs",version="1.0",entries=list())
+.vi_registry_check <- function(registry) {
+ .vi_portable(registry)
+ if(!identical(registry$contract,"visualizationintelligence.designs")||!identical(registry$version,"1.0")||!is.list(registry$entries))stop("Unsupported design registry",call.=FALSE)
+ for(n in names(registry$entries)) {
+  z<-registry$entries[[n]]
+  if(!identical(z$name,n)||!z$kind%in%c("theme","style","preset","project","user")||is.null(z$version)||!is.list(z$settings)||!is.list(z$native))stop("Malformed design entry: ",n,call.=FALSE)
+ }
+ invisible(registry)
+}
+vi_design_register <- function(registry,name,settings=list(),native=list(),
+ kind=c("preset","theme","style","project","user"),version="1.0",replace=FALSE) {
+ .vi_registry_check(registry);.vi_hl_text(name,"name",FALSE);.vi_hl_text(version,"version",FALSE)
+ kind<-match.arg(kind);.vi_hl_named(settings,"settings");.vi_hl_named(native,"native")
+ .vi_portable(settings);.vi_portable(native)
+ if(name%in%names(registry$entries)&&!isTRUE(replace))stop("Design already registered; explicit replace=TRUE is required",call.=FALSE)
+ # Validate semantic settings once, without chart/data construction.
+ do.call(vi_design,settings)
+ registry$entries[[name]]<-list(name=name,kind=kind,version=version,settings=settings,native=native)
+ registry$entries<-registry$entries[sort(names(registry$entries),method="radix")]
+ registry
+}
+vi_design_inspect <- function(registry,name=NULL) {
+ .vi_registry_check(registry)
+ if(is.null(name))return(registry$entries)
+ if(!name%in%names(registry$entries))stop("Unknown design: ",name,call.=FALSE)
+ registry$entries[[name]]
+}
+vi_design_export <- function(registry,path=NULL) {
+ .vi_registry_check(registry)
+ text<-jsonlite::toJSON(registry,auto_unbox=TRUE,null="null",digits=17,pretty=FALSE)
+ if(!is.null(path)) {
+  if(file.exists(path))stop("Design export refuses an existing file",call.=FALSE)
+  writeLines(text,path,useBytes=TRUE)
+ }
+ as.character(text)
+}
+vi_design_import <- function(text) {
+ if(length(text)!=1L||!is.character(text))stop("Supply JSON text",call.=FALSE)
+ registry<-jsonlite::fromJSON(text,simplifyVector=FALSE)
+ # Normalize JSON arrays for scalar/vector semantic settings at their consumer.
+ .vi_registry_check(registry)
+ for(z in registry$entries)do.call(vi_design,z$settings)
+ registry
+}
+vi_design <- function(mode=c("light","dark"),colors=NULL,
+ harmony=c("preferred","monochromatic","analogous","complementary","contrasting"),
+ fill=c("flat","gradient"),style=c("professional","minimal","presentation","scientific"),
+ font_family=NULL,font_size=NULL,contrast=c("standard","high"),
+ spacing=c("normal","compact","roomy"),labels=c("auto","none","all"),
+ interaction=c("interactive","quiet"),native=list()) {
+ mode<-match.arg(mode);harmony<-match.arg(harmony);fill<-match.arg(fill);style<-match.arg(style)
+ contrast<-match.arg(contrast);spacing<-match.arg(spacing);labels<-match.arg(labels);interaction<-match.arg(interaction)
+ if(is.list(colors))colors<-unlist(colors,use.names=FALSE)
+ if(!is.null(colors)){if(!is.character(colors)||!length(colors))stop("colors must be a color vector",call.=FALSE);grDevices::col2rgb(colors)}
+ if(!is.null(font_size)).vi_parameter_number(font_size,"font_size",8,72)
+ .vi_hl_text(font_family,"font_family");.vi_hl_named(native,"native")
+ list(mode=mode,colors=colors,harmony=harmony,fill=fill,style=style,font_family=font_family,font_size=font_size,
+ contrast=contrast,spacing=spacing,labels=labels,interaction=interaction,native=native)
+}
+.vi_design_palette <- function(design) {
+ colors<-design$colors
+ if(is.null(colors)||identical(design$harmony,"preferred"))return(colors)
+ hsv<-grDevices::rgb2hsv(grDevices::col2rgb(colors[[1L]])/255);h<-hsv[1L];s<-hsv[2L];v<-hsv[3L]
+ offsets<-switch(design$harmony,monochromatic=rep(0,5),analogous=c(-1,-.5,0,.5,1)/6,
+ complementary=c(0,.5,0,.5,0),contrasting=c(0,.4,.8,.2,.6))
+ sat<-if(design$harmony=="monochromatic")seq(.25,max(.45,s),length.out=5) else rep(max(.4,s),5)
+ grDevices::hsv((h+offsets)%%1,sat,max(.55,v))
+}
+vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()) {
+ if(is.character(design)) {
+  entry<-vi_design_inspect(registry,design)
+  design<-do.call(vi_design,entry$settings)
+  if(entry$kind!="theme")design$native<-.vi_object_merge(entry$native,design$native)
+ }
+ design<-do.call(vi_design,design);.vi_hl_named(native,"native")
+ if(inherits(chart,"vi_tabs")) {
+  chart$widgets<-lapply(chart$widgets,vi_design_apply,design=design,native=native);return(chart)
+ }
+ if(inherits(chart,c("vi_board","vi_sections")))return(.vi_display_map(chart,function(w)vi_design_apply(w,design,native=native)))
+ if(inherits(chart,"visualizationintelligence")) {
+  if(any(vapply(chart$jsHooks$render,function(h)grepl("registerFrames",h$code,fixed=TRUE),logical(1))))stop("Apply design before binding evolution/onRender hooks, or through spec style inheritance",call.=FALSE)
+  source<-vi_chart(chart$x$option)
+  source$controls<-chart$x$controls
+  styled<-vi_design_apply(source,design,native=native)
+  chart$x$option<-styled$option;chart$x$controls<-styled$controls
+  if(!is.null(styled$controls$register_theme))chart$x$controls$registerTheme<-styled$controls$register_theme
+  return(chart)
+ }
+ option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
+ if(!is.list(option))stop("Use a retained or native VI chart",call.=FALSE)
+ dark<-design$mode=="dark";fg<-if(dark)"#f1f5f9" else "#14253d"
+ patch<-list()
+ if(!is.null(design$font_family))patch$textStyle$fontFamily<-design$font_family
+ size<-if(!is.null(design$font_size))design$font_size else if(design$style=="presentation")18 else 13
+ patch$textStyle$fontSize<-size
+ if(design$contrast=="high")patch$textStyle$color<-fg
+ palette<-.vi_design_palette(design)
+ if(design$fill=="gradient") {
+  if(is.null(palette))palette<-if(is.character(option$color))option$color else c("#1d4e89","#e07a2f","#0e8f7a")
+  patch$color<-lapply(palette,.vi_bar_gradient)
+ } else if(!is.null(palette))patch$color<-unname(palette)
+ patch$animation<-design$interaction=="interactive"
+ if(design$interaction=="quiet")patch$tooltip<-list(show=FALSE)
+ gap<-switch(design$spacing,compact=24,roomy=64,normal=44)
+ if(!is.null(option$grid))patch$grid<-list(left=gap,right=gap,top=gap+20,bottom=gap,containLabel=TRUE)
+ axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
+ if(design$contrast=="high")axis$axisLabel$color<-fg
+ # Role patches are resolved by the existing configuration owner, without copying
+ # supplied series/data into a second native configuration representation.
+ series<-list()
+ if(design$labels!="auto")series$label<-list(show=design$labels=="all")
+ # Existing explicit root intent wins semantic defaults; final native wins both.
+ prior<-if(inherits(chart,"vi_visualization"))chart$specification$configuration$native else list()
+ explicit<-.vi_object_merge(.vi_object_merge(design$native,if(is.null(prior))list() else prior),native)
+ if(inherits(chart,"vi_visualization")) {
+  controls<-chart$specification$controls
+  if(is.null(controls))controls<-vi_controls()
+  controls$theme<-if(dark)"vi-dark" else "vi"
+  if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+   controls$theme<-paste0(entry$name,"@",entry$version)
+   controls$register_theme<-list(name=controls$theme,theme=entry$native)
+  }
+  chart$specification$controls<-controls
+  chart<-vi_customize(chart,theme=vi_config_theme(option=patch,axis=axis,series=series),native=explicit)
+ } else {
+  chart$controls$theme<-if(dark)"vi-dark" else "vi"
+  if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+   chart$controls$theme<-paste0(entry$name,"@",entry$version)
+   chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
+  }
+  if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+   controls$theme<-paste0(entry$name,"@",entry$version)
+   controls$register_theme<-list(name=controls$theme,theme=entry$native)
+  }
+  chart$option<-vi_resolve_config(defaults=option,theme=vi_config_theme(option=patch,axis=axis,series=series),user=explicit,allow_unknown=TRUE)$option
+  chart$option<-vi_resolve_config(defaults=chart$option,user=native,allow_unknown=TRUE)$option
+ }
+ chart
+}

@@ -1,0 +1,49 @@
+# Human and agent experience 1.0
+
+`Bars(dt, XVar, YVar)`, `Lines()`, `Areas()` and `Points()` are one-call retained charts that display automatically. They expose familiar column mappings and named axes, limits, labels, legends, colors, tooltips, padding, typography and mixed `layers`. `Forest()`, `Ternary()` and `Surface3D()` share the exact scientific owner's parameters. Existing `vi_*` APIs are retained.
+
+```r
+Bars(quarters, XVar="quarter", YVar=c("actual","planned"), title="Actual and planned")
+Bars(quarters,"quarter","actual",
+     layers=list(vi_layer("rate",type="line",axis="right")),secondary_label="Conversion")
+```
+
+Use ordinary `vi_layer`, `vi_facet`, `vi_evolution`, `vi_board`, `vi_tabs` and `vi_sections`. There is no second composition grammar or separate renderer. Retained charts remain usable by `vi_customize`, `vi_selection`, `vi_update` and portable export. Printing supplies the widget automatically; explicit widget construction is unnecessary.
+
+## Semantic design and portable registration
+
+```r
+look <- vi_design(mode="dark",colors="#38bdf8",harmony="analogous",style="presentation")
+chart <- vi_design_apply(Bars(quarters,"quarter","actual"),look)
+r <- vi_design_register(vi_design_registry(),"team",settings=list(mode="dark",font_size=16))
+chart <- vi_design_apply(chart,"team",r)
+copy <- vi_design_import(vi_design_export(r))
+```
+
+Settings include preferred, monochromatic, analogous, complementary and contrasting palettes, flat/gradient color, minimal/professional/presentation/scientific styles, typography, contrast, spacing, label density and interaction preference. They are presentation choices, not a claim of audited accessibility. Native scientific colors and glyph-specific styles can intentionally override global palettes. Role patches reuse the owner resolver; they do not rewrite scientific geometry. `vi` and `vi-dark` remain the base registered renderer themes. Theme-kind entries use existing `registerTheme`; style/preset/project/user entries reuse identical semantic settings. Registry values are explicitly passed and returned: no hidden mutable session registry. Duplicate registration refuses unless replace=TRUE. Versioned JSON export is deterministic and refuses existing files. Import never evaluates R code.
+
+Retained-chart explicit configuration/native options win semantic defaults; the final `native=` argument wins both. Applying a design to an already materialized native chart is an explicit presentation operation. Build evolution after applying the design so every registered frame uses it. Applying to an already-bound onRender/player widget refuses rather than quietly styling only its first frame. Ordinary boards/tabs/sections can be styled recursively through the same public operation.
+
+## Dataset-external specifications
+
+```r
+s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
+             args=list(title="Actual"),style=list(mode="dark"))
+vi_spec_render(s,data=list(quarters=quarters))
+```
+
+Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+
+`children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
+
+Explicit singleton `{javascript: "function(p){...}"}` nodes in native/interaction fields become htmlwidgets JS callbacks. This is executable JavaScript supplied by the caller, just like the native R interface; do not render untrusted callback specifications. There is no R expression evaluator. Future Python/Polars consumers can use the same JSON representation; no Python implementation is included.
+
+`vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `vi_spec_update(proxy,spec,data)` delegates to the supported `vi_update` acknowledgement lifecycle. Displays use existing `vi_update_many`; a spec does not create a new application state manager.
+
+## Installed runnable demonstrations
+
+Run `Rscript <installed examples/human-agent-experience.R> <new-output-directory>` to export ten real pages: bars, lines, mixed dual axes, light/dark semantic choices, registered theme, scientific forest/ternary, supplied-frame playback, native JavaScript, compiled agent chart and tabbed agent workspace. The script returns its chart list when sourced without arguments. Export includes registry/spec/readback artifacts and local assets.
+
+## Usability scope and limitations
+
+Maintained AutoPlots benchmark is `R/PlotFunctions_NEW.R` plus maintained helpers; legacy PlotFunctions.R is excluded. Its Bar/Line common workflow is one call, often with aggregation policy and many dotted native parameters. VI now matches one-call construction with direct prepared tables, automatic printing, autocomplete on named common settings and same-object layers/native updates. No blanket user-study or cross-package visual-superiority score is claimed. Existing scientific owner structural/transport restrictions remain. Full chart keyboard/contrast qualification, broad production concurrency and sustained browser/GPU memory qualification remain open under VI-UPDATE-1.0.
