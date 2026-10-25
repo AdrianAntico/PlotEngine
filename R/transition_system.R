@@ -53,16 +53,18 @@ vi_transition_views <- function(states,transitions,holding=NULL,populations=NULL
     controls,metadata=meta("matrix",seq_len(nrow(t))))
   edge_rows <- which(fi!=ti)
   nodes <- lapply(seq_len(nrow(s)),function(i)list(id=paste0("state-",i),name=labels[i],
-    symbolSize=if(!is.null(selected)&&i==selected)65 else 48,
-    itemStyle=list(color=if(!is.null(selected)&&i==selected)"#2563eb" else "#64748b")))
+    symbolSize=if(!is.null(selected)&&i==selected)40 else 26,
+    itemStyle=list(color=if(!is.null(selected)&&i==selected)"#1d4e89" else "#64748b")))
   edges <- lapply(edge_rows,function(i)list(id=paste0("transition-",i),source=paste0("state-",fi[i]),
     target=paste0("state-",ti[i]),value=t$value[i],
-    lineStyle=list(width=2,color=if(is.null(selected)||fi[i]==selected)"#2563eb" else "#cbd5e1",curveness=if(fi[i]<ti[i]).18 else -.18)))
+    lineStyle=list(width=2,color=if(is.null(selected)||fi[i]==selected)"#1d4e89" else "#cbd5e1",curveness=if(fi[i]<ti[i]).42 else -.42)))
   nm <- meta("network",edge_rows);nm$transition_system$self_transition_rows <- which(fi==ti)
-  network <- vi_chart(list(animation=FALSE,title=list(text="Directed transitions",subtext="Self-transitions remain in the matrix"),
+  network <- vi_chart(list(animation=FALSE,title=list(text="Directed transitions",subtext="Self-transitions remain in the matrix. Explicit zeros stay on the arc."),
     tooltip=list(trigger="item"),series=list(list(id="state-network",type="graph",layout="circular",
-      top=95,bottom=50,left=45,right=45,data=nodes,links=edges,roam=TRUE,edgeSymbol=list("none","arrow"),edgeSymbolSize=9,
-      label=list(show=TRUE,color="#172554",position="bottom"),edgeLabel=list(show=TRUE,formatter="{c}")))),
+      top=78,bottom=28,left=28,right=28,data=nodes,links=edges,roam=TRUE,edgeSymbol=list("none","arrow"),edgeSymbolSize=9,
+      label=list(show=TRUE,color="#172554",position="bottom",distance=8,fontWeight="600"),
+      edgeLabel=list(show=TRUE,formatter="{c}",color="#172554",fontSize=12,fontWeight="600",
+        backgroundColor="rgba(255,255,255,0.94)",padding=c(2,5),borderRadius=4)))),
     controls,metadata=nm)
   curves <- function(d,coordinate,title,ylabel,view) {
     .vi_transition_table(d,c("state",coordinate,"value"))

@@ -510,6 +510,43 @@ HTMLWidgets.widget({
           itemStyle: { borderWidth: 2, borderColor: dark ? "#111827" : "#ffffff" },
           label: { fontFamily: viFont, fontWeight: "600" }
         },
+        radar: {
+          axisName: { color: ink, fontFamily: viFont, fontSize: 12 },
+          splitLine: { lineStyle: { color: rule } },
+          splitArea: { areaStyle: { color: dark ? ["rgba(124,180,255,0.06)", "rgba(124,180,255,0.02)"] : ["rgba(29,78,137,0.05)", "rgba(255,255,255,0.0)"] } },
+          axisLine: { lineStyle: { color: rule } }
+        },
+        boxplot: {
+          itemStyle: {
+            color: dark ? "rgba(124,180,255,0.35)" : "rgba(29,78,137,0.18)",
+            borderColor: accent,
+            borderWidth: 1.5
+          }
+        },
+        parallel: {
+          lineStyle: { width: 1.5, opacity: 0.55 },
+          inactiveOpacity: 0.05,
+          activeOpacity: 0.9
+        },
+        parallelAxis: {
+          nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
+          axisLabel: { color: ink, fontFamily: viFont },
+          axisLine: { lineStyle: { color: rule } }
+        },
+        tree: {
+          itemStyle: { color: accent, borderColor: dark ? "#111827" : "#ffffff", borderWidth: 1 },
+          lineStyle: { color: muted, width: 1.25, curveness: 0.45 },
+          label: { color: ink, fontFamily: viFont, fontSize: 12 }
+        },
+        calendar: {
+          itemStyle: { borderWidth: 2, borderColor: dark ? "#111827" : "#ffffff" },
+          dayLabel: { color: muted, fontFamily: viFont },
+          monthLabel: { color: ink, fontFamily: viFont, fontWeight: "600" },
+          yearLabel: { color: muted, fontFamily: viFont }
+        },
+        lines: {
+          lineStyle: { width: 1.5, opacity: 0.85, curveness: 0.2 }
+        },
         animationDuration: 480,
         animationEasing: "cubicOut",
         animationDurationUpdate: 450
