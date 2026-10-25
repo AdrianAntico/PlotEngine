@@ -10,7 +10,7 @@ The rendering engine is Apache ECharts 6.1.0. A native option can request series
 
 Demonstrated native families: bar, line, scatter, pie, candlestick, heatmap, graph, treemap, sunburst, sankey, funnel, gauge, custom, radar, boxplot, calendar heatmap, and tree.
 
-Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, linked charts, a transition-system board, parallel-coordinate ensembles, and evolution playback over supplied frames.
+Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, linked charts, a transition-system board, parallel-coordinate ensembles, and evolution playback over supplied frames.
 
 Not demonstrated, and not bundled: geographic maps (no GeoJSON is registered) and every `echarts-gl` chart (bar3D, scatter3D, surface, globe, graphGL). Pictorial bar, theme river, and the Apache data-transform example pages are also absent. Do not read this gallery as a copy of every page at https://echarts.apache.org/examples/en/.
 
@@ -92,6 +92,7 @@ Previews use one width. The light and dark cafe charts lead. Each picture is the
 <img src="man/figures/vi-tree.png" width="240" alt="Left-to-right tree of a supplied method hierarchy">
 <img src="man/figures/vi-parallel.png" width="240" alt="Parallel coordinates of a supplied parameter ensemble">
 <img src="man/figures/vi-evolution.png" width="240" alt="Supplied-state bar chart with frame controls">
+<img src="man/figures/vi-surface.png" width="240" alt="Supplied density grid and two cross-section lines">
 </p>
 
 ## Supplied flow field
@@ -441,6 +442,39 @@ VisualizationIntelligence::vi_evolution(
 
 </details>
 
+## Supplied field and cross-sections
+
+**VI.** `vi_surface_views()` draws the supplied grid and the two selected lines. The rate 0.3 / shift 0 cell is absent, so that cross-section breaks. The rate 0.1 / shift -1 cell is an explicit missing value, not a zero. Nothing is interpolated.
+
+<img src="man/figures/vi-surface.png" width="760" alt="Supplied density grid with the selected row and column outlined, and the two cross-section lines">
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+field <- data.table::data.table(
+  rate = c(0.1, 0.2, 0.3, 0.4, 0.5, 0.1, 0.2, 0.3, 0.4, 0.5, 0.1, 0.2, 0.4, 0.5,
+    0.1, 0.2, 0.3, 0.4, 0.5, 0.1, 0.2, 0.3, 0.4, 0.5),
+  shift = c(-2, -2, -2, -2, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0,
+    1, 1, 1, 1, 1, 2, 2, 2, 2, 2),
+  value = c(0, 0.02, 0.04, 0.03, 0, NA, 0.15, 0.32, 0.18, 0.04, 0.06, 0.28, 0.36, 0.08,
+    0.02, 0.12, 0.27, 0.2, 0.06, 0, 0.01, 0.05, 0.04, 0.01)
+)
+views <- VisualizationIntelligence::vi_surface_views(
+  field, "rate", "shift", "value",
+  x_values = c(0.1, 0.2, 0.3, 0.4, 0.5), y_values = c(-2, -1, 0, 1, 2),
+  at_x = 0.3, at_y = 0,
+  x_label = "Supplied rate", y_label = "Supplied shift",
+  value_label = "Supplied joint density", domain = c(0, 0.6),
+  palette = c("#f1f5f9", "#60a5fa", "#172554")
+)
+VisualizationIntelligence::vi_board_html(
+  VisualizationIntelligence::vi_board(views, columns = 1)
+)
+```
+
+</details>
+
 ## Available in this version
 
 - Native ECharts options: bars, lines, pies, radar, boxplot, calendar heatmap, tree, two axes, zoom, a toolbox, and click handlers.
@@ -451,6 +485,7 @@ VisualizationIntelligence::vi_evolution(
 - Supplied vector fields and contour paths. Vertices and endpoints stay yours; the chart draws the segments.
 - A board `link` that connects the panels' tooltips.
 - A transition-system board: matrix, directed graph, holding curve, and population curve from one supplied registry.
+- A supplied scalar field with the two selected cross-sections (`vi_surface_views()`). Absent cells and explicit missing values stay broken on the line.
 - Parallel coordinates for a supplied numeric ensemble (`vi_parallel()`).
 - Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.

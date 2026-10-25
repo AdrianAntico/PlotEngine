@@ -176,4 +176,22 @@ local({
     interval = 800, width = 720, height = 440
   )
   shoot("vi-evolution", evolved, "780,540")
+
+  field <- data.table(
+    rate = c(0.1, 0.2, 0.3, 0.4, 0.5, 0.1, 0.2, 0.3, 0.4, 0.5, 0.1, 0.2, 0.4, 0.5,
+      0.1, 0.2, 0.3, 0.4, 0.5, 0.1, 0.2, 0.3, 0.4, 0.5),
+    shift = c(-2, -2, -2, -2, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0,
+      1, 1, 1, 1, 1, 2, 2, 2, 2, 2),
+    value = c(0, 0.02, 0.04, 0.03, 0, NA, 0.15, 0.32, 0.18, 0.04, 0.06, 0.28, 0.36, 0.08,
+      0.02, 0.12, 0.27, 0.2, 0.06, 0, 0.01, 0.05, 0.04, 0.01)
+  )
+  surface <- vi_surface_views(
+    field, "rate", "shift", "value",
+    x_values = c(0.1, 0.2, 0.3, 0.4, 0.5), y_values = c(-2, -1, 0, 1, 2),
+    at_x = 0.3, at_y = 0,
+    x_label = "Supplied rate", y_label = "Supplied shift",
+    value_label = "Supplied joint density", domain = c(0, 0.6),
+    palette = c("#f1f5f9", "#60a5fa", "#172554")
+  )
+  shoot("vi-surface", vi_board_html(vi_board(surface, columns = 1)), "900,1280")
 })
