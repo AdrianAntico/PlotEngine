@@ -35,3 +35,16 @@ test_that("browser frame acknowledgements lazily synchronize R customization tem
  accept(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[1],index=1L)))
  expect_identical(p$frame_position,3L);expect_false(p$frame_dirty)
 })
+
+
+test_that("shared frame presentation equals uncached compilation without data caching", {
+ f<-evolution_frames();c<-vi_selection(vi_line(vi_frame_data(f,1),"x","y",label_by="id",tooltip_fields=c("id","y")),"id")
+ build<-VisualizationIntelligence:::.vi_evolution_spec
+ args<-list(c,f,1L,NULL,1000,FALSE,FALSE,FALSE,NULL,"columns")
+ fast<-do.call(build,c(args,list(reuse=TRUE)));slow<-do.call(build,c(args,list(reuse=FALSE)))
+ expect_identical(fast$compilation,"shared-presentation");expect_identical(slow$compilation,"per-frame")
+ expect_identical(fast$frames,slow$frames);expect_identical(fast$keys,slow$keys)
+ expect_identical(fast$frames[[3]]$metadata$frame$index,2L)
+ mapped<-vi_scatter(vi_frame_data(f,1),"x","y",color_by="y")
+ args[[1]]<-mapped;expect_identical(do.call(build,args)$compilation,"per-frame")
+})

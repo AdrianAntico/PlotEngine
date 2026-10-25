@@ -27,7 +27,16 @@
  if(!identical(proxy$frame_position,at)){proxy$frame_position<-at;proxy$frame_dirty<-TRUE}
  invisible(NULL)
 }
-.vi_evolution_spec <- function(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=NULL) {
+# Reuse presentation only within one ordinary supplied-frame collection.
+.vi_evolution_reusable <- function(chart,frames) {
+ if(!inherits(chart,"vi_visualization")||!inherits(frames,"vi_supplied_frames"))return(FALSE)
+ s<-chart$specification
+ if(!identical(s$kind,"cartesian")||!is.null(s$group)||!is.null(s$diagnostic)||!is.null(s$distribution)||!is.null(s$required_shape))return(FALSE)
+ if(length(s$composition$intervals)||any(vapply(s$composition[setdiff(names(s$composition),c("series","intervals"))],length,integer(1))>0L))return(FALSE)
+ if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(FALSE)
+ TRUE
+}
+.vi_evolution_spec <- function(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=NULL,initial_option=NULL,reuse=TRUE) {
  f<-.vi_frame_source(frames);count<-nrow(f$frame_keys)
  if(!count)stop("VI_EVOLUTION: at least one supplied registered frame is required",call.=FALSE)
  .vi_parameter_number(index,"index",1,count,integer=TRUE);.vi_parameter_number(interval,"interval",16)
@@ -35,11 +44,16 @@
  .vi_parameter_text(playback_group,"playback_group")
  if(is.null(labels))labels<-vapply(seq_len(count),function(i)paste(vapply(names(f$frame_keys),function(k)paste0(k,"=",as.character(f$frame_keys[[k]][i])),""),collapse=", "),"")
  if(!is.character(labels)||length(labels)!=count||anyNA(labels))stop("VI_EVOLUTION: one readable label per supplied frame required",call.=FALSE)
- messages<-lapply(seq_len(count),function(i){c<-.vi_frame_chart(chart,frames,i);.vi_chart_message(c,FALSE,TRUE,transport,widget=if(i==index)initial_widget else NULL)})
+ cached<-if(reuse&&.vi_evolution_reusable(chart,frames)){
+  o<-if(is.null(initial_option))vi_plot_option(.vi_frame_chart(chart,frames,index)) else initial_option
+  series<-.vi_config_components(o$series)
+  if(is.null(o$dataset)&&all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))o else NULL
+ } else NULL
+ messages<-lapply(seq_len(count),function(i){c<-.vi_frame_chart(chart,frames,i);.vi_chart_message(c,FALSE,TRUE,transport,widget=if(i==index)initial_widget else NULL,option=cached)})
  common<-messages[[1]]$widget$controls
  if(all(vapply(messages,function(m)identical(m$widget$controls,common),logical(1))))for(i in seq_along(messages))messages[[i]]$widget$controls<-NULL else common<-NULL
  if(!is.null(initial_widget))messages[[index]]$widget<-NULL
- list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group)
+ list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group,compilation=if(is.null(cached))"per-frame" else "shared-presentation")
 }
 #' Navigate and play supplied analytical states through the common chart lifecycle
 #' @param chart A retained chart or process scene; scientific states are supplied.
@@ -56,8 +70,10 @@
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
 #' @export
 vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL) {
- first<-.vi_frame_chart(chart,frames,index);widget<-vi_widget(first,width=width,height=height,transport=transport,elementId=elementId)
- spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget)
+ first<-.vi_frame_chart(chart,frames,index)
+ option<-if(inherits(first,"vi_visualization"))vi_plot_option(first) else NULL
+ widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
+ spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option)
  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
  htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
 }

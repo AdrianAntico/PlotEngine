@@ -159,7 +159,10 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
 #' @export
 vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows"),elementId=NULL) {
   if(inherits(x,"vi_chart"))return(vi_render(x,width=width,height=height,elementId=elementId))
-  option <- .vi_selection_option(vi_plot_option(x),x)
+  .vi_widget_option(x,vi_plot_option(x),width,height,transport,elementId)
+}
+.vi_widget_option <- function(x,option,width=NULL,height=NULL,transport="auto",elementId=NULL) {
+  option <- .vi_selection_option(option,x)
   payload <- .vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
   widget<-vi_render(vi_chart(option, x$specification$controls), payload,width=width,height=height,elementId=elementId)

@@ -37,3 +37,10 @@ test_that("native scientific chart metadata follows the common widget and update
  message<-VisualizationIntelligence:::.vi_chart_message(c,FALSE,TRUE,"auto")
  expect_true(message$metadata_known);expect_identical(message$metadata$source$id,"supplied");expect_identical(serialize(metadata,NULL),before)
 })
+
+
+test_that("common palette settings apply to native data color scales", {
+ d<-data.frame(x=1:2,y=c(2,4),category=c("a","b"))
+ c<-vi_scatter(d,"x","y",color_by="category",palette=c("red","blue"))
+ expect_identical(unlist(vi_plot_option(c)$visualMap[[1]]$inRange$color),c("red","blue"))
+})

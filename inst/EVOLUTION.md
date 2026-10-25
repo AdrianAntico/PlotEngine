@@ -9,3 +9,5 @@ Presentation is a registration snapshot. Rebind a changed template to change all
 JavaScript consumers use VisualizationIntelligence.registerFrames, seek, play, pause and frameState over the existing update1.0.0 contract. Readback includes playback id/key/index/label/count/playing/in_sync and the same scientific metadata. R-object construction is not a live update. Saved widgets restart from their authored initial supplied state; they do not capture a later browser state implicitly.
 
 This is bounded preloaded playback, not an unbounded streaming store or cross-session transaction. Use existing server-driven updates for very large or continuously arriving frame sets. Full native ECharts options and explicit JavaScript callbacks remain supported.
+
+Ordinary ungrouped Cartesian frame collections reuse fixed presentation within one player construction. Data, transport metadata and identity maps are still built separately per supplied frame. Scenes, dynamic color/size mappings, grouped charts and specialized compositions retain per-frame compilation; no global configuration or dataset cache is introduced.

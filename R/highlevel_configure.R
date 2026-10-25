@@ -88,7 +88,12 @@
   config<-.vi_config_validate(chart$specification$configuration)
   if(!is.null(chart$specification$presentation))
     .vi_parameter_error("presentation","contains two retained presentation systems","Use vi_configure() or vi_style() to replace the profile through its public API")
+  theme<-.vi_config_effective_theme(config)
   core<-chart;core$specification$configuration<-NULL
+  if(!is.null(core$specification$aesthetics)&&is.null(core$specification$aesthetics$color_scale)){
+    colors<-if(!is.null(config$palette))config$palette else if(is.list(theme))theme$option$color else NULL
+    if(!is.null(colors))core$specification$aesthetics$color_scale<-colors
+  }
   before<-.vi_plot_option_base(core)
   preparation<-.vi_config_preparation_caption(core$prepared)
   if(!is.null(preparation))before$title$subtext<-paste(before$title$subtext,preparation,sep="\n")
@@ -99,7 +104,6 @@
     base$title$subtextStyle$fontSize<-NULL
     if(!length(base$title$subtextStyle))base$title$subtextStyle<-NULL
   }
-  theme<-.vi_config_effective_theme(config)
   preview<-vi_resolve_config(reusable=vi_config_reuse("admitted-preview",base),theme=theme,allow_unknown=TRUE)$option
   series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
   targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
