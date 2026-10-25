@@ -331,4 +331,32 @@ test_that("layered placement, nested groups, and orthogonal routes keep identiti
     "cycle"
   )
   expect_error(vi_scene(one, style = list(arrow = "yes")), "arrow")
+
+  shared <- vi_scene(
+    list(list(id = "A", x = 0, y = 0, width = 8, height = 8), list(id = "B", x = 40, y = 0, width = 8, height = 8)),
+    edges = list(
+      list(id = "one", source = "A", target = "B", label = "needs"),
+      list(id = "two", source = "A", target = "B", label = "needs")
+    )
+  )
+  lanes <- vapply(scene_series(shared, "vi-scene-edges")$data, function(item) {
+    if (is.null(item$viLabelLane)) 0 else item$viLabelLane
+  }, numeric(1))
+  testthat::expect_equal(sort(lanes), c(-0.5, 0.5))
+  testthat::expect_null(scene_series(quiet_arrow, "vi-scene-edges")$data[[1]]$viLabelLane)
+  fan <- vi_scene(
+    list(
+      list(id = "A", x = 0, y = 0, width = 8, height = 8),
+      list(id = "B", x = 0, y = 30, width = 8, height = 8),
+      list(id = "C", x = 0, y = 60, width = 8, height = 8),
+      list(id = "D", x = 40, y = 30, width = 8, height = 8)
+    ),
+    edges = list(
+      list(id = "one", source = "A", target = "D", label = "needs"),
+      list(id = "two", source = "B", target = "D", label = "needs"),
+      list(id = "three", source = "C", target = "D", label = "needs")
+    )
+  )
+  fan_lanes <- vapply(scene_series(fan, "vi-scene-edges")$data, function(item) item$viLabelLane, numeric(1))
+  testthat::expect_equal(fan_lanes, c(-1, 0, 1))
 })

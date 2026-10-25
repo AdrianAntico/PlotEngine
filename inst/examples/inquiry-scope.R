@@ -42,6 +42,14 @@ scope_short <- function(id) {
   else if (startsWith(id, "repair:")) sub("^repair:", "", id)
   else id
 }
+scope_relation <- function(relation) {
+  switch(as.character(relation)[1],
+    NECESSARY_FOR = "needs",
+    REALIZES = "realizes",
+    REPAIRS = "repairs",
+    relation
+  )
+}
 scope_mark <- function(status) {
   switch(as.character(status)[1],
     established = "set",
@@ -85,7 +93,8 @@ for (name in names(inquiries)) {
       id = edge$edge_id,
       source = edge$source_id,
       target = edge$target_id,
-      label = edge$relation,
+      label = scope_relation(edge$relation),
+      relation = edge$relation,
       color = scope_edge_color(edge$relation)
     )
   }))
@@ -98,10 +107,7 @@ for (name in names(inquiries)) {
   }
   reason <- scope_field(scoped, "replacement_reason")
   title <- paste0(terminal, " · ", best_text)
-  if (!is.null(reason) && !is.na(reason) && nzchar(reason)) {
-    title <- paste0(title, " · ", reason)
-  }
-  scope_scenes[[name]] <- list(nodes = node_rows, edges = edge_rows, title = title)
+  scope_scenes[[name]] <- list(nodes = node_rows, edges = edge_rows, title = title, reason = reason)
   scope_terminals[[name]] <- terminal
   evaluated <- scope_field(scoped, "evaluated")
   scope_outcomes[[name]] <- rbindlist(lapply(evaluated, function(item) {
@@ -130,8 +136,18 @@ scope_scene <- vi_evolution(
   function(frame) {
     key <- as.character(frame$data$inquiry[[1]])
     spec <- scope_scenes[[key]]
+    drawn <- lapply(seq_len(nrow(spec$edges)), function(i) {
+      row <- as.list(spec$edges[i])
+      if (!identical(as.character(row$relation), "REALIZES")) row$label <- NULL
+      row
+    })
     vi_scene(
-      spec$nodes, spec$edges,
+      spec$nodes, drawn,
+      annotations = list(
+        list(id = "key-needs", text = "navy needs", x = 0, y = -78, color = "#1d4e89"),
+        list(id = "key-repairs", text = "gold repairs", x = 42, y = -78, color = "#c4962c"),
+        list(id = "key-realizes", text = "teal realizes", x = 86, y = -78, color = "#0e8f7a")
+      ),
       style = list(route = "orthogonal", background = "#f5f7fb", label_color = "#f8fafc"),
       title = spec$title, layout = "layered", transition = TRUE
     )

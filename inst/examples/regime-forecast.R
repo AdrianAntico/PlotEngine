@@ -24,6 +24,18 @@ forecast_sigma <- rbindlist(lapply(names(forecast_garch), function(name) {
   ahead <- forecast_garch[[name]]
   data.table(scenario = name, horizon = seq_along(ahead$sigma), sigma = as.numeric(ahead$sigma))
 }))
+forecast_sigma_limits <- rbindlist(lapply(split(forecast_sigma, by = "scenario"), function(rows) {
+  lo <- min(rows$sigma)
+  hi <- max(rows$sigma)
+  span <- hi - lo
+  pad <- if (span == 0) max(abs(lo) * 0.04, 1e-4) else max(span * 0.35, 1e-4)
+  data.table(
+    scenario = rows$scenario[[1]],
+    sigma_min = lo, sigma_max = hi,
+    ymin = lo - pad, ymax = hi + pad,
+    pad_is_visual = TRUE
+  )
+}))
 
 forecast_registry <- data.table(scenario = c("separated", "quiet"), marker = "forecast")
 forecast_frames <- vi_prepare_frames(forecast_registry, "scenario", "marker")
@@ -90,11 +102,19 @@ forecast_sigma_chart <- vi_evolution(
   function(frame) {
     key <- as.character(frame$data$scenario[[1]])
     rows <- forecast_sigma[scenario == key]
+    window <- forecast_sigma_limits[scenario == key]
     vi_line(
       rows, "horizon", "sigma",
-      title = "Returned GARCH sigma forecast",
+      title = sprintf(
+        "Returned sigma %s to %s. Axis pad is visual.",
+        format(window$sigma_min, digits = 4),
+        format(window$sigma_max, digits = 4)
+      ),
       x_label = "Horizon", y_label = "Sigma",
-      x_min = 1, x_max = 6, y_min = 0, native = list(animation = FALSE)
+      x_min = 1, x_max = 6,
+      y_min = window$ymin, y_max = window$ymax,
+      show_symbol = TRUE,
+      native = list(animation = FALSE)
     )
   },
   forecast_frames, labels = forecast_labels, interval = 900, loop = FALSE,
