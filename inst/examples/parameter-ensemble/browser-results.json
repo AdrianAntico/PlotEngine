@@ -1,0 +1,3000 @@
+{
+  "tested_source": "abc72158a9823b27aa9cc7755fb0130018ccae2b",
+  "checks": {
+    "initial_two_cohorts": true,
+    "selected_one_cohort": true,
+    "exact_supplied_values": true,
+    "all_lines_drawn": true,
+    "same_instances": true,
+    "fixed_domains": true,
+    "pair_values": true,
+    "current_metadata": true,
+    "coordinated_metadata": true,
+    "both_applied": true
+  },
+  "readback": {
+    "initialSeries": 2,
+    "sameInstance": true,
+    "series": [
+      {
+        "name": "calibrated",
+        "dimensions": [
+          "rate",
+          "capacity",
+          "lag",
+          "loss",
+          "draw",
+          "cohort"
+        ],
+        "values": [
+          [
+            0.18,
+            105,
+            1.5,
+            8,
+            "c01",
+            "calibrated"
+          ],
+          [
+            0.22,
+            115,
+            1.2,
+            6,
+            "c02",
+            "calibrated"
+          ],
+          [
+            0.24,
+            120,
+            1.1,
+            7,
+            "c03",
+            "calibrated"
+          ],
+          [
+            0.21,
+            112,
+            1.4,
+            5,
+            "c04",
+            "calibrated"
+          ],
+          [
+            0.19,
+            108,
+            1.6,
+            9,
+            "c05",
+            "calibrated"
+          ],
+          [
+            0.23,
+            118,
+            1.3,
+            6.5,
+            "c06",
+            "calibrated"
+          ]
+        ],
+        "drawn": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "parallelOption": {
+      "animation": false,
+      "color": [
+        "#d97706"
+      ],
+      "backgroundColor": "#ffffff",
+      "textStyle": {
+        "color": "#18263b",
+        "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": 13,
+        "fontStyle": "normal",
+        "fontWeight": "normal"
+      },
+      "categoryAxis": {
+        "axisLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "timeAxis": {
+        "axisLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "logAxis": {
+        "axisLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "valueAxis": {
+        "axisLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "line": {
+        "lineStyle": {
+          "width": 2.5,
+          "cap": "round",
+          "join": "round"
+        },
+        "symbol": "circle",
+        "symbolSize": 7,
+        "smooth": false,
+        "emphasis": {
+          "focus": "series",
+          "lineStyle": {
+            "width": 3.5
+          }
+        }
+      },
+      "bar": {
+        "barMaxWidth": 64,
+        "itemStyle": {
+          "borderRadius": [
+            5,
+            5,
+            0,
+            0
+          ],
+          "shadowBlur": 8,
+          "shadowColor": "rgba(15,23,42,0.10)",
+          "shadowOffsetY": 2
+        },
+        "emphasis": {
+          "focus": "series"
+        }
+      },
+      "scatter": {
+        "symbolSize": 12,
+        "itemStyle": {
+          "shadowBlur": 6,
+          "shadowColor": "rgba(15,23,42,0.12)"
+        },
+        "emphasis": {
+          "focus": "series",
+          "scale": 1.25
+        }
+      },
+      "pie": {
+        "itemStyle": {
+          "borderColor": "#ffffff",
+          "borderWidth": 2,
+          "borderRadius": 5
+        },
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": 12
+        },
+        "emphasis": {
+          "scale": true,
+          "scaleSize": 6
+        }
+      },
+      "candlestick": {
+        "itemStyle": {
+          "color": "#0e8f7a",
+          "color0": "#c43b52",
+          "borderColor": "#0e8f7a",
+          "borderColor0": "#c43b52"
+        }
+      },
+      "sankey": {
+        "nodeWidth": 16,
+        "nodeGap": 12,
+        "lineStyle": {
+          "color": "gradient",
+          "curveness": 0.5,
+          "opacity": 0.62
+        },
+        "itemStyle": {
+          "borderWidth": 0
+        },
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "600"
+        }
+      },
+      "funnel": {
+        "gap": 6,
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "600"
+        }
+      },
+      "gauge": {
+        "progress": {
+          "show": true,
+          "roundCap": true,
+          "width": 16
+        },
+        "axisLine": {
+          "roundCap": true,
+          "lineStyle": {
+            "width": 16,
+            "color": [
+              [
+                1,
+                "#e6edf5"
+              ]
+            ]
+          }
+        },
+        "pointer": {
+          "width": 5,
+          "length": "62%",
+          "itemStyle": {
+            "color": "#1d4e89"
+          }
+        },
+        "anchor": {
+          "show": true,
+          "showAbove": true,
+          "size": 12,
+          "itemStyle": {
+            "color": "#1d4e89"
+          }
+        },
+        "axisTick": {
+          "lineStyle": {
+            "color": "#5c6b80"
+          }
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "#5c6b80"
+          }
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        "detail": {
+          "fontSize": 28,
+          "fontWeight": "700",
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        "title": {
+          "color": "#5c6b80",
+          "fontSize": 13,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+        }
+      },
+      "heatmap": {
+        "itemStyle": {
+          "borderRadius": 3,
+          "borderWidth": 2,
+          "borderColor": "#ffffff"
+        }
+      },
+      "graph": {
+        "itemStyle": {
+          "borderWidth": 1,
+          "borderColor": "#ffffff"
+        },
+        "lineStyle": {
+          "width": 1.5,
+          "opacity": 0.75,
+          "curveness": 0.08
+        },
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "emphasis": {
+          "focus": "adjacency"
+        }
+      },
+      "treemap": {
+        "itemStyle": {
+          "borderWidth": 2,
+          "gapWidth": 2,
+          "borderColor": "#ffffff"
+        },
+        "label": {
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        }
+      },
+      "sunburst": {
+        "itemStyle": {
+          "borderWidth": 2,
+          "borderColor": "#ffffff"
+        },
+        "label": {
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        }
+      },
+      "animationDuration": 480,
+      "animationEasing": "cubicOut",
+      "animationDurationUpdate": 450,
+      "darkMode": "auto",
+      "colorBy": "series",
+      "gradientColor": [
+        "rgba(212,220,247,1)",
+        "#5070dd"
+      ],
+      "aria": {
+        "decal": {
+          "decals": [
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                2,
+                5
+              ],
+              "symbolSize": 1,
+              "rotation": 0.5235987755982988
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "circle",
+              "dashArrayX": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  0,
+                  8,
+                  8,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ],
+              "symbolSize": 0.8
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                4,
+                3
+              ],
+              "rotation": -0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  6,
+                  6
+                ],
+                [
+                  0,
+                  6,
+                  6,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ]
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "dashArrayY": [
+                1,
+                0,
+                6,
+                0
+              ],
+              "rotation": 0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "triangle",
+              "dashArrayX": [
+                [
+                  9,
+                  9
+                ],
+                [
+                  0,
+                  9,
+                  9,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                7,
+                2
+              ],
+              "symbolSize": 0.75
+            }
+          ]
+        }
+      },
+      "stateAnimation": {
+        "duration": 300,
+        "easing": "cubicOut"
+      },
+      "animationEasingUpdate": "cubicInOut",
+      "animationThreshold": 2000,
+      "progressiveThreshold": 3000,
+      "progressive": 400,
+      "hoverLayerThreshold": 3000,
+      "useUTC": false,
+      "dataset": [
+        {
+          "id": "ensemble-source",
+          "dimensions": [
+            "rate",
+            "capacity",
+            "lag",
+            "loss",
+            "draw",
+            "cohort"
+          ],
+          "source": {
+            "rate": [
+              0.18,
+              0.22,
+              0.24,
+              0.21,
+              0.19,
+              0.23
+            ],
+            "capacity": [
+              105,
+              115,
+              120,
+              112,
+              108,
+              118
+            ],
+            "lag": [
+              1.5,
+              1.2,
+              1.1,
+              1.4,
+              1.6,
+              1.3
+            ],
+            "loss": [
+              8,
+              6,
+              7,
+              5,
+              9,
+              6.5
+            ],
+            "draw": [
+              "c01",
+              "c02",
+              "c03",
+              "c04",
+              "c05",
+              "c06"
+            ],
+            "cohort": [
+              "calibrated",
+              "calibrated",
+              "calibrated",
+              "calibrated",
+              "calibrated",
+              "calibrated"
+            ]
+          },
+          "seriesLayoutBy": "column"
+        },
+        {
+          "id": "ensemble-group-1",
+          "fromDatasetId": "ensemble-source",
+          "transform": {
+            "type": "filter",
+            "config": {
+              "dimension": "cohort",
+              "=": "calibrated"
+            },
+            "__ec_primitive__": true
+          },
+          "seriesLayoutBy": "column"
+        }
+      ],
+      "timeline": [],
+      "title": [
+        {
+          "text": "Supplied multivariate parameter ensemble",
+          "left": "center",
+          "top": 6,
+          "itemGap": 4,
+          "textStyle": {
+            "color": "#18263b",
+            "fontSize": 20,
+            "fontWeight": "700",
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "subtextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 11,
+            "fontWeight": "500",
+            "lineHeight": 15,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "z": 6,
+          "show": true,
+          "target": "blank",
+          "subtext": "",
+          "subtarget": "blank",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#3c3c41",
+          "borderWidth": 0,
+          "padding": 5
+        }
+      ],
+      "toolbox": [],
+      "graphic": [],
+      "matrix": [],
+      "calendar": [],
+      "singleAxis": [],
+      "radiusAxis": [],
+      "angleAxis": [],
+      "polar": [],
+      "axisPointer": [
+        {
+          "show": "auto",
+          "z": 50,
+          "type": "line",
+          "snap": false,
+          "triggerTooltip": true,
+          "triggerEmphasis": true,
+          "value": null,
+          "status": null,
+          "link": [],
+          "animation": null,
+          "animationDurationUpdate": 200,
+          "lineStyle": {
+            "color": "#b7b9be",
+            "width": 1,
+            "type": "dashed"
+          },
+          "shadowStyle": {
+            "color": "rgba(129,130,136,0.2)"
+          },
+          "label": {
+            "show": true,
+            "formatter": null,
+            "precision": "auto",
+            "margin": 3,
+            "color": "#fff",
+            "padding": [
+              5,
+              7,
+              5,
+              7
+            ],
+            "backgroundColor": "#536298",
+            "borderColor": null,
+            "borderWidth": 0,
+            "borderRadius": 3
+          },
+          "handle": {
+            "show": false,
+            "icon": "M10.7,11.9v-1.3H9.3v1.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7v-1.2h6.6z M13.3,22H6.7v-1.2h6.6z M13.3,19.6H6.7v-1.2h6.6z",
+            "size": 45,
+            "margin": 50,
+            "color": "#8292cc",
+            "throttle": 40
+          }
+        }
+      ],
+      "tooltip": [
+        {
+          "trigger": "item",
+          "confine": true,
+          "backgroundColor": "rgba(255,255,255,0.98)",
+          "borderColor": "#e2e8f0",
+          "borderWidth": 1,
+          "padding": [
+            10,
+            12
+          ],
+          "textStyle": {
+            "color": "#18263b",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.12);",
+          "axisPointer": {
+            "type": "line",
+            "lineStyle": {
+              "color": "#5c6b80",
+              "width": 1,
+              "type": "dashed"
+            },
+            "axis": "auto",
+            "animation": "auto",
+            "animationDurationUpdate": 200,
+            "animationEasingUpdate": "exponentialOut",
+            "crossStyle": {
+              "color": "#9ea0a5",
+              "width": 1,
+              "type": "dashed",
+              "textStyle": {}
+            }
+          },
+          "z": 60,
+          "show": true,
+          "showContent": true,
+          "triggerOn": "mousemove|click|mousewheel",
+          "alwaysShowContent": false,
+          "renderMode": "auto",
+          "showDelay": 0,
+          "hideDelay": 100,
+          "transitionDuration": 0.4,
+          "displayTransition": true,
+          "enterable": false,
+          "shadowBlur": 10,
+          "shadowColor": "rgba(0, 0, 0, .2)",
+          "shadowOffsetX": 1,
+          "shadowOffsetY": 2,
+          "borderRadius": 4,
+          "defaultBorderColor": "#b7b9be"
+        }
+      ],
+      "parallelAxis": [
+        {
+          "dim": 0,
+          "name": "Rate (/day)",
+          "type": "value",
+          "min": 0,
+          "max": 0.5,
+          "axisLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#c5d0dc",
+              "width": 1,
+              "type": "solid"
+            },
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "margin": 10,
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameTextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "fontWeight": "600"
+          },
+          "nameGap": 26,
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#e3eaf2",
+              "type": "dashed",
+              "width": 1
+            },
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 10,
+          "inverse": false,
+          "nameLocation": "end",
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "areaSelectStyle": {
+            "width": 20,
+            "borderWidth": 1,
+            "borderColor": "rgba(160,197,232)",
+            "color": "rgba(160,197,232)",
+            "opacity": 0.3
+          },
+          "realtime": true
+        },
+        {
+          "dim": 1,
+          "name": "Capacity (units)",
+          "type": "value",
+          "min": 0,
+          "max": 200,
+          "axisLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#c5d0dc",
+              "width": 1,
+              "type": "solid"
+            },
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "margin": 10,
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameTextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "fontWeight": "600"
+          },
+          "nameGap": 26,
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#e3eaf2",
+              "type": "dashed",
+              "width": 1
+            },
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 10,
+          "inverse": false,
+          "nameLocation": "end",
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "areaSelectStyle": {
+            "width": 20,
+            "borderWidth": 1,
+            "borderColor": "rgba(160,197,232)",
+            "color": "rgba(160,197,232)",
+            "opacity": 0.3
+          },
+          "realtime": true
+        },
+        {
+          "dim": 2,
+          "name": "Lag (days)",
+          "type": "value",
+          "min": 0,
+          "max": 5,
+          "axisLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#c5d0dc",
+              "width": 1,
+              "type": "solid"
+            },
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "margin": 10,
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameTextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "fontWeight": "600"
+          },
+          "nameGap": 26,
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#e3eaf2",
+              "type": "dashed",
+              "width": 1
+            },
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 10,
+          "inverse": false,
+          "nameLocation": "end",
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "areaSelectStyle": {
+            "width": 20,
+            "borderWidth": 1,
+            "borderColor": "rgba(160,197,232)",
+            "color": "rgba(160,197,232)",
+            "opacity": 0.3
+          },
+          "realtime": true
+        },
+        {
+          "dim": 3,
+          "name": "Supplied loss",
+          "type": "value",
+          "min": 0,
+          "max": 35,
+          "axisLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#c5d0dc",
+              "width": 1,
+              "type": "solid"
+            },
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "margin": 10,
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameTextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "fontWeight": "600"
+          },
+          "nameGap": 26,
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#e3eaf2",
+              "type": "dashed",
+              "width": 1
+            },
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 10,
+          "inverse": false,
+          "nameLocation": "end",
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "areaSelectStyle": {
+            "width": 20,
+            "borderWidth": 1,
+            "borderColor": "rgba(160,197,232)",
+            "color": "rgba(160,197,232)",
+            "opacity": 0.3
+          },
+          "realtime": true
+        }
+      ],
+      "parallel": [
+        {
+          "left": 80,
+          "right": 80,
+          "top": 100,
+          "bottom": 50,
+          "z": 0,
+          "layout": "horizontal",
+          "axisExpandable": false,
+          "axisExpandCenter": null,
+          "axisExpandCount": 0,
+          "axisExpandWidth": 50,
+          "axisExpandRate": 17,
+          "axisExpandDebounce": 50,
+          "axisExpandSlideTriggerArea": [
+            -0.15,
+            0.05,
+            0.4
+          ],
+          "axisExpandTriggerOn": "click",
+          "parallelAxisDefault": null
+        }
+      ],
+      "component": [],
+      "geo": [],
+      "radar": [],
+      "yAxis": [],
+      "xAxis": [],
+      "grid": [],
+      "series": [
+        {
+          "id": "ensemble-1",
+          "name": "calibrated",
+          "type": "parallel",
+          "parallelIndex": 0,
+          "datasetIndex": 1,
+          "encode": {
+            "dim0": "rate",
+            "dim1": "capacity",
+            "dim2": "lag",
+            "dim3": "loss",
+            "itemName": "draw"
+          },
+          "smooth": false,
+          "lineStyle": {
+            "width": 2,
+            "opacity": 0.65,
+            "type": "solid"
+          },
+          "inactiveOpacity": 0.05,
+          "activeOpacity": 0.9,
+          "z": 2,
+          "coordinateSystem": "parallel",
+          "label": {
+            "show": false
+          },
+          "emphasis": {
+            "label": {
+              "show": false
+            }
+          },
+          "progressive": 300,
+          "animationEasing": "linear"
+        }
+      ],
+      "thumbnail": [],
+      "visualMap": [],
+      "legend": [
+        {
+          "top": 40,
+          "id": "vi:legend:0",
+          "selected": {},
+          "type": "scroll",
+          "icon": "roundRect",
+          "itemWidth": 14,
+          "itemHeight": 8,
+          "itemGap": 16,
+          "textStyle": {
+            "color": "#18263b",
+            "fontSize": 12,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "z": 4,
+          "show": true,
+          "orient": "horizontal",
+          "left": "center",
+          "bottom": null,
+          "align": "auto",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#b7b9be",
+          "borderRadius": 0,
+          "borderWidth": 0,
+          "padding": 5,
+          "symbolRotate": "inherit",
+          "symbolKeepAspect": true,
+          "inactiveColor": "#cfd2d7",
+          "inactiveBorderColor": "#cfd2d7",
+          "inactiveBorderWidth": "auto",
+          "itemStyle": {
+            "color": "inherit",
+            "opacity": "inherit",
+            "borderColor": "inherit",
+            "borderWidth": "auto",
+            "borderCap": "inherit",
+            "borderJoin": "inherit",
+            "borderDashOffset": "inherit",
+            "borderMiterLimit": "inherit"
+          },
+          "lineStyle": {
+            "width": "auto",
+            "color": "inherit",
+            "inactiveColor": "#cfd2d7",
+            "inactiveWidth": 2,
+            "opacity": "inherit",
+            "type": "inherit",
+            "cap": "inherit",
+            "join": "inherit",
+            "dashOffset": "inherit",
+            "miterLimit": "inherit"
+          },
+          "selectedMode": true,
+          "selector": false,
+          "selectorLabel": {
+            "show": true,
+            "borderRadius": 10,
+            "padding": [
+              3,
+              5,
+              3,
+              5
+            ],
+            "fontSize": 12,
+            "fontFamily": "sans-serif",
+            "color": "#6d6e73",
+            "borderWidth": 1,
+            "borderColor": "#b7b9be"
+          },
+          "emphasis": {
+            "selectorLabel": {
+              "show": true,
+              "color": "#86878c"
+            }
+          },
+          "selectorPosition": "auto",
+          "selectorItemGap": 7,
+          "selectorButtonGap": 10,
+          "tooltip": {
+            "show": false
+          },
+          "triggerEvent": false
+        }
+      ],
+      "markArea": [],
+      "markLine": [],
+      "markPoint": [],
+      "brush": [],
+      "dataZoom": []
+    },
+    "pairOption": {
+      "color": [
+        "#1d4e89",
+        "#e07a2f",
+        "#0e8f7a",
+        "#c43b52",
+        "#6b46c1",
+        "#3c7ea6",
+        "#c4962c",
+        "#4a6741"
+      ],
+      "backgroundColor": "#ffffff",
+      "textStyle": {
+        "color": "#18263b",
+        "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": 13,
+        "fontStyle": "normal",
+        "fontWeight": "normal"
+      },
+      "animation": true,
+      "animationDuration": 480,
+      "animationEasing": "cubicOut",
+      "aria": {
+        "enabled": true,
+        "decal": {
+          "show": true,
+          "decals": [
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                2,
+                5
+              ],
+              "symbolSize": 1,
+              "rotation": 0.5235987755982988,
+              "dirty": false,
+              "symbol": "rect",
+              "symbolKeepAspect": true,
+              "backgroundColor": null,
+              "maxTileWidth": 512,
+              "maxTileHeight": 512
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "circle",
+              "dashArrayX": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  0,
+                  8,
+                  8,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ],
+              "symbolSize": 0.8
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                4,
+                3
+              ],
+              "rotation": -0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  6,
+                  6
+                ],
+                [
+                  0,
+                  6,
+                  6,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ]
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "dashArrayY": [
+                1,
+                0,
+                6,
+                0
+              ],
+              "rotation": 0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "triangle",
+              "dashArrayX": [
+                [
+                  9,
+                  9
+                ],
+                [
+                  0,
+                  9,
+                  9,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                7,
+                2
+              ],
+              "symbolSize": 0.75
+            }
+          ]
+        },
+        "label": {
+          "enabled": true,
+          "general": {
+            "withTitle": "This is a chart about \"{title}\"",
+            "withoutTitle": "This is a chart"
+          },
+          "series": {
+            "single": {
+              "prefix": "",
+              "withName": " with type {seriesType} named {seriesName}.",
+              "withoutName": " with type {seriesType}."
+            },
+            "multiple": {
+              "prefix": ". It consists of {seriesCount} series count.",
+              "withName": " The {seriesId} series is a {seriesType} representing {seriesName}.",
+              "withoutName": " The {seriesId} series is a {seriesType}.",
+              "separator": {
+                "middle": "",
+                "end": ""
+              }
+            }
+          },
+          "data": {
+            "allData": "The data is as follows: ",
+            "partialData": "The first {displayCnt} items are: ",
+            "withName": "the data for {name} is {value}",
+            "withoutName": "{value}",
+            "separator": {
+              "middle": ", ",
+              "end": ". "
+            }
+          }
+        }
+      },
+      "categoryAxis": {
+        "axisLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "timeAxis": {
+        "axisLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "logAxis": {
+        "axisLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "valueAxis": {
+        "axisLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#c5d0dc",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "margin": 10
+        },
+        "nameTextStyle": {
+          "color": "#5c6b80",
+          "fontSize": 12,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "nameGap": 26,
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#e3eaf2",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "splitArea": {
+          "show": false
+        }
+      },
+      "line": {
+        "lineStyle": {
+          "width": 2.5,
+          "cap": "round",
+          "join": "round"
+        },
+        "symbol": "circle",
+        "symbolSize": 7,
+        "smooth": false,
+        "emphasis": {
+          "focus": "series",
+          "lineStyle": {
+            "width": 3.5
+          }
+        }
+      },
+      "bar": {
+        "barMaxWidth": 64,
+        "itemStyle": {
+          "borderRadius": [
+            5,
+            5,
+            0,
+            0
+          ],
+          "shadowBlur": 8,
+          "shadowColor": "rgba(15,23,42,0.10)",
+          "shadowOffsetY": 2
+        },
+        "emphasis": {
+          "focus": "series"
+        }
+      },
+      "scatter": {
+        "symbolSize": 12,
+        "itemStyle": {
+          "shadowBlur": 6,
+          "shadowColor": "rgba(15,23,42,0.12)"
+        },
+        "emphasis": {
+          "focus": "series",
+          "scale": 1.25
+        }
+      },
+      "pie": {
+        "itemStyle": {
+          "borderColor": "#ffffff",
+          "borderWidth": 2,
+          "borderRadius": 5
+        },
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": 12
+        },
+        "emphasis": {
+          "scale": true,
+          "scaleSize": 6
+        }
+      },
+      "candlestick": {
+        "itemStyle": {
+          "color": "#0e8f7a",
+          "color0": "#c43b52",
+          "borderColor": "#0e8f7a",
+          "borderColor0": "#c43b52"
+        }
+      },
+      "sankey": {
+        "nodeWidth": 16,
+        "nodeGap": 12,
+        "lineStyle": {
+          "color": "gradient",
+          "curveness": 0.5,
+          "opacity": 0.62
+        },
+        "itemStyle": {
+          "borderWidth": 0
+        },
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "600"
+        }
+      },
+      "funnel": {
+        "gap": 6,
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontSize": 12,
+          "fontWeight": "600"
+        }
+      },
+      "gauge": {
+        "progress": {
+          "show": true,
+          "roundCap": true,
+          "width": 16
+        },
+        "axisLine": {
+          "roundCap": true,
+          "lineStyle": {
+            "width": 16,
+            "color": [
+              [
+                1,
+                "#e6edf5"
+              ]
+            ]
+          }
+        },
+        "pointer": {
+          "width": 5,
+          "length": "62%",
+          "itemStyle": {
+            "color": "#1d4e89"
+          }
+        },
+        "anchor": {
+          "show": true,
+          "showAbove": true,
+          "size": 12,
+          "itemStyle": {
+            "color": "#1d4e89"
+          }
+        },
+        "axisTick": {
+          "lineStyle": {
+            "color": "#5c6b80"
+          }
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "#5c6b80"
+          }
+        },
+        "axisLabel": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        "detail": {
+          "fontSize": 28,
+          "fontWeight": "700",
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        "title": {
+          "color": "#5c6b80",
+          "fontSize": 13,
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+        }
+      },
+      "heatmap": {
+        "itemStyle": {
+          "borderRadius": 3,
+          "borderWidth": 2,
+          "borderColor": "#ffffff"
+        }
+      },
+      "graph": {
+        "itemStyle": {
+          "borderWidth": 1,
+          "borderColor": "#ffffff"
+        },
+        "lineStyle": {
+          "width": 1.5,
+          "opacity": 0.75,
+          "curveness": 0.08
+        },
+        "label": {
+          "color": "#18263b",
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        },
+        "emphasis": {
+          "focus": "adjacency"
+        }
+      },
+      "treemap": {
+        "itemStyle": {
+          "borderWidth": 2,
+          "gapWidth": 2,
+          "borderColor": "#ffffff"
+        },
+        "label": {
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        }
+      },
+      "sunburst": {
+        "itemStyle": {
+          "borderWidth": 2,
+          "borderColor": "#ffffff"
+        },
+        "label": {
+          "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontWeight": "600"
+        }
+      },
+      "animationDurationUpdate": 450,
+      "darkMode": "auto",
+      "colorBy": "series",
+      "gradientColor": [
+        "rgba(212,220,247,1)",
+        "#5070dd"
+      ],
+      "stateAnimation": {
+        "duration": 300,
+        "easing": "cubicOut"
+      },
+      "animationEasingUpdate": "cubicInOut",
+      "animationThreshold": 2000,
+      "progressiveThreshold": 3000,
+      "progressive": 400,
+      "hoverLayerThreshold": 3000,
+      "useUTC": false,
+      "dataset": [
+        {
+          "dimensions": [
+            "capacity",
+            "lag",
+            "draw",
+            "cohort",
+            "rate",
+            "loss"
+          ],
+          "source": {
+            "capacity": [
+              105,
+              115,
+              120,
+              112,
+              108,
+              118
+            ],
+            "lag": [
+              1.5,
+              1.2,
+              1.1,
+              1.4,
+              1.6,
+              1.3
+            ],
+            "draw": [
+              "c01",
+              "c02",
+              "c03",
+              "c04",
+              "c05",
+              "c06"
+            ],
+            "cohort": [
+              "calibrated",
+              "calibrated",
+              "calibrated",
+              "calibrated",
+              "calibrated",
+              "calibrated"
+            ],
+            "rate": [
+              0.18,
+              0.22,
+              0.24,
+              0.21,
+              0.19,
+              0.23
+            ],
+            "loss": [
+              8,
+              6,
+              7,
+              5,
+              9,
+              6.5
+            ]
+          },
+          "id": "vi:dataset:0",
+          "seriesLayoutBy": "column"
+        }
+      ],
+      "timeline": [],
+      "title": [
+        {
+          "left": "center",
+          "top": 6,
+          "itemGap": 4,
+          "textStyle": {
+            "color": "#18263b",
+            "fontSize": 20,
+            "fontWeight": "700",
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "subtextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 12,
+            "fontWeight": "500",
+            "lineHeight": 15,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "text": "Inspect a supplied parameter pair",
+          "subtext": "Source: illustrative supplied parameter ensemble; currentness: unknown",
+          "z": 6,
+          "show": true,
+          "target": "blank",
+          "subtarget": "blank",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#3c3c41",
+          "borderWidth": 0,
+          "padding": 5,
+          "right": null,
+          "bottom": null
+        }
+      ],
+      "toolbox": [],
+      "graphic": [],
+      "matrix": [],
+      "calendar": [],
+      "singleAxis": [],
+      "radiusAxis": [],
+      "angleAxis": [],
+      "polar": [],
+      "axisPointer": [
+        {
+          "show": "auto",
+          "z": 50,
+          "type": "line",
+          "snap": false,
+          "triggerTooltip": true,
+          "triggerEmphasis": true,
+          "value": null,
+          "status": null,
+          "link": [],
+          "animation": null,
+          "animationDurationUpdate": 200,
+          "lineStyle": {
+            "color": "#b7b9be",
+            "width": 1,
+            "type": "dashed"
+          },
+          "shadowStyle": {
+            "color": "rgba(129,130,136,0.2)"
+          },
+          "label": {
+            "show": true,
+            "formatter": null,
+            "precision": "auto",
+            "margin": 3,
+            "color": "#fff",
+            "padding": [
+              5,
+              7,
+              5,
+              7
+            ],
+            "backgroundColor": "#536298",
+            "borderColor": null,
+            "borderWidth": 0,
+            "borderRadius": 3
+          },
+          "handle": {
+            "show": false,
+            "icon": "M10.7,11.9v-1.3H9.3v1.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7v-1.2h6.6z M13.3,22H6.7v-1.2h6.6z M13.3,19.6H6.7v-1.2h6.6z",
+            "size": 45,
+            "margin": 50,
+            "color": "#8292cc",
+            "throttle": 40
+          }
+        }
+      ],
+      "tooltip": [
+        {
+          "confine": true,
+          "backgroundColor": "rgba(255,255,255,0.98)",
+          "borderColor": "#e2e8f0",
+          "borderWidth": 1,
+          "padding": [
+            10,
+            12
+          ],
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.12);",
+          "textStyle": {
+            "color": "#18263b",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "axisPointer": {
+            "type": "line",
+            "lineStyle": {
+              "color": "#5c6b80",
+              "width": 1,
+              "type": "dashed"
+            },
+            "axis": "auto",
+            "animation": "auto",
+            "animationDurationUpdate": 200,
+            "animationEasingUpdate": "exponentialOut",
+            "crossStyle": {
+              "color": "#9ea0a5",
+              "width": 1,
+              "type": "dashed",
+              "textStyle": {}
+            }
+          },
+          "trigger": "axis",
+          "show": true,
+          "z": 60,
+          "showContent": true,
+          "triggerOn": "mousemove|click|mousewheel",
+          "alwaysShowContent": false,
+          "renderMode": "auto",
+          "showDelay": 0,
+          "hideDelay": 100,
+          "transitionDuration": 0.4,
+          "displayTransition": true,
+          "enterable": false,
+          "shadowBlur": 10,
+          "shadowColor": "rgba(0, 0, 0, .2)",
+          "shadowOffsetX": 1,
+          "shadowOffsetY": 2,
+          "borderRadius": 4,
+          "defaultBorderColor": "#b7b9be"
+        }
+      ],
+      "parallelAxis": [],
+      "parallel": [],
+      "component": [],
+      "geo": [],
+      "radar": [],
+      "yAxis": [
+        {
+          "axisLine": {
+            "lineStyle": {
+              "color": "#c5d0dc",
+              "width": 1,
+              "type": "solid"
+            },
+            "show": false,
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "margin": 10,
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameLocation": "middle",
+          "nameGap": 64,
+          "nameTextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "fontWeight": "600"
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#e3eaf2",
+              "type": "dashed",
+              "width": 1
+            },
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "type": "value",
+          "name": "Lag (days)",
+          "position": "left",
+          "min": 0,
+          "max": 5,
+          "id": "vi:yAxis:0",
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 0,
+          "inverse": false,
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "offset": 0
+        }
+      ],
+      "xAxis": [
+        {
+          "axisLine": {
+            "lineStyle": {
+              "color": "#c5d0dc",
+              "width": 1,
+              "type": "solid"
+            },
+            "show": false,
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "axisLabel": {
+            "color": "#18263b",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "margin": 10,
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameLocation": "middle",
+          "nameGap": 26,
+          "nameTextStyle": {
+            "color": "#5c6b80",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "fontWeight": "600"
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#e3eaf2",
+              "type": "dashed",
+              "width": 1
+            },
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "type": "value",
+          "name": "Capacity (units)",
+          "min": 0,
+          "max": 200,
+          "id": "vi:xAxis:0",
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 0,
+          "inverse": false,
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {
+            "status": "hide",
+            "value": 200
+          },
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "offset": 0
+        }
+      ],
+      "grid": [
+        {
+          "containLabel": true,
+          "left": 28,
+          "right": 24,
+          "top": 72,
+          "bottom": 40,
+          "show": false,
+          "z": 0,
+          "outerBoundsMode": "auto",
+          "outerBounds": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "outerBoundsContain": "all",
+          "outerBoundsClampWidth": "25%",
+          "outerBoundsClampHeight": "25%",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderWidth": 1,
+          "borderColor": "#b7b9be"
+        }
+      ],
+      "series": [
+        {
+          "label": {
+            "color": "#18263b",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+            "show": true
+          },
+          "type": "scatter",
+          "name": "lag",
+          "encode": {
+            "x": "capacity",
+            "y": "lag",
+            "label": "draw",
+            "tooltip": [
+              "draw",
+              "cohort",
+              "rate",
+              "capacity",
+              "lag",
+              "loss"
+            ]
+          },
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "symbolSize": 8,
+          "symbol": "circle",
+          "id": "vi:series:lag",
+          "lineStyle": {
+            "color": "#1d4e89"
+          },
+          "itemStyle": {
+            "color": "#1d4e89",
+            "shadowBlur": 6,
+            "shadowColor": "rgba(15,23,42,0.12)",
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "focus": "series",
+            "scale": 1.25,
+            "label": {
+              "show": true
+            }
+          },
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "large": false,
+          "largeThreshold": 2000,
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          }
+        }
+      ],
+      "thumbnail": [],
+      "visualMap": [
+        {
+          "id": "vi-color",
+          "dimension": 3,
+          "seriesIndex": [
+            0
+          ],
+          "left": 0,
+          "bottom": 20,
+          "type": "piecewise",
+          "categories": [
+            "calibrated"
+          ],
+          "inRange": {
+            "color": "#d97706"
+          },
+          "show": true,
+          "z": 4,
+          "min": 0,
+          "max": 200,
+          "right": null,
+          "top": null,
+          "itemWidth": 20,
+          "itemHeight": 14,
+          "inverse": false,
+          "orient": "vertical",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#cfd2d7",
+          "contentColor": "#5070dd",
+          "inactiveColor": "#cfd2d7",
+          "borderWidth": 0,
+          "padding": 15,
+          "textGap": 10,
+          "precision": 0,
+          "textStyle": {
+            "color": "#54555a"
+          },
+          "selected": {
+            "calibrated": true
+          },
+          "minOpen": false,
+          "maxOpen": false,
+          "align": "auto",
+          "itemSymbol": "roundRect",
+          "pieces": null,
+          "splitNumber": 5,
+          "selectedMode": "multiple",
+          "itemGap": 10,
+          "hoverLink": true,
+          "target": {
+            "inRange": {
+              "color": "#d97706"
+            },
+            "outOfRange": {
+              "color": "rgba(0,0,0,0)",
+              "opacity": [
+                0,
+                0
+              ]
+            }
+          },
+          "controller": {
+            "inRange": {
+              "color": "#d97706",
+              "symbol": "roundRect",
+              "symbolSize": 20
+            },
+            "outOfRange": {
+              "color": "#cfd2d7",
+              "symbol": "roundRect",
+              "symbolSize": 20
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "type": "scroll",
+          "icon": "roundRect",
+          "itemWidth": 14,
+          "itemHeight": 8,
+          "itemGap": 16,
+          "textStyle": {
+            "color": "#18263b",
+            "fontSize": 13,
+            "fontFamily": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+          },
+          "show": false,
+          "top": 44,
+          "id": "vi:legend:0",
+          "selected": {},
+          "z": 4,
+          "orient": "horizontal",
+          "left": "center",
+          "bottom": null,
+          "align": "auto",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#b7b9be",
+          "borderRadius": 0,
+          "borderWidth": 0,
+          "padding": 5,
+          "symbolRotate": "inherit",
+          "symbolKeepAspect": true,
+          "inactiveColor": "#cfd2d7",
+          "inactiveBorderColor": "#cfd2d7",
+          "inactiveBorderWidth": "auto",
+          "itemStyle": {
+            "color": "inherit",
+            "opacity": "inherit",
+            "borderColor": "inherit",
+            "borderWidth": "auto",
+            "borderCap": "inherit",
+            "borderJoin": "inherit",
+            "borderDashOffset": "inherit",
+            "borderMiterLimit": "inherit"
+          },
+          "lineStyle": {
+            "width": "auto",
+            "color": "inherit",
+            "inactiveColor": "#cfd2d7",
+            "inactiveWidth": 2,
+            "opacity": "inherit",
+            "type": "inherit",
+            "cap": "inherit",
+            "join": "inherit",
+            "dashOffset": "inherit",
+            "miterLimit": "inherit"
+          },
+          "selectedMode": true,
+          "selector": false,
+          "selectorLabel": {
+            "show": true,
+            "borderRadius": 10,
+            "padding": [
+              3,
+              5,
+              3,
+              5
+            ],
+            "fontSize": 12,
+            "fontFamily": "sans-serif",
+            "color": "#6d6e73",
+            "borderWidth": 1,
+            "borderColor": "#b7b9be"
+          },
+          "emphasis": {
+            "selectorLabel": {
+              "show": true,
+              "color": "#86878c"
+            }
+          },
+          "selectorPosition": "auto",
+          "selectorItemGap": 7,
+          "selectorButtonGap": 10,
+          "tooltip": {
+            "show": false
+          },
+          "triggerEvent": false,
+          "scrollDataIndex": 0,
+          "pageButtonItemGap": 5,
+          "pageButtonGap": null,
+          "pageButtonPosition": "end",
+          "pageFormatter": "{current}/{total}",
+          "pageIcons": {
+            "horizontal": [
+              "M0,0L12,-10L12,10z",
+              "M0,0L-12,-10L-12,10z"
+            ],
+            "vertical": [
+              "M0,0L20,0L10,-20z",
+              "M0,0L20,0L10,20z"
+            ]
+          },
+          "pageIconColor": "#6578ba",
+          "pageIconInactiveColor": "#e0e4f2",
+          "pageIconSize": 15,
+          "pageTextStyle": {
+            "color": "#6d6e73"
+          },
+          "animationDurationUpdate": 800
+        }
+      ],
+      "markArea": [],
+      "markLine": [],
+      "markPoint": [],
+      "brush": [],
+      "dataZoom": []
+    },
+    "pairValues": [
+      [
+        [
+          105,
+          1.5
+        ],
+        [
+          115,
+          1.2
+        ],
+        [
+          120,
+          1.1
+        ],
+        [
+          112,
+          1.4
+        ],
+        [
+          108,
+          1.6
+        ],
+        [
+          118,
+          1.3
+        ]
+      ]
+    ],
+    "state": {
+      "revision": 1,
+      "request": {
+        "token": "ensemble-vi-proxy-48674780e71ee",
+        "sequence": 1
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792890405568",
+      "metadata_status": "current",
+      "metadata": {
+        "source": {
+          "id": "illustrative supplied parameter ensemble"
+        },
+        "cohort_filter": "calibrated",
+        "meaning": "Owner-supplied parameter candidates; no fitting or posterior inference in VI",
+        "domains": {
+          "variable": [
+            "rate",
+            "capacity",
+            "lag",
+            "loss"
+          ],
+          "label": [
+            "Rate (/day)",
+            "Capacity (units)",
+            "Lag (days)",
+            "Supplied loss"
+          ],
+          "min": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": [
+            0.5,
+            200,
+            5,
+            35
+          ]
+        },
+        "ensemble": {
+          "variables": [
+            "rate",
+            "capacity",
+            "lag",
+            "loss"
+          ],
+          "id": "draw",
+          "group": "cohort",
+          "identities": [
+            "c01",
+            "c02",
+            "c03",
+            "c04",
+            "c05",
+            "c06"
+          ],
+          "groups": {
+            "cohort": [
+              "calibrated"
+            ]
+          },
+          "input_rows": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "scaling": "native display axes only; no numerical normalization",
+          "meaning": "supplied observations; no inferred posterior or statistical summaries"
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-4867474d01477",
+        "status": "applied",
+        "applied": [
+          "ensemble",
+          "pair"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": null
+    },
+    "pairState": {
+      "revision": 1,
+      "request": {
+        "token": "pair-vi-proxy-48674734a6b2c",
+        "sequence": 1
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792890405567",
+      "metadata_status": "current",
+      "metadata": {
+        "source": {
+          "id": "illustrative supplied parameter ensemble"
+        },
+        "cohort_filter": "calibrated",
+        "meaning": "Owner-supplied parameter candidates; no fitting or posterior inference in VI",
+        "domains": {
+          "variable": [
+            "rate",
+            "capacity",
+            "lag",
+            "loss"
+          ],
+          "label": [
+            "Rate (/day)",
+            "Capacity (units)",
+            "Lag (days)",
+            "Supplied loss"
+          ],
+          "min": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": [
+            0.5,
+            200,
+            5,
+            35
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-4867474d01477",
+        "status": "applied",
+        "applied": [
+          "ensemble",
+          "pair"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": null
+    }
+  }
+}
