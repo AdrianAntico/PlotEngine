@@ -12,7 +12,7 @@ vi_rectangle_regions <- function(data,x_lower,x_upper,y_lower,y_upper,region,
     .vi_data_stop("REGION_STYLE","palette/opacity","supply colors and opacity between zero and one")
   names<-if(is.null(label))as.character(d[[region]]) else as.character(d[[label]])
   areas<-lapply(seq_len(nrow(d)),function(i)list(
-    list(id=paste0("region-",i-1L),name=names[i],xAxis=d[[x_lower]][i],yAxis=d[[y_lower]][i],
+    list(id=paste0("region-",i-1L),name=names[i],viBounds=list(d[[x_lower]][i],d[[x_upper]][i],d[[y_lower]][i],d[[y_upper]][i]),xAxis=d[[x_lower]][i],yAxis=d[[y_lower]][i],
       itemStyle=list(color=palette[(i-1L)%%length(palette)+1L],opacity=opacity,borderWidth=1,borderColor=palette[(i-1L)%%length(palette)+1L])),
     list(xAxis=d[[x_upper]][i],yAxis=d[[y_upper]][i])))
   px<-py<-numeric();draws<-list();point_meta<-NULL;point_ids<-NULL
@@ -33,7 +33,7 @@ vi_rectangle_regions <- function(data,x_lower,x_upper,y_lower,y_upper,region,
     grid=list(left=80,right=35,top=85,bottom=65,containLabel=FALSE),
     xAxis=list(type="value",name=x_label,nameLocation="middle",nameGap=35,min=xb[1],max=xb[2]),
     yAxis=list(type="value",name=y_label,min=yb[1],max=yb[2]),
-    tooltip=list(trigger="item",formatter=htmlwidgets::JS("function(p){if(p.componentType==='markArea'){var v=p.data;return p.name+'<br/>Supplied region; inspect retained metadata for meaning';}return p.name+': ('+p.value[0]+', '+p.value[1]+')';}")),
+    tooltip=list(trigger="item",formatter=htmlwidgets::JS("function(p){function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}if(p.componentType==='markArea'){var v=p.data.viBounds;return e(p.name)+'<br/>x: ['+v[0]+', '+v[1]+']<br/>y: ['+v[2]+', '+v[3]+']';}return e(p.name)+': ('+p.value[0]+', '+p.value[1]+')';}")),
     series=list(list(id="supplied-region-draws",name="Supplied draws",type="scatter",symbolSize=8,data=draws,
       itemStyle=list(color="#172554",opacity=.8),markArea=list(silent=FALSE,label=list(show=TRUE,position="insideTop"),data=areas))))
   .vi_scientific_finish(option,native,controls,m)
