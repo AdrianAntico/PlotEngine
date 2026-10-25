@@ -27,6 +27,7 @@
 #' @return A vi_chart accepted by vi_render(), vi_tabs(), vi_sections() and
 #'   vi_proxy(). Only the selected frame and a small presentation recipe are retained.
 #' @export
+#' @param node_width,node_height Optional display size defaults; supplied size columns take precedence.
 vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,height=NULL,
  title=NULL,node_fill=NULL,edge_color=NULL,label_color=NULL,background=NULL,
  x_range=NULL,y_range=NULL,transition=TRUE,annotations=NULL,native=list(),controls=NULL,

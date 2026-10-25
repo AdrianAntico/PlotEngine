@@ -27,10 +27,13 @@ vi_process_scene(
   route = "orthogonal",
   arrow = TRUE,
   edge_label = NULL,
-  selection = c("multiple", "single", "none")
+  selection = c("multiple", "single", "none"),
+  node_width = NULL,
+  node_height = NULL
 )
 }
 \arguments{
+\item{node_width, node_height}{Optional display size defaults. Supplied width and height columns take precedence.}
 \item{selection}{Multiple, single or disabled identity selection; groups include descendants.}
 \item{data}{A vi_relationship_frames, selected vi_relationship_frame, or
 vi_supplied_frames containing supplied nodes.}

@@ -40,10 +40,17 @@ vi_update(
   size_range = NULL,
   color_scale = NULL,
   native = NULL,
-  description = NULL
+  description = NULL,
+  padding = NULL,
+  font_family = NULL,
+  on_click = NULL,
+  on_hover = NULL
 )
 }
 \arguments{
+\item{padding}{Display margins in pixels: one value or top, right, bottom, left.}
+\item{font_family}{Display font family.}
+\item{on_click, on_hover}{JavaScript event handlers; explicit NULL removes the named handler.}
 \item{description}{Caller-authored accessible chart description. NULL restores native generation. This is scoped label customization, not full accessibility qualification.}
 \item{proxy}{A vi_proxy.}
 

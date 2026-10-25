@@ -166,6 +166,9 @@ vi_live <- function(widget,metadata=NULL) {
 #' @param native Advanced native option override, including JavaScript callbacks.
 #' @return Proxy invisibly after enqueue. vi_state() reports actual browser success/failure.
 #' @export
+#' @param padding Display margins in pixels: one value or top, right, bottom, left.
+#' @param font_family Display font family.
+#' @param on_click,on_hover JavaScript event handlers; explicit NULL removes the named handler.
 vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,preserve=TRUE,
  transport="auto",title=NULL,theme=NULL,palette=NULL,labels=NULL,legend=NULL,zoom=NULL,
  x_label=NULL,y_label=NULL,secondary_label=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,

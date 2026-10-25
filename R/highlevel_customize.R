@@ -23,6 +23,9 @@
 #' @param native Optional advanced native root override, merged with existing native intent.
 #' @return A new retained chart. This alone does not update a live browser.
 #' @export
+#' @param padding Display margins in pixels: one value or top, right, bottom, left.
+#' @param font_family Display font family.
+#' @param on_click,on_hover JavaScript event handlers; explicit NULL removes the named handler.
 vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y_label=NULL,
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
