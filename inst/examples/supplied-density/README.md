@@ -19,4 +19,4 @@ Rscript supplied-density-app.R 29109
 
 The scenario selector chooses a supplied table partition. Its output charts retain typed facet identities, exact source-row witnesses and supplied metadata, and use the existing `vi_update_many()` lifecycle. This example adds a complete comparison workflow; it is not a new density estimator or rendering primitive.
 
-Browser execution receipt will be added after integration with the owner facet source. This draft has not yet earned rendered execution credit.
+Executed source `e0aeeae26640dac527bf41ce02f677b250aacfee`: 20 installed expectations, 14 live Shiny/browser checks and 6 portable readback checks passed. `browser-results.json` records exact values and source attribution. `alternative.png` is the settled live scenario view; `six-panels.png` is the portable comparison. The first screenshot caught native entrance animation; settled rendering was checked before publication. Live source-row indexes refer to the selected scenario input, while the six-panel export retains full fixture row indexes. No broad performance or human usability claim is made.
