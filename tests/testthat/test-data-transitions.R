@@ -29,3 +29,20 @@ test_that("relationship correspondence exposes supplied rewiring and absent edge
   expect_true(all(is.na(vi_relationship_transition(f,3,2)$relationships$to_row)))
   expect_equal(f,before)
 })
+
+test_that("process correspondence preserves supplied membership changes", {
+  n <- vi_prepare_frames(data.frame(t=c(1,1,2,2),id=c("a","b","a","c"),
+    team=c("inner",NA,"outer","inner")),"t","id")
+  l <- vi_prepare_frames(data.frame(t=c(1,2),id="edge",s="a",d=c("b","c")),"t","id")
+  x <- vi_process_structure(vi_prepare_relationship_frames(n,l,"s","d"),group="team",
+    groups=data.frame(id=c("outer","inner"),parent=c(NA,"outer")))
+  before <- data.table::copy(x)
+  z <- vi_relationship_transition(x,1,2)
+  expect_identical(z$nodes$entities$from_group_index,c(1L,NA_integer_,NA_integer_))
+  expect_identical(z$nodes$entities$to_group_index,c(0L,NA_integer_,1L))
+  expect_identical(z$nodes$entities$from_row,c(1L,2L,NA_integer_))
+  expect_identical(z$nodes$entities$to_row,c(3L,NA_integer_,4L))
+  z$nodes$entities[,from_group_index:=999L]
+  expect_equal(x,before)
+  expect_identical(x$process$parent_index,c(NA_integer_,0L))
+})

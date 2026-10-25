@@ -25,6 +25,10 @@ vi_relationship_transition <- function(x,from,to) {
   if(!inherits(x,"vi_relationship_frames")||!identical(x$schema_version,"0.1.0"))
     .vi_data_stop("INVALID_RELATIONSHIP_FRAMES","x","requires vi_relationship_frames 0.1.0")
   n <- vi_frame_transition(x$nodes,from,to)
+  membership <- x$process$node_group_index
+  if(!is.null(membership)) for(side in c("from","to"))
+    data.table::set(n$entities,j=paste0(side,"_group_index"),
+      value=membership[n$entities[[paste0(side,"_row")]]])
   rows <- function(i) {j <- x$link_frame[i];if(is.na(j))integer() else x$links$rows[[j]]}
   e <- .vi_transition_rows(x$links,rows(n$from),rows(n$to))
   # Endpoints use the node identity space, not frame-local drawing positions.
