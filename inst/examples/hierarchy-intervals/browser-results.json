@@ -1,0 +1,37 @@
+{
+  "tested_source": "022b273987541048a8bcfa205cfa053e7bf18368",
+  "installed_expectations": 19,
+  "live_checks": {
+    "physical_point_tooltip": true,
+    "root_point": true,
+    "branch_points": true,
+    "duplicate_label_distinct_ids": true,
+    "absent_interval_no_segment": true,
+    "physical_missing_tooltip": true,
+    "same_instances": true,
+    "updated_root": true,
+    "exact_branch_intervals": true,
+    "source_ids": true,
+    "separate_source": true,
+    "physical_exact_tooltip": true,
+    "authored_point_only_description": true
+  },
+  "portable_checks": {
+    "two_rendered_views": true,
+    "point_root": true,
+    "exact_companion": true,
+    "missing_interval": true,
+    "explicit_area_meaning": true
+  },
+  "runtime": "R 4.5.2 / VisualizationIntelligence 0.3.0 / ECharts 6.1.0 / actual Edge; isolated install",
+  "limits": [
+    "Distinct upstream point-hierarchy and interval tables only; no removal of uncertainty from a prepared envelope.",
+    "Area is supplied point value only. Existing hierarchy representation safeguards unchanged. No additivity calculation or estimation in this workflow.",
+    "Exact supplied scenario/branch selectors, not click-linked tree/interval selection.",
+    "Authored description is scoped text alternative, not full accessibility qualification."
+  ],
+  "original_outcomes": [
+    "Initial test used vi_plot_option on a native vi_chart and errored; corrected only the test accessor to $option, preserving expected values.",
+    "Earlier screenshots retained a redundant native breadcrumb and virtual-root label; final example hides these without changing analytical values."
+  ]
+}
