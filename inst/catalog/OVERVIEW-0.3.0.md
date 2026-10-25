@@ -35,7 +35,7 @@ transformations. The reviewed combined draft b1c7fa5 passes140 installed tests,
 1157 assertions and16 frozen consumer controls. Ordinary high-level shapes attach
 validated payloads through the renderer after presentation resolution.
 
-Open: the owned resolver still falsely refuses complete native dataset options
+Historical draft finding (superseded by subsequent native dataset integration): the owned resolver falsely refused complete native dataset options
 with dimensions/list-of-row source at eddffbc. Raw rendering success does not
 close that interoperability gap. Dots' independent acceptance remains PARTIAL.
 Final immutable source, affected browser/scientific/readback review and canonical
@@ -43,3 +43,5 @@ release receipts are still required. Workstation/AutoPlots migration is excluded
 
 See inst/HIGHLEVEL_API_0_3_0.md and inst/examples/highlevel-api-0.3.0.R for public
 examples, override/NULL behavior, native extension limits, and discovery.
+
+Current accelerated development: see inst/ACCELERATED_DEVELOPMENT.md for named aesthetics, supplied scientific and parameter-ensemble views, shared frame playback, composition/refusal recovery and measured construction improvements. Historical observations above retain their original source scope.
