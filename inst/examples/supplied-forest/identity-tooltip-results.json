@@ -1,0 +1,30 @@
+{
+  "tested_source": "2425d81e166247354538d6f739ab00d640eab554",
+  "installed_expectations": 34,
+  "change": "Supplied point and interval IDs exposed in tooltip; negative zero retained in numeric display. Native row IDs and geometry unchanged.",
+  "browser_checks": {
+    "same_display_labels": true,
+    "distinct_supplied_point_ids": true,
+    "first_physical_tooltip": true,
+    "second_physical_tooltip": true,
+    "missing_interval_still_explicit": true,
+    "same_chart_instance": true,
+    "current_point_identity": true,
+    "interval_identity": true,
+    "native_row_ids_unchanged": true,
+    "segment_identity": true
+  },
+  "numeric_checks": {
+    "exact_adjacent_ids": true,
+    "negative_zero_retained": true,
+    "physical_negative_zero": true,
+    "physical_adjacent_identity": true,
+    "literal_string_identity": true,
+    "no_injected_script": true
+  },
+  "limits": [
+    "Inspection only; no automatic entity linking or persistent reordered selection claim.",
+    "Supplied numerical IDs retain their existing binary64 representation; no support claim for unrepresented arbitrary-precision identifiers.",
+    "Existing absent/one-sided interval and transport contracts unchanged."
+  ]
+}
