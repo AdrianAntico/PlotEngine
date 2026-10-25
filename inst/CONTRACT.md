@@ -1,3 +1,7 @@
+## Spatial visual-motion boundary
+
+Ordinary 3D constructors set `viVisualMotion=FALSE`, so current native coordinate readback remains the supplied frame immediately after an update. `native=list(viVisualMotion="matched-vertices")` explicitly enables the renderer's visual-only glide; the mathematical-evolution example opts in. In that mode native ECharts model/callback/readback coordinates may be intermediate paint for about1500ms while supplied-frame metadata identifies the target. The private supplied-frame target is not a qualified public readback contract. Do not treat interpolated paint as additional analytical observations. Default motion remains off pending that public transition/data boundary; no payload/update contract version changes.
+
 ## Current extension-asset integration (2026-10-25)
 
 Grok source `fec0c34f710fcf95400e0c751a02540c5203f1bb` adds the locally bundled **echarts-gl 2.1.0** extension while preserving the **ECharts 6.1.0** pin and payload **0.1.1** contract. This current development policy supersedes the historical no-GL/later-extension exclusions in the earlier sections below; those statements remain historical evidence, not current asset behavior. The extension ships with every widget, including ordinary 2D exports, enabling supported native 2D/3D live changes without asynchronous dependency installation or chart reinitialization. No D3, echarts4r binding, ecStat or remote CDN dependency is introduced.

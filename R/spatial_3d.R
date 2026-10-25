@@ -71,9 +71,9 @@
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
-  # The renderer glides matched vertices between supplied frames. The committed
-  # option stays the supplied coordinates; the in-between paint is visual.
-  option$viVisualMotion <- "matched-vertices"
+  # Explicit native opt-in enables matched-vertex paint. Ordinary updates keep
+  # supplied coordinates in native readback until the public motion boundary is qualified.
+  option$viVisualMotion <- FALSE
   option
 }
 .vi_spatial_visual <- function(values,dimension,series_index) {

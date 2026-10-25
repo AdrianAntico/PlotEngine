@@ -1,6 +1,8 @@
 # One supplied scenario/time state drives six views.
 # The tables are built here. The charts draw those rows.
-# A matched 3D vertex may glide on screen. That paint is visual.
+# This example explicitly opts into visual-only matched-vertex motion.
+# During a glide, native model/callback coordinates may be transient paint,
+# so that mode is not qualified for supplied-value readback. Ordinary charts snap.
 # The frame option remains the supplied coordinates.
 library(VisualizationIntelligence)
 library(data.table)
@@ -47,7 +49,7 @@ surface_widget <- play(function(frame) {
     frame, "x", "y", "z",
     title = "Supplied density", x_label = "x", y_label = "y", z_label = "Density",
     xlim = c(-2, 2), ylim = c(-2, 2), zlim = c(0, 1.35),
-    native = list(
+    native = list(viVisualMotion = "matched-vertices",
       visualMap = list(min = 0, max = 1.35),
       grid3D = list(viewControl = list(distance = 168))
     )
@@ -79,7 +81,7 @@ field_widget <- play(function(frame) {
     frame, "x", "y", "z", "xe", "ye", "ze", id = "id",
     title = "Supplied field", x_label = "x", y_label = "y", z_label = "z",
     xlim = c(-2.4, 2.4), ylim = c(-2.4, 2.4), zlim = c(-2.4, 2.4),
-    native = list(grid3D = list(viewControl = list(distance = 168)))
+    native = list(viVisualMotion = "matched-vertices", grid3D = list(viewControl = list(distance = 168)))
   )
 }, field_frames, "motion-field")
 
@@ -110,7 +112,7 @@ path_widget <- play(function(frame) {
     frame, "x", "y", "z", "path",
     title = "Supplied trajectories", x_label = "x", y_label = "y", z_label = "z",
     xlim = c(-1.6, 1.6), ylim = c(-1.6, 1.6), zlim = c(-0.3, 1.15),
-    native = list(grid3D = list(viewControl = list(distance = 168)))
+    native = list(viVisualMotion = "matched-vertices", grid3D = list(viewControl = list(distance = 168)))
   )
 }, path_frames, "motion-path")
 

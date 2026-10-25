@@ -7,7 +7,7 @@ test_that("points keep supplied coordinates, identities and a visual size scale"
  expect_identical(c$option$series[[1]]$data[[1]]$value,list(d$x[1],0,3,1))
  expect_identical(c$option$series[[1]]$data[[1]]$name,"a")
  expect_identical(c$option$series[[1]]$data[[1]]$id,"a")
- expect_identical(c$option$viVisualMotion,"matched-vertices")
+ expect_false(c$option$viVisualMotion)
  expect_equal(c$option$series[[1]]$data[[1]]$symbolSize,4)
  expect_equal(c$option$series[[1]]$data[[2]]$symbolSize,10)
  expect_identical(c$option$visualMap$dimension,3L)
@@ -55,6 +55,8 @@ test_that("a surface is the supplied rectangular grid in row-major y, x order", 
  expect_identical(native$option$grid3D$viewControl$alpha,24)
  held <- vi_surface_3d(d,"x","y","z",native=list(viVisualMotion=FALSE))
  expect_false(held$option$viVisualMotion)
+ animated<-vi_surface_3d(d,"x","y","z",native=list(viVisualMotion="matched-vertices"))
+ expect_identical(animated$option$viVisualMotion,"matched-vertices")
  d$z[1] <- Inf
  expect_error(vi_render(vi_surface_3d(d[1:4],"x","y","z")),"Inf")
 })

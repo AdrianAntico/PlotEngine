@@ -765,6 +765,8 @@ On this machine, building a 20,000-point chart averaged 3 ms over 10 calls, and 
 
 ## Supplied mathematical motion
 
+This example explicitly opts into `native=list(viVisualMotion="matched-vertices")`. Ordinary 3D updates snap to supplied coordinates. During an opted-in glide, native model/callback coordinates can describe transient visual paint; full supplied-value readback/callback qualification for that mode remains open.
+
 <img src="man/figures/vi-motion-board.png" width="720" alt="Baseline time 1: a centered density, a horizontal field, two trajectories, and the matching process, transitions, and outcomes">
 
 <img src="man/figures/vi-motion-board-mid.png" width="720" alt="During the glide toward baseline time 2: the density, field, and trajectories are between the supplied frames while the matrix and line already show time 2">
