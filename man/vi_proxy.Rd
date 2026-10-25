@@ -4,9 +4,11 @@
 \alias{vi_proxy}
 \title{Target an existing live chart in a Shiny consumer}
 \usage{
-vi_proxy(output_id, session = NULL, chart = NULL, frames = NULL)
+vi_proxy(output_id, session = NULL, chart = NULL, frames = NULL,
+ time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
 }
 \arguments{
+\item{time, keys, scenario, frame_registry, metadata}{For raw-table frames, supplied time/identity/scenario column names, optional registry and metadata passed to vi_prepare_frames. Omit for existing containers.}
 \item{frames}{Optional supplied frames matching an evolution widget, for lazy current-frame R-template synchronization.}
 \item{output_id}{Output id, local to the supplied Shiny session/module.}
 
