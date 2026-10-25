@@ -67,8 +67,13 @@ vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
 }
 vi_contour_geometry <- function(data,x,y,path,level,title=NULL,x_label=x,y_label=y,
                                 colors=c("#1d4e89","#e07a2f","#0e8f7a","#6b46c1"),
-                                width=2,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list()) {
+                                width=2,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list(),
+                                points=NULL,point_x=x,point_y=y,point_id=NULL,kind=NULL,
+                                point_size=5,point_color="#475569") {
   z <- .vi_scientific_input(data,c(x,y),metadata);d <- z$data
+  auto_x<-is.null(xlim);auto_y<-is.null(ylim)
+  if(!is.null(kind)&&(!is.character(kind)||length(kind)!=1L||is.na(kind)))
+    .vi_data_stop("GEOMETRY_MEANING","kind","supply one description or NULL")
   .vi_columns(d,path);.vi_columns(d,level)
   if(length(level)!=1L||level%in%path)
     .vi_data_stop("GEOMETRY_MAPPING","path/level","select path keys and one separate supplied level column")
@@ -93,11 +98,31 @@ vi_contour_geometry <- function(data,x,y,path,level,title=NULL,x_label=x,y_label
       list(id=paste0("path-",i),name=paste(as.character(unlist(g[i,path,with=FALSE])),collapse=" / "),
         value=as.character(g[[level]][i]),coords=lapply(r,function(k)list(dt[[x]][k],dt[[y]][k])))
     })
-    list(id=paste0("level-",j),name=as.character(levels[[level]][j]),type="lines",
+    list(id=paste0("level-",j),name=if(is.null(kind))as.character(levels[[level]][j]) else paste(kind,"/ supplied level",levels[[level]][j]),type="lines",
       coordinateSystem="cartesian2d",polyline=TRUE,large=FALSE,
       lineStyle=list(color=colors[(j-1L)%%length(colors)+1L],width=width,opacity=1),data=items)
   })
   m <- z$metadata;m$geometry <- list(type="supplied_contour_vertices",mapping=list(x=x,y=y,path=path,level=level),
     paths=list(keys=data.table::copy(g[,c(level,path),with=FALSE]),input_rows=rowsets),interpolation="visual connections only; vertices and closure are supplied")
+  if(!is.null(kind))m$geometry$kind<-kind
+  if(!is.null(points)) {
+    p<-.vi_scientific_input(points,c(point_x,point_y),list());pd<-p$data
+    if(any(is.infinite(pd[[point_x]]))||any(is.infinite(pd[[point_y]])))
+      .vi_data_stop("GEOMETRY_TYPE","points","supply finite point coordinates")
+    if(!is.null(point_id)){.vi_columns(pd,point_id);if(length(point_id)!=1L).vi_data_stop("GEOMETRY_ID","point_id","select one identity column")}
+    if(!is.numeric(point_size)||length(point_size)!=1L||!is.finite(point_size)||point_size<=0)
+      .vi_data_stop("GEOMETRY_STYLE","point_size","supply one positive pixel size")
+    values<-cbind(pd[[point_x]],pd[[point_y]]);dimnames(values)<-NULL
+    items<-if(is.null(point_id))values else lapply(seq_len(nrow(pd)),function(i)
+      list(name=as.character(pd[[point_id]][i]),value=as.list(values[i,])))
+    series[[length(series)+1L]]<-list(id="supplied-contour-points",name="Supplied draws",type="scatter",
+      dimensions=list(point_x,point_y),encode=list(x=0L,y=1L,tooltip=list(0L,1L)),
+      symbolSize=point_size,itemStyle=list(color=point_color,opacity=.75),emphasis=list(focus="none"),data=items)
+    m$geometry$points<-list(mapping=list(x=point_x,y=point_y,id=point_id),input_rows=seq_len(nrow(pd)),
+      identities=if(is.null(point_id))NULL else data.table::copy(pd[[point_id]]),metadata=p$metadata,
+      relationship="Supplied overlay only; no inferred containment, pairing, probability mass or coverage.")
+    if(auto_x&&nrow(pd))xlim<-range(c(d[[x]],pd[[point_x]]))
+    if(auto_y&&nrow(pd))ylim<-range(c(d[[y]],pd[[point_y]]))
+  }
   .vi_scientific_finish(.vi_scientific_option(series,title,x_label,y_label,xlim,ylim),native,controls,m)
 }

@@ -11,7 +11,9 @@ vi_contour_geometry(data, x, y, path, level, title = NULL,
   x_label = x, y_label = y,
   colors = c("#1d4e89", "#e07a2f", "#0e8f7a", "#6b46c1"),
   width = 2, xlim = NULL, ylim = NULL, native = list(),
-  controls = NULL, metadata = list())
+  controls = NULL, metadata = list(), points = NULL, point_x = x,
+  point_y = y, point_id = NULL, kind = NULL, point_size = 5,
+  point_color = "#475569")
 }
 \arguments{
 \item{data}{A supplied data.frame/data.table or prepared envelope.}
@@ -22,8 +24,12 @@ vi_contour_geometry(data, x, y, path, level, title = NULL,
 \item{title, x_label, y_label}{Display text.}
 \item{color, colors, width, arrow_size}{Native display styling.}
 \item{xlim, ylim}{Optional display bounds. NULL uses supplied coordinate extents; no normalization.}
-\item{native}{Named native ECharts option overrides, merged using modifyList with keep.null=TRUE.}
+\item{native}{Named native ECharts option overrides, merged as explicit native option replacements.}
 \item{controls}{Existing vi_controls value.}
+\item{points}{Optional supplied point table or existing prepared object overlaid without pairing or containment inference.}
+\item{point_x,point_y,point_id}{Point coordinate columns and optional supplied identity.}
+\item{kind}{Optional description attached to supplied level labels; no mass or coverage interpretation is inferred.}
+\item{point_size,point_color}{Native point styling.}
 \item{metadata}{Upstream metadata for raw tables. Prepared envelopes retain their metadata.}
 }
 \description{Creates native vi_chart objects for directed scientific fields and supplied multivariate contour paths. Render with vi_render. These adapters do not fit models, compute contours, estimate probabilities, integrate trajectories, or generate analytical states.}
