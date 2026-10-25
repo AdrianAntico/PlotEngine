@@ -11,6 +11,6 @@ The curve is right-continuous: a supplied value applies until the next supplied 
 
 Focused installed checks: 26 passing assertions. Actual Edge/ECharts6.1.0 checks: 14 passed for literal values, interval endpoints, actual step geometry, aligned panels, same-instance updates, metadata and saved reopening. Initial browser inspection exposed different automatic horizontal scales; this adapter now shares the curve's exact time limits and grid bounds with the risk panel. The original diagnostic is retained locally.
 
-Known integration follow-up: the shared uncertainty painter's tooltip correction is owned by Codex. These visual/value checks do not yet establish tooltip endpoint/kind/level fidelity. A focused follow-up will be recorded when that shared correction lands.
+Shared tooltip follow-up executed on d95489617008042f36ad0ea172f54b91d57c3a14: four affected installed expectations and six combined fan/event browser checks pass. Event tooltip now shows lower0.73, upper0.89, estimate0.82, confidence kind and level0.95. Original output omitted lower/kind/level; it is retained locally and not counted as a pass. See tooltip-results.json and tooltip.png.
 
 Limits: one selected supplied function/cohort per view; strictly increasing finite numeric times; no date/calendar conversion, censor-mark inference or uncertainty interpolation. Native overrides remain caller-controlled. Screenshots are actual rendered outputs.
