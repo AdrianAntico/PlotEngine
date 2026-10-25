@@ -1,0 +1,48 @@
+# Adapt already-owned widget packets, never construct another rendering model.
+.vi_controls_from_widget <- function(w) {
+ out<-vi_controls()
+ keys<-c(renderer="renderer",theme="theme",on="on",register_theme="registerTheme",init="init",group="group",connect="connect",update="update",replace_merge="replaceMerge",register_series="registerSeries")
+ for(n in names(keys))if(keys[[n]]%in%names(w))out[n]<-list(w[[keys[[n]]]])
+ out
+}
+.vi_wire_read <- function(wire) {
+ envelope<-jsonlite::fromJSON(wire,simplifyVector=FALSE)
+ restore<-function(x,parts) {
+  if(!length(parts))return(htmlwidgets::JS(x))
+  key<-gsub("\\.",".",parts[[1L]],fixed=TRUE)
+  at<-if(key%in%names(x))key else if(grepl("^[0-9]+$",key))as.integer(key)+1L else key
+  x[at]<-list(restore(x[[at]],parts[-1L]));x
+ }
+ for(path in unlist(envelope$evals,use.names=FALSE))envelope$x<-restore(envelope$x,strsplit(path,"(?<!\\\\)\\.",perl=TRUE)[[1L]])
+ envelope$x
+}
+.vi_widget_transform <- function(widget,fn) {
+ apply<-function(payload) {
+  chart<-vi_chart(payload$option,controls=.vi_controls_from_widget(payload$controls))
+  chart$presentation_native<-attr(payload,"vi_presentation_native")
+  styled<-fn(chart)
+  payload$option<-styled$option;payload$controls<-vi_controls_for_widget(styled$controls)
+  attr(payload,"vi_presentation_native")<-styled$presentation_native
+  payload
+ }
+ initial<-apply(widget$x)
+ for(i in seq_along(widget$jsHooks$render)) {
+  hook<-widget$jsHooks$render[[i]]
+  if(!is.null(hook$data$wire)&&identical(hook$code,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}")) {
+   message<-.vi_wire_read(hook$data$wire);spec<-message$spec
+   intent<-attr(hook,"vi_frame_presentation");next_intent<-vector("list",length(spec$frames))
+   for(j in seq_along(spec$frames))if(!is.null(spec$frames[[j]]$widget)) {
+    payload<-spec$frames[[j]]$widget
+    if(length(intent)>=j)attr(payload,"vi_presentation_native")<-intent[[j]]
+    if(is.null(payload$controls))payload$controls<-spec$controls
+    spec$frames[[j]]$widget<-apply(payload)
+    next_intent[j]<-list(attr(spec$frames[[j]]$widget,"vi_presentation_native"))
+   }
+   # Each frame owns its styled controls; do not leave an old shared fallback.
+   spec$controls<-NULL;message$spec<-spec
+   hook$data$wire<-.vi_live_wire(message);attr(hook,"vi_frame_presentation")<-next_intent;widget$jsHooks$render[[i]]<-hook
+  }
+ }
+ widget$x<-initial
+ widget
+}

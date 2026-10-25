@@ -37,6 +37,14 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
  color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL) {
   provided<-names(match.call())
+  if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections"))) {
+    fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
+    values<-mget(fields,envir=environment(),inherits=FALSE)
+    fn<-function(x)do.call(vi_customize,c(list(chart=x),values))
+    if(inherits(chart,"visualizationintelligence"))return(.vi_widget_transform(chart,fn))
+    if(inherits(chart,"vi_tabs")){chart$widgets<-lapply(chart$widgets,function(w)do.call(vi_customize,c(list(chart=w),values)));return(chart)}
+    return(.vi_display_map(chart,function(w)do.call(vi_customize,c(list(chart=w),values))))
+  }
   if(inherits(chart,"vi_visualization")&&identical(chart$specification[["orientation"]],"horizontal")) {
     supplied<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     args<-mget(supplied,envir=environment(),inherits=FALSE)

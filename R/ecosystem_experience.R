@@ -525,7 +525,7 @@ print.vi_experience_tables <- function(x, ...) {
         inquiry = name,
         id = as.character(node$node_id)[1],
         status = status,
-        label = paste0(.vi_inquiry_short(node$node_id), " · ",
+        label = paste0(.vi_inquiry_short(node$node_id), " \u00c2\u00b7 ",
                        if (status %in% names(.vi_inquiry_status_mark)) .vi_inquiry_status_mark[[status]] else status),
         fill = if (status %in% names(.vi_inquiry_status_fill)) unname(.vi_inquiry_status_fill[[status]]) else "#4a3d8f",
         group = as.character(node$node_type)[1]

@@ -281,42 +281,24 @@
 }
 
 .vi_scene_assign_layers <- function(ids, edges) {
+  # Display placement only: first traversal fixes a layer, so feedback cannot
+  # repeatedly advance already placed nodes. Sort traversal, retain input IDs.
   layer <- stats::setNames(rep(NA_integer_, length(ids)), ids)
-  incoming <- stats::setNames(rep(0L, length(ids)), ids)
-  for (edge in edges) {
-    incoming[[edge$target]] <- incoming[[edge$target]] + 1L
-  }
-  if (!length(edges)) {
-    layer[] <- 0L
-    return(layer)
-  }
-  for (id in ids) {
-    if (incoming[[id]] == 0L) {
-      layer[[id]] <- 0L
-    }
-  }
-  guard <- 0L
-  changed <- TRUE
-  while (isTRUE(changed) && guard <= length(ids)) {
-    changed <- FALSE
-    guard <- guard + 1L
-    for (edge in edges) {
-      if (is.na(layer[[edge$source]])) {
-        next
+  if (!length(edges)) { layer[] <- 0L; return(layer) }
+  from <- vapply(edges, `[[`, "", "source")
+  to <- vapply(edges, `[[`, "", "target")
+  adjacency <- lapply(split(to, from), function(x) sort(unique(x), method="radix"))
+  roots <- c(sort(setdiff(ids, to), method="radix"), sort(ids, method="radix"))
+  queue <- character(length(ids))
+  for (root in roots) {
+    if (!is.na(layer[[root]])) next
+    layer[[root]] <- 0L; head <- 1L; tail <- 1L; queue[[tail]] <- root
+    while (head <= tail) {
+      id <- queue[[head]]; head <- head + 1L
+      for (child in adjacency[[id]]) if (is.na(layer[[child]])) {
+        layer[[child]] <- layer[[id]] + 1L
+        tail <- tail + 1L; queue[[tail]] <- child
       }
-      proposal <- layer[[edge$source]] + 1L
-      if (is.na(layer[[edge$target]]) || layer[[edge$target]] < proposal) {
-        layer[[edge$target]] <- proposal
-        changed <- TRUE
-      }
-    }
-  }
-  missing <- ids[is.na(layer[ids])]
-  if (length(missing)) {
-    base <- if (all(is.na(layer))) 0L else max(layer, na.rm = TRUE) + 1L
-    missing <- sort(missing)
-    for (i in seq_along(missing)) {
-      layer[[missing[[i]]]] <- base + i - 1L
     }
   }
   layer
