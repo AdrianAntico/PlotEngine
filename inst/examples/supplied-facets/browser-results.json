@@ -1,0 +1,39 @@
+{
+  "scope": "Codex installed builder observation; no independent acceptance transfer",
+  "installed_expectations": {
+    "facets": 44,
+    "facet_partition": 23
+  },
+  "browser": [
+    {
+      "name": "runnable-facet-builder-titles-and-three-native-panels",
+      "pass": true
+    },
+    {
+      "name": "shared-category-and-signed-value-scales",
+      "pass": true
+    },
+    {
+      "name": "grouped-category-coordinates-remap-to-the-correct-shared-labels",
+      "pass": true
+    },
+    {
+      "name": "series-colors-stay-consistent-when-group-order-changes",
+      "pass": true
+    },
+    {
+      "name": "physical-facet-selection-links-supplied-entities-and-latent-peers",
+      "pass": true
+    },
+    {
+      "name": "facet-snapshots-keep-binary64-and-original-source-row-witnesses",
+      "pass": true
+    },
+    {
+      "name": "responsive-facet-board-resizes-without-reinitializing-or-losing-selection",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "errors": []
+}
