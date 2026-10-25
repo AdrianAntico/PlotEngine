@@ -1,0 +1,13 @@
+scenario,branch,id,label,estimate,lower,upper
+Reference,Operations,operations,Operations,60,48,76
+Reference,Operations,ops:delivery,Delivery,35,24,49
+Reference,Operations,ops:support,Support,25,,
+Reference,Research,research,Research,40,31,55
+Reference,Research,research:delivery,Delivery,30,22,43
+Reference,Research,research:exploration,Exploration,10,5,19
+Alternative,Operations,operations,Operations,70,54,91
+Alternative,Operations,ops:delivery,Delivery,45,30,64
+Alternative,Operations,ops:support,Support,25,,
+Alternative,Research,research,Research,50,36,71
+Alternative,Research,research:delivery,Delivery,30,19,48
+Alternative,Research,research:exploration,Exploration,20,10,36
