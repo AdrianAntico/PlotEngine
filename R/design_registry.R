@@ -74,7 +74,7 @@ vi_design <- function(mode=c("light","dark"),colors=NULL,
 .vi_design_palette <- function(design) {
  colors<-design$colors
  if(is.null(colors)||identical(design$harmony,"preferred"))return(colors)
- hsv<-grDevices::rgb2hsv(grDevices::col2rgb(colors[[1L]])/255);h<-hsv[1L];s<-hsv[2L];v<-hsv[3L]
+ hsv<-grDevices::rgb2hsv(grDevices::col2rgb(colors[[1L]]),maxColorValue=255);h<-hsv[1L];s<-hsv[2L];v<-hsv[3L]
  offsets<-switch(design$harmony,monochromatic=rep(0,5),analogous=c(-1,-.5,0,.5,1)/6,
  complementary=c(0,.5,0,.5,0),contrasting=c(0,.4,.8,.2,.6))
  sat<-if(design$harmony=="monochromatic")seq(.25,max(.45,s),length.out=5) else rep(max(.4,s),5)
@@ -103,8 +103,12 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  }
  option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  if(!is.list(option))stop("Use a retained or native VI chart",call.=FALSE)
- dark<-design$mode=="dark";fg<-if(dark)"#f1f5f9" else "#14253d"
- patch<-list(backgroundColor=if(dark)"#0f172a" else "#ffffff",
+ config<-if(inherits(chart,"vi_visualization"))chart$specification$configuration else NULL
+ if(!is.null(config$palette))design$colors<-config$palette
+ if(!is.null(config$palette))design$harmony<-"preferred"
+ if(!is.null(config$font_size))design$font_size<-config$font_size
+ dark<-design$mode=="dark";fg<-if(!is.null(config$foreground))config$foreground else if(dark)"#f1f5f9" else "#14253d"
+ patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
   textStyle=list(color=fg),title=list(textStyle=list(color=fg),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a")),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
  if(!is.null(design$font_family))patch$textStyle$fontFamily<-design$font_family

@@ -112,3 +112,13 @@ test_that("registered theme definitions survive composition traversal",{
  expect_identical(b$panels[[1]]$widget$x$controls$registerTheme$name,"shared@1.0")
  expect_identical(b$panels[[1]]$widget$x$option$backgroundColor,"#112233")
 })
+
+test_that("named explicit presentation wins semantic defaults",{
+ d<-data.table::data.table(x=1:2,y=2:3)
+ a<-Bars(d,"x","y",palette=c("#ff0000","#00ff00"),font_size=20,background="pink",foreground="navy")
+ o<-vi_plot_option(vi_design_apply(a,vi_design(mode="dark",colors="#0077bb",font_size=12)))
+ expect_identical(o$backgroundColor,"pink")
+ expect_equal(o$textStyle$fontSize,20)
+ expect_identical(o$textStyle$color,"navy")
+ expect_identical(o$series[[1]]$itemStyle$color,"#ff0000")
+})

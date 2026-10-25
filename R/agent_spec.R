@@ -184,8 +184,8 @@ vi_spec_modify <- function(spec,...) {
  for(n in names(patch))spec[n]<-list(patch[[n]])
  vi_spec_validate(spec);spec
 }
-vi_spec_update <- function(proxy,spec,data=list(),...) {
- chart<-vi_spec_render(spec,data,render=FALSE)
+vi_spec_update <- function(proxy,spec,data=list(),designs=NULL,...) {
+ chart<-vi_spec_render(spec,data,designs,render=FALSE)
  if(!inherits(chart,c("vi_visualization","vi_chart")))stop("SPEC_UPDATE: update one chart per proxy; use vi_update_many for displays",call.=FALSE)
  # Semantic designs are option updates, not engine initialization changes.
  # Explicit native interaction/theme initialization retains the existing refusal.
