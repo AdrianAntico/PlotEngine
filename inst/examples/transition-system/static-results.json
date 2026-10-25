@@ -1,0 +1,10 @@
+{
+  "four_views": true,
+  "current_metadata": true,
+  "views": [
+    "matrix",
+    "network",
+    "holding",
+    "population"
+  ]
+}

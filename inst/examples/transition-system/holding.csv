@@ -1,0 +1,17 @@
+scenario,state,duration,value
+baseline,active,0,0
+baseline,active,0.5,0.4
+baseline,active,2,0.22
+baseline,active,5,0.03
+baseline,paused,0,0
+baseline,paused,0.5,0.1
+baseline,paused,2,0.3
+baseline,paused,5,0.12
+intervention,active,0,0
+intervention,active,0.5,0.6
+intervention,active,2,0.15
+intervention,active,5,0.01
+intervention,paused,0,0
+intervention,paused,0.5,0.3
+intervention,paused,2,0.28
+intervention,paused,5,0.04

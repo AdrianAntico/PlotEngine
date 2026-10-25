@@ -175,3 +175,5 @@ export(vi_relationship_transition)
 
 export(vi_vector_field)
 export(vi_contour_geometry)
+
+export(vi_transition_views)
