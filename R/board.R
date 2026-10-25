@@ -49,6 +49,7 @@
     stop("A panel holds one chart. A data frame is not placed on the board.", call. = FALSE)
   }
   if (inherits(chart, "vi_panel") || inherits(chart, "vi_board") ||
+      inherits(chart,"vi_tabs") || inherits(chart,"vi_sections") ||
       inherits(chart, "vi_chart_layout") || inherits(chart, "vi_payload") ||
       inherits(chart, "vi_controls")) {
     stop("A panel holds one chart.", call. = FALSE)

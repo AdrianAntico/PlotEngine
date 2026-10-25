@@ -10,7 +10,7 @@ vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL,
 \arguments{
 \item{label}{Accessible tab-strip name. Arrow keys, Home and End activate tabs without reinitializing charts.}
 \item{link_mode}{all shares native positional actions and supplied-identity selection. selection shares only identities, suitable for differently ordered or differently coordinated tables.}
-\item{charts}{A nonempty list of visualizationintelligence widgets,
+\item{charts}{A nonempty list of existing vi_board/vi_sections displays, visualizationintelligence widgets,
 \code{vi_chart} values, \code{vi_visualization} values, or named
 ECharts option lists.}
 
@@ -19,7 +19,7 @@ ECharts option lists.}
 
 \item{selected}{1-based tab shown first.}
 
-\item{height}{CSS height of the visible panel.}
+\item{height}{CSS height of the visible panel, or auto. Composed displays default to auto when omitted; direct widgets use 400px under auto. Fixed-height composed panels scroll instead of clipping.}
 
 \item{link}{A group id shared by every chart, or \code{NULL}.}
 }
@@ -31,5 +31,5 @@ One chart is visible. The others stay in the page so a shared
 \code{link} group remains connected. Choosing a tab reads the revealed
 panel and dispatches a window resize, and each chart uses its own client
 size. \code{link} follows \code{vi_board()}: the caller's chart is
-unchanged.
+unchanged. Existing boards and report sections retain their own placement/layout and per-chart lifecycle. Nested tab strips are not supported.
 }
