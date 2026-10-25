@@ -1,0 +1,11 @@
+scenario,time,estimate,lower90,upper90,lower50,upper50
+baseline,0,10,7,14,9,12
+baseline,0.5,12,8,17,10,14
+baseline,2,16,9,24,13,20
+baseline,5,21,10,35,16,28
+baseline,9,25,8,44,18,34
+intervention,0,10,7,14,9,12
+intervention,0.5,11,7,16,9,13
+intervention,2,13,6,21,10,17
+intervention,5,15,4,29,10,21
+intervention,9,16,1,36,9,25

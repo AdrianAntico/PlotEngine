@@ -187,3 +187,5 @@ export(vi_parallel)
 
 export(vi_surface_views)
 export(vi_export)
+
+export(vi_interval_fan)
