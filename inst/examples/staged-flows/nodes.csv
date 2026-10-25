@@ -1,0 +1,9 @@
+id,label,stage
+intake:eligible,Eligible,Intake
+intake:other,Other,Intake
+action:treated,Treated,Action
+action:continue,Continue,Action
+action:exit,Exit,Action
+outcome:response,Response,Outcome
+outcome:continue,Continue,Outcome
+outcome:exit,Exit,Outcome
