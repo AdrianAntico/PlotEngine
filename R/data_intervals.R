@@ -26,8 +26,11 @@ vi_prepare_interval <- function(data, target, lower, upper, kind, level=NULL,
 }
 
 vi_partition_series <- function(data, by) {
-  vi_validate_data(data);.vi_columns(data$data,by)
-  if(length(data$tables))
+  box <- is.list(data)&&is.list(data$metadata)&&is.list(data$metadata$geometry)&&
+    identical(data$metadata$geometry$type,"boxplot")
+  if(box)vi_validate_data_structure(data) else vi_validate_data(data)
+  .vi_columns(data$data,by)
+  if(length(data$tables)&&!(box&&identical(names(data$tables),"outliers")))
     .vi_data_stop("PARTITION_TABLES","tables","secondary-table partitioning needs an explicit relational contract")
   if(!is.null(data$metadata$groups))
     .vi_data_stop("GROUP_MISMATCH","metadata$groups","opaque grouping cannot be silently replaced; use table-qualified group roles")
@@ -53,8 +56,24 @@ vi_partition_series <- function(data, by) {
   # string keys could conflate distinct tuples and are deliberately not used.
   grouped <- d[,list(list(.I)),by=by]
   rows <- grouped[[length(by)+1L]]
+  point_rows <- NULL;point_index <- NULL
+  template <- data;template["data"] <- list(NULL)
+  if(box&&!is.null(data$tables$outliers)) {
+    point_index <- data$metadata$geometry$outliers$category_index
+    if(!is.numeric(point_index)||length(point_index)!=nrow(data$tables$outliers)||
+       anyNA(point_index)||any(!is.finite(point_index))||
+       any(point_index!=floor(point_index)|point_index<0|point_index>=nrow(d)))
+      .vi_data_stop("GEOMETRY_INDEX","category_index","requires one valid zero-based primary row per outlier")
+    # One membership pass over points; no full point-table scan per partition.
+    group_index <- integer(nrow(d))
+    for(i in seq_along(rows))group_index[rows[[i]]] <- i
+    point_rows <- unname(split(seq_along(point_index),
+      factor(group_index[point_index+1L],levels=seq_along(rows))))
+    template$tables <- NULL
+    template$metadata$geometry$outliers$category_index <- NULL
+  }
   out <- lapply(seq_along(rows),function(i) {
-    y <- data;y["data"] <- list(NULL);y <- data.table::copy(y)
+    y <- data.table::copy(template)
     y$data <- d[rows[[i]]]
     # Row subsetting owns atomic columns; nested mutable objects require copying.
     for(n in names(y$data))if(is.list(y$data[[n]]))
@@ -63,7 +82,14 @@ vi_partition_series <- function(data, by) {
     y$metadata$partition <- list(index=i,by=lapply(by,vi_ref),
       key=data.table::copy(as.list(grouped[i,by,with=FALSE])),input_rows=rows[[i]],
       order="first occurrence; original row order within each series")
-    vi_validate_data(y);y
+    if(!is.null(point_rows)) {
+      pr <- point_rows[[i]]
+      y$tables <- list(outliers=data$tables$outliers[pr])
+      y$metadata$geometry$outliers$category_index <- as.integer(match(point_index[pr]+1L,rows[[i]])-1L)
+      y$metadata$partition$outlier_input_rows <- pr
+    }
+    if(!box)vi_validate_data(y)
+    y
   })
   names(out) <- if(length(out))paste0("series_",seq_along(out)) else character()
   out

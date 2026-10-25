@@ -3,7 +3,7 @@
 \title{Partition prepared supplied results into independent series}
 \usage{vi_partition_series(data, by)}
 \arguments{
-\item{data}{Validated vi_prepared_data envelope, without secondary tables or opaque groups metadata.}
+\item{data}{Prepared vi_prepared_data envelope. Secondary tables are supported for supplied box geometry with indexed outliers.}
 \item{by}{Nonempty distinct primary-table key columns including every declared group role.}
 }
 \description{Partitions by typed tuples without concatenating labels, aggregating,
@@ -14,7 +14,7 @@ provenance (typed key values and original row indexes). Input and returned child
 are independently mutable. No chart or layout is created.}
 \details{Missing or nonfinite keys refuse rather than being omitted or relabelled.
 Empty data returns an empty named list. Supplied distribution shapes are validated
-again after partitioning. Network, hierarchy and Pareto shapes, secondary tables,
+again after partitioning. Supplied box geometry uses structural checks only: outliers are selected in their original order and category indexes remapped to local box rows. Supplied summaries and point values are never recomputed. Original point rows are retained in metadata$partition$outlier_input_rows. Other secondary tables, network, hierarchy and Pareto shapes,
 opaque groups metadata, or an existing partition record refuse because their
 relationships cannot safely be partitioned without additional semantics.
 Numeric or temporal x ordering required by an eventual constructor is not repaired.
