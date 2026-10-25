@@ -222,3 +222,6 @@ export(vi_spec_render)
 export(vi_spec_inspect)
 export(vi_spec_modify)
 export(vi_spec_update)
+
+export(vi_discover)
+S3method(print,vi_discovery)
