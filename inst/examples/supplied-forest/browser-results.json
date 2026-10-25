@@ -1,0 +1,38 @@
+{
+  "tested_source": "06aaaa3097d644d64973d99a484d30606d782a04",
+  "engine": "6.1.0",
+  "installed_expectations": 26,
+  "live_checks": {
+    "reference_estimates": true,
+    "reference_intervals": true,
+    "missing_interval_not_zero": true,
+    "duplicate_labels_distinct": true,
+    "missing_tooltip": true,
+    "updated_estimates": true,
+    "updated_intervals": true,
+    "all_updated_glyphs": true,
+    "straight_segments": true,
+    "same_instance": true,
+    "typed_identities": true,
+    "meaning_and_units": true,
+    "exact_tooltip": true,
+    "explicit_reference": true
+  },
+  "portable_checks": {
+    "two_saved_views": true,
+    "saved_reference_values": true,
+    "saved_alternative_values": true,
+    "saved_duplicate_labels": true,
+    "saved_scenario_metadata": true
+  },
+  "historical_observations": [
+    "First drawing used half-row tick bounds, so row labels were absent; integer-aligned bounds corrected that, original screenshot retained locally.",
+    "Initial test matched typed condition code against message text; corrected to inspect condition code, no runtime refusal changed."
+  ],
+  "limits": [
+    "finite endpoint pairs only; paired NA omits interval without fabricating zero uncertainty",
+    "one-sided/unbounded intervals explicitly refuse",
+    "supplied row order; no pooling, ranking, significance classification or estimation",
+    "no automatic linked or reordered persistent selection claim"
+  ]
+}
