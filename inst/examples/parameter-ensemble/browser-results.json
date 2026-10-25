@@ -1,5 +1,5 @@
 {
-  "tested_source": "abc72158a9823b27aa9cc7755fb0130018ccae2b",
+  "tested_source": "5b81fa9ded8bf0a0f7a79395d0e48129611d4186",
   "checks": {
     "initial_two_cohorts": true,
     "selected_one_cohort": true,
@@ -2828,12 +2828,12 @@
     "state": {
       "revision": 1,
       "request": {
-        "token": "ensemble-vi-proxy-48674780e71ee",
+        "token": "ensemble-vi-proxy-48574256c314b",
         "sequence": 1
       },
       "status": "applied",
       "stage": "render_finished",
-      "chart_id": "ec_1792890405568",
+      "chart_id": "ec_1792890513753",
       "metadata_status": "current",
       "metadata": {
         "source": {
@@ -2916,7 +2916,7 @@
         "latent": []
       },
       "batch": {
-        "id": "vi-batch-4867474d01477",
+        "id": "vi-batch-485741542773d",
         "status": "applied",
         "applied": [
           "ensemble",
@@ -2931,12 +2931,12 @@
     "pairState": {
       "revision": 1,
       "request": {
-        "token": "pair-vi-proxy-48674734a6b2c",
+        "token": "pair-vi-proxy-4857446b74488",
         "sequence": 1
       },
       "status": "applied",
       "stage": "render_finished",
-      "chart_id": "ec_1792890405567",
+      "chart_id": "ec_1792890513752",
       "metadata_status": "current",
       "metadata": {
         "source": {
@@ -2984,7 +2984,7 @@
         "latent": []
       },
       "batch": {
-        "id": "vi-batch-4867474d01477",
+        "id": "vi-batch-485741542773d",
         "status": "applied",
         "applied": [
           "ensemble",
