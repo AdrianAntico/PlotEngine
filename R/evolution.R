@@ -17,8 +17,25 @@
  if(inherits(out,"vi_visualization")&&inherits(proxy$chart,"vi_visualization"))out$specification$controls<-proxy$chart$specification$controls
  proxy$chart<-out;proxy$applied_chart<-out;proxy$frame_dirty<-FALSE;invisible(proxy)
 }
+.vi_frame_binding <- function(proxy) {
+ keys<-c("frame_source","frame_template","frame_keys","frame_collection")
+ stats::setNames(lapply(keys,function(k)proxy[[k]]),keys)
+}
+.vi_frame_binding_set <- function(proxy,binding) {
+ for(k in c("frame_source","frame_template","frame_keys","frame_collection"))proxy[[k]]<-binding[[k]]
+ proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
+ invisible(proxy)
+}
 .vi_playback_receipt <- function(proxy,ack) {
  p<-ack$playback
+ if(!is.null(proxy$frame_pending_sequence)){
+  if(!is.null(p$id)&&identical(p$id,proxy$frame_collection)){
+   proxy$frame_applied_binding<-.vi_frame_binding(proxy);proxy$frame_pending_sequence<-NULL
+  } else if(identical(ack$request$token,proxy$token)&&identical(as.integer(ack$request$sequence),proxy$frame_pending_sequence)&&ack$status%in%c("refused","failed")){
+   .vi_frame_binding_set(proxy,if(identical(ack$status,"refused"))proxy$frame_applied_binding else NULL)
+   proxy$frame_pending_sequence<-NULL
+  }
+ }
  if(is.null(proxy$frame_source)||is.null(p)||is.null(p$id)||is.null(p$key))return(invisible(NULL))
  at<-match(p$key,proxy$frame_keys)
  if(is.na(at))return(invisible(NULL))
@@ -85,8 +102,10 @@ vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FA
 vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto") {
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-proxy$chart
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport)
+ if(is.null(proxy$frame_pending_sequence))proxy$frame_applied_binding<-.vi_frame_binding(proxy)
  .vi_send(proxy,"frames",spec=spec)
- proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;invisible(proxy)
+ proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
+ proxy$frame_pending_sequence<-proxy$sequence;invisible(proxy)
 }
 #' Seek an existing supplied frame in a Shiny evolution widget
 #' @param proxy A bound vi_proxy.
