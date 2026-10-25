@@ -60,3 +60,13 @@ test_that("refused frame rebinding restores the acknowledged supplied collection
  expect_identical(p$frame_source,f);expect_identical(p$frame_collection,"original");expect_null(p$frame_pending_sequence)
  vi_seek(p,frame_key=data.frame(t=2L));expect_identical(p$sequence,2L)
 })
+
+
+test_that("overlapping rebind refusal does not invent an unacknowledged R source", {
+ f<-evolution_frames();c<-vi_line(vi_frame_data(f,1),"x","y")
+ s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)NULL
+ p<-vi_proxy("plot",s,c,frames=f);p$frame_collection<-"original"
+ vi_bind_frames(p,f);vi_bind_frames(p,f)
+ VisualizationIntelligence:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="unretained-intermediate",key="other",index=1L)))
+ expect_null(p$frame_source);expect_null(p$frame_collection);expect_null(p$frame_pending_sequence)
+})

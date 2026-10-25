@@ -29,10 +29,10 @@
 .vi_playback_receipt <- function(proxy,ack) {
  p<-ack$playback
  if(!is.null(proxy$frame_pending_sequence)){
-  if(!is.null(p$id)&&identical(p$id,proxy$frame_collection)){
+  if(identical(ack$status,"applied")&&!is.null(p$id)&&identical(p$id,proxy$frame_collection)){
    proxy$frame_applied_binding<-.vi_frame_binding(proxy);proxy$frame_pending_sequence<-NULL
   } else if(identical(ack$request$token,proxy$token)&&identical(as.integer(ack$request$sequence),proxy$frame_pending_sequence)&&ack$status%in%c("refused","failed")){
-   .vi_frame_binding_set(proxy,if(identical(ack$status,"refused"))proxy$frame_applied_binding else NULL)
+   .vi_frame_binding_set(proxy,if(identical(ack$status,"refused")&&identical(p$id,proxy$frame_applied_binding$frame_collection))proxy$frame_applied_binding else NULL)
    proxy$frame_pending_sequence<-NULL
   }
  }

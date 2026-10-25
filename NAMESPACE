@@ -186,3 +186,4 @@ export(vi_transition_views)
 export(vi_parallel)
 
 export(vi_surface_views)
+export(vi_export)

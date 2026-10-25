@@ -21511,7 +21511,8 @@
       "vi_bar",
       "vi_line",
       "vi_area",
-      "vi_board"
+      "vi_board",
+      "vi_export"
     ],
     "history_before_frontend_integration": [
       {
@@ -21655,7 +21656,13 @@
       "artifact": "inst/ACCELERATED_DEVELOPMENT.md",
       "scope": "Named aesthetics, supplied scientific/transition/ensemble workflows, coordinated frame playback and measured presentation reuse."
     },
-    "selected_design_description": "Named constructors, composable layers and full native ECharts access"
+    "selected_design_description": "Named constructors, composable layers and full native ECharts access",
+    "portable_export": {
+      "api": "vi_export",
+      "runtime_source_sha": "4aee8467e7efe61e2db40b02bd6182420e5a53e8",
+      "artifact": "inst/PORTABLE_EXPORT.md",
+      "scope": "Local-asset chart/board/tab/section export with original notices and SHA-256 inventory; no authentication or additional license grant."
+    }
   },
   "history_integration_blockers": [
     {

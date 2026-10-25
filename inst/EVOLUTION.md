@@ -11,3 +11,5 @@ JavaScript consumers use VisualizationIntelligence.registerFrames, seek, play, p
 This is bounded preloaded playback, not an unbounded streaming store or cross-session transaction. Use existing server-driven updates for very large or continuously arriving frame sets. Full native ECharts options and explicit JavaScript callbacks remain supported.
 
 Ordinary ungrouped Cartesian frame collections reuse fixed presentation within one player construction. Data, transport metadata and identity maps are still built separately per supplied frame. Scenes, dynamic color/size mappings, grouped charts and specialized compositions retain per-frame compilation; no global configuration or dataset cache is introduced.
+
+Wait for the applied vi_state receipt when replacing a frame collection before queueing another collection replacement. The proxy retains only the latest requested and acknowledged bindings. If an unretained intermediate collection is current after overlapping rebinds, R-side frame mapping becomes unknown rather than inventing a source; rebind the intended collection to restore typed-key R navigation. Browser index controls remain available.
