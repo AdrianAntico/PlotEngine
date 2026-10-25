@@ -1,6 +1,6 @@
 # Four-hour VisualizationIntelligence product sprint
 
-Implemented source through `a91941d12576f0650b05936436b7c6dd85bf19df`; main is active development. Historical acceptance remains bound to its original source. No release promotion or blanket competitive-superiority score is asserted.
+Implemented source through `9cf0900a1df141574390a460b38be4c27d12d479`; main is active development. Historical acceptance remains bound to its original source. No release promotion or blanket competitive-superiority score is asserted.
 
 ## Ordinary charts and composition
 
@@ -31,6 +31,8 @@ This partitions before construction, avoiding an invalid global chart with repea
 
 Use `vi_selection(chart,"entity",scope="entity")` for repeated entities. Grouped marks, absent/returning entities and nested process groups retain the same supplied identity semantics. Boards, tabs, sections and facets accept `link="observations", link_mode="selection"` to share identities without native positional tooltip/zoom actions. Default `link_mode="all"` preserves native linking; use it when the positional relationship is intended.
 
+Tabs also provide Arrow/Home/End navigation, roving focus, labelled tab/panel relationships and a named `label=` argument through the same reveal/resize lifecycle. This is scoped keyboard usability rather than a full accessibility audit.
+
 ## Live customization without another grammar
 
 ```r
@@ -58,6 +60,8 @@ Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))`
 | Supplied threshold/scenario ROC, PR and counts | `operating-points.R`, `operating-points-app.R` |
 | 3D response surface, map and exact cross-sections | `response-surface.R`, `response-surface-app.R` |
 | Six-panel supplied density comparison | `supplied-density.R`, `supplied-density-app.R` |
+| Supplied diagnostics with reordered/absent observation identities | `supplied-diagnostics.R`, `supplied-diagnostics-app.R` |
+| Nested analytical lineage with supplied changing dependencies | `analytical-lineage.R`, `analytical-lineage-app.R` |
 | Supplied categorical estimates/endpoints | `supplied-forest.R`, `supplied-forest-app.R` |
 
 Owner examples retain their own exact-source browser receipts alongside the workflow; their independent evidence is not transferred to newer commits. Existing transition-system, parameter-ensemble, scientific geometry, event-time, rectangle and surface examples remain available. No scientific states, probabilities, estimates, densities or diagnostic statistics are calculated by these workflows.

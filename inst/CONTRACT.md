@@ -1,3 +1,9 @@
+## Current extension-asset integration (2026-10-25)
+
+Grok source `fec0c34f710fcf95400e0c751a02540c5203f1bb` adds the locally bundled **echarts-gl 2.1.0** extension while preserving the **ECharts 6.1.0** pin and payload **0.1.1** contract. This current development policy supersedes the historical no-GL/later-extension exclusions in the earlier sections below; those statements remain historical evidence, not current asset behavior. The extension ships with every widget, including ordinary 2D exports, enabling supported native 2D/3D live changes without asynchronous dependency installation or chart reinitialization. No D3, echarts4r binding, ecStat or remote CDN dependency is introduced.
+
+Installed asset assertions require the exact local GL version. The supplied dimensional-evolution example actually paints WebGL and switches 2D/3D through one chart instance; 24 changes retain bounded DOM canvases (one 2D canvas plus the retained GL layer). This is scoped lifecycle evidence, not a sustained heap/GPU-memory plateau or all GL-family qualification. Ordinary exports pay the GL bundle size/parse cost. Conditional or lazy loading remains renderer-owned performance work and must retain explicit live-update behavior and offline export assets.
+
 # VisualizationIntelligence rendering contract
 
 Payload, controls, and chart objects remain version 0.1.1. Package 0.2.0

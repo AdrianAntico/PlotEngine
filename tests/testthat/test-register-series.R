@@ -61,7 +61,8 @@ test_that("a named custom series is registered without a new contract version", 
   expect_no_match(saved$html, "option.series.0.renderItem", fixed = TRUE)
   expect_no_match(saved$html, "eval(", fixed = TRUE)
   expect_no_match(saved$html, "d3.", fixed = TRUE)
-  expect_no_match(saved$html, "echarts-gl", fixed = TRUE)
+  # Current GL extension policy supports live 2D -> 3D without an async remount.
+  expect_match(saved$html, "echarts-gl-2.1.0/echarts-gl.min.js", fixed = TRUE)
 
   expect_error(vi_controls(register_series = list()), "register_series")
   expect_error(vi_controls(register_series = "viProcess"), "register_series")
