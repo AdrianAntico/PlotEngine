@@ -15,7 +15,7 @@ vi_play(proxy, interval = NULL, loop = NULL)
 vi_pause(proxy)
 }
 \arguments{
-\item{chart}{Retained chart or process scene.}
+\item{chart}{Retained chart/process scene, or a deterministic function receiving one existing selected supplied frame and returning a normal vi_visualization or vi_chart.}
 \item{frames}{Existing supplied or relationship/process frames.}
 \item{index}{One-based supplied frame position.}
 \item{labels}{Optional readable label per registered frame.}
@@ -33,4 +33,4 @@ vi_pause(proxy)
 }
 \description{Uses existing native options, metadata and live updates. Playback selects supplied states only, including registered empty states; no interpolation or scientific inference.}
 \value{vi_evolution returns a normal htmlwidget; Shiny commands return their proxy invisibly. Observe vi_state for actual browser application and playback state.}
-\details{Scenario changes retain an exactly matching supplied time when available; otherwise they choose the first supplied state in the selected scenario. Playback and stepping stay within that scenario. Irregular times are shown exactly as supplied; interval controls display cadence, without interpolating states or implying proportional elapsed time. Frame options are preloaded. Common renderer controls are shared; no historical playback cache is accumulated. Presentation is captured at registration; rebind to change every frame. Explicit motion defaults are off. Use public JavaScript registerFrames, seek, play, pause and frameState for external consumers.}
+\details{Scenario changes retain an exactly matching supplied time when available; otherwise they choose the first supplied state in the selected scenario. Playback and stepping stay within that scenario. Irregular times are shown exactly as supplied; interval controls display cadence, without interpolating states or implying proportional elapsed time. Function builders run in R once per registered frame during vi_evolution construction; no R function is evaluated in the browser. Keep their captured presentation settings stable while bound; rebind after changing them. A native chart without supplied metadata retains unknown metadata status. Frame options are preloaded. Common renderer controls are shared; no historical playback cache is accumulated. Presentation is captured at registration; rebind to change every frame. Explicit motion defaults are off. Use public JavaScript registerFrames, seek, play, pause and frameState for external consumers.}

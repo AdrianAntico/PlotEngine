@@ -23,3 +23,9 @@ The slider addresses supplied states, not elapsed-time distance. Actual irregula
 Run `inst/examples/scenario-evolution.R` for an offline coordinated process/state-space display, including irregular times, multiple scenarios and an explicit empty state. It needs no Shiny server.
 
 Repeated supplied entities can use `vi_selection(...,scope="entity")`. The player preserves those identities across repeated observations, grouped marks, registered empty states and reordered returning groups. A bound supplied entity registry permits explicit selection of a temporarily absent known entity, recording a latent selection without inventing an observation. See `inst/examples/entity-evolution.R` and its Shiny companion.
+
+## Existing scientific charts as frame builders
+
+`vi_evolution(function(frame) vi_vector_field(frame,...), frames)` uses the same player for a supplied native scientific adapter. The function receives one existing `vi_frame_data()` result (or `vi_relationship_frame()` for relationship/process frames) and returns a normal `vi_visualization` or `vi_chart`. It runs once per registered state at player construction in R; no R function runs in the browser. No estimates or new data model are introduced.
+
+A Shiny proxy can use `vi_proxy("plot",session,chart=builder,frames=frames)`, then the existing `vi_seek`, `vi_bind_frames`, `vi_update_frame` and `vi_update_many(...,frames=...)` commands. Registered event handlers persist across frame changes. Native results without metadata remain explicitly unknown. Keep builders deterministic and their captured settings stable while bound; rebind after changing presentation settings. Preloading remains bounded supplied-state playback.

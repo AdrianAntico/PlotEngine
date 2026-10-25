@@ -18,7 +18,7 @@
 #' @param output_id Output id, local to the supplied Shiny session/module.
 #' @param session Shiny session; NULL uses the current reactive domain.
 #' @param frames Optional supplied frames matching an evolution widget, for lazy R-template synchronization.
-#' @param chart Optional retained chart template for data/style/layer updates.
+#' @param chart Optional retained chart template, or a deterministic frame builder when frames is supplied.
 #' @return A proxy environment. Sending a command queues work; vi_state() reports actual browser acknowledgement.
 #' @export
 vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL) {
@@ -28,13 +28,15 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL) {
     session<-shiny::getDefaultReactiveDomain()
   }
   if(is.null(session)||!is.function(session$sendCustomMessage))stop("VI_PROXY: a Shiny session is required",call.=FALSE)
+  recipe<-chart
+  if(is.function(chart)){if(is.null(frames))stop("VI_PROXY: frame builders require supplied frames",call.=FALSE);chart<-.vi_frame_chart(chart,frames,1L)}
   if(!is.null(chart)&&!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_PROXY: chart must be a retained VI chart",call.=FALSE)
   out<-new.env(parent=emptyenv());out$id<-if(is.function(session$ns))session$ns(output_id) else output_id
   out$session<-session;out$chart<-chart;out$sequence<-0L;out$input_id<-paste0(output_id,"_vi_state")
   out$ack<-NULL;out$ack_sequence<-0L
   out$applied_chart<-chart;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
   out$token<-paste0(output_id,"-",basename(tempfile("vi-proxy-")))
-  if(!is.null(frames)){.vi_frame_source(frames);if(is.null(chart))stop("VI_PROXY: frames require a chart template",call.=FALSE);out$frame_source<-frames;out$frame_template<-chart;out$frame_keys<-.vi_frame_keys(frames)}
+  if(!is.null(frames)){.vi_frame_source(frames);if(is.null(chart))stop("VI_PROXY: frames require a chart template",call.=FALSE);out$frame_source<-frames;out$frame_template<-recipe;out$frame_keys<-.vi_frame_keys(frames)}
   class(out)<-"vi_proxy"
   if(requireNamespace("shiny",quietly=TRUE)&&inherits(session,c("ShinySession","session_proxy")))
     shiny::observeEvent(session$input[[out$input_id]],{
@@ -304,12 +306,7 @@ vi_remove_series <- function(proxy,series) {
 #' @export
 vi_update_frame <- function(proxy,frames,index) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
-  if(inherits(proxy$chart,"vi_process_scene")) {
-    chart<-.vi_process_scene_build(frames,index,proxy$chart$scene)
-    chart$controls$on<-proxy$chart$controls$on
-    return(vi_update(proxy,chart=chart))
-  }
-  vi_update(proxy,data=vi_frame_data(frames,index))
+  vi_update(proxy,chart=.vi_proxy_frame_chart(proxy,frames,index))
 }
 
 #' Update coordinated outputs in one preflighted browser batch
@@ -337,8 +334,7 @@ vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRU
     if(length(containers)!=length(proxies)||!length(index)||!length(index)%in%c(1L,length(proxies)))stop("VI_UPDATE_MANY: one frame container/index per output required",call.=FALSE)
     index<-rep(index,length.out=length(proxies))
     charts<-lapply(seq_along(proxies),function(i){p<-proxies[[i]]
-      if(inherits(p$chart,"vi_process_scene")){c<-.vi_process_scene_build(containers[[i]],index[i],p$chart$scene);c$controls$on<-p$chart$controls$on;c}
-      else {c<-p$chart;if(!inherits(c,"vi_visualization"))stop("VI_UPDATE_MANY: retained frame template required",call.=FALSE);c$prepared<-.vi_chart_snapshot(vi_frame_data(containers[[i]],index[i]));c}
+      .vi_proxy_frame_chart(p,containers[[i]],index[i])
     })
   }
   if(is.null(charts))charts<-lapply(proxies,`[[`,"chart")

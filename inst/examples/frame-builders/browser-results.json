@@ -1,0 +1,31 @@
+{
+  "scope": "Codex installed builder observations; no independent acceptance transfer",
+  "installed_expectations": {
+    "frame_builders": 28,
+    "evolution": 51
+  },
+  "browser_checks": [
+    {
+      "name": "native-builder-installed-player-keeps-exact-supplied-values",
+      "pass": true
+    },
+    {
+      "name": "native-builder-empty-state-reuses-instance-with-current-metadata",
+      "pass": true
+    },
+    {
+      "name": "native-builder-next-state-is-actual-updated-model",
+      "pass": true
+    },
+    {
+      "name": "native-builder-option-callback-stays-executable",
+      "pass": true
+    },
+    {
+      "name": "native-builder-playback-retains-common-lifecycle",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "errors": []
+}

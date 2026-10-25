@@ -12,7 +12,7 @@ vi_proxy(output_id, session = NULL, chart = NULL, frames = NULL)
 
 \item{session}{Shiny session; NULL uses the current reactive domain.}
 
-\item{chart}{Optional retained chart template for data/style/layer updates.}
+\item{chart}{Optional retained chart template, or a deterministic frame builder when frames is supplied.}
 }
 \value{
 A proxy environment. Sending a command queues work; vi_state() reports actual browser acknowledgement.
