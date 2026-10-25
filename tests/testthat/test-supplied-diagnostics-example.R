@@ -13,5 +13,6 @@ test_that("diagnostic board preserves supplied values, observation identity and 
  expect_true(all(vapply(b,function(c)identical(c$prepared$metadata$model,"B"),logical(1))))
  expect_true(all(vapply(a,function(c)identical(c$specification$selection$keys,"observation"),logical(1))))
  expect_match(a$qq$prepared$metadata$limitations,"no residuals, quantiles")
+ expect_true(all(vapply(a,function(c)length(vi_widget(c)$x$option$series)>0,logical(1))))
  expect_error(diagnostic_views("not supplied"),"supplied model")
 })

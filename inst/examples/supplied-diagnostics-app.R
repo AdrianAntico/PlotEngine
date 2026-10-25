@@ -8,7 +8,7 @@ ui<-fluidPage(h2("Explore supplied model diagnostics"),p("Select a supplied obse
  fluidRow(column(6,visualizationintelligenceOutput("scale",height="420px")),column(6,visualizationintelligenceOutput("influence",height="420px"))))
 server<-function(input,output,session){
  initial<-diagnostic_views();proxies<-lapply(names(initial),function(id)vi_proxy(id,session,initial[[id]]));names(proxies)<-names(initial)
- for(id in names(initial))local({name<-id;chart<-initial[[id]];output[[name]]<-renderVisualizationintelligence(vi_render(chart))})
+ for(id in names(initial))local({name<-id;chart<-initial[[id]];output[[name]]<-renderVisualizationintelligence(vi_widget(chart))})
  observeEvent(input$apply,vi_update_many(proxies,charts=diagnostic_views(input$model)))
 }
 a<-commandArgs(trailingOnly=TRUE);port<-if(length(a))as.integer(a[1]) else 29123L
