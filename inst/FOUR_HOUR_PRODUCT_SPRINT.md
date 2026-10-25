@@ -9,7 +9,7 @@ library(VisualizationIntelligence)
 library(data.table)
 d <- data.table(month=c("Jan","Feb","Mar"), revenue=c(12,18,15), rate=c(.2,.3,.25))
 p <- vi_bar(d, "month", "revenue", labels=FALSE,
-  layers=list(vi_layer("rate", "line", axis=1L, color="#c43b52", line_type="dashed")),
+  layers=list(vi_layer("rate", "line", axis="right", color="#c43b52", line_type="dashed")),
   secondary_label="Supplied rate", legend="bottom")
 vi_render(p)
 ```

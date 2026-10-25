@@ -10,7 +10,7 @@ metadata<-list(source=list(id="Illustrative supplied forecast"),
 mixed<-vi_chart_layers(d,"month",list(
  vi_layer("observed","bar",name="Observed",color="#0f6f78",bar_width=24,labels=FALSE),
  vi_layer("forecast","line",name="Forecast",color="#ea9800",line_type="dashed",line_width=3),
- vi_layer("rate","line",axis=1L,name="Conversion",color="#a855f7",symbol="diamond",line_width=2)),
+ vi_layer("rate","line",axis="right",name="Conversion",color="#a855f7",symbol="diamond",line_width=2)),
  intervals=list(vi_interval("forecast","prediction80",connect=TRUE)),metadata=metadata,
  title="Supplied forecast and conversion",x_label="Month",y_label="Supplied units",
  secondary_label="Conversion ratio",y_min=0,y_max=170,x_rotate=20,legend="bottom",font_size=13,tooltip_digits=2)
@@ -21,7 +21,7 @@ stacked<-vi_bar(long,"month","supplied",group="channel",stack=TRUE,
  title="Supplied channel contributions",x_label="Month",y_label="Supplied units",
  palette=c("#0f6f78","#e9a137"),labels=FALSE,legend="bottom",bar_width=28)
 # Normal constructor plus one reusable mixed layer, without a preparation object.
-compact<-vi_bar(d,"month","observed",layers=list(vi_layer("rate","line",axis=1L,
+compact<-vi_bar(d,"month","observed",layers=list(vi_layer("rate","line",axis="right",
  color="#a855f7",line_type="dotted",symbol="diamond")),secondary_label="Conversion ratio",
  title="One constructor, one extra layer",labels=FALSE,legend="bottom",bar_width=26)
 board<-vi_board(list(Forecast=vi_panel(mixed,height="600px"),

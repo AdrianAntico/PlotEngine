@@ -25,7 +25,7 @@ vi_layer(
 
 \item{type}{bar, line, area or scatter.}
 
-\item{axis}{Zero-based value axis index.}
+\item{axis}{left or right for common value axes, or a zero-based native index.}
 
 \item{name}{Optional legend name.}
 

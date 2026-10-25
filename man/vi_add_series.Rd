@@ -21,7 +21,7 @@ vi_add_series(
 
 \item{type}{bar, line, area or scatter.}
 
-\item{axis}{Zero-based axis index.}
+\item{axis}{left/right for ordinary value axes, or a native zero-based index.}
 
 \item{name}{Optional display/series name.}
 

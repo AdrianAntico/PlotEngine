@@ -267,7 +267,7 @@ vi_append <- function(proxy,data,series=0L,metadata=NULL) {
 #' @param proxy A vi_proxy with a retained Cartesian chart template.
 #' @param y Variable already present in the supplied table.
 #' @param type bar, line, area or scatter.
-#' @param axis Zero-based axis index.
+#' @param axis left/right for ordinary value axes, or a native zero-based index.
 #' @param name Optional display/series name.
 #' @param stack Optional stack name.
 #' @param options Native series styling.

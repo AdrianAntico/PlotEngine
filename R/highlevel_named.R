@@ -53,7 +53,7 @@
 #' @param size_range Point size range in pixels.
 #' @param color_scale Optional display colors.
 #' @param group Optional long-series grouping column.
-#' @param y_axis Optional zero-based axis index per measure.
+#' @param y_axis Optional left/right name or native zero-based index per measure.
 #' @param title TRUE for generated title, FALSE/NULL to hide it, or literal text.
 #' @param theme Reusable theme or report, paper, midnight or presentation preset.
 #' @param palette Optional display colors.

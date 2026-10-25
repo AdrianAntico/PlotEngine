@@ -5,7 +5,7 @@
 #' options preserves native series customization, including JavaScript callbacks.
 #' @param y One numeric column name.
 #' @param type bar, line, area or scatter.
-#' @param axis Zero-based value axis index.
+#' @param axis left or right for common value axes, or a zero-based native index.
 #' @param name Optional legend name.
 #' @param stack Optional native stack name.
 #' @param smooth,show_symbol Optional line/area controls.

@@ -21,6 +21,7 @@ out<-lapply(components,function(p) {
                              components=NULL,intervals=list(),data_settings=vi_data_settings(),
                              metadata=list(),x_type=NULL,compile=TRUE,stack=NULL) {
   .vi_parameter_text(x,"x",FALSE);.vi_parameter_text(group,"group")
+  y_axis<-.vi_axis_indices(y_axis,"y_axis")
   if(identical(stack,FALSE))stack<-NULL
   if(isTRUE(stack))stack<-"values"
   .vi_parameter_text(stack,"stack")
@@ -79,7 +80,7 @@ out<-lapply(components,function(p) {
 #' @param y One or more distinct numeric output columns. NULL uses components.
 #' @param type bar, line, area or scatter; one type or one per y column.
 #' @param group Optional explicit long-series grouping column.
-#' @param y_axis Native zero-based axis indexes, one per y. Unknown/unlike units
+#' @param y_axis left/right names or native zero-based axis indexes, one per y. Unknown/unlike units
 #'   are retained as supplied; analytical unit compatibility belongs upstream.
 #' @param stack NULL/FALSE for unstacked; TRUE or a name explicitly stacks direct bar/line/area measures or long bar/area groups. Component stacks are set on their layers.
 #' @param layers Discoverable alias for components; cannot be combined with components.

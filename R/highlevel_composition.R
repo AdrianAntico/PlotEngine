@@ -1,9 +1,17 @@
 # Codex-owned prepared Cartesian composition; transformations/statistics stay with Dots.
 .vi_structural_series_fields <- function() c("type","data","nodes","links","edges","encode","name","dimensions","seriesLayoutBy","coordinateSystem","datasetIndex","datasetId","xAxisIndex","xAxisId","yAxisIndex","yAxisId","polarIndex","polarId","geoIndex","geoId","singleAxisIndex","singleAxisId","calendarIndex","calendarId","stack","stackStrategy")
+.vi_axis_indices <- function(axis,field="axis") {
+  if(is.character(axis)) {
+    if(!length(axis)||anyNA(axis)||!is.null(names(axis))||!is.null(dim(axis))||!is.null(attr(axis,"class"))||any(!axis%in%c("left","right")))
+      .vi_chart_stop("AXIS_MAPPING",field,"use 'left', 'right' or zero-based numeric indexes")
+    return(match(axis,c("left","right"))-1L)
+  }
+  axis
+}
 #' Reusable supplied-series components
 #' @param y Prepared numeric column.
 #' @param type line,bar,area or scatter. Area uses a native line with areaStyle.
-#' @param axis Explicit native zero-based y axis.
+#' @param axis left or right for common value axes, or an explicit native zero-based index.
 #' @param name Literal display name; NULL uses the column.
 #' @param stack Optional named signed stack; compatible types/axes required.
 #'   Analytical unit compatibility is supplied by the upstream consumer.
@@ -12,6 +20,7 @@
 #' @export
 vi_series <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,stack=NULL,options=list()) .vi_chart_try({
   .vi_hl_text(y,"y",FALSE);.vi_hl_text(name,"name");.vi_hl_text(stack,"stack")
+  axis<-.vi_axis_indices(axis)
   .vi_hl_index(axis,"axis");if(length(axis)!=1L) .vi_chart_stop("AXIS_MAPPING","axis","one native index required")
   type <- match.arg(type);.vi_hl_named(options,"options")
   if(length(intersect(names(options),.vi_structural_series_fields()))) .vi_chart_stop("SERIES_MAPPING","options","use explicit mapping/stack fields")
