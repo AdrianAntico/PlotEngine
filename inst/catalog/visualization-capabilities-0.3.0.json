@@ -1791,12 +1791,69 @@
         "groups": [
           "heatmap"
         ],
-        "intents": [],
-        "constructors": [],
-        "construction_status": "CATALOG_ONLY",
-        "workflows": [],
+        "intents": [
+          {
+            "id": "echarts.heatmap.supplied",
+            "phrases": [
+              "supplied heatmap cells"
+            ]
+          }
+        ],
+        "constructors": [
+          {
+            "name": "Heatmap",
+            "mapping_roles": [
+              "XVar",
+              "YVar",
+              "ZVar"
+            ],
+            "required_args": [],
+            "input_structure": "Supplied x/y cells and values; no grid estimation or aggregation.",
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "Heatmap",
+              "data": "supplied",
+              "mapping": {
+                "XVar": "x",
+                "YVar": "y",
+                "ZVar": "value"
+              },
+              "args": {}
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "XVar",
+              "YVar",
+              "ZVar"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "Supplied x/y cells and values; no grid estimation or aggregation."
+              }
+            ]
+          }
+        ],
+        "construction_status": "SHARED_SPEC_TEMPLATE",
+        "workflows": [
+          {
+            "id": "agent-convenience",
+            "entry": "examples/agent-convenience.R",
+            "description": "Discover and render supplied cell values and bin counts through shared specs."
+          }
+        ],
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "required_inputs": [
+          "Supplied x/y cells and values; no grid estimation or aggregation."
+        ]
       }
     },
     {
@@ -14578,12 +14635,69 @@
         "groups": [
           "analytical"
         ],
-        "intents": [],
-        "constructors": [],
-        "construction_status": "CATALOG_ONLY",
-        "workflows": [],
+        "intents": [
+          {
+            "id": "analytical.histogram.supplied",
+            "phrases": [
+              "supplied histogram bins"
+            ]
+          }
+        ],
+        "constructors": [
+          {
+            "name": "Histogram",
+            "mapping_roles": [
+              "Lower",
+              "Upper",
+              "Count"
+            ],
+            "required_args": [],
+            "input_structure": "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting.",
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "Histogram",
+              "data": "supplied",
+              "mapping": {
+                "Lower": "lower",
+                "Upper": "upper",
+                "Count": "count"
+              },
+              "args": {}
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "Lower",
+              "Upper",
+              "Count"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting."
+              }
+            ]
+          }
+        ],
+        "construction_status": "SHARED_SPEC_TEMPLATE",
+        "workflows": [
+          {
+            "id": "agent-convenience",
+            "entry": "examples/agent-convenience.R",
+            "description": "Discover and render supplied cell values and bin counts through shared specs."
+          }
+        ],
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "required_inputs": [
+          "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting."
+        ]
       }
     },
     {

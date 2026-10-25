@@ -40,3 +40,13 @@ test_that("frozen scientific recipes construct and modify with caller isolation"
  expect_identical(r$specs$effects_changed$style$mode,"dark")
  expect_identical(r$specs$scene$children[[2]]$interactions$selection$keys,"id")
 })
+
+
+test_that("published convenience routes use existing IDs and exact supplied values", {
+ h<-vi_discover("supplied heatmap cells",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
+ expect_identical(h$id,"echarts.heatmap");expect_identical(h$constructors[[1]]$name,"Heatmap")
+ b<-vi_discover("supplied histogram bins",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
+ expect_identical(b$id,"analytical.histogram");expect_identical(b$constructors[[1]]$name,"Histogram")
+ source(system.file("examples","agent-convenience.R",package="VisualizationIntelligence"),local=TRUE)
+ expect_s3_class(charts$heatmap,"vi_visualization");expect_s3_class(charts$histogram,"vi_chart")
+})
