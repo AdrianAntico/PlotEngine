@@ -1,0 +1,39 @@
+{
+  "tested_source": "095ee04a52fa906f2f890a07f9b1c72badb7ce68",
+  "installed_expectations": 15,
+  "live_checks": {
+    "eight_distinct_stage_nodes": true,
+    "repeated_labels_not_collapsed": true,
+    "twelve_supplied_flows": true,
+    "exact_initial_flow": true,
+    "graph_endpoints_resolve_ids": true,
+    "same_instances": true,
+    "supplied_reversed_link_order": true,
+    "original_flow_ids": true,
+    "independent_population_counts": true,
+    "exact_population_identities": true,
+    "physical_node_tooltip_not_population": true,
+    "exact_edge_tooltip": true,
+    "authored_description_current": true
+  },
+  "portable_checks": {
+    "saved_eight_nodes": true,
+    "saved_twelve_flows": true,
+    "exact_supplied_weight": true,
+    "independent_populations": true,
+    "authored_accessible_description": true
+  },
+  "history": [
+    "options$tooltip conflicted with explicit helper configuration; corrected to public vi_customize tooltip_formatter.",
+    "Native automatic Sankey ARIA described node values as NaN; this example now uses the public authored description argument with supplied edge counts.",
+    "Original physical hover targeted below the viewport; corrected by scrolling chart into view.",
+    "The attempted showTip edge dispatch did not replace the node tooltip; final evidence uses actual physical ribbon hover. No programmatic edge-showTip support claimed.",
+    "Stage heading overlapped source captions; final example moves headings and series below captions. Original outputs retained locally."
+  ],
+  "limits": [
+    "Supplied nonnegative DAG flows only; no cyclic, negative or empty-flow support claimed.",
+    "Sankey node sizing is native layout, not an independently supplied population estimate.",
+    "Population panel uses separate supplied records; no balancing, conservation verification, normalization or forecasting.",
+    "Authored ARIA text verified for this example only; no blanket accessibility qualification."
+  ]
+}
