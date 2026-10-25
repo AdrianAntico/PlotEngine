@@ -71,6 +71,9 @@
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
+  # The renderer glides matched vertices between supplied frames. The committed
+  # option stays the supplied coordinates; the in-between paint is visual.
+  option$viVisualMotion <- "matched-vertices"
   option
 }
 .vi_spatial_visual <- function(values,dimension,series_index) {
@@ -109,7 +112,7 @@ vi_points_3d <- function(data,x,y,z,color=NULL,size=NULL,id=NULL,title=NULL,
       if(!is.null(color_values))value[[4]] <- color_values[i]
       item <- list(value=value)
       if(!is.null(pixels))item$symbolSize <- pixels[i]
-      if(!is.null(names_id))item$name <- names_id[i]
+      if(!is.null(names_id)){item$name <- names_id[i];item$id <- names_id[i]}
       item
     })
   }
@@ -125,7 +128,8 @@ vi_points_3d <- function(data,x,y,z,color=NULL,size=NULL,id=NULL,title=NULL,
   m$geometry <- list(type="supplied_points",mapping=list(x=x,y=y,z=z,color=color,size=size,id=id),
     input_rows=seq_len(nrow(d)),identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
     size=if(is.null(size_values))"constant" else if(is.null(size_range))"supplied pixel size" else "linear visual scale of the supplied column",
-    interpolation="none; points are the supplied rows")
+    interpolation="none; points are the supplied rows",
+    motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
     legend=FALSE,visual=visual,shadow=FALSE,controls=controls),native,controls,m)
@@ -168,7 +172,8 @@ vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z
   m <- zcol$metadata
   m$geometry <- list(type="supplied_surface_grid",mapping=list(x=x,y=y,z=z,color=color),
     data_shape=shape,input_rows=rows,
-    interpolation="none; each quad joins four supplied grid nodes")
+    interpolation="none; each quad joins four supplied grid nodes",
+    motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
     legend=FALSE,visual=visual,shadow=TRUE,controls=controls),native,controls,m)
@@ -198,7 +203,7 @@ vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y
     series <- lapply(seq_along(rowsets),function(i){
       r <- rowsets[[i]]
       pts <- if(is.null(color_values)).vi_spatial_matrix(d[[x]][r],d[[y]][r],d[[z]][r]) else .vi_spatial_matrix(d[[x]][r],d[[y]][r],d[[z]][r],color_values[r])
-      item <- list(id=paste0("path-",i),name=paste(as.character(unlist(keys[i])),collapse=" / "),
+      item <- list(id=paste0("path:", groups[[i]]),name=paste(as.character(unlist(keys[i])),collapse=" / "),
         type="line3D",coordinateSystem="cartesian3D",data=pts,
         lineStyle=list(width=width),animation=FALSE,animationDurationUpdate=0)
       if(is.null(color_values))item$lineStyle$color <- colors[(i-1L)%%length(colors)+1L]
@@ -209,7 +214,8 @@ vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y
   m <- zcol$metadata
   m$geometry <- list(type="supplied_paths",mapping=list(x=x,y=y,z=z,path=path,color=color),
     paths=list(keys=if(is.null(keys))data.table::data.table() else data.table::copy(keys),input_rows=rowsets),
-    interpolation="visual connections only; vertex order is supplied")
+    interpolation="visual connections only; vertex order is supplied",
+    motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(d[[x]],xlim,"xlim"),.vi_spatial_limits(d[[y]],ylim,"ylim"),.vi_spatial_limits(d[[z]],zlim,"zlim"),
     legend=length(series)>1L,visual=visual,shadow=FALSE,controls=controls),native,controls,m)
@@ -225,9 +231,13 @@ vi_vectors_3d <- function(data,x,y,z,xend,yend,zend,id=NULL,title=NULL,
     .vi_data_stop("GEOMETRY_STYLE","width","supply one positive line width")
   # echarts-gl lines3D lays out globe and geo3D only. Each cartesian vector is
   # its own line3D of the two supplied endpoints, with a mark on the end.
+  # A supplied id is the series identity, so a later frame can glide that vector.
   names_id <- if(is.null(id))as.character(seq_len(nrow(d))) else as.character(d[[id]])
+  if(!is.null(id)&&anyDuplicated(names_id))
+    .vi_data_stop("GEOMETRY_ID","id","each supplied vector id must be unique")
   series <- lapply(seq_len(nrow(d)),function(i)list(
-    id=paste0("vector-",i),name=names_id[i],type="line3D",coordinateSystem="cartesian3D",
+    id=if(is.null(id))paste0("vector-",i) else paste0("vector:",names_id[i]),
+    name=names_id[i],type="line3D",coordinateSystem="cartesian3D",
     data=.vi_spatial_matrix(c(d[[x]][i],d[[xend]][i]),c(d[[y]][i],d[[yend]][i]),c(d[[z]][i],d[[zend]][i])),
     lineStyle=list(width=width,color=color),animation=FALSE,animationDurationUpdate=0
   ))
@@ -241,7 +251,8 @@ vi_vectors_3d <- function(data,x,y,z,xend,yend,zend,id=NULL,title=NULL,
   m$geometry <- list(type="supplied_vector_endpoints",
     mapping=list(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),
     input_rows=seq_len(nrow(d)),identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
-    interpolation="visual segment only; no analytical intermediate states")
+    interpolation="visual segment only; no analytical intermediate states",
+    motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(c(d[[x]],d[[xend]]),xlim,"xlim"),
     .vi_spatial_limits(c(d[[y]],d[[yend]]),ylim,"ylim"),

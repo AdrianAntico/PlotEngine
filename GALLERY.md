@@ -10,7 +10,7 @@ The rendering engine is Apache ECharts 6.1.0. A native option can request series
 
 Demonstrated native families: bar, line, scatter, pie, candlestick, heatmap, graph, treemap, sunburst, sankey, funnel, gauge, custom, radar, boxplot, calendar heatmap, and tree.
 
-Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, supplied interval fans, linked charts, a transition-system board, parallel-coordinate ensembles, and evolution playback over supplied frames.
+Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, supplied interval fans, linked charts, a transition-system board, parallel-coordinate ensembles, evolution playback over supplied frames, and matched-vertex motion between supplied 3D frames.
 
 Cartesian 3D is a VI adapter over ECharts-GL 2.1.0, which is vendored beside the ECharts 6.1.0 pin. The series types `surface`, `scatter3D`, and `line3D` are GL series. `vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` arrange the rows you supply. A function passed to `vi_evolution()` rebuilds one of those charts for each supplied frame. Globe, bar3D, graphGL, and ray-marched volume are not included.
 
@@ -108,6 +108,7 @@ Previews use one width. The light and dark cafe charts lead. Each picture is the
 <img src="man/figures/vi-vectors-3d.png" width="240" alt="Supplied planar rotation with a mark on each endpoint">
 <img src="man/figures/vi-evolution-3d.png" width="240" alt="Supplied forecast density at baseline time 1, with frame controls">
 <img src="man/figures/vi-network-evolution.png" width="240" alt="Supplied Data, Fit, and Report roles with frame controls">
+<img src="man/figures/vi-motion-board.png" width="240" alt="Six views of one supplied state: density, field, trajectories, process, transitions, and outcomes">
 </p>
 
 ## Supplied flow field
@@ -762,6 +763,32 @@ VisualizationIntelligence::vi_evolution(
 
 On this machine, building a 20,000-point chart averaged 3 ms over 10 calls, and a 60 by 60 surface averaged 8 ms. In headless Chrome with the GPU left on, `setOption` of those same widgets returned in 44 ms and 50 ms, and the `finished` event followed at 49 ms and 53 ms. A `viewControl` update finished in about 30 ms. `performance.memory.usedJSHeapSize` stayed at 64,000,000 bytes across that second paint.
 
+## Supplied mathematical motion
+
+<img src="man/figures/vi-motion-board.png" width="720" alt="Baseline time 1: a centered density, a horizontal field, two trajectories, and the matching process, transitions, and outcomes">
+
+<img src="man/figures/vi-motion-board-mid.png" width="720" alt="During the glide toward baseline time 2: the density, field, and trajectories are between the supplied frames while the matrix and line already show time 2">
+
+<img src="man/figures/vi-motion-board-landed.png" width="720" alt="Baseline time 2 after the glide: the shifted density, rotated field, advanced trajectories, and the supplied process, transitions, and outcomes">
+
+**VI, on ECharts and ECharts-GL.** One supplied `scenario` and `time` drives six charts. The density is a `surface`. The field is one `line3D` per supplied segment plus the endpoint `scatter3D`. The trajectories are `line3D`. The process scene is the existing graph. The matrix is a native heatmap. The outcomes are a native line. D3 is not part of this build.
+
+The 3D series glide when the next frame repeats their ids and their vertex count. The paint between those frames is visual. The frame that commits is the option built from the supplied rows. A path whose vertex count changes, a series that appears or disappears, `native = list(viVisualMotion = FALSE)`, and a browser set to reduced motion all replace the chart immediately. The heatmap and the line on this board also replace immediately; they have no vertex glide.
+
+In headless Chrome with the GPU left on, Next returned in 89.5 ms while the density center was still the previous supplied height. A later read during the glide was between the two supplied heights, and the committed center matched the supplied center. The live camera survived a later seek: alpha was set to 61, the next supplied frame committed, and alpha still read 61. `performance.memory.usedJSHeapSize` stayed at 24,500,000 bytes. The glide lasts 1500 ms and paints about every 100 ms. More than 8,000 matched vertices snap instead of gliding. The runnable script is `inst/examples/mathematical-evolution.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+# From the package root. The script builds every table with data.table,
+# then prints the board when you run the file itself.
+source("inst/examples/mathematical-evolution.R")
+VisualizationIntelligence::vi_board_html(motion_board)
+```
+
+</details>
+
 ## Available in this version
 
 - Native ECharts options: bars, lines, pies, radar, boxplot, calendar heatmap, tree, two axes, zoom, a toolbox, and click handlers.
@@ -777,6 +804,7 @@ On this machine, building a 20,000-point chart averaged 3 ms over 10 calls, and 
 - Parallel coordinates for a supplied numeric ensemble (`vi_parallel()`).
 - Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame. A function from a supplied frame to a chart rebuilds a cartesian 3D view for each registered state.
 - Cartesian 3D for supplied grids, point clouds, paths, and endpoint vectors (`vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, `vi_vectors_3d()`), drawn by vendored ECharts-GL 2.1.0.
+- Matched-vertex motion between supplied 3D frames. The same scenario and time can drive a surface, a field, trajectories, a process scene, a heatmap, and a line. The 3D vertices glide; the committed option is the supplied frame.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
 
 Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.

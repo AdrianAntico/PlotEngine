@@ -47,6 +47,10 @@ VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_create(
 
 `vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` take a table and column names. A supplied frame player can rebuild the same surface as the rows change. The [spatial gallery](GALLERY.md#supplied-spatial-states) has the dark theme, the point cloud, the paths, the vector field, and the forecast frames.
 
+<img src="man/figures/vi-motion-board.png" width="640" alt="One supplied state across a density, a field, trajectories, a process, a transition matrix, and an outcome line">
+
+The same supplied scenario and time can move those 3D views together with a process scene, a transition matrix, and an outcome line. Matched vertices glide between the frames you supply. The [motion gallery](GALLERY.md#supplied-mathematical-motion) shows baseline time 1, a frame during the glide, and baseline time 2.
+
 ## Not in this gallery
 
 Geographic maps are not registered. Globe, bar3D, graphGL, and ray-marched volume are not in this build. Pictorial bar, theme river, and the Apache data-transform pages are not demonstrated. The coverage list is at the top of the [gallery](GALLERY.md).

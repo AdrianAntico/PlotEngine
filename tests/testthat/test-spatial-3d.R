@@ -6,6 +6,8 @@ test_that("points keep supplied coordinates, identities and a visual size scale"
  expect_identical(c$option$series[[1]]$type,"scatter3D")
  expect_identical(c$option$series[[1]]$data[[1]]$value,list(d$x[1],0,3,1))
  expect_identical(c$option$series[[1]]$data[[1]]$name,"a")
+ expect_identical(c$option$series[[1]]$data[[1]]$id,"a")
+ expect_identical(c$option$viVisualMotion,"matched-vertices")
  expect_equal(c$option$series[[1]]$data[[1]]$symbolSize,4)
  expect_equal(c$option$series[[1]]$data[[2]]$symbolSize,10)
  expect_identical(c$option$visualMap$dimension,3L)
@@ -51,6 +53,8 @@ test_that("a surface is the supplied rectangular grid in row-major y, x order", 
  native <- vi_surface_3d(d,"x","y","z",native=list(grid3D=list(viewControl=list(autoRotate=TRUE))))
  expect_true(native$option$grid3D$viewControl$autoRotate)
  expect_identical(native$option$grid3D$viewControl$alpha,24)
+ held <- vi_surface_3d(d,"x","y","z",native=list(viVisualMotion=FALSE))
+ expect_false(held$option$viVisualMotion)
  d$z[1] <- Inf
  expect_error(vi_render(vi_surface_3d(d[1:4],"x","y","z")),"Inf")
 })
@@ -60,6 +64,8 @@ test_that("paths keep vertex order and vectors are only the supplied endpoints",
  c <- vi_path_3d(d,"x","y","z","path")
  expect_length(c$option$series,2)
  expect_identical(c$option$series[[1]]$name,"b")
+ expect_identical(c$option$series[[1]]$id,"path:b")
+ expect_identical(c$option$series[[2]]$id,"path:a")
  expect_identical(c$option$series[[1]]$data[1,],c(0,0,1))
  expect_identical(c$option$series[[1]]$data[2,],c(2,0,3))
  expect_identical(c$option$series[[2]]$name,"a")
@@ -70,6 +76,8 @@ test_that("paths keep vertex order and vectors are only the supplied endpoints",
  before <- data.table::copy(v)
  f <- vi_vectors_3d(v,"x","y","z","xe","ye","ze",id="id")
  expect_identical(f$option$series[[1]]$type,"line3D")
+ expect_identical(f$option$series[[1]]$id,"vector:u")
+ expect_identical(f$option$series[[2]]$id,"vector:v")
  expect_identical(f$option$series[[1]]$data[1,],c(0,0,0))
  expect_identical(f$option$series[[1]]$data[2,],c(1,0,0))
  expect_identical(f$option$series[[2]]$name,"v")
@@ -80,6 +88,9 @@ test_that("paths keep vertex order and vectors are only the supplied endpoints",
  f$option$series[[1]]$data[1,1] <- 9
  expect_equal(v,before)
  expect_length(vi_vectors_3d(v[0],"x","y","z","xe","ye","ze")$option$series,0)
+ dup <- data.table::copy(v)
+ dup$id[2] <- "u"
+ expect_error(vi_vectors_3d(dup,"x","y","z","xe","ye","ze",id="id"),class="vi_data_error")
  v$x[1] <- "0"
  expect_error(vi_vectors_3d(v,"x","y","z","xe","ye","ze"),class="vi_data_error")
 })
