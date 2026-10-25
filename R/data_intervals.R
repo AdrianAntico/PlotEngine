@@ -25,11 +25,15 @@ vi_prepare_interval <- function(data, target, lower, upper, kind, level=NULL,
   vi_prepare_data(d,metadata)
 }
 
-vi_partition_series <- function(data, by) {
+vi_partition_series <- function(data, by, retain_groups=FALSE) {
+  if(!is.logical(retain_groups)||length(retain_groups)!=1L||is.na(retain_groups))
+    .vi_data_stop("PARTITION_GROUPS","retain_groups","requires TRUE or FALSE")
   box <- is.list(data)&&is.list(data$metadata)&&is.list(data$metadata$geometry)&&
     identical(data$metadata$geometry$type,"boxplot")
-  if(box)vi_validate_data_structure(data) else vi_validate_data(data)
+  if(box||retain_groups)vi_validate_data_structure(data) else vi_validate_data(data)
   .vi_columns(data$data,by)
+  if(retain_groups&&!box&&!is.null(data$metadata$geometry))
+    .vi_data_stop("PARTITION_GEOMETRY","metadata$geometry","row-indexed geometry requires its owned partition semantics")
   if(length(data$tables)&&!(box&&identical(names(data$tables),"outliers")))
     .vi_data_stop("PARTITION_TABLES","tables","secondary-table partitioning needs an explicit relational contract")
   if(!is.null(data$metadata$groups))
@@ -41,7 +45,7 @@ vi_partition_series <- function(data, by) {
     .vi_data_stop("PARTITION_SHAPE","shape","this shape requires its own partition semantics")
   refs <- data$metadata$roles$group
   if(is.list(refs)&&all(c("table","column")%in%names(refs)))refs <- list(refs)
-  for(r in refs)if(!identical(r$table,"data")||!r$column%in%by)
+  if(!retain_groups)for(r in refs)if(!identical(r$table,"data")||!r$column%in%by)
     .vi_data_stop("GROUP_MISMATCH","by","include every declared group role in the partition keys")
   d <- data$data
   for(n in by) {
@@ -56,8 +60,18 @@ vi_partition_series <- function(data, by) {
   # string keys could conflate distinct tuples and are deliberately not used.
   grouped <- d[,list(list(.I)),by=by]
   rows <- grouped[[length(by)+1L]]
+  frame_rows <- retain_groups&&!is.null(data$metadata$frame)&&
+    any(c("entity_index","input_rows")%in%names(data$metadata$frame))
+  if(frame_rows&&(!all(c("entity_index","input_rows")%in%names(data$metadata$frame))||
+     length(data$metadata$frame$entity_index)!=nrow(d)||length(data$metadata$frame$input_rows)!=nrow(d)))
+    .vi_data_stop("PARTITION_FRAME","metadata$frame","row-aligned frame identities and source rows must match the supplied table")
   point_rows <- NULL;point_index <- NULL
   template <- data;template["data"] <- list(NULL)
+  if(frame_rows) {
+    # Do not copy whole-frame identity vectors once per panel before subsetting.
+    template$metadata$frame$entity_index <- NULL
+    template$metadata$frame$input_rows <- NULL
+  }
   if(box&&!is.null(data$tables$outliers)) {
     point_index <- data$metadata$geometry$outliers$category_index
     if(!is.numeric(point_index)||length(point_index)!=nrow(data$tables$outliers)||
@@ -78,7 +92,11 @@ vi_partition_series <- function(data, by) {
     # Row subsetting owns atomic columns; nested mutable objects require copying.
     for(n in names(y$data))if(is.list(y$data[[n]]))
       data.table::set(y$data,j=n,value=data.table::copy(y$data[[n]]))
-    y$metadata$roles$group <- lapply(by,vi_ref)
+    if(frame_rows) {
+      y$metadata$frame$entity_index <- data$metadata$frame$entity_index[rows[[i]]]
+      y$metadata$frame$input_rows <- data$metadata$frame$input_rows[rows[[i]]]
+    }
+    if(!retain_groups)y$metadata$roles$group <- lapply(by,vi_ref)
     y$metadata$partition <- list(index=i,by=lapply(by,vi_ref),
       key=data.table::copy(as.list(grouped[i,by,with=FALSE])),input_rows=rows[[i]],
       order="first occurrence; original row order within each series")
@@ -88,7 +106,7 @@ vi_partition_series <- function(data, by) {
       y$metadata$geometry$outliers$category_index <- as.integer(match(point_index[pr]+1L,rows[[i]])-1L)
       y$metadata$partition$outlier_input_rows <- pr
     }
-    if(!box)vi_validate_data(y)
+    if(!box&&!retain_groups)vi_validate_data(y)
     y
   })
   names(out) <- if(length(out))paste0("series_",seq_along(out)) else character()
