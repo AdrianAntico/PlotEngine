@@ -70,7 +70,7 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
     fixed <- if(horizontal)paste0(y_label," = ",ys[fy]) else paste0(x_label," = ",xs[fx])
     m <- meta(if(horizontal)"x_section" else "y_section",rows)
     m$surface$supplied_missing <- !is.na(rows)&is.na(vals)
-    vi_chart(list(animation=FALSE,title=list(text=paste0(value_label," at ",fixed),subtext="Exact cross-section, not a marginal or conditional estimate"),
+    vi_chart(list(animation=FALSE,title=list(text=paste0(label," cross-section"),subtext=paste0(fixed,"; supplied grid values")),
       grid=list(left=80,right=35,top=85,bottom=65,containLabel=TRUE),tooltip=list(trigger="axis"),
       xAxis=list(type="value",name=label,nameLocation="middle",nameGap=30,min=min(axis),max=max(axis),inverse=length(axis)>1L&&axis[1]>axis[length(axis)]),
       yAxis=list(type="value",name=value_label,nameLocation="middle",nameGap=55,min=domain[1],max=domain[2]),
