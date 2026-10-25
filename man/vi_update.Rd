@@ -30,7 +30,16 @@ vi_update(
   y_max = NULL,
   font_size = NULL,
   background = NULL,
-  foreground = NULL
+  foreground = NULL,
+  color_by = NULL,
+  size_by = NULL,
+  label_by = NULL,
+  tooltip_fields = NULL,
+  color_limits = NULL,
+  size_limits = NULL,
+  size_range = NULL,
+  color_scale = NULL,
+  native = NULL
 )
 }
 \arguments{
@@ -61,6 +70,12 @@ vi_update(
 \item{x_min, x_max, y_min, y_max}{Explicit display bounds.}
 
 \item{font_size, background, foreground}{Base typography and display colors.}
+
+\item{color_by, size_by, label_by, tooltip_fields}{Supplied column mappings; explicit NULL removes a mapping.}
+
+\item{color_limits, size_limits, size_range, color_scale}{Native display scale settings.}
+
+\item{native}{Advanced native option override, including JavaScript callbacks.}
 }
 \value{
 Proxy invisibly after enqueue. vi_state() reports actual browser success/failure.

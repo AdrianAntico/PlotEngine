@@ -34,7 +34,7 @@ object is registered before \code{echarts.init}.}
 
 \item{init}{Named list of extra \code{echarts.init} options.}
 
-\item{group}{Value assigned to \code{chart.group}.}
+\item{group}{Shared identity-selection group. With connect=TRUE it also assigns \code{chart.group} for native ECharts action linking.}
 
 \item{connect}{When \code{TRUE}, the widget sets \code{chart.group} and calls
 \code{echarts.connect(group)}. \code{TRUE} requires \code{group}.

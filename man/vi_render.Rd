@@ -7,7 +7,7 @@
 vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
 }
 \arguments{
-\item{chart}{A \code{vi_chart()} value or a named ECharts option list.}
+\item{chart}{A retained \code{vi_visualization}, a \code{vi_chart()} value or a named ECharts option list.}
 
 \item{payload}{A \code{vi_payload()} value, or \code{NULL}.}
 
