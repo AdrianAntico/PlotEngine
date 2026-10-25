@@ -39,7 +39,7 @@ VisualizationIntelligence::Bars(
 )
 ```
 
-The named constructors render automatically when printed and remain retained charts for composition and live updates. `Bars()`, `Lines()`, `Areas()` and `Points()` expose common settings through R autocomplete; `Forest()`, `Ternary()` and `Surface3D()` keep the scientific owner's direct parameters. [Human and agent experience](inst/HUMAN_AGENT_EXPERIENCE.md) covers semantic designs, portable theme/preset registries and external-data specifications, with [ten installed runnable demonstrations](inst/examples/human-agent-experience.R) and a [live spec update app](inst/examples/human-agent-live-app.R).
+The named constructors render automatically when printed and remain retained charts for composition and live updates. `Bars()`, `Lines()`, `Areas()` and `Points()` expose common settings through R autocomplete; `Forest()`, `Ternary()` and `Surface3D()` keep the scientific owner's direct parameters. [Analytical intent discovery](inst/CAPABILITY_INTELLIGENCE.md) finds declared inputs and executable shared-spec templates. [Human and agent experience](inst/HUMAN_AGENT_EXPERIENCE.md) covers semantic designs, portable theme/preset registries and external-data specifications, with [ten installed runnable demonstrations](inst/examples/human-agent-experience.R) and a [live spec update app](inst/examples/human-agent-live-app.R).
 
 `vi_controls(theme = "vi-dark")` is the dark pair. Native ECharts options go through `vi_chart()`. The [gallery](GALLERY.md) has the rest of the constructors, including scenes, boards, vector fields, contours, transition views, and cartesian 3D.
 
