@@ -219,8 +219,10 @@ vi_config_update <- function(config,...) {
     keys=c("type","dimension","seriesIndex","min","max","pieces","categories"))
   out
 }
-.vi_config_mapping_check <- function(before,after) {
-  if(!identical(.vi_config_projection(before),.vi_config_projection(after)))
+.vi_config_mapping_check <- function(before,after,visual_domains=FALSE) {
+  a<-.vi_config_projection(before);b<-.vi_config_projection(after)
+  if(visual_domains)for(n in c("a","b")){p<-get(n);p$visualMap<-lapply(p$visualMap,function(m){m$min<-NULL;m$max<-NULL;m});assign(n,p)}
+  if(!identical(a,b))
     .vi_parameter_error("native options","cannot replace admitted data, roles, axes or analytical geometry",
       "Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification")
   # Required source/currentness and analytical qualifications may have a local

@@ -350,10 +350,11 @@ vi_as_controls <- function(controls) {
 #' @param option Named list in native ECharts shape. Indexes are 0-based
 #'   when ECharts itself uses 0-based indexes.
 #' @param controls A \code{vi_controls()} value, or \code{NULL} for defaults.
+#' @param metadata Optional supplied JSON-compatible metadata, retained separately from native options.
 #' @return A \code{vi_chart} list with \code{option} and \code{controls}.
 #' @export
-vi_chart <- function(option, controls = NULL) {
-  structure(
+vi_chart <- function(option, controls = NULL, metadata = NULL) {
+  out<-structure(
     list(
       contract = "visualizationintelligence.chart",
       version = .vi_contract_version,
@@ -362,6 +363,11 @@ vi_chart <- function(option, controls = NULL) {
     ),
     class = c("vi_chart", "list")
   )
+  if(!is.null(metadata)){
+    if(!is.list(metadata)||is.data.frame(metadata))stop("metadata requires a supplied object list",call.=FALSE)
+    vi_reject_nonfinite(metadata);out$metadata<-data.table::copy(metadata)
+  }
+  out
 }
 
 #' Print a payload.

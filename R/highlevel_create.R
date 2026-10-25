@@ -97,13 +97,19 @@ out<-lapply(components,function(p) {
 #' @param labels Logical visibility, NULL for family defaults, or vi_labels().
 #' @param config A reusable vi_config() profile.
 #' @param controls Optional owned vi_controls() renderer settings.
+#' @param color_by,size_by,label_by Supplied column names for native color, scatter size and labels.
+#' @param tooltip_fields Optional supplied columns shown by the native tooltip.
+#' @param color_limits,size_limits Optional explicit display domains, avoiding extent inference.
+#' @param size_range Minimum/maximum scatter diameter in pixels.
+#' @param color_scale Optional native color scale/palette.
 #' @return A vi_visualization, compatible with vi_widget(), vi_layout(), annotations,
 #'   saved HTML and RDS readback. Keep its prepared metadata for analytical use.
 #' @export
 vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components=NULL,
                       intervals=list(),mode="retain",method=NULL,missing=NULL,
                       data_settings=NULL,metadata=list(),x_type=NULL,title=TRUE,
-                      theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL,layers=NULL) {
+                      theme=NULL,palette=NULL,labels=NULL,config=vi_config(),controls=NULL,layers=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
+                      color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL) {
   provided<-names(match.call())
   if(!is.null(layers)) {
     if(!is.null(components)) .vi_parameter_error("layers","conflicts with components","Choose layers or components")
@@ -126,6 +132,7 @@ vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components
     config<-.vi_config_common(config,provided,title,theme,palette,labels)
     chart<-.vi_create_chart(data,x,y,type,group,y_axis,components,intervals,data_settings,metadata,x_type,compile=FALSE)
     chart$specification$controls<-controls
+    chart$specification$aesthetics<-mget(.vi_aesthetic_names,envir=environment(),inherits=FALSE)
     chart$specification$configuration<-config
     vi_chart(vi_plot_option(chart),controls)
     chart

@@ -4,9 +4,10 @@
 \alias{vi_chart}
 \title{Pair a native ECharts option with widget controls.}
 \usage{
-vi_chart(option, controls = NULL)
+vi_chart(option, controls = NULL, metadata = NULL)
 }
 \arguments{
+\item{metadata}{Optional supplied JSON-compatible metadata, retained separately from native options.}
 \item{option}{Named list in native ECharts shape. Indexes are 0-based
 when ECharts itself uses 0-based indexes.}
 

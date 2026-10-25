@@ -143,6 +143,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     option <- .vi_finish_option(option,d,paste("Supplied",s$distribution,"coordinates; method/reference retained, not inferred"))
   }
   option <- .vi_composition_option(option,d,s)
+  option <- .vi_aesthetic_option(option,x)
   .vi_present_option(option,s,d)
 })
 #' Render a retained prepared chart through the owned renderer
@@ -163,6 +164,7 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
   widget<-vi_render(vi_chart(option, x$specification$controls), payload,width=width,height=height,elementId=elementId)
   widget$x$option<-.vi_selection_dataset(widget$x$option,selection)
+  widget$x$option<-.vi_aesthetic_dataset(widget$x$option,x)
   vi_live(widget,x$prepared$metadata)
 }
 #' Render a prepared chart when printed

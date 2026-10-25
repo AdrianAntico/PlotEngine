@@ -4,7 +4,7 @@
   } else {
     w<-if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
     if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
-    metadata<-if(inherits(chart,"vi_process_scene"))chart$metadata else NULL;known<-!is.null(metadata)
+    metadata<-chart$metadata;known<-!is.null(metadata)
   }
   list(widget=w$x,metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
 }

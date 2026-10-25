@@ -13,15 +13,21 @@
 #' @param font_size,background,foreground Base typography and colors.
 #' @param tooltip_digits Optional displayed decimal precision (does not round supplied values).
 #' @param tooltip_formatter Explicit JavaScript formatter; NULL removes a prior native formatter.
+#' @param color_by,size_by,label_by,tooltip_fields Supplied column mappings; explicit NULL removes one.
+#' @param color_limits,size_limits,size_range,color_scale Native display scale settings.
 #' @param native Optional advanced native root override, merged with existing native intent.
 #' @return A new retained chart. This alone does not update a live browser.
 #' @export
 vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y_label=NULL,
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
- tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL) {
+ tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL) {
   provided<-names(match.call())
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
+  aesthetic_fields<-intersect(provided,.vi_aesthetic_names)
+  if(inherits(chart,"vi_chart")&&length(aesthetic_fields))stop("VI_AESTHETICS: use a retained data chart for column mappings",call.=FALSE)
+  if(length(aesthetic_fields))for(n in aesthetic_fields)chart$specification$aesthetics[n]<-list(values[[n]])
   if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
   vi_configure(chart,config=.vi_customize_config(chart,values,provided))
 }

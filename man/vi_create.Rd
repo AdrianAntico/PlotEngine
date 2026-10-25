@@ -4,31 +4,19 @@
 \alias{vi_create}
 \title{Create a polished chart directly from tabular or prepared data}
 \usage{
-vi_create(
-  data,
-  x,
-  y = NULL,
-  type = "bar",
-  group = NULL,
-  y_axis = NULL,
-  components = NULL,
-  intervals = list(),
-  mode = "retain",
-  method = NULL,
-  missing = NULL,
-  data_settings = NULL,
-  metadata = list(),
-  x_type = NULL,
-  title = TRUE,
-  theme = NULL,
-  palette = NULL,
-  labels = NULL,
-  config = vi_config(),
-  controls = NULL,
-  layers = NULL
-)
+vi_create(data, x, y = NULL, type = "bar", group = NULL, y_axis = NULL, 
+    components = NULL, intervals = list(), mode = "retain", method = NULL, 
+    missing = NULL, data_settings = NULL, metadata = list(), 
+    x_type = NULL, title = TRUE, theme = NULL, palette = NULL, 
+    labels = NULL, config = vi_config(), controls = NULL, layers = NULL, 
+    color_by = NULL, size_by = NULL, label_by = NULL, tooltip_fields = NULL, 
+    color_limits = NULL, size_limits = NULL, size_range = c(6, 
+        24), color_scale = NULL)
 }
 \arguments{
+\item{color_by, size_by, label_by, tooltip_fields}{Supplied display columns.}
+\item{color_limits, size_limits, size_range, color_scale}{Optional native display scale settings.}
+
 \item{data}{A data.table/data.frame or prepared analytical envelope.}
 
 \item{x}{One primary-table column name.}

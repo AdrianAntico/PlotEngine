@@ -4,31 +4,19 @@
 \alias{vi_customize}
 \title{Customize ordinary chart presentation without nested option lists}
 \usage{
-vi_customize(
-  chart,
-  title = NULL,
-  theme = NULL,
-  palette = NULL,
-  x_label = NULL,
-  y_label = NULL,
-  secondary_label = NULL,
-  x_rotate = NULL,
-  x_min = NULL,
-  x_max = NULL,
-  y_min = NULL,
-  y_max = NULL,
-  legend = NULL,
-  zoom = NULL,
-  labels = NULL,
-  font_size = NULL,
-  background = NULL,
-  foreground = NULL,
-  tooltip_digits = NULL,
-  tooltip_formatter = NULL,
-  native = NULL
-)
+vi_customize(chart, title = NULL, theme = NULL, palette = NULL, 
+    x_label = NULL, y_label = NULL, secondary_label = NULL, x_rotate = NULL, 
+    x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = NULL, 
+    zoom = NULL, labels = NULL, font_size = NULL, background = NULL, 
+    foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, 
+    native = NULL, color_by = NULL, size_by = NULL, label_by = NULL, 
+    tooltip_fields = NULL, color_limits = NULL, size_limits = NULL, 
+    size_range = NULL, color_scale = NULL)
 }
 \arguments{
+\item{color_by, size_by, label_by, tooltip_fields}{Supplied display columns; explicit NULL removes a mapping.}
+\item{color_limits, size_limits, size_range, color_scale}{Optional native display scale settings.}
+
 \item{chart}{A retained VI chart.}
 
 \item{title, theme, palette}{Common display settings.}

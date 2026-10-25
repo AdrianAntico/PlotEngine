@@ -46,7 +46,13 @@
     uses<-vapply(series,function(s)is.null(s$data)&&is.null(s$nodes)&&!is.null(s$encode),logical(1))
     if(!any(uses))return(NULL)
     refs<-unlist(lapply(series[uses],function(s)unlist(s$encode,use.names=FALSE)),use.names=FALSE)
-    columns<-if(!rows&&!callbacks&&is.character(refs))unique(refs) else names(chart$prepared$data)
+    vm<-.vi_config_components(option$visualMap);dims<-lapply(vm,`[[`,"dimension")
+    a<-chart$specification$aesthetics
+    generated<-vapply(vm,function(m)isTRUE(!is.null(a)&&m$id%in%c("vi-color","vi-size")),logical(1))
+    native_vm<-chart$specification$configuration$native$visualMap
+    numeric_dimension<-any(vapply(dims[!generated],is.numeric,logical(1)))||!is.null(native_vm)
+    extra<-c(unlist(Filter(is.character,dims),use.names=FALSE),a$color_by,a$size_by)
+    columns<-if(!rows&&!callbacks&&!numeric_dimension&&is.character(refs))unique(c(refs,extra)) else names(chart$prepared$data)
   } else columns<-names(chart$prepared$data)
   .vi_columns(chart$prepared$data,columns,"encode")
   if(rows) {

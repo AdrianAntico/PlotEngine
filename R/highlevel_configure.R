@@ -189,7 +189,7 @@
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
   resolved<-vi_resolve_config(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
     theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE)
-  .vi_config_mapping_check(before,resolved$option)
+  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics))
   resolved
 }
 #' Inspect freshly validated native options for a retained chart

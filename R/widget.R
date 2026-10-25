@@ -120,6 +120,6 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
       viewer.fill = TRUE
     )
   )
-  widget<-vi_live(widget,if(inherits(chart,"vi_process_scene"))chart$metadata else NULL)
+  widget<-vi_live(widget,chart$metadata)
   widget
 }
