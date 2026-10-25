@@ -827,6 +827,8 @@ HTMLWidgets.widget({
       chart = echarts.init(el, controls.theme || "vi", initOpts);
       chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true});
       motionFrom = (x && x.option) || null;
+      el.__viMotionPhase = "supplied";
+      el.__viMotionT = 1;
       var bound = bindHandlers(controls);
       var connected = applyGroup(controls);
       appliedWidth = 0;
@@ -926,6 +928,28 @@ HTMLWidgets.widget({
       return plans;
     }
 
+    function motionTriple(value) {
+      function n(v) {
+        return typeof v === "number" && isFinite(v) ? String(Math.round(v * 10000) / 10000) : String(v);
+      }
+      return n(value[0]) + ", " + n(value[1]) + ", " + n(value[2]);
+    }
+
+    // Hover text during a glide names the paint and the supplied target.
+    // A surface row stays an array, so the supplied triple comes from the plan.
+    function motionTooltip(params, plan) {
+      var item = params && params.data;
+      var visual = Array.isArray(item) ? item : (item && Array.isArray(item.value) ? item.value : null);
+      var supplied = item && Array.isArray(item.supplied) ? item.supplied : null;
+      if (!supplied && plan && params && typeof params.dataIndex === "number") {
+        var dest = plan.toRows[params.dataIndex];
+        if (dest) supplied = [dest.x, dest.y, dest.z];
+      }
+      if (!visual) return "";
+      if (!supplied) return "Drawn " + motionTriple(visual);
+      return "Drawn " + motionTriple(visual) + "<br>Supplied " + motionTriple(supplied);
+    }
+
     function paintGlide(base, plans, t) {
       var copy = {};
       for (var key in base) {
@@ -936,6 +960,7 @@ HTMLWidgets.widget({
         var plan = plans[p];
         var source = series[plan.index];
         var data = new Array(plan.toRows.length);
+        var surface = source.type === "surface";
         for (var i = 0; i < plan.toRows.length; i++) {
           var origin = plan.fromRows[plan.order[i]];
           var dest = plan.toRows[i];
@@ -943,22 +968,29 @@ HTMLWidgets.widget({
           var y = origin.y + (dest.y - origin.y) * t;
           var z = origin.z + (dest.z - origin.z) * t;
           var template = dest.template;
-          if (Array.isArray(template)) {
-            var row = template.slice();
+          var supplied = [dest.x, dest.y, dest.z];
+          if (surface || Array.isArray(template)) {
+            var row = (Array.isArray(template) ? template : template.value).slice();
             row[0] = x;
             row[1] = y;
             row[2] = z;
-            data[i] = row;
+            // A surface keeps array rows so visualMap still colors dimension 2.
+            // Paths and point clouds carry the seek target on the vertex.
+            data[i] = surface ? row : {value: row, supplied: supplied, viPaint: "visual"};
           } else {
             var item = {};
             for (var field in template) {
-              if (Object.prototype.hasOwnProperty.call(template, field)) item[field] = template[field];
+              if (Object.prototype.hasOwnProperty.call(template, field) && field !== "supplied" && field !== "viPaint") {
+                item[field] = template[field];
+              }
             }
             var value = template.value.slice();
             value[0] = x;
             value[1] = y;
             value[2] = z;
             item.value = value;
+            item.supplied = supplied;
+            item.viPaint = "visual";
             data[i] = item;
           }
         }
@@ -967,9 +999,27 @@ HTMLWidgets.widget({
           if (Object.prototype.hasOwnProperty.call(source, name)) seriesCopy[name] = source[name];
         }
         seriesCopy.data = data;
+        seriesCopy.tooltip = {show: true, formatter: (function(bound) {
+          return function(params) { return motionTooltip(params, bound); };
+        })(plan)};
         series[plan.index] = seriesCopy;
       }
       copy.series = series;
+      var notes = Array.isArray(copy.graphic) ? copy.graphic.slice() : [];
+      notes.push({
+        id: "vi-motion-state",
+        type: "text",
+        left: 18,
+        bottom: 10,
+        z: 100,
+        zlevel: 10,
+        style: {
+          text: "Visual paint. The supplied frame is the seek target.",
+          fill: "#9a3412",
+          font: "600 13px \"Segoe UI\", system-ui, sans-serif"
+        }
+      });
+      copy.graphic = notes;
       return copy;
     }
 
@@ -985,6 +1035,8 @@ HTMLWidgets.widget({
         if (mode === "merge" && chartLive()) {
           glideToken += 1;
           motionFrom = null;
+          el.__viMotionPhase = "supplied";
+          el.__viMotionT = 1;
           chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls));
           unbind();
           var bound = bindHandlers(controls);
@@ -1002,20 +1054,22 @@ HTMLWidgets.widget({
           var plan = glidePlan(motionFrom, nextOption);
           var token = ++glideToken;
           var keys = null;
-          function applySpatial(option) {
+          function applySpatial(option, phase, at) {
             if (!chartLive() || token !== glideToken) return false;
             chart.setOption(shownOption(option, controls, true), {notMerge: true});
             motionFrom = option;
+            el.__viMotionPhase = phase;
+            el.__viMotionT = at;
             return true;
           }
           if (!plan) {
-            applySpatial(nextOption);
+            applySpatial(nextOption, "supplied", 1);
           } else {
             var started = (window.performance && performance.now) ? performance.now() : Date.now();
             var glideMs = 1500;
             var glideGap = 100;
             var lastPaint = started;
-            applySpatial(paintGlide(nextOption, plan, 0));
+            applySpatial(paintGlide(nextOption, plan, 0), "visual", 0);
             function tick(now) {
               if (token !== glideToken || !chartLive()) return;
               if (keys === null && window.VISelection) {
@@ -1023,7 +1077,7 @@ HTMLWidgets.widget({
               }
               var elapsed = now - started;
               if (elapsed >= glideMs) {
-                applySpatial(nextOption);
+                applySpatial(nextOption, "supplied", 1);
                 if (keys && keys.length && window.VISelection) {
                   try { window.VISelection.select(chart, keys, true, true); } catch (ignore) {}
                 }
@@ -1033,7 +1087,7 @@ HTMLWidgets.widget({
                 lastPaint = now;
                 var u = elapsed / glideMs;
                 var eased = u * u * (3 - 2 * u);
-                applySpatial(paintGlide(nextOption, plan, eased));
+                applySpatial(paintGlide(nextOption, plan, eased), "visual", eased);
               }
               requestAnimationFrame(tick);
             }
@@ -1056,6 +1110,8 @@ HTMLWidgets.widget({
         chart = null;
         glideToken += 1;
         motionFrom = null;
+        el.__viMotionPhase = "supplied";
+        el.__viMotionT = 1;
         authoredView = null;
         appliedWidth = 0;
         appliedHeight = 0;
