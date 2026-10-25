@@ -1,0 +1,40 @@
+{
+  "tested_source": "a29342a29cfe256b9d079aea0740bd90b188d19d",
+  "engine": "6.1.0",
+  "installed_expectations": 13,
+  "live_checks": {
+    "visible_matrix_axis_labels": true,
+    "initial_roc": true,
+    "initial_pr": true,
+    "model_a_roc": true,
+    "model_a_pr": true,
+    "model_a_cells": true,
+    "model_b_roc": true,
+    "model_b_pr": true,
+    "model_b_cells": true,
+    "four_actual_cells": true,
+    "same_three_instances": true,
+    "current_scenario_metadata": true,
+    "supplied_simulated_kind": true,
+    "supplied_unit_refs": true,
+    "exact_cell_tooltip": true,
+    "model_specific_context": true
+  },
+  "portable_checks": {
+    "portable_roc": true,
+    "portable_precision_recall": true,
+    "portable_counts": true,
+    "same_instances": true,
+    "typed_model_threshold": true
+  },
+  "history": [
+    "Initial authored fixture reused scenario and entity roles; corrected with separate supplied result_id.",
+    "Initial unit metadata used free-form labels; corrected to existing column-reference unit records.",
+    "Compact initial drawing hid predicted-class labels and overlapped a y-axis title; explicit label spacing corrected. Original outcomes retained locally."
+  ],
+  "limits": [
+    "literal supplied rounded rates/counts, not computed metrics",
+    "six supplied registered operating points; no threshold interpolation or optimization",
+    "no model ranking, AUC, uncertainty estimation, deployment or performance claim"
+  ]
+}

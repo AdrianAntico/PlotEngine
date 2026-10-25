@@ -12,7 +12,9 @@ Demonstrated native families: bar, line, scatter, pie, candlestick, heatmap, gra
 
 Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, supplied interval fans, linked charts, a transition-system board, parallel-coordinate ensembles, and evolution playback over supplied frames.
 
-Not demonstrated, and not bundled: geographic maps (no GeoJSON is registered) and every `echarts-gl` chart (bar3D, scatter3D, surface, globe, graphGL). Pictorial bar, theme river, and the Apache data-transform example pages are also absent. Do not read this gallery as a copy of every page at https://echarts.apache.org/examples/en/.
+Cartesian 3D is a VI adapter over ECharts-GL 2.1.0, which is vendored beside the ECharts 6.1.0 pin. The series types `surface`, `scatter3D`, and `line3D` are GL series. `vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` arrange the rows you supply. A function passed to `vi_evolution()` rebuilds one of those charts for each supplied frame. Globe, bar3D, graphGL, and ray-marched volume are not included.
+
+Not demonstrated: geographic maps (no GeoJSON is registered), globe, bar3D, graphGL, and volume rendering. Pictorial bar, theme river, and the Apache data-transform example pages are also absent. Do not read this gallery as a copy of every page at https://echarts.apache.org/examples/en/.
 
 # VisualizationIntelligence
 
@@ -94,6 +96,18 @@ Previews use one width. The light and dark cafe charts lead. Each picture is the
 <img src="man/figures/vi-evolution.png" width="240" alt="Supplied-state bar chart with frame controls">
 <img src="man/figures/vi-surface.png" width="240" alt="Supplied density grid and two cross-section lines">
 <img src="man/figures/vi-fan.png" width="240" alt="Supplied interval fan and simulation trajectories">
+</p>
+
+### Cartesian 3D
+
+<p>
+<img src="man/figures/vi-surface-3d.png" width="240" alt="Supplied response surface with two modes">
+<img src="man/figures/vi-surface-3d-dark.png" width="240" alt="The same response surface on the dark theme">
+<img src="man/figures/vi-points-3d.png" width="240" alt="Two supplied point clouds sized and colored by a supplied column">
+<img src="man/figures/vi-paths-3d.png" width="240" alt="Two supplied state paths, one orbit and one lift">
+<img src="man/figures/vi-vectors-3d.png" width="240" alt="Supplied planar rotation with a mark on each endpoint">
+<img src="man/figures/vi-evolution-3d.png" width="240" alt="Supplied forecast density at baseline time 1, with frame controls">
+<img src="man/figures/vi-network-evolution.png" width="240" alt="Supplied Data, Fit, and Report roles with frame controls">
 </p>
 
 ## Supplied flow field
@@ -535,6 +549,219 @@ VisualizationIntelligence::vi_board_html(
 
 </details>
 
+## Supplied spatial states
+
+**VI, on ECharts-GL.** These constructors return a `vi_chart`. A field you pass through `native` replaces the matching default. Dragging rotates the box, the wheel zooms, and a frame that repeats the authored camera keeps the pose you are holding. The package does not fit a surface, estimate a density, or insert vertices.
+
+The z title is drawn on the axis. The x and y titles sit in the margin: the GL name offset for those two axes falls inside the box. The box is a cube in view space. Set `xlim`, `ylim`, and `zlim` when the columns share a unit and a small range should stay small. A surface requires one complete rectangular grid, in first-appearance x and y order. A missing or repeated pair is refused. A registered empty frame draws the axes and omits the series.
+
+### Response surface
+
+<img src="man/figures/vi-surface-3d.png" width="720" alt="Supplied response surface, light theme, two modes colored from navy to amber">
+
+<img src="man/figures/vi-surface-3d-dark.png" width="720" alt="The same supplied response surface on vi-dark">
+
+**VI.** `vi_surface_3d()` colors by the supplied z column. The wireframe is the supplied grid. The second picture is `vi_controls(theme = "vi-dark")`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+xs <- seq(-3, 3, length.out = 41)
+ys <- seq(-3, 3, length.out = 41)
+response <- data.table::CJ(x = xs, y = ys, sorted = FALSE)
+response[, z := exp(-((x - 1)^2 + (y + 0.4)^2) / 0.8) +
+  0.65 * exp(-((x + 1.1)^2 + (y - 0.9)^2) / 1.1)]
+VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_surface_3d(
+  response, "x", "y", "z",
+  title = "Supplied response",
+  x_label = "Parameter 1", y_label = "Parameter 2", z_label = "Response"
+), width = 960, height = 640)
+```
+
+</details>
+
+### Point cloud
+
+<img src="man/figures/vi-points-3d.png" width="720" alt="Two supplied clusters, point size and color taken from a supplied density column">
+
+**VI.** `vi_points_3d()` draws one mark per supplied row. `size_range` is a linear visual scale of that column. `size_range = NULL` uses the column as pixel size. Neither scale estimates a volume.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+k <- seq_len(280)
+ang <- k * 0.41
+rad <- (k %% 40) / 40
+cloud <- data.table::data.table(
+  x = c(1 + rad * cos(ang), -1.1 + rad * 0.85 * cos(ang * 1.2)),
+  y = c(-0.4 + rad * sin(ang), 0.9 + rad * 0.85 * sin(ang * 1.2)),
+  z = c(0.15 + ((k * 17) %% 100) / 100, 0.2 + ((k * 13) %% 100) / 120)
+)
+cloud[, density := exp(-((x - 1)^2 + (y + 0.4)^2)) +
+  0.7 * exp(-((x + 1.1)^2 + (y - 0.9)^2))]
+VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_points_3d(
+  cloud, "x", "y", "z", color = "density", size = "density",
+  title = "Supplied sample",
+  x_label = "Parameter 1", y_label = "Parameter 2", z_label = "Draw",
+  point_size = 8, size_range = c(5, 16)
+), width = 960, height = 640)
+```
+
+</details>
+
+### State paths
+
+<img src="man/figures/vi-paths-3d.png" width="720" alt="Navy orbit and amber lift, each a supplied sequence of vertices">
+
+**VI.** `vi_path_3d()` keeps the vertex order and the first-appearance order of the path ids. The line connects those vertices. It does not integrate a differential equation.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+t <- seq(0, 4 * pi, length.out = 72)
+orbits <- data.table::data.table(
+  path = rep(c("orbit", "lift"), each = length(t)),
+  x = c(sin(t), 0.45 * sin(t)),
+  y = c(cos(t), 0.45 * cos(t)),
+  z = c(t / (4 * pi), t / (2 * pi))
+)
+VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_path_3d(
+  orbits, "x", "y", "z", "path",
+  title = "Supplied state paths",
+  x_label = "State 1", y_label = "State 2", z_label = "State 3"
+), width = 960, height = 640)
+```
+
+</details>
+
+### Dynamical field
+
+<img src="man/figures/vi-vectors-3d.png" width="720" alt="Supplied rotation in the plane, each segment ending in a dot, on shared axis limits">
+
+**VI.** `vi_vectors_3d()` draws each supplied pair of endpoints as its own `line3D` and marks the end. `lines3D` is not used: that GL series lays out globe and geo3D only, so a cartesian vector would not draw. The shared limits keep the small vertical component from filling the cube.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+field <- data.table::CJ(
+  x = seq(-2, 2, length.out = 6), y = seq(-2, 2, length.out = 6), sorted = FALSE
+)
+field[, `:=`(z = 0, xe = x - 0.45 * y, ye = y + 0.45 * x, ze = 0.35 * sin(x))]
+VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_vectors_3d(
+  field, "x", "y", "z", "xe", "ye", "ze",
+  title = "Supplied dynamical field",
+  x_label = "State 1", y_label = "State 2", z_label = "State 3",
+  xlim = c(-3, 3), ylim = c(-3, 3), zlim = c(-3, 3)
+), width = 960, height = 640)
+```
+
+</details>
+
+### Forecast density over supplied frames
+
+<img src="man/figures/vi-evolution-3d.png" width="720" alt="Baseline time 1 forecast density, with scenario and frame controls">
+
+<img src="man/figures/vi-evolution-3d-next.png" width="720" alt="The same widget after Next, showing baseline time 2">
+
+**VI.** The frame player accepts a function from one supplied frame to a chart. The mass column is computed before `vi_prepare_frames()`. Baseline time 3 is in the registry and has no rows, so that frame has axes and no surface. The second picture is the installed widget after Next. A browser check then set the camera alpha to 61 and clicked Previous; alpha read back as 61, with beta 40 and distance 180.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+bin <- seq(-2, 2, length.out = 15)
+horizon <- 1:8
+density <- data.table::CJ(outcome = bin, horizon = horizon, sorted = FALSE)
+frames_dt <- data.table::rbindlist(lapply(c(1L, 2L), function(step) {
+  part <- data.table::copy(density)
+  part[, `:=`(
+    scenario = "baseline", time = step,
+    mass = dnorm(outcome, mean = 0.15 * horizon, sd = 0.35 + 0.12 * step)
+  )]
+  part
+}))
+alt <- data.table::copy(density)
+alt[, `:=`(scenario = "alternative", time = 1L, mass = dnorm(outcome, mean = -0.35, sd = 0.55))]
+frames_dt <- rbind(frames_dt, alt)
+frames_dt[, `:=`(
+  id = paste(scenario, time, outcome, horizon, sep = "|"),
+  time = as.integer(time)
+)]
+registry <- data.table::data.table(
+  scenario = c("baseline", "baseline", "baseline", "alternative"),
+  time = c(1L, 2L, 3L, 1L)
+)
+frames <- VisualizationIntelligence::vi_prepare_frames(
+  frames_dt, "time", "id", scenario = "scenario", frame_registry = registry
+)
+VisualizationIntelligence::vi_evolution(
+  function(frame) {
+    VisualizationIntelligence::vi_surface_3d(
+      frame, "outcome", "horizon", "mass",
+      title = "Supplied forecast density",
+      x_label = "Outcome", y_label = "Horizon", z_label = "Density"
+    )
+  },
+  frames,
+  labels = c("Baseline, time 1", "Baseline, time 2", "Baseline, empty time 3", "Alternative, time 1"),
+  interval = 700, width = 960, height = 560
+)
+```
+
+</details>
+
+### Supplied relationships
+
+<img src="man/figures/vi-network-evolution.png" width="720" alt="Data, Fit, and Report with the supplied-frame controls on the first state">
+
+**VI.** This is the existing process scene and the existing frame player. Frame 2 supplies Data and Report only. The picture is frame 1.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+nodes <- data.frame(
+  time = c(1L, 1L, 1L, 2L, 2L),
+  id = c("data", "fit", "report", "data", "report"),
+  x = c(150, 330, 510, 180, 470),
+  y = c(160, 160, 160, 168, 108),
+  width = 100, height = 42,
+  label = c("Data", "Fit", "Report", "Data", "Report"),
+  stringsAsFactors = FALSE
+)
+links <- data.frame(
+  time = c(1L, 1L, 2L),
+  id = c("data-fit", "fit-report", "data-report"),
+  from = c("data", "fit", "data"),
+  to = c("fit", "report", "report"),
+  stringsAsFactors = FALSE
+)
+node_frames <- VisualizationIntelligence::vi_prepare_frames(nodes, "time", "id")
+link_frames <- VisualizationIntelligence::vi_prepare_frames(
+  links, "time", "id", frame_registry = data.frame(time = 1:2)
+)
+related <- VisualizationIntelligence::vi_prepare_relationship_frames(
+  node_frames, link_frames, "from", "to"
+)
+VisualizationIntelligence::vi_evolution(
+  VisualizationIntelligence::vi_process_scene(
+    related, x = "x", y = "y", width = "width", height = "height", label = "label",
+    transition = FALSE, title = "Supplied relationships",
+    x_range = c(40, 620), y_range = c(40, 280)
+  ),
+  related, labels = c("Three supplied roles", "Fit absent"),
+  interval = 700, width = 960, height = 480
+)
+```
+
+</details>
+
+On this machine, building a 20,000-point chart averaged 3 ms over 10 calls, and a 60 by 60 surface averaged 8 ms. In headless Chrome with the GPU left on, `setOption` of those same widgets returned in 44 ms and 50 ms, and the `finished` event followed at 49 ms and 53 ms. A `viewControl` update finished in about 30 ms. `performance.memory.usedJSHeapSize` stayed at 64,000,000 bytes across that second paint.
+
 ## Available in this version
 
 - Native ECharts options: bars, lines, pies, radar, boxplot, calendar heatmap, tree, two axes, zoom, a toolbox, and click handlers.
@@ -548,7 +775,8 @@ VisualizationIntelligence::vi_board_html(
 - A supplied scalar field with the two selected cross-sections (`vi_surface_views()`). Absent cells and explicit missing values stay broken on the line.
 - A supplied interval fan (`vi_interval_fan()`) beside separately supplied trajectories.
 - Parallel coordinates for a supplied numeric ensemble (`vi_parallel()`).
-- Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame.
+- Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame. A function from a supplied frame to a chart rebuilds a cartesian 3D view for each registered state.
+- Cartesian 3D for supplied grids, point clouds, paths, and endpoint vectors (`vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, `vi_vectors_3d()`), drawn by vendored ECharts-GL 2.1.0.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
 
 Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.
@@ -565,7 +793,7 @@ From a local source tree, into a library you choose:
 install.packages("path/to/VisualizationIntelligence", repos = NULL, type = "source")
 ```
 
-R >= 4.1.0. The package imports htmlwidgets, data.table, htmltools, jsonlite, and tools. ECharts 6.1.0 is pinned inside the package.
+R >= 4.1.0. The package imports htmlwidgets, data.table, htmltools, jsonlite, and tools. ECharts 6.1.0 is pinned inside the package. ECharts-GL 2.1.0 is vendored beside it for cartesian 3D.
 
 ## Cafe orders
 

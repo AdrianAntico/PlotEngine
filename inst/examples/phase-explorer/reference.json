@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "purpose": "Expected supplied values frozen before dynamic shared-player execution",
+  "states": [
+    {
+      "time": 0,
+      "phase": [
+        [
+          0.1,
+          0.15
+        ],
+        [
+          2.9,
+          1.9
+        ]
+      ],
+      "x": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0,
+          2.9
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0.15
+        ],
+        [
+          0,
+          1.9
+        ]
+      ],
+      "kinds": [
+        "observed",
+        "simulated"
+      ]
+    },
+    {
+      "time": 0.5,
+      "phase": [
+        [
+          0.35,
+          0.45
+        ],
+        null
+      ],
+      "x": [
+        [
+          0.5,
+          0.35
+        ],
+        null
+      ],
+      "y": [
+        [
+          0.5,
+          0.45
+        ],
+        null
+      ],
+      "kinds": [
+        "observed"
+      ]
+    },
+    {
+      "time": 1.8,
+      "phase": [
+        null,
+        [
+          2.2,
+          1.35
+        ]
+      ],
+      "x": [
+        null,
+        [
+          1.8,
+          2.2
+        ]
+      ],
+      "y": [
+        null,
+        [
+          1.8,
+          1.35
+        ]
+      ],
+      "kinds": [
+        "simulated"
+      ]
+    },
+    {
+      "time": 6,
+      "phase": [
+        null,
+        null
+      ],
+      "x": [
+        null,
+        null
+      ],
+      "y": [
+        null,
+        null
+      ],
+      "kinds": []
+    }
+  ],
+  "invariants": [
+    "same three chart instances across normal seeks",
+    "exact supplied key and state-kind metadata in each view",
+    "full contextual supplied trajectory coordinates unchanged",
+    "no marker for absent entity",
+    "explicit empty frame retained",
+    "no nearest or interpolated states"
+  ]
+}

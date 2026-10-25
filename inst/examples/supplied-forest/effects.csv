@@ -1,0 +1,9 @@
+scenario,id,label,estimate,lower,upper
+Reference,20,Shared parameter,-0.4,-0.9,0.2
+Reference,10,Shared parameter,0,-0.2,0.4
+Reference,30,Interaction,0.7,NA,NA
+Reference,40,Scale parameter,1.2,0.8,1.8
+Alternative,20,Shared parameter,-0.1,-0.6,0.5
+Alternative,10,Shared parameter,0.3,0.1,0.6
+Alternative,30,Interaction,0.5,0.2,0.9
+Alternative,40,Scale parameter,1.8,1.2,2.3

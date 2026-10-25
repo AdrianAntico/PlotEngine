@@ -1,0 +1,38 @@
+{
+  "tested_source": "09ecabc23550f2d94dc5ae28260202bc291a7ee0",
+  "installed_expectations": 14,
+  "engine": "6.1.0",
+  "live_checks": {
+    "phase_exact_0": true,
+    "x_exact_0": true,
+    "y_exact_0": true,
+    "metadata_0": true,
+    "phase_exact_0.5": true,
+    "x_exact_0.5": true,
+    "y_exact_0.5": true,
+    "metadata_0.5": true,
+    "phase_exact_1.8": true,
+    "x_exact_1.8": true,
+    "y_exact_1.8": true,
+    "metadata_1.8": true,
+    "phase_exact_6": true,
+    "x_exact_6": true,
+    "y_exact_6": true,
+    "metadata_6": true,
+    "same_three_instances": true,
+    "context_paths_unchanged": true
+  },
+  "portable_checks": {
+    "three_offline_players": true,
+    "exact_coordinated_markers": true,
+    "same_instances": true,
+    "simulated_metadata": true,
+    "registered_empty_state": true
+  },
+  "limits": [
+    "supplied finite fixture, ten registered states; no large-data or throughput claim",
+    "markers only at exact supplied coordinates; contextual lines are visual connections",
+    "uniform playback cadence does not represent elapsed-time distance"
+  ],
+  "history": "Initial file: navigation blocked by browser protocol restriction; supported loopback preview subsequently authorized. No browser restriction was overridden."
+}

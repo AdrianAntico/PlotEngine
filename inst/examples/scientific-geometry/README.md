@@ -25,3 +25,7 @@ All three CSVs are illustrative supplied exports, not empirical results or estim
 ## Limits
 
 Requires complete plain numeric coordinates; split discontinuities into supplied paths. Inf/NaN retain native transport refusal. Paths need at least two vertices. Vector IDs and source-row mappings are retained, but these adapters do not claim persistent selection across reordered data. Pixel aspect ratio is not automatically constrained; axis labels/scales are explicit. Native overrides are deliberate caller edits. Large-data throughput, filled regions, raster posterior surfaces and 3D geometry are not qualified by these examples.
+
+## Straight-vector drawing correction
+
+Source `0af22aef2b0a12e6d877f84f678d5b2ef7b5c18d` explicitly sets native `lineStyle.curveness=0`. The earlier ECharts 6.1.0 default was 0.2: endpoints and their tooltips were retained, but the connecting arrows bent. The earlier screenshots/receipts above are preserved and do not establish straight-vector geometry. `vector-straight-results.json` records four focused browser checks on the correction, including all twelve actual segment endpoints and absent curve control points, plus four installed endpoint/ownership expectations. No renderer or supplied coordinates were changed.
