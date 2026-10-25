@@ -1,0 +1,20 @@
+{
+  "tested_source": "d26e7e853e52cad83d1088ad56a96ced93d4b88b",
+  "engine": "6.1.0",
+  "checks": {
+    "outer_band_values": true,
+    "outer_endpoint_values": true,
+    "central_band_values": true,
+    "central_endpoint_values": true,
+    "all_band_and_endpoint_graphics_drawn": true,
+    "supplied_estimates": true,
+    "updated_interval_values": true,
+    "removed_outer_series": true,
+    "updated_estimates": true,
+    "supplied_simulation_paths": true,
+    "same_two_instances": true,
+    "current_scenario_metadata": true,
+    "retained_supplied_uncertainty": true,
+    "saved_board_reopened": true
+  }
+}
