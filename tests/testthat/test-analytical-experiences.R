@@ -2,7 +2,7 @@
 
 source_example <- function(file) {
   env <- new.env(parent = globalenv())
-  sys.source(file.path("..", "..", "inst", "examples", file), env)
+  sys.source(system.file("examples", file, package="VisualizationIntelligence", mustWork=TRUE), env)
   env
 }
 
