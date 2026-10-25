@@ -1,6 +1,6 @@
 # Four-hour VisualizationIntelligence product sprint
 
-Implemented source through `17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c`; main is active development. Historical acceptance remains bound to its original source. No release promotion or blanket competitive-superiority score is asserted.
+Implemented source through `7ce6c0b48c5b67cf41f34d22c7d8c702ccd5d296`; main is active development. Historical acceptance remains bound to its original source. No release promotion or blanket competitive-superiority score is asserted.
 
 ## Ordinary charts and composition
 
@@ -31,7 +31,7 @@ This partitions before construction, avoiding an invalid global chart with repea
 
 Use `vi_selection(chart,"entity",scope="entity")` for repeated entities. Grouped marks, absent/returning entities and nested process groups retain the same supplied identity semantics. Boards, tabs, sections and facets accept `link="observations", link_mode="selection"` to share identities without native positional tooltip/zoom actions. Default `link_mode="all"` preserves native linking; use it when the positional relationship is intended.
 
-Tabs also provide Arrow/Home/End navigation, roving focus, labelled tab/panel relationships and a named `label=` argument through the same reveal/resize lifecycle. This is scoped keyboard usability rather than a full accessibility audit.
+Existing boards/report sections can be whole tab entries: `vi_tabs(list(Overview=board, Details=sections), link="entities", link_mode="selection")`. Composed entries default to auto height; fixed-height composed entries scroll. Mobile player controls reserve their actual height without clipping the chart; removing controls restores the authored height. Tabs also provide Arrow/Home/End navigation, roving focus, labelled tab/panel relationships and a named `label=` argument through the same reveal/resize lifecycle. This is scoped keyboard usability rather than a full accessibility audit.
 
 ## Live customization without another grammar
 
@@ -49,6 +49,7 @@ Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))`
 
 | Experience | Example |
 | --- | --- |
+| Complete board/report workspace with shared playback and mobile sizing | `tabbed-workspace.R` |
 | Direct table/date/scenario creation and Shiny rebinding | `direct-evolution-app.R` |
 | Dynamically mounted outputs, batching, timeout and retry | `dynamic-outputs-app.R` |
 | Supplied 2D/3D changes through one player | `dimensional-evolution.R` |
@@ -68,6 +69,8 @@ Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))`
 | Supplied ternary compositions and selected component inspection | `supplied-compositions.R`, `supplied-compositions-app.R` |
 | Supplied joint boundaries, original draws and marginal curves | `joint-posterior.R`, `joint-posterior-app.R` |
 | Supplied 3D vector/path/particle evolution | `transport-3d.R`, `transport-3d-app.R` |
+| Supplied cohort/stage flows with original counts | `staged-flows.R`, `staged-flows-app.R` |
+| Supplied hierarchy point values with explicit companion intervals | `hierarchy-intervals.R`, `hierarchy-intervals-app.R` |
 | Supplied categorical estimates/endpoints | `supplied-forest.R`, `supplied-forest-app.R` |
 
 Owner examples retain their own exact-source browser receipts alongside the workflow; their independent evidence is not transferred to newer commits. Existing transition-system, parameter-ensemble, scientific geometry, event-time, rectangle and surface examples remain available. No scientific states, probabilities, estimates, densities or diagnostic statistics are calculated by these workflows.

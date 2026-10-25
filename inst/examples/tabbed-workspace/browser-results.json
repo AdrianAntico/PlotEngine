@@ -1,0 +1,470 @@
+{
+  "checks": [
+    {
+      "name": "existing-board-and-sections-materialize-four-common-lifecycle-players",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792956840409",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "frame": 1
+        },
+        {
+          "id": "ec_1792956840410",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "frame": 1
+        },
+        {
+          "id": "ec_1792956840411",
+          "group": "",
+          "width": 100,
+          "count": 3,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "frame": 1
+        },
+        {
+          "id": "ec_1792956840412",
+          "group": "",
+          "width": 100,
+          "count": 3,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "frame": 1
+        }
+      ]
+    },
+    {
+      "name": "physical-supplied-identity-selection-links-hidden-report-peers",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792956840409",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 1
+        },
+        {
+          "id": "ec_1792956840410",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 1
+        },
+        {
+          "id": "ec_1792956840411",
+          "group": "",
+          "width": 100,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 1
+        },
+        {
+          "id": "ec_1792956840412",
+          "group": "",
+          "width": 100,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 1
+        }
+      ]
+    },
+    {
+      "name": "coordinated-empty-frame-retains-latent-identity-across-tabbed-displays",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792956840409",
+          "group": "",
+          "width": 496,
+          "count": 0,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [],
+            "latent": [
+              "node:19:character:character2:VA"
+            ]
+          },
+          "frame": 2
+        },
+        {
+          "id": "ec_1792956840410",
+          "group": "",
+          "width": 496,
+          "count": 0,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [],
+            "latent": [
+              "node:19:character:character2:VA"
+            ]
+          },
+          "frame": 2
+        },
+        {
+          "id": "ec_1792956840411",
+          "group": "",
+          "width": 100,
+          "count": 0,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [],
+            "latent": [
+              "node:19:character:character2:VA"
+            ]
+          },
+          "frame": 2
+        },
+        {
+          "id": "ec_1792956840412",
+          "group": "",
+          "width": 100,
+          "count": 0,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [],
+            "latent": [
+              "node:19:character:character2:VA"
+            ]
+          },
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "name": "returning-supplied-rows-restore-selection-without-reinitializing",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792956840409",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840410",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840411",
+          "group": "",
+          "width": 100,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840412",
+          "group": "",
+          "width": 100,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        }
+      ]
+    },
+    {
+      "name": "keyboard-reveal-auto-sizes-the-existing-report-sections",
+      "pass": true,
+      "detail": {
+        "height": 852,
+        "scroll": 852,
+        "style": "auto"
+      }
+    },
+    {
+      "name": "nested-report-collapse-retains-all-chart-instances-and-selection",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792956840409",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840410",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840411",
+          "group": "",
+          "width": 466,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840412",
+          "group": "",
+          "width": 466,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        }
+      ]
+    },
+    {
+      "name": "mobile-board-flows-without-clipping-inside-auto-height-tab",
+      "pass": true,
+      "detail": {
+        "height": 904,
+        "scroll": 904,
+        "tops": [
+          66.59375,
+          514.59375
+        ],
+        "widths": [
+          498,
+          498
+        ]
+      }
+    },
+    {
+      "name": "player-controls-and-canvas-fit-inside-the-composed-mobile-cell",
+      "pass": true,
+      "detail": [
+        {
+          "id": "workspace-bars",
+          "height": 351,
+          "canvas": 351,
+          "bottom": 497.59375,
+          "cellBottom": 498.59375,
+          "priority": "important"
+        },
+        {
+          "id": "workspace-points",
+          "height": 430,
+          "canvas": 430,
+          "bottom": 945.59375,
+          "cellBottom": 946.59375,
+          "priority": ""
+        }
+      ]
+    },
+    {
+      "name": "responsive-workspace-keeps-all-player-positions-and-identities",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ec_1792956840409",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840410",
+          "group": "",
+          "width": 496,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840411",
+          "group": "",
+          "width": 466,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        },
+        {
+          "id": "ec_1792956840412",
+          "group": "",
+          "width": 466,
+          "count": 3,
+          "selection": {
+            "keys": [
+              "node:19:character:character2:VA"
+            ],
+            "active": [
+              "node:19:character:character2:VA"
+            ],
+            "latent": []
+          },
+          "frame": 3
+        }
+      ]
+    },
+    {
+      "name": "removing-controls-restores-original-height-and-priority-without-remount",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792956840409",
+        "after": "ec_1792956840409",
+        "height": 430,
+        "canvas": 430,
+        "priority": "",
+        "cell": 430,
+        "controls": false
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
