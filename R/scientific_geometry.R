@@ -57,7 +57,7 @@ vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
     coords=list(list(d[[x]][i],d[[y]][i]),list(d[[xend]][i],d[[yend]][i]))))
   s <- list(id="supplied-vectors",name="Supplied vectors",type="lines",coordinateSystem="cartesian2d",
     polyline=FALSE,large=FALSE,symbol=list("none","arrow"),symbolSize=arrow_size,
-    lineStyle=list(color=color,width=width,opacity=.9),data=items,
+    lineStyle=list(color=color,width=width,opacity=.9,curveness=0),data=items,
     tooltip=list(formatter=htmlwidgets::JS("function(p){var d=p.data;var n=String(d.name).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});return n+'<br>Start: ('+d.coords[0].join(', ')+')<br>End: ('+d.coords[1].join(', ')+')';}")))
   m <- z$metadata;m$geometry <- list(type="supplied_vector_endpoints",
     mapping=list(x=x,y=y,xend=xend,yend=yend,id=id),input_rows=seq_len(nrow(d)),
