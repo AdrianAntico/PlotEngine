@@ -6,7 +6,7 @@
 }
 
 #' Discover maintained capabilities by declared analytical intent
-#' @param intent A nonempty analytical question or intent phrase.
+#' @param intent A nonempty analytical intent, or NULL for a compact start guide.
 #' @param limit Maximum number of results (positive integer).
 #' @param include_unavailable Include roadmap and deferred capabilities.
 #' @param compact Return small executable cards instead of full discovery descriptions.
@@ -16,10 +16,9 @@
 #' @param input_kind Explicit primary input representation, such as table or prepared_network.
 #' @return Compact records with explicit inputs, shared specifications, examples and limitations.
 #' @export
-vi_discover <- function(intent, limit=5L, include_unavailable=FALSE,
+vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
                         compact=FALSE, roles=NULL, interactions=NULL,
                         executable=FALSE, input_kind=NULL) {
-  .vi_hl_text(intent, "intent", FALSE)
   if(!is.numeric(limit)||length(limit)!=1L||is.na(limit)||!is.finite(limit)||
      limit<1||limit!=floor(limit)) stop("limit must be a positive integer",call.=FALSE)
   if(!is.logical(include_unavailable)||length(include_unavailable)!=1L||is.na(include_unavailable))
@@ -34,7 +33,14 @@ vi_discover <- function(intent, limit=5L, include_unavailable=FALSE,
     if(!is.null(value)&&(!is.character(value)||anyNA(value)||any(!nzchar(value))))
       stop(n," must be explicit character names or NULL",call.=FALSE)
   }
-  catalog <- vi_capability_catalog(); query <- .vi_intent_tokens(intent)
+  catalog <- vi_capability_catalog()
+  if(is.null(intent)) {
+    if(!is.null(roles)||!is.null(interactions)||!is.null(input_kind))
+      stop("Supply an explicit intent when filtering roles, interactions or input_kind",call.=FALSE)
+    return(catalog$discovery_contract$agent_start)
+  }
+  .vi_hl_text(intent,"intent",FALSE)
+  query <- .vi_intent_tokens(intent)
   all_routes <- unlist(lapply(catalog$capabilities,function(r)r$discovery$constructors),recursive=FALSE)
   allowed_interactions <- unique(unlist(lapply(all_routes,`[[`,"supported_interactions"),use.names=FALSE))
   allowed_kinds <- unique(unlist(lapply(all_routes,`[[`,"input_kind"),use.names=FALSE))
@@ -80,7 +86,10 @@ vi_discover <- function(intent, limit=5L, include_unavailable=FALSE,
           required_args=route$required_args,inputs=route$external_inputs,
           interactions=route$supported_interactions,
           interaction_requirements=route$interaction_requirements,
-          minimal_spec=route$minimal_spec)),
+          minimal_spec=route$minimal_spec,
+          argument_names=.vi_discovery_arguments(route$name))),
+        workflow=.vi_discovery_workflow(catalog,routes),
+        preparation=d$preparation,
         related=d$related,
         example=if(length(d$workflows))d$workflows[[1L]]$entry else NULL,
         limits=r$implementation$remaining_gaps)
@@ -98,4 +107,22 @@ print.vi_discovery <- function(x,...) {
   cat("VI intent discovery: ",length(x)," result(s) for ",attr(x,"intent"),"\n",sep="")
   for(r in x) cat(r$id," | ",r$construction_status," | ",r$label,"\n",sep="")
   invisible(x)
+}
+
+# Read callable signatures, rather than maintaining a second argument registry.
+.vi_discovery_arguments <- function(name) {
+  if(!is.character(name)||length(name)!=1L||!name%in%getNamespaceExports("VisualizationIntelligence"))return(list())
+  fun<-getExportedValue("VisualizationIntelligence",name)
+  if(!is.function(fun))return(list())
+  as.list(setdiff(names(formals(fun)),c("data","dt","...")))
+}
+
+.vi_discovery_workflow <- function(catalog,routes) {
+  guide<-catalog$discovery_contract$agent_workflow
+  supported<-unique(unlist(lapply(routes,`[[`,"supported_interactions"),use.names=FALSE))
+  fields<-c("construction","modification","portable")
+  if("multi_view"%in%supported)fields<-c(fields,"composition")
+  if("identity_selection"%in%supported)fields<-c(fields,"selection")
+  if("supplied_frames"%in%supported)fields<-c(fields,"frames","frame_selection","frame_limits")
+  guide[fields]
 }

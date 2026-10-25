@@ -1,0 +1,34 @@
+test_that("no-argument discovery guides an actual first-use request", {
+ g<-vi_discover()
+ expect_identical(g$mode,"start")
+ expect_identical(g$discover[["function"]],"vi_discover")
+ expect_true(length(g$examples)>0L)
+ expect_error(vi_discover(NULL,roles="x"),"explicit intent")
+ expect_error(vi_discover(""),"intent")
+ expect_error(vi_discover(compact=NA),"compact")
+})
+test_that("declared intents recover observed natural tasks without data inference", {
+ a<-vi_discover("compare quarterly actual planned amounts",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
+ expect_identical(a$id,"echarts.bar")
+ expect_true("title"%in%unlist(a$constructors[[1]]$argument_names))
+ expect_false("height"%in%unlist(a$constructors[[1]]$argument_names))
+ s<-vi_discover("supplied state vectors and positions",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
+ expect_identical(s$id,"analytical.phase_space")
+ expect_identical(s$workflow$frames$data_ref,"states")
+ expect_match(s$workflow$frame_selection,"vi_frame_index",fixed=TRUE)
+ e<-vi_discover("ranking package returns point order best probabilities expected ranks pair comparisons copula intervals",compact=TRUE,executable=TRUE)[[1]]
+ expect_identical(e$id,"experience.ranking")
+ expect_identical(e$preparation[["function"]],"vi_experience_tables")
+ expect_identical(names(e$preparation$required_returns),c("point","best","expected","pairs","copula"))
+ expect_null(e$workflow$frames)
+ expect_identical(e$constructors[[1]]$minimal_spec$children[[1]]$args$title,"Returned point scores and P(best)")
+})
+test_that("argument guidance is the actual public signature and caller-owned", {
+ c<-vi_capability_catalog()
+ for(r in c$capabilities)for(route in r$discovery$constructors){
+  expected<-as.list(setdiff(names(formals(getExportedValue("VisualizationIntelligence",route$name))),c("data","dt","...")))
+  expect_identical(VisualizationIntelligence:::.vi_discovery_arguments(route$name),expected)
+ }
+ a<-vi_discover();a$examples[[1]]<-"changed"
+ expect_false(identical(vi_discover()$examples[[1]],"changed"))
+})

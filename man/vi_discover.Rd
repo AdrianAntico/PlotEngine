@@ -3,13 +3,13 @@
 \alias{print.vi_discovery}
 \title{Discover capabilities through declared analytical intent}
 \usage{
-vi_discover(intent, limit = 5L, include_unavailable = FALSE,
+vi_discover(intent = NULL, limit = 5L, include_unavailable = FALSE,
   compact = FALSE, roles = NULL, interactions = NULL,
   executable = FALSE, input_kind = NULL)
 \method{print}{vi_discovery}(x, ...)
 }
 \arguments{
-\item{intent}{A nonempty analytical question or intent phrase.}
+\item{intent}{A nonempty analytical intent, or NULL for a compact start guide.}
 \item{limit}{Maximum number of results, a positive integer.}
 \item{include_unavailable}{Include roadmap and deferred catalog records.}
 \item{compact}{Return small executable cards; full discovery descriptions remain the default.}
@@ -21,9 +21,10 @@ vi_discover(intent, limit = 5L, include_unavailable = FALSE,
 \item{...}{Reserved print arguments.}
 }
 \description{Matches declared phrases and tokens in the authoritative capability catalog. Does not infer scientific meaning or input roles from column names.}
-\value{A compact list of capability records with required inputs, constructor-specific shared specifications, workflow references and explicit limitations. Printing returns the input invisibly.}
+\value{With no intent, a small named start guide. Otherwise a compact list of capability records with required inputs, constructor-specific shared specifications, workflow references and explicit limitations. Printing returns the input invisibly.}
 \details{Templates name example columns and external data references. Modify them explicitly for your supplied inputs and pass them to \code{vi_spec_render}. A workflow-only match is not a standalone constructor. Related capability IDs describe declared complementary views; discovery does not automatically expand or infer analytical relationships. Compatibility filters narrow constructors, while external state/identity requirements remain explicit. Matching is deterministic lexical retrieval, not a language model or a scientific recommendation. Existing evidence remains bound to its original source.}
 \examples{
+vi_discover()
 vi_discover("compare supplied effect intervals")
 vi_discover("joint posterior")
 }
