@@ -1,0 +1,43 @@
+scenario,profile,x,density
+reference,Prior,-3,0
+reference,Prior,-2,0.05
+reference,Prior,-1,0.25
+reference,Prior,0,0.4
+reference,Prior,1,0.25
+reference,Prior,2,0.05
+reference,Prior,3,0
+reference,Model A,-3,0
+reference,Model A,-2,0
+reference,Model A,-1,0.1
+reference,Model A,0,0.3
+reference,Model A,1,0.4
+reference,Model A,2,0.2
+reference,Model A,3,0
+reference,Model B,-3,0
+reference,Model B,-2,0.25
+reference,Model B,-1,0.2
+reference,Model B,0,0.1
+reference,Model B,1,0.2
+reference,Model B,2,0.25
+reference,Model B,3,0
+alternative,Prior,-3,0
+alternative,Prior,-2,0.05
+alternative,Prior,-1,0.25
+alternative,Prior,0,0.4
+alternative,Prior,1,0.25
+alternative,Prior,2,0.05
+alternative,Prior,3,0
+alternative,Model A,-3,0
+alternative,Model A,-2,0.02
+alternative,Model A,-1,0.15
+alternative,Model A,0,0.35
+alternative,Model A,1,0.35
+alternative,Model A,2,0.13
+alternative,Model A,3,0
+alternative,Model B,-3,0
+alternative,Model B,-2,0.1
+alternative,Model B,-1,0.3
+alternative,Model B,0,0.2
+alternative,Model B,1,0.3
+alternative,Model B,2,0.1
+alternative,Model B,3,0
