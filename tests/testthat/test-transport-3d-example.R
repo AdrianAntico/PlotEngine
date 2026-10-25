@@ -1,0 +1,21 @@
+test_that("supplied 3D transport keeps distinct geometry, exact states and changing identities", {
+ source(system.file("examples","transport-3d","workflow.R",package="VisualizationIntelligence"),local=TRUE)
+ f<-transport_fixture();expect_named(f$builders,c("vectors","paths","particles"))
+ i<-vi_frame_index(f$frames$particles,data.frame(scenario="Intervention",time=4))
+ p<-vi_frame_data(f$frames$particles,i);expect_identical(p$data$id,c(101L,303L,404L))
+ expect_identical(p$data$z,c(1.2,1.7,1.4));expect_true(all(p$data$state_kind=="simulated"))
+ chart<-f$builders$particles(p);expect_identical(chart$metadata$geometry$identities,p$data$id)
+ expect_identical(chart$option$series[[1]]$data[[1]]$value,list(-.2,.7,1.2))
+ v<-f$builders$vectors(vi_frame_data(f$frames$vectors,i));expect_length(v$option$series,5)
+ expect_identical(v$option$series[[1]]$data,rbind(c(-1,-1,0),c(-.9,-.2,.8)))
+ paths<-f$builders$paths(vi_frame_data(f$frames$paths,i));expect_length(paths$option$series,3)
+ expect_identical(paths$option$series[[3]]$data,rbind(c(.5,.3,1.2),c(.7,.5,1.4)))
+ expect_identical(paths$metadata$geometry$paths$keys$id,c(101L,303L,404L))
+ for(n in names(f$frames)) {
+  expect_identical(f$frames[[n]]$frame_keys,f$frames$particles$frame_keys)
+  e<-vi_frame_data(f$frames[[n]],vi_frame_index(f$frames[[n]],data.frame(scenario="Intervention",time=7)))
+  expect_identical(nrow(e$data),0L);expect_s3_class(f$builders[[n]](e),"vi_chart")
+ }
+ before<-data.table::copy(p$data);f$builders$particles(p);expect_identical(p$data,before)
+ expect_identical(chart$metadata$frame$key,p$metadata$frame$key)
+})

@@ -1,0 +1,9 @@
+scenario,time
+Observed,0
+Observed,1.5
+Observed,4
+Observed,7
+Intervention,0
+Intervention,1.5
+Intervention,4
+Intervention,7

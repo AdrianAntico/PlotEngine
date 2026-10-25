@@ -1,0 +1,40 @@
+{
+  "tested_source": "2f2c08035954a4a55f2cecc6ed612ad20c0a73e9",
+  "installed_expectations": 22,
+  "live_checks": {
+    "three_native_players": true,
+    "four_supplied_vectors": true,
+    "original_paths": true,
+    "exact_particle_coordinates": true,
+    "changed_membership": true,
+    "exact_supplied_intervention_vector": true,
+    "new_supplied_path": true,
+    "same_three_instances": true,
+    "empty_no_phantom_geometry": true,
+    "empty_metadata": true,
+    "observed_simulated_distinct": true,
+    "restored_membership": true,
+    "exact_irregular_key": true,
+    "inspection_table_tracks_ack": true,
+    "no_added_dom_canvases": true
+  },
+  "portable_checks": {
+    "three_saved_players": true,
+    "supplied_initial_membership": true,
+    "changed_membership": true,
+    "same_instances": true,
+    "saved_empty_state": true
+  },
+  "history": [
+    "Initial example unit metadata used a string instead of existing reference records; corrected to column-referenced units.",
+    "Initial exact frame lookup used a list instead of the documented table query; corrected to typed data.frame. Original failed logs retained locally; no numerical expectations changed."
+  ],
+  "limits": [
+    "Existing native ECharts/GL adapters; WebGL required.",
+    "No trajectory integration, velocity estimation, inferred states or nearest-time substitution.",
+    "Endpoint dots mark supplied vector ends; no native 3D arrowhead claim.",
+    "No 3D linked-selection or physical tooltip fidelity qualification. Exact values checked in engine data and acknowledged records.",
+    "DOM canvas counts unchanged over these few transitions; not a memory plateau or performance study.",
+    "Camera-state preservation and hardware-independent rendering not qualified."
+  ]
+}
