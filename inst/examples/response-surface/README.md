@@ -6,4 +6,4 @@ The CSV contains two literal 4-by-4 result grids. Values are illustrative upstre
 
 After installation, run `Rscript response-surface.R NEW_EXPORT_DIRECTORY` for a portable display or `Rscript response-surface-app.R 29115` for live coordinated scenario and cross-section selection. The 3D pane requires WebGL; the companion 2D panes expose the same supplied values without requiring interpretation of a perspective projection.
 
-Execution receipt pending focused installed/browser checks.
+Executed source `7668d2444dc55379fca2ec8734407e43ed3460e1`: 10 installed expectations, 13 live Shiny/browser checks and 5 portable readback checks passed. `browser-results.json` preserves exact values, source identity and limits; `intervention.png` shows actual rendered output. The initial compact camera clipping and rounded native color endpoint were corrected through explicit example settings; initial diagnostics remain locally preserved. The exact tooltip check is for the 2D map, not an unverified GL item tooltip. No broad WebGL compatibility, performance or accessibility claim is made.
