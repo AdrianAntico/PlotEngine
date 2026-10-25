@@ -11,7 +11,7 @@ diagnostic_views<-function(model="A",link="supplied-diagnostics") {
  out<-lapply(names(definitions),function(view){
   key<-view;part<-input[input$view==key];spec<-definitions[[view]];b<-spec$bounds
   chart<-vi_scatter(part,"x","y",symbol_size=12,title=spec$title,x_label=spec$x,y_label=spec$y,x_min=b[1],x_max=b[2],y_min=b[3],y_max=b[4],
-   label_by="label",tooltip_fields=c("observation","x","y"),legend="none",controls=vi_controls(group=link,connect=TRUE),
+   label_by="label",tooltip_fields=c("observation","x","y"),legend="none",controls=vi_controls(group=link,connect=FALSE),
    metadata=list(source=list(id="illustrative upstream model diagnostics"),model=model,diagnostic=view,
     supplied_observations=part$observation,
     limitations="Every diagnostic coordinate is supplied. VI computes no residuals, quantiles, transformations, leverage, influence, model scores or outlier classifications. Missing supplied diagnostics remain absent."))
