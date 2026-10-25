@@ -5,6 +5,19 @@
  stop("VI_EVOLUTION: use supplied frames or relationship/process frames",call.=FALSE)
 }
 .vi_frame_keys <- function(frames){f<-.vi_frame_source(frames);.vi_entity_keys(f$frame_keys,c(f$scenario,f$frame),"frame")}
+.vi_frame_navigation <- function(frames,navigation="auto",frame_order="time") {
+ navigation<-match.arg(navigation,c("auto","frames"));frame_order<-match.arg(frame_order,c("time","supplied"))
+ if(identical(navigation,"frames"))return(NULL)
+ f<-.vi_frame_source(frames);k<-f$frame_keys;t<-k[[f$frame]]
+ scenario_keys<-if(length(f$scenario)).vi_entity_keys(k,f$scenario,"scenario") else rep("all",nrow(k))
+ unique_keys<-unique(scenario_keys)
+ scenario_labels<-if(length(f$scenario))vapply(match(unique_keys,scenario_keys),function(i)paste(vapply(f$scenario,function(n)paste0(n,"=",as.character(k[[n]][i])),""),collapse=", "),"") else "All supplied states"
+ # Sort only the small key registry, never observations or scientific values.
+ positions<-lapply(unique_keys,function(key){i<-which(scenario_keys==key);if(identical(frame_order,"time"))i<-i[order(t[i],na.last=TRUE)];as.list(as.integer(i))})
+ list(scenario_keys=as.list(scenario_keys),scenarios=as.list(unique_keys),scenario_labels=as.list(scenario_labels),positions=positions,
+      time_name=f$frame,time_labels=as.list(as.character(t)),time_keys=as.list(.vi_entity_keys(k,f$frame,"time")),
+      scenario_names=as.list(f$scenario),order=frame_order)
+}
 .vi_frame_chart <- function(chart,frames,index) {
  if(inherits(chart,"vi_process_scene")){out<-.vi_process_scene_build(frames,index,chart$scene);out$controls$on<-chart$controls$on;return(out)}
  if(!inherits(chart,"vi_visualization"))stop("VI_EVOLUTION: supply a retained chart or process scene",call.=FALSE)
@@ -53,7 +66,7 @@
  if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(FALSE)
  TRUE
 }
-.vi_evolution_spec <- function(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=NULL,initial_option=NULL,reuse=TRUE) {
+.vi_evolution_spec <- function(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=NULL,initial_option=NULL,reuse=TRUE,navigation="auto",frame_order="time") {
  f<-.vi_frame_source(frames);count<-nrow(f$frame_keys)
  if(!count)stop("VI_EVOLUTION: at least one supplied registered frame is required",call.=FALSE)
  .vi_parameter_number(index,"index",1,count,integer=TRUE);.vi_parameter_number(interval,"interval",16)
@@ -70,7 +83,7 @@
  common<-messages[[1]]$widget$controls
  if(all(vapply(messages,function(m)identical(m$widget$controls,common),logical(1))))for(i in seq_along(messages))messages[[i]]$widget$controls<-NULL else common<-NULL
  if(!is.null(initial_widget))messages[[index]]$widget<-NULL
- list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group,compilation=if(is.null(cached))"per-frame" else "shared-presentation")
+ list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group,compilation=if(is.null(cached))"per-frame" else "shared-presentation",navigation=.vi_frame_navigation(frames,navigation,frame_order))
 }
 #' Navigate and play supplied analytical states through the common chart lifecycle
 #' @param chart A retained chart or process scene; scientific states are supplied.
@@ -84,24 +97,26 @@
 #' @param playback_group Optional shared playback group; frames align by typed keys, not positions.
 #' @param transport auto, columns or rows.
 #' @param width,height,elementId Standard widget placement settings.
+#' @param navigation auto separates supplied scenarios and time; frames retains flat navigation.
+#' @param frame_order time orders supplied keys within a scenario; supplied keeps registry order.
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
 #' @export
-vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL) {
+vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time") {
  first<-.vi_frame_chart(chart,frames,index)
  option<-if(inherits(first,"vi_visualization"))vi_plot_option(first) else NULL
  widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
- spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option)
+ spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option,navigation=navigation,frame_order=frame_order)
  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
  htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
 }
 #' Bind supplied frame navigation to an already rendered Shiny chart
 #' @param proxy A vi_proxy; optional frames in vi_proxy links standalone player readback.
-#' @param frames,chart,index,labels,interval,loop,autoplay,show_controls,playback_group,transport Same as vi_evolution.
+#' @param frames,chart,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation,frame_order Same as vi_evolution.
 #' @return Proxy invisibly; vi_state reports actual browser application and playback state.
 #' @export
-vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto") {
+vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time") {
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-proxy$chart
- spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport)
+ spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation=navigation,frame_order=frame_order)
  if(is.null(proxy$frame_pending_sequence))proxy$frame_applied_binding<-.vi_frame_binding(proxy)
  .vi_send(proxy,"frames",spec=spec)
  proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
@@ -111,13 +126,31 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
 #' @param proxy A bound vi_proxy.
 #' @param index One-based supplied frame position.
 #' @param frame_key Optional exact supplied key table, using vi_frame_index; choose index or key.
+#' @param time One exact supplied time value, retaining its R storage/class.
+#' @param scenario One value for a single scenario role, or a named list of supplied scenario values. Omitted roles use the acknowledged current browser frame.
 #' @return Proxy invisibly; no intermediate analytical state is estimated.
 #' @export
-vi_seek <- function(proxy,index=NULL,frame_key=NULL) {
+vi_seek <- function(proxy,index=NULL,frame_key=NULL,time=NULL,scenario=NULL) {
  .vi_proxy_check(proxy)
+ if(!is.null(time)||!is.null(scenario)){
+  if(!is.null(index)||!is.null(frame_key)||is.null(proxy$frame_source))stop("VI_SEEK: named time/scenario requires bound frames, without index/frame_key",call.=FALSE)
+  f<-.vi_frame_source(proxy$frame_source);values<-list()
+  if(!is.null(time))values[[f$frame]]<-time
+  if(!is.null(scenario)){
+   if(!length(f$scenario))stop("VI_SEEK: this collection has no scenario role",call.=FALSE)
+   if(!is.list(scenario)&&length(f$scenario)==1L)scenario<-stats::setNames(list(scenario),f$scenario)
+   if(!is.list(scenario)||is.null(names(scenario))||anyDuplicated(names(scenario))||any(!names(scenario)%in%f$scenario))stop("VI_SEEK: scenario must name supplied scenario columns (or one value for one role)",call.=FALSE)
+   values<-c(values,scenario)
+  }
+  if(any(vapply(values,length,integer(1))!=1L))stop("VI_SEEK: one supplied value per time/scenario role required",call.=FALSE)
+  columns<-c(f$scenario,f$frame)
+  if(!all(columns%in%names(values))&&is.null(proxy$frame_position))stop("VI_SEEK: await current browser frame receipt or supply every time/scenario role",call.=FALSE)
+  frame_key<-as.data.frame(f$frame_keys[if(is.null(proxy$frame_position))1L else proxy$frame_position])
+  for(n in names(values))frame_key[[n]]<-values[[n]]
+ }
  if(!is.null(frame_key)){if(!is.null(index)||is.null(proxy$frame_source))stop("VI_SEEK: choose one index or a key with bound frames",call.=FALSE);index<-vi_frame_index(proxy$frame_source,frame_key)}
  .vi_parameter_number(index,"index",1,integer=TRUE)
- if(is.null(index))stop("VI_SEEK: supply one index or exact frame key",call.=FALSE)
+ if(is.null(index))stop("VI_SEEK: supply one index or exact supplied time/scenario key",call.=FALSE)
  .vi_send(proxy,"playback",command="seek",index=as.integer(index))
 }
 #' Start playback of supplied frames in Shiny
