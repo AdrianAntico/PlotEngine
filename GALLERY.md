@@ -10,7 +10,7 @@ The rendering engine is Apache ECharts 6.1.0. A native option can request series
 
 Demonstrated native families: bar, line, scatter, pie, candlestick, heatmap, graph, treemap, sunburst, sankey, funnel, gauge, custom, radar, boxplot, calendar heatmap, and tree.
 
-Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, supplied interval fans, linked charts, a transition-system board, parallel-coordinate ensembles, evolution playback over supplied frames, and matched-vertex motion between supplied 3D frames.
+Demonstrated VI enhancements: the `vi` and `vi-dark` themes, layered process scenes, boards, tabs, sections, supplied vector fields, supplied contour paths, supplied field cross-sections, supplied interval fans, linked charts, a transition-system board, parallel-coordinate ensembles, evolution playback over supplied frames, matched-vertex motion between supplied 3D frames, and analytical boards drawn from returned Intelligence-package outputs.
 
 Cartesian 3D is a VI adapter over ECharts-GL 2.1.0, which is vendored beside the ECharts 6.1.0 pin. The series types `surface`, `scatter3D`, and `line3D` are GL series. `vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` arrange the rows you supply. A function passed to `vi_evolution()` rebuilds one of those charts for each supplied frame. Globe, bar3D, graphGL, and ray-marched volume are not included.
 
@@ -769,13 +769,13 @@ This example explicitly opts into `native=list(viVisualMotion="matched-vertices"
 
 <img src="man/figures/vi-motion-board.png" width="720" alt="Baseline time 1: a centered density, a horizontal field, two trajectories, and the matching process, transitions, and outcomes">
 
-<img src="man/figures/vi-motion-board-mid.png" width="720" alt="During the glide toward baseline time 2: the density, field, and trajectories are between the supplied frames while the matrix and line already show time 2">
+<img src="man/figures/vi-motion-board-mid.png" width="720" alt="First paint toward baseline time 2: the player and the matrix already name time 2, and the 3D charts are captioned as visual paint of the previous supplied coordinates">
 
 <img src="man/figures/vi-motion-board-landed.png" width="720" alt="Baseline time 2 after the glide: the shifted density, rotated field, advanced trajectories, and the supplied process, transitions, and outcomes">
 
 **VI, on ECharts and ECharts-GL.** One supplied `scenario` and `time` drives six charts. The density is a `surface`. The field is one `line3D` per supplied segment plus the endpoint `scatter3D`. The trajectories are `line3D`. The process scene is the existing graph. The matrix is a native heatmap. The outcomes are a native line. D3 is not part of this build.
 
-The 3D series glide when the next frame repeats their ids and their vertex count. The paint between those frames is visual. The frame that commits is the option built from the supplied rows. A path whose vertex count changes, a series that appears or disappears, `native = list(viVisualMotion = FALSE)`, and a browser set to reduced motion all replace the chart immediately. The heatmap and the line on this board also replace immediately; they have no vertex glide.
+The 3D series glide when the next frame repeats their ids and their vertex count. The paint between those frames is visual. The frame that commits is the option built from the supplied rows. During the paint, each of those charts shows the caption "Visual paint. The supplied frame is the seek target." A path or point vertex carries that seek target beside the drawn coordinates. A surface keeps array rows, so its color scale stays on the height, and the caption carries the distinction for the surface. The player, the heatmap, and the line name the seek target immediately. When the glide commits, the caption leaves and the option is the supplied frame. A path whose vertex count changes, a series that appears or disappears, `native = list(viVisualMotion = FALSE)`, and a browser set to reduced motion all replace the chart immediately, with no caption.
 
 In headless Chrome with the GPU left on, Next returned in 78.5 ms while the density center was still the previous supplied height. A later read during the glide was between the two supplied heights, and the committed center matched the supplied center. The live camera survived a later seek: alpha was set to 61, the next supplied frame committed, and alpha still read 61. `performance.memory.usedJSHeapSize` stayed at 23,100,000 bytes. The glide lasts 1500 ms and paints about every 100 ms. More than 8,000 matched vertices snap instead of gliding. The runnable script is `inst/examples/mathematical-evolution.R`.
 
@@ -787,6 +787,128 @@ In headless Chrome with the GPU left on, Next returned in 78.5 ms while the dens
 # then prints the board when you run the file itself.
 source("inst/examples/mathematical-evolution.R")
 VisualizationIntelligence::vi_board_html(motion_board)
+```
+
+</details>
+
+## Analytical experiences
+
+These boards call installed package outputs and draw those returned values. Layered scene positions are a reading of the returned edges. The packages do not supply x and y.
+
+Called here: ScopingIntelligence 0.2.1, NetworkIntelligence 0.3.0, ProbabilityEngine 2.5.3, ForecastIntelligence 0.5.1, MathematicalIntelligence 0.3.0, and DecisionIntelligence 0.1.5. The frontier fixture also loads ResponseIntelligence 0.3.6.
+
+RankingIntelligence 0.4.0, MeasurementIntelligence 0.5.0, StructuralIntelligence 0.1.0, SurveyIntelligence 0.1.0, and FinancialIntelligence 0.4.4 were not called. Installed ForecastIntelligence has no `fi_msgarch`. Installed NetworkIntelligence has no `ni_example_network`; the diffusion graph is the edge table in the example.
+
+### Inquiry architecture — ScopingIntelligence
+
+<img src="man/figures/vi-inquiry-scope.png" width="720" alt="Simpler-path inquiry: layered conditions, paths, outcome, and goal, with feasibility and cost-rank bars">
+
+<img src="man/figures/vi-inquiry-scope-infeasible.png" width="720" alt="Infeasible original inquiry: a refuted condition, an open repair, and the contain path">
+
+**ScopingIntelligence, drawn by VI.** Three gold graphs share one player: simpler path, infeasible original, and missing knowledge. Node color is the returned status. The short mark is `set` for established, `open` for unresolved, `named` for declared, `proposed`, `alt` for alternative, and `refuted`. Edge color is the returned relation. The title is the returned terminal, the best feasible path, and the replacement reason when one was returned. The bars are returned outcome feasibility and path cost rank for all three inquiries at once.
+
+On the simpler graph the terminal is `original_achievable`, `o_v1` is feasible, and `p_patch` replaces `p_rewrite` because its cost is low rather than extreme. On the infeasible graph the terminal is `original_infeasible_intent_preserving_search` and the best returned path is `p_contain`. The missing-knowledge frame leaves `o_site` blocked. The runnable script is `inst/examples/inquiry-scope.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/inquiry-scope.R")
+VisualizationIntelligence::vi_board_html(scope_board)
+```
+
+</details>
+
+### Diffusion on a known graph — NetworkIntelligence
+
+<img src="man/figures/vi-network-diffusion.png" width="720" alt="Certain diffusion at step 0: ada infected, with components, state counts, reach, and betweenness">
+
+<img src="man/figures/vi-network-diffusion-step.png" width="720" alt="Certain diffusion at step 1: ada recovered, ben and cio infected">
+
+**NetworkIntelligence, drawn by VI.** The graph is seven named nodes and five undirected edges passed to `ni_graph`. `ni_diffusion` returns the state at each step. `ni_centrality` and `ni_components` return degree, betweenness, and the component partition. `ni_diffusion_ensemble` returns reach frequency. The claim class on the certain run is `ASSOCIATIVE`. Edge weight is not the transmission probability. S, I, and R counts are a reshape of the returned trajectory.
+
+The player steps the certain run (`p_transmit = 1`, three steps, seed 1) and the partial run (`p_transmit = 0.5`, four steps, seed 2). At step 0 only ada is I. At step 1 ada is R and ben and cio are I. The component picture stays put: three components, giant ada–ben–cio–dax, eve–fox, and gia alone. Betweenness is 2 at ben and 0 elsewhere. Reach is drawn from the ensemble frequencies, rounded to four decimals on the bar. The runnable script is `inst/examples/network-diffusion.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/network-diffusion.R")
+VisualizationIntelligence::vi_board_html(network_board)
+```
+
+</details>
+
+### Probability geometry — ProbabilityEngine
+
+<img src="man/figures/vi-probability-geometry.png" width="720" alt="Standard, truncated, and affine normal laws: density, cdf, survival, hazard, quantiles, a density surface, and a 3D density path">
+
+<img src="man/figures/vi-probability-motion-mid.png" width="720" alt="The density path is still the previous scale while the player names scale 0.9 and the chart is captioned as visual paint">
+
+**ProbabilityEngine, drawn by VI.** `pe_revision`, `pe_pdf`, `pe_cdf`, `pe_sf`, `pe_hazard`, `pe_quantile`, `pe_moments`, `pe_truncate`, and `pe_transform` supply the ordinates. The laws are a standard normal, the same law truncated to [-1.5, 1.5], and the affine image Y = 0.4 + 1.2X. The hazard panel keeps finite ordinates. The surface is `pe_pdf` over x and scale. The path is the same density at scales 0.6, 0.9, 1.25, and 1.6.
+
+The path passes `viVisualMotion = "matched-vertices"`. Ordinary 3D charts, including the surface on this board, keep the default and snap. On the first paint toward scale 0.9 the player and the title name that scale, the drawn left endpoint is still the previous density, and the caption says the paint is visual. The vertex also carries the seek target. After the glide the caption leaves and the drawn endpoint matches the supplied density. Reduced motion snaps to the next scale with no caption. The runnable script is `inst/examples/probability-geometry.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/probability-geometry.R")
+VisualizationIntelligence::vi_board_html(probability_board)
+```
+
+</details>
+
+### Regime forecast — ForecastIntelligence
+
+<img src="man/figures/vi-regime-forecast.png" width="720" alt="Separated series with two identified regimes, the returned transition matrix, and a nearly flat GARCH sigma near 1.39">
+
+<img src="man/figures/vi-regime-forecast-quiet.png" width="720" alt="Quiet series with one regime, no transition matrix, and a GARCH sigma near 0.012">
+
+**ForecastIntelligence, drawn by VI.** Both series are deterministic inputs. `fi_fit_markov_switching` returns the regime path, `p_stay`, and a transition matrix only when the fit identifies one. `fi_garch_fit` and `fi_garch_forecast` return the sigma path.
+
+The separated series is identified as `REGIME_STRUCTURE_IDENTIFIED`, two regimes, `p_stay` 0.9775. The heatmap cells are that returned matrix, rounded to four decimals, with the from-state on the vertical axis. The quiet series is `NO_REGIME_STRUCTURE`, one regime, `p_stay` 1, and the fit returns no transition matrix, so the panel is the stay probability alone. Both GARCH paths are nearly flat: about 1.39 on the separated series and about 0.012 on the quiet series. The runnable script is `inst/examples/regime-forecast.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/regime-forecast.R")
+VisualizationIntelligence::vi_board_html(forecast_board)
+```
+
+</details>
+
+### Linear structure — MathematicalIntelligence
+
+<img src="man/figures/vi-mathematical-structure.png" width="720" alt="RK4 and Euler phase portrait, state against time, eigenvalues, eigenvectors, and step sensitivity">
+
+**MathematicalIntelligence, drawn by VI.** The derivative and the matrix are inputs. `mathi_ode` returns the RK4 and Euler states. `mathi_eigensystem` returns the eigenpairs. `mathi_step_sensitivity` returns the derivative of `cos(40x)` at 0.2 across the requested step scales.
+
+The phase title prints the returned Euler-versus-RK4 max absolute gap, about 0.024 on this grid. The eigenvalues are real, near -0.673 and -0.327, and the returned residual is about 1e-16. The eigenvector panel draws each returned vector from the origin. The sensitivity panel draws the returned derivatives; the relative spread on these scales is about 0.73. The runnable script is `inst/examples/mathematical-structure.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/mathematical-structure.R")
+VisualizationIntelligence::vi_board_html(math_board)
+```
+
+</details>
+
+### Returned frontier — DecisionIntelligence
+
+<img src="man/figures/vi-decision-frontier.png" width="720" alt="Returned resource-outcome frontier, declining marginal outcome, and three trusted selections">
+
+**DecisionIntelligence, drawn by VI.** `aq_opt_build_frontier` on the direct-spend fixture returns 29 states. `aq_opt_select` at requested resources 8, 12, and 16 lands on those states: interpolated false, trusted true, outcomes about 14.75, 17.37, and 19.11. The curves are the returned outcome and marginal, ordered by resource for reading. A selected state is not permission to act. The runnable script is `inst/examples/decision-frontier.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/decision-frontier.R")
+VisualizationIntelligence::vi_board_html(frontier_board)
 ```
 
 </details>
@@ -806,7 +928,8 @@ VisualizationIntelligence::vi_board_html(motion_board)
 - Parallel coordinates for a supplied numeric ensemble (`vi_parallel()`).
 - Evolution playback over supplied frames (`vi_evolution()`), including an explicit empty frame. A function from a supplied frame to a chart rebuilds a cartesian 3D view for each registered state.
 - Cartesian 3D for supplied grids, point clouds, paths, and endpoint vectors (`vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, `vi_vectors_3d()`), drawn by vendored ECharts-GL 2.1.0.
-- Matched-vertex motion between supplied 3D frames. The same scenario and time can drive a surface, a field, trajectories, a process scene, a heatmap, and a line. The 3D vertices glide; the committed option is the supplied frame.
+- Matched-vertex motion between supplied 3D frames. The same scenario and time can drive a surface, a field, trajectories, a process scene, a heatmap, and a line. The 3D vertices glide; the committed option is the supplied frame. During the glide the caption says the paint is visual and the supplied frame is the seek target.
+- Analytical boards for a returned scoping graph, an associative diffusion, probability geometry, a regime forecast, a linear structure, and a direct-spend frontier. Each example calls the installed package that produced the numbers.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
 
 Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.

@@ -49,7 +49,9 @@ VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_create(
 
 <img src="man/figures/vi-motion-board.png" width="640" alt="One supplied state across a density, a field, trajectories, a process, a transition matrix, and an outcome line">
 
-The same supplied scenario and time can move those 3D views together with a process scene, a transition matrix, and an outcome line. Matched vertices glide between the frames you supply. The [motion gallery](GALLERY.md#supplied-mathematical-motion) shows baseline time 1, a frame during the glide, and baseline time 2.
+The same supplied scenario and time can move those 3D views together with a process scene, a transition matrix, and an outcome line. Matched vertices glide between the frames you supply. While they move, the chart says the paint is visual and the supplied frame is the seek target. The [motion gallery](GALLERY.md#supplied-mathematical-motion) shows baseline time 1, that glide, and baseline time 2.
+
+Analytical boards draw returned outputs from ScopingIntelligence, NetworkIntelligence, ProbabilityEngine, ForecastIntelligence, MathematicalIntelligence, and DecisionIntelligence. The [analytical gallery](GALLERY.md#analytical-experiences) has the inquiry graph, the diffusion, the probability geometry, the regime forecast, the linear structure, and the frontier.
 
 ## Not in this gallery
 
