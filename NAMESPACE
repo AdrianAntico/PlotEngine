@@ -178,3 +178,7 @@ export(vi_bind_frames)
 export(vi_seek)
 export(vi_play)
 export(vi_pause)
+export(vi_vector_field)
+export(vi_contour_geometry)
+
+export(vi_transition_views)

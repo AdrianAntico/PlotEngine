@@ -4,21 +4,21 @@
 
 .vi_scene_default_style <- function() {
   list(
-    background = "#f7f8fa",
+    background = "#f5f7fb",
     node_fill = "#1f4e79",
-    node_stroke = "#0e2a43",
-    node_radius = 6,
+    node_stroke = "#143652",
+    node_radius = 8,
     label_color = "#f8fafc",
-    edge_color = "#64748b",
+    edge_color = "#5b6d82",
     edge_width = 1.5,
-    group_fill = "rgba(31,78,121,0.08)",
-    group_stroke = "rgba(31,78,121,0.28)",
+    group_fill = "rgba(29,78,137,0.07)",
+    group_stroke = "rgba(29,78,137,0.28)",
     group_label = "#1e3a5f",
     note_color = "#334155",
     group_pad = 4,
     node_width = 16,
     node_height = 10,
-    font = "600 13px \"Segoe UI\", sans-serif",
+    font = "600 13px \"Segoe UI\", system-ui, sans-serif",
     route = "straight",
     arrow = TRUE
   )
@@ -202,7 +202,7 @@
     list(
       name = "vi.scene.node",
       render = htmlwidgets::JS(
-        "function(params, api) { var x = api.value(0), y = api.value(1), w = api.value(2), h = api.value(3); var center = api.coord([x, y]); var edge = api.coord([x + w / 2, y + h / 2]); var width = Math.abs(edge[0] - center[0]) * 2; var height = Math.abs(edge[1] - center[1]) * 2; var payload = params.itemPayload || {}; var style = api.style(); if (!style.fill) style.fill = payload.fill; if (!style.stroke) style.stroke = payload.stroke; if (!style.lineWidth || style.lineWidth < 1) style.lineWidth = 1; var label = api.ordinalRawValue(4) || ''; return {type:'rect', transition:['shape'], shape:{x:center[0] - width / 2, y:center[1] - height / 2, width:width, height:height, r:payload.radius || 0}, style:style, emphasis:{style:{stroke:'#b45309', lineWidth:2}}, select:{style:{stroke:'#9a3412', lineWidth:2.5}}, textContent:{type:'text', style:{text:label, fill:payload.label || '#f8fafc', font:payload.font || '600 13px sans-serif', overflow:'truncate', width:Math.max(width - 8, 8), ellipsis:'...'}}, textConfig:{position:'inside'}}; }"
+        "function(params, api) { var x = api.value(0), y = api.value(1), w = api.value(2), h = api.value(3); var center = api.coord([x, y]); var edge = api.coord([x + w / 2, y + h / 2]); var width = Math.abs(edge[0] - center[0]) * 2; var height = Math.abs(edge[1] - center[1]) * 2; var payload = params.itemPayload || {}; var style = api.style(); if (!style.fill) style.fill = payload.fill; if (!style.stroke) style.stroke = payload.stroke; if (!style.lineWidth || style.lineWidth < 1) style.lineWidth = 1; if (style.shadowBlur == null) { style.shadowBlur = 10; style.shadowOffsetY = 3; style.shadowColor = 'rgba(15,23,42,0.18)'; } var label = api.ordinalRawValue(4) || ''; return {type:'rect', transition:['shape'], shape:{x:center[0] - width / 2, y:center[1] - height / 2, width:width, height:height, r:payload.radius || 0}, style:style, emphasis:{style:{stroke:'#b45309', lineWidth:2}}, select:{style:{stroke:'#9a3412', lineWidth:2.5}}, textContent:{type:'text', style:{text:label, fill:payload.label || '#f8fafc', font:payload.font || '600 13px sans-serif', overflow:'truncate', width:Math.max(width - 4, 8), ellipsis:'...'}}, textConfig:{position:'inside'}}; }"
       )
     ),
     list(
@@ -592,7 +592,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     width <- .vi_scene_number(row, "width", sprintf("nodes[[%d]]$width", i), FALSE, style$node_width)
     height <- .vi_scene_number(row, "height", sprintf("nodes[[%d]]$height", i), FALSE, style$node_height)
     if (identical(layout_mode, "layered") && is.null(row[["width"]])) {
-      width <- max(width, nchar(label) * 2.8)
+      width <- max(width, nchar(label) * 3.6)
     }
     if (width <= 0 || height <= 0) {
       stop(sprintf("`nodes[[%d]]` width and height must be positive.", i), call. = FALSE)

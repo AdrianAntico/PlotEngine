@@ -129,9 +129,9 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   # Required provenance/currentness context remains visible, including unknown.
   if (is.null(option$title)) option$title <- list(text="")
   option$title$subtext <- .vi_plot_caption(d)
-  option$title$subtextStyle <- list(fontSize=11)
-  option$legend$top <- 52
-  if (is.null(option$grid)) option$grid <- list(top=110,bottom=80,left=85,right=110,containLabel=TRUE)
+  option$title$subtextStyle <- list(fontSize=11,lineHeight=15,fontWeight="500")
+  option$legend$top <- 44
+  if (is.null(option$grid)) option$grid <- list(top=72,bottom=40,left=28,right=24,containLabel=TRUE)
   if(identical(s$kind,"bars")) option <- .vi_bars_option(option,d,s)
   if(!is.null(s$diagnostic)) option <- .vi_diagnostic_option(option,d,s)
   if(!is.null(s$distribution)) {

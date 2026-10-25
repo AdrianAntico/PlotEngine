@@ -1,0 +1,91 @@
+# Supplied scientific geometry adapters, coordinated with Codex. Native ECharts
+# draws the geometry; no fitting, density, contours or vector integration here.
+.vi_scientific_input <- function(data,columns,metadata) {
+  if(inherits(data,"vi_prepared_data")) {
+    vi_validate_data_structure(data)
+    if(length(metadata)).vi_data_stop("METADATA_REPLACEMENT","metadata","prepared input retains its metadata")
+    metadata <- data$metadata;data <- data$data
+  }
+  .vi_table_check(data)
+  if(any(vapply(columns,function(n)!is.character(n)||length(n)!=1L||is.na(n)||!nzchar(n),logical(1))))
+    .vi_data_stop("GEOMETRY_MAPPING","coordinates","select one column per coordinate")
+  for(n in unique(columns)) {
+    .vi_columns(data,n)
+    if(!.vi_plain_numeric(data[[n]]))
+      .vi_data_stop("GEOMETRY_TYPE",n,"geometry coordinates require plain numeric storage")
+    if(anyNA(data[[n]]))
+      .vi_data_stop("MISSING_GEOMETRY",n,"supply separate complete paths or endpoints; missing coordinates cannot define a segment")
+  }
+  list(data=data,metadata=metadata)
+}
+.vi_scientific_option <- function(series,title,x_label,y_label,xlim,ylim) {
+  list(animation=FALSE,title=list(text=title),
+    grid=list(left=75,right=35,top=80,bottom=65,containLabel=TRUE),
+    xAxis=list(type="value",min=xlim[1],max=xlim[2],name=x_label,nameLocation="middle",nameGap=35,scale=TRUE),
+    yAxis=list(type="value",min=ylim[1],max=ylim[2],name=y_label,nameLocation="middle",nameGap=45,scale=TRUE),
+    tooltip=list(trigger="item"),legend=list(top=35),
+    dataZoom=list(list(type="inside",xAxisIndex=0L),list(type="slider",xAxisIndex=0L,bottom=5)),
+    series=series)
+}
+.vi_scientific_finish <- function(option,native,controls,metadata) {
+  if(!is.list(native)||is.data.frame(native)||(length(native)&&is.null(names(native))))
+    .vi_data_stop("INVALID_OPTIONS","native","use a named native option list")
+  vi_chart(utils::modifyList(option,native,keep.null=TRUE),controls,metadata=metadata)
+}
+vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
+                            x_label=x,y_label=y,color="#2563eb",width=1.5,
+                            arrow_size=8,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list()) {
+  z <- .vi_scientific_input(data,c(x,y,xend,yend),metadata);d <- z$data
+  if(!is.null(id)).vi_columns(d,id)
+  if(!is.null(id)&&length(id)!=1L).vi_data_stop("GEOMETRY_ID","id","select one supplied identity column")
+  if(is.null(xlim))xlim <- if(nrow(d))range(d[[x]],d[[xend]]) else c(0,1)
+  if(is.null(ylim))ylim <- if(nrow(d))range(d[[y]],d[[yend]]) else c(0,1)
+  items <- lapply(seq_len(nrow(d)),function(i)list(id=paste0("vector-",i),
+    name=if(is.null(id))as.character(i) else as.character(d[[id]][i]),
+    coords=list(list(d[[x]][i],d[[y]][i]),list(d[[xend]][i],d[[yend]][i]))))
+  s <- list(id="supplied-vectors",name="Supplied vectors",type="lines",coordinateSystem="cartesian2d",
+    polyline=FALSE,large=FALSE,symbol=list("none","arrow"),symbolSize=arrow_size,
+    lineStyle=list(color=color,width=width,opacity=.9),data=items,
+    tooltip=list(formatter=htmlwidgets::JS("function(p){var d=p.data;var n=String(d.name).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});return n+'<br>Start: ('+d.coords[0].join(', ')+')<br>End: ('+d.coords[1].join(', ')+')';}")))
+  m <- z$metadata;m$geometry <- list(type="supplied_vector_endpoints",
+    mapping=list(x=x,y=y,xend=xend,yend=yend,id=id),input_rows=seq_len(nrow(d)),
+    identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
+    interpolation="visual segment only; no analytical intermediate states")
+  .vi_scientific_finish(.vi_scientific_option(list(s),title,x_label,y_label,xlim,ylim),native,controls,m)
+}
+vi_contour_geometry <- function(data,x,y,path,level,title=NULL,x_label=x,y_label=y,
+                                colors=c("#2563eb","#d97706","#16a34a","#9333ea"),
+                                width=2,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list()) {
+  z <- .vi_scientific_input(data,c(x,y),metadata);d <- z$data
+  .vi_columns(d,path);.vi_columns(d,level)
+  if(length(level)!=1L||level%in%path)
+    .vi_data_stop("GEOMETRY_MAPPING","path/level","select path keys and one separate supplied level column")
+  if(!is.character(colors)||!length(colors)||anyNA(colors))
+    .vi_data_stop("GEOMETRY_STYLE","colors","supply at least one display color")
+  # Project only the keys and coordinates; data.table grouping preserves typed
+  # tuples, path first occurrence and supplied vertex order.
+  if(is.null(xlim))xlim <- if(nrow(d))range(d[[x]]) else c(0,1)
+  if(is.null(ylim))ylim <- if(nrow(d))range(d[[y]]) else c(0,1)
+  cols <- unique(c(path,level,x,y))
+  dt <- if(data.table::is.data.table(d))d[,cols,with=FALSE] else data.table::as.data.table(d[cols])
+  g <- dt[,list(list(.I)),by=c(level,path)]
+  rowsets <- g[[ncol(g)]]
+  if(any(lengths(rowsets)<2L))
+    .vi_data_stop("GEOMETRY_PATH","path","each supplied path needs at least two vertices")
+  levels <- unique(dt[,level,with=FALSE])
+  level_index <- levels[g,on=level,which=TRUE]
+  series <- lapply(seq_len(nrow(levels)),function(j) {
+    ii <- which(level_index==j)
+    items <- lapply(ii,function(i) {
+      r <- rowsets[[i]]
+      list(id=paste0("path-",i),name=paste(as.character(unlist(g[i,path,with=FALSE])),collapse=" / "),
+        value=as.character(g[[level]][i]),coords=lapply(r,function(k)list(dt[[x]][k],dt[[y]][k])))
+    })
+    list(id=paste0("level-",j),name=as.character(levels[[level]][j]),type="lines",
+      coordinateSystem="cartesian2d",polyline=TRUE,large=FALSE,
+      lineStyle=list(color=colors[(j-1L)%%length(colors)+1L],width=width,opacity=1),data=items)
+  })
+  m <- z$metadata;m$geometry <- list(type="supplied_contour_vertices",mapping=list(x=x,y=y,path=path,level=level),
+    paths=list(keys=data.table::copy(g[,c(level,path),with=FALSE]),input_rows=rowsets),interpolation="visual connections only; vertices and closure are supplied")
+  .vi_scientific_finish(.vi_scientific_option(series,title,x_label,y_label,xlim,ylim),native,controls,m)
+}

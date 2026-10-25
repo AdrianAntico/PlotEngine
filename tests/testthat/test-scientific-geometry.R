@@ -1,0 +1,48 @@
+test_that("vector endpoints, identities and metadata survive native chart creation", {
+ d<-data.table::data.table(id=c("a","b"),x=c(1+2^-52,-0),y=c(0,1),xe=c(2,3),ye=c(1,2))
+ before<-data.table::copy(d);m<-list(source=list(id="upstream"),units=list(list(ref=vi_ref("x"),unit="m")))
+ c<-vi_vector_field(d,"x","y","xe","ye",id="id",metadata=m)
+ expect_s3_class(c,"vi_chart");expect_identical(c$option$series[[1]]$data[[1]]$coords[[1]],list(d$x[1],0))
+ expect_identical(c$option$series[[1]]$symbol,list("none","arrow"))
+ expect_identical(c$metadata$source,m$source);expect_identical(c$metadata$geometry$identities,d$id)
+ w<-vi_render(c);expect_identical(w$x$option$series[[1]]$data,c$option$series[[1]]$data)
+ c$option$series[[1]]$data[[1]]$coords[[1]][[1]]<-99
+ expect_equal(d,before)
+ expect_equal(vi_vector_field(d[0],"x","y","xe","ye")$option$xAxis$min,0)
+ d$x[1]<-NA_real_;expect_error(vi_vector_field(d,"x","y","xe","ye"),class="vi_data_error")
+})
+test_that("supplied contour components and vertex order stay distinct", {
+ d<-data.table::data.table(path=c("a|b","a","a|b","a","outer","outer"),
+ level=c(.5,.5,.5,.5,.9,.9),x=c(1,8,2,9,-1,10),y=c(2,4,3,5,0,0))
+ p<-vi_data_snapshot(d,list(source=list(id="posterior-owner"),meaning="supplied mass contours"))
+ c<-vi_contour_geometry(p,"x","y","path","level",native=list(xAxis=list(name="parameter 1")))
+ expect_length(c$option$series,2);expect_length(c$option$series[[1]]$data,2)
+ expect_identical(c$option$series[[1]]$data[[1]]$coords,list(list(1,2),list(2,3)))
+ expect_identical(c$option$series[[1]]$data[[2]]$coords,list(list(8,4),list(9,5)))
+ expect_identical(c$metadata$geometry$paths$input_rows,list(c(1L,3L),c(2L,4L),c(5L,6L)))
+ expect_identical(c$metadata$source,p$metadata$source)
+ expect_identical(c$option$xAxis$name,"parameter 1")
+ c$metadata$geometry$paths$keys[,level:=99];expect_identical(p$data$level,d$level)
+ expect_s3_class(vi_render(c),"htmlwidget")
+})
+
+test_that("scientific geometry uses supplied ordering and explicit display limits", {
+ d<-data.frame(p=integer(),level=character(),x=double(),y=double())
+ c<-vi_contour_geometry(d,"x","y","p","level")
+ expect_length(c$option$series,0);expect_equal(c$option$xAxis$max,1)
+ d<-data.frame(p=c("open","open"),level="owner-labelled",x=c(2,1),y=c(5,3))
+ c<-vi_contour_geometry(d,"x","y","p","level",xlim=c(-10,10))
+ expect_identical(c$option$series[[1]]$data[[1]]$coords,list(list(2,5),list(1,3)))
+ expect_equal(c$option$xAxis$min,-10);expect_length(c$option$series[[1]]$data[[1]]$coords,2)
+ d$x[1]<-Inf;expect_error(vi_render(vi_contour_geometry(d,"x","y","p","level")),"Inf")
+ d$x<-c(NA,1);expect_error(vi_contour_geometry(d,"x","y","p","level"),class="vi_data_error")
+ d$x<-c("2","1");expect_error(vi_contour_geometry(d,"x","y","p","level"),class="vi_data_error")
+})
+
+test_that("path identity names cannot collide with internal row bookkeeping", {
+ d<-data.table::data.table(rows=c("a","a"),V1=c(.5,.5),x=c(0,1),y=c(1,0))
+ c<-vi_contour_geometry(d,"x","y","rows","V1")
+ expect_identical(c$metadata$geometry$paths$input_rows,list(1:2))
+ expect_identical(c$metadata$geometry$paths$keys$rows,c("a"))
+ expect_error(vi_contour_geometry(d[1],"x","y","rows","V1"),class="vi_data_error")
+})

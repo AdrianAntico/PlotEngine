@@ -92,7 +92,7 @@ test_that("a named custom series is registered without a new contract version", 
   expect_match(script, "echarts.registerCustomSeries", fixed = TRUE)
   expect_match(script, "registeredSeries = registerPainters(controls)", fixed = TRUE)
   registered_at <- regexpr("registeredSeries = registerPainters(controls)", script, fixed = TRUE)[[1]]
-  merge_at <- regexpr("chart.setOption((x && x.option) || {}, mergeUpdate(controls))", script, fixed = TRUE)[[1]]
+  merge_at <- regexpr("chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls))", script, fixed = TRUE)[[1]]
   expect_true(registered_at > 0)
   expect_gt(merge_at, registered_at)
   expect_match(script, "data-vi-series", fixed = TRUE)

@@ -5,8 +5,8 @@ test_that("replace rendering omits an unread dataset and leaves the option in pl
     system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence"),
     warn = FALSE
   ), collapse = "\n")
-  expect_match(script, "chart.setOption(displayOption((x && x.option) || {}), {notMerge: true})", fixed = TRUE)
-  expect_match(script, "chart.setOption((x && x.option) || {}, mergeUpdate(controls))", fixed = TRUE)
+  expect_match(script, "chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true})", fixed = TRUE)
+  expect_match(script, "chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls))", fixed = TRUE)
   expect_match(script, "notMerge: false", fixed = TRUE)
   expect_no_match(script, "eval(", fixed = TRUE)
   start_mark <- "/* vi-display-start */"

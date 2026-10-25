@@ -2,34 +2,58 @@
 
 VisualizationIntelligence 0.3.0 draws [Apache ECharts](https://echarts.apache.org/) 6.1.0 charts from R. Pass a `data.table`, or a native ECharts option, and the installed htmlwidget renders it. The figures on this page are screenshots and one animation of that widget.
 
-Prepared charts draw the rows, units, and currentness you supply. Fitting, binning, and missing scene entities stay with the caller. A caption such as `Source: quarters; currentness: unknown` is the metadata from the example, printed by the chart.
+An omitted theme uses the built-in theme `vi`. `vi_controls(theme = "vi-dark")` selects the matching dark theme. A field you set replaces that default.
 
+Prepared charts draw the rows, units, and currentness you supply. Fitting, binning, and missing scene entities stay with the caller. A caption such as `Source: quarters; currentness: unknown` is the metadata from the example, printed by the chart.
 
 This development candidate uses the selected hybrid API: named constructors, composable layers and full native ECharts access. See [the public API](inst/API_DIRECTION_0_3_0.md), [live updates](inst/LIVE_UPDATE_1_0.md), [scene/selection workflows](inst/PRODUCT_COMPLETION_1_1.md) and the [capability catalog](inst/catalog/OVERVIEW-0.3.0.md). Exact engineering results and limitations are separate from release qualification; AnalyticsWorkstation integration remains a separate migration.
 
 ## Look first
 
+Previews use one width. The light and dark cafe charts lead. Each picture is the installed widget for the example under the same name.
+
+### Cartesian
+
 <p>
-<img src="man/figures/vi-hero.png" width="280" alt="Cafe orders: blue revenue bars and an orange visits line">
-<img src="man/figures/vi-pie.png" width="220" alt="Donut of shop, web, and wholesale orders">
-<img src="man/figures/vi-bars.png" width="280" alt="Actual and planned quarterly bars">
-<img src="man/figures/vi-mixed.png" width="280" alt="Bars, a line, a margin band, a target line, and a peak label">
-<img src="man/figures/vi-grouped.png" width="280" alt="North and South lines, with a gap in North at week 2">
-<img src="man/figures/vi-interval.png" width="280" alt="Estimate, observations, and a supplied prediction band">
-<img src="man/figures/vi-histogram.png" width="280" alt="Histogram of supplied ticket bins in minutes">
-<img src="man/figures/vi-heatmap.png" width="280" alt="Heatmap of supplied regional differences">
-<img src="man/figures/vi-candlestick.png" width="280" alt="Supplied open, close, low, and high prices">
-<img src="man/figures/vi-sankey.png" width="280" alt="Sankey of supplied flows">
-<img src="man/figures/vi-network.png" width="280" alt="Network laid out at supplied coordinates">
-<img src="man/figures/vi-treemap.png" width="280" alt="Treemap of a supplied budget hierarchy">
+<img src="man/figures/vi-hero.png" width="240" alt="Cafe orders: navy revenue bars and an amber visits line">
+<img src="man/figures/vi-hero-dark.png" width="240" alt="The same cafe orders on the dark theme">
+<img src="man/figures/vi-bars.png" width="240" alt="Actual and planned quarterly bars">
+<img src="man/figures/vi-mixed.png" width="240" alt="Bars, a line, a margin band, a target line, and a peak label">
+<img src="man/figures/vi-grouped.png" width="240" alt="North and South lines, with a gap in North at week 2">
+<img src="man/figures/vi-zoom.png" width="240" alt="Line chart with a zoom slider and toolbox">
+</p>
+
+### Distribution and uncertainty
+
+<p>
+<img src="man/figures/vi-histogram.png" width="240" alt="Histogram of supplied ticket bins in minutes">
+<img src="man/figures/vi-residuals.png" width="240" alt="Residual scatter around zero against supplied fitted values">
+<img src="man/figures/vi-interval.png" width="240" alt="Estimate, observations, and a supplied prediction band">
+</p>
+
+### Partitions, flows, and measures
+
+<p>
+<img src="man/figures/vi-heatmap.png" width="240" alt="Heatmap of supplied regional differences">
+<img src="man/figures/vi-candlestick.png" width="240" alt="Supplied open, close, low, and high prices">
+<img src="man/figures/vi-sankey.png" width="240" alt="Sankey of supplied flows">
+<img src="man/figures/vi-network.png" width="240" alt="Network laid out at supplied coordinates">
+<img src="man/figures/vi-treemap.png" width="240" alt="Treemap of a supplied budget hierarchy">
 <img src="man/figures/vi-sunburst.png" width="240" alt="Sunburst of the same supplied budget">
-<img src="man/figures/vi-funnel.png" width="220" alt="Funnel of supplied stage volumes">
-<img src="man/figures/vi-gauge.png" width="200" alt="Midnight gauge at -10 degrees Celsius">
-<img src="man/figures/vi-custom.png" width="280" alt="Custom series drawing supplied score ranges">
-<img src="man/figures/vi-zoom.png" width="280" alt="Line chart with a zoom slider and toolbox">
-<img src="man/figures/vi-scene.png" width="280" alt="Layered scoring pipeline with orthogonal connectors">
-<img src="man/figures/vi-board.png" width="300" alt="Board with lines, a heatmap, and a funnel">
-<img src="man/figures/vi-scene.gif" width="300" alt="The scoring pipeline animating as Review appears">
+<img src="man/figures/vi-funnel.png" width="240" alt="Funnel of supplied stage volumes">
+<img src="man/figures/vi-gauge.png" width="240" alt="Midnight gauge at -10 degrees Celsius">
+<img src="man/figures/vi-pie.png" width="240" alt="Donut of shop, web, and wholesale orders">
+<img src="man/figures/vi-custom.png" width="240" alt="Custom series drawing supplied score ranges">
+</p>
+
+### Scenes and pages
+
+<p>
+<img src="man/figures/vi-scene.png" width="240" alt="Layered scoring pipeline with orthogonal connectors">
+<img src="man/figures/vi-scene.gif" width="240" alt="The scoring pipeline animating as Review appears">
+<img src="man/figures/vi-board.png" width="240" alt="Board with lines, a heatmap, and a funnel">
+<img src="man/figures/vi-tabs.png" width="240" alt="Tabs with Regions selected, showing the regional order lines">
+<img src="man/figures/vi-sections.png" width="240" alt="Open sections: regional lines, then the scoring pipeline">
 </p>
 
 ## Available in this version
@@ -77,22 +101,18 @@ orders <- data.table::data.table(
 )
 payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
 option <- list(
-  backgroundColor = "#ffffff",
-  color = list("#1763b1", "#d87913"),
-  textStyle = list(fontFamily = "system-ui, sans-serif", color = "#18263b"),
-  title = list(text = "Cafe orders", left = "center", textStyle = list(fontSize = 18, fontWeight = "600")),
-  legend = list(top = 36),
+  title = list(text = "Cafe orders"),
+  legend = list(top = 34),
   tooltip = list(trigger = "axis"),
-  grid = list(top = 84, left = 64, right = 72, bottom = 48),
   xAxis = list(type = "category"),
   yAxis = list(
-    list(type = "value", name = "Revenue"),
-    list(type = "value", name = "Visits")
+    list(type = "value", name = "Revenue", nameTextStyle = list(align = "left")),
+    list(type = "value", name = "Visits", nameTextStyle = list(align = "right"))
   ),
   series = list(
     list(type = "bar", name = "Revenue", encode = list(x = "month", y = "revenue")),
     list(
-      type = "line", name = "Visits", yAxisIndex = 1L, smooth = TRUE,
+      type = "line", name = "Visits", yAxisIndex = 1L,
       encode = list(x = "month", y = "visits")
     )
   ),
@@ -105,6 +125,59 @@ VisualizationIntelligence::vi_render(
       "click",
       "function(params) { console.log(params.name); }"
     ))
+  ),
+  payload,
+  width = 960,
+  height = 540
+)
+```
+
+</details>
+
+## Cafe orders, dark
+
+<img src="man/figures/vi-hero-dark.png" width="720" alt="Cafe orders on the dark theme: highlighted revenue bars and an amber visits line">
+
+The same option. `theme = "vi-dark"` selects the dark background, the night palette, and the title glow. The click handler is unchanged.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+orders <- data.table::data.table(
+  month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  revenue = c(42, 48, 45, 61, 58, 72),
+  visits = c(320, 340, 300, 410, 390, 460)
+)
+payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
+option <- list(
+  title = list(text = "Cafe orders"),
+  legend = list(top = 34),
+  tooltip = list(trigger = "axis"),
+  xAxis = list(type = "category"),
+  yAxis = list(
+    list(type = "value", name = "Revenue", nameTextStyle = list(align = "left")),
+    list(type = "value", name = "Visits", nameTextStyle = list(align = "right"))
+  ),
+  series = list(
+    list(type = "bar", name = "Revenue", encode = list(x = "month", y = "revenue")),
+    list(
+      type = "line", name = "Visits", yAxisIndex = 1L,
+      encode = list(x = "month", y = "visits")
+    )
+  ),
+  animation = FALSE
+)
+VisualizationIntelligence::vi_render(
+  VisualizationIntelligence::vi_chart(
+    option,
+    VisualizationIntelligence::vi_controls(
+      theme = "vi-dark",
+      on = VisualizationIntelligence::vi_on(
+        "click",
+        "function(params) { console.log(params.name); }"
+      )
+    )
   ),
   payload,
   width = 960,
@@ -129,10 +202,7 @@ slices <- data.table::data.table(
   orders = c(46, 32, 18)
 )
 VisualizationIntelligence::vi_render(list(
-  backgroundColor = "#ffffff",
-  color = list("#1763b1", "#d87913", "#09846f"),
-  textStyle = list(fontFamily = "system-ui, sans-serif", color = "#18263b"),
-  title = list(text = "Orders by channel", left = "center"),
+  title = list(text = "Orders by channel"),
   tooltip = list(trigger = "item"),
   series = list(list(
     type = "pie",
@@ -578,7 +648,7 @@ cells <- VisualizationIntelligence::vi_prepare_data(
 chart <- VisualizationIntelligence::vi_heatmap(
   cells, "week", "region", "difference",
   domain = c(-3, 4),
-  colors = c("#1763b1", "#f8fafc", "#d87913"),
+  colors = c("#1d4e89", "#f8fafc", "#e07a2f"),
   title = "Supplied differences",
   theme = VisualizationIntelligence::vi_theme("report")
 )
@@ -848,7 +918,8 @@ midnight <- VisualizationIntelligence::vi_theme("midnight")
 chart <- VisualizationIntelligence::vi_gauge(
   indicator, "temperature", min = -40, max = 60, label = "label",
   title = "Shop temperature", theme = midnight,
-  series_options = list(detail = list(formatter = "{value} degC"))
+  series_options = list(detail = list(formatter = "{value} degC")),
+  controls = VisualizationIntelligence::vi_controls(theme = "vi-dark")
 )
 VisualizationIntelligence::vi_widget(
   VisualizationIntelligence::vi_style(chart, midnight, options = list(animation = FALSE)),
@@ -883,11 +954,8 @@ ranges <- data.table::data.table(
   end = c(74, 62, 48)
 )
 option <- list(
-  backgroundColor = "#ffffff",
-  color = list("#1763b1"),
-  textStyle = list(fontFamily = "system-ui, sans-serif", color = "#18263b"),
-  title = list(text = "Supplied score ranges", left = "center"),
-  grid = list(top = 72, left = 80, right = 32, bottom = 40),
+  title = list(text = "Supplied score ranges"),
+  tooltip = list(trigger = "item"),
   xAxis = list(type = "value", min = 0, max = 100, name = "Score"),
   yAxis = list(type = "category", data = as.list(ranges$lane)),
   series = list(list(
@@ -897,7 +965,7 @@ option <- list(
     data = lapply(seq_len(nrow(ranges)), function(i) {
       list(
         value = c(ranges$start[[i]], i - 1, ranges$end[[i]], i - 1),
-        itemStyle = list(color = c("#1763b1", "#d87913", "#09846f")[[i]])
+        itemStyle = list(color = c("#1d4e89", "#e07a2f", "#0e8f7a")[[i]])
       )
     })
   )),
@@ -931,15 +999,13 @@ orders <- data.table::data.table(
 payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
 option <- c(
   list(
-    backgroundColor = "#ffffff",
-    color = list("#1763b1"),
-    textStyle = list(fontFamily = "system-ui, sans-serif"),
-    title = list(text = "Revenue, with zoom", left = "center"),
-    grid = list(top = 72, left = 56, right = 24, bottom = 80),
+    title = list(text = "Revenue, with zoom"),
+    tooltip = list(trigger = "axis"),
+    grid = list(top = 72, left = 28, right = 24, bottom = 72, containLabel = TRUE),
     xAxis = list(type = "category"),
-    yAxis = list(type = "value"),
+    yAxis = list(type = "value", name = "Revenue", nameTextStyle = list(align = "left")),
     series = list(list(
-      type = "line", name = "Revenue", smooth = TRUE,
+      type = "line", name = "Revenue",
       encode = list(x = "month", y = "revenue")
     )),
     animation = FALSE
@@ -990,7 +1056,7 @@ cells <- VisualizationIntelligence::vi_prepare_data(
 )
 heat <- VisualizationIntelligence::vi_heatmap(
   cells, "week", "region", "difference",
-  domain = c(-3, 4), colors = c("#1763b1", "#f8fafc", "#d87913"),
+  domain = c(-3, 4), colors = c("#1d4e89", "#f8fafc", "#e07a2f"),
   title = "Supplied differences", theme = VisualizationIntelligence::vi_theme("report")
 )
 stages <- VisualizationIntelligence::vi_prepare_data(
@@ -1006,9 +1072,9 @@ funnel <- VisualizationIntelligence::vi_funnel(
   theme = VisualizationIntelligence::vi_theme("report")
 )
 board <- VisualizationIntelligence::vi_board(list(
-  VisualizationIntelligence::vi_panel(grouped, height = "300px"),
-  VisualizationIntelligence::vi_panel(heat, height = "300px"),
-  VisualizationIntelligence::vi_panel(funnel, height = "300px")
+  VisualizationIntelligence::vi_panel(grouped, height = "400px"),
+  VisualizationIntelligence::vi_panel(heat, height = "400px"),
+  VisualizationIntelligence::vi_panel(funnel, height = "400px")
 ), columns = 2)
 VisualizationIntelligence::vi_board_html(board)
 ```
@@ -1123,7 +1189,7 @@ The still is one scene, with animation off. Nodes, edges, and groups are the who
 
 <img src="man/figures/vi-scene.gif" width="720" alt="Animation of the same pipeline as a Review step appears between Score and Dashboard">
 
-The animation is one live chart. `transition = TRUE` sets `update = "reset"` and ECharts `universalTransition`. The first scene is drawn, then the second scene replaces it on that same instance. In Shiny, return the next `vi_render()` from the same output. Two separate calls in the console are two widgets. The frames in the GIF were captured from the installed widget during that reset.
+The animation is one live chart. `transition = TRUE` sets `update = "reset"` and ECharts `universalTransition`. The first scene is drawn, then the second scene replaces it on that same instance. In Shiny, return the next `vi_render()` from the same output. Two separate calls in the console are two widgets. The GIF frames are those two installed renders, in that order.
 
 <details>
 <summary>The still</summary>

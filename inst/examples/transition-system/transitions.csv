@@ -1,0 +1,15 @@
+scenario,from,to,value
+baseline,active,active,0.7
+baseline,active,paused,0.3
+baseline,active,completed,0
+baseline,paused,active,0.2
+baseline,paused,paused,0.6
+baseline,paused,completed,0.2
+baseline,completed,completed,1
+intervention,active,active,0.5
+intervention,active,paused,0.25
+intervention,active,completed,0.25
+intervention,paused,active,0.3
+intervention,paused,paused,0.3
+intervention,paused,completed,0.4
+intervention,completed,completed,1
