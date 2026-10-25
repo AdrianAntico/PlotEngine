@@ -1,6 +1,6 @@
-.vi_chart_message <- function(chart,reset,preserve,transport,widget=NULL) {
+.vi_chart_message <- function(chart,reset,preserve,transport,widget=NULL,option=NULL) {
   if(inherits(chart,"vi_visualization")) {
-    w<-if(is.null(widget))vi_widget(chart,transport=transport) else widget;metadata<-chart$prepared$metadata;known<-TRUE
+    w<-if(!is.null(widget))widget else if(!is.null(option)).vi_widget_option(chart,option,transport=transport) else vi_widget(chart,transport=transport);metadata<-chart$prepared$metadata;known<-TRUE
   } else {
     w<-if(!is.null(widget))widget else if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
     if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
