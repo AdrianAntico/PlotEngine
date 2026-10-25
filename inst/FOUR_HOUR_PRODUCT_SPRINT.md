@@ -45,7 +45,7 @@ vi_update(proxy, label_by=NULL)  # Explicit removal
 
 ## Runnable installed examples
 
-Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))` for portable displays; Shiny files use `shiny::runApp(system.file("examples/NAME-app.R",package="VisualizationIntelligence"))`.
+Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))` for portable displays. Owner app scripts such as phase-explorer, operating-points, supplied-forest, response-surface, supplied-density, supplied-compositions, joint-posterior, transport-3d, staged-flows and hierarchy-intervals start their own Shiny server: run their installed path with Rscript (and optional port), as shown in their corresponding README. The direct-evolution, dynamic-outputs, live-aesthetics, entity-evolution and scenario-evolution app scripts return a Shiny app object and support `shiny::runApp(system.file("examples/NAME-app.R",package="VisualizationIntelligence"))`. Do not wrap a self-running owner script in another runApp call.
 
 | Experience | Example |
 | --- | --- |
