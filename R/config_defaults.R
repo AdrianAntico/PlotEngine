@@ -46,44 +46,51 @@ vi_replace <- function(value) {
 #' @export
 vi_presentation_defaults <- function() {
   ink <- "#18263b"
-  muted <- "#50627a"
-  rule <- "#d5e0ea"
-  text <- list(color = ink, fontFamily = "system-ui, sans-serif", fontSize = 12)
+  muted <- "#5c6b80"
+  rule <- "#e3eaf2"
+  font <- "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+  text <- list(color = ink, fontFamily = font, fontSize = 13)
   structure(list(
     option = list(
-      color = c("#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"),
+      color = c("#1d4e89", "#e07a2f", "#0e8f7a", "#c43b52", "#6b46c1", "#3c7ea6", "#c4962c", "#4a6741"),
       backgroundColor = "#ffffff",
       textStyle = text,
       title = list(
         left = "center",
-        top = 8,
-        itemGap = 6,
-        textStyle = list(color = ink, fontSize = 18, fontWeight = "bold"),
-        subtextStyle = list(color = muted, fontSize = 12)
+        top = 6,
+        itemGap = 4,
+        textStyle = list(color = ink, fontSize = 20, fontWeight = "700", fontFamily = font),
+        subtextStyle = list(color = muted, fontSize = 11, fontWeight = "500", lineHeight = 15, fontFamily = font)
       ),
-      legend = list(type = "scroll", textStyle = list(color = ink, fontSize = 12)),
+      legend = list(
+        type = "scroll", icon = "roundRect", itemWidth = 14, itemHeight = 8, itemGap = 16,
+        textStyle = list(color = ink, fontSize = 13, fontFamily = font)
+      ),
       tooltip = list(
         confine = TRUE,
-        backgroundColor = "#ffffff",
-        borderColor = rule,
-        textStyle = list(color = ink, fontSize = 12)
+        backgroundColor = "rgba(255,255,255,0.98)",
+        borderColor = "#e2e8f0",
+        borderWidth = 1,
+        padding = c(10, 12),
+        extraCssText = "border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.12);",
+        textStyle = list(color = ink, fontSize = 13, fontFamily = font)
       ),
-      grid = list(containLabel = TRUE, left = 24, right = 24, top = 56, bottom = 52),
+      grid = list(containLabel = TRUE, left = 8, right = 16, top = 64, bottom = 36),
       animation = TRUE,
-      animationDuration = 400,
+      animationDuration = 480,
       animationEasing = "cubicOut",
       aria = list(enabled = TRUE, decal = list(show = TRUE))
     ),
     axis = list(
-      axisLine = list(lineStyle = list(color = muted)),
-      axisTick = list(lineStyle = list(color = muted)),
-      axisLabel = list(color = ink, fontSize = 12),
+      axisLine = list(lineStyle = list(color = "#c5d0dc", width = 1)),
+      axisTick = list(show = FALSE),
+      axisLabel = list(color = ink, fontSize = 13, fontFamily = font, margin = 10),
       nameLocation = "middle",
-      nameGap = 36,
-      nameTextStyle = list(color = muted, fontSize = 12),
-      splitLine = list(show = TRUE, lineStyle = list(color = rule))
+      nameGap = 26,
+      nameTextStyle = list(color = muted, fontSize = 13, fontFamily = font, fontWeight = "600"),
+      splitLine = list(show = TRUE, lineStyle = list(color = rule, type = "dashed", width = 1))
     ),
-    series = list(label = list(color = ink, fontSize = 12))
+    series = list(label = list(color = ink, fontSize = 13, fontFamily = font))
   ), class = c("vi_config_defaults", "list"))
 }
 

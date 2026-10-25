@@ -15,6 +15,8 @@ vi_theme_options(theme = c("light", "dark"), palette = NULL)
 Distinct root option fields: backgroundColor,color,textStyle.
 }
 \description{
-These fields do not register or replace the renderer theme. For engine-wide
-dark defaults, also select vi_controls(theme='dark') on vi_chart().
+These fields stamp option colors. They do not register a renderer theme.
+The widget applies built-in theme \code{vi} when \code{vi_controls(theme=)}
+is omitted, and \code{vi-dark} when that name is selected. \code{dark}
+remains the ECharts built-in.
 }

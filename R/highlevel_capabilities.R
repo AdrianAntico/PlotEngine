@@ -81,10 +81,11 @@
 .vi_finish_option <- function(option,d,detail=NULL) {
   if(is.null(option$title))option$title <- list(text="")
   option$title$subtext <- paste(c(.vi_plot_caption(d),detail),collapse="\n")
-  option$title$subtextStyle <- list(fontSize=11)
-  option$legend$top <- if(is.null(detail))52 else 72
-  if(is.null(option$grid))option$grid <- list(top=if(is.null(detail))110 else 135,
-    bottom=80,left=85,right=110,containLabel=TRUE)
+  option$title$subtextStyle <- list(fontSize=11,lineHeight=15,fontWeight="500")
+  option$legend$top <- if(is.null(detail))44 else 62
+  grid_top <- if(is.null(detail))72 else 92
+  if(is.null(option$grid)) option$grid <- list(top=grid_top,bottom=40,left=28,right=24,containLabel=TRUE)
+  else if(is.null(option$grid$top)||option$grid$top%in%c(72,92,110,135)) option$grid$top <- grid_top
   option
 }
 #' Grouped or signed stacked bars from prepared wide data
@@ -143,7 +144,7 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
   n <- nrow(d$data)
   if(length(d$metadata$uncertainty)) .vi_chart_stop("UNSUPPORTED_UNCERTAINTY","histogram","interval annotations require a qualified adapter")
   rows <- lapply(seq_len(n),function(i)list(d$data$lower[[i]],d$data$upper[[i]],d$data$count[[i]],d$data$closure[[i]]))
-  draw <- htmlwidgets::JS("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);return q?{type:'rect',shape:q,style:{fill:api.visual('color'),stroke:'#fff',lineWidth:1}}:null;}")
+  draw <- htmlwidgets::JS("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);return q?{type:'rect',shape:{x:q.x,y:q.y,width:q.width,height:q.height,r:Math.min(4,Math.abs(q.width)/3,Math.abs(q.height)/3)},style:{fill:api.visual('color'),stroke:'rgba(255,255,255,0.92)',lineWidth:1}}:null;}")
   series <- vi_series_spec("custom",rows,"Supplied bin counts",encode=list(x=list(0L,1L),y=2L,tooltip=list(0L,1L,2L,3L)),
     options=list(renderItem=draw,dimensions=list("lower","upper","count","closure")))
   o <- vi_cartesian_option(series,vi_axis_spec("value",.vi_label_unit(d,"lower")),

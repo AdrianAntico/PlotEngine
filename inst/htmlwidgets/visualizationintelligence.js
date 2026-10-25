@@ -16,6 +16,9 @@ HTMLWidgets.widget({
     var liveRenderer = "canvas";
     var liveTheme = "";
     var registeredSeries = 0;
+    var sourceOption = null;
+    var captionKey = "";
+    var captionApplied = false;
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -109,12 +112,75 @@ HTMLWidgets.widget({
       if (!chartLive() || w <= 0 || h <= 0) {
         return;
       }
-      if (w === appliedWidth && h === appliedHeight) {
+      if (w !== appliedWidth || h !== appliedHeight) {
+        appliedWidth = w;
+        appliedHeight = h;
+        chart.resize({width: w, height: h});
+      }
+      fitCaption();
+    }
+
+    // A long provenance caption stays inside the chart. An explicit
+    // subtext width or overflow is left alone. Grid and legend move only
+    // from the built-in tops, and only when the caption actually wraps.
+    function singleComponent(component) {
+      if (!component || Array.isArray(component)) return null;
+      return component;
+    }
+
+    function fitCaption() {
+      if (!chartLive() || !sourceOption) return;
+      var width = chart.getWidth();
+      var height = chart.getHeight();
+      if (!(width >= 80) || !(height >= 80)) return;
+      var title = sourceOption.title;
+      if (Array.isArray(title)) title = title[0];
+      if (!title || title.subtext == null || title.subtext === "") return;
+      var style = title.subtextStyle || {};
+      if (Object.prototype.hasOwnProperty.call(style, "width") ||
+          Object.prototype.hasOwnProperty.call(style, "overflow")) return;
+      var inner = Math.max(96, Math.round(width - 48));
+      var fontSize = typeof style.fontSize === "number" ? style.fontSize : 11;
+      var lineHeight = typeof style.lineHeight === "number" ? style.lineHeight : 15;
+      var per = Math.max(8, inner / Math.max(5.2, fontSize * 0.52));
+      var parts = String(title.subtext).split("\n");
+      var lines = 0;
+      for (var i = 0; i < parts.length; i++) {
+        lines += Math.max(1, Math.ceil(parts[i].length / per));
+      }
+      var extra = lines - parts.length;
+      var key = inner + ":" + extra;
+      if (key === captionKey) return;
+      captionKey = key;
+      var grid = singleComponent(sourceOption.grid);
+      var legend = singleComponent(sourceOption.legend);
+      if (extra <= 0) {
+        if (!captionApplied) return;
+        captionApplied = false;
+        var restore = {title: {subtextStyle: {width: inner, overflow: "break"}}};
+        if (grid && typeof grid.top === "number") restore.grid = {top: grid.top};
+        if (legend && (legend.top === 44 || legend.top === 62)) restore.legend = {top: legend.top};
+        chart.setOption(restore);
         return;
       }
-      appliedWidth = w;
-      appliedHeight = h;
-      chart.resize({width: w, height: h});
+      var bump = extra * lineHeight + 20;
+      var patch = {title: {subtextStyle: {width: inner, overflow: "break"}}};
+      var gridTop = grid && typeof grid.top === "number" ? grid.top : null;
+      var gridMoves = gridTop == null || gridTop === 72 || gridTop === 92 || gridTop === 110 || gridTop === 135;
+      if (gridMoves) {
+        var baseTop = gridTop == null ? 72 : gridTop;
+        var nextTop = baseTop + bump;
+        var cap = Math.round(height * 0.46);
+        if (nextTop > cap) nextTop = Math.max(baseTop, cap);
+        patch.grid = {top: nextTop};
+      }
+      if (legend && (legend.top === 44 || legend.top === 62)) {
+        var nextLegend = legend.top + bump;
+        if (patch.grid && nextLegend > patch.grid.top - 24) nextLegend = Math.max(legend.top, patch.grid.top - 24);
+        patch.legend = {top: nextLegend};
+      }
+      captionApplied = true;
+      chart.setOption(patch);
     }
 
     function observe() {
@@ -254,19 +320,326 @@ HTMLWidgets.widget({
     }
     /* vi-series-end */
 
+    // Built-in presentation. Explicit option fields still win. Omitted
+    // controls.theme selects "vi". "vi-dark" is the matching dark theme.
+    // "dark" remains the ECharts built-in. Smooth stays off.
+    var viFont = "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif";
+
+    function viTheme(dark) {
+      var ink = dark ? "#e5e7eb" : "#18263b";
+      var muted = dark ? "#9aa8bd" : "#5c6b80";
+      var rule = dark ? "rgba(148,163,184,0.28)" : "#e3eaf2";
+      var accent = dark ? "#7cb4ff" : "#1d4e89";
+      var palette = dark
+        ? ["#7cb4ff", "#ffb15a", "#5eead4", "#fb7185", "#c4b5fd", "#7dd3fc", "#f5d27a", "#9dcc8a"]
+        : ["#1d4e89", "#e07a2f", "#0e8f7a", "#c43b52", "#6b46c1", "#3c7ea6", "#c4962c", "#4a6741"];
+      var title = {
+        left: "center",
+        top: 6,
+        itemGap: 4,
+        textStyle: {
+          color: dark ? "#f8fafc" : ink,
+          fontSize: 20,
+          fontWeight: "700",
+          fontFamily: viFont
+        },
+        subtextStyle: {
+          color: muted,
+          fontSize: 11,
+          fontWeight: "500",
+          lineHeight: 15,
+          fontFamily: viFont
+        }
+      };
+      if (dark) {
+        title.textStyle.textShadowColor = "#38bdf8";
+        title.textStyle.textShadowBlur = 14;
+        title.textStyle.textShadowOffsetX = 0;
+        title.textStyle.textShadowOffsetY = 0;
+      }
+      function guideAxis(split) {
+        return {
+          axisLine: {
+            show: !split,
+            lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc", width: 1 }
+          },
+          axisTick: { show: false },
+          axisLabel: { color: ink, fontSize: 12, fontFamily: viFont, margin: 10 },
+          nameTextStyle: { color: muted, fontSize: 12, fontFamily: viFont, fontWeight: "600" },
+          nameGap: 26,
+          splitLine: { show: split, lineStyle: { color: rule, type: "dashed", width: 1 } },
+          splitArea: { show: false }
+        };
+      }
+      return {
+        color: palette,
+        backgroundColor: dark ? {
+          type: "linear", x: 0, y: 0, x2: 0, y2: 1,
+          colorStops: [
+            { offset: 0, color: "#162033" },
+            { offset: 1, color: "#101826" }
+          ]
+        } : "#ffffff",
+        textStyle: { color: ink, fontFamily: viFont, fontSize: 13 },
+        title: title,
+        legend: {
+          type: "scroll",
+          icon: "roundRect",
+          itemWidth: 14,
+          itemHeight: 8,
+          itemGap: 16,
+          textStyle: { color: ink, fontSize: 12, fontFamily: viFont }
+        },
+        tooltip: {
+          confine: true,
+          backgroundColor: dark ? "rgba(15,23,42,0.96)" : "rgba(255,255,255,0.98)",
+          borderColor: dark ? "rgba(148,163,184,0.35)" : "#e2e8f0",
+          borderWidth: 1,
+          padding: [10, 12],
+          textStyle: { color: ink, fontSize: 13, fontFamily: viFont },
+          extraCssText: dark
+            ? "border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.38);"
+            : "border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.12);",
+          axisPointer: { type: "line", lineStyle: { color: muted, width: 1, type: "dashed" } }
+        },
+        toolbox: {
+          right: 8,
+          top: 4,
+          iconStyle: { borderColor: muted },
+          emphasis: { iconStyle: { borderColor: accent } }
+        },
+        grid: { containLabel: true, left: 28, right: 24, top: 72, bottom: 40 },
+        dataZoom: {
+          borderColor: "transparent",
+          backgroundColor: dark ? "rgba(148,163,184,0.12)" : "#eef2f6",
+          fillerColor: dark ? "rgba(124,180,255,0.24)" : "rgba(29,78,137,0.16)",
+          handleStyle: { color: accent, borderColor: accent },
+          textStyle: { color: muted },
+          brushSelect: false,
+          moveHandleSize: 6
+        },
+        categoryAxis: guideAxis(false),
+        timeAxis: guideAxis(false),
+        logAxis: guideAxis(true),
+        valueAxis: guideAxis(true),
+        line: {
+          lineStyle: { width: 2.5, cap: "round", join: "round" },
+          symbol: "circle",
+          symbolSize: 7,
+          smooth: false,
+          emphasis: { focus: "series", lineStyle: { width: 3.5 } }
+        },
+        bar: {
+          barMaxWidth: 64,
+          itemStyle: {
+            borderRadius: [5, 5, 0, 0],
+            shadowBlur: dark ? 10 : 8,
+            shadowColor: dark ? "rgba(0,0,0,0.35)" : "rgba(15,23,42,0.10)",
+            shadowOffsetY: 2
+          },
+          emphasis: { focus: "series" }
+        },
+        scatter: {
+          symbolSize: 12,
+          itemStyle: {
+            shadowBlur: 6,
+            shadowColor: dark ? "rgba(0,0,0,0.35)" : "rgba(15,23,42,0.12)"
+          },
+          emphasis: { focus: "series", scale: 1.25 }
+        },
+        pie: {
+          itemStyle: {
+            borderColor: dark ? "#111827" : "#ffffff",
+            borderWidth: 2,
+            borderRadius: 5
+          },
+          label: { color: ink, fontFamily: viFont, fontSize: 12 },
+          emphasis: { scale: true, scaleSize: 6 }
+        },
+        candlestick: {
+          itemStyle: {
+            color: "#0e8f7a",
+            color0: "#c43b52",
+            borderColor: "#0e8f7a",
+            borderColor0: "#c43b52"
+          }
+        },
+        sankey: {
+          nodeWidth: 16,
+          nodeGap: 12,
+          lineStyle: { color: "gradient", curveness: 0.5, opacity: 0.62 },
+          itemStyle: { borderWidth: 0 },
+          label: { color: ink, fontFamily: viFont, fontSize: 12, fontWeight: "600" }
+        },
+        funnel: {
+          gap: 6,
+          label: { color: ink, fontFamily: viFont, fontSize: 12, fontWeight: "600" }
+        },
+        gauge: {
+          progress: { show: true, roundCap: true, width: 16 },
+          axisLine: {
+            roundCap: true,
+            lineStyle: { width: 16, color: [[1, dark ? "rgba(148,163,184,0.25)" : "#e6edf5"]] }
+          },
+          pointer: { width: 5, length: "62%", itemStyle: { color: accent } },
+          anchor: { show: true, showAbove: true, size: 12, itemStyle: { color: accent } },
+          axisTick: { lineStyle: { color: muted } },
+          splitLine: { lineStyle: { color: muted } },
+          axisLabel: { color: ink, fontFamily: viFont },
+          detail: { fontSize: 28, fontWeight: "700", color: ink, fontFamily: viFont },
+          title: { color: muted, fontSize: 13, fontFamily: viFont }
+        },
+        heatmap: {
+          itemStyle: {
+            borderRadius: 3,
+            borderWidth: 2,
+            borderColor: dark ? "#111827" : "#ffffff"
+          }
+        },
+        graph: {
+          itemStyle: { borderWidth: 1, borderColor: dark ? "rgba(255,255,255,0.7)" : "#ffffff" },
+          lineStyle: { width: 1.5, opacity: 0.75, curveness: 0.08 },
+          label: { color: ink, fontFamily: viFont, fontWeight: "600" },
+          emphasis: { focus: "adjacency" }
+        },
+        treemap: {
+          itemStyle: { borderWidth: 2, gapWidth: 2, borderColor: dark ? "#111827" : "#ffffff" },
+          label: { fontFamily: viFont, fontWeight: "600" }
+        },
+        sunburst: {
+          itemStyle: { borderWidth: 2, borderColor: dark ? "#111827" : "#ffffff" },
+          label: { fontFamily: viFont, fontWeight: "600" }
+        },
+        animationDuration: 480,
+        animationEasing: "cubicOut",
+        animationDurationUpdate: 450
+      };
+    }
+
+    function shiftHex(hex, amount) {
+      var n = parseInt(hex.slice(1), 16);
+      var channels = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      return "#" + channels.map(function(channel) {
+        var mixed = Math.round(channel + (255 - channel) * amount);
+        var text = mixed.toString(16);
+        return text.length === 1 ? "0" + text : text;
+      }).join("");
+    }
+
+    function barGradient(hex) {
+      return {
+        type: "linear", x: 0, y: 0, x2: 0, y2: 1,
+        colorStops: [
+          {offset: 0, color: shiftHex(hex, 0.5)},
+          {offset: 1, color: hex}
+        ]
+      };
+    }
+
+    // Unstyled bars pick up a vertical highlight of their own series color.
+    // An explicit itemStyle.color, including a cleared color, stays as supplied.
+    function polishBars(option, themeName) {
+      if (!option || !Array.isArray(option.series)) return option;
+      var dark = themeName === "vi-dark" || themeName === "dark" || themeName === "midnight" ||
+        option.backgroundColor === "#111827";
+      var builtin = !themeName || themeName === "vi" || themeName === "vi-dark" ||
+        themeName === "dark" || themeName === "midnight";
+      var palette = Array.isArray(option.color) && option.color.length
+        ? option.color
+        : viTheme(dark).color;
+      var stampColor = builtin && !(Array.isArray(option.color) && option.color.length);
+      var changed = false;
+      var series = [];
+      for (var i = 0; i < option.series.length; i++) {
+        var item = option.series[i];
+        var style = item && item.itemStyle;
+        var raw = palette[i % palette.length];
+        var hexOk = typeof raw === "string" && /^#[0-9A-Fa-f]{6}$/.test(raw);
+        if (item && hexOk && (item.type === "line" || item.type === "scatter")) {
+          var lineStyle = item.lineStyle;
+          var hasLine = lineStyle && Object.prototype.hasOwnProperty.call(lineStyle, "color");
+          var hasItem = style && Object.prototype.hasOwnProperty.call(style, "color");
+          if (!hasLine && !hasItem) {
+            var colored = {};
+            for (var lineKey in item) {
+              if (Object.prototype.hasOwnProperty.call(item, lineKey)) colored[lineKey] = item[lineKey];
+            }
+            var nextLine = {};
+            if (lineStyle) {
+              for (var lineName in lineStyle) {
+                if (Object.prototype.hasOwnProperty.call(lineStyle, lineName)) nextLine[lineName] = lineStyle[lineName];
+              }
+            }
+            nextLine.color = raw;
+            colored.lineStyle = nextLine;
+            var nextItem = {};
+            if (style) {
+              for (var itemName in style) {
+                if (Object.prototype.hasOwnProperty.call(style, itemName)) nextItem[itemName] = style[itemName];
+              }
+            }
+            nextItem.color = raw;
+            colored.itemStyle = nextItem;
+            series.push(colored);
+            changed = true;
+            continue;
+          }
+        }
+        if (!item || item.type !== "bar" || item.stack != null ||
+            (style && Object.prototype.hasOwnProperty.call(style, "color")) || !hexOk) {
+          series.push(item);
+          continue;
+        }
+        var next = {};
+        for (var key in item) {
+          if (Object.prototype.hasOwnProperty.call(item, key)) next[key] = item[key];
+        }
+        var painted = {};
+        if (style) {
+          for (var name in style) {
+            if (Object.prototype.hasOwnProperty.call(style, name)) painted[name] = style[name];
+          }
+        }
+        painted.color = barGradient(raw);
+        next.itemStyle = painted;
+        series.push(next);
+        changed = true;
+      }
+      if (!changed && !stampColor) return option;
+      var copy = {};
+      for (var optionKey in option) {
+        if (Object.prototype.hasOwnProperty.call(option, optionKey)) copy[optionKey] = option[optionKey];
+      }
+      if (changed) copy.series = series;
+      if (stampColor) copy.color = palette;
+      return copy;
+    }
+
+    function shownOption(option, controls, omitDataset) {
+      var shown = omitDataset ? displayOption(option || {}) : (option || {});
+      return polishBars(shown, (controls && controls.theme) || "");
+    }
+
+    function ensureViThemes() {
+      if (!echarts || typeof echarts.registerTheme !== "function") return;
+      echarts.registerTheme("vi", viTheme(false));
+      echarts.registerTheme("vi-dark", viTheme(true));
+    }
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
       liveRenderer = initOpts.renderer;
       liveTheme = controls.theme || "";
+      ensureViThemes();
       if (controls.registerTheme && controls.registerTheme.name) {
         echarts.registerTheme(
           controls.registerTheme.name,
           controls.registerTheme.theme || {}
         );
       }
-      chart = echarts.init(el, controls.theme || null, initOpts);
-      chart.setOption(displayOption((x && x.option) || {}), {notMerge: true});
+      chart = echarts.init(el, controls.theme || "vi", initOpts);
+      chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true});
       var bound = bindHandlers(controls);
       var connected = applyGroup(controls);
       appliedWidth = 0;
@@ -280,12 +653,15 @@ HTMLWidgets.widget({
 
     return {
       renderValue: function(x) {
+        sourceOption = (x && x.option) || null;
+        captionKey = "";
+        captionApplied = false;
         var controls = (x && x.controls) || {};
         // Named painters are page-global. Register before merge, reset, and init.
         registeredSeries = registerPainters(controls);
         var mode = updateMode(controls);
         if (mode === "merge" && chartLive()) {
-          chart.setOption((x && x.option) || {}, mergeUpdate(controls));
+          chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls));
           unbind();
           var bound = bindHandlers(controls);
           var connected = applyGroup(controls);
@@ -297,7 +673,7 @@ HTMLWidgets.widget({
           return;
         }
         if (mode === "reset" && chartLive() && sameEngine(controls)) {
-          chart.setOption(displayOption((x && x.option) || {}), {notMerge: true});
+          chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true});
           unbind();
           var resetBound = bindHandlers(controls);
           var resetConnected = applyGroup(controls);

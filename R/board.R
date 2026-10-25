@@ -264,11 +264,11 @@ vi_board_html <- function(x) {
     stop("`x` must be a vi_board().", call. = FALSE)
   }
   rules <- paste0(
-    ".vi-board-frame{container-type:inline-size;container-name:vi-board;width:100%;}",
+    ".vi-board-frame{container-type:inline-size;container-name:vi-board;width:100%;background:#f4f7fb;border-radius:16px;padding:12px;box-sizing:border-box;}",
     ".vi-board{display:grid;width:100%;align-items:stretch;}",
     ".vi-board-auto{grid-template-columns:repeat(auto-fit,minmax(var(--vi-min-column,280px),1fr));}",
     ".vi-board-counted,.vi-board-placed{grid-template-columns:repeat(var(--vi-board-columns),minmax(0,1fr));}",
-    ".vi-board-cell{min-width:0;min-height:0;height:var(--vi-cell-height,400px);}",
+    ".vi-board-cell{min-width:0;min-height:0;height:var(--vi-cell-height,400px);background:#ffffff;border:1px solid #e5edf5;border-radius:14px;box-shadow:0 8px 22px rgba(15,23,42,0.06);overflow:hidden;}",
     ".vi-board-cell .html-widget{width:100% !important;height:100% !important;}",
     "@container vi-board (max-width:720px){.vi-board{grid-template-columns:minmax(0,1fr);}",
     ".vi-board-cell{grid-column:auto !important;grid-row:auto !important;}}"

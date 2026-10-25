@@ -162,22 +162,28 @@ vi_cartesian_option <- function(series, x_axis = vi_axis_spec("category"),
 
 #' Presentation palette and canvas overrides
 #'
-#' These fields do not register or replace the renderer theme. For engine-wide
-#' dark defaults, also select vi_controls(theme='dark') on vi_chart().
+#' These fields stamp option colors. They do not register a renderer theme.
+#' The widget applies built-in theme \code{vi} when \code{vi_controls(theme=)}
+#' is omitted, and \code{vi-dark} when that name is selected. \code{dark}
+#' remains the ECharts built-in.
 #' @param theme light or dark baseline. Does not register an engine theme.
 #' @param palette Optional explicit nonempty categorical color vector.
 #' @return Distinct root option fields: backgroundColor,color,textStyle.
 #' @export
 vi_theme_options <- function(theme = c("light", "dark"), palette = NULL) {
   theme <- match.arg(theme)
-  if (is.null(palette)) palette <- c("#2563eb", "#d97706", "#059669", "#dc2626", "#7c3aed", "#0891b2")
+  if (is.null(palette)) palette <- if (theme == "light") {
+    c("#1d4e89", "#e07a2f", "#0e8f7a", "#c43b52", "#6b46c1", "#3c7ea6")
+  } else {
+    c("#7cb4ff", "#ffb15a", "#5eead4", "#fb7185", "#c4b5fd", "#7dd3fc")
+  }
   .vi_hl_array_boundary(palette, "palette")
   if (!is.character(palette) || !length(palette) || anyNA(palette) || any(!nzchar(palette)))
     stop("palette must contain explicit nonempty color strings.", call. = FALSE)
-  list(backgroundColor = if (theme == "light") "#ffffff" else "#102030",
+  list(backgroundColor = if (theme == "light") "#ffffff" else "#111827",
        color = vi_array(palette), textStyle = list(
-         color = if (theme == "light") "#17212f" else "#e5edf4",
-         fontFamily = "system-ui, sans-serif"))
+         color = if (theme == "light") "#18263b" else "#e5e7eb",
+         fontFamily = "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif"))
 }
 
 #' Native inside/slider zoom options

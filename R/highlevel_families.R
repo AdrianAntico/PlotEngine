@@ -57,7 +57,7 @@
 #' @param controls Owned renderer controls.
 #' @return A retained vi_visualization. No scientific authority or full family parity.
 #' @export
-vi_network <- function(data,label=NULL,weight=NULL,layout=c("force","circular","none"),x=NULL,y=NULL,node_size=20,
+vi_network <- function(data,label=NULL,weight=NULL,layout=c("force","circular","none"),x=NULL,y=NULL,node_size=32,
                        title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"graph",list(label=label,weight=weight,x=x,y=y),list(layout=match.arg(layout),node_size=node_size,series_options=series_options),title,theme,options,controls)
 })
@@ -100,7 +100,7 @@ vi_gauge <- function(data,value,min,max,label=NULL,title=NULL,theme=vi_theme(),s
 #' @param colors Explicit sequential/diverging color vector.
 #' @param labels Display supplied cell values.
 #' @export
-vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),labels=TRUE,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
+vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),labels=TRUE,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"heatmap",list(x=x,y=y,value=value),list(domain=domain,colors=colors,labels=labels,series_options=series_options),title,theme,options,controls)
 })
 .vi_family_option <- function(d,s) {
@@ -130,8 +130,8 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
     }
     nodes<-lapply(seq_len(nrow(n)),function(i){z<-list(id=n$id[[i]],name=labels[[i]]);if(f=="graph"){z$symbolSize<-p$node_size;if(p$layout=="none"){z$x<-n[[m$x]][[i]];z$y<-n[[m$y]][[i]]}};z})
     links<-lapply(seq_len(nrow(l)),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
-    base<-list(data=nodes,links=links,label=list(show=TRUE,formatter=htmlwidgets::JS("function(p) { return p.data.name; }")),top=130,bottom=55,left="12%",right="15%")
-    if(f=="graph"){base$layout<-p$layout;base$roam<-TRUE;base$edgeSymbol<-vi_array(c("none","arrow"));base$force<-list(repulsion=240,edgeLength=100);base$lineStyle<-list(curveness=.1)}
+    base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=htmlwidgets::JS("function(p) { return p.data.name; }")),top=78,bottom=28,left="4%",right="8%")
+    if(f=="graph"){base$layout<-p$layout;base$roam<-TRUE;base$label$position<-"right";base$edgeSymbol<-vi_array(c("none","arrow"));base$force<-list(repulsion=280,edgeLength=110);base$lineStyle<-list(curveness=.1,width=1.5,opacity=.75)}
     else base$emphasis<-list(focus="adjacency")
     series<-.vi_family_series(f,p$series_options,base)
     return(.vi_family_root(d,s,list(series),detail=if(f=="sankey")"Supplied directed flows; no aggregation, balancing or conservation inferred" else "Stable supplied node/edge identities; layout distance is display-only"))
@@ -144,9 +144,9 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
     labels<-n$id;if(!is.null(m$label)){.vi_one_column(d,m$label);.vi_category_levels(n[[m$label]],"label");labels<-as.character(n[[m$label]])}
     for(id in n$id){children<-n$value[!is.na(n$parent)&n$parent==id];if(length(children)&&sum(children)>n$value[match(id,n$id)]) .vi_chart_stop("PARENT_MASS","value","child sum exceeds supplied parent; refusing native parent expansion, never rebalancing")}
     node<-function(i){z<-list(id=n$id[[i]],name=labels[[i]],value=n$value[[i]]);ix<-which(!is.na(n$parent)&n$parent==n$id[[i]]);if(length(ix))z$children<-lapply(ix,node);z}
-    roots<-match(d$metadata$hierarchy$roots,n$id);base<-list(data=lapply(roots,node),label=list(show=TRUE),top=135,bottom=35)
+    roots<-match(d$metadata$hierarchy$roots,n$id);base<-list(data=lapply(roots,node),label=list(show=TRUE,fontWeight="600"),top=78,bottom=24)
     if(f=="treemap"){base["sort"]<-list(NULL);base$visibleMin<-0;base$childrenVisibleMin<-0;base$breadcrumb<-list(show=TRUE,bottom=5);base$upperLabel<-list(show=TRUE,height=24);base$roam<-FALSE}
-    else{base$radius<-vi_array(c("12%","72%"));base$center<-vi_array(c("50%","58%"));base["sort"]<-list(NULL); base$nodeClick<-"rootToNode"}
+    else{base$radius<-vi_array(c("14%","76%"));base$center<-vi_array(c("50%","54%"));base["sort"]<-list(NULL); base$nodeClick<-"rootToNode"}
     return(.vi_family_root(d,s,list(.vi_family_series(f,p$series_options,base)),detail="Declared additive supplied hierarchy; explicit parent values, roots and sibling order retained; zero values have zero area"))
   }
   if(f=="candlestick") {
@@ -158,7 +158,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
     .vi_family_intervals(d,lapply(cols,vi_ref))
     rows<-lapply(seq_along(a),function(i)list(match(as.character(d$data[[m$x]][i]),cats)-1L,a[[i]],b[[i]],lo[[i]],hi[[i]]))
     q<-.vi_family_series("candlestick",p$series_options,list(name="Supplied OHLC",data=rows,encode=list(x=0L,y=vi_array(1:4))))
-    extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(cats))),yAxis=list(vi_axis_spec("value",.vi_label_unit(d,m$close))))
+    extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(cats))),yAxis=list(vi_axis_spec("value",.vi_label_unit(d,m$close),options=list(scale=TRUE))))
     return(.vi_family_root(d,s,list(q),extra,"Supplied open/close/low/high; missing or inconsistent candles refuse"))
   }
   .vi_one_column(d,m$value);.vi_family_numeric(d,m$value,nonnegative=f=="funnel",missing=f=="heatmap");.vi_family_intervals(d,list(vi_ref(m$value)))
@@ -168,14 +168,14 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
     if(anyDuplicated(d$data[[m$label]])) .vi_chart_stop("STAGE_IDENTITY","label","funnel stages require unique supplied labels")
     if(length(p$sort)!=1L||!p$sort%in%c("none","descending","ascending")) .vi_chart_stop("FUNNEL_ORDER","sort","unknown stage-order policy")
     rows<-lapply(seq_along(v),function(i)list(name=as.character(d$data[[m$label]][i]),value=v[[i]]))
-    q<-.vi_family_series("funnel",p$series_options,list(data=rows,sort=p$sort,top=135,bottom=45,left="18%",width="58%",label=list(show=TRUE,position="right",formatter="{b}: {c}")))
+    q<-.vi_family_series("funnel",p$series_options,list(data=rows,sort=p$sort,gap=6,top=78,bottom=24,left="12%",width="68%",label=list(show=TRUE,position="right",fontWeight="600",formatter="{b}: {c}")))
     return(.vi_family_root(d,s,list(q),detail=paste("Supplied stage values; ordering:",p$sort,"; no conversion rates inferred")))
   }
   if(f=="gauge") {
     if(length(v)!=1L) .vi_chart_stop("GAUGE_ROWS","data","one supplied indicator per gauge; compose independent panels for more")
     if(!is.numeric(p$min)||!is.numeric(p$max)||length(p$min)!=1L||length(p$max)!=1L||!is.finite(p$min)||!is.finite(p$max)||p$min>=p$max||v<p$min||v>p$max) .vi_chart_stop("GAUGE_DOMAIN","min/max","explicit increasing bounds must contain supplied value; no clipping")
     label<-.vi_label_unit(d,m$value);if(!is.null(m$label)){.vi_one_column(d,m$label);.vi_category_levels(d$data[[m$label]],"label");label<-as.character(d$data[[m$label]][1])}
-    q<-.vi_family_series("gauge",p$series_options,list(min=p$min,max=p$max,data=list(list(name=label,value=v[[1]])),center=vi_array(c("50%","60%")),radius="68%",progress=list(show=TRUE),detail=list(formatter="{value}"),title=list(fontSize=14)))
+    q<-.vi_family_series("gauge",p$series_options,list(min=p$min,max=p$max,data=list(list(name=label,value=v[[1]])),center=vi_array(c("50%","58%")),radius="74%",progress=list(show=TRUE,roundCap=TRUE,width=16),axisLine=list(roundCap=TRUE,lineStyle=list(width=16)),detail=list(formatter="{value}",fontWeight="700",fontSize=28),title=list(fontSize=14)))
     return(.vi_family_root(d,s,list(q),detail="Supplied indicator and explicit domain; no percentage or target inferred"))
   }
   .vi_one_column(d,m$x);.vi_one_column(d,m$y)
@@ -188,6 +188,10 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#eff6ff","#1763b1"),
   if(!is.logical(p$labels)||length(p$labels)!=1L||is.na(p$labels)) .vi_chart_stop("CELL_LABELS","labels","use TRUE or FALSE")
   rows<-lapply(seq_along(v),function(i)list(match(as.character(d$data[[m$x]][i]),xs)-1L,match(as.character(d$data[[m$y]][i]),ys)-1L,v[[i]]))
   q<-.vi_family_series("heatmap",p$series_options,list(name=m$value,data=rows,label=list(show=p$labels)))
-  extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(xs))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=12,inRange=list(color=unname(p$colors))))
-  .vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
+  ends<-format(c(dom[2],dom[1]),trim=TRUE,scientific=FALSE)
+  extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(xs))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
+  option<-.vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
+  # The color bar is a short strip under the category name. An explicit grid keeps its bottom.
+  if(is.null(s$options$grid)&&(is.null(option$grid$bottom)||identical(option$grid$bottom,40))) option$grid$bottom<-68
+  option
 }

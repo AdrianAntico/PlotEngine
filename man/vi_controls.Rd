@@ -21,7 +21,10 @@ vi_controls(
 \item{renderer}{\code{"canvas"} or \code{"svg"}. This value is the
 \code{echarts.init} renderer. It overrides \code{init$renderer}.}
 
-\item{theme}{Built-in or registered theme name passed to \code{echarts.init}.}
+\item{theme}{Built-in or registered theme name passed to \code{echarts.init}.
+Omitted selects the package theme \code{vi}. \code{vi-dark} is the matching
+dark theme. \code{dark} remains the ECharts built-in. An explicit option
+field still overrides the theme.}
 
 \item{on}{One \code{vi_on()} record, a list of them, or \code{NULL}.
 Combine records with \code{list()}, not \code{c()}.}

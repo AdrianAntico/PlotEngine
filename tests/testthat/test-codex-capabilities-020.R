@@ -95,6 +95,12 @@ testthat::test_that("categorical heatmap preserves explicit order, missing gaps 
  testthat::expect_identical(o$series[[1]]$data[[1]],list(0L,0L,-2))
  testthat::expect_true(is.na(o$series[[1]]$data[[2]][[3]]))
  testthat::expect_identical(c(o$visualMap$min,o$visualMap$max),c(-2,3))
+ testthat::expect_identical(o$visualMap$orient,"horizontal")
+ testthat::expect_identical(o$visualMap$text,c("3","-2"))
+ testthat::expect_identical(o$grid$bottom,68)
+ kept<-vi_plot_option(vi_heatmap(vi_prepare_data(d),"x","y","v",options=list(grid=list(bottom=18,right=20))))
+ testthat::expect_identical(kept$grid$bottom,18)
+ testthat::expect_identical(kept$grid$right,20)
  testthat::expect_error(vi_heatmap(vi_prepare_data(rbind(d,d[1,])),"x","y","v"),class="vi_chart_error")
  testthat::expect_identical(vi_plot_option(vi_heatmap(vi_prepare_data(d),"x","y","v",domain=c(0,3)))$visualMap$min,0) # Explicit display limits may clip.
 })
