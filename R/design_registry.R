@@ -81,6 +81,7 @@ vi_design <- function(mode=c("light","dark"),colors=NULL,
  grDevices::hsv((h+offsets)%%1,sat,max(.55,v))
 }
 vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()) {
+ reference<-design
  if(is.character(design)) {
   entry<-vi_design_inspect(registry,design)
   design<-do.call(vi_design,entry$settings)
@@ -88,14 +89,14 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  }
  design<-do.call(vi_design,design);.vi_hl_named(native,"native")
  if(inherits(chart,"vi_tabs")) {
-  chart$widgets<-lapply(chart$widgets,vi_design_apply,design=design,native=native);return(chart)
+  chart$widgets<-lapply(chart$widgets,vi_design_apply,design=reference,registry=registry,native=native);return(chart)
  }
- if(inherits(chart,c("vi_board","vi_sections")))return(.vi_display_map(chart,function(w)vi_design_apply(w,design,native=native)))
+ if(inherits(chart,c("vi_board","vi_sections")))return(.vi_display_map(chart,function(w)vi_design_apply(w,reference,registry,native=native)))
  if(inherits(chart,"visualizationintelligence")) {
   if(any(vapply(chart$jsHooks$render,function(h)grepl("registerFrames",h$code,fixed=TRUE),logical(1))))stop("Apply design before binding evolution/onRender hooks, or through spec style inheritance",call.=FALSE)
   source<-vi_chart(chart$x$option)
   source$controls<-chart$x$controls
-  styled<-vi_design_apply(source,design,native=native)
+  styled<-vi_design_apply(source,reference,registry,native=native)
   chart$x$option<-styled$option;chart$x$controls<-styled$controls
   if(!is.null(styled$controls$register_theme))chart$x$controls$registerTheme<-styled$controls$register_theme
   return(chart)
