@@ -1,0 +1,1954 @@
+{
+  "tested_source": "c503e54ec742cdcb410fa4300afa4ae74d516790",
+  "base_compiler": "b499481971d1f97ebadfac3a82b720c2d7390ec4",
+  "installed_expectations": 266,
+  "browser_checks": 26,
+  "checks": {
+    "effects_painted": true,
+    "components_painted": true,
+    "field_painted": true,
+    "vectors_painted": true,
+    "fan_painted": true,
+    "contours_painted": true,
+    "evolution_painted": true,
+    "comparison_painted": true,
+    "forest_estimates": true,
+    "forest_endpoints": true,
+    "ternary_components": true,
+    "surface_values": true,
+    "surface_x_section": true,
+    "surface_y_section": true,
+    "vector_endpoints": true,
+    "fan_endpoints": true,
+    "contour_supplied_closure": true,
+    "board_children": true,
+    "navigation_same_instance": true,
+    "navigation_initial_components": true,
+    "navigation_next_components": true,
+    "navigation_exact_time": true,
+    "owner_density_painted": true,
+    "owner_density_values": true,
+    "owner_trajectory_painted": true,
+    "owner_trajectory_values": true
+  },
+  "observed": {
+    "effects": [
+      {
+        "id": "htmlwidget-d7d2eb66651d5541f983",
+        "instance": "ec_1792961365189",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-1",
+                "coords": [
+                  [
+                    0.6,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-2",
+                "coords": [
+                  [
+                    0.6,
+                    -0.12
+                  ],
+                  [
+                    0.6,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-3",
+                "coords": [
+                  [
+                    1,
+                    -0.12
+                  ],
+                  [
+                    1,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-4",
+                "coords": [
+                  [
+                    1.1,
+                    1
+                  ],
+                  [
+                    1.6,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-5",
+                "coords": [
+                  [
+                    1.1,
+                    0.88
+                  ],
+                  [
+                    1.1,
+                    1.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-6",
+                "coords": [
+                  [
+                    1.6,
+                    0.88
+                  ],
+                  [
+                    1.6,
+                    1.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "id": "interval-2-7",
+                "coords": [
+                  [
+                    1.2,
+                    2
+                  ],
+                  [
+                    2.1,
+                    2
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "id": "interval-2-8",
+                "coords": [
+                  [
+                    1.2,
+                    1.88
+                  ],
+                  [
+                    1.2,
+                    2.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "id": "interval-2-9",
+                "coords": [
+                  [
+                    2.1,
+                    1.88
+                  ],
+                  [
+                    2.1,
+                    2.12
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "id": "effect-0",
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "value": [
+                  0.8,
+                  0
+                ]
+              },
+              {
+                "id": "effect-1",
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "value": [
+                  1.3,
+                  1
+                ]
+              },
+              {
+                "id": "effect-2",
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "value": [
+                  1.7,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "effect_intervals": {
+            "mapping": {
+              "label": "term",
+              "estimate": "effect",
+              "lower": "lower",
+              "upper": "upper",
+              "id": null
+            },
+            "identities": [
+              1,
+              2,
+              3
+            ],
+            "input_rows": [
+              1,
+              2,
+              3
+            ],
+            "kind": "supplied interval",
+            "level": null,
+            "reference": null,
+            "meaning": "Supplied row order and endpoints; missing interval is not zero uncertainty. No pooling, ranking, significance test or interval estimation."
+          }
+        }
+      }
+    ],
+    "components": [
+      {
+        "id": "htmlwidget-7af8571a3d5e7c7b8f87",
+        "instance": "ec_1792961365494",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "coords": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0.5,
+                    0.8660254037844386
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "lines",
+            "data": [
+              {
+                "coords": [
+                  [
+                    0.375,
+                    0.649519052838329
+                  ],
+                  [
+                    0.75,
+                    0
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.25,
+                    0
+                  ],
+                  [
+                    0.625,
+                    0.649519052838329
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.125,
+                    0.21650635094610965
+                  ],
+                  [
+                    0.875,
+                    0.21650635094610965
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.25,
+                    0.4330127018922193
+                  ],
+                  [
+                    0.5,
+                    0
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.5,
+                    0
+                  ],
+                  [
+                    0.75,
+                    0.4330127018922193
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.25,
+                    0.4330127018922193
+                  ],
+                  [
+                    0.75,
+                    0.4330127018922193
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.125,
+                    0.21650635094610965
+                  ],
+                  [
+                    0.25,
+                    0
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.75,
+                    0
+                  ],
+                  [
+                    0.875,
+                    0.21650635094610965
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.375,
+                    0.649519052838329
+                  ],
+                  [
+                    0.625,
+                    0.649519052838329
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "value": [
+                  0,
+                  0
+                ],
+                "label": {
+                  "show": true,
+                  "formatter": "a",
+                  "position": "left",
+                  "color": "#334155",
+                  "fontWeight": "bold"
+                },
+                "emphasis": {
+                  "label": {
+                    "show": true
+                  }
+                }
+              },
+              {
+                "value": [
+                  1,
+                  0
+                ],
+                "label": {
+                  "show": true,
+                  "formatter": "b",
+                  "position": "right",
+                  "color": "#334155",
+                  "fontWeight": "bold"
+                },
+                "emphasis": {
+                  "label": {
+                    "show": true
+                  }
+                }
+              },
+              {
+                "value": [
+                  0.5,
+                  0.8660254037844386
+                ],
+                "label": {
+                  "show": true,
+                  "formatter": "c",
+                  "position": "top",
+                  "color": "#334155",
+                  "fontWeight": "bold"
+                },
+                "emphasis": {
+                  "label": {
+                    "show": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0.5,
+                0.8660254037844386,
+                0,
+                0,
+                1
+              ],
+              [
+                0.55,
+                0.4330127018922193,
+                0.2,
+                0.3,
+                0.5
+              ]
+            ],
+            "encode": {
+              "x": 0,
+              "y": 1,
+              "tooltip": [
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        ],
+        "metadata": {
+          "geometry": {
+            "type": "supplied_ternary",
+            "mapping": {
+              "a": "a",
+              "b": "b",
+              "c": "c",
+              "id": null
+            },
+            "labels": [
+              "a",
+              "b",
+              "c"
+            ],
+            "input_rows": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "identities": null,
+            "projection": "x=b+c/2; y=sqrt(3)*c/2",
+            "contract": "Caller supplies fractional barycentric coordinates with a+b+c=1; no sum check, normalization, clamping or estimation is performed."
+          }
+        }
+      }
+    ],
+    "field": [
+      {
+        "id": "htmlwidget-4f506b899e917e772e90",
+        "instance": "ec_1792961365789",
+        "canvas": 3,
+        "series": [
+          {
+            "type": "heatmap",
+            "data": [
+              {
+                "id": "cell-1",
+                "name": "x=0, y=0",
+                "value": [
+                  0,
+                  0,
+                  0
+                ],
+                "itemStyle": {
+                  "borderWidth": 2,
+                  "borderColor": "#334155"
+                }
+              },
+              {
+                "id": "cell-2",
+                "name": "x=1, y=0",
+                "value": [
+                  1,
+                  0,
+                  0.25
+                ],
+                "itemStyle": {
+                  "borderWidth": 2,
+                  "borderColor": "#334155"
+                }
+              },
+              {
+                "id": "cell-3",
+                "name": "x=0, y=1",
+                "value": [
+                  0,
+                  1,
+                  0.5
+                ],
+                "itemStyle": {
+                  "borderWidth": 2,
+                  "borderColor": "#334155"
+                }
+              },
+              {
+                "id": "cell-4",
+                "name": "x=1, y=1",
+                "value": [
+                  1,
+                  1,
+                  1
+                ],
+                "itemStyle": {
+                  "borderWidth": 0,
+                  "borderColor": "#334155"
+                }
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "surface": {
+            "view": "surface",
+            "x": "x",
+            "y": "y",
+            "value": "value",
+            "x_values": [
+              0,
+              1
+            ],
+            "y_values": [
+              0,
+              1
+            ],
+            "at_x": 0,
+            "at_y": 0,
+            "input_rows": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "meaning": "supplied grid values and cross-sections; no interpolation, normalization or marginalization",
+            "absence": "NA input-row reference denotes an absent cell, not zero"
+          }
+        }
+      },
+      {
+        "id": "htmlwidget-a52a0265e8f563f30971",
+        "instance": "ec_1792961365790",
+        "canvas": 1,
+        "series": [
+          {
+            "type": "line",
+            "data": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0.25
+              ]
+            ]
+          }
+        ],
+        "metadata": {
+          "surface": {
+            "view": "x_section",
+            "x": "x",
+            "y": "y",
+            "value": "value",
+            "x_values": [
+              0,
+              1
+            ],
+            "y_values": [
+              0,
+              1
+            ],
+            "at_x": 0,
+            "at_y": 0,
+            "input_rows": [
+              1,
+              2
+            ],
+            "meaning": "supplied grid values and cross-sections; no interpolation, normalization or marginalization",
+            "absence": "NA input-row reference denotes an absent cell, not zero",
+            "supplied_missing": [
+              false,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "id": "htmlwidget-5cd18bdd949ad6f11ef3",
+        "instance": "ec_1792961365791",
+        "canvas": 1,
+        "series": [
+          {
+            "type": "line",
+            "data": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0.5
+              ]
+            ]
+          }
+        ],
+        "metadata": {
+          "surface": {
+            "view": "y_section",
+            "x": "x",
+            "y": "y",
+            "value": "value",
+            "x_values": [
+              0,
+              1
+            ],
+            "y_values": [
+              0,
+              1
+            ],
+            "at_x": 0,
+            "at_y": 0,
+            "input_rows": [
+              1,
+              3
+            ],
+            "meaning": "supplied grid values and cross-sections; no interpolation, normalization or marginalization",
+            "absence": "NA input-row reference denotes an absent cell, not zero",
+            "supplied_missing": [
+              false,
+              false
+            ]
+          }
+        }
+      }
+    ],
+    "vectors": [
+      {
+        "id": "htmlwidget-1cd7021331bb50fee077",
+        "instance": "ec_1792961366113",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "vector-1",
+                "name": "1",
+                "coords": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "id": "vector-2",
+                "name": "2",
+                "coords": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "id": "vector-3",
+                "name": "3",
+                "coords": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "geometry": {
+            "type": "supplied_vector_endpoints",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "xend": "xend",
+              "yend": "yend",
+              "id": null
+            },
+            "input_rows": [
+              1,
+              2,
+              3
+            ],
+            "identities": null,
+            "interpolation": "visual segment only; no analytical intermediate states"
+          }
+        }
+      }
+    ],
+    "fan": [
+      {
+        "id": "htmlwidget-4a698a807094f12292b2",
+        "instance": "ec_1792961366385",
+        "canvas": 1,
+        "series": [
+          {
+            "type": "custom",
+            "data": [
+              [
+                0,
+                2,
+                8,
+                12,
+                10,
+                16,
+                10,
+                13
+              ],
+              [
+                2,
+                9,
+                10,
+                16,
+                9,
+                15,
+                13,
+                12
+              ]
+            ],
+            "encode": {
+              "x": [
+                0,
+                1
+              ],
+              "y": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "type": "custom",
+            "data": [
+              [
+                0,
+                8,
+                12,
+                10
+              ],
+              [
+                2,
+                10,
+                16,
+                13
+              ],
+              [
+                9,
+                9,
+                15,
+                12
+              ]
+            ],
+            "encode": {
+              "x": 0,
+              "y": [
+                1,
+                2
+              ],
+              "tooltip": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "data": [
+              [
+                0,
+                10
+              ],
+              [
+                2,
+                13
+              ],
+              [
+                9,
+                12
+              ]
+            ],
+            "encode": {
+              "x": 0,
+              "y": 1
+            }
+          }
+        ],
+        "metadata": {
+          "uncertainty": [
+            {
+              "id": "interval",
+              "target": {
+                "table": "data",
+                "column": "estimate"
+              },
+              "lower": {
+                "table": "data",
+                "column": "lower"
+              },
+              "upper": {
+                "table": "data",
+                "column": "upper"
+              },
+              "kind": "supplied interval",
+              "level": 0.9
+            }
+          ],
+          "fan": {
+            "x": "time",
+            "y": "estimate",
+            "displayed_intervals": "interval",
+            "not_displayed_intervals": [],
+            "input_rows": [
+              1,
+              2,
+              3
+            ],
+            "draw_order": "supplied interval order, back to front; no nesting inferred",
+            "connection": "straight adjacent supplied rows; missing endpoints or estimate break bands",
+            "meaning": "upstream interval kind, level, endpoints and target retained; no estimation"
+          }
+        }
+      }
+    ],
+    "contours": [
+      {
+        "id": "htmlwidget-391b050ba4d0560244b7",
+        "instance": "ec_1792961366681",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "path-1",
+                "name": "boundary",
+                "value": "0.7",
+                "coords": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "geometry": {
+            "type": "supplied_contour_vertices",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "path": "path",
+              "level": "level"
+            },
+            "paths": {
+              "keys": {
+                "level": [
+                  0.7
+                ],
+                "path": [
+                  "boundary"
+                ]
+              },
+              "input_rows": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ]
+            },
+            "interpolation": "visual connections only; vertices and closure are supplied"
+          }
+        }
+      }
+    ],
+    "evolution": [
+      {
+        "id": "htmlwidget-d878c24bd2c7f5a7c654",
+        "instance": "ec_1792961366958",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "coords": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0.5,
+                    0.8660254037844386
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "lines",
+            "data": [
+              {
+                "coords": [
+                  [
+                    0.375,
+                    0.649519052838329
+                  ],
+                  [
+                    0.75,
+                    0
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.25,
+                    0
+                  ],
+                  [
+                    0.625,
+                    0.649519052838329
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.125,
+                    0.21650635094610965
+                  ],
+                  [
+                    0.875,
+                    0.21650635094610965
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.25,
+                    0.4330127018922193
+                  ],
+                  [
+                    0.5,
+                    0
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.5,
+                    0
+                  ],
+                  [
+                    0.75,
+                    0.4330127018922193
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.25,
+                    0.4330127018922193
+                  ],
+                  [
+                    0.75,
+                    0.4330127018922193
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.125,
+                    0.21650635094610965
+                  ],
+                  [
+                    0.25,
+                    0
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.75,
+                    0
+                  ],
+                  [
+                    0.875,
+                    0.21650635094610965
+                  ]
+                ]
+              },
+              {
+                "coords": [
+                  [
+                    0.375,
+                    0.649519052838329
+                  ],
+                  [
+                    0.625,
+                    0.649519052838329
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "value": [
+                  0,
+                  0
+                ],
+                "label": {
+                  "show": true,
+                  "formatter": "a",
+                  "position": "left",
+                  "color": "#334155",
+                  "fontWeight": "bold"
+                },
+                "emphasis": {
+                  "label": {
+                    "show": true
+                  }
+                }
+              },
+              {
+                "value": [
+                  1,
+                  0
+                ],
+                "label": {
+                  "show": true,
+                  "formatter": "b",
+                  "position": "right",
+                  "color": "#334155",
+                  "fontWeight": "bold"
+                },
+                "emphasis": {
+                  "label": {
+                    "show": true
+                  }
+                }
+              },
+              {
+                "value": [
+                  0.5,
+                  0.8660254037844386
+                ],
+                "label": {
+                  "show": true,
+                  "formatter": "c",
+                  "position": "top",
+                  "color": "#334155",
+                  "fontWeight": "bold"
+                },
+                "emphasis": {
+                  "label": {
+                    "show": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0.5,
+                0.8660254037844386,
+                0,
+                0,
+                1
+              ],
+              [
+                0.55,
+                0.4330127018922193,
+                0.2,
+                0.3,
+                0.5
+              ]
+            ],
+            "encode": {
+              "x": 0,
+              "y": 1,
+              "tooltip": [
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        ],
+        "metadata": {
+          "frame": {
+            "index": 0,
+            "ref": {
+              "table": "data",
+              "column": "time"
+            },
+            "key": {
+              "scenario": [
+                "baseline"
+              ],
+              "time": [
+                0
+              ]
+            },
+            "keys": [
+              {
+                "table": "data",
+                "column": "id"
+              }
+            ],
+            "entity_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "input_rows": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "order": "input",
+            "missing_entities": "absent",
+            "scenario": [
+              {
+                "table": "data",
+                "column": "scenario"
+              }
+            ]
+          },
+          "geometry": {
+            "type": "supplied_ternary",
+            "mapping": {
+              "a": "a",
+              "b": "b",
+              "c": "c",
+              "id": null
+            },
+            "labels": [
+              "a",
+              "b",
+              "c"
+            ],
+            "input_rows": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "identities": null,
+            "projection": "x=b+c/2; y=sqrt(3)*c/2",
+            "contract": "Caller supplies fractional barycentric coordinates with a+b+c=1; no sum check, normalization, clamping or estimation is performed."
+          }
+        }
+      }
+    ],
+    "comparison": [
+      {
+        "id": "htmlwidget-1a233b2973b3457450a7",
+        "instance": "ec_1792961367254",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-1",
+                "coords": [
+                  [
+                    0.6,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-2",
+                "coords": [
+                  [
+                    0.6,
+                    -0.12
+                  ],
+                  [
+                    0.6,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "id": "interval-0-3",
+                "coords": [
+                  [
+                    1,
+                    -0.12
+                  ],
+                  [
+                    1,
+                    0.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-4",
+                "coords": [
+                  [
+                    1.1,
+                    1
+                  ],
+                  [
+                    1.6,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-5",
+                "coords": [
+                  [
+                    1.1,
+                    0.88
+                  ],
+                  [
+                    1.1,
+                    1.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "id": "interval-1-6",
+                "coords": [
+                  [
+                    1.6,
+                    0.88
+                  ],
+                  [
+                    1.6,
+                    1.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "id": "interval-2-7",
+                "coords": [
+                  [
+                    1.2,
+                    2
+                  ],
+                  [
+                    2.1,
+                    2
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "id": "interval-2-8",
+                "coords": [
+                  [
+                    1.2,
+                    1.88
+                  ],
+                  [
+                    1.2,
+                    2.12
+                  ]
+                ]
+              },
+              {
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "id": "interval-2-9",
+                "coords": [
+                  [
+                    2.1,
+                    1.88
+                  ],
+                  [
+                    2.1,
+                    2.12
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "data": [
+              {
+                "id": "effect-0",
+                "name": "Treatment A",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 0.8,
+                "viLower": 0.6,
+                "viUpper": 1,
+                "value": [
+                  0.8,
+                  0
+                ]
+              },
+              {
+                "id": "effect-1",
+                "name": "Treatment B",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.3,
+                "viLower": 1.1,
+                "viUpper": 1.6,
+                "value": [
+                  1.3,
+                  1
+                ]
+              },
+              {
+                "id": "effect-2",
+                "name": "Treatment C",
+                "viMeaning": "supplied interval; level unspecified",
+                "viEstimate": 1.7,
+                "viLower": 1.2,
+                "viUpper": 2.1,
+                "value": [
+                  1.7,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "effect_intervals": {
+            "mapping": {
+              "label": "term",
+              "estimate": "effect",
+              "lower": "lower",
+              "upper": "upper",
+              "id": null
+            },
+            "identities": [
+              1,
+              2,
+              3
+            ],
+            "input_rows": [
+              1,
+              2,
+              3
+            ],
+            "kind": "supplied interval",
+            "level": null,
+            "reference": null,
+            "meaning": "Supplied row order and endpoints; missing interval is not zero uncertainty. No pooling, ranking, significance test or interval estimation."
+          }
+        }
+      },
+      {
+        "id": "htmlwidget-878c07a32b97d1d8f37e",
+        "instance": "ec_1792961367255",
+        "canvas": 2,
+        "series": [
+          {
+            "type": "lines",
+            "data": [
+              {
+                "id": "path-1",
+                "name": "boundary",
+                "value": "0.7",
+                "coords": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "geometry": {
+            "type": "supplied_contour_vertices",
+            "mapping": {
+              "x": "x",
+              "y": "y",
+              "path": "path",
+              "level": "level"
+            },
+            "paths": {
+              "keys": {
+                "level": [
+                  0.7
+                ],
+                "path": [
+                  "boundary"
+                ]
+              },
+              "input_rows": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ]
+            },
+            "interpolation": "visual connections only; vertices and closure are supplied"
+          }
+        }
+      }
+    ]
+  },
+  "navigation": {
+    "checks": {
+      "same_instance": true,
+      "initial_components": true,
+      "next_components": true,
+      "exact_time": true
+    },
+    "first": {
+      "id": "ec_1792961369891",
+      "values": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.8660254037844386,
+          0,
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.4330127018922193,
+          0.2,
+          0.3,
+          0.5
+        ]
+      ],
+      "metadata": {
+        "frame": {
+          "index": 0,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "baseline"
+            ],
+            "time": [
+              0
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "id"
+            }
+          ],
+          "entity_index": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_rows": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        },
+        "geometry": {
+          "type": "supplied_ternary",
+          "mapping": {
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "id": null
+          },
+          "labels": [
+            "a",
+            "b",
+            "c"
+          ],
+          "input_rows": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identities": null,
+          "projection": "x=b+c/2; y=sqrt(3)*c/2",
+          "contract": "Caller supplies fractional barycentric coordinates with a+b+c=1; no sum check, normalization, clamping or estimation is performed."
+        }
+      }
+    },
+    "next": {
+      "id": "ec_1792961369891",
+      "values": [
+        [
+          0.15000000000000002,
+          0.08660254037844387,
+          0.8,
+          0.1,
+          0.1
+        ],
+        [
+          0.8500000000000001,
+          0.08660254037844387,
+          0.1,
+          0.8,
+          0.1
+        ],
+        [
+          0.5,
+          0.6928203230275509,
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.5,
+          0.34641016151377546,
+          0.3,
+          0.3,
+          0.4
+        ]
+      ],
+      "metadata": {
+        "frame": {
+          "index": 1,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "baseline"
+            ],
+            "time": [
+              3
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "id"
+            }
+          ],
+          "entity_index": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_rows": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        },
+        "geometry": {
+          "type": "supplied_ternary",
+          "mapping": {
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "id": null
+          },
+          "labels": [
+            "a",
+            "b",
+            "c"
+          ],
+          "input_rows": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "identities": null,
+          "projection": "x=b+c/2; y=sqrt(3)*c/2",
+          "contract": "Caller supplies fractional barycentric coordinates with a+b+c=1; no sum check, normalization, clamping or estimation is performed."
+        }
+      }
+    }
+  },
+  "owner_runtime": {
+    "runtime": "R version 4.5.2 (2025-10-31 ucrt)",
+    "packages": [
+      {
+        "name": "ProbabilityEngine",
+        "version": "2.5.3",
+        "source_sha": null,
+        "source_identity": "Installed package has no verified RemoteSha; no canonical-source execution credit"
+      },
+      {
+        "name": "MathematicalIntelligence",
+        "version": "0.3.0",
+        "source_sha": null,
+        "source_identity": "Installed package has no verified RemoteSha; no canonical-source execution credit"
+      }
+    ],
+    "density": {
+      "x": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "y": [
+        0.053990966513188056,
+        0.24197072451914337,
+        0.3989422804014327,
+        0.24197072451914337,
+        0.053990966513188056
+      ]
+    },
+    "trajectory": {
+      "time": [
+        0,
+        0.1,
+        0.4
+      ],
+      "value": [
+        1,
+        0.9950041666666667,
+        0.9210640430729167
+      ]
+    }
+  },
+  "owner_browser": {
+    "density": {
+      "points": [
+        [
+          -2,
+          0.053990966513188056
+        ],
+        [
+          -1,
+          0.24197072451914337
+        ],
+        [
+          0,
+          0.3989422804014327
+        ],
+        [
+          1,
+          0.24197072451914337
+        ],
+        [
+          2,
+          0.053990966513188056
+        ]
+      ],
+      "canvas": 1
+    },
+    "trajectory": {
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          0.1,
+          0.9950041666666667
+        ],
+        [
+          0.4,
+          0.9210640430729167
+        ]
+      ],
+      "canvas": 1
+    }
+  },
+  "limits": [
+    "Focused discovery/shared-spec examples only; not broad scientific requalification.",
+    "Owner runtime versions have no verified source SHA; canonical mappings are source-inspected separately."
+  ],
+  "preserved_diagnostics": [
+    "Initial template omitted required vi_path_3d path role; corrected before qualification.",
+    "Initial multi-interval JSON list refused by compiler; corrected in owner b499481; final array template executes.",
+    "Initial navigation harness waited for nonexistent .vi-player selector; replaced with observed accessible button.",
+    "Historical encoding difference detected and restored from Git before commit; original catalog fields structurally unchanged."
+  ]
+}
