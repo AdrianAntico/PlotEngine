@@ -4,7 +4,7 @@
   "package_version_target": "0.3.0",
   "title": "VisualizationIntelligence visualization-capability catalog",
   "scope": "Versioned package documentation/discovery artifact; not scientific authority or runtime admission registry.",
-  "captured_utc": "2026-10-25T18:32:55.847221+00:00",
+  "captured_utc": "2026-10-25T19:10:22.798225+00:00",
   "sources": [
     {
       "id": "echarts-gallery",
@@ -89,7 +89,7 @@
   ],
   "status_definitions": {
     "ROADMAP": "Capability inventoried; high-level implementation remains.",
-    "EXTENSION_DEFERRED": "Required compatible extension assets absent; no native-core support claim.",
+    "EXTENSION_DEFERRED": "Compatible extension route not product-qualified for this capability, even where shared extension assets are bundled; no native-core support claim.",
     "IMPLEMENTED_NATIVE_OPTION_AUTHORING": "Installed and independently reviewed native option helper. Evidence identifies tested/rendered subset; prepared-data constructors and full family parity are separate.",
     "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED": "Implemented public subset with bounded installed/browser evidence; numerical wire policy and complete release qualification remain separate."
   },
@@ -255,7 +255,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -658,7 +658,7 @@
           },
           {
             "kind": "prepared-installed-and-browser",
-            "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
+            "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
             "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
           }
         ],
@@ -6502,7 +6502,7 @@
             },
             {
               "kind": "prepared-installed-and-browser",
-              "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
+              "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
               "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
             }
           ],
@@ -6572,7 +6572,7 @@
               },
               {
                 "kind": "prepared-installed-and-browser",
-                "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
+                "scope": "Combined42tests303assertions; actual DotsÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢CodexÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢Grok supplied mixed chart retains full R metadata/secondary table separately.",
                 "retained_path": "prepared-candidate-8/TEST.log; browser/PREPARED8.txt"
               }
             ],
@@ -6838,6 +6838,12 @@
             "retained_path": "inst/examples/scenario-evolution/browser-results.json",
             "scope": "Scenario-scoped timeline controls, supplied-time ordering, play/pause/step, exact irregular time selection, empty states and deterministic R frame builders through one existing player.",
             "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          },
+          {
+            "kind": "direct-raw-table-public-lifecycle",
+            "source_sha": "8c8b0ea",
+            "retained_path": "inst/examples/direct-evolution/browser-results.json",
+            "scope": "Named raw-table roles delegate unchanged vi_prepare_frames; actual Shiny dates/scenarios, current-frame customization, rebind and empty-state checks."
           }
         ],
         "remaining_gaps": [
@@ -7613,7 +7619,11 @@
       },
       "api": {
         "route": "composition",
-        "candidate_exports": [],
+        "candidate_exports": [
+          "vi_customize",
+          "vi_update",
+          "vi_tabs"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER"
       },
@@ -7639,14 +7649,36 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "Renderer lifecycle/action/DOM contract needed beyond current native option pass-through.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Caller-authored description customization plus keyboard tab activation, labelled panels and roving focus.",
+        "evidence": [
+          {
+            "kind": "actual-dom-and-keyboard",
+            "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+            "retained_path": "inst/examples/live-customization/description_browser.json"
+          },
+          {
+            "kind": "actual-keyboard-tab-lifecycle",
+            "source_sha": "ae084d6",
+            "retained_path": "inst/examples/live-customization/tabs_keyboard_browser.json"
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Automatic descriptions can still expose internal keys/auxiliary NaNs.",
+          "Full screen-reader, chart keyboard operation, contrast and cross-browser accessibility qualification remain open."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "Renderer lifecycle/action/DOM contract needed beyond current native option pass-through.",
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c"
       },
       "priority": {
         "band": "P0",
@@ -8271,6 +8303,12 @@
             "retained_path": "inst/examples/live-customization/aesthetics_shiny.json",
             "scope": "Named live column mappings and presentation/native customization reuse the retained compiler and existing R/Shiny acknowledgement lifecycle; clearing uses explicit NULL.",
             "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          },
+          {
+            "kind": "direct-raw-table-public-lifecycle",
+            "source_sha": "8c8b0ea",
+            "retained_path": "inst/examples/direct-evolution/browser-results.json",
+            "scope": "Named raw-table roles delegate unchanged vi_prepare_frames; actual Shiny dates/scenarios, current-frame customization, rebind and empty-state checks."
           }
         ],
         "remaining_gaps": [
@@ -8634,6 +8672,12 @@
             "retained_path": "inst/examples/scenario-evolution/browser-results.json",
             "scope": "Scenario-scoped timeline controls, supplied-time ordering, play/pause/step, exact irregular time selection, empty states and deterministic R frame builders through one existing player.",
             "independent_acceptance": "Historical owner evidence remains bound to its recorded exact source; no blanket acceptance transfer."
+          },
+          {
+            "kind": "direct-raw-table-public-lifecycle",
+            "source_sha": "8c8b0ea",
+            "retained_path": "inst/examples/direct-evolution/browser-results.json",
+            "scope": "Named raw-table roles delegate unchanged vi_prepare_frames; actual Shiny dates/scenarios, current-frame customization, rebind and empty-state checks."
           }
         ],
         "remaining_gaps": [
@@ -10036,7 +10080,11 @@
       },
       "api": {
         "route": "composition",
-        "candidate_exports": [],
+        "candidate_exports": [
+          "vi_customize",
+          "vi_update",
+          "vi_tabs"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "NOT_NEEDED_FOR_OPTION_ONLY_HELPER",
         "parameter_system": {
@@ -10067,13 +10115,35 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
-        "evidence": [],
-        "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Caller-authored description customization plus keyboard tab activation, labelled panels and roving focus.",
+        "evidence": [
+          {
+            "kind": "actual-dom-and-keyboard",
+            "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+            "retained_path": "inst/examples/live-customization/description_browser.json"
+          },
+          {
+            "kind": "actual-keyboard-tab-lifecycle",
+            "source_sha": "ae084d6",
+            "retained_path": "inst/examples/live-customization/tabs_keyboard_browser.json"
+          }
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "remaining_gaps": [
+          "Automatic descriptions can still expose internal keys/auxiliary NaNs.",
+          "Full screen-reader, chart keyboard operation, contrast and cross-browser accessibility qualification remain open."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
+        "history_before_four_hour_sprint": {
+          "status": "ROADMAP",
+          "scope": "Explicit roadmap; not an implemented high-level API",
+          "evidence": [],
+          "remaining_gaps": [
+            "High-level convenience/composition and installed qualification remain to be implemented."
+          ],
+          "prepared_constructor_status": "NOT_IMPLEMENTED"
+        },
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c"
       },
       "priority": {
         "band": "P1",
@@ -14271,6 +14341,468 @@
           "sha": "fd94ec27898eaadb01b1351044cb1fab1591bae3"
         }
       ]
+    },
+    {
+      "id": "analytical.ternary",
+      "label": "Supplied ternary compositions",
+      "kind": "analytical_adapter",
+      "family": "scatter",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=scatter",
+          "series.type=line"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Reusable analytical adapter over native primitives; not a claim of a ready-made gallery constructor."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_ternary"
+        ],
+        "native_access": "vi_chart/vi_render/native options remain available",
+        "prepared_data_bridge": "Direct supplied tables or existing owner structures; no required analytical preparation envelope."
+      },
+      "data": {
+        "roles": [
+          "Supplied fractional a/b/c coordinates and optional identities; original components remain tooltip dimensions."
+        ],
+        "transformations": [
+          "Affine barycentric placement only. No sum validation, silent normalization or estimation."
+        ],
+        "preparation_owner": "Dots; estimators remain upstream",
+        "scientific_rule": "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+      },
+      "presentation": {
+        "themes": [
+          "Existing native/VI presentation settings"
+        ],
+        "interactions": [
+          "Existing scenario/time/selection controls only where explicitly evidenced"
+        ],
+        "configuration": [
+          "series.type=scatter",
+          "series.type=line"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+        "scope": "Affine barycentric placement only. No sum validation, silent normalization or estimation.",
+        "evidence": [
+          {
+            "kind": "owner-source-bound-installed-and-actual-browser",
+            "source_sha": "c40e9899deb366710eed7dd07660a8aebdd35733",
+            "retained_path": "inst/examples/supplied-compositions/browser-results.json",
+            "scope": "Read the preserved receipt for exact tested source and checks; no acceptance transfer to newer main."
+          }
+        ],
+        "remaining_gaps": [
+          "Fractional coordinates are supplied and assumed analytically valid; geometry alone does not validate a probability simplex."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Working scientific visualization from supplied outputs, with explicit remaining scope."
+      },
+      "autoplots_sources": []
+    },
+    {
+      "id": "analytical.effect_intervals",
+      "label": "Supplied categorical effect intervals",
+      "kind": "analytical_adapter",
+      "family": "custom",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=custom"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Reusable analytical adapter over native primitives; not a claim of a ready-made gallery constructor."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_forest"
+        ],
+        "native_access": "vi_chart/vi_render/native options remain available",
+        "prepared_data_bridge": "Direct supplied tables or existing owner structures; no required analytical preparation envelope."
+      },
+      "data": {
+        "roles": [
+          "Supplied categorical labels, estimates and lower/upper endpoint columns with optional declared reference."
+        ],
+        "transformations": [
+          "Horizontal forest geometry only; no pooling, ranking or statistical significance."
+        ],
+        "preparation_owner": "Dots; estimators remain upstream",
+        "scientific_rule": "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+      },
+      "presentation": {
+        "themes": [
+          "Existing native/VI presentation settings"
+        ],
+        "interactions": [
+          "Existing scenario/time/selection controls only where explicitly evidenced"
+        ],
+        "configuration": [
+          "series.type=custom"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+        "scope": "Horizontal forest geometry only; no pooling, ranking or statistical significance.",
+        "evidence": [
+          {
+            "kind": "owner-source-bound-installed-and-actual-browser",
+            "source_sha": "06aaaa3097d644d64973d99a484d30606d782a04",
+            "retained_path": "inst/examples/supplied-forest/browser-results.json",
+            "scope": "Read the preserved receipt for exact tested source and checks; no acceptance transfer to newer main."
+          }
+        ],
+        "remaining_gaps": [
+          "Missing endpoint pairs draw no glyph; one-sided and unbounded intervals unsupported."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Working scientific visualization from supplied outputs, with explicit remaining scope."
+      },
+      "autoplots_sources": []
+    },
+    {
+      "id": "analytical.event_time",
+      "label": "Supplied event-time curves and risk views",
+      "kind": "analytical_adapter",
+      "family": "line",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=line",
+          "series.step"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Reusable analytical adapter over native primitives; not a claim of a ready-made gallery constructor."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_event_time_views"
+        ],
+        "native_access": "vi_chart/vi_render/native options remain available",
+        "prepared_data_bridge": "Direct supplied tables or existing owner structures; no required analytical preparation envelope."
+      },
+      "data": {
+        "roles": [
+          "Supplied event times, step ordinates and risk values/group identities."
+        ],
+        "transformations": [
+          "Right-continuous display of supplied values only; no survival/incidence/risk estimator."
+        ],
+        "preparation_owner": "Dots; estimators remain upstream",
+        "scientific_rule": "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+      },
+      "presentation": {
+        "themes": [
+          "Existing native/VI presentation settings"
+        ],
+        "interactions": [
+          "Existing scenario/time/selection controls only where explicitly evidenced"
+        ],
+        "configuration": [
+          "series.type=line",
+          "series.step"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+        "scope": "Right-continuous display of supplied values only; no survival/incidence/risk estimator.",
+        "evidence": [
+          {
+            "kind": "owner-source-bound-installed-and-actual-browser",
+            "source_sha": "45c672e8590f5976249809502c460e93bd56a6b8",
+            "retained_path": "inst/examples/event-time-views/browser-results.json",
+            "scope": "Read the preserved receipt for exact tested source and checks; no acceptance transfer to newer main."
+          }
+        ],
+        "remaining_gaps": [
+          "Exact supplied time alignment required; interpolation and risk estimation not provided."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Working scientific visualization from supplied outputs, with explicit remaining scope."
+      },
+      "autoplots_sources": []
+    },
+    {
+      "id": "analytical.phase_space",
+      "label": "Supplied phase-space evolution",
+      "kind": "analytical_adapter",
+      "family": "custom",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=custom",
+          "series.type=line",
+          "series.type=scatter"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Reusable analytical adapter over native primitives; not a claim of a ready-made gallery constructor."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "reusable_composition",
+        "candidate_exports": [
+          "vi_vector_field",
+          "vi_evolution",
+          "vi_chart",
+          "vi_line"
+        ],
+        "native_access": "vi_chart/vi_render/native options remain available",
+        "prepared_data_bridge": "Direct supplied tables or existing owner structures; no required analytical preparation envelope."
+      },
+      "data": {
+        "roles": [
+          "Supplied vector endpoints, ordered trajectory vertices, current-state markers and irregular scenario/time registries."
+        ],
+        "transformations": [
+          "Reusable native geometry and existing common player; no ODE integration or inferred intermediate state."
+        ],
+        "preparation_owner": "Dots; estimators remain upstream",
+        "scientific_rule": "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+      },
+      "presentation": {
+        "themes": [
+          "Existing native/VI presentation settings"
+        ],
+        "interactions": [
+          "Existing scenario/time/selection controls only where explicitly evidenced"
+        ],
+        "configuration": [
+          "series.type=custom",
+          "series.type=line",
+          "series.type=scatter"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+        "scope": "Reusable native geometry and existing common player; no ODE integration or inferred intermediate state.",
+        "evidence": [
+          {
+            "kind": "owner-source-bound-installed-and-actual-browser",
+            "source_sha": "09ecabc23550f2d94dc5ae28260202bc291a7ee0",
+            "retained_path": "inst/examples/phase-explorer/browser-results.json",
+            "scope": "Read the preserved receipt for exact tested source and checks; no acceptance transfer to newer main."
+          }
+        ],
+        "remaining_gaps": [
+          "Bounded supplied states; no field/trajectory estimation or interpolated motion semantics."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Working scientific visualization from supplied outputs, with explicit remaining scope."
+      },
+      "autoplots_sources": []
+    },
+    {
+      "id": "analytical.joint_geometry",
+      "label": "Supplied joint uncertainty geometry",
+      "kind": "analytical_adapter",
+      "family": "line",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=line",
+          "series.type=scatter",
+          "series.markArea"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Reusable analytical adapter over native primitives; not a claim of a ready-made gallery constructor."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "reusable_composition",
+        "candidate_exports": [
+          "vi_contour_geometry",
+          "vi_rectangle_regions",
+          "vi_distribution"
+        ],
+        "native_access": "vi_chart/vi_render/native options remain available",
+        "prepared_data_bridge": "Direct supplied tables or existing owner structures; no required analytical preparation envelope."
+      },
+      "data": {
+        "roles": [
+          "Supplied contour paths/levels/kind, original point draws, supplied marginal ordinates or explicit rectangle endpoints."
+        ],
+        "transformations": [
+          "Native boundaries and point overlays, with separately supplied marginal views."
+        ],
+        "preparation_owner": "Dots; estimators remain upstream",
+        "scientific_rule": "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+      },
+      "presentation": {
+        "themes": [
+          "Existing native/VI presentation settings"
+        ],
+        "interactions": [
+          "Existing scenario/time/selection controls only where explicitly evidenced"
+        ],
+        "configuration": [
+          "series.type=line",
+          "series.type=scatter",
+          "series.markArea"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+        "scope": "Native boundaries and point overlays, with separately supplied marginal views.",
+        "evidence": [
+          {
+            "kind": "owner-source-bound-installed-and-actual-browser",
+            "source_sha": "663eb812e339e9bc4087b63888f5b453b2bc4d1f",
+            "retained_path": "inst/examples/joint-posterior/browser-results.json",
+            "scope": "Read the preserved receipt for exact tested source and checks; no acceptance transfer to newer main."
+          }
+        ],
+        "remaining_gaps": [
+          "No arbitrary filled rings, holes, coverage validation, probability integration or marginal/contour estimation."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Working scientific visualization from supplied outputs, with explicit remaining scope."
+      },
+      "autoplots_sources": []
+    },
+    {
+      "id": "analytical.surface_sections",
+      "label": "Supplied response surfaces and exact cross-sections",
+      "kind": "analytical_adapter",
+      "family": "heatmap",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=heatmap",
+          "series.type=surface",
+          "series.type=line"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Reusable analytical adapter over native primitives; not a claim of a ready-made gallery constructor."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [
+          "Bundled GL2.1.0/WebGL only for the optional 3D route."
+        ],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "hybrid_public_api",
+        "candidate_exports": [
+          "vi_surface_views",
+          "vi_surface_3d"
+        ],
+        "native_access": "vi_chart/vi_render/native options remain available",
+        "prepared_data_bridge": "Direct supplied tables or existing owner structures; no required analytical preparation envelope."
+      },
+      "data": {
+        "roles": [
+          "Supplied rectangular x/y/z grid and exact selected row/column coordinate, optional scenarios."
+        ],
+        "transformations": [
+          "Grid placement and exact supplied slices only; no response fitting, interpolation, derivatives or marginalization."
+        ],
+        "preparation_owner": "Dots; estimators remain upstream",
+        "scientific_rule": "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+      },
+      "presentation": {
+        "themes": [
+          "Existing native/VI presentation settings"
+        ],
+        "interactions": [
+          "Existing scenario/time/selection controls only where explicitly evidenced"
+        ],
+        "configuration": [
+          "series.type=heatmap",
+          "series.type=surface",
+          "series.type=line"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
+        "scope": "Grid placement and exact supplied slices only; no response fitting, interpolation, derivatives or marginalization.",
+        "evidence": [
+          {
+            "kind": "owner-source-bound-installed-and-actual-browser",
+            "source_sha": "7668d2444dc55379fca2ec8734407e43ed3460e1",
+            "retained_path": "inst/examples/response-surface/browser-results.json",
+            "scope": "Read the preserved receipt for exact tested source and checks; no acceptance transfer to newer main."
+          }
+        ],
+        "remaining_gaps": [
+          "2D surface views require equal spacing; 3D requires complete rectangular grid; WebGL tooltip/selection generality unqualified."
+        ],
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Working scientific visualization from supplied outputs, with explicit remaining scope."
+      },
+      "autoplots_sources": []
     }
   ],
   "gallery_crosswalk": [
@@ -22764,12 +23296,19 @@
     }
   ],
   "product_sprint": {
-    "source_sha": "e87531a611293b9e7ecd2550adcca5ed841add80",
+    "source_sha": "17eb4b4f5aadce5e8a0aee8c70630eca2cfeaf3c",
     "runtime_increment": "a5a3048",
     "overview": "inst/FOUR_HOUR_PRODUCT_SPRINT.md",
     "selected_api": "Familiar named constructors plus composable layers and full native ECharts access.",
     "acceptance": "Engineering progress; Product-Ready 8+ independent acceptance is source-specific and remains PARTIAL.",
     "mandatory_requirement": "VI-UPDATE-1.0 / Issue #13 remains open for independent product-readiness qualification.",
-    "composition_source_sha": "a91941d12576f0650b05936436b7c6dd85bf19df"
+    "composition_source_sha": "a91941d12576f0650b05936436b7c6dd85bf19df",
+    "current_capability_records": 152,
+    "historical_capability_ids_preserved": 146,
+    "latest_public_increments": {
+      "direct_table_roles": "8c8b0ea",
+      "axis_sides": "e76ded1",
+      "authored_description": "17eb4b4"
+    }
   }
 }

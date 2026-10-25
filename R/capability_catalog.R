@@ -24,7 +24,7 @@ vi_capability_catalog <- function(version=c("0.3.0","0.2.0","0.1.1","0.1.0")) {
 
 #' Discover visualization capabilities without implying implementation
 #' @param kind,family,status,priority Optional character filters; vectors select a union.
-#' @param search Optional literal case-insensitive search of id,label and AutoPlots names.
+#' @param search Optional literal case-insensitive search of id, label, public API names, supplied roles, implementation scope and AutoPlots names.
 #' @return A list of full capability records with catalog version, suitable for discovery.
 #' @export
 vi_capabilities <- function(kind = NULL, family = NULL, status = NULL,
@@ -49,7 +49,7 @@ vi_capabilities <- function(kind = NULL, family = NULL, status = NULL,
     .vi_hl_text(search, "search", FALSE)
     records <- Filter(function(x) {
       source_names <- vapply(x$autoplots_sources, function(a) a[["function"]], character(1))
-      grepl(tolower(search), tolower(paste(c(x$id, x$label, source_names), collapse = " ")),
+      grepl(tolower(search), tolower(paste(c(x$id, x$label, source_names, unlist(x$api$candidate_exports), x$implementation$scope, unlist(x$data$roles)), collapse = " ")),
             fixed = TRUE)
     }, records)
   }

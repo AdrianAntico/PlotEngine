@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "name": "native-mixed-types-dual-axes-and-discoverable-layer-styles",
+      "pass": true,
+      "detail": {
+        "types": [
+          "bar",
+          "line",
+          "line",
+          "custom",
+          "custom"
+        ],
+        "axes": [
+          "Supplied units",
+          "Conversion ratio"
+        ]
+      }
+    },
+    {
+      "name": "supplied-connected-intervals-and-reference-in-mixed-chart",
+      "pass": true,
+      "detail": {
+        "series": [
+          {
+            "name": "Observed",
+            "type": "bar"
+          },
+          {
+            "name": "Forecast",
+            "type": "line"
+          },
+          {
+            "name": "Conversion",
+            "type": "line"
+          },
+          {
+            "name": "prediction80 straight band",
+            "type": "custom"
+          },
+          {
+            "name": "prediction80 endpoints",
+            "type": "custom"
+          }
+        ],
+        "counts": [
+          6,
+          6,
+          6,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "direct-long-grouped-stacking-preserves-supplied-values",
+      "pass": true,
+      "detail": {
+        "series": [
+          {
+            "name": "Direct",
+            "stack": "values",
+            "data": [
+              [
+                "2026-01-01",
+                32
+              ],
+              [
+                "2026-02-01",
+                35
+              ],
+              [
+                "2026-03-01",
+                40
+              ],
+              [
+                "2026-04-01",
+                43
+              ],
+              [
+                "2026-05-01",
+                45
+              ],
+              [
+                "2026-06-01",
+                48
+              ]
+            ]
+          },
+          {
+            "name": "Partner",
+            "stack": "values",
+            "data": [
+              [
+                "2026-01-01",
+                18
+              ],
+              [
+                "2026-02-01",
+                21
+              ],
+              [
+                "2026-03-01",
+                23
+              ],
+              [
+                "2026-04-01",
+                25
+              ],
+              [
+                "2026-05-01",
+                28
+              ],
+              [
+                "2026-06-01",
+                30
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ordinary-constructor-plus-layer-needs-no-preparation-envelope",
+      "pass": true,
+      "detail": {
+        "types": [
+          "bar",
+          "line"
+        ]
+      }
+    },
+    {
+      "name": "native-legend-interaction-reuses-stacked-instance",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954919349",
+        "selected": {
+          "Partner": false,
+          "Direct": true
+        }
+      }
+    },
+    {
+      "name": "tooltip-functions-and-current-metadata-survive-portable-reopening",
+      "pass": true,
+      "detail": {
+        "ids": [
+          "ec_1792954919348",
+          "ec_1792954919349",
+          "ec_1792954919350"
+        ],
+        "metadata": [
+          "current",
+          "current",
+          "current"
+        ],
+        "callback": "function"
+      }
+    },
+    {
+      "name": "axis-tooltip-shows-exact-lower-upper-estimate-and-meaning",
+      "pass": true,
+      "detail": {
+        "text": "2026-03-01\nObserved\n103\nForecast\n109\nConversion\n0.23\nprediction80 endpoints\nlower [prediction80; prediction; level 0.8]\n98\nupper\n121\nestimate\n109"
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

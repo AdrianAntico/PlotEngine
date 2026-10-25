@@ -1,0 +1,656 @@
+{
+  "checks": [
+    {
+      "name": "one-call-raw-table-roles-create-scenario-and-date-controls",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954666904",
+        "state": {
+          "revision": 1,
+          "request": {
+            "token": null,
+            "sequence": null
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792954666904",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "direct-table"
+            },
+            "frame": {
+              "index": 0,
+              "ref": {
+                "table": "data",
+                "column": "t"
+              },
+              "key": {
+                "model": [
+                  "Baseline"
+                ],
+                "t": [
+                  "2026-01-01"
+                ]
+              },
+              "keys": [
+                {
+                  "table": "data",
+                  "column": "id"
+                }
+              ],
+              "entity_index": [
+                0,
+                1,
+                2
+              ],
+              "input_rows": [
+                1,
+                2,
+                3
+              ],
+              "order": "input",
+              "missing_entities": "absent",
+              "scenario": [
+                {
+                  "table": "data",
+                  "column": "model"
+                }
+              ]
+            }
+          },
+          "handlers": 0,
+          "state_policy": null,
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": {
+            "id": "vi-frames-42f687cbf5204",
+            "index": 1,
+            "key": "frame:19:character:character9:VBaseline11:double:Date13:V0x1.3f98p+14",
+            "label": "model=Baseline, t=2026-01-01",
+            "count": 6,
+            "playing": false,
+            "interval": 1000,
+            "loop": false,
+            "in_sync": true,
+            "error": null,
+            "navigation": {
+              "scenario_key": "scenario:19:character:character9:VBaseline",
+              "scenario_label": "model=Baseline",
+              "time": "2026-01-01",
+              "time_name": "t",
+              "position": 1,
+              "count": 3,
+              "order": "time"
+            }
+          }
+        },
+        "title": "Direct supplied-table evolution",
+        "values": [
+          1.0000000000000002,
+          0,
+          4
+        ],
+        "negative": true,
+        "next": true
+      }
+    },
+    {
+      "name": "R-proxy-raw-roles-seek-exact-typed-scenario-and-date",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954666904",
+        "state": {
+          "revision": 3,
+          "request": {
+            "token": "plot-vi-proxy-42f6876056f5f",
+            "sequence": 1
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792954666904",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "direct-table"
+            },
+            "frame": {
+              "index": 5,
+              "ref": {
+                "table": "data",
+                "column": "t"
+              },
+              "key": {
+                "model": [
+                  "Candidate"
+                ],
+                "t": [
+                  "2026-01-05"
+                ]
+              },
+              "keys": [
+                {
+                  "table": "data",
+                  "column": "id"
+                }
+              ],
+              "entity_index": [
+                0,
+                1,
+                2
+              ],
+              "input_rows": [
+                10,
+                11,
+                12
+              ],
+              "order": "input",
+              "missing_entities": "absent",
+              "scenario": [
+                {
+                  "table": "data",
+                  "column": "model"
+                }
+              ]
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-1792954669098",
+            "status": "applied",
+            "applied": [
+              "plot"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": {
+            "id": "vi-frames-42f687cbf5204",
+            "index": 6,
+            "key": "frame:19:character:character10:VCandidate11:double:Date13:V0x1.3fa8p+14",
+            "label": "model=Candidate, t=2026-01-05",
+            "count": 6,
+            "playing": false,
+            "interval": 1000,
+            "loop": false,
+            "in_sync": true,
+            "error": null,
+            "navigation": {
+              "scenario_key": "scenario:19:character:character10:VCandidate",
+              "scenario_label": "model=Candidate",
+              "time": "2026-01-05",
+              "time_name": "t",
+              "position": 3,
+              "count": 3,
+              "order": "time"
+            }
+          }
+        },
+        "title": "Direct supplied-table evolution",
+        "values": [
+          8,
+          3,
+          5
+        ],
+        "negative": false,
+        "next": false
+      }
+    },
+    {
+      "name": "R-customization-uses-acknowledged-current-frame",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954666904",
+        "state": {
+          "revision": 4,
+          "request": {
+            "token": "plot-vi-proxy-42f6876056f5f",
+            "sequence": 2
+          },
+          "status": "applied",
+          "stage": "render_finished",
+          "chart_id": "ec_1792954666904",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "direct-table"
+            },
+            "frame": {
+              "index": 5,
+              "ref": {
+                "table": "data",
+                "column": "t"
+              },
+              "key": {
+                "model": [
+                  "Candidate"
+                ],
+                "t": [
+                  "2026-01-05"
+                ]
+              },
+              "keys": [
+                {
+                  "table": "data",
+                  "column": "id"
+                }
+              ],
+              "entity_index": [
+                0,
+                1,
+                2
+              ],
+              "input_rows": [
+                10,
+                11,
+                12
+              ],
+              "order": "input",
+              "missing_entities": "absent",
+              "scenario": [
+                {
+                  "table": "data",
+                  "column": "model"
+                }
+              ]
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": null,
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": {
+            "id": "vi-frames-42f687cbf5204",
+            "index": 6,
+            "key": "frame:19:character:character10:VCandidate11:double:Date13:V0x1.3fa8p+14",
+            "label": "model=Candidate, t=2026-01-05",
+            "count": 6,
+            "playing": false,
+            "interval": 1000,
+            "loop": false,
+            "in_sync": true,
+            "error": null,
+            "navigation": {
+              "scenario_key": "scenario:19:character:character10:VCandidate",
+              "scenario_label": "model=Candidate",
+              "time": "2026-01-05",
+              "time_name": "t",
+              "position": 3,
+              "count": 3,
+              "order": "time"
+            }
+          }
+        },
+        "title": "Current supplied state customized",
+        "values": [
+          8,
+          3,
+          5
+        ],
+        "negative": false,
+        "next": false
+      }
+    },
+    {
+      "name": "raw-table-rebinding-reuses-supported-live-instance",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954666904",
+        "state": {
+          "revision": 6,
+          "request": {
+            "token": "plot-vi-proxy-42f6876056f5f",
+            "sequence": 3
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792954666904",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "raw-table-rebound"
+            },
+            "frame": {
+              "index": 5,
+              "ref": {
+                "table": "data",
+                "column": "t"
+              },
+              "key": {
+                "model": [
+                  "Candidate"
+                ],
+                "t": [
+                  "2026-01-05"
+                ]
+              },
+              "keys": [
+                {
+                  "table": "data",
+                  "column": "id"
+                }
+              ],
+              "entity_index": [
+                0,
+                1,
+                2
+              ],
+              "input_rows": [
+                10,
+                11,
+                12
+              ],
+              "order": "input",
+              "missing_entities": "absent",
+              "scenario": [
+                {
+                  "table": "data",
+                  "column": "model"
+                }
+              ]
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-1792954671449",
+            "status": "applied",
+            "applied": [
+              "plot"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": {
+            "id": "vi-frames-42f685cf952fd",
+            "index": 6,
+            "key": "frame:19:character:character10:VCandidate11:double:Date13:V0x1.3fa8p+14",
+            "label": "model=Candidate, t=2026-01-05",
+            "count": 6,
+            "playing": false,
+            "interval": 1000,
+            "loop": false,
+            "in_sync": true,
+            "error": null,
+            "navigation": {
+              "scenario_key": "scenario:19:character:character10:VCandidate",
+              "scenario_label": "model=Candidate",
+              "time": "2026-01-05",
+              "time_name": "t",
+              "position": 3,
+              "count": 3,
+              "order": "time"
+            }
+          }
+        },
+        "title": "Direct supplied-table evolution",
+        "values": [
+          8,
+          3,
+          5
+        ],
+        "negative": false,
+        "next": false
+      }
+    },
+    {
+      "name": "explicit-empty-registry-state-is-not-filled-or-inferred",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954666904",
+        "state": {
+          "revision": 8,
+          "request": {
+            "token": null,
+            "sequence": null
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792954666904",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "raw-table-rebound"
+            },
+            "frame": {
+              "index": 1,
+              "ref": {
+                "table": "data",
+                "column": "t"
+              },
+              "key": {
+                "model": [
+                  "Baseline"
+                ],
+                "t": [
+                  "2026-01-02"
+                ]
+              },
+              "keys": [
+                {
+                  "table": "data",
+                  "column": "id"
+                }
+              ],
+              "entity_index": [],
+              "input_rows": [],
+              "order": "input",
+              "missing_entities": "absent",
+              "scenario": [
+                {
+                  "table": "data",
+                  "column": "model"
+                }
+              ]
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-1792954671519",
+            "status": "applied",
+            "applied": [
+              "plot"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": {
+            "id": "vi-frames-42f685cf952fd",
+            "index": 2,
+            "key": "frame:19:character:character9:VBaseline11:double:Date13:V0x1.3f9cp+14",
+            "label": "model=Baseline, t=2026-01-02",
+            "count": 6,
+            "playing": false,
+            "interval": 1000,
+            "loop": false,
+            "in_sync": true,
+            "error": null,
+            "navigation": {
+              "scenario_key": "scenario:19:character:character9:VBaseline",
+              "scenario_label": "model=Baseline",
+              "time": "2026-01-02",
+              "time_name": "t",
+              "position": 2,
+              "count": 3,
+              "order": "time"
+            }
+          }
+        },
+        "title": "Direct supplied-table evolution",
+        "values": [],
+        "negative": false,
+        "next": false
+      }
+    },
+    {
+      "name": "supplied-observations-return-after-empty-state",
+      "pass": true,
+      "detail": {
+        "id": "ec_1792954666904",
+        "state": {
+          "revision": 9,
+          "request": {
+            "token": null,
+            "sequence": null
+          },
+          "status": "applied",
+          "stage": "model_applied",
+          "chart_id": "ec_1792954666904",
+          "metadata_status": "current",
+          "metadata": {
+            "source": {
+              "id": "raw-table-rebound"
+            },
+            "frame": {
+              "index": 2,
+              "ref": {
+                "table": "data",
+                "column": "t"
+              },
+              "key": {
+                "model": [
+                  "Baseline"
+                ],
+                "t": [
+                  "2026-01-05"
+                ]
+              },
+              "keys": [
+                {
+                  "table": "data",
+                  "column": "id"
+                }
+              ],
+              "entity_index": [
+                0,
+                1,
+                2
+              ],
+              "input_rows": [
+                4,
+                5,
+                6
+              ],
+              "order": "input",
+              "missing_entities": "absent",
+              "scenario": [
+                {
+                  "table": "data",
+                  "column": "model"
+                }
+              ]
+            }
+          },
+          "handlers": 0,
+          "state_policy": {
+            "zoom": "reset-incompatible",
+            "legend": "surviving-names",
+            "selection": "supplied-identities-preserved"
+          },
+          "error": null,
+          "selection": {
+            "keys": [],
+            "active": [],
+            "latent": []
+          },
+          "batch": {
+            "id": "vi-batch-1792954671569",
+            "status": "applied",
+            "applied": [
+              "plot"
+            ]
+          },
+          "recovery_required": false,
+          "recovery": null,
+          "rejection": null,
+          "playback": {
+            "id": "vi-frames-42f685cf952fd",
+            "index": 3,
+            "key": "frame:19:character:character9:VBaseline11:double:Date13:V0x1.3fa8p+14",
+            "label": "model=Baseline, t=2026-01-05",
+            "count": 6,
+            "playing": false,
+            "interval": 1000,
+            "loop": false,
+            "in_sync": true,
+            "error": null,
+            "navigation": {
+              "scenario_key": "scenario:19:character:character9:VBaseline",
+              "scenario_label": "model=Baseline",
+              "time": "2026-01-05",
+              "time_name": "t",
+              "position": 3,
+              "count": 3,
+              "order": "time"
+            }
+          }
+        },
+        "title": "Direct supplied-table evolution",
+        "values": [
+          3,
+          7,
+          2
+        ],
+        "negative": false,
+        "next": false
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
