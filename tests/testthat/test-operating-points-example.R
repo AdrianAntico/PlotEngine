@@ -13,7 +13,7 @@ test_that("operating-point example retains supplied metrics and counts", {
  expect_identical(roc$metadata$operating_point$model,"Model A")
  expect_identical(roc$metadata$operating_point$threshold,.45)
  expect_identical(roc$metadata$operating_point$state_kind,list("simulated"))
- expect_identical(roc$metadata$units$cells,"count")
+ expect_identical(Filter(function(u)u$ref$column=="true_positive",roc$metadata$units)[[1]]$unit,"count")
  expect_match(roc$metadata$limitations,"No rates, precision, recall, totals, AUC")
  expect_identical(roc$option$series[[1]]$data,list(list(.3,.9),list(.1,.7),list(.02,.4)))
  expect_identical(tryCatch(vi_frame_index(f$frames,data.table::data.table(model="Model A",threshold=.5)),error=function(e)e$code),"UNKNOWN_FRAME_KEY")
