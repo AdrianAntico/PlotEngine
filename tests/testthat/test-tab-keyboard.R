@@ -1,0 +1,12 @@
+test_that("tab semantics pair labels and panels and retain one tab stop", {
+ c<-vi_chart(list(series=list()))
+ tabs<-vi_tabs(list(c,c,c),selected=2,label="Supplied model views")
+ html<-as.character(vi_tabs_html(tabs))
+ expect_match(html,'aria-label="Supplied model views"',fixed=TRUE)
+ expect_length(regmatches(html,gregexpr('aria-controls="',html,fixed=TRUE))[[1]],3)
+ expect_length(regmatches(html,gregexpr('aria-labelledby="',html,fixed=TRUE))[[1]],3)
+ expect_match(html,"buttons[i].tabIndex=on?0:-1",fixed=TRUE)
+ expect_match(html,"e.key==='ArrowRight'",fixed=TRUE);expect_match(html,"e.key==='Home'",fixed=TRUE)
+ expect_match(html,"buttons[next].focus()",fixed=TRUE)
+ expect_error(vi_tabs(list(c),label=""),"label")
+})

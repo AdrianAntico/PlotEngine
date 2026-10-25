@@ -61,7 +61,7 @@
 
 .vi_tab_script <- function(root_id) {
   sprintf(
-    "(function(){var root=document.getElementById('%s');if(!root)return;var buttons=root.querySelectorAll('[data-vi-tab]');var panels=root.querySelectorAll('[data-vi-tab-panel]');function show(index){for(var i=0;i<buttons.length;i++){var on=i===index;buttons[i].setAttribute('aria-selected',on?'true':'false');buttons[i].classList.toggle('is-selected',on);if(panels[i])panels[i].hidden=!on;}if(panels[index]){void panels[index].offsetWidth;}window.dispatchEvent(new Event('resize'));}for(var i=0;i<buttons.length;i++){buttons[i].addEventListener('click',function(){show(Number(this.getAttribute('data-vi-tab')));});}})();",
+    "(function(){var root=document.getElementById('%s');if(!root)return;var buttons=root.querySelectorAll('[data-vi-tab]');var panels=root.querySelectorAll('[data-vi-tab-panel]');function show(index){for(var i=0;i<buttons.length;i++){var on=i===index;buttons[i].setAttribute('aria-selected',on?'true':'false');buttons[i].tabIndex=on?0:-1;buttons[i].classList.toggle('is-selected',on);if(panels[i])panels[i].hidden=!on;}if(panels[index]){void panels[index].offsetWidth;}window.dispatchEvent(new Event('resize'));}for(var i=0;i<buttons.length;i++){buttons[i].addEventListener('click',function(){show(Number(this.getAttribute('data-vi-tab')));});buttons[i].addEventListener('keydown',function(e){var index=Number(this.getAttribute('data-vi-tab')),next=null;if(e.key==='ArrowRight')next=(index+1)%%buttons.length;else if(e.key==='ArrowLeft')next=(index+buttons.length-1)%%buttons.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=buttons.length-1;if(next!==null){e.preventDefault();show(next);buttons[next].focus();}});}})();",
     root_id
   )
 }
@@ -101,6 +101,7 @@
 #'   ECharts option lists.
 #' @param titles Tab labels. \code{NULL} uses the list names, or
 #'   \code{"Chart 1"} and so on.
+#' @param label Accessible name for the tab strip. Arrow keys, Home and End activate tabs while keeping chart instances.
 #' @param selected 1-based tab shown first.
 #' @param height CSS height of the visible panel.
 #' @param link A group id shared by every chart, or \code{NULL}.
@@ -108,8 +109,9 @@
 #' @return A \code{vi_tabs} list of version \code{"0.3.0"}.
 #' @export
 vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
-                    link = NULL, link_mode = c("all","selection")) {
+                    link = NULL, link_mode = c("all","selection"), label = "Visualization views") {
   link_mode <- match.arg(link_mode)
+  .vi_parameter_text(label,"label",FALSE)
   link <- .vi_composition_link(link)
   height <- .vi_css_length(height, "height")
   widgets <- .vi_composition_widgets(charts, link, "charts", link_mode)
@@ -126,6 +128,7 @@ vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
       widgets = widgets,
       titles = titles,
       selected = selected,
+      label = label,
       height = height,
       link_mode = link_mode,
       link = link
@@ -150,6 +153,9 @@ vi_tabs_html <- function(x) {
       type = "button",
       class = if (selected) "is-selected" else NULL,
       role = "tab",
+      id = paste0(root_id,"-tab-",i),
+      `aria-controls` = paste0(root_id,"-panel-",i),
+      tabindex = if(selected) 0L else -1L,
       `data-vi-tab` = i - 1L,
       `aria-selected` = if (selected) "true" else "false",
       x$titles[[i]]
@@ -159,6 +165,9 @@ vi_tabs_html <- function(x) {
     htmltools::tags$div(
       class = "vi-tab-panel",
       role = "tabpanel",
+      id = paste0(root_id,"-panel-",i),
+      `aria-labelledby` = paste0(root_id,"-tab-",i),
+      tabindex = 0L,
       `data-vi-tab-panel` = i - 1L,
       hidden = if (i == x$selected) NULL else NA,
       style = paste0("height:", x$height, ";"),
@@ -172,7 +181,7 @@ vi_tabs_html <- function(x) {
       class = "vi-tabs",
       `data-vi-tabs` = x$version,
       `data-vi-tabs-link` = if (is.null(x$link)) "" else x$link,
-      htmltools::tags$div(class = "vi-tab-list", role = "tablist", buttons),
+      htmltools::tags$div(class = "vi-tab-list", role = "tablist", `aria-label` = if(is.null(x$label))"Visualization views" else x$label, buttons),
       panels,
       htmltools::tags$script(htmltools::HTML(.vi_tab_script(root_id)))
     )
