@@ -24,6 +24,12 @@ vi_export <- function(x,path,title="VisualizationIntelligence display") {
  license<-system.file("LICENSE",package="VisualizationIntelligence")
  if(!nzchar(license))stop("VI_EXPORT: installed package license unavailable",call.=FALSE)
  if(!file.copy(license,file.path(notices,"VisualizationIntelligence-LICENSE")))stop("VI_EXPORT: license copy failed",call.=FALSE)
+ # htmlwidgets' JavaScript is copied as a runtime dependency; retain its
+ # upstream copyright metadata and the exact installed R MIT license text.
+ hw_license<-system.file("LICENSE",package="htmlwidgets")
+ mit_license<-file.path(R.home("share"),"licenses","MIT")
+ if(!nzchar(hw_license)||!file.exists(mit_license))stop("VI_EXPORT: htmlwidgets copyright/license text unavailable",call.=FALSE)
+ if(!file.copy(hw_license,file.path(notices,"htmlwidgets-LICENSE"))||!file.copy(mit_license,file.path(notices,"MIT-license-text")))stop("VI_EXPORT: htmlwidgets license copy failed",call.=FALSE)
  writeLines(c("VisualizationIntelligence package license: AGPL (>= 3).", "Bundled Apache ECharts LICENSE and NOTICE remain with local assets.","Other local dependencies retain their own notices in assets. This export grants no additional rights.","Supplied data and JavaScript callbacks are embedded. Host access controls belong to the consumer.","HTML is an authored snapshot, not a capture of subsequent live browser state.","Do not change third-party terms or claim exclusive rights over published open-source code."),file.path(staging,"README.txt"),useBytes=TRUE)
  files<-sort(list.files(staging,recursive=TRUE,all.files=TRUE,no..=TRUE));files<-files[!dir.exists(file.path(staging,files))]
  records<-lapply(files,function(f)list(path=gsub("\\","/",f,fixed=TRUE),sha256=digest::digest(file=file.path(staging,f),algo="sha256",serialize=FALSE),bytes=unname(file.info(file.path(staging,f))$size)))

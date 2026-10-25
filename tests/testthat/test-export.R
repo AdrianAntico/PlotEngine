@@ -8,6 +8,8 @@ test_that("portable export preserves the authored widget and integrity inventory
  expect_identical(m$contract,"visualizationintelligence.export")
  for(f in m$files)expect_identical(digest::digest(file=file.path(path,f$path),algo="sha256",serialize=FALSE),f$sha256)
  expect_true(file.exists(file.path(path,"notices","VisualizationIntelligence-LICENSE")))
+ expect_identical(readLines(file.path(path,"notices","htmlwidgets-LICENSE")),readLines(system.file("LICENSE",package="htmlwidgets")))
+ expect_identical(readLines(file.path(path,"notices","MIT-license-text")),readLines(file.path(R.home("share"),"licenses","MIT")))
  expect_true(any(grepl("echarts.*LICENSE",vapply(m$files,`[[`,"","path"))))
  bytes<-readBin(r$index,"raw",file.info(r$index)$size)
  expect_error(vi_export(c,path),"new output directory")
