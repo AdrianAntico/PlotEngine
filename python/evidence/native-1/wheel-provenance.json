@@ -38,5 +38,106 @@
   },
   "shared_assets_match_authoritative_sources": true,
   "shared_asset_source": "35feb8c49a7c6929cd44b8356c7673f4a0431c5c",
-  "shared_asset_count": 13
+  "shared_asset_count": 13,
+  "git_package_file_sha256": {
+    "visualization_intelligence/__init__.py": "4e816e8dbd724a6187d2ce31d58cd69ae67730c894da2087c4a25e454fab2ecc",
+    "visualization_intelligence/_data.py": "d10eafac05b023553772252f0f04d4522a078227b22979610586635e42af54cc",
+    "visualization_intelligence/advanced.py": "0c0d393c9df8a46bf24f5c696343e34e5a9ad2f07834f768c9db2c302cfbdf7f",
+    "visualization_intelligence/charts.py": "fbce64afbe7708d4388b855c02b1ec841f2de1920d7642a5156d876ea6d125c2",
+    "visualization_intelligence/core.py": "8864cd075dcf79685eac98972781279db74fe32446e2691a69671b2ac49b7171",
+    "visualization_intelligence/design.py": "1731c85b23ca778d0e3eef9c11fcc933644951fe9bb993d6f5f4348a7ea51cc5",
+    "visualization_intelligence/discovery.py": "1109ba58d0404dfd090975aa77ac01f77007748031d595a103a2461f771e9635",
+    "visualization_intelligence/display.py": "b41843b3f275751fb672626465ecd1894cd9d451fc201540991be117e9654934",
+    "visualization_intelligence/experience.py": "5e5265c59acf0c444678c98621fba07976c457485282fc57cbce3ad93dbbdab4",
+    "visualization_intelligence/live.py": "41aaa6712e7f65987b104e2ab1482f930fcd241055de4fbedc6d9db5657799ec",
+    "visualization_intelligence/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visualization_intelligence/spec.py": "7565c1da874ec71e274dd6f862545a72807aade6d6ad26da055bfd62dadb59df",
+    "visualization_intelligence/assets/CONTRACT.md": "cf8137a5ff39acccfa75a5a2616b7454e95b6ab100905ab4514ee44817e80af1",
+    "visualization_intelligence/assets/LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "visualization_intelligence/assets/LICENSE.echarts": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "visualization_intelligence/assets/LICENSE.echarts-gl": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32",
+    "visualization_intelligence/assets/NOTICE.echarts": "ada80038c48949e2920840c8cbbbe79e4735e8ac34032107f6c63903aee21290",
+    "visualization_intelligence/assets/capabilities.json": "cd30d3f931803d6d2627b0bb61551d03624dcd7a71fc994bb0ee14ef2b85fd0f",
+    "visualization_intelligence/assets/echarts-gl.min.js": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+    "visualization_intelligence/assets/echarts.min.js": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0",
+    "visualization_intelligence/assets/python-mount.js": "5ea4b7ed2ebbc288aa4379bd48b403491e4c9cb0fea7c57b7762b1f4ec7e76b0",
+    "visualization_intelligence/assets/shared-assets.json": "d67ba5adf8b65062d39c4511ce3d7aafa405ac6ca1af6071753882bb7ac79456",
+    "visualization_intelligence/assets/spec.schema.json": "852a0ae3b08e0bf51261b09d55bf1e04b2237e156ea4301a41ed0359bf37e92a",
+    "visualization_intelligence/assets/vi-live.js": "d73a204a69c83d4890ef7a623efa95537b8edf61eb4529b0bd8eeb5792c2840d",
+    "visualization_intelligence/assets/vi-player.js": "518b4a52846c01ef1d2f8da32f6ed43aaee7dd273f4741f7510cfad05ea2dfc7",
+    "visualization_intelligence/assets/vi-selection.js": "4a7e7c95b659a7eda5616b37fb6c57bd452690f7fac58cdbfc1ccaeed6336461",
+    "visualization_intelligence/assets/visualizationintelligence.js": "90cdb489430c251db62e166c54f85cd6e41fe87d9ba1460948f13798cd7c9ff2",
+    "visualization_intelligence/examples/__init__.py": "a57666716b922b4b5ced6e248e9698acda864f43130a2af812a0c4030c4e80ff",
+    "visualization_intelligence/examples/complete_workflow.py": "5965b489b783dd9835eb65d4ab33ab09c7cefda41066aaf345ecacb05923a0f6",
+    "visualization_intelligence/examples/gallery.py": "cf406036669f9a845da78974ef23c2359a6a6d7f94794623ba8b57134a757130"
+  },
+  "git_package_content_matches_after_CRLF_normalization": true,
+  "byte_scope": "Built wheel and Windows source worktree byte identity; Git text blobs may normalize CRLF. Separate Git blob hashes are recorded.",
+  "canonical_git_assets": {
+    "echarts.min.js": {
+      "source": "inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js",
+      "git_blob_sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "echarts-gl.min.js": {
+      "source": "inst/htmlwidgets/lib/echarts-gl-2.1.0/echarts-gl.min.js",
+      "git_blob_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "vi-selection.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-selection.js",
+      "git_blob_sha256": "4a7e7c95b659a7eda5616b37fb6c57bd452690f7fac58cdbfc1ccaeed6336461",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "vi-live.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
+      "git_blob_sha256": "d73a204a69c83d4890ef7a623efa95537b8edf61eb4529b0bd8eeb5792c2840d",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "vi-player.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
+      "git_blob_sha256": "518b4a52846c01ef1d2f8da32f6ed43aaee7dd273f4741f7510cfad05ea2dfc7",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "visualizationintelligence.js": {
+      "source": "inst/htmlwidgets/visualizationintelligence.js",
+      "git_blob_sha256": "90cdb489430c251db62e166c54f85cd6e41fe87d9ba1460948f13798cd7c9ff2",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "capabilities.json": {
+      "source": "inst/catalog/visualization-capabilities-0.3.0.json",
+      "git_blob_sha256": "7019d2ac2c430f9514c261363c7093c0d0771835331bf2f4b99335f7b0c6970e",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "spec.schema.json": {
+      "source": "inst/schema/visualization-spec-1.0.json",
+      "git_blob_sha256": "852a0ae3b08e0bf51261b09d55bf1e04b2237e156ea4301a41ed0359bf37e92a",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "CONTRACT.md": {
+      "source": "CONTRACT.md",
+      "git_blob_sha256": "cf8137a5ff39acccfa75a5a2616b7454e95b6ab100905ab4514ee44817e80af1",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "git_blob_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "LICENSE.echarts": {
+      "source": "inst/htmlwidgets/lib/echarts-6.1.0/LICENSE",
+      "git_blob_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "NOTICE.echarts": {
+      "source": "inst/htmlwidgets/lib/echarts-6.1.0/NOTICE",
+      "git_blob_sha256": "ada80038c48949e2920840c8cbbbe79e4735e8ac34032107f6c63903aee21290",
+      "matches_bundle_after_CRLF_normalization": true
+    },
+    "LICENSE.echarts-gl": {
+      "source": "inst/htmlwidgets/lib/echarts-gl-2.1.0/LICENSE",
+      "git_blob_sha256": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32",
+      "matches_bundle_after_CRLF_normalization": true
+    }
+  }
 }

@@ -3,3 +3,6 @@ inst/catalog/*.json -text
 inst/catalog/*.rds -text
 inst/agent-effectiveness-3.0/** -text
 inst/ar4/** -text
+
+# Preserve source-bound native Python receipt hashes across checkouts.
+python/evidence/native-1/** -text

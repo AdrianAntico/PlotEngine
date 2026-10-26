@@ -77,7 +77,7 @@ Machine-readable receipts and SHA-256 hashes: [RESULTS.json](evidence/native-1/R
 
 Browser: Windows HeadlessChrome 155. R comparison source is **`9081d39914ee267eff9cb892abac4728f31c699b`**, installed R 4.5.2 in a separate developer witness library. That R installation is exclusively a comparison tool, not part of the Python runtime. R/Python use the committed identical reference tables/specifications. No independent R score or previous update endurance is transferred.
 
-Canonical shared asset source: **`35feb8c49a7c6929cd44b8356c7673f4a0431c5c`**; all 13 bundled canonical files match repository authoritative files byte for byte. All 30 wheel package files match tested source. Wheel SHA-256: `f81cb959126b836c70c40711b70e4579a015e1b985d87f4c1b7741f034717911`.
+Canonical shared asset source: **`35feb8c49a7c6929cd44b8356c7673f4a0431c5c`**; all 13 bundled canonical files match the authoritative Windows source worktree byte for byte, and all 30 wheel package files match that tested worktree. Git text blobs can normalize CRLF; separate Git blob hashes and successful content comparison after CRLF normalization are recorded in wheel-provenance.json. Receipt bytes are preserved through Git attributes. Wheel SHA-256: `f81cb959126b836c70c40711b70e4579a015e1b985d87f4c1b7741f034717911`.
 
 Clean image: `sha256:6e31b5cda6f1a009a7bb86352cab640646a581e3f1de747df2544fd54b245a04`. Pinned base and complete environment are in the receipts. Compilation/export also run with subprocess creation prohibited.
 
