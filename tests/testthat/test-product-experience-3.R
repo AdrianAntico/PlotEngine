@@ -180,3 +180,12 @@ test_that("ready distinguishes queued models and actual collection acknowledgeme
  expect_true(vi_ready(p))
  vi_bind_frames(p,f);expect_false(vi_ready(p))
 })
+
+test_that("default painted readings retain compact columns and exact series values",{
+ d<-data.frame(x=c("A","B"),y=c(1,1+.Machine$double.eps),z=c(3,4))
+ chart<-vi_selection(Bars(d,"x",c("y","z")),"x")
+ widget<-vi_widget(chart)
+ expect_identical(widget$x$option$dataset$source$y,d$y)
+ expect_identical(widget$x$option$dataset$source$z,d$z)
+ expect_true(isTRUE(attr(widget$x$option$series[[1]]$label$formatter,"vi_columns_safe")))
+})

@@ -32,7 +32,8 @@
   if(length(v)<=1L)vi_array(v) else unname(v)
 }
 .vi_chart_has_callback <- function(x) {
-  if(inherits(x,"JS_EVAL")||is.function(x))return(TRUE)
+  if(inherits(x,"JS_EVAL"))return(!isTRUE(attr(x,"vi_columns_safe")))
+  if(is.function(x))return(TRUE)
   is.list(x)&&any(vapply(x,.vi_chart_has_callback,logical(1)))
 }
 .vi_chart_payload <- function(chart,option=NULL,transport=c("auto","columns","rows")) {

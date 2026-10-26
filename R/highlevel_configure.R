@@ -45,9 +45,13 @@
   out
 }
 # A painted reading. The series value and an explicit formatter stay untouched.
-.vi_reading_formatter <- function() {
-  htmlwidgets::JS("function(p){var v=p.value;if(Array.isArray(v))v=v[v.length-1];else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e4))return v.toExponential(3);var t=v.toPrecision(4);if(t.indexOf('e')<0&&t.indexOf('.')>=0){t=t.replace(/0+$/,'').replace(/\\.$/,'');}return t;}")
+.vi_reading_formatter <- function(value_dimension=NULL) {
+ field<-as.character(jsonlite::toJSON(value_dimension,auto_unbox=TRUE,null="null"))
+ reading<-htmlwidgets::JS(paste0("function(p){var v=p.value,key=",field,";if(Array.isArray(v)){var at=typeof key==='number'?key:(p.dimensionNames?p.dimensionNames.indexOf(key):-1);v=at>=0?v[at]:v[v.length-1];}else if(v&&typeof v==='object'){if(key==null&&p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key!=null?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e4))return v.toExponential(3);var t=v.toPrecision(4);if(t.indexOf('e')<0&&t.indexOf('.')>=0){t=t.replace(/0+$/,'').replace(/\\.$/,'');}return t;}"))
+ attr(reading,"vi_columns_safe")<-TRUE
+ reading
 }
+
 # Room for a wrapped provenance caption. A short caption stays near the floor.
 .vi_caption_room <- function(subtext, size, floor) {
   if (!is.character(subtext) || length(subtext) != 1L || is.na(subtext) || !nzchar(subtext)) return(floor)
@@ -192,7 +196,7 @@
     # Outside marks need a short reading and a lane. Supplied values stay exact.
     explicit_read<-!is.null(item$label$formatter)||!is.null(config$native_series$label$formatter)||!is.null(item$encode$label)
     if(isTRUE(patch$label$show)&&!explicit_read&&item$type%in%c("bar","line","scatter")){
-      patch$label$formatter<-.vi_reading_formatter()
+      patch$label$formatter<-.vi_reading_formatter(item$encode$y)
       if(is.null(patch$label$minMargin))patch$label$minMargin<-4
       patch$labelLayout<-list(hideOverlap=TRUE,moveOverlap="shiftY")
     }

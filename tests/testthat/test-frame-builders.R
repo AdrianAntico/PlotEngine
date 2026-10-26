@@ -40,8 +40,9 @@ test_that("acknowledged native builder frames synchronize the current R customiz
  VisualizationIntelligence:::.vi_accept_ack(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="frames",key=VisualizationIntelligence:::.vi_frame_keys(f)[3],index=3L)))
  vi_update(p,title="Current supplied native state")
  x<-jsonlite::fromJSON(s$wire,simplifyVector=FALSE)$x
- expect_identical(x$widget$option$series[[1]]$data,list(6L,8L));expect_identical(x$metadata$frame$index,2L)
- expect_identical(x$widget$option$title$text,"Current supplied native state")
+ expect_identical(x$op,"frames");expect_identical(x$spec$index,3L)
+ expect_identical(x$spec$frames[[3]]$widget$option$series[[1]]$data,list(6L,8L));expect_identical(x$spec$frames[[3]]$metadata$frame$index,2L)
+ expect_identical(x$spec$frames[[3]]$widget$option$title$text,"Current supplied native state")
  expect_false(p$frame_dirty)
 })
 
