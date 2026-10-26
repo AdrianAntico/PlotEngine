@@ -5,32 +5,33 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, JS
-from .design import design_option, merge, DesignRegistry
+from .design import design_option, merge, DesignRegistry, tokens, theme_name
 from .charts import Bars, Lines, layer
 
 
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
     selected=registry.get(d) if isinstance(d,str) and registry else d if isinstance(d,dict) else None
-    base=design_option(selected)
+    base=design_option(selected);face=tokens(selected)
     if any(k in option for k in ('xAxis3D','grid3D')):
         base.pop('xAxis',None);base.pop('yAxis',None)
-        axis=dict(axisLabel=dict(color='#e5edf9' if selected and selected.get('mode')=='dark' else '#27364b'),nameTextStyle=dict(color='#e5edf9' if selected and selected.get('mode')=='dark' else '#27364b'))
+        axis=dict(axisLabel=dict(color=face['ink'],fontFamily=face['font_family'],fontSize=face['font_size']),
+                  nameTextStyle=dict(color=face['ink'],fontFamily=face['font_family'],fontSize=face['font_size']))
         for k in ('xAxis3D','yAxis3D','zAxis3D'):option[k]=merge(axis,option.get(k,{}))
     elif not any(k in option for k in ('xAxis','yAxis')):base.pop('xAxis',None);base.pop('yAxis',None)
     out=merge(base,option)
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=args or {},style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
-    c=Chart(out,recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True))
+    c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True))
     return c.customize(native=native,**settings)
 
 
-def _geometry(dt,x,y,z,kind,*,name,**settings):
+def _geometry(dt,x,y,z,kind,*,name,symbol_size: int = 7,**settings):
     d=frame(dt);mesh=d.select([x,y,z]).sort([y,x],nulls_last=True) if kind=='surface' else d
     s,sch=transport(mesh,[x,y,z]);rows=[list(v) for v in zip(s[x],s[y],s[z])]
     axes={k:dict(type='value',name=n) for k,n in [('xAxis3D',x),('yAxis3D',y),('zAxis3D',z)]}
     option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,
-                series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=7)])
+                series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=symbol_size)])
     c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),**settings);c._metadata['schema']=sch;return c
 
 def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: dict | str | None = None,
@@ -38,7 +39,7 @@ def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: di
     return _geometry(dt,x,y,z,'surface',name='Surface3D',title=title,design=design,registry=registry,native=native,**settings)
 
 def Points3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
-    return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,**settings)
+    return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,symbol_size=settings.pop('symbol_size',18),**settings)
 
 def Path3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
     return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)

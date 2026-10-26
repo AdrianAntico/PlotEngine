@@ -8,7 +8,7 @@ from typing import Any
 from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 import polars as pl
 from ._data import VIError, encode_frame, decode_frame
-from .design import merge, design_option, DesignRegistry
+from .design import merge, design_option, DesignRegistry, theme_name
 
 @dataclass(frozen=True)
 class JS:
@@ -101,20 +101,28 @@ class Chart:
             d=values['design'];d=self._designs.get(d) if isinstance(d,str) else d
             patch=design_option(d)
             for axis,base in [('xAxis3D','xAxis'),('yAxis3D','yAxis'),('zAxis3D','yAxis')]:
-                if axis in self._option:patch[axis]=deepcopy(patch[base])
+                if axis in self._option and isinstance(patch.get(base),dict):patch[axis]=deepcopy(patch[base])
+            named=isinstance(values['design'],str) and self._designs is not None
+            record=self._designs.inspect(values['design']) if named else None
+            if record and record.get('kind')=='theme':
+                controls['theme']=values['design']
+                controls['registerTheme']=dict(name=values['design'],theme=record.get('native') or {})
+            else:
+                controls['theme']=theme_name(d.get('mode') if isinstance(d,dict) else None)
         if title is not _UNSET: patch=merge(patch,{'title':{'text':title or ''}})
         for n,k in [('x_label','xAxis'),('y_label','yAxis'),('x_formatter','xAxis'),('y_formatter','yAxis'),('z_label','zAxis3D'),('z_formatter','zAxis3D')]:
             if n in values:
                 p={'name':values[n] or ''} if n.endswith('label') else {'axisLabel':{'formatter':values[n]}}
                 patch=merge(patch,{k:p})
-                if k+'3D' in self._option: patch[k+'3D']=deepcopy(p)
+                if k+'3D' in self._option: patch[k+'3D']=merge(patch.get(k+'3D',{}),p)
         for n,key in [('font_size','fontSize'),('font_family','fontFamily'),('foreground','color')]:
             if n in values: patch.setdefault('textStyle',{})[key]=values[n]
         if foreground is not _UNSET:
             for axis in ('xAxis','yAxis','xAxis3D','yAxis3D','zAxis3D'):
                 if axis in self._option: patch[axis]=merge(patch.get(axis,{}),dict(axisLabel=dict(color=foreground),nameTextStyle=dict(color=foreground)))
         for n,key in [('legend','legend'),('tooltip','tooltip'),('background','backgroundColor'),('palette','color')]:
-            if n in values: patch[key]={'show':bool(values[n])} if n in ('legend','tooltip') else values[n]
+            if n in values:
+                patch[key]=merge(patch.get(key,{}),{'show':bool(values[n])}) if n in ('legend','tooltip') else values[n]
         if padding is not _UNSET:
             grid='grid3D' if 'grid3D' in self._option else 'grid'
             if isinstance(padding,(int,float)): patch[grid]={k:padding for k in ('top','right','bottom','left')}

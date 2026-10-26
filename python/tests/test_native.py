@@ -135,6 +135,35 @@ def test_composition_edit_save_reopen_export(df,tmp_path):
         assert r.export(dest/'report').exists();assert 'cdn' not in r.to_html().lower().split('<body>')[0][-200:]
 
 
+def test_design_uses_shared_canvas_tokens(df):
+    from visualization_intelligence.design import design_option
+    dark=design_option(vi.design(mode='dark',style='scientific'))
+    assert dark['backgroundColor']=='#0f172a'
+    assert dark['textStyle']['color']=='#f1f5f9'
+    assert dark['textStyle']['fontFamily']=='Georgia, serif'
+    assert dark['textStyle']['fontSize']==13
+    assert dark['tooltip']['backgroundColor']=='#172337'
+    assert dark['xAxis']['axisLine']['lineStyle']['color']=='#94a3b8'
+    assert dark['xAxis']['splitLine']['lineStyle']=={'color':'#4b6078','type':'solid'}
+    light=design_option(vi.design(mode='light'))
+    assert light['backgroundColor']=='#ffffff'
+    assert light['textStyle']=={'color':'#14253d','fontFamily':'system-ui, sans-serif','fontSize':13}
+    native=design_option(vi.design(mode='dark',font_family='Courier New',native={'title':{'textStyle':{'color':'#ff00aa'}}}))
+    assert native['title']['textStyle']['color']=='#ff00aa'
+    assert native['textStyle']['fontFamily']=='Courier New'
+    chart=vi.Bars(df,'quarter','actual',design=vi.design(mode='dark',style='scientific'))
+    assert chart._controls['theme']=='vi-dark'
+    assert chart.option['backgroundColor']=='#0f172a'
+    assert chart.option['tooltip']['backgroundColor']=='#172337'
+    assert chart.option['textStyle']['fontFamily']=='Georgia, serif'
+    page=chart.to_html()
+    assert 'background:#0f172a' in page and 'color:#f1f5f9' in page
+    points=vi.Points3D(pl.DataFrame({'x':[0.],'y':[0.],'z':[1.]}),'x','y','z',design=vi.design(mode='dark',style='scientific'))
+    assert points.option['series'][0]['symbolSize']==18
+    assert points.option['xAxis3D']['axisLabel']['color']=='#f1f5f9'
+    assert points._controls['theme']=='vi-dark'
+
+
 def test_asset_provenance_and_discovery():
     import hashlib
     from importlib.resources import files
@@ -205,7 +234,7 @@ def test_3d_named_axes_and_late_design(df):
     c=c.customize(x_label='First',z_label='Height',xlim=(0,2),zlim=(0,3),padding=25,design=vi.design(mode='dark'))
     o=c.option;assert o['xAxis3D']['name']=='First' and o['zAxis3D']['name']=='Height'
     assert o['xAxis3D']['max']==2 and o['zAxis3D']['max']==3 and o['grid3D']['left']==25
-    assert o['zAxis3D']['axisLabel']['color']=='#e5edf9'
+    assert o['zAxis3D']['axisLabel']['color']=='#f1f5f9'
 
 
 def test_secondary_names_formats_and_tooltip_digits(df,tmp_path):

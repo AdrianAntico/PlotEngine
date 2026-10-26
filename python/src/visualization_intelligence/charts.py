@@ -4,7 +4,7 @@ from copy import deepcopy
 from typing import Any, Sequence
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
-from .design import merge, design_option, DesignRegistry
+from .design import merge, design_option, DesignRegistry, theme_name
 
 
 def layer(y: str, type: str = 'line', *, axis: int = 0, name: str | None = None,
@@ -36,7 +36,8 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         d=d.with_columns(pl.Series(key_dimension,encoded))
     schema={n:str(d.schema[n]) for n in dict.fromkeys(cols)}
     axis_type='category' if kind=='bar' or not d[XVar].dtype.is_numeric() else 'value'
-    base=design_option(registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else None)
+    selected=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else None
+    base=design_option(selected)
     option=merge(dict(tooltip=dict(trigger='axis' if kind!='scatter' else 'item'),legend=dict(show=len(ls)>1 or group is not None),
                          grid=dict(top=75,right=75,bottom=65,left=70,containLabel=True),xAxis=dict(type=axis_type),yAxis=dict(type='value')),base)
     sources=[];series=[]
@@ -74,7 +75,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',
                 mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {})),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
     # Null optional constructor arguments remain explicit and portable.
-    controls=dict(renderer='canvas',update='replace',connect=False)
+    controls=dict(renderer='canvas',theme=theme_name(selected.get('mode') if isinstance(selected,dict) else None),update='replace',connect=False)
     if selection_group:controls['group']=selection_group
     if isinstance(design,str) and registry and registry.inspect(design)['kind']=='theme':controls.update(theme=design,registerTheme=dict(name=design,theme=registry.inspect(design).get('native') or {}))
     c=Chart(option,controls=controls,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',roles=dict(x=XVar,y=ys),schema=schema),

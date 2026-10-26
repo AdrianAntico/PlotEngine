@@ -1076,6 +1076,72 @@ ready_reopened
 
 </details>
 
+## Shared rendering
+
+The same ECharts 6.1.0, ECharts-GL 2.1.0, and VI scripts paint this page for Python and for R. `inst/examples/cross-language/render_gallery.py` builds the page with Polars and Pandas. Opening `inst/examples/cross-language/index.html` from the package tree loads the vendored scripts and calls `VisualizationIntelligence.mount` and `VisualizationIntelligence.designPatch`. Codex owns the Python package API. This page is the shared renderer.
+
+Polars supplies the stage totals 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9. The dark scientific design uses background `#0f172a`, foreground `#f1f5f9`, and Georgia. A browser reading of the title band peaked at luminance about 244, color `(241, 245, 249)`. The scenario control seeks from Baseline to Reserve case and the six values stay the same. Selecting the identity `Held out sample` returns that key. Resizing the chart from 472px to 280px keeps those labels. At a 390px viewport the six stage names still fit.
+
+<img src="man/figures/vi-shared-stages.png" width="480" alt="Dark stage bars with playback controls, all six stage names, and the Reserve case title">
+
+<img src="man/figures/vi-shared-narrow.png" width="280" alt="The same stage chart at a narrow viewport, with the six names still readable">
+
+Pandas supplies the quiet-forecast readings. The line ends at 0.01207444 and 0.01207502. The shared formatter prints those two strings, and it prints `$10.45058`, `$5.573526`, and `$12.00` for the supplied currency checks.
+
+<img src="man/figures/vi-shared-reading.png" width="480" alt="Light scientific line of the supplied quiet forecast from 0.01207444 to 0.01207502">
+
+The spatial view is a supplied tetrahedron. The camera distance is 180. The chart reads four vertices back: `(0, 0, 0)`, `(1, 0, 0)`, `(0.5, 0.8660254037844386, 0)`, and `(0.5, 0.28867513459481287, 0.8164965809277259)`. The axis window is padded so the corner vertex stays inside the box.
+
+<img src="man/figures/vi-shared-spatial.png" width="480" alt="Four supplied tetrahedron vertices in a dark 3D box">
+
+An R htmlwidget of three of those stage values, saved with `vi_render()` and opened in the same browser, paints the title at the same luminance. The widget binding is unchanged.
+
+<img src="man/figures/vi-shared-r-widget.png" width="640" alt="R htmlwidget bar chart on the dark theme with calibration, held-out, and quiet-regime bars">
+
+In that browser pass the page protocol was `file:`, `HTMLWidgets` was absent, and a matched-vertex update set the motion phase to visual while reduced motion was off. The pass did not time the glide through to the supplied frame. Color harmony and chart-builder series rewrites stay with the language that builds the chart. A quiet z tick can still meet its title. The padded 3D origin can still crowd a zero against the axis minimum. These checks are not a full accessibility audit.
+
+<details>
+<summary>Copy this example</summary>
+
+```python
+python inst/examples/cross-language/render_gallery.py
+```
+
+Open `inst/examples/cross-language/index.html` from the package tree.
+
+</details>
+
+### Python package
+
+`visualization_intelligence` builds this page. Polars supplies two stage frames, Baseline and Reserve case, with the totals 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9. Pandas supplies the quiet-forecast readings. `Points3D` supplies the tetrahedron. The page inlines Codex's `python-mount.js` host and loads the same ECharts 6.1.0, ECharts-GL 2.1.0, and VI scripts. Opening it does not start R.
+
+`design(mode="dark", style="scientific")` paints background `#0f172a`, foreground `#f1f5f9`, Georgia, and the registered theme `vi-dark`. A browser reading of the title band peaked at luminance 244.4, color `(241, 245, 249)`. The frame control seeks from Baseline to Reserve case and the six values stay the same. Selecting the package identity `node:19:character:character16:VHeld out sample` highlights Held out sample, and that bar stays 2.8. Resizing the chart from 945px to 280px keeps the labels. At a 390px viewport the six stage names still fit.
+
+<img src="man/figures/vi-shared-python-stages.png" width="720" alt="Python package dark stage bars on Reserve case, with Held out sample selected and all six names visible">
+
+<img src="man/figures/vi-shared-python-narrow.png" width="280" alt="The same Python stage chart at a narrow viewport, with the six names still readable">
+
+The quiet line ends at 0.01207444 and 0.01207502. The shared formatter prints those two strings.
+
+<img src="man/figures/vi-shared-python-reading.png" width="480" alt="Light scientific line of the supplied quiet forecast, with y ticks from 0.0120744 to 0.0120751">
+
+The tetrahedron camera distance is 180 and the point size is 18. The chart reads four vertices: `(0, 0, 0)`, `(1, 0, 0)`, `(0.5, 0.8660254037844386, 0)`, and `(0.5, 0.28867513459481287, 0.8164965809277259)`. The padded z origin can still crowd 0 against -0.15.
+
+<img src="man/figures/vi-shared-python-spatial.png" width="480" alt="Four supplied tetrahedron vertices in a dark 3D box from the Python package">
+
+`design()` carries contrast, spacing, labels, and quiet interaction, and paints the same canvas as `designPatch`. Color harmony stays in `design()`. A native option still wins. This package page installs the HTMLWidgets host shim so the canonical binding can register. The shared page above loads the scripts directly.
+
+<details>
+<summary>Copy this example</summary>
+
+```python
+python inst/examples/cross-language/render_package_gallery.py
+```
+
+Open `inst/examples/cross-language/package/index.html` from the repository tree. The generator needs `visualization_intelligence` on `PYTHONPATH` or `VI_PYTHON_SRC`.
+
+</details>
+
 ## Analytical experiences
 
 These boards call installed package outputs and draw those returned values. Layered scene positions are a reading of the returned edges. The packages do not supply x and y.
@@ -1337,7 +1403,7 @@ From a local source tree, into a library you choose:
 install.packages("path/to/VisualizationIntelligence", repos = NULL, type = "source")
 ```
 
-R >= 4.1.0. The package imports htmlwidgets, data.table, htmltools, jsonlite, and tools. ECharts 6.1.0 is pinned inside the package. ECharts-GL 2.1.0 is vendored beside it for cartesian 3D.
+R >= 4.1.0. The package imports htmlwidgets, data.table, htmltools, jsonlite, and tools. ECharts 6.1.0 is pinned inside the package. ECharts-GL 2.1.0 is vendored beside it for cartesian 3D. The shared page in [Shared rendering](#shared-rendering) opens those same files without an R process.
 
 ## Cafe orders
 

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisualizationIntelligence Python package</title>
+<style>
+body{margin:0;background:#0f172a;color:#f1f5f9;font:13px/1.45 Georgia,serif}
+h1,h2,p{margin:0}h1{padding:20px 16px 0;font-size:22px}p.note{padding:8px 16px 0;max-width:70ch;color:#e2e8f0}
+.panel{padding:8px 16px 20px}h2{padding:12px 0;font-size:16px;font-weight:600}
+</style>
+<script>/* Language host adapter only. The canonical VI/ECharts renderer is unchanged. */
+(function(root){'use strict';
+ const bindings=new Map(),instances=new WeakMap();
+ root.HTMLWidgets={widget:b=>bindings.set(b.name,b),find:q=>{const e=document.querySelector(q);return e?instances.get(e):null;},getInstance:e=>instances.get(e),
+ evaluateStringMember:(o,path)=>{const p=path.split('.');let at=o;for(let i=0;i<p.length-1;i++)at=at[p[i]];at[p.at(-1)]=Function('return ('+at[p.at(-1)]+');')();}};
+ function revive(v,paths){(paths||[]).forEach(path=>{let at=v;for(let i=0;i<path.length-1;i++)at=at[path[i]];const key=path[path.length-1],node=at[key];if(typeof node==='function')return;if(!node||typeof node.javascript!=='string')throw Error('VI_CALLBACK: explicitly marked function required');Object.defineProperty(at,key,{value:Function('return ('+node.javascript+');')(),writable:true,enumerable:true,configurable:true});});return v;}
+ function mount(el,x){const b=bindings.get('visualizationintelligence');if(!b)throw Error('VI_PYTHON: canonical binding missing');const v=b.initialize(el,el.clientWidth,el.clientHeight);instances.set(el,v);b.renderValue(el,x,v);root.VisualizationIntelligence.attach(el,x.controls||{},x.metadata===undefined?null:x.metadata);if(x.frames)root.VisualizationIntelligence.registerFrames(el,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frames',spec:x.frames},x);if(x.frame_ops&&x.frame_ops.length)root.VisualizationIntelligence.restyleFrames(el,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frame_style',ops:x.frame_ops});}
+ function installFrames(id,x){if(x.frames)root.VisualizationIntelligence.registerFrames(id,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frames',spec:x.frames},x);if(x.frame_ops&&x.frame_ops.length)root.VisualizationIntelligence.restyleFrames(id,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frame_style',ops:x.frame_ops});}
+ function apply(command){const vi=root.VisualizationIntelligence,ids=[...document.querySelectorAll('.visualizationintelligence')].map(e=>e.id),id=ids[command.index||0];
+  if(!id)throw Error('VI_TARGET: chart index unavailable');
+  if(command.op==='chart'){const x=revive(command.chart,command.chart.evals);vi.updateMany([{id:id,option:x.option,controls:x.controls,metadata:x.metadata,preserve:true}]);installFrames(id,x);}
+  else if(command.op==='many'){vi.updateMany(command.charts.map(c=>{const x=revive(c.chart,c.chart.evals);return{id:ids[c.index],option:x.option,controls:x.controls,metadata:x.metadata,preserve:true};}));command.charts.forEach(c=>installFrames(ids[c.index],c.chart));}
+  else if(command.op==='patch')vi.update(id,revive(command.option),command.settings||{});
+  else if(command.op==='append')vi.append(id,command.params);
+  else if(command.op==='action')vi.action(id,command.action);
+  else if(command.op==='seek')vi.seek(id,command.frame);
+  else if(command.op==='play')vi.play(id,command.settings);
+  else if(command.op==='pause')vi.pause(id);
+  else if(command.op==='select')vi.select(id,command.keys,command.settings);
+  else if(command.op!=='state')throw Error('VI_COMMAND: unsupported operation');
+  return vi.state(id,!!command.include_option);
+ }
+ root.VIPython={mount:mount,revive:revive,apply:apply};
+ document.addEventListener('DOMContentLoaded',()=>{const tag=document.getElementById('vi-python-data');if(!tag)return;const payload=JSON.parse(tag.textContent);tag.remove();payload.charts.forEach(c=>mount(document.getElementById(c.id),revive(c.value,c.value.evals)));
+ document.querySelectorAll('[data-vi-tabs]').forEach(group=>{const tabs=[...group.querySelectorAll(':scope > [role=tablist] > [role=tab]')];function choose(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j;});requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>choose(i));b.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();choose(n);tabs[n].focus();});});});
+ if(payload.live){const base=payload.live;const post=(kind,value)=>fetch(base+'/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+ const ids=payload.charts.map(c=>c.id),forwarded=new WeakSet();function bindEvents(){ids.forEach((id,index)=>{const c=root.VisualizationIntelligence.getChart(id);if(forwarded.has(c))return;forwarded.add(c);[['click','click'],['viselectionchanged','viSelection']].forEach(([event,kind])=>c.on(event,p=>post('event',{index:index,event:kind,name:p.name,value:p.value,selection:p.selection})));});}bindEvents();ids.forEach((id,index)=>post('ready',{index:index,state:root.VisualizationIntelligence.state(id)}));
+ (async function poll(){while(true){try{const response=await fetch(base+'/events');if(response.status===410)return;const commands=await response.json();for(const command of commands){try{revive(command,command.evals);const state=apply(command);bindEvents();await post('ack',{sequence:command.sequence,ok:command.op==='state'||(state.status!=='failed'&&state.status!=='refused'),state:state});}catch(e){await post('ack',{sequence:command.sequence,ok:false,error:String(e.message||e)});}}}catch(e){await new Promise(r=>setTimeout(r,500));}}})();}
+ });
+})(window);
+</script>
+<script src="../../../htmlwidgets/lib/echarts-6.1.0/echarts.min.js"></script>
+<script src="../../../htmlwidgets/lib/echarts-gl-2.1.0/echarts-gl.min.js"></script>
+<script src="../../../htmlwidgets/lib/vi-live/vi-selection.js"></script>
+<script src="../../../htmlwidgets/lib/vi-live/vi-live.js"></script>
+<script src="../../../htmlwidgets/lib/vi-live/vi-player.js"></script>
+<script src="../../../htmlwidgets/visualizationintelligence.js"></script>
+</head>
+<body>
+<h1>Python package</h1>
+<p class="note">Polars supplies the stage frames and the tetrahedron. Pandas supplies the quiet-forecast readings. visualization_intelligence.Bars, Lines, and Points3D build the charts. This page loads the shared renderer and does not start R.</p>
+<section class="panel" id="vi-python-0-panel"><h2>Supplied stages</h2><div class="visualizationintelligence" id="vi-python-0" style="width:100%;height:520px;min-width:0" role="img" aria-label="Supplied stage totals from the Python package"></div></section>
+<section class="panel" id="vi-python-1-panel"><h2>Quiet forecast</h2><div class="visualizationintelligence" id="vi-python-1" style="width:100%;height:520px;min-width:0" role="img" aria-label="Supplied quiet forecast readings"></div></section>
+<section class="panel" id="vi-python-2-panel"><h2>Supplied tetrahedron</h2><div class="visualizationintelligence" id="vi-python-2" style="width:100%;height:520px;min-width:0" role="img" aria-label="Supplied tetrahedron vertices"></div></section>
+<pre id="vi-probe"></pre>
+<script type="application/json" id="vi-python-data">{"charts":[{"id":"vi-python-0","value":{"option":{"tooltip":{"trigger":"axis","backgroundColor":"#172337","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13}},"legend":{"show":false,"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13}},"grid":{"top":72,"right":28,"bottom":108,"left":84,"containLabel":false},"xAxis":{"type":"category","axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13,"interval":0,"rotate":40,"hideOverlap":false},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#4b6078","type":"solid"}}},"yAxis":{"type":"value","axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#4b6078","type":"solid"}},"name":"Value","nameLocation":"middle","nameGap":56},"color":["#2563eb","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"],"backgroundColor":"#0f172a","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"title":{"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"subtextStyle":{"color":"#e2e8f0","fontFamily":"Georgia, serif"},"text":"Supplied stages"},"dataset":[{"id":"vi:data:0","dimensions":["stage","value",".vi_selection_key"],"source":{"stage":["Calibration window","Held out sample","Quiet regime","Reported total","Decision point","Reserve case"],"value":[3.2,2.8,2.1,4.4,1.6,3.9],".vi_selection_key":["node:19:character:character19:VCalibration window","node:19:character:character16:VHeld out sample","node:19:character:character13:VQuiet regime","node:19:character:character15:VReported total","node:19:character:character15:VDecision point","node:19:character:character13:VReserve case"]}}],"series":[{"id":"vi:0:0:value","name":"value","type":"bar","datasetIndex":0,"encode":{"x":"stage","y":"value"},"yAxisIndex":0,"showSymbol":false,"viKeyDimension":".vi_selection_key","selectedMode":"multiple"}]},"controls":{"renderer":"canvas","theme":"vi-dark","update":"replace","connect":false},"metadata":{"contract":"visualizationintelligence.payload","version":"0.1.1","roles":{"x":"stage","y":["value"]},"schema":{"stage":"String","value":"Float64"},"frame":{"key":{"frame":"Baseline"},"key_types":{"frame":"String"},"index":1}},"frames":{"id":"vi-python-supplied","frames":[{"widget":{"option":{"tooltip":{"trigger":"axis","backgroundColor":"#172337","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13}},"legend":{"show":false,"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13}},"grid":{"top":72,"right":28,"bottom":108,"left":84,"containLabel":false},"xAxis":{"type":"category","axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13,"interval":0,"rotate":40,"hideOverlap":false},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#4b6078","type":"solid"}}},"yAxis":{"type":"value","axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#4b6078","type":"solid"}},"name":"Value","nameLocation":"middle","nameGap":56},"color":["#2563eb","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"],"backgroundColor":"#0f172a","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"title":{"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"subtextStyle":{"color":"#e2e8f0","fontFamily":"Georgia, serif"},"text":"Supplied stages"},"dataset":[{"id":"vi:data:0","dimensions":["stage","value",".vi_selection_key"],"source":{"stage":["Calibration window","Held out sample","Quiet regime","Reported total","Decision point","Reserve case"],"value":[3.2,2.8,2.1,4.4,1.6,3.9],".vi_selection_key":["node:19:character:character19:VCalibration window","node:19:character:character16:VHeld out sample","node:19:character:character13:VQuiet regime","node:19:character:character15:VReported total","node:19:character:character15:VDecision point","node:19:character:character13:VReserve case"]}}],"series":[{"id":"vi:0:0:value","name":"value","type":"bar","datasetIndex":0,"encode":{"x":"stage","y":"value"},"yAxisIndex":0,"showSymbol":false,"viKeyDimension":".vi_selection_key","selectedMode":"multiple"}]},"controls":{"renderer":"canvas","theme":"vi-dark","update":"replace","connect":false}},"metadata":{"contract":"visualizationintelligence.payload","version":"0.1.1","roles":{"x":"stage","y":["value"]},"schema":{"stage":"String","value":"Float64"},"frame":{"key":{"frame":"Baseline"},"key_types":{"frame":"String"},"index":1}}},{"widget":{"option":{"tooltip":{"trigger":"axis","backgroundColor":"#172337","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13}},"legend":{"show":false,"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13}},"grid":{"top":72,"right":28,"bottom":108,"left":84,"containLabel":false},"xAxis":{"type":"category","axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13,"interval":0,"rotate":40,"hideOverlap":false},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#4b6078","type":"solid"}}},"yAxis":{"type":"value","axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#4b6078","type":"solid"}},"name":"Value","nameLocation":"middle","nameGap":56},"color":["#2563eb","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"],"backgroundColor":"#0f172a","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"title":{"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"subtextStyle":{"color":"#e2e8f0","fontFamily":"Georgia, serif"},"text":"Supplied stages"},"dataset":[{"id":"vi:data:0","dimensions":["stage","value",".vi_selection_key"],"source":{"stage":["Calibration window","Held out sample","Quiet regime","Reported total","Decision point","Reserve case"],"value":[3.2,2.8,2.1,4.4,1.6,3.9],".vi_selection_key":["node:19:character:character19:VCalibration window","node:19:character:character16:VHeld out sample","node:19:character:character13:VQuiet regime","node:19:character:character15:VReported total","node:19:character:character15:VDecision point","node:19:character:character13:VReserve case"]}}],"series":[{"id":"vi:0:0:value","name":"value","type":"bar","datasetIndex":0,"encode":{"x":"stage","y":"value"},"yAxisIndex":0,"showSymbol":false,"viKeyDimension":".vi_selection_key","selectedMode":"multiple"}]},"controls":{"renderer":"canvas","theme":"vi-dark","update":"replace","connect":false}},"metadata":{"contract":"visualizationintelligence.payload","version":"0.1.1","roles":{"x":"stage","y":["value"]},"schema":{"stage":"String","value":"Float64"},"frame":{"key":{"frame":"Reserve case"},"key_types":{"frame":"String"},"index":2}}}],"keys":["('all', 'Baseline')","('all', 'Reserve case')"],"labels":["Baseline","Reserve case"],"index":1,"navigation":{"scenarios":["all"],"scenario_keys":["all","all"],"scenario_labels":["All supplied states"],"scenario_names":[],"time_name":"frame","time_labels":["Baseline","Reserve case"],"time_keys":["Baseline","Reserve case"],"positions":[[1,2]],"order":"time"},"interval":800,"loop":false,"autoplay":false,"group":null,"show_controls":true},"evals":[]}},{"id":"vi-python-1","value":{"option":{"tooltip":{"trigger":"axis","backgroundColor":"#ffffff","textStyle":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13}},"legend":{"show":false,"textStyle":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13}},"grid":{"top":72,"right":28,"bottom":56,"left":128,"containLabel":false},"xAxis":{"type":"value","axisLabel":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#e2e8f0","type":"solid"}},"name":"x"},"yAxis":{"type":"value","axisLabel":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13,"formatter":{"javascript":"function(value){return window.VisualizationIntelligence.formatSupplied(Number(value),{digits:15,kind:'number',notation:'decimal'});}"}},"nameTextStyle":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13},"axisLine":{"lineStyle":{"color":"#94a3b8"}},"splitLine":{"show":true,"lineStyle":{"color":"#e2e8f0","type":"solid"}},"name":"z","scale":true},"color":["#2563eb","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"],"backgroundColor":"#ffffff","textStyle":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13},"title":{"textStyle":{"color":"#14253d","fontFamily":"Georgia, serif","fontSize":13},"subtextStyle":{"color":"#52657a","fontFamily":"Georgia, serif"},"text":"Quiet forecast"},"dataset":[{"id":"vi:data:0","dimensions":["x","z"],"source":{"x":[0,250,500,750,1000],"z":[0.01207444,0.012074585,0.01207473,0.012074875,0.01207502]}}],"series":[{"id":"vi:0:0:z","name":"z","type":"line","datasetIndex":0,"encode":{"x":"x","y":"z"},"yAxisIndex":0,"showSymbol":false}]},"controls":{"renderer":"canvas","theme":"vi","update":"replace","connect":false},"metadata":{"contract":"visualizationintelligence.payload","version":"0.1.1","roles":{"x":"x","y":["z"]},"schema":{"x":"Int64","z":"Float64"}},"evals":[["option","yAxis","axisLabel","formatter"]]}},{"id":"vi-python-2","value":{"option":{"color":["#2563eb","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"],"backgroundColor":"#0f172a","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"title":{"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"subtextStyle":{"color":"#e2e8f0","fontFamily":"Georgia, serif"},"text":"Supplied tetrahedron"},"legend":{"textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"show":false},"tooltip":{"backgroundColor":"#172337","textStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"show":true},"grid3D":{"viewControl":{"projection":"perspective","distance":180,"alpha":32,"beta":58},"environment":"#0f172a"},"xAxis3D":{"axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"type":"value","name":"x","min":-0.2,"max":1.2},"yAxis3D":{"axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"type":"value","name":"y","min":-0.2,"max":1.2},"zAxis3D":{"axisLabel":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"nameTextStyle":{"color":"#f1f5f9","fontFamily":"Georgia, serif","fontSize":13},"type":"value","name":"z","min":-0.15,"max":1.05},"series":[{"id":"vi:geometry","type":"scatter3D","data":[[0.0,0.0,0.0],[1.0,0.0,0.0],[0.5,0.8660254037844386,0.0],[0.5,0.28867513459481287,0.8164965809277259]],"shading":"color","symbolSize":18}]},"controls":{"renderer":"canvas","theme":"vi-dark"},"metadata":{"contract":"visualizationintelligence.payload","version":"0.1.1","supplied":true,"schema":{"x":"Float64","y":"Float64","z":"Float64"}},"evals":[]}}],"live":null}</script>
+<script>
+
+(function () {
+  function luminance(el) {
+    var canvas = el.querySelector("canvas");
+    if (!canvas) return null;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    var band = Math.min(72, canvas.height);
+    var pixels = ctx.getImageData(0, 0, canvas.width, band).data;
+    var max = 0, rgb = [0, 0, 0];
+    for (var i = 0; i < pixels.length; i += 4) {
+      if (pixels[i + 3] < 200) continue;
+      var y = 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+      if (y > max) { max = y; rgb = [pixels[i], pixels[i + 1], pixels[i + 2]]; }
+    }
+    return { max: max, rgb: rgb, w: canvas.width, h: canvas.height };
+  }
+  function column(option, name) {
+    var dataset = option && option.dataset;
+    if (Array.isArray(dataset)) dataset = dataset[0];
+    var source = dataset && dataset.source;
+    if (!source) return [];
+    if (Array.isArray(source)) {
+      return source.map(function (row) { return row[name]; });
+    }
+    return source[name] || [];
+  }
+  setTimeout(function () {
+    var report = { htmlwidgets: typeof window.HTMLWidgets !== "undefined", protocol: location.protocol };
+    try {
+      var VI = window.VisualizationIntelligence;
+      var stage = document.getElementById("vi-python-0");
+      var stageChart = VI.instance(stage).getChart();
+      var stageOption = stageChart.getOption();
+      report.stageValues = column(stageOption, "value");
+      report.stageNames = column(stageOption, "stage");
+      report.stageTheme = stage.getAttribute("data-vi-theme");
+      report.background = stageOption.backgroundColor;
+      var face = stageOption.textStyle;
+      if (Array.isArray(face)) face = face[0];
+      report.font = face && face.fontFamily;
+      var keys = column(stageOption, ".vi_selection_key");
+      var held = report.stageNames.indexOf("Held out sample");
+      report.heldValue = report.stageValues[held];
+      window.VISelection.select(stageChart, [keys[held]], true, true);
+      report.selection = window.VISelection.read(stageChart).keys;
+      var before = stageChart.getWidth();
+      stage.style.width = "280px";
+      VI.instance(stage).resize();
+      report.widthBefore = before;
+      report.widthAfter = VI.instance(stage).getChart().getWidth();
+      stage.style.width = "100%";
+      VI.instance(stage).resize();
+      report.luminance = luminance(stage);
+      report.player = window.VIPlayer.state(stage);
+      VI.seek(stage, 2);
+      var reserved = VI.instance(stage).getChart().getOption();
+      report.reserveValues = column(reserved, "value");
+      report.reserveLabel = window.VIPlayer.state(stage).label;
+      var reading = VI.instance(document.getElementById("vi-python-1")).getChart().getOption();
+      report.readingZ = column(reading, "z");
+      report.zText = [
+        VI.formatSupplied(0.01207444, { digits: 15, kind: "number", notation: "decimal" }),
+        VI.formatSupplied(0.01207502, { digits: 15, kind: "number", notation: "decimal" })
+      ];
+      var spatial = VI.instance(document.getElementById("vi-python-2"));
+      var spatialOption = spatial.getChart().getOption();
+      var grid = spatialOption.grid3D;
+      if (Array.isArray(grid)) grid = grid[0];
+      report.distance = grid && grid.viewControl && grid.viewControl.distance;
+      report.vertices = spatialOption.series[0].data;
+      report.symbolSize = spatialOption.series[0].symbolSize;
+      report.ok = report.stageValues.length === 6 && report.reserveValues.length === 6;
+    } catch (error) {
+      report.ok = false;
+      report.error = String(error && error.stack || error);
+    }
+    var text = JSON.stringify(report);
+    var slot = document.getElementById("vi-probe");
+    if (slot) slot.textContent = text;
+    window.__viProbe = text;
+  }, 900);
+})();
+
+</script>
+</body>
+</html>
