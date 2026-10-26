@@ -133,7 +133,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(option$grid3D))patch$grid3D<-list(axisLabel=list(color=fg,fontSize=size),nameTextStyle=list(color=fg,fontSize=size))
  if(!is.null(option$grid)){
   top<-.vi_caption_room(if(is.list(option$title))option$title$subtext else NULL,size,gap+20)
-  patch$grid<-list(left=gap,right=gap,top=top,bottom=gap,containLabel=TRUE)
+  patch$grid<-list(left=gap,right=gap,top=top,bottom=gap,containLabel=FALSE,outerBoundsMode="same",outerBoundsContain="all")
  }
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
  axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
@@ -229,7 +229,10 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$specification$controls<-controls
   chart$specification$design_base_native<-NULL
   chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_presentation_merge(patch,explicit))
-  chart$specification$design_base_native<-if(is.null(prior))list() else prior
+  chart$specification$design_base_native<-.vi_object_merge(if(is.null(prior))list() else prior,native)
+  # Keep the small authored design recipe; changing supplied groups/categories
+  # must recompute display patches, never reuse old series names or axis data.
+  chart$specification$design_recipe<-list(design=reference,registry=registry)
  } else {
   patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
@@ -242,6 +245,18 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
   if(!is.null(chart$scene))chart$scene$design<-design
  }
+ chart
+}
+
+# Refresh data-dependent presentation at existing source/composition boundaries.
+.vi_design_refresh <- function(chart) {
+ if(!inherits(chart,"vi_visualization"))return(chart)
+ recipe<-chart$specification[["design_recipe"]];if(is.null(recipe))return(chart)
+ controls<-chart$specification$controls
+ chart$specification$configuration$native<-chart$specification[["design_base_native"]]
+ chart$specification$design_base_native<-NULL;chart$specification$design_recipe<-NULL
+ chart<-vi_design_apply(chart,recipe$design,recipe$registry)
+ chart$specification$controls<-controls
  chart
 }
 

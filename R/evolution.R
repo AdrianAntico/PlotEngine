@@ -37,7 +37,8 @@
  }
  if(inherits(chart,"vi_process_scene")){out<-.vi_process_scene_build(frames,index,chart$scene);out$controls$on<-chart$controls$on;return(out)}
  if(!inherits(chart,"vi_visualization"))stop("VI_EVOLUTION: supply a retained chart or process scene",call.=FALSE)
- out<-chart;out$prepared<-vi_frame_data(frames,index);out
+ out<-chart;out$prepared<-vi_frame_data(frames,index)
+ .vi_design_refresh(out)
 }
 .vi_proxy_frame_chart <- function(proxy,frames,index) {
  template<-if(is.function(proxy$frame_template))proxy$frame_template else proxy$chart

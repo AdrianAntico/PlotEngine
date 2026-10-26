@@ -44,6 +44,12 @@ frame wire and uses small lazy presentation overlays. Repeated edits replace
 previous overrides at the same paths. Datasets and metadata remain unchanged.
 Structural edits, event binding changes and data-dependent scene styling continue
 through the complete existing binding path. Old saved players remain supported.
+Registered designs retain a small authored recipe. When supplied groups or
+category domains change, frame compilation, direct data updates and live series
+recomposition refresh presentation through the same design interface; old series
+names are not mistaken for new analytical mappings. Explicit native intent remains
+separate and the mapping safeguard remains active.
+
 RDS preserves the authored R visualization, not an active Shiny session or browser
 interaction checkpoint. Use shared-spec JSON with external data references for
 portable construction descriptions.
@@ -67,7 +73,9 @@ normal browser keys. When no explicit accessible description is supplied, the re
 authored title and series names/families instead of speaking private selection
 keys or transport dimensions. Caller-authored descriptions and explicit native
 ARIA disabling retain precedence. Visible focus rings, wrapping labels and bounded-width fields
-support narrow displays. This is scoped control accessibility, not a complete
+support narrow displays. High-level Cartesian defaults use ECharts 6 containment
+for both axis names and tick labels; explicit native grid choices remain effective
+at responsive breakpoints. This is scoped control accessibility, not a complete
 screen-reader, contrast or point-by-point chart navigation audit.
 
 ## Process tables and portability

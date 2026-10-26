@@ -165,23 +165,32 @@
   axis$axisLabel <- label
   axis
 }
-.vi_responsive_media <- function() {
-  list(
+.vi_responsive_media <- function(native_grid=list(),has_native=FALSE) {
+  out<-list(
     list(
       query = list(maxWidth = 700),
       option = list(
-        grid = list(left = 8, right = 12, containLabel = TRUE),
+        grid = list(left = 8, right = 12, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all"),
         legend = list(itemGap = 8, textStyle = list(fontSize = 12))
       )
     ),
     list(
       query = list(maxWidth = 420),
       option = list(
-        grid = list(left = 4, right = 8, containLabel = TRUE),
+        grid = list(left = 4, right = 8, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all"),
         legend = list(type = "scroll", itemGap = 6, textStyle = list(fontSize = 11))
       )
     )
   )
+  if(has_native)for(i in seq_along(out)) {
+    if(is.null(native_grid)||inherits(native_grid,c("vi_clear","vi_null","vi_replace")))out[[i]]$option$grid<-NULL else {
+      if(!length(native_grid))next
+      grids<-.vi_config_components(native_grid)
+      merged<-lapply(grids,function(g).vi_object_merge(out[[i]]$option$grid,g))
+      out[[i]]$option$grid<-if(!is.null(names(native_grid)))merged[[1L]] else merged
+    }
+  }
+  out
 }
 .vi_spatial_media <- function() {
   list(

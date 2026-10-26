@@ -79,3 +79,47 @@ test_that("widget hooks keep compact design edits when later events require full
  }
  expect_length(out$jsHooks$render,2)
 })
+
+test_that("responsive defaults contain axis names and retain explicit native layouts", {
+ d<-data.frame(x=c("a","b"),y=c(1,2))
+ c<-vi_plot_option(Bars(d,"x","y",y_formatter="{value} very long units"))
+ expect_false(c$grid$containLabel);expect_identical(c$grid$outerBoundsContain,"all")
+ expect_true(all(vapply(c$media,function(m)identical(m$option$grid$outerBoundsContain,"all")&&!m$option$grid$containLabel,logical(1))))
+ explicit<-list(grid=list(left=91,containLabel=TRUE,outerBoundsMode="none"))
+ c<-vi_plot_option(Bars(d,"x","y",native=explicit))
+ expect_true(c$grid$containLabel);expect_identical(c$grid$outerBoundsMode,"none")
+ expect_true(all(vapply(c$media,function(m)identical(m$option$grid$left,91)&&isTRUE(m$option$grid$containLabel)&&identical(m$option$grid$outerBoundsMode,"none"),logical(1))))
+ designed<-vi_plot_option(vi_design_apply(Bars(d,"x","y"),vi_design(mode="dark")))
+ expect_identical(designed$grid$outerBoundsContain,"all");expect_false(designed$grid$containLabel)
+ expect_equal(designed$media[[2]]$option$grid$left,4)
+})
+
+test_that("registered designs follow changing supplied groups and empty frames", {
+ d<-data.frame(t=c(1L,1L,2L,2L,2L),id=letters[1:5],x=c(0,1,0,1,2),y=c(1,2,3,4,5),series=c("A","B","C","D","E"))
+ f<-vi_prepare_frames(d,"t","id",frame_registry=data.frame(t=1:3))
+ r<-vi_design_register(vi_design_registry(),"review",list(mode="dark"))
+ chart<-vi_design_apply(vi_line(vi_frame_data(f,1),"x","y",group="series"),"review",r)
+ before<-serialize(f,NULL);w<-vi_evolution(chart,f)
+ spec<-VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[2]]$data$wire)$spec
+ second<-spec$frames[[2]]$widget$option;empty<-spec$frames[[3]]$widget$option
+ expect_identical(vapply(second$series,`[[`,"","name"),c("C","D","E"))
+ expect_identical(vapply(second$series,function(s)s$data[[1]][[2]],numeric(1)),c(3,4,5))
+ expect_length(empty$series,1);expect_length(empty$series[[1]]$data,0)
+ expect_identical(second$backgroundColor,"#0f172a");expect_identical(serialize(f,NULL),before)
+ spec<-vi_spec("vi_line","counts",mapping=list(x="x",y="y",group="series"),frames=list(data_ref="counts",time="t",keys="id"),design="review")
+ expect_s3_class(vi_spec_render(spec,list(counts=d),designs=r),"htmlwidget")
+})
+
+test_that("live replacement data refreshes generated group styles through the same lifecycle", {
+ d<-data.frame(x=c(0,1),y=c(1,2),series=c("A","B"))
+ chart<-vi_design_apply(vi_line(d,"x","y",group="series"),vi_design(mode="dark"))
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)session$wire<-message
+ proxy<-vi_proxy("plot",session,chart)
+ supplied<-data.frame(x=c(0,1,2),y=c(3,4,5),series=c("C","D","E"))
+ vi_update(proxy,data=supplied)
+ msg<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ expect_identical(vapply(msg$widget$option$series,`[[`,"","name"),c("C","D","E"))
+ expect_identical(msg$widget$option$backgroundColor,"#0f172a")
+ expect_identical(msg$widget$controls$theme,"vi-dark")
+ expect_identical(proxy$chart$prepared$data$y,supplied$y)
+})

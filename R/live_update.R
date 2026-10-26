@@ -193,6 +193,7 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
   } else if(!is.null(data)) {
     if(!inherits(chart,"vi_visualization"))stop("VI_UPDATE: direct data requires a retained chart template",call.=FALSE)
     chart$prepared<-.vi_chart_snapshot(data,if(is.null(metadata))list() else metadata)
+    chart<-.vi_design_refresh(chart)
   } else if("metadata"%in%provided&&inherits(chart,"vi_process_scene")) {
     .vi_hl_named(metadata,"metadata");chart$metadata<-data.table::copy(metadata)
   } else if("metadata"%in%provided) {
@@ -273,7 +274,7 @@ vi_append <- function(proxy,data,series=0L,metadata=NULL) {
   out$specification$retained_axis_count<-max(c(s$retained_axis_count-1L,s$y_axis,out$specification$y_axis))+1L
   notes<-lapply(s$notes,function(p){if(is.null(p$series)&&length(s$y)==1L)p$series<-s$y;p})
   out$specification$notes<-Filter(function(p)p$series%in%out$specification$y,notes)
-  out
+  .vi_design_refresh(out)
 }
 #' Add a supplied variable as a live series
 #' @param proxy A vi_proxy with a retained Cartesian chart template.

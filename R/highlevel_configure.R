@@ -258,8 +258,11 @@
     fuller<-as.integer(min(8,max(max(digs)+2,6)))
     ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:",fuller,"}):v;}")))
   }
-  if(is.null(base$media)&&is.null(config$native$media)&&(length(base$grid)||length(base$grid3D)))
-    ordinary$media<-.vi_responsive_media()
+  if(is.null(base$media)&&is.null(config$native$media)&&(length(base$grid)||length(base$grid3D))) {
+    authored<-chart$specification[["design_base_native"]]
+    if(is.null(authored))authored<-config$native
+    ordinary$media<-.vi_responsive_media(authored$grid,"grid"%in%names(authored))
+  }
   if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
     vm<-.vi_config_components(preview$visualMap)[[1L]]
     ordinary$visualMap<-list()
@@ -271,6 +274,13 @@
       ordinary$visualMap$inRange<-list(color=config$palette)
     }
     if(!length(ordinary$visualMap))ordinary$visualMap<-NULL
+  }
+  if(length(base$grid)) {
+    modern<-list(containLabel=FALSE,outerBoundsMode="same",outerBoundsContain="all")
+    old<-.vi_config_components(ordinary$grid)
+    grids<-.vi_config_components(base$grid)
+    patches<-lapply(seq_along(grids),function(i).vi_object_merge(if(length(old)>=i)old[[i]] else list(),modern))
+    ordinary$grid<-if(length(patches)==1L&&!is.null(names(base$grid)))patches[[1L]] else patches
   }
   ordinary$series<-shared
   family<-vi_config_family(option=ordinary)
