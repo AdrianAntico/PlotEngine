@@ -367,7 +367,7 @@ HTMLWidgets.widget({
             lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc", width: 1 }
           },
           axisTick: { show: false },
-          axisLabel: { color: ink, fontSize: 12, fontFamily: viFont, margin: 10 },
+          axisLabel: { color: ink, fontSize: 12, fontFamily: viFont, margin: 12, hideOverlap: true },
           nameTextStyle: { color: muted, fontSize: 12, fontFamily: viFont, fontWeight: "600" },
           nameGap: 26,
           splitLine: { show: split, lineStyle: { color: rule, type: "dashed", width: 1 } },

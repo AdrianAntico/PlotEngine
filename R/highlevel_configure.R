@@ -44,6 +44,19 @@
   if(!is.null(labels$size))out$fontSize<-labels$size
   out
 }
+# A painted reading. The series value and an explicit formatter stay untouched.
+.vi_reading_formatter <- function() {
+  htmlwidgets::JS("function(p){var v=p.value;if(Array.isArray(v))v=v[v.length-1];else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e4))return v.toExponential(3);var t=v.toPrecision(4);if(t.indexOf('e')<0&&t.indexOf('.')>=0){t=t.replace(/0+$/,'').replace(/\\.$/,'');}return t;}")
+}
+# Room for a wrapped provenance caption. A short caption stays near the floor.
+.vi_caption_room <- function(subtext, size, floor) {
+  if (!is.character(subtext) || length(subtext) != 1L || is.na(subtext) || !nzchar(subtext)) return(floor)
+  if (!is.numeric(size) || length(size) != 1L || !is.finite(size)) size <- 13
+  breaks <- length(strsplit(subtext, "\n", fixed = TRUE)[[1L]])
+  per <- max(24L, as.integer(floor(460 / max(size, 11))))
+  wraps <- max(breaks, as.integer(ceiling(nchar(subtext) / per)))
+  max(floor, 24 + size + 8 + wraps * max(14, size - 1))
+}
 .vi_config_series <- function(style) {
   out<-list()
   if(!is.null(style$color)){out$itemStyle$color<-style$color;out$lineStyle$color<-style$color}
@@ -117,6 +130,12 @@
     # family default stays below explicit native values, NULL and clear intent.
     if(key=="xAxis"&&patch$type%in%c("value","time")&&any(vapply(series,function(s)identical(s$type,"bar"),logical(1))))
       patch$boundaryGap<-list(.2,.2)
+    # Headroom for outside bar readings. An explicit min, max, or native gap still wins.
+    if(key=="yAxis"&&i==1L&&patch$type%in%c("value","time")&&
+       any(vapply(series,function(s)identical(s$type,"bar"),logical(1)))&&
+       (is.null(config$labels$show)||isTRUE(config$labels$show))&&
+       is.null(settings$min)&&is.null(settings$max))
+      patch$boundaryGap<-list(0,.18)
     if(key=="yAxis"&&is.null(settings$name_gap)&&is.character(config$theme))patch$nameGap<-64
     patch
   })
@@ -154,12 +173,35 @@
   } else if(identical(config$zoom,FALSE))ordinary$dataZoom<-vi_clear()
   shared<-list();native_shared<-list();overrides<-list()
   bg<-preview$backgroundColor;fg<-preview$textStyle$color;size<-preview$textStyle$fontSize
+  sub <- before$title$subtext
+  if (is.character(sub) && length(sub) == 1L && !is.na(sub) && nzchar(sub) && length(base$grid)) {
+    room <- .vi_caption_room(sub, size, 64)
+    g <- .vi_config_components(base$grid)[[1L]]
+    current <- if (is.list(ordinary$grid) && is.numeric(ordinary$grid$top) && length(ordinary$grid$top) == 1L) ordinary$grid$top else if (is.numeric(g$top) && length(g$top) == 1L) g$top else 64
+    if (is.numeric(room) && room > current && (is.null(ordinary$grid) || (is.list(ordinary$grid) && !is.null(names(ordinary$grid))))) {
+      if (is.null(ordinary$grid)) ordinary$grid <- list()
+      ordinary$grid$top <- room
+    }
+  }
   for(i in seq_along(series)) {
     item<-series[[i]];prior<-preview_series[[i]];patch<-list(type=item$type)
     if(!is.null(item$name))patch$name<-item$name
     patch$label<-.vi_config_labels(config$labels)
     if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-TRUE
     if(item$type=="bar"&&is.null(config$labels$position)&&is.null(item$label$position))patch$label$position<-"outside"
+    # Outside marks need a short reading and a lane. Supplied values stay exact.
+    explicit_read<-!is.null(item$label$formatter)||!is.null(config$native_series$label$formatter)||!is.null(item$encode$label)
+    if(isTRUE(patch$label$show)&&!explicit_read&&item$type%in%c("bar","line","scatter")){
+      patch$label$formatter<-.vi_reading_formatter()
+      if(is.null(patch$label$minMargin))patch$label$minMargin<-4
+      patch$labelLayout<-list(hideOverlap=TRUE,moveOverlap="shiftY")
+    }
+    if(identical(item$type,"bar")&&isTRUE(patch$label$show)&&is.null(config$labels$position)&&is.null(item$label$distance))patch$label$distance<-6
+    if(isTRUE(patch$label$show)&&item$type%in%c("bar","line","scatter")&&
+       is.null(item$label$textBorderWidth)&&is.null(config$native_series$label$textBorderWidth)){
+      patch$label$textBorderWidth<-3
+      patch$label$textBorderColor<-if(is.character(bg)&&length(bg)==1L&&!is.na(bg)&&nzchar(bg))bg else "#ffffff"
+    }
     if(item$type%in%c("treemap","sunburst","heatmap")) {
       if(is.null(prior$label$textBorderColor))patch$label$textBorderColor<-bg
       if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-3

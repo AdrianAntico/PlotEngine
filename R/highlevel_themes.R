@@ -73,7 +73,7 @@ vi_theme <- function(preset=c("report","midnight","paper","presentation"),palett
   ax <- list(
     axisLine=list(lineStyle=list(color=if(dark)"rgba(148,163,184,0.45)" else if(paper)"#d9cbb8" else "#c5d0dc",width=1)),
     axisTick=list(show=FALSE),
-    axisLabel=list(color=fg,fontSize=size,fontFamily=font,margin=10),
+    axisLabel=list(color=fg,fontSize=size,fontFamily=font,margin=12,hideOverlap=TRUE),
     nameTextStyle=list(color=muted,fontSize=size,fontFamily=font,fontWeight="600"),
     splitLine=list(show=grid,lineStyle=list(color=rule,type="dashed",width=1)),
     nameLocation="middle", nameGap=26)
@@ -159,7 +159,8 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12), if (is.null(a$label)) list() else a$label)
   }
   if (identical(type, "graph")) {
-    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, position = "right"), if (is.null(a$label)) list() else a$label)
+    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, position = "right", textBorderColor = background, textBorderWidth = 3), if (is.null(a$label)) list() else a$label)
+    if (is.null(a$labelLayout)) a$labelLayout <- list(hideOverlap = TRUE)
   }
   if (identical(type, "heatmap")) {
     a$itemStyle <- .vi_object_merge(list(borderRadius = 3, borderWidth = 2, borderColor = background), if (is.null(a$itemStyle)) list() else a$itemStyle)
@@ -233,7 +234,7 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
       a$levels<-list(list(itemStyle=list(borderWidth=0,gapWidth=3)),list(itemStyle=list(borderWidth=3,gapWidth=3,borderColor=p$theme$options$backgroundColor)),list(color=level_colors,itemStyle=list(borderWidth=3,gapWidth=3,borderColor=p$theme$options$backgroundColor)),list(colorSaturation=vi_array(c(.35,.65)),itemStyle=list(borderWidth=1,gapWidth=1,borderColor=p$theme$options$backgroundColor)))
     }
     a<-.vi_object_merge(.vi_object_merge(a,p$theme$series),p$series)
-    if(a$type%in%c("treemap","sunburst")) {
+    if(a$type%in%c("treemap","sunburst","heatmap")) {
       a$label<-.vi_object_merge(list(textBorderColor=p$theme$options$backgroundColor,textBorderWidth=3),a$label)
     }
     if(identical(a$type,"gauge")) {

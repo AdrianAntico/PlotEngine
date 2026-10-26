@@ -111,7 +111,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(is.null(design$font_family))design$font_family<-if(design$style=="scientific")"Georgia, serif" else "system-ui, sans-serif"
  fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
  patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
-  textStyle=list(color=fg),title=list(textStyle=list(color=fg),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a")),
+  textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a",overflow="break",lineHeight=16)),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
  if(!is.null(design$font_family)) {
   patch$textStyle$fontFamily<-design$font_family
@@ -131,11 +131,16 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  patch$tooltip$show<-design$interaction=="interactive"
  gap<-switch(design$spacing,compact=24,roomy=64,normal=44)
  if(!is.null(option$grid3D))patch$grid3D<-list(axisLabel=list(color=fg,fontSize=size),nameTextStyle=list(color=fg,fontSize=size))
- if(!is.null(option$grid))patch$grid<-list(left=gap,right=gap,top=gap+20,bottom=gap,containLabel=TRUE)
+ if(!is.null(option$grid)){
+  top<-.vi_caption_room(if(is.list(option$title))option$title$subtext else NULL,size,gap+20)
+  patch$grid<-list(left=gap,right=gap,top=top,bottom=gap,containLabel=TRUE)
+ }
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
  axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
  axis$axisLine<-list(lineStyle=list(color=if(design$contrast=="high"){if(dark)"#cbd5e1" else "#334155"} else if(dark)"#64748b" else "#94a3b8"))
- axis$splitLine$lineStyle<-list(color=if(dark)"#334155" else "#e2e8f0")
+ axis$splitLine$lineStyle<-list(color=if(dark)"#334155" else "#e2e8f0",type=if(design$style=="scientific")"solid" else "dashed")
+ if(design$style=="presentation")patch$legend$itemGap<-22
+ if(design$style=="minimal")patch$legend$itemGap<-8
  if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
@@ -171,6 +176,14 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    }
    z$label<-list(color=if(is.null(config$labels$color))fg else config$labels$color,fontFamily=design$font_family,fontSize=if(is.null(config$labels$size))size else config$labels$size)
    if(design$labels!="auto"&&is.null(config$labels$show))z$label$show<-design$labels=="all"
+   if(identical(item$type,"heatmap")){z$label$textBorderWidth<-3;z$label$textBorderColor<-if(dark)"#0f172a" else "#ffffff"}
+   if(identical(item$type,"bar")&&!identical(design$labels,"none")){
+    z$label$textBorderWidth<-3
+    z$label$textBorderColor<-if(dark)"#0f172a" else "#ffffff"
+    z$labelLayout<-list(hideOverlap=TRUE,moveOverlap="shiftY")
+   }
+   if(identical(item$type,"bar")&&design$style%in%c("scientific","minimal"))z$itemStyle$borderRadius<-c(0,0,0,0)
+   if(identical(item$type,"bar")&&identical(design$style,"presentation")&&is.null(item$barMaxWidth))z$barMaxWidth<-72
    z
   })
  }
