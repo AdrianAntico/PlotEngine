@@ -47,9 +47,11 @@
     return s;
   }
   function read(t, includeOption) {
-    var s=state(t), out={revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
+    var s=state(t),selection=null,selectionError=null;
+    if(root.VISelection)try{selection=root.VISelection.read(t.chart);}catch(e){selectionError=String(e.message||e);}
+    var out={revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
       chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
-      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:root.VISelection?root.VISelection.read(t.chart):null,batch:s.batch || null,
+      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:selection,selection_error:selectionError,batch:s.batch || null,
       recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null,playback:root.VIPlayer?root.VIPlayer.state(t.el):null};
     if (includeOption) {
       out.option=copy(t.chart.getOption());
@@ -244,7 +246,9 @@
       // Acknowledgement is explicitly model application, not a claim of animation completion.
       var result=emit(t,false);if(complete)complete(s.revision);return result;
     } catch(e) {
-      if(['frames','playback','frame_style'].includes(x.op)){t=target(t.el);s=state(t);if(s.needsRecovery)mutating=true;}
+      // Replacement can fail after disposing the old engine. Report the current
+      // instance, preserving the original exception even if its model is incomplete.
+      try{t=target(t.el);s=state(t);if(s.needsRecovery)mutating=true;}catch(ignore){}
       s.status=mutating ? 'failed' : 'refused';s.stage='not_applied';s.error=String(e.message || e);
       if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
       if(mutating){s.metadata=null;s.metadata_status='uncertain';s.needsRecovery=true;}
