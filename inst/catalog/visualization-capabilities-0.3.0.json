@@ -375,6 +375,10 @@
               "y": [
                 "YVar"
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           }
         ],
@@ -685,6 +689,10 @@
               "y": [
                 "YVar"
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           }
         ],
@@ -1075,6 +1083,10 @@
               "y": [
                 "YVar"
               ]
+            },
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column"
             }
           }
         ],
@@ -1877,7 +1889,12 @@
                 "kind": "table",
                 "structure": "Supplied x/y cells and values; no grid estimation or aggregation."
               }
-            ]
+            ],
+            "mapping_contract": {
+              "XVar": "supplied column; see constructor representation",
+              "YVar": "supplied column; see constructor representation",
+              "ZVar": "supplied column; see constructor representation"
+            }
           }
         ],
         "construction_status": "SHARED_SPEC_TEMPLATE",
@@ -2083,7 +2100,8 @@
                 "kind": "prepared_network",
                 "structure": "vi_prepare_network output: supplied nodes and links"
               }
-            ]
+            ],
+            "mapping_contract": {}
           }
         ],
         "dimensions_geometry": {
@@ -2482,7 +2500,8 @@
                 "kind": "prepared_hierarchy",
                 "structure": "vi_prepare_hierarchy output with explicitly supplied additive values"
               }
-            ]
+            ],
+            "mapping_contract": {}
           }
         ],
         "dimensions_geometry": {
@@ -2850,7 +2869,10 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "variables": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -3085,7 +3107,8 @@
                 "kind": "prepared_network",
                 "structure": "vi_prepare_network output: supplied nodes and links"
               }
-            ]
+            ],
+            "mapping_contract": {}
           }
         ],
         "dimensions_geometry": {
@@ -4128,7 +4151,8 @@
                 "kind": "prepared_process",
                 "structure": "vi_prepare_process or selected relationship frame with supplied process metadata"
               }
-            ]
+            ],
+            "mapping_contract": {}
           }
         ],
         "dimensions_geometry": {
@@ -5050,7 +5074,12 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column",
+              "z": "plain numeric supplied column"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -5460,7 +5489,13 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "z": "supplied column; see constructor representation",
+              "path": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -8108,7 +8143,11 @@
                 "kind": "table",
                 "structure": "table plus supplied uncertainty references"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -9207,7 +9246,12 @@
                 "kind": "table",
                 "structure": "Supplied states with explicit time, entity and scenario columns"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "a": "supplied column; see constructor representation",
+              "b": "supplied column; see constructor representation",
+              "c": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -14318,7 +14362,8 @@
                 "kind": "prepared_distribution",
                 "structure": "vi_prepare_distribution output with density x/y"
               }
-            ]
+            ],
+            "mapping_contract": {}
           }
         ],
         "dimensions_geometry": {
@@ -14529,7 +14574,8 @@
                 "kind": "prepared_distribution",
                 "structure": "vi_prepare_distribution output with supplied theoretical/observed quantiles"
               }
-            ]
+            ],
+            "mapping_contract": {}
           }
         ],
         "dimensions_geometry": {
@@ -14721,7 +14767,12 @@
                 "kind": "table",
                 "structure": "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting."
               }
-            ]
+            ],
+            "mapping_contract": {
+              "Lower": "supplied column; see constructor representation",
+              "Upper": "supplied column; see constructor representation",
+              "Count": "supplied column; see constructor representation"
+            }
           }
         ],
         "construction_status": "SHARED_SPEC_TEMPLATE",
@@ -15435,7 +15486,11 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -16234,7 +16289,11 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -18503,7 +18562,12 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "a": "supplied column; see constructor representation",
+              "b": "supplied column; see constructor representation",
+              "c": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -18724,7 +18788,13 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "label": "supplied column; see constructor representation",
+              "estimate": "plain numeric supplied column",
+              "lower": "plain numeric supplied column",
+              "upper": "plain numeric supplied column"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -18936,7 +19006,11 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "time": "supplied column; see constructor representation",
+              "value": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -19172,7 +19246,13 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column",
+              "xend": "plain numeric supplied column",
+              "yend": "plain numeric supplied column"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -19441,7 +19521,13 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column",
+              "path": "supplied column; see constructor representation",
+              "level": "supplied column; see constructor representation"
+            }
           },
           {
             "name": "vi_rectangle_regions",
@@ -19487,7 +19573,14 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x_lower": "supplied column; see constructor representation",
+              "x_upper": "supplied column; see constructor representation",
+              "y_lower": "supplied column; see constructor representation",
+              "y_upper": "supplied column; see constructor representation",
+              "region": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -19722,7 +19815,12 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "value": "supplied column; see constructor representation"
+            }
           }
         ],
         "dimensions_geometry": {
@@ -20106,6 +20204,16 @@
                   "data": "interval"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "value": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation",
+              "label": "supplied column; see constructor representation",
+              "estimate": "supplied column; see constructor representation",
+              "lower": "supplied column; see constructor representation",
+              "upper": "supplied column; see constructor representation"
             }
           },
           {
@@ -20160,6 +20268,10 @@
                 "animation": false
               },
               "data": "comparison"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           },
           {
@@ -20207,6 +20319,11 @@
                 ]
               },
               "data": "pairs"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "value": "plain numeric supplied column"
             }
           },
           {
@@ -20254,6 +20371,12 @@
                 "x_label": "P(best)"
               },
               "data": "interval"
+            },
+            "mapping_contract": {
+              "label": "supplied column; see constructor representation",
+              "estimate": "plain numeric supplied column",
+              "lower": "plain numeric supplied column",
+              "upper": "plain numeric supplied column"
             }
           }
         ],
@@ -20641,6 +20764,11 @@
                   "data": "abilities"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -20686,6 +20814,10 @@
                 "animation": false
               },
               "data": "reliability"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           },
           {
@@ -20735,6 +20867,11 @@
                 "animation": false
               },
               "data": "abilities"
+            },
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -21032,6 +21169,11 @@
                   "data": "beta"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -21077,6 +21219,10 @@
                 "animation": false
               },
               "data": "beta"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           },
           {
@@ -21125,6 +21271,11 @@
                 "animation": false
               },
               "data": "indicators"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -21410,6 +21561,11 @@
                   "data": "estimates"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -21462,6 +21618,11 @@
                 "animation": false
               },
               "data": "estimates"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -21852,6 +22013,12 @@
                   "data": "probability_measures"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "value": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -21897,6 +22064,10 @@
                 "animation": false
               },
               "data": "prices"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           },
           {
@@ -21942,6 +22113,10 @@
                 "animation": false
               },
               "data": "paths"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           }
         ],
@@ -22008,7 +22183,14 @@
             "owner_rule": "VI copies returned fields. FinancialIntelligence retains the calculation and its scientific meaning."
           }
         ],
-        "related": []
+        "related": [],
+        "preparation": {
+          "function": "vi_experience_tables",
+          "experience": "experience.financial",
+          "optional_return_fields": {
+            "mc.summary.se": "Optional returned standard error. Absent stays NA with se_status=not_supplied; never estimated from payoffs."
+          }
+        }
       }
     },
     {
@@ -22241,6 +22423,11 @@
                   "data": "curves"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -22289,6 +22476,11 @@
                 "animation": false
               },
               "data": "curves"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -22337,6 +22529,11 @@
                 "animation": false
               },
               "data": "hazard"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -22679,6 +22876,11 @@
                   "data": "steps"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -22727,6 +22929,11 @@
                 "animation": false
               },
               "data": "series"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -22776,6 +22983,11 @@
                 "animation": false
               },
               "data": "spectrum"
+            },
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -23076,6 +23288,11 @@
                   "data": "selections"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -23120,6 +23337,10 @@
                 "animation": false
               },
               "data": "states"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           },
           {
@@ -23169,6 +23390,11 @@
                 "animation": false
               },
               "data": "selections"
+            },
+            "mapping_contract": {
+              "x": "plain numeric supplied column",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -23490,6 +23716,11 @@
                   "data": "betweenness"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -23534,6 +23765,10 @@
                 "animation": false
               },
               "data": "betweenness"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column"
             }
           },
           {
@@ -23587,6 +23822,10 @@
                   "label_color": "#f8fafc"
                 }
               }
+            },
+            "mapping_contract": {
+              "nodes": "supplied column; see constructor representation",
+              "edges": "supplied column; see constructor representation"
             }
           }
         ],
@@ -23881,6 +24120,11 @@
                   "data": "sigma"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -23930,6 +24174,11 @@
                 "animation": false
               },
               "data": "sigma"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           }
         ],
@@ -24224,6 +24473,11 @@
                   "data": "paths"
                 }
               ]
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -24274,6 +24528,11 @@
                 "animation": false
               },
               "data": "outcomes"
+            },
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "plain numeric supplied column",
+              "group": "supplied column; see constructor representation"
             }
           },
           {
@@ -24350,6 +24609,10 @@
                   }
                 ]
               }
+            },
+            "mapping_contract": {
+              "nodes": "supplied column; see constructor representation",
+              "edges": "supplied column; see constructor representation"
             }
           }
         ],
@@ -32965,7 +33228,8 @@
           "executable": true,
           "input_kind": "table"
         },
-        "roles": "Optional constructor role names, not observed column names. Leave NULL until a route is known."
+        "roles": "Optional constructor role names, not observed column names. Leave NULL until a route is known.",
+        "data_refs": "Optional names(existing_tables) filters exact template dataset references; no inspection or inferred binding."
       },
       "examples": [
         "compare actual planned amounts",
@@ -32993,8 +33257,8 @@
       ]
     },
     "agent_workflow": {
-      "construction": "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names. Discovery role_aliases apply only to filtering: use the returned minimal_spec mapping names when constructing.",
-      "modification": "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.",
+      "construction": "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names. Discovery role_aliases apply only to filtering: use the returned minimal_spec mapping names when constructing. bindings lists the actual template data references, column mappings and declared coordinate kinds. data_refs=names(existing_tables) filters compatible templates without inspecting values.",
+      "modification": "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged. Numeric y roles cannot encode categorical node states: retain supplied numeric count views or choose a supported categorical/scene representation. Do not invent numeric state codes.",
       "composition": "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.",
       "selection": "interactions=list(selection=list(keys=\"id\",scope=\"entity\")); only use routes advertising identity_selection.",
       "frames": {
@@ -33012,6 +33276,16 @@
       "frame_selection": "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.",
       "frame_limits": "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only. In vi_prepare_frames, state_kind names an existing column; a supplied constant meaning belongs in metadata=list(state_kind=\"simulated\"), not state_kind=\"simulated\".",
       "portable": "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables."
+    },
+    "spec_field_contract": {
+      "data": "External dataset NAME. Bind with data=list(name=existing_table); never a column or embedded table.",
+      "mapping": "Role -> existing COLUMN NAME strings. Numeric coordinates require supplied numeric columns; categorical states are not numeric ordinates.",
+      "args": "Named constructor settings. Title/color are literals; only an exact list(data_ref=\"name\") denotes an external object. Use argument_names.",
+      "design": "Registered NAME plus designs=registry. Do not put a design object in spec$design.",
+      "style": "Semantic named choices; native overrides remain explicit. Inspect actual paint after modifying.",
+      "children_layers": "children are complete shared specs; layers use the documented layer contract. Modify replaces complete lists; patch merges named fields.",
+      "frames": "data_ref is a dataset name; time/keys/scenario are column references, not selected values. Use exact supplied keys; no nearest state or estimation.",
+      "modify": "Reuse original data. vi_spec_validate(spec,data,designs=registry) checks structural compatibility before render; an unbound spec is not a live widget."
     }
   }
 }

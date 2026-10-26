@@ -14,11 +14,12 @@
 #' @param interactions Required declared interaction IDs.
 #' @param executable Require an implemented shared-spec constructor.
 #' @param input_kind Explicit primary input representation, such as table or prepared_network.
+#' @param data_refs Optional names of external supplied datasets available to the caller. Filters templates by exact reference names, without inspecting data.
 #' @return Compact records with explicit inputs, shared specifications, examples and limitations.
 #' @export
 vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
                         compact=FALSE, roles=NULL, interactions=NULL,
-                        executable=FALSE, input_kind=NULL) {
+                        executable=FALSE, input_kind=NULL, data_refs=NULL) {
   if(!is.numeric(limit)||length(limit)!=1L||is.na(limit)||!is.finite(limit)||
      limit<1||limit!=floor(limit)) stop("limit must be a positive integer",call.=FALSE)
   if(!is.logical(include_unavailable)||length(include_unavailable)!=1L||is.na(include_unavailable))
@@ -28,15 +29,15 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     if(!is.logical(value)||length(value)!=1L||is.na(value))
       stop(n," must be TRUE or FALSE",call.=FALSE)
   }
-  for(n in c("roles","interactions","input_kind")) {
+  for(n in c("roles","interactions","input_kind","data_refs")) {
     value <- get(n)
     if(!is.null(value)&&(!is.character(value)||anyNA(value)||any(!nzchar(value))))
       stop(n," must be explicit character names or NULL",call.=FALSE)
   }
   catalog <- vi_capability_catalog()
   if(is.null(intent)) {
-    if(!is.null(roles)||!is.null(interactions)||!is.null(input_kind))
-      stop("Supply an explicit intent when filtering roles, interactions or input_kind",call.=FALSE)
+    if(!is.null(roles)||!is.null(interactions)||!is.null(input_kind)||!is.null(data_refs))
+      stop("Supply an explicit intent when filtering roles, interactions, input_kind or data_refs",call.=FALSE)
     return(catalog$discovery_contract$agent_start)
   }
   .vi_hl_text(intent,"intent",FALSE)
@@ -54,9 +55,10 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     routes <- Filter(function(route) {
       (is.null(roles)||.vi_discovery_roles_match(route,roles))&&
       (is.null(interactions)||all(interactions%in%unlist(route$supported_interactions,use.names=FALSE)))&&
-      (is.null(input_kind)||route$input_kind%in%input_kind)
+      (is.null(input_kind)||route$input_kind%in%input_kind)&&
+      (is.null(data_refs)||all(.vi_discovery_references(route$minimal_spec)%in%data_refs))
     },d$constructors)
-    filtered <- !is.null(roles)||!is.null(interactions)||!is.null(input_kind)
+    filtered <- !is.null(roles)||!is.null(interactions)||!is.null(input_kind)||!is.null(data_refs)
     if((executable&&(!available||!length(routes)))||(filtered&&!length(routes)))next
     phrases <- unique(c(unlist(lapply(d$intents,`[[`,"phrases"),use.names=FALSE),
       r$id,r$label,unlist(lapply(routes,`[[`,"name"),use.names=FALSE)))
@@ -70,6 +72,10 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
       n/length(query) + n/max(1,length(tokens)) + if(setequal(tokens,query)) 2 else 0
     },numeric(1))
     score <- max(phrase_scores)
+    routes <- lapply(routes,function(route) {
+      route$bindings <- .vi_discovery_bindings(route$minimal_spec,all_routes)
+      route
+    })
     record <- list(id=r$id,label=r$label,family=r$family,
       status=r$implementation$status,groups=d$groups,
       matched_phrases=as.list(phrases[hits>0]),required_inputs=d$required_inputs,
@@ -77,6 +83,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
       dimensions_geometry=d$dimensions_geometry,
       workflows=d$workflows,composition=d$composition,time_scenario=d$time_scenario,
       customization=d$customization,ecosystem=d$ecosystem,
+      field_contract=catalog$discovery_contract$spec_field_contract,
       limits=r$implementation$remaining_gaps)
     if(isTRUE(compact)) {
       record <- list(id=r$id,label=r$label,status=r$implementation$status,
@@ -88,7 +95,9 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
           interactions=route$supported_interactions,
           interaction_requirements=route$interaction_requirements,
           minimal_spec=route$minimal_spec,
+          bindings=route$bindings,
           argument_names=.vi_discovery_arguments(route$name))),
+        field_contract=catalog$discovery_contract$spec_field_contract,
         workflow=.vi_discovery_workflow(catalog,routes),
         preparation=d$preparation,
         related=d$related,
@@ -101,6 +110,51 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
   if(length(results))results <- results[utils::head(order(-scores,seq_along(scores)),limit)]
   structure(results,class=c("vi_discovery","list"),catalog_version=catalog$catalog_version,
     discovery_version="1.0.0",intent=intent)
+}
+
+# Describe reference locations in the existing shared specification. This is
+# introspection only: no compilation, evaluation, or supplied-table traversal.
+.vi_discovery_references <- function(spec) {
+  refs <- character()
+  visit <- function(x, key=NULL) {
+    if(!is.list(x)) return(invisible(NULL))
+    if(identical(names(x),"data_ref")&&is.character(x$data_ref)) refs <<- c(refs,x$data_ref)
+    if(identical(x$contract,"visualizationintelligence.spec")&&is.character(x$data)) refs <<- c(refs,x$data)
+    if(identical(key,"frames")&&is.character(x$data_ref)) refs <<- c(refs,x$data_ref)
+    for(i in seq_along(x)) {
+      child_key <- if(length(names(x)))names(x)[i] else NULL
+      if(!is.null(child_key)&&child_key%in%c("native","style","interactions","metadata"))next
+      visit(x[[i]],child_key)
+    }
+  }
+  visit(spec)
+  unique(refs)
+}
+
+.vi_discovery_bindings <- function(spec,routes) {
+  out <- list()
+  visit <- function(x,path="spec") {
+    if(!is.list(x)) return(invisible(NULL))
+    if(identical(x$contract,"visualizationintelligence.spec")) {
+      route <- Filter(function(r)identical(r$name,x$family),routes)
+      kinds <- if(length(route))route[[1L]]$mapping_contract else NULL
+      if(is.character(x$data)) out[[length(out)+1L]] <<- list(path=path,
+        data_ref=x$data,family=x$family,columns=x$mapping,
+        column_kinds=kinds[names(x$mapping)])
+      if(is.list(x$frames))out[[length(out)+1L]] <<- list(path=paste0(path,".frames"),
+        data_ref=x$frames$data_ref,columns=x$frames[intersect(c("time","keys","scenario"),names(x$frames))],
+        meaning="Column references; select exact supplied keys. State-kind constants belong in metadata.")
+    }
+    if(identical(names(x),"data_ref"))out[[length(out)+1L]] <<- list(path=path,data_ref=x$data_ref,
+      meaning="External object reference; not a column name or literal value.")
+    for(i in seq_along(x)) {
+      key<-if(length(names(x)))names(x)[i] else ""
+      if(key%in%c("native","style","interactions","metadata"))next
+      if(is.list(x[[i]]))visit(x[[i]],paste0(path,".",if(nzchar(key))key else i))
+    }
+  }
+  visit(spec)
+  out
 }
 
 #' @export

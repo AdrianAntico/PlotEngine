@@ -5,7 +5,7 @@
 \usage{
 vi_discover(intent = NULL, limit = 5L, include_unavailable = FALSE,
   compact = FALSE, roles = NULL, interactions = NULL,
-  executable = FALSE, input_kind = NULL)
+  executable = FALSE, input_kind = NULL, data_refs = NULL)
 \method{print}{vi_discovery}(x, ...)
 }
 \arguments{
@@ -17,6 +17,7 @@ vi_discover(intent = NULL, limit = 5L, include_unavailable = FALSE,
 \item{interactions}{Required declared interaction IDs: tooltip, multi_view, supplied_frames or identity_selection. Unknown IDs refuse explicitly.}
 \item{executable}{Require an implemented shared-spec constructor.}
 \item{input_kind}{Explicit primary representation: table, prepared_distribution, prepared_network, prepared_hierarchy or prepared_process. Does not inspect or transform inputs.}
+\item{data_refs}{Optional names of available external datasets. Templates are filtered by exact reference names, including nested object references; inputs are never inspected. NULL leaves references unfiltered.}
 \item{x}{Discovery results.}
 \item{...}{Reserved print arguments.}
 }

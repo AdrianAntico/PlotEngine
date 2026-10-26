@@ -323,7 +323,10 @@ print.vi_experience_tables <- function(x, ...) {
   path_summary <- data.table(
     mean = .vi_experience_scalar(summary$mean, "mc$summary$mean"),
     median = .vi_experience_scalar(summary$median, "mc$summary$median"),
-    se = .vi_experience_scalar(summary$se, "mc$summary$se")
+    # Some public fi_claim_mc returns omit a standard error. Missing is not zero
+    # and does not prevent displaying the separately supplied mean and median.
+    se = if (is.null(summary$se)) NA_real_ else .vi_experience_scalar(summary$se, "mc$summary$se"),
+    se_status = if (is.null(summary$se)) "not_supplied" else "supplied"
   )
   list(prices = prices, paths = paths, path_summary = path_summary, greeks = greeks,
        measures = measures, probability_measures = measures[measure %in% wanted], grid = grid)
