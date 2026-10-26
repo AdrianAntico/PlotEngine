@@ -40,6 +40,7 @@ vi_transition_views <- function(states,transitions,holding=NULL,populations=NULL
       absent_transitions="not supplied, not zero")
     m
   }
+  bar_precision <- .vi_visual_precision(value_limits[1], value_limits[2])
   cells <- lapply(seq_len(nrow(t)),function(i)list(id=paste0("transition-",i),
     name=paste0(labels[fi[i]]," -> ",labels[ti[i]]),value=list(ti[i]-1L,fi[i]-1L,t$value[i]),
     itemStyle=list(borderWidth=if(is.null(selected)||fi[i]!=selected)0 else 2,borderColor="#172554")))
@@ -47,7 +48,8 @@ vi_transition_views <- function(states,transitions,holding=NULL,populations=NULL
     grid=list(left=95,right=30,top=70,bottom=110),tooltip=list(position="top"),
     xAxis=list(type="category",name="To",nameLocation="middle",nameGap=28,data=as.list(labels),splitArea=list(show=TRUE)),
     yAxis=list(type="category",name="From",nameLocation="middle",nameGap=65,data=as.list(labels),inverse=TRUE,splitArea=list(show=TRUE)),
-    visualMap=list(min=value_limits[1],max=value_limits[2],calculable=TRUE,orient="horizontal",left="center",bottom=0),
+    visualMap=list(min=value_limits[1],max=value_limits[2],calculable=bar_precision<=2L,precision=bar_precision,orient="horizontal",left="center",bottom=0,text=.vi_endpoint_text(value_limits[1],value_limits[2])),
+    media=.vi_responsive_media(),
     series=list(list(id="transitions",type="heatmap",data=cells,label=list(show=TRUE,
       formatter=htmlwidgets::JS("function(p){return p.value[2]===null?'missing':String(p.value[2]);}"))))),
     controls,metadata=meta("matrix",seq_len(nrow(t))))

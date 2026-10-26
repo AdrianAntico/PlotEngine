@@ -111,7 +111,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(is.null(design$font_family))design$font_family<-if(design$style=="scientific")"Georgia, serif" else "system-ui, sans-serif"
  fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
  patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
-  textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a",overflow="break",lineHeight=16)),
+  textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a",overflow="break",lineHeight=16)),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
  if(!is.null(design$font_family)) {
   patch$textStyle$fontFamily<-design$font_family
