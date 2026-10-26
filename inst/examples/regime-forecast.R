@@ -107,8 +107,8 @@ forecast_sigma_chart <- vi_evolution(
       rows, "horizon", "sigma",
       title = sprintf(
         "Returned sigma %s to %s. Axis pad is visual.",
-        format(window$sigma_min, digits = 4),
-        format(window$sigma_max, digits = 4)
+        format(window$sigma_min, digits = 8),
+        format(window$sigma_max, digits = 8)
       ),
       x_label = "Horizon", y_label = "Sigma",
       x_min = 1, x_max = 6,

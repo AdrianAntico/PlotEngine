@@ -180,10 +180,34 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(identical(item$type,"bar")&&!identical(design$labels,"none")){
     z$label$textBorderWidth<-3
     z$label$textBorderColor<-if(dark)"#0f172a" else "#ffffff"
-    z$labelLayout<-list(hideOverlap=TRUE,moveOverlap="shiftY")
+    z$labelLayout<-.vi_label_layout()
    }
    if(identical(item$type,"bar")&&design$style%in%c("scientific","minimal"))z$itemStyle$borderRadius<-c(0,0,0,0)
    if(identical(item$type,"bar")&&identical(design$style,"presentation")&&is.null(item$barMaxWidth))z$barMaxWidth<-72
+   if(identical(item$type,"line")&&identical(design$style,"scientific")) {
+    explicit_symbol<-!is.null(config$native_series$symbol)||(!is.null(component)&&!is.null(component$options$symbol))
+    explicit_show<-!is.null(config$native_series$showSymbol)||(!is.null(component)&&!is.null(component$options$showSymbol))
+    explicit_width<-!is.null(config$native_series$lineStyle$width)||(!is.null(component)&&!is.null(component$options$lineStyle$width))
+    if(!explicit_symbol)z$symbol<-"emptyCircle"
+    if(!explicit_show)z$showSymbol<-TRUE
+    if(!explicit_width){if(is.null(z$lineStyle))z$lineStyle<-list();z$lineStyle$width<-2.25}
+   }
+   if(identical(item$type,"scatter")&&identical(design$style,"minimal")) {
+    explicit_size<-!is.null(config$native_series$symbolSize)||(!is.null(component)&&!is.null(component$options$symbolSize))
+    if(!explicit_size)z$symbolSize<-6
+   }
+   if(identical(item$type,"heatmap")) {
+    if(design$style%in%c("scientific","minimal")) {
+     font<-design$font_family
+     if(is.null(font)&&identical(design$style,"scientific"))font<-"Georgia, serif"
+     if(!is.null(font))z$label$fontFamily<-font
+    }
+    if(identical(design$style,"presentation"))z$label$fontSize<-max(if(is.numeric(z$label$fontSize))z$label$fontSize else size,14)
+   }
+   if(item$type%in%c("graph","tree","sankey")) {
+    current<-if(is.numeric(z$label$fontSize))z$label$fontSize else size
+    z$label$fontSize<-max(11,current-1)
+   }
    z
   })
  }

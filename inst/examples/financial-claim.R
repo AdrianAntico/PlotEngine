@@ -6,8 +6,7 @@ library(VisualizationIntelligence)
 library(FinancialIntelligence)
 library(data.table)
 
-financial_read <- htmlwidgets::JS("function(p){var v=p.value;if(Array.isArray(v)){v=v[v.length-1];}else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<0.001||a>=10000))return v.toExponential(2);var d=a>=1000?0:(a>=100?1:(a>=10?2:3));var m=Math.pow(10,d);return String(Math.round((v+Number.EPSILON)*m)/m);}")
-financial_bars <- list(label = list(formatter = financial_read, fontSize = 11))
+financial_bars <- list(label = list(fontSize = 11))
 
 financial_terms <- list(spot = 100, strike = 100, rate = 0.05, vol = 0.2, horizon = 1)
 financial_claim <- fi_claim(
@@ -109,7 +108,7 @@ financial_surface <- vi_heatmap(
   financial_grid, "volatility", "spot", "value",
   domain = range(financial_grid$value),
   colors = c("#e7eef8", "#1d4e89"),
-  labels = FALSE,
+  labels = TRUE,
   title = "Each cell is a returned fi_bs call value"
 )
 financial_price_chart <- vi_bar(

@@ -86,6 +86,7 @@
   grid_top <- if(is.null(detail))72 else 92
   if(is.null(option$grid)) option$grid <- list(top=grid_top,bottom=40,left=28,right=24,containLabel=TRUE)
   else if(is.null(option$grid$top)||option$grid$top%in%c(72,92,110,135)) option$grid$top <- grid_top
+  if(is.null(option$media)&&(length(option$grid)||length(option$grid3D))) option$media <- .vi_responsive_media()
   option
 }
 #' Grouped or signed stacked bars from prepared wide data

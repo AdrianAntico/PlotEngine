@@ -6,8 +6,7 @@ library(VisualizationIntelligence)
 library(RankingIntelligence)
 library(data.table)
 
-ranking_read <- htmlwidgets::JS("function(p){var v=p.value;if(Array.isArray(v)){v=v[v.length-1];}else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<0.001||a>=10000))return v.toExponential(2);var d=a>=1000?0:(a>=100?1:(a>=10?2:3));var m=Math.pow(10,d);return String(Math.round((v+Number.EPSILON)*m)/m);}")
-ranking_bars <- list(label = list(formatter = ranking_read, fontSize = 11))
+ranking_bars <- list(label = list(fontSize = 11))
 
 ranking_items_from <- function(fixture) {
   rows <- fixture$items
@@ -130,6 +129,7 @@ ranking_setting_chart <- vi_bar(
   palette = c("#1d4e89", "#e07a2f"),
   tooltip_digits = 6L,
   series_options = ranking_bars,
+  metadata = list(units = list(list(ref = vi_ref("probability"), unit = "probability"))),
   native = list(animation = FALSE)
 )
 ranking_forest <- vi_forest(

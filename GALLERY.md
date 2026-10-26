@@ -793,15 +793,15 @@ VisualizationIntelligence::vi_board_html(motion_board)
 
 ## Presentation readings
 
-A default bar label is a four-significant-digit reading of the returned number. The series keeps that number. `tooltip_digits = 6` keeps six digits in the tooltip. An explicit `series_options` label formatter, or `label_by`, still replaces the reading. `labels = FALSE` hides it.
+A default bar label reads the returned number. The series keeps that number. The reading uses four significant digits when the values are well separated, and it adds digits, up to eight, when a smaller gap would make distinct values look the same. `tooltip_digits = 6` keeps six digits in the tooltip. An explicit `series_options` label formatter, or `label_by`, still replaces the reading. `labels = FALSE` hides it. A suffix appears only when the column declares a unit.
 
-The loadings below are the StructuralIntelligence returns from `inst/examples/structural-decomposition.R`. The first picture is the same chart before this reading: the full returned values were drawn on the bars and collided. The second picture is the installed default.
+The loadings below are the StructuralIntelligence returns from `inst/examples/structural-decomposition.R`. The first picture draws the full returned values and they collide. The second picture is the earlier four-significant-digit reading. The current reading of the same returns is in [Adaptive presentation](#adaptive-presentation).
 
 <img src="man/figures/vi-present-loadings-before.png" width="720" alt="Returned structural loadings with full-precision labels colliding across strong and mild bars">
 
 <img src="man/figures/vi-present-loadings.png" width="720" alt="The same returned loadings with short readings above each bar">
 
-Strong and mild x2 both read 1.001, and both x3 readings are 0.9051, because those returned loadings agree at four significant digits. y2 reads 0.8575 and 0.8806. y3 reads 0.7857 and 0.8027. The tooltip still carries six digits. On a narrow panel, `hideOverlap` can omit a reading that would sit on its neighbor. The omitted value stays in the series and in the tooltip.
+Under that four-digit reading, strong and mild x2 both read 1.001. Both x2 loadings are the same returned number, 1.00051438116481. Both x3 readings are 0.9051. y2 reads 0.8575 and 0.8806. y3 reads 0.7857 and 0.8027. The tooltip still carries six digits. On a narrow panel, a reading that would cover its neighbor can be omitted. The omitted value stays in the series and in the tooltip.
 
 `vi_design()` is the registered semantic design. These four panels are professional, scientific analogous navy, minimal monochromatic navy, and dark presentation complementary blue. No second theme system is involved. The scientific color scale of a heatmap stays the scale you pass unless the design itself supplies colors. Distinct scene fills stay distinct: the gold Repair label is dark ink, and the navy Need label is light ink.
 
@@ -823,6 +823,75 @@ presentation_relations
 
 </details>
 
+## Adaptive presentation
+
+The current default chooses the reading from the values on the axis, a declared unit, and an explicit formatter. Four significant digits remain the floor. The ceiling is eight. Scientific notation is used for a nonzero magnitude below 0.001 or at least one million. A probability or percent suffix requires the declared unit `probability`, `proportion`, `percent`, or `%`. Currency tokens such as `USD` print grouped digits and cents, and the declared unit text is the suffix. Other declared units stay on the axis title. An explicit formatter, `label_by`, `labels = FALSE`, `tooltip_digits`, `label_overlap`, and a native axis formatter all win over the default.
+
+These pictures use supplied display fixtures from `inst/examples/adaptive-presentation.R`, except the structural pair, which uses the returned loadings. The left or upper picture is the previous four-digit reading. The right or lower picture is the current reading.
+
+Supplied loadings 1.0005, 1.0015, 0.90505, and 0.90515. The four-digit reading prints 1, 1.002, 0.9051, and 0.9052. The current reading prints 1.0005, 1.0015, 0.90505, and 0.90515.
+
+<img src="man/figures/vi-adapt-close-before.png" width="720" alt="Supplied loadings 1.0005, 1.0015, 0.90505, and 0.90515 printed as 1, 1.002, 0.9051, and 0.9052">
+
+<img src="man/figures/vi-adapt-close-after.png" width="720" alt="The same supplied loadings printed as 1.0005, 1.0015, 0.90505, and 0.90515">
+
+The returned structural loadings are a separate case. Strong and mild x2 are both 1.00051438116481, so they share 1.0005. x3 is 0.905132608570116 on both scenarios and reads 0.90513. y2 reads 0.85755 and 0.88063. y3 reads 0.78571 and 0.80274. The series keeps the returned doubles. The tooltip keeps six digits.
+
+<img src="man/figures/vi-adapt-structural-before.png" width="720" alt="Returned structural loadings with the four-digit reading, x2 shown as 1.001 on both scenarios">
+
+<img src="man/figures/vi-adapt-structural-after.png" width="720" alt="The same returned loadings reading 1.0005, 0.90513, 0.85755, 0.88063, 0.78571, and 0.80274">
+
+A quiet supplied sigma, 0.01207444, 0.01207490, 0.01207502, and 0.01207470, with a visual axis pad. The previous lower tick prints 0.011974440000000001. The current tick prints 0.01197444. The line stays flat because those four values sit inside the pad.
+
+<img src="man/figures/vi-adapt-quiet-before.png" width="720" alt="Quiet sigma axis with a lower tick of 0.011974440000000001">
+
+<img src="man/figures/vi-adapt-quiet-after.png" width="720" alt="The same quiet sigma axis with the lower tick printed as 0.01197444">
+
+Category names longer than 16 characters wrap on a space, up to three lines. The full name stays the category value.
+
+<img src="man/figures/vi-adapt-names-before.png" width="720" alt="Four long stage names on one line under each bar">
+
+<img src="man/figures/vi-adapt-names-after.png" width="720" alt="The same stage names wrapped onto two lines">
+
+Supplied prices 10.45058, 5.573526, and 4.877058 with a declared USD unit. These are the closed-form call, put, and forward figures, drawn here as a supplied fixture. The current labels read 10.45 USD, 5.57 USD, and 4.88 USD, and the axis ticks carry USD. `tooltip_digits = 6` keeps the supplied values.
+
+<img src="man/figures/vi-adapt-money-before.png" width="720" alt="Supplied prices labeled 10.45, 5.574, and 4.877">
+
+<img src="man/figures/vi-adapt-money-after.png" width="720" alt="The same prices labeled 10.45 USD, 5.57 USD, and 4.88 USD">
+
+A long relationship label wraps on underscores in the painted scene. The edge still stores `NECESSARY_FOR_THE_CLAIM`. REALIZES and REPAIRS stay one word. The gold Repair label uses dark ink and the navy Need label uses light ink.
+
+<img src="man/figures/vi-adapt-scene-before.png" width="720" alt="Need, Claim, and Repair joined to Result, with NECESSARY_FOR_THE_CLAIM on one line">
+
+<img src="man/figures/vi-adapt-scene-after.png" width="720" alt="The same scene with NECESSARY_FOR_THE_CLAIM wrapped across lines">
+
+The same four supplied charts sit on one board. At about 1,360px the board keeps two columns. At a 700px viewport the frame stacks into one column and the cell height stays 420px. At about 350px the stack remains readable: the fifth digits, the wrapped stage names, the USD suffix, and the quiet tick are still there. A long chart title stays on one line, so the cell clips its ends.
+
+<img src="man/figures/vi-adapt-board-before.png" width="720" alt="Two-column board with four-digit readings, unwrapped stage names, and prices without a USD suffix">
+
+<img src="man/figures/vi-adapt-board-after.png" width="720" alt="The same two-column board with fifth-digit readings, wrapped names, USD suffixes, and a cleaned quiet axis">
+
+<img src="man/figures/vi-adapt-board-narrow.png" width="420" alt="The adaptive board stacked in one column at a 700px viewport">
+
+<img src="man/figures/vi-adapt-board-mobile.png" width="280" alt="The adaptive board stacked at about 350px, with long titles clipped at the cell edge">
+
+A supplied surface, `sin(pi x) cos(pi y)`, still paints in WebGL. Axis titles sit with a margin of 10. A quiet z range keeps ticks at the 0.012074 scale. The color-bar ends of a range that small can still print as 0.
+
+<img src="man/figures/vi-adapt-surface.png" width="640" alt="Supplied sine-cosine surface painted in the 3D view">
+
+Choosing the reading sorts the finite values once when the chart is built. Twenty calls on 20,000 values took 0.09 seconds. A later data-only update can keep the digit policy from that build. Differences past the eighth significant digit can still share a reading. The stored series value stays exact.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/adaptive-presentation.R")
+adaptive_close_chart
+adaptive_board
+```
+
+</details>
+
 ## Analytical experiences
 
 These boards call installed package outputs and draw those returned values. Layered scene positions are a reading of the returned edges. The packages do not supply x and y.
@@ -831,7 +900,7 @@ Called here: ScopingIntelligence 0.2.1, NetworkIntelligence 0.3.0, ProbabilityEn
 
 Each of the five newer boards also compiles one `vi_spec("Bars", ...)` with `vi_spec_render(..., render = FALSE)`. The same eleven experiences are records in capability catalog 0.3.0. `vi_discover()` returns a board specification and the required inputs. `vi_experience_tables()` copies the package returns into those tables. Where a gallery bar prints a number, that print is a short reading. The series value is the returned number. The tooltip shows six digits.
 
-`examples/ecosystem-agent.R` discovers the ranking, mathematical, structural, survey, and forecast records from those same returns. The ranking board below is that discovered specification. A following `vi_spec_modify()` changes the title and leaves the returned probabilities in place. The same run writes `man/figures/vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`. The structural discovery figure was recaptured with the default reading: strong beta reads 0.6994 and mild beta reads 0.2495, while the series keeps 0.6994252916263269 and 0.24949630119201216. On that half-width loadings panel, a reading that would cover its neighbor is omitted.
+`examples/ecosystem-agent.R` discovers the ranking, mathematical, structural, survey, and forecast records from those same returns. The ranking board below is that discovered specification. A following `vi_spec_modify()` changes the title and leaves the returned probabilities in place. The same run writes `man/figures/vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`. The structural discovery figure was recaptured with the four-digit reading: strong beta reads 0.6994 and mild beta reads 0.2495, while the series keeps 0.6994252916263269 and 0.24949630119201216. In that capture, a reading that would cover its neighbor is omitted. The current reading of the returned loadings is in [Adaptive presentation](#adaptive-presentation).
 
 <img src="man/figures/vi-discovered-ranking.png" width="720" alt="Discovered ranking board from the returned point, P(best), expected rank, pairwise probabilities, and copula interval">
 

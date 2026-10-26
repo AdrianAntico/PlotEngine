@@ -20,12 +20,13 @@
     .vi_data_stop("GEOMETRY_LIMITS",field,"supply a finite min,max pair")
   limits
 }
-.vi_spatial_axis <- function(label,limits) {
+.vi_spatial_axis <- function(label,limits,readings=NULL) {
   # nameGap is in the same world units as the box, not pixels. A large
-  # gap projects the title outside the view.
+  # gap projects the title outside the view. Axis labels rotate with the camera.
   ax <- list(type="value",name=if(is.null(label))"" else label,scale=TRUE,nameGap=18,
-    axisLabel=list(margin=6),
+    axisLabel=list(margin=10,hideOverlap=TRUE),
     nameTextStyle=list(fontSize=13,fontWeight="600"))
+  if(!is.null(readings))ax <- .vi_axis_reading(ax,.vi_reading_policy(readings))
   if(!is.null(limits)){ax$min<-limits[1];ax$max<-limits[2]}
   ax
 }
@@ -34,7 +35,7 @@
   dimnames(m) <- NULL
   m
 }
-.vi_spatial_scene <- function(series,title,x_label,y_label,z_label,xlim,ylim,zlim,legend=FALSE,visual=NULL,shadow=FALSE,controls=NULL) {
+.vi_spatial_scene <- function(series,title,x_label,y_label,z_label,xlim,ylim,zlim,legend=FALSE,visual=NULL,shadow=FALSE,controls=NULL,x_readings=NULL,y_readings=NULL,z_readings=NULL) {
   # The GL axis-name offset for x and y lands inside the box. Those titles
   # sit in the margin. The z title stays on the axis, where it is readable.
   theme <- if(is.null(controls)||is.null(controls$theme))"" else controls$theme
@@ -43,9 +44,9 @@
   option <- list(
     animation=FALSE,
     tooltip=list(trigger="item"),
-    xAxis3D=.vi_spatial_axis(NULL,xlim),
-    yAxis3D=.vi_spatial_axis(NULL,ylim),
-    zAxis3D=.vi_spatial_axis(z_label,zlim),
+    xAxis3D=.vi_spatial_axis(NULL,xlim,x_readings),
+    yAxis3D=.vi_spatial_axis(NULL,ylim,y_readings),
+    zAxis3D=.vi_spatial_axis(z_label,zlim,z_readings),
     grid3D=list(
       top=72,bottom=46,left=88,right=if(is.null(visual))48 else 112,
       boxWidth=120,boxDepth=120,boxHeight=84,
@@ -71,6 +72,7 @@
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
+  if(is.null(option$media))option$media <- .vi_spatial_media()
   # Explicit native opt-in enables matched-vertex paint. Ordinary updates keep
   # supplied coordinates in native readback until the public motion boundary is qualified.
   option$viVisualMotion <- FALSE
@@ -132,7 +134,7 @@ vi_points_3d <- function(data,x,y,z,color=NULL,size=NULL,id=NULL,title=NULL,
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
-    legend=FALSE,visual=visual,shadow=FALSE,controls=controls),native,controls,m)
+    legend=FALSE,visual=visual,shadow=FALSE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv),native,controls,m)
 }
 vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
                           xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list()) {
@@ -176,7 +178,7 @@ vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
-    legend=FALSE,visual=visual,shadow=TRUE,controls=controls),native,controls,m)
+    legend=FALSE,visual=visual,shadow=TRUE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv),native,controls,m)
 }
 vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
                        colors=.vi_spatial_palette,width=3,xlim=NULL,ylim=NULL,zlim=NULL,
@@ -218,7 +220,8 @@ vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(d[[x]],xlim,"xlim"),.vi_spatial_limits(d[[y]],ylim,"ylim"),.vi_spatial_limits(d[[z]],zlim,"zlim"),
-    legend=length(series)>1L,visual=visual,shadow=FALSE,controls=controls),native,controls,m)
+    legend=length(series)>1L,visual=visual,shadow=FALSE,controls=controls,
+    x_readings=d[[x]],y_readings=d[[y]],z_readings=d[[z]]),native,controls,m)
 }
 vi_vectors_3d <- function(data,x,y,z,xend,yend,zend,id=NULL,title=NULL,
                           x_label=x,y_label=y,z_label=z,color="#1d4e89",width=2,
@@ -257,5 +260,6 @@ vi_vectors_3d <- function(data,x,y,z,xend,yend,zend,id=NULL,title=NULL,
     .vi_spatial_limits(c(d[[x]],d[[xend]]),xlim,"xlim"),
     .vi_spatial_limits(c(d[[y]],d[[yend]]),ylim,"ylim"),
     .vi_spatial_limits(c(d[[z]],d[[zend]]),zlim,"zlim"),
-    legend=FALSE,visual=NULL,shadow=FALSE,controls=controls),native,controls,m)
+    legend=FALSE,visual=NULL,shadow=FALSE,controls=controls,
+    x_readings=c(d[[x]],d[[xend]]),y_readings=c(d[[y]],d[[yend]]),z_readings=c(d[[z]],d[[zend]])),native,controls,m)
 }

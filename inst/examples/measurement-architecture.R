@@ -6,8 +6,7 @@ library(VisualizationIntelligence)
 library(MeasurementIntelligence)
 library(data.table)
 
-measurement_read <- htmlwidgets::JS("function(p){var v=p.value;if(Array.isArray(v)){v=v[v.length-1];}else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<0.001||a>=10000))return v.toExponential(2);var d=a>=1000?0:(a>=100?1:(a>=10?2:3));var m=Math.pow(10,d);return String(Math.round((v+Number.EPSILON)*m)/m);}")
-measurement_bars <- list(label = list(formatter = measurement_read, fontSize = 11))
+measurement_bars <- list(label = list(fontSize = 11))
 
 measurement_scale <- meas_example("scale")
 measurement_proxy_table <- meas_example("proxy")

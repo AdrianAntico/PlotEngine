@@ -55,8 +55,11 @@ vi_forest <- function(data,label,estimate,lower,upper,id=NULL,
  m<-metadata;m$effect_intervals<-list(mapping=list(label=label,estimate=estimate,lower=lower,upper=upper,id=id),
   identities=data.table::copy(keys),input_rows=seq_len(n),kind=kind,level=level,reference=reference,
   meaning="Supplied row order and endpoints; missing interval is not zero uncertainty. No pooling, ranking, significance test or interval estimation.")
+ reading<-.vi_reading_policy(c(data[[estimate]],data[[lower]],data[[upper]],reference))
+ x_axis<-list(type="value",min=xlim[1],max=xlim[2],name=x_label,nameLocation="middle",nameGap=35,scale=TRUE,
+  axisLabel=list(margin=12,hideOverlap=TRUE,formatter=.vi_reading_formatter(reading)))
  option<-list(animation=FALSE,title=list(text=title,subtext=desc),grid=list(left=25,right=55,top=85,bottom=55,containLabel=TRUE),
-  xAxis=list(type="value",min=xlim[1],max=xlim[2],name=x_label,nameLocation="middle",nameGap=35,scale=TRUE),
+  xAxis=x_axis,media=.vi_responsive_media(),
   yAxis=list(type="value",min=-1,max=max(1,n),inverse=TRUE,interval=1,axisLabel=list(formatter=axis_label),splitLine=list(show=FALSE)),
   tooltip=list(trigger="item"),series=series)
  .vi_scientific_finish(option,native,controls,m)

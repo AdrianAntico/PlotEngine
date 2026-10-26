@@ -91,7 +91,7 @@
 
 .vi_composition_css <- function() {
   paste0(
-    ".vi-tabs,.vi-sections{width:100%;font-family:\"Segoe UI\",system-ui,-apple-system,sans-serif;color:#18263b;}",
+    ".vi-tabs,.vi-sections{width:100%;container-type:inline-size;container-name:vi-composition;font-family:\"Segoe UI\",system-ui,-apple-system,sans-serif;color:#18263b;}",
     ".vi-tab-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}",
     ".vi-tab-list button{font:600 13px/1.2 \"Segoe UI\",system-ui,sans-serif;border:1px solid #d5e0ea;",
     "background:#fff;color:#18263b;border-radius:999px;padding:8px 14px;cursor:pointer;}",
@@ -101,7 +101,10 @@
     ".vi-sections{display:flex;flex-direction:column;gap:12px;}",
     ".vi-section{min-width:0;background:#fff;border:1px solid #e5edf5;border-radius:14px;padding:12px 14px;box-shadow:0 8px 22px rgba(15,23,42,0.05);}",
     ".vi-section h2,.vi-section summary{font-size:18px;font-weight:700;color:#18263b;margin:0 0 12px;}",
-    ".vi-section summary{cursor:pointer;}"
+    ".vi-section summary{cursor:pointer;}",
+    "@container vi-composition (max-width:700px){.vi-tab-list{gap:6px;}.vi-tab-list button{padding:6px 10px;font-size:12px;}.vi-section{padding:8px 10px;}}",
+    "@container vi-composition (max-width:420px){.vi-tab-list{gap:4px;}.vi-tab-list button{padding:5px 8px;font-size:12px;}",
+    ".vi-section{padding:6px 8px;border-radius:10px;box-shadow:none;margin-bottom:8px;}}"
   )
 }
 

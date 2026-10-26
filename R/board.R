@@ -258,7 +258,8 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
 #' Each cell contains that panel's htmlwidget at \code{width} and \code{height}
 #' \code{"100\%"}. The cell height is the panel height. At a board width of
 #' 720px or less, a container query stacks the cells in one column and clears
-#' explicit grid placement.
+#' explicit grid placement. At 700px the cell shadow drops. At 420px the gap
+#' tightens and the corner radius shrinks. Cell height stays the panel height.
 #'
 #' @param x A \code{vi_board}.
 #' @return A browsable HTML tag list.
@@ -275,7 +276,10 @@ vi_board_html <- function(x) {
     ".vi-board-cell{min-width:0;min-height:0;height:var(--vi-cell-height,400px);background:#ffffff;border:1px solid #e5edf5;border-radius:14px;box-shadow:0 8px 22px rgba(15,23,42,0.06);overflow:hidden;}",
     ".vi-board-cell .html-widget{width:100% !important;height:100% !important;}",
     "@container vi-board (max-width:720px){.vi-board{grid-template-columns:minmax(0,1fr);}",
-    ".vi-board-cell{grid-column:auto !important;grid-row:auto !important;}}"
+    ".vi-board-cell{grid-column:auto !important;grid-row:auto !important;}}",
+    "@container vi-board (max-width:700px){.vi-board-cell{border-radius:10px;box-shadow:none;}}",
+    "@container vi-board (max-width:420px){.vi-board{gap:8px !important;}",
+    ".vi-board-cell{border-radius:8px;box-shadow:none;}}"
   )
   cells <- lapply(x$panels, function(panel) {
     style <- paste0("height:", panel$height, ";--vi-cell-height:", panel$height, ";")

@@ -187,11 +187,14 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   .vi_hl_array_boundary(p$colors,"colors");if(!is.character(p$colors)||length(p$colors)<2L||anyNA(p$colors)||any(!nzchar(p$colors))) .vi_chart_stop("HEATMAP_COLORS","colors","two or more explicit colors required")
   if(!is.logical(p$labels)||length(p$labels)!=1L||is.na(p$labels)) .vi_chart_stop("CELL_LABELS","labels","use TRUE or FALSE")
   rows<-lapply(seq_along(v),function(i)list(match(as.character(d$data[[m$x]][i]),xs)-1L,match(as.character(d$data[[m$y]][i]),ys)-1L,v[[i]]))
+  heat_policy<-.vi_reading_policy(v,.vi_shared_unit(d,m$value))
   heat_label<-list(show=p$labels)
-  if(isTRUE(p$labels)&&is.null(p$series_options$label$formatter))heat_label$formatter<-.vi_reading_formatter()
-  q<-.vi_family_series("heatmap",p$series_options,list(name=m$value,data=rows,label=heat_label,labelLayout=list(hideOverlap=TRUE)))
+  if(isTRUE(p$labels)&&is.null(p$series_options$label$formatter))heat_label$formatter<-.vi_reading_formatter(heat_policy)
+  heat_layout<-if(isTRUE(p$labels)).vi_label_layout() else list(hideOverlap=TRUE)
+  q<-.vi_family_series("heatmap",p$series_options,list(name=m$value,data=rows,label=heat_label,labelLayout=heat_layout))
   ends<-format(c(dom[2],dom[1]),trim=TRUE,scientific=FALSE)
-  extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(xs))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
+  axis_wrap<-function(labels) if(!.vi_needs_category_wrap(labels)) list() else list(axisLabel=list(formatter=.vi_category_wrap_formatter(),overflow="break",lineHeight=14))
+  extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(xs),options=axis_wrap(xs))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys),options=axis_wrap(ys))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
   option<-.vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
   # The color bar is a short strip under the category name. An explicit grid keeps its bottom.
   if(is.null(s$options$grid)&&(is.null(option$grid$bottom)||identical(option$grid$bottom,40))) option$grid$bottom<-68

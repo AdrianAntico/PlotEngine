@@ -44,14 +44,6 @@
   if(!is.null(labels$size))out$fontSize<-labels$size
   out
 }
-# A painted reading. The series value and an explicit formatter stay untouched.
-.vi_reading_formatter <- function(value_dimension=NULL) {
- field<-as.character(jsonlite::toJSON(value_dimension,auto_unbox=TRUE,null="null"))
- reading<-htmlwidgets::JS(paste0("function(p){var v=p.value,key=",field,";if(Array.isArray(v)){var at=typeof key==='number'?key:(p.dimensionNames?p.dimensionNames.indexOf(key):-1);v=at>=0?v[at]:v[v.length-1];}else if(v&&typeof v==='object'){if(key==null&&p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key!=null?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e4))return v.toExponential(3);var t=v.toPrecision(4);if(t.indexOf('e')<0&&t.indexOf('.')>=0){t=t.replace(/0+$/,'').replace(/\\.$/,'');}return t;}"))
- attr(reading,"vi_columns_safe")<-TRUE
- reading
-}
-
 # Room for a wrapped provenance caption. A short caption stays near the floor.
 .vi_caption_room <- function(subtext, size, floor) {
   if (!is.character(subtext) || length(subtext) != 1L || is.na(subtext) || !nzchar(subtext)) return(floor)
@@ -127,20 +119,45 @@
   config<-.vi_config_targets(config,unique(targets[nzchar(targets)]))
   title<-if(isTRUE(config$title)).vi_config_auto_title(core$specification) else if(is.null(config$title)||identical(config$title,FALSE))"" else config$title
   ordinary<-list(title=list(text=title))
+  reading<-.vi_chart_reading(core)
+  label_rows<-if(is.data.frame(core$prepared$data))nrow(core$prepared$data) else 0L
+  native_axis_formatter<-function(key) {
+    ax<-config$native[[key]]
+    if(is.null(ax))return(FALSE)
+    comps<-if(is.null(names(ax)))ax else list(ax)
+    any(vapply(comps,function(a)is.list(a)&&!is.null(a$axisLabel$formatter),logical(1)))
+  }
+  wrap_categories<-.vi_needs_category_wrap(reading$categories)&&is.null(config$x_axis$rotate)&&!native_axis_formatter("xAxis")
   for(key in c("xAxis","yAxis"))if(length(base[[key]]))ordinary[[key]]<-lapply(seq_along(.vi_config_components(base[[key]])),function(i) {
     settings<-if(key=="xAxis")config$x_axis else if(i==1L)config$y_axis else if(i==2L)config$secondary_axis else vi_axis()
-    patch<-c(list(type=.vi_config_components(base[[key]])[[i]]$type),.vi_config_axis(settings))
+    prior<-.vi_config_components(base[[key]])[[i]]
+    patch<-c(list(type=prior$type),.vi_config_axis(settings))
     # Value/time bars need view padding so edge glyphs are not clipped. This
     # family default stays below explicit native values, NULL and clear intent.
     if(key=="xAxis"&&patch$type%in%c("value","time")&&any(vapply(series,function(s)identical(s$type,"bar"),logical(1))))
       patch$boundaryGap<-list(.2,.2)
-    # Headroom for outside bar readings. An explicit min, max, or native gap still wins.
+    # Headroom grows with the labeled rows. An explicit min, max, or native gap still wins.
     if(key=="yAxis"&&i==1L&&patch$type%in%c("value","time")&&
        any(vapply(series,function(s)identical(s$type,"bar"),logical(1)))&&
        (is.null(config$labels$show)||isTRUE(config$labels$show))&&
        is.null(settings$min)&&is.null(settings$max))
-      patch$boundaryGap<-list(0,.18)
+      patch$boundaryGap<-list(0,.vi_label_headroom(label_rows))
     if(key=="yAxis"&&is.null(settings$name_gap)&&is.character(config$theme))patch$nameGap<-64
+    if(is.null(prior$axisLabel$formatter)&&is.null(patch$axisLabel$formatter)&&!native_axis_formatter(key)) {
+      if(key=="yAxis"&&patch$type%in%c("value","time")) {
+        pol<-reading$axes[[as.character(i-1L)]]
+        if(is.null(pol))pol<-reading$default
+        patch<-.vi_axis_reading(patch,pol)
+      }
+      if(key=="xAxis"&&patch$type%in%c("value","time"))patch<-.vi_axis_reading(patch,reading$x)
+      if(key=="xAxis"&&identical(patch$type,"category")&&wrap_categories) {
+        label<-if(is.list(patch$axisLabel))patch$axisLabel else list()
+        label$formatter<-.vi_category_wrap_formatter()
+        label$overflow<-"break"
+        label$lineHeight<-14
+        patch$axisLabel<-label
+      }
+    }
     patch
   })
   position<-config$legend$position
@@ -193,12 +210,13 @@
     patch$label<-.vi_config_labels(config$labels)
     if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-TRUE
     if(item$type=="bar"&&is.null(config$labels$position)&&is.null(item$label$position))patch$label$position<-"outside"
-    # Outside marks need a short reading and a lane. Supplied values stay exact.
+    # Outside marks use a range-aware reading. Supplied values stay exact.
     explicit_read<-!is.null(item$label$formatter)||!is.null(config$native_series$label$formatter)||!is.null(item$encode$label)
+    series_policy<-if(length(reading$series)==length(series))reading$series[[i]] else reading$default
     if(isTRUE(patch$label$show)&&!explicit_read&&item$type%in%c("bar","line","scatter")){
-      patch$label$formatter<-.vi_reading_formatter(item$encode$y)
+      patch$label$formatter<-.vi_reading_formatter(series_policy)
       if(is.null(patch$label$minMargin))patch$label$minMargin<-4
-      patch$labelLayout<-list(hideOverlap=TRUE,moveOverlap="shiftY")
+      patch$labelLayout<-.vi_label_layout()
     }
     if(identical(item$type,"bar")&&isTRUE(patch$label$show)&&is.null(config$labels$position)&&is.null(item$label$distance))patch$label$distance<-6
     if(isTRUE(patch$label$show)&&item$type%in%c("bar","line","scatter")&&
@@ -230,6 +248,18 @@
       if(length(p))overrides[[length(overrides)+1L]]<-vi_series_override(i-1L,p,by="index")
     }
   }
+  axis_js<-FALSE
+  for(key in c("xAxis","yAxis")) if(is.list(ordinary[[key]]))
+    axis_js<-axis_js||any(vapply(.vi_config_components(ordinary[[key]]),function(a)inherits(a$axisLabel$formatter,"JS_EVAL"),logical(1)))
+  label_js<-any(vapply(shared,function(p)inherits(p$label$formatter,"JS_EVAL")||inherits(p$labelLayout,"JS_EVAL"),logical(1)))
+  if(is.null(config$tooltip$digits)&&(label_js||axis_js)&&is.null(config$native$tooltip$formatter)&&is.null(config$native$tooltip$valueFormatter)) {
+    pols<-c(list(reading$default),reading$series,unname(reading$axes))
+    digs<-vapply(pols,function(p)if(is.list(p)&&is.numeric(p$digits)&&length(p$digits)==1L)p$digits else 4,numeric(1))
+    fuller<-as.integer(min(8,max(max(digs)+2,6)))
+    ordinary$tooltip$valueFormatter<-htmlwidgets::JS(paste0("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:",fuller,"}):v;}"))
+  }
+  if(is.null(base$media)&&is.null(config$native$media)&&(length(base$grid)||length(base$grid3D)))
+    ordinary$media<-.vi_responsive_media()
   if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
     vm<-.vi_config_components(preview$visualMap)[[1L]]
     ordinary$visualMap<-list()

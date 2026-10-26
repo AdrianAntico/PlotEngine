@@ -6,8 +6,7 @@ library(VisualizationIntelligence)
 library(SurveyIntelligence)
 library(data.table)
 
-survey_read <- htmlwidgets::JS("function(p){var v=p.value;if(Array.isArray(v)){v=v[v.length-1];}else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}if(typeof v!=='number'||!isFinite(v))return '';var a=Math.abs(v);if(a!==0&&(a<0.001||a>=10000))return v.toExponential(2);var d=a>=1000?0:(a>=100?1:(a>=10?2:3));var m=Math.pow(10,d);return String(Math.round((v+Number.EPSILON)*m)/m);}")
-survey_bars <- list(label = list(formatter = survey_read, fontSize = 11))
+survey_bars <- list(label = list(fontSize = 11))
 
 survey_y <- c(12, 15, 9, 18, 11, 14, 20, 8, 16, 13, 10, 17)
 survey_weight <- c(20, 20, 25, 25, 30, 30, 15, 15, 40, 40, 10, 10)
