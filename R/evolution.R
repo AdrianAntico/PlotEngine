@@ -63,16 +63,21 @@
  proxy$chart<-out;proxy$applied_chart<-out;proxy$frame_dirty<-FALSE;invisible(proxy)
 }
 .vi_frame_binding <- function(proxy) {
- keys<-c("frame_source","frame_template","frame_keys","frame_collection","frame_settings","frame_binding_sequence")
+ keys<-c("frame_source","frame_template","frame_keys","frame_collection","frame_settings","frame_binding_sequence","frame_uniform_shape")
  stats::setNames(lapply(keys,function(k)proxy[[k]]),keys)
 }
 .vi_frame_binding_set <- function(proxy,binding) {
- for(k in c("frame_source","frame_template","frame_keys","frame_collection","frame_settings","frame_binding_sequence"))proxy[[k]]<-binding[[k]]
+ for(k in c("frame_source","frame_template","frame_keys","frame_collection","frame_settings","frame_binding_sequence","frame_uniform_shape"))proxy[[k]]<-binding[[k]]
  proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
  invisible(proxy)
 }
 .vi_playback_receipt <- function(proxy,ack) {
  p<-ack$playback
+ if(!is.null(proxy$frame_style_pending_sequence)&&identical(ack$request$token,proxy$token)&&identical(as.integer(ack$request$sequence),proxy$frame_style_pending_sequence)) {
+  if(identical(ack$status,"refused"))proxy$frame_template<-proxy$frame_style_prior_template
+  if(identical(ack$status,"failed")){proxy$frame_template<-NULL;proxy$frame_uniform_shape<-FALSE}
+  if(ack$status%in%c("applied","refused","failed")){proxy$frame_style_pending_sequence<-NULL;proxy$frame_style_prior_template<-NULL}
+ }
  if(!is.null(proxy$frame_pending_sequence)){
   if(identical(ack$status,"applied")&&!is.null(p$id)&&identical(p$id,proxy$frame_collection)){
    proxy$frame_applied_binding<-.vi_frame_binding(proxy);proxy$frame_pending_sequence<-NULL
@@ -144,6 +149,7 @@ vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FA
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option,navigation=navigation,frame_order=frame_order,initial_chart=first)
  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
  widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
+ attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_uniform_shape")<-all(vapply(spec$frames,function(m)is.null(m$widget)||identical(.vi_style_shape(m$widget$option),.vi_style_shape(widget$x$option)),logical(1)))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_frame_presentation")<-lapply(spec$frames,function(m)attr(m$widget,"vi_presentation_native"))
  widget
 }
@@ -160,6 +166,8 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
  .vi_send(proxy,"frames",spec=spec)
  proxy$frame_settings<-mget(c("labels","interval","loop","autoplay","show_controls","playback_group","transport","navigation","frame_order"),envir=environment(),inherits=FALSE)
  proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
+ proxy$frame_uniform_shape<-all(vapply(spec$frames,function(m)identical(.vi_style_shape(m$widget$option),.vi_style_shape(spec$frames[[1]]$widget$option)),logical(1)))
+ proxy$frame_style_pending_sequence<-NULL;proxy$frame_style_prior_template<-NULL
  proxy$frame_binding_sequence<-proxy$sequence
  proxy$frame_pending_sequence<-proxy$sequence;invisible(proxy)
 }
@@ -249,6 +257,17 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
   sample<-.vi_frame_chart(template,proxy$frame_source,if(is.null(proxy$frame_position))1L else proxy$frame_position)
   controls<-if(inherits(sample,"vi_visualization"))sample$specification$controls else sample$controls
   vi_events(proxy,on=controls$on)
+ }
+ # Presentation-only edits send no supplied observations or frame registry.
+ if(isTRUE(proxy$frame_uniform_shape)&&!is.null(proxy$frame_collection)&&is.null(proxy$frame_pending_sequence)&&is.null(proxy$frame_style_pending_sequence)&&!any(c("on_click","on_hover")%in%names(values))) {
+  old<-.vi_chart_message(proxy$chart,FALSE,TRUE,"auto")$widget
+  next_chart<-transform(proxy$chart);new<-.vi_chart_message(next_chart,FALSE,TRUE,"auto")$widget
+  ops<-.vi_style_delta(old$option,new$option)
+  if(!is.null(ops)&&identical(old$controls,new$controls)) {
+   prior_template<-proxy$frame_template;proxy$chart<-next_chart;proxy$frame_template<-template
+   .vi_send(proxy,"frame_style",ops=ops,collection=proxy$frame_collection)
+   proxy$frame_style_prior_template<-prior_template;proxy$frame_style_pending_sequence<-proxy$sequence;return(invisible(proxy))
+  }
  }
  settings<-proxy$frame_settings
  if(is.null(settings))settings<-list()

@@ -793,6 +793,19 @@ HTMLWidgets.widget({
       return copy;
     }
 
+    // Describe authored intent, not private selection/transport dimensions.
+    // Callers can supply detailed accessible text or explicitly disable aria.
+    function accessibleOption(option) {
+      if (!option || (option.aria && option.aria.enabled === false)) return option;
+      var aria = option.aria || {}, label = aria.label || {};
+      if (label.description != null) return option;
+      var title = Array.isArray(option.title) ? option.title[0] : option.title;
+      var series = Array.isArray(option.series) ? option.series : option.series ? [option.series] : [];
+      var names = series.map(function(s) { return (s.name ? String(s.name) + " (" : "") + String(s.type || "custom") + (s.name ? ")" : ""); });
+      var description = (title && title.text ? String(title.text) + ". " : "") + "Interactive visualization" + (names.length ? ". Supplied series: " + names.join(", ") + "." : ".");
+      return Object.assign({}, option, {aria: Object.assign({}, aria, {enabled: true, label: Object.assign({}, label, {description: description})})});
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
       shown = keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""));
@@ -803,7 +816,7 @@ HTMLWidgets.widget({
         }
         shown = quiet;
       }
-      return detachVisualMap(shown);
+      return detachVisualMap(accessibleOption(shown));
     }
 
     function ensureViThemes() {

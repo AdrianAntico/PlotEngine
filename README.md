@@ -1,5 +1,7 @@
 # VisualizationIntelligence
 
+[Product Completion 4.0 workflows](inst/PRODUCT_COMPLETION_4.md): compact player restyling, editable reports, coordinated live updates, and keyboard navigation.
+
 Charts from R that look finished before you touch a theme.
 
 Pass a table or a native [Apache ECharts](https://echarts.apache.org/) option. The installed widget draws it with the harbor theme `vi`, or `vi-dark` when you ask for it. A field you set replaces that default. You do not configure dozens of colors, fonts, and gaps to get a chart you can show someone.

@@ -182,6 +182,8 @@
       if(x.op==='frames') {
         root.VIPlayer.attach(t.el,x.spec,x.initial,{update:root.VisualizationIntelligence.updateMany,state:root.VisualizationIntelligence.state,emit:function(el){return emit(target(el),false);}});
         t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
+      } else if(x.op==='frame_style') {
+        root.VIPlayer.restyle(t.el,x.ops,x.collection,x.controls);t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
       } else if(x.op==='playback') {
         if(x.command==='seek')root.VIPlayer.seek(t.el,x.index);else if(x.command==='play')root.VIPlayer.play(t.el,{interval:x.interval,loop:x.loop});else if(x.command==='pause')root.VIPlayer.pause(t.el);else throw Error('VI_PLAYBACK: unknown command');
         t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
@@ -239,7 +241,7 @@
       // Acknowledgement is explicitly model application, not a claim of animation completion.
       var result=emit(t,false);if(complete)complete(s.revision);return result;
     } catch(e) {
-      if(['frames','playback'].includes(x.op)){t=target(t.el);s=state(t);if(s.needsRecovery)mutating=true;}
+      if(['frames','playback','frame_style'].includes(x.op)){t=target(t.el);s=state(t);if(s.needsRecovery)mutating=true;}
       s.status=mutating ? 'failed' : 'refused';s.stage='not_applied';s.error=String(e.message || e);
       if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
       if(mutating){s.metadata=null;s.metadata_status='uncertain';s.needsRecovery=true;}
@@ -292,6 +294,7 @@
     attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.error=null;s.stage='model_applied';s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';s.status='mounted';if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
     updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset,player_frame:u.player_frame};})});},
     registerFrames:function(value,wire,initial){var x=decode(wire);x.id=target(value).el.id;x.initial=initial;return run(x);},
+    restyleFrames:function(value,wire){var x=decode(wire);x.id=target(value).el.id;return run(x);},
     seek:function(value,index){var t=target(value);return run({id:t.el.id,op:'playback',command:'seek',index:index});},
     play:function(value,settings){var t=target(value);settings=settings||{};return run({id:t.el.id,op:'playback',command:'play',interval:settings.interval,loop:settings.loop});},
     pause:function(value){var t=target(value);return run({id:t.el.id,op:'playback',command:'pause'});},

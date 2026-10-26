@@ -124,6 +124,9 @@
 
 .vi_scene_text <- function(row, field, label, required) {
   value <- row[[field]]
+  # Tabular root groups and ungrouped nodes express omission as NA.
+  # Required identities/endpoints still take the strict branch below.
+  if (!required && is.atomic(value) && length(value) == 1L && is.na(value)) return(NULL)
   if (is.null(value)) {
     if (required) {
       stop(sprintf("`%s` is required.", label), call. = FALSE)

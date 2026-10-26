@@ -26,15 +26,19 @@
   payload
  }
  initial<-apply(widget$x)
+ fast<-.vi_style_widget(widget,initial);if(!is.null(fast))return(fast)
  for(i in seq_along(widget$jsHooks$render)) {
   hook<-widget$jsHooks$render[[i]]
   if(!is.null(hook$data$wire)&&identical(hook$code,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}")) {
    message<-.vi_wire_read(hook$data$wire);spec<-message$spec
+   overlays<-Filter(function(h)identical(h$code,.vi_style_hook),widget$jsHooks$render)
+   if(length(overlays))for(j in seq_along(spec$frames))if(!is.null(spec$frames[[j]]$widget))spec$frames[[j]]$widget$option<-.vi_style_apply_r(spec$frames[[j]]$widget$option,attr(overlays[[1]],"vi_style_ops"))
    intent<-attr(hook,"vi_frame_presentation");next_intent<-vector("list",length(spec$frames))
    for(j in seq_along(spec$frames))if(!is.null(spec$frames[[j]]$widget)) {
     payload<-spec$frames[[j]]$widget
     if(length(intent)>=j)attr(payload,"vi_presentation_native")<-intent[[j]]
     if(is.null(payload$controls))payload$controls<-spec$controls
+    if(length(overlays)){for(n in names(attr(overlays[[1]],"vi_style_controls")))payload$controls[n]<-attr(overlays[[1]],"vi_style_controls")[n];attr(payload,"vi_presentation_native")<-attr(overlays[[1]],"vi_style_intent")}
     spec$frames[[j]]$widget<-apply(payload)
     next_intent[j]<-list(attr(spec$frames[[j]]$widget,"vi_presentation_native"))
    }
@@ -43,6 +47,7 @@
    hook$data$wire<-.vi_live_wire(message);attr(hook,"vi_frame_presentation")<-next_intent;widget$jsHooks$render[[i]]<-hook
   }
  }
+ widget$jsHooks$render<-Filter(function(h)!identical(h$code,.vi_style_hook),widget$jsHooks$render)
  widget$x<-initial
  widget
 }

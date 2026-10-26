@@ -664,3 +664,21 @@ Identity selection supersedes earlier name-linked behavior for scenes. Scene ite
 ## Engine-error recovery and mount ordering
 
 Successful ordinary updates keep their instance. Mutating engine exceptions mark recovery_required and analytical metadata uncertain; a known complete update explicitly remounts through the owned replacement lifecycle and reports old/new identities. Queued Shiny batches wait all targets up to five seconds, preserve overlapping arrival order, and refuse each output on timeout. The mount queue is bounded to256 jobs. Stale refusals never replace a newer applied receipt. See inst/UPDATE_RECOVERY.md (installed as UPDATE_RECOVERY.md) for scopes and recovery.
+
+## Presentation-only supplied-frame updates (Product Completion 4.0)
+
+Named presentation edits reuse the existing supplied-frame/player lifecycle.
+Uniform chart-family players retain their authored frame wire and carry a compact
+presentation overlay; observations, encodings, metadata and typed identities do
+not enter that overlay. An acknowledged live collection receives the additive
+internal `frame_style` operation on the existing update 1.0.0 transport. It applies
+through the same renderer, selection restoration and acknowledgement path as a
+frame seek. It does not create another chart or rendering engine.
+
+Data, component identities/types and callback/initialization changes are excluded
+from this fast path. Such edits retain the complete existing bind/compile path.
+Data-dependent scene paints can also require that path. A refused live style edit
+restores its R recipe. Model acknowledgement still does not assert finished paint.
+The player readback `presentation` field reports authored versus path-overlay
+presentation and the current override-path count. Existing public customization
+arguments remain the configuration interface; path operations are transport detail.

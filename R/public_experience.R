@@ -1,6 +1,6 @@
 # One-call names share the retained hybrid chart and printing lifecycle.
 
-Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,orientation=c("vertical","horizontal")) {
+Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,orientation=c("vertical","horizontal"),description=NULL) {
  orientation<-match.arg(orientation)
  physical_native<-NULL
  if(orientation=="horizontal") {
@@ -28,12 +28,12 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
-Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL) {
+Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -50,12 +50,12 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
-Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL) {
+Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -72,12 +72,12 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
-Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL) {
+Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL) {
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -94,7 +94,7 @@ Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }

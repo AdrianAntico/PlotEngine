@@ -1,3 +1,13 @@
+## Spatial visual-motion boundary
+
+Ordinary 3D constructors set `viVisualMotion=FALSE`, so current native coordinate readback remains the supplied frame immediately after an update. `native=list(viVisualMotion="matched-vertices")` explicitly enables the renderer's visual-only glide; the mathematical-evolution example opts in. In that mode native ECharts model/callback/readback coordinates may be intermediate paint for about1500ms while supplied-frame metadata identifies the target. The private supplied-frame target is not a qualified public readback contract. Do not treat interpolated paint as additional analytical observations. Default motion remains off pending that public transition/data boundary; no payload/update contract version changes.
+
+## Current extension-asset integration (2026-10-25)
+
+Grok source `fec0c34f710fcf95400e0c751a02540c5203f1bb` adds the locally bundled **echarts-gl 2.1.0** extension while preserving the **ECharts 6.1.0** pin and payload **0.1.1** contract. This current development policy supersedes the historical no-GL/later-extension exclusions in the earlier sections below; those statements remain historical evidence, not current asset behavior. The extension ships with every widget, including ordinary 2D exports, enabling supported native 2D/3D live changes without asynchronous dependency installation or chart reinitialization. No D3, echarts4r binding, ecStat or remote CDN dependency is introduced.
+
+Installed asset assertions require the exact local GL version. The supplied dimensional-evolution example actually paints WebGL and switches 2D/3D through one chart instance; 24 changes retain bounded DOM canvases (one 2D canvas plus the retained GL layer). This is scoped lifecycle evidence, not a sustained heap/GPU-memory plateau or all GL-family qualification. Ordinary exports pay the GL bundle size/parse cost. Conditional or lazy loading remains renderer-owned performance work and must retain explicit live-update behavior and offline export assets.
+
 # VisualizationIntelligence rendering contract
 
 Payload, controls, and chart objects remain version 0.1.1. Package 0.2.0
@@ -654,3 +664,21 @@ Identity selection supersedes earlier name-linked behavior for scenes. Scene ite
 ## Engine-error recovery and mount ordering
 
 Successful ordinary updates keep their instance. Mutating engine exceptions mark recovery_required and analytical metadata uncertain; a known complete update explicitly remounts through the owned replacement lifecycle and reports old/new identities. Queued Shiny batches wait all targets up to five seconds, preserve overlapping arrival order, and refuse each output on timeout. The mount queue is bounded to256 jobs. Stale refusals never replace a newer applied receipt. See inst/UPDATE_RECOVERY.md (installed as UPDATE_RECOVERY.md) for scopes and recovery.
+
+## Presentation-only supplied-frame updates (Product Completion 4.0)
+
+Named presentation edits reuse the existing supplied-frame/player lifecycle.
+Uniform chart-family players retain their authored frame wire and carry a compact
+presentation overlay; observations, encodings, metadata and typed identities do
+not enter that overlay. An acknowledged live collection receives the additive
+internal `frame_style` operation on the existing update 1.0.0 transport. It applies
+through the same renderer, selection restoration and acknowledgement path as a
+frame seek. It does not create another chart or rendering engine.
+
+Data, component identities/types and callback/initialization changes are excluded
+from this fast path. Such edits retain the complete existing bind/compile path.
+Data-dependent scene paints can also require that path. A refused live style edit
+restores its R recipe. Model acknowledgement still does not assert finished paint.
+The player readback `presentation` field reports authored versus path-overlay
+presentation and the current override-path count. Existing public customization
+arguments remain the configuration interface; path operations are transport detail.
