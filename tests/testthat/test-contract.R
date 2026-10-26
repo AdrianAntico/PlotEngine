@@ -133,7 +133,7 @@ test_that("the foundation imports htmlwidgets and not the refused packages", {
   expect_no_match(suggests, "dplyr|tibble|echarts4r|echarty|crosstalk|countrycode|data\\.tree")
   expect_match(suggests, "\\bshiny\\b")
   expect_identical(description[["Version"]], "0.3.0")
-  expect_identical(description[["License"]], "AGPL (>= 3)")
+  expect_identical(description[["License"]], "AGPL (>= 3) + file LICENSE")
 })
 
 test_that("the installed contract and the pinned ECharts build are present", {
