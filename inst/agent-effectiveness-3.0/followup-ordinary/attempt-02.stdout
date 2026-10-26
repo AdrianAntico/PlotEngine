@@ -1,0 +1,455 @@
+INPUTS
+List of 3
+ $ ordinary:Classes 'data.table' and 'data.frame':	3 obs. of  5 variables:
+  ..$ id      : chr [1:3] "Q1" "Q2" "Q3"
+  ..$ actual  : num [1:3] 42 53 48
+  ..$ adjusted: num [1:3] 44 51 49
+  ..$ planned : num [1:3] 45 50 55
+  ..$ rate    : num [1:3] 0.12 0.17 0.15
+  ..- attr(*, ".internal.selfref")=<externalptr> 
+ $ states  :Classes 'data.table' and 'data.frame':	9 obs. of  7 variables:
+  ..$ scenario: chr [1:9] "baseline" "baseline" "baseline" "baseline" ...
+  ..$ time    : num [1:9] 0 0 0.5 0.5 3 0 0 2 2
+  ..$ id      : chr [1:9] "A" "B" "B" "A" ...
+  ..$ x       : num [1:9] 0 1 2 1 3 0 1 4 2
+  ..$ y       : num [1:9] 1 2 4 3 5 2 3 6 4
+  ..$ xend    : num [1:9] 0.5 1.5 2.5 1.5 3.5 0.5 1.5 4.5 2.5
+  ..$ yend    : num [1:9] 1.5 2.5 4.5 3.5 5.5 2.5 3.5 6.5 4.5
+  ..- attr(*, ".internal.selfref")=<externalptr> 
+ $ ranking :List of 5
+  ..$ point   :List of 2
+  .. ..$ order : chr [1:2] "B" "A"
+  .. ..$ scores: num [1:2] 8 9
+  ..$ best    :List of 1
+  .. ..$ probabilities: Named num [1:2] 0.4 0.6
+  .. .. ..- attr(*, "names")= chr [1:2] "A" "B"
+  ..$ expected:List of 1
+  .. ..$ expected_rank: Named num [1:2] 1.6 1.4
+  .. .. ..- attr(*, "names")= chr [1:2] "A" "B"
+  ..$ pairs   :List of 1
+  .. ..$ matrix: num [1:2, 1:2] 0.5 0.7 0.3 0.5
+  .. .. ..- attr(*, "dimnames")=List of 2
+  .. .. .. ..$ : chr [1:2] "A" "B"
+  .. .. .. ..$ : chr [1:2] "A" "B"
+  ..$ copula  :List of 2
+  .. ..$ probabilities: Named num [1:2] 0.55 0.45
+  .. .. ..- attr(*, "names")= chr [1:2] "B" "A"
+  .. ..$ interval     :List of 2
+  .. .. ..$ q025: Named num [1:2] 0.5 0.4
+  .. .. .. ..- attr(*, "names")= chr [1:2] "B" "A"
+  .. .. ..$ q975: Named num [1:2] 0.6 0.5
+  .. .. .. ..- attr(*, "names")= chr [1:2] "B" "A"
+
+HELP  vi_discover 
+_D_i_s_c_o_v_e_r _c_a_p_a_b_i_l_i_t_i_e_s _t_h_r_o_u_g_h _d_e_c_l_a_r_e_d _a_n_a_l_y_t_i_c_a_l _i_n_t_e_n_t
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Matches declared phrases and tokens in the authoritative
+     capability catalog. Does not infer scientific meaning or input
+     roles from column names.
+
+_U_s_a_g_e:
+
+     vi_discover(intent = NULL, limit = 5L, include_unavailable = FALSE,
+       compact = FALSE, roles = NULL, interactions = NULL,
+       executable = FALSE, input_kind = NULL)
+     ## S3 method for class 'vi_discovery'
+     print(x, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  intent: A nonempty analytical intent, or NULL for a compact start
+          guide.
+
+   limit: Maximum number of results, a positive integer.
+
+include_unavailable: Include roadmap and deferred catalog records.
+
+ compact: Return small executable cards; full discovery descriptions
+          remain the default.
+
+   roles: Explicit available primary constructor mapping-role names,
+          not observed column names. All required roles must be
+          available. NULL does not filter.
+
+interactions: Required declared interaction IDs: tooltip, multi_view,
+          supplied_frames or identity_selection. Unknown IDs refuse
+          explicitly.
+
+executable: Require an implemented shared-spec constructor.
+
+input_kind: Explicit primary representation: table,
+          prepared_distribution, prepared_network, prepared_hierarchy
+          or prepared_process. Does not inspect or transform inputs.
+
+       x: Discovery results.
+
+     ...: Reserved print arguments.
+
+_D_e_t_a_i_l_s:
+
+     Templates name example columns and external data references.
+     Modify them explicitly for your supplied inputs and pass them to
+     'vi_spec_render'. A workflow-only match is not a standalone
+     constructor. Related capability IDs describe declared
+     complementary views; discovery does not automatically expand or
+     infer analytical relationships. Compatibility filters narrow
+     constructors, while external state/identity requirements remain
+     explicit. Matching is deterministic lexical retrieval, not a
+     language model or a scientific recommendation. Existing evidence
+     remains bound to its original source.
+
+_V_a_l_u_e:
+
+     With no intent, a small named start guide. Otherwise a compact
+     list of capability records with required inputs,
+     constructor-specific shared specifications, workflow references
+     and explicit limitations. Printing returns the input invisibly.
+
+_E_x_a_m_p_l_e_s:
+
+     vi_discover()
+     vi_discover("compare supplied effect intervals")
+     vi_discover("joint posterior")
+     
+
+HELP  vi_spec 
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+HELP  vi_spec_modify 
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+HELP  vi_spec_patch 
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+HELP  vi_board 
+_A_r_r_a_n_g_e _i_n_d_e_p_e_n_d_e_n_t _c_h_a_r_t_s _o_n _a _p_l_a_c_e_m_e_n_t _b_o_a_r_d.
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Each panel keeps its own ECharts option. The board places cells
+     with CSS grid. 'link' copies each widget and sets the same 'group'
+     and 'connect = TRUE' so the widget calls 'echarts.connect'. The
+     caller's chart is left unchanged. A panel that already has a
+     different group stops the board. Flowing cells use
+     'repeat(auto-fit, minmax())'. Placed cells use explicit 1-based
+     'row' and 'col' spans. A container query collapses the board to
+     one column when the board is at most 720px wide.
+
+_U_s_a_g_e:
+
+     vi_board(
+       panels,
+       columns = NULL,
+       link = NULL,
+       min_column = "280px",
+       gap = "16px",
+       link_mode = c("all", "selection")
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+link_mode: all shares native positional actions and supplied-identity
+          selection. selection shares only identities, suitable for
+          differently ordered or differently coordinated tables.
+
+  panels: A nonempty list of 'vi_panel()' cells or charts.
+
+ columns: Column count. For a placed board, 'NULL' uses the furthest
+          occupied column. For a flowing board, 'NULL' sizes columns
+          with 'minmax(min_column, 1fr)'; a count uses that many equal
+          columns.
+
+    link: A group id shared by every panel, or 'NULL'.
+
+min_column: Minimum column size for a flowing board.
+
+     gap: CSS gap between cells.
+
+_V_a_l_u_e:
+
+     A 'vi_board' of version '"0.2.0"'.
+
+
+HELP  vi_design_register 
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+HELP  vi_design 
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+HELP  vi_export 
+_E_x_p_o_r_t _a _V_I _d_i_s_p_l_a_y _w_i_t_h _l_o_c_a_l _a_s_s_e_t_s _a_n_d _i_n_t_e_g_r_i_t_y _r_e_c_e_i_p_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Saves the existing chart lifecycle with local assets, original
+     license notices and a SHA-256 inventory. Requires the suggested
+     digest package.
+
+_U_s_a_g_e:
+
+     vi_export(x, path, title = "VisualizationIntelligence display")
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: A VI chart, widget, board, tabs or sections.
+
+    path: A new directory under an existing parent. Existing paths
+          refuse.
+
+   title: Browser document title.
+
+_D_e_t_a_i_l_s:
+
+     Data and JavaScript callbacks are embedded. Export only material
+     the recipient may receive. No RDS or source is copied. Evolution
+     starts at the authored frame. Host access control belongs to the
+     consumer; this is not authentication or a sandbox. Integrity
+     hashes are not a signature.
+
+_V_a_l_u_e:
+
+     Invisible receipt containing index and manifest paths.
+
+
+HELP  vi_spec_render 
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+HELP  vi_selection 
+_L_i_n_k _C_a_r_t_e_s_i_a_n _c_h_a_r_t_s _b_y _s_u_p_p_l_i_e_d _e_n_t_i_t_y _i_d_e_n_t_i_t_i_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Adds typed identity mapping without row-object transport. Labels
+     and row order do not define identity. Repeated entity selection is
+     explicit. Direct primary-table series can share selection with
+     grouped marks and process scenes; interval connection glyphs are
+     not entity marks.
+
+_U_s_a_g_e:
+
+     vi_selection(chart, keys = NULL, kind = c("node", "relationship"),
+       mode = c("multiple", "single", "none"), scope = c("row", "entity"))
+     
+_A_r_g_u_m_e_n_t_s:
+
+   chart: A retained ordinary/grouped Cartesian chart or process scene.
+
+    keys: Identity column names, including composite keys.
+
+    kind: Entity role shared with process scenes.
+
+    mode: Multiple, single or disabled selection.
+
+   scope: row requires unique row identities; entity allows repeated
+          supplied identities and selects all their marks.
+
+_V_a_l_u_e:
+
+     A retained chart; use vi_widget or vi_update to render it.
+

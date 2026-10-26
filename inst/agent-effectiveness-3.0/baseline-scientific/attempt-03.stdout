@@ -1,0 +1,987 @@
+VI intent discovery: 8 result(s) for supplied state vector
+echarts.bar | SHARED_SPEC | Bar
+echarts.sankey | SHARED_SPEC | Sankey
+analytical.density | SHARED_SPEC | Density
+analytical.ternary | SHARED_SPEC | Supplied ternary compositions
+analytical.phase_space | SHARED_SPEC | Supplied phase-space evolution
+echarts.line | SHARED_SPEC | Line
+echarts.heatmap | SHARED_SPEC_TEMPLATE | Heatmap
+compose.interval_band | SHARED_SPEC | Supplied uncertainty band
+List of 8
+ $ :List of 16
+  ..$ id                 : chr "echarts.bar"
+  ..$ label              : chr "Bar"
+  ..$ family             : chr "bar"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "comparative_multidimensional"
+  ..$ matched_phrases    :List of 1
+  .. ..$ : chr "supplied counts"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 2
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "x"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "category"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "y"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "value"
+  .. .. ..$ supplied_semantics: chr "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ mapping_roles           :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "category"
+  .. .. .. .. ..$ y: chr "value"
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ supported_interactions  :List of 4
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. .. ..$ : chr "supplied_frames"
+  .. .. .. ..$ : chr "identity_selection"
+  .. .. ..$ interaction_requirements:List of 2
+  .. .. .. ..$ supplied_frames   : chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
+  .. .. .. ..$ identity_selection: chr "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied table"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 3
+  .. .. ..$ : chr "category"
+  .. .. ..$ : chr "value"
+  .. .. ..$ : chr "optional group/stack"
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "series.type=bar"
+  ..$ workflows          : list()
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 2
+  .. .. .. ..$ : chr "native option palette/typography"
+  .. .. .. ..$ : chr "registered theme via renderer when compatible"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "legend/tooltip where meaningful"
+  .. .. .. ..$ : chr "explicit native component references"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "series.type=bar"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 3
+  .. ..$ : chr "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qua"| __truncated__
+  .. ..$ : chr "Independent final frozen-source review/affected challenges and canonical release gate admission."
+  .. ..$ : chr "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+ $ :List of 16
+  ..$ id                 : chr "echarts.sankey"
+  ..$ label              : chr "Sankey"
+  ..$ family             : chr "sankey"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "network_structure"
+  ..$ matched_phrases    :List of 1
+  .. ..$ : chr "state transitions"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "vi_prepare_network output: supplied nodes and links"
+  .. .. ..$ roles             : list()
+  .. .. ..$ supplied_semantics: chr "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_sankey"
+  .. .. ..$ mapping_roles           : list()
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "vi_prepare_network output: supplied nodes and links"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_sankey"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "prepared_network"
+  .. .. ..$ required_roles          : list()
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "prepared_network"
+  .. .. .. .. ..$ structure: chr "vi_prepare_network output: supplied nodes and links"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 4
+  .. .. ..$ : chr "nodes"
+  .. .. ..$ : chr "source"
+  .. .. ..$ : chr "target"
+  .. .. ..$ : chr "supplied flow value"
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "series.type=sankey"
+  ..$ workflows          :List of 1
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "staged-flows"
+  .. .. ..$ entry  : chr "examples/staged-flows.R"
+  .. .. ..$ app    : chr "examples/staged-flows-app.R"
+  .. .. ..$ receipt: chr "examples/staged-flows/browser-results.json"
+  .. .. ..$ renders:List of 2
+  .. .. .. ..$ : chr "examples/staged-flows/edge-tooltip.png"
+  .. .. .. ..$ : chr "examples/staged-flows/intervention.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 2
+  .. .. .. ..$ : chr "vi_theme report/midnight/paper/presentation; reusable palette/font/background/axis/legend/tooltip/label settings"
+  .. .. .. ..$ : chr "vi_style retained reapplication; native family options through series_options"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "legend/tooltip where meaningful"
+  .. .. .. ..$ : chr "explicit native component references"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "series.type=sankey"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 1
+  .. ..$ : chr "Requires supplied nonnegative acyclic flows; no balancing, conservation inference or cycle unrolling."
+ $ :List of 16
+  ..$ id                 : chr "analytical.density"
+  ..$ label              : chr "Density"
+  ..$ family             : chr "analytical"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "probability_uncertainty"
+  ..$ matched_phrases    :List of 1
+  .. ..$ : chr "supplied density"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "vi_prepare_distribution output with density x/y"
+  .. .. ..$ roles             : list()
+  .. .. ..$ supplied_semantics: chr "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_distribution"
+  .. .. ..$ mapping_roles           : list()
+  .. .. ..$ required_args           :List of 1
+  .. .. .. ..$ : chr "kind"
+  .. .. ..$ input_structure         : chr "vi_prepare_distribution output with density x/y"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_distribution"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. .. ..$ kind: chr "density"
+  .. .. ..$ input_kind              : chr "prepared_distribution"
+  .. .. ..$ required_roles          : list()
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "prepared_distribution"
+  .. .. .. .. ..$ structure: chr "vi_prepare_distribution output with density x/y"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Supplied density ordinates and scenario/profile/model identifiers."
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "series and annotations for supplied quantities"
+  ..$ workflows          :List of 1
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "supplied-density"
+  .. .. ..$ entry  : chr "examples/supplied-density.R"
+  .. .. ..$ app    : chr "examples/supplied-density-app.R"
+  .. .. ..$ receipt: chr "examples/supplied-density/browser-results.json"
+  .. .. ..$ renders:List of 2
+  .. .. .. ..$ : chr "examples/supplied-density/alternative.png"
+  .. .. .. ..$ : chr "examples/supplied-density/six-panels.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 2
+  .. .. .. ..$ : chr "native option palette/typography"
+  .. .. .. ..$ : chr "registered theme via renderer when compatible"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "legend/tooltip where meaningful"
+  .. .. .. ..$ : chr "explicit native component references"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "series and annotations for supplied quantities"
+  ..$ ecosystem          :List of 1
+  .. ..$ :List of 8
+  .. .. ..$ package    : chr "ProbabilityEngine"
+  .. .. ..$ source_sha : chr "48e0b1e7f5cf7220b3a4c783a98149edd37e3f47"
+  .. .. ..$ entry_point: chr "pe_pdf(revision, x)"
+  .. .. ..$ output_path: chr "numeric return vector aligned to supplied x"
+  .. .. ..$ field_map  :List of 2
+  .. .. .. ..$ x: chr "caller evaluation coordinates"
+  .. .. .. ..$ y: chr "pe_pdf return"
+  .. .. ..$ status     : chr "SOURCE_INSPECTED"
+  .. .. ..$ limits     : chr "Check owner refusal before visualization; continuous density is not atom mass. Canonical R/pe.R inspected; inst"| __truncated__
+  .. .. ..$ owner_rule : chr "VI consumes supplied results; the named package retains computation and scientific meaning."
+  ..$ limits             :List of 1
+  .. ..$ : chr "No density fitting, normalization, posterior calculation or model selection."
+ $ :List of 16
+  ..$ id                 : chr "analytical.ternary"
+  ..$ label              : chr "Supplied ternary compositions"
+  ..$ family             : chr "scatter"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "comparative_multidimensional"
+  ..$ matched_phrases    :List of 2
+  .. ..$ : chr "state populations"
+  .. ..$ : chr "Supplied ternary compositions"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 3
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "a"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "a"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "b"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "b"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "c"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "c"
+  .. .. ..$ supplied_semantics: chr "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_ternary"
+  .. .. ..$ mapping_roles           :List of 3
+  .. .. .. ..$ : chr "a"
+  .. .. .. ..$ : chr "b"
+  .. .. .. ..$ : chr "c"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_ternary"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ a: chr "a"
+  .. .. .. .. ..$ b: chr "b"
+  .. .. .. .. ..$ c: chr "c"
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "a"
+  .. .. .. ..$ : chr "b"
+  .. .. .. ..$ : chr "c"
+  .. .. ..$ supported_interactions  :List of 3
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. .. ..$ : chr "supplied_frames"
+  .. .. ..$ interaction_requirements:List of 1
+  .. .. .. ..$ supplied_frames: chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied table"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Supplied fractional a/b/c coordinates and optional identities; original components remain tooltip dimensions."
+  .. ..$ option_paths:List of 2
+  .. .. ..$ : chr "series.type=scatter"
+  .. .. ..$ : chr "series.type=line"
+  ..$ workflows          :List of 1
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "supplied-compositions"
+  .. .. ..$ entry  : chr "examples/supplied-compositions.R"
+  .. .. ..$ app    : chr "examples/supplied-compositions-app.R"
+  .. .. ..$ receipt: chr "examples/supplied-compositions/browser-results.json"
+  .. .. ..$ renders:List of 1
+  .. .. .. ..$ : chr "examples/supplied-compositions/alternative.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 1
+  .. .. .. ..$ : chr "Existing native/VI presentation settings"
+  .. .. ..$ interactions :List of 1
+  .. .. .. ..$ : chr "Existing scenario/time/selection controls only where explicitly evidenced"
+  .. .. ..$ configuration:List of 2
+  .. .. .. ..$ : chr "series.type=scatter"
+  .. .. .. ..$ : chr "series.type=line"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 1
+  .. ..$ : chr "Fractional coordinates are supplied and assumed analytically valid; geometry alone does not validate a probability simplex."
+ $ :List of 16
+  ..$ id                 : chr "analytical.phase_space"
+  ..$ label              : chr "Supplied phase-space evolution"
+  ..$ family             : chr "custom"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "mathematical_geometry"
+  ..$ matched_phrases    :List of 3
+  .. ..$ : chr "vector field"
+  .. ..$ : chr "Supplied phase-space evolution"
+  .. ..$ : chr "vi_vector_field"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "x"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "x"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "y"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "y"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "xend"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "xend"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "yend"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "yend"
+  .. .. ..$ supplied_semantics: chr "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_vector_field"
+  .. .. ..$ mapping_roles           :List of 4
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "xend"
+  .. .. .. ..$ : chr "yend"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_vector_field"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 4
+  .. .. .. .. ..$ x   : chr "x"
+  .. .. .. .. ..$ y   : chr "y"
+  .. .. .. .. ..$ xend: chr "xend"
+  .. .. .. .. ..$ yend: chr "yend"
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 4
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "xend"
+  .. .. .. ..$ : chr "yend"
+  .. .. ..$ supported_interactions  :List of 3
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. .. ..$ : chr "supplied_frames"
+  .. .. ..$ interaction_requirements:List of 1
+  .. .. .. ..$ supplied_frames: chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied table"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Supplied vector endpoints, ordered trajectory vertices, current-state markers and irregular scenario/time registries."
+  .. ..$ option_paths:List of 3
+  .. .. ..$ : chr "series.type=custom"
+  .. .. ..$ : chr "series.type=line"
+  .. .. ..$ : chr "series.type=scatter"
+  ..$ workflows          :List of 1
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "phase-explorer"
+  .. .. ..$ entry  : chr "examples/phase-explorer.R"
+  .. .. ..$ app    : chr "examples/phase-explorer-app.R"
+  .. .. ..$ receipt: chr "examples/phase-explorer/browser-results.json"
+  .. .. ..$ renders:List of 1
+  .. .. .. ..$ : chr "examples/phase-explorer/phase-simulated.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 1
+  .. .. .. ..$ : chr "Existing native/VI presentation settings"
+  .. .. ..$ interactions :List of 1
+  .. .. .. ..$ : chr "Existing scenario/time/selection controls only where explicitly evidenced"
+  .. .. ..$ configuration:List of 3
+  .. .. .. ..$ : chr "series.type=custom"
+  .. .. .. ..$ : chr "series.type=line"
+  .. .. .. ..$ : chr "series.type=scatter"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 1
+  .. ..$ : chr "Bounded supplied states; no field/trajectory estimation or interpolated motion semantics."
+ $ :List of 16
+  ..$ id                 : chr "echarts.line"
+  ..$ label              : chr "Line"
+  ..$ family             : chr "line"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "comparative_multidimensional"
+  ..$ matched_phrases    :List of 1
+  .. ..$ : chr "supplied time series"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 2
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "x"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "time"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "y"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "value"
+  .. .. ..$ supplied_semantics: chr "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_line"
+  .. .. ..$ mapping_roles           :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_line"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "time"
+  .. .. .. .. ..$ y: chr "value"
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ supported_interactions  :List of 4
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. .. ..$ : chr "supplied_frames"
+  .. .. .. ..$ : chr "identity_selection"
+  .. .. ..$ interaction_requirements:List of 2
+  .. .. .. ..$ supplied_frames   : chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
+  .. .. .. ..$ identity_selection: chr "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied table"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 3
+  .. .. ..$ : chr "x"
+  .. .. ..$ : chr "y"
+  .. .. ..$ : chr "optional group/frame"
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "series.type=line"
+  ..$ workflows          : list()
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 2
+  .. .. .. ..$ : chr "vi_theme report/midnight/paper/presentation; reusable palette/font/background/axis/legend/tooltip/label settings"
+  .. .. .. ..$ : chr "vi_style retained reapplication; native family options through series_options"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "legend/tooltip where meaningful"
+  .. .. .. ..$ : chr "explicit native component references"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "series.type=line"
+  ..$ ecosystem          :List of 2
+  .. ..$ :List of 8
+  .. .. ..$ package    : chr "MathematicalIntelligence"
+  .. .. ..$ source_sha : chr "8c0e17e278f65b37090fcbb7dd4046a574bee369"
+  .. .. ..$ entry_point: chr "mathi_ode"
+  .. .. ..$ output_path: chr "payload$times; payload$y"
+  .. .. ..$ field_map  :List of 2
+  .. .. .. ..$ x: chr "payload$times"
+  .. .. .. ..$ y: chr "explicit selected payload$y column"
+  .. .. ..$ status     : chr "SOURCE_INSPECTED"
+  .. .. ..$ limits     : chr "Numerical trajectory is not calibrated scientific meaning. Canonical R/ode.R inspected; installed0.3.0 runtime "| __truncated__
+  .. .. ..$ owner_rule : chr "VI consumes supplied results; the named package retains computation and scientific meaning."
+  .. ..$ :List of 8
+  .. .. ..$ package    : chr "ForecastIntelligence"
+  .. .. ..$ source_sha : chr "338756c9093aae209cc50d6e2110a1d3290a98a6"
+  .. .. ..$ entry_point: chr "predict.fi_forecast_fit"
+  .. .. ..$ output_path: chr "returned forecast table"
+  .. .. ..$ field_map  :List of 3
+  .. .. .. ..$ x    : chr "spec$date column"
+  .. .. .. ..$ y    : chr "prediction"
+  .. .. .. ..$ group: chr "spec$group and target"
+  .. .. ..$ status     : chr "SOURCE_INSPECTED"
+  .. .. ..$ limits     : chr "Explicitly select target/group. Canonical R/forecast_engine_local.R inspected; uncertainty meaning and predicti"| __truncated__
+  .. .. ..$ owner_rule : chr "VI consumes supplied results; the named package retains computation and scientific meaning."
+  ..$ limits             :List of 1
+  .. ..$ : chr "Canonical publication is governed separately; unrestricted option parity not claimed."
+ $ :List of 16
+  ..$ id                 : chr "echarts.heatmap"
+  ..$ label              : chr "Heatmap"
+  ..$ family             : chr "heatmap"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "heatmap"
+  ..$ matched_phrases    :List of 1
+  .. ..$ : chr "supplied heatmap cells"
+  ..$ required_inputs    :List of 1
+  .. ..$ : chr "Supplied x/y cells and values; no grid estimation or aggregation."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "Heatmap"
+  .. .. ..$ mapping_roles           :List of 3
+  .. .. .. ..$ : chr "XVar"
+  .. .. .. ..$ : chr "YVar"
+  .. .. .. ..$ : chr "ZVar"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "Supplied x/y cells and values; no grid estimation or aggregation."
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "Heatmap"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ XVar: chr "x"
+  .. .. .. .. ..$ YVar: chr "y"
+  .. .. .. .. ..$ ZVar: chr "value"
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "XVar"
+  .. .. .. ..$ : chr "YVar"
+  .. .. .. ..$ : chr "ZVar"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "Supplied x/y cells and values; no grid estimation or aggregation."
+  ..$ construction_status: chr "SHARED_SPEC_TEMPLATE"
+  ..$ dimensions_geometry: NULL
+  ..$ workflows          :List of 1
+  .. ..$ :List of 3
+  .. .. ..$ id         : chr "agent-convenience"
+  .. .. ..$ entry      : chr "examples/agent-convenience.R"
+  .. .. ..$ description: chr "Discover and render supplied cell values and bin counts through shared specs."
+  ..$ composition        : NULL
+  ..$ time_scenario      : NULL
+  ..$ customization      : NULL
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 1
+  .. ..$ : chr "Equal-spaced rectangular grid for supplied surface views; no interpolation, derivative or marginal calculations."
+ $ :List of 16
+  ..$ id                 : chr "compose.interval_band"
+  ..$ label              : chr "Supplied uncertainty band"
+  ..$ family             : chr "line"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "probability_uncertainty"
+  ..$ matched_phrases    :List of 2
+  .. ..$ : chr "state space forecast"
+  .. ..$ : chr "Supplied uncertainty band"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "table plus supplied uncertainty references"
+  .. .. ..$ roles             :List of 2
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "x"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "time"
+  .. .. .. ..$ :List of 4
+  .. .. .. .. ..$ name          : chr "y"
+  .. .. .. .. ..$ required      : logi TRUE
+  .. .. .. .. ..$ representation: chr "column-name string"
+  .. .. .. .. ..$ example       : chr "estimate"
+  .. .. ..$ supplied_semantics: chr "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_interval_fan"
+  .. .. ..$ mapping_roles           :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           :List of 2
+  .. .. .. ..$ : chr "intervals"
+  .. .. .. ..$ : chr "metadata"
+  .. .. ..$ input_structure         : chr "table plus supplied uncertainty references"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_interval_fan"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "time"
+  .. .. .. .. ..$ y: chr "estimate"
+  .. .. .. ..$ args    :List of 2
+  .. .. .. .. ..$ intervals:List of 1
+  .. .. .. .. .. ..$ : chr "interval"
+  .. .. .. .. ..$ metadata :List of 1
+  .. .. .. .. .. ..$ uncertainty:List of 1
+  .. .. .. .. .. .. ..$ :List of 6
+  .. .. .. .. .. .. .. ..$ id    : chr "interval"
+  .. .. .. .. .. .. .. ..$ target:List of 2
+  .. .. .. .. .. .. .. .. ..$ table : chr "data"
+  .. .. .. .. .. .. .. .. ..$ column: chr "estimate"
+  .. .. .. .. .. .. .. ..$ lower :List of 2
+  .. .. .. .. .. .. .. .. ..$ table : chr "data"
+  .. .. .. .. .. .. .. .. ..$ column: chr "lower"
+  .. .. .. .. .. .. .. ..$ upper :List of 2
+  .. .. .. .. .. .. .. .. ..$ table : chr "data"
+  .. .. .. .. .. .. .. .. ..$ column: chr "upper"
+  .. .. .. .. .. .. .. ..$ kind  : chr "supplied interval"
+  .. .. .. .. .. .. .. ..$ level : num 0.9
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "table plus supplied uncertainty references"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Explicit estimates/endpoints/kind/level, supplied event-time values, or rectangle endpoints. No confidence/prob"| __truncated__
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "stack/custom series"
+  ..$ workflows          :List of 1
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "uncertainty-fan"
+  .. .. ..$ entry  : chr "examples/uncertainty-fan.R"
+  .. .. ..$ app    : chr "examples/uncertainty-fan-app.R"
+  .. .. ..$ receipt: chr "examples/uncertainty-fan/browser-results.json"
+  .. .. ..$ renders:List of 3
+  .. .. .. ..$ : chr "examples/uncertainty-fan/baseline.png"
+  .. .. .. ..$ : chr "examples/uncertainty-fan/intervention.png"
+  .. .. .. ..$ : chr "examples/uncertainty-fan/tooltip.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 2
+  .. .. .. ..$ : chr "vi_theme report/midnight/paper/presentation; reusable palette/font/background/axis/legend/tooltip/label settings"
+  .. .. .. ..$ : chr "vi_style retained reapplication; native family options through series_options"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "legend/tooltip where meaningful"
+  .. .. .. ..$ : chr "explicit native component references"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "stack/custom series"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 2
+  .. ..$ : chr "Forest: missing pair draws no glyph; one-sided/unbounded endpoints unsupported."
+  .. ..$ : chr "Rectangles only; arbitrary contour rings, holes and probability integration are not claimed."
+ - attr(*, "class")= chr [1:2] "vi_discovery" "list"
+ - attr(*, "catalog_version")= chr "0.3.0"
+ - attr(*, "discovery_version")= chr "1.0.0"
+ - attr(*, "intent")= chr "supplied state vector"
+VI intent discovery: 5 result(s) for position scatter
+echarts.scatter | SHARED_SPEC | Scatter
+echarts.scatter3D | CATALOG_ONLY | 3D Scatter
+compose.effectScatter | CATALOG_ONLY | Effect scatter
+analytical.residuals_scatter | SHARED_SPEC | Residuals.Scatter
+experience.measurement | COMPOSED_SPEC | Reliability and agreement
+[Human Experience 2.0](HUMAN_EXPERIENCE_2.md) extends these interfaces with direct families, consistent native customization, profile modification and one-call evolution.
+
+# Human and agent experience 1.0
+
+`Bars(dt, XVar, YVar)`, `Lines()`, `Areas()` and `Points()` are one-call retained charts that display automatically. They expose familiar column mappings and named axes, limits, labels, legends, colors, tooltips, padding, typography and mixed `layers`. `Forest()`, `Ternary()` and `Surface3D()` share the exact scientific owner's parameters. Existing `vi_*` APIs are retained.
+
+```r
+Bars(quarters, XVar="quarter", YVar=c("actual","planned"), title="Actual and planned")
+Bars(quarters,"quarter","actual",
+     layers=list(vi_layer("rate",type="line",axis="right")),secondary_label="Conversion")
+```
+
+Use ordinary `vi_layer`, `vi_facet`, `vi_evolution`, `vi_board`, `vi_tabs` and `vi_sections`. There is no second composition grammar or separate renderer. Retained charts remain usable by `vi_customize`, `vi_selection`, `vi_update` and portable export. Printing supplies the widget automatically; explicit widget construction is unnecessary.
+
+## Semantic design and portable registration
+
+```r
+look <- vi_design(mode="dark",colors="#38bdf8",harmony="analogous",style="presentation")
+chart <- vi_design_apply(Bars(quarters,"quarter","actual"),look)
+r <- vi_design_register(vi_design_registry(),"team",settings=list(mode="dark",font_size=16))
+chart <- vi_design_apply(chart,"team",r)
+copy <- vi_design_import(vi_design_export(r))
+```
+
+Settings include preferred, monochromatic, analogous, complementary and contrasting palettes, flat/gradient color, minimal/professional/presentation/scientific styles, typography, contrast, spacing, label density and interaction preference. They are presentation choices, not a claim of audited accessibility. Native scientific colors and glyph-specific styles can intentionally override global palettes. Role patches reuse the owner resolver; they do not rewrite scientific geometry. `vi` and `vi-dark` remain the base registered renderer themes. Theme-kind entries use existing `registerTheme`; style/preset/project/user entries reuse identical semantic settings. Registry values are explicitly passed and returned: no hidden mutable session registry. Duplicate registration refuses unless replace=TRUE. Versioned JSON export is deterministic and refuses existing files. Import never evaluates R code.
+
+Retained-chart explicit configuration/native options win semantic defaults; the final `native=` argument wins both. Applying a design to an already materialized native chart is an explicit presentation operation. Build evolution after applying the design so every registered frame uses it. Applying to an already-bound onRender/player widget refuses rather than quietly styling only its first frame. Ordinary boards/tabs/sections can be styled recursively through the same public operation.
+
+## Dataset-external specifications
+
+```r
+s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
+             args=list(title="Actual"),style=list(mode="dark"))
+vi_spec_render(s,data=list(quarters=quarters))
+```
+
+Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+
+`children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
+
+Explicit singleton `{javascript: "function(p){...}"}` nodes in native/interaction fields become htmlwidgets JS callbacks. This is executable JavaScript supplied by the caller, just like the native R interface; do not render untrusted callback specifications. There is no R expression evaluator. Future Python/Polars consumers can use the same JSON representation; no Python implementation is included.
+
+`vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `interactions=list(selection=list(keys="id",scope="entity"))` uses the same supplied-identity selection lifecycle. Event records accept explicit JavaScript nodes through existing vi_controls. Semantic style updates preserve the chart initialization controls; explicitly changing initialization-only native themes still requires a remount.
+
+`vi_spec_update(proxy,spec,data)` delegates to the supported `vi_update` acknowledgement lifecycle. Displays use existing `vi_update_many`; a spec does not create a new application state manager.
+
+## Installed runnable demonstrations
+
+Run `Rscript <installed examples/human-agent-experience.R> <new-output-directory>` to export ten real pages: bars, lines, mixed dual axes, light/dark semantic choices, registered theme, scientific forest/ternary, supplied-frame playback, native JavaScript, compiled agent chart and tabbed agent workspace. The script returns its chart list when sourced without arguments. Export includes registry/spec/readback artifacts and local assets.
+
+## Usability scope and limitations
+
+Maintained AutoPlots benchmark is `R/PlotFunctions_NEW.R` plus maintained helpers; legacy PlotFunctions.R is excluded. Its Bar/Line common workflow is one call, often with aggregation policy and many dotted native parameters. VI now matches one-call construction with direct prepared tables, automatic printing, autocomplete on named common settings and same-object layers/native updates. No blanket user-study or cross-package visual-superiority score is claimed. Existing scientific owner structural/transport restrictions remain. Full chart keyboard/contrast qualification, broad production concurrency and sustained browser/GPU memory qualification remain open under VI-UPDATE-1.0.
+
+## Analytical intent discovery
+
+[Capability Intelligence](CAPABILITY_INTELLIGENCE.md) documents Dots' declared-intent discovery against the same authoritative catalog. `vi_discover("compare supplied effect intervals")` returns required roles, executable shared-spec templates and actual workflows; it does not infer scientific meaning from columns. There are executable templates and curated intent families, including supplied scientific structures and all 16 scientific sprint workflows. Eleven ecosystem experiences are `COMPOSED_SPEC` boards over copied Intelligence returns. [Installed intent demonstration](examples/intent-discovery.R), [upstream output demonstration](examples/ecosystem-discovery.R), and [ecosystem agent demonstration](examples/ecosystem-agent.R) compile through this same specification API. Historical owner source identities and browser receipts remain distinct from later integration sources.
+# Run against the installed package. Optional argument: NEW output root.
+library(VisualizationIntelligence)
+quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),actual=c(42,53,48,68),planned=c(45,50,55,65),rate=c(.12,.17,.15,.23))
+bars<-Bars(quarters,"quarter",c("actual","planned"),title="Actual and planned",y_label="Orders",legend="bottom",padding=48)
+lines<-Lines(quarters,"quarter",c("actual","planned"),title="Quarterly trend",smooth=FALSE)
+mixed<-Bars(quarters,"quarter","actual",layers=list(vi_layer("rate",type="line",axis="right",color="#c43b52")),secondary_label="Conversion",title="Orders and conversion")
+light<-vi_design_apply(bars,vi_design(colors="#2563eb",harmony="analogous",style="minimal"))
+dark<-vi_design_apply(lines,vi_design(mode="dark",colors="#38bdf8",harmony="complementary",fill="gradient",style="presentation"))
+registry<-vi_design_registry()
+registry<-vi_design_register(registry,"research",settings=list(mode="light",style="scientific",colors=c("#185c74","#d88030"),font_family="Georgia"),kind="project")
+registry<-vi_design_register(registry,"plum",kind="theme",native=list(backgroundColor="#1c1428",color=c("#d8a5ff","#ffcc80"),textStyle=list(color="#f7edff")),settings=list(mode="dark"))
+registered<-vi_design_apply(bars,"plum",registry)
+effects<-data.table::data.table(term=c("Exposure A","Exposure B","Exposure C"),effect=c(.8,1.3,1.7),lower=c(.6,1.1,1.2),upper=c(1,1.6,2.1))
+forest<-Forest(effects,label="term",estimate="effect",lower="lower",upper="upper",reference=1,title="Supplied effects and intervals")
+parts<-data.table::data.table(a=c(.2,.4,.1),b=c(.3,.2,.6),c=c(.5,.4,.3))
+ternary<-Ternary(parts,"a","b","c",title="Supplied compositions")
+frames<-data.table::data.table(time=rep(c(0,2,9),each=4),id=rep(1:4,3),quarter=rep(quarters$quarter,3),actual=c(quarters$actual,quarters$actual+5,quarters$actual+10),planned=rep(quarters$planned,3))
+player<-vi_evolution(Bars(frames[time==0],"quarter",c("actual","planned"),title="Supplied evolution"),frames,time="time",keys="id",interval=400,loop=TRUE)
+agent<-vi_spec("Bars","quarters",mapping=list(XVar="quarter",YVar=c("actual","planned")),args=list(title="Compiled from a portable specification"),style=list(mode="dark",colors="#38bdf8",harmony="analogous"))
+compiled<-vi_spec_render(agent,list(quarters=quarters),render=FALSE)
+workspace<-vi_spec("tabs",children=list(agent,vi_spec("vi_forest","effects",mapping=list(label="term",estimate="effect",lower="lower",upper="upper"))),args=list(titles=c("Performance","Scientific results")),design="research")
+coordinated<-vi_spec_render(workspace,list(quarters=quarters,effects=effects),designs=registry)
+native<-vi_spec("native",interactions=list(on=list(list(event="click",handler=list(javascript="function(p){window.viSpecClicked=p.value;}")))),native=list(title=list(text="Native options and JavaScript"),xAxis=list(type="category",data=quarters$quarter),yAxis=list(type="value"),series=list(list(type="bar",data=quarters$actual)),tooltip=list(trigger="item",formatter=list(javascript="function(p){return 'Supplied: '+p.value;}"))))
+examples<-list(bars=bars,lines=lines,mixed=mixed,semantic=vi_board(list(light,dark),columns=2),registered=registered,scientific=vi_board(list(forest,ternary),columns=2),evolution=player,native=vi_spec_render(native),agent=compiled,workspace=coordinated)
+args<-commandArgs(trailingOnly=TRUE)
+if(length(args)) {
+ root<-args[[1]];if(dir.exists(root))stop("Choose a new output directory")
+ dir.create(root,recursive=TRUE)
+ for(n in names(examples))vi_export(examples[[n]],file.path(root,n),title=paste("VI",n))
+ writeLines(vi_design_export(registry),file.path(root,"designs.json"))
+ writeLines(jsonlite::toJSON(agent,auto_unbox=TRUE,null="null",digits=17,pretty=TRUE),file.path(root,"agent.json"))
+ saveRDS(list(spec=agent,registry=registry,quarters=quarters),file.path(root,"readback.rds"))
+}
+invisible(examples)
+function (family, data = NULL, mapping = list(), args = list(), 
+    layers = list(), style = list(), native = list(), children = list(), 
+    interactions = list(), frames = NULL, design = NULL) 
+NULL
+function (spec, ...) 
+NULL
+function (registry, name, settings = list(), native = list(), 
+    kind = c("preset", "theme", "style", "project", "user"), 
+    version = "1.0", replace = FALSE) 
+NULL
+function (mode = c("light", "dark"), colors = NULL, harmony = c("preferred", 
+    "monochromatic", "analogous", "complementary", "contrasting"), 
+    fill = c("flat", "gradient"), style = c("professional", "minimal", 
+        "presentation", "scientific"), font_family = NULL, font_size = NULL, 
+    contrast = c("standard", "high"), spacing = c("normal", "compact", 
+        "roomy"), labels = c("auto", "none", "all"), interaction = c("interactive", 
+        "quiet"), native = list()) 
+NULL
+function () 
+NULL
+function (spec, data = list(), designs = NULL, render = TRUE) 
+NULL
+function (chart, frames, index = 1L, labels = NULL, interval = 1000, 
+    loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL, 
+    transport = "auto", width = NULL, height = NULL, elementId = NULL, 
+    navigation = "auto", frame_order = "time", time = NULL, keys = NULL, 
+    scenario = NULL, frame_registry = NULL, metadata = list()) 
+NULL
+_N_a_v_i_g_a_t_e _a_n_d _p_l_a_y _s_u_p_p_l_i_e_d _a_n_a_l_y_t_i_c_a_l _f_r_a_m_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Uses existing native options, metadata and live updates. Playback
+     selects supplied states only, including registered empty states;
+     no interpolation or scientific inference.
+
+_U_s_a_g_e:
+
+     vi_evolution(chart, frames, index = 1L, labels = NULL, interval = 1000,
+       loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL,
+       transport = "auto", width = NULL, height = NULL, elementId = NULL,
+       navigation = "auto", frame_order = "time",
+       time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
+     vi_bind_frames(proxy, frames, chart = NULL, index = 1L, labels = NULL,
+       interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
+       playback_group = NULL, transport = "auto",
+       navigation = "auto", frame_order = "time",
+       time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
+     vi_seek(proxy, index = NULL, frame_key = NULL, time = NULL, scenario = NULL)
+     vi_play(proxy, interval = NULL, loop = NULL)
+     vi_pause(proxy)
+     
+_A_r_g_u_m_e_n_t_s:
+
+    keys: Identity column names for a raw table.
+
+frame_registry: Optional explicit raw-table registry, including empty
+          supplied states.
+
+metadata: Optional supplied raw-table metadata. Role arguments must be
+          omitted for existing frame containers.
+
+   chart: Retained chart/process scene, or a deterministic function
+          receiving one existing selected supplied frame and returning
+          a normal vi_visualization or vi_chart.
+
+  frames: Existing supplied or relationship/process frames, or a raw
+          supplied table with named roles.
+
+   index: One-based supplied frame position.
+
+  labels: Optional readable label per registered frame.
+
+interval: Playback milliseconds, at least16.
+
+loop, autoplay, show_controls: Logical playback and keyboard-control
+          settings.
+
+playback_group: Shared playback name; views align typed frame keys, not
+          row positions.
+
+transport: auto, columns or rows.
+
+navigation: auto provides scenario-scoped time navigation; frames
+          retains a flat frame list.
+
+frame_order: time orders the supplied time keys within each scenario;
+          supplied keeps registry order.
+
+width, height, elementId: Standard widget placement.
+
+   proxy: A VI proxy; optional frames in vi_proxy synchronize R
+          templates lazily.
+
+frame_key: One exact supplied key table, instead of index.
+
+    time: For raw-table construction/binding, the supplied time column
+          name. In vi_seek, one exact supplied time value retaining its
+          R storage and class.
+
+scenario: For raw-table construction/binding, optional supplied
+          scenario column names. In vi_seek, one value for a single
+          scenario role, or a named list of supplied scenario values.
+          Omitted roles use the acknowledged browser frame. Await its
+          receipt before partial-key commands; unavailable exact keys
+          are refused.
+
+_D_e_t_a_i_l_s:
+
+     Scenario changes retain an exactly matching supplied time when
+     available; otherwise they choose the first supplied state in the
+     selected scenario. Playback and stepping stay within that
+     scenario. Irregular times are shown exactly as supplied; interval
+     controls display cadence, without interpolating states or implying
+     proportional elapsed time. Function builders run in R once per
+     registered frame during vi_evolution construction; no R function
+     is evaluated in the browser. Keep their captured presentation
+     settings stable while bound; rebind after changing them. A native
+     chart without supplied metadata retains unknown metadata status.
+     Frame options are preloaded. Common renderer controls are shared;
+     no historical playback cache is accumulated. Presentation is
+     captured at registration; rebind to change every frame. Explicit
+     motion defaults are off. Use public JavaScript registerFrames,
+     seek, play, pause and frameState for external consumers.
+
+_V_a_l_u_e:
+
+     vi_evolution returns a normal htmlwidget; Shiny commands return
+     their proxy invisibly. Observe vi_state for actual browser
+     application and playback state.
+

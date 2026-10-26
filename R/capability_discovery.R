@@ -10,7 +10,7 @@
 #' @param limit Maximum number of results (positive integer).
 #' @param include_unavailable Include roadmap and deferred capabilities.
 #' @param compact Return small executable cards instead of full discovery descriptions.
-#' @param roles Explicit available constructor mapping-role names; no column-name inference.
+#' @param roles Explicit available constructor mapping-role names or declared per-route aliases; no column-name inference.
 #' @param interactions Required declared interaction IDs.
 #' @param executable Require an implemented shared-spec constructor.
 #' @param input_kind Explicit primary input representation, such as table or prepared_network.
@@ -52,7 +52,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     if(!available&&!include_unavailable) next
     d <- r$discovery
     routes <- Filter(function(route) {
-      (is.null(roles)||all(unlist(route$required_roles,use.names=FALSE)%in%roles))&&
+      (is.null(roles)||.vi_discovery_roles_match(route,roles))&&
       (is.null(interactions)||all(interactions%in%unlist(route$supported_interactions,use.names=FALSE)))&&
       (is.null(input_kind)||route$input_kind%in%input_kind)
     },d$constructors)
@@ -83,6 +83,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
         construction_status=d$construction_status,
         constructors=lapply(routes,function(route)list(name=route$name,
           input_kind=route$input_kind,required_roles=route$required_roles,
+          role_aliases=route$role_aliases,
           required_args=route$required_args,inputs=route$external_inputs,
           interactions=route$supported_interactions,
           interaction_requirements=route$interaction_requirements,
@@ -126,4 +127,10 @@ print.vi_discovery <- function(x,...) {
   if("identity_selection"%in%supported)fields<-c(fields,"selection")
   if("supplied_frames"%in%supported)fields<-c(fields,"frames","frame_selection","frame_limits")
   guide[fields]
+}
+
+# Aliases are explicitly declared per route, never inferred from data columns.
+.vi_discovery_roles_match <- function(route,roles) {
+  required<-unlist(route$required_roles,use.names=FALSE)
+  all(vapply(required,function(role)any(c(role,unlist(route$role_aliases[[role]],use.names=FALSE))%in%roles),logical(1)))
 }

@@ -1,0 +1,33 @@
+[1] TRUE
+FIRST CONSTRUCTION SUCCESS
+FIRST MODIFICATION SUCCESS; MAPPING RETAINED
+[1] TRUE
+$contract
+[1] "visualizationintelligence.spec"
+
+$version
+[1] "1.0"
+
+$family
+[1] "board"
+
+$data
+NULL
+
+$mapping
+named list()
+
+$arguments
+[1] "columns"
+
+$children
+[1] 5
+
+$external_data
+[1] TRUE
+
+$live_update
+[1] FALSE
+
+INPUTS IDENTICAL: TRUE 
+FINAL EXPORTS: TRUE TRUE 

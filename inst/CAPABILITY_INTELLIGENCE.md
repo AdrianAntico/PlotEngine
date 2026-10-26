@@ -52,7 +52,7 @@ vi_spec_render(vi_spec_modify(bar, args = bar$args), tables)
 
 A discovered board is the current supplied state. Players, layered inquiry switching, and the forecast scenario pad stay in the workflow examples. `sigma_limits$ymin` and `ymax` include a visual pad; `sigma_min` and `sigma_max` are the returned ends. The pad is not applied until the specification sets those limits. `native` belongs on the specification, beside `args`. The compiler rejects it as a constructor argument.
 
-Rendered discoveries are `man/figures/vi-discovered-ranking.png`, `vi-discovered-ranking-title.png`, `vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`. Default bar labels can collide when a panel prints many full-precision loadings. The series values stay the returned numbers, and `tooltip_digits` stays 6. Set `labels` to false on that chart when the tooltip should carry the reading.
+Rendered discoveries are `man/figures/vi-discovered-ranking.png`, `vi-discovered-ranking-title.png`, `vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`. Default bar labels are a four-significant-digit reading. The series values stay the returned numbers, and `tooltip_digits` stays 6. Two loadings that agree at four significant digits share that reading; the tooltip keeps the returned digits. An explicit series label formatter still replaces the reading.
 
 ## Boundaries
 

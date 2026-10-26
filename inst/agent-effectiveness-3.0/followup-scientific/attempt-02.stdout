@@ -1,0 +1,366 @@
+structure(list(list(id = "analytical.phase_space", label = "Supplied phase-space evolution", 
+    status = "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED", construction_status = "SHARED_SPEC", 
+    constructors = list(list(name = "vi_vector_field", input_kind = "table", 
+        required_roles = list("x", "y", "xend", "yend"), required_args = list(), 
+        inputs = list(list(reference = "supplied", kind = "table", 
+            structure = "supplied table")), interactions = list(
+            "tooltip", "multi_view", "supplied_frames"), interaction_requirements = list(
+            supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."), 
+        minimal_spec = list(contract = "visualizationintelligence.spec", 
+            version = "1.0", family = "vi_vector_field", data = "supplied", 
+            mapping = list(x = "x", y = "y", xend = "xend", yend = "yend"), 
+            args = structure(list(), names = character(0))), 
+        argument_names = list("x", "y", "xend", "yend", "id", 
+            "title", "x_label", "y_label", "color", "width", 
+            "arrow_size", "xlim", "ylim", "native", "controls", 
+            "metadata"))), workflow = list(construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+        modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+        portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+        composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.", 
+        frames = list(data_ref = "states", time = "time", keys = "id", 
+            scenario = "scenario", interval = 600L, loop = FALSE, 
+            playback_group = "shared-supplied-state", metadata = list(
+                state_kind = "simulated")), frame_selection = "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.", 
+        frame_limits = "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only."), 
+    preparation = NULL, related = list(list(id = "echarts.scatter", 
+        relationship = "inspect_supplied_entities"), list(id = "compose.timeline", 
+        relationship = "navigate_supplied_states")), example = "examples/phase-explorer.R", 
+    limits = list("Bounded supplied states; no field/trajectory estimation or interpolated motion semantics.")), 
+    list(id = "echarts.bar", label = "Bar", status = "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED", 
+        construction_status = "SHARED_SPEC", constructors = list(
+            list(name = "vi_bar", input_kind = "table", required_roles = list(
+                "x", "y"), required_args = list(), inputs = list(
+                list(reference = "supplied", kind = "table", 
+                  structure = "supplied table")), interactions = list(
+                "tooltip", "multi_view", "supplied_frames", "identity_selection"), 
+                interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.", 
+                  identity_selection = "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."), 
+                minimal_spec = list(contract = "visualizationintelligence.spec", 
+                  version = "1.0", family = "vi_bar", data = "supplied", 
+                  mapping = list(x = "category", y = "value"), 
+                  args = structure(list(), names = character(0))), 
+                argument_names = list("x", "y", "bar_width", 
+                  "stack", "group", "y_axis", "title", "theme", 
+                  "palette", "x_label", "y_label", "x_min", "x_max", 
+                  "y_min", "y_max", "legend", "zoom", "labels", 
+                  "font_size", "background", "foreground", "native", 
+                  "series_options", "metadata", "controls", "layers", 
+                  "secondary_label", "x_rotate", "tooltip_digits", 
+                  "tooltip_formatter", "label_by", "tooltip_fields"))), 
+        workflow = list(construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+            modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+            portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+            composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.", 
+            selection = "interactions=list(selection=list(keys=\"id\",scope=\"entity\")); only use routes advertising identity_selection.", 
+            frames = list(data_ref = "states", time = "time", 
+                keys = "id", scenario = "scenario", interval = 600L, 
+                loop = FALSE, playback_group = "shared-supplied-state", 
+                metadata = list(state_kind = "simulated")), frame_selection = "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.", 
+            frame_limits = "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only."), 
+        preparation = NULL, related = list(), example = NULL, 
+        limits = list("Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic.", 
+            "Independent final frozen-source review/affected challenges and canonical release gate admission.", 
+            "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded.")), 
+    list(id = "analytical.ternary", label = "Supplied ternary compositions", 
+        status = "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED", construction_status = "SHARED_SPEC", 
+        constructors = list(list(name = "vi_ternary", input_kind = "table", 
+            required_roles = list("a", "b", "c"), required_args = list(), 
+            inputs = list(list(reference = "supplied", kind = "table", 
+                structure = "supplied table")), interactions = list(
+                "tooltip", "multi_view", "supplied_frames"), 
+            interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."), 
+            minimal_spec = list(contract = "visualizationintelligence.spec", 
+                version = "1.0", family = "vi_ternary", data = "supplied", 
+                mapping = list(a = "a", b = "b", c = "c"), args = structure(list(), names = character(0))), 
+            argument_names = list("a", "b", "c", "id", "labels", 
+                "title", "color", "point_size", "grid", "metadata", 
+                "native", "controls"))), workflow = list(construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+            modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+            portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+            composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.", 
+            frames = list(data_ref = "states", time = "time", 
+                keys = "id", scenario = "scenario", interval = 600L, 
+                loop = FALSE, playback_group = "shared-supplied-state", 
+                metadata = list(state_kind = "simulated")), frame_selection = "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.", 
+            frame_limits = "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only."), 
+        preparation = NULL, related = list(), example = "examples/supplied-compositions.R", 
+        limits = list("Fractional coordinates are supplied and assumed analytically valid; geometry alone does not validate a probability simplex.")), 
+    list(id = "echarts.line", label = "Line", status = "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED", 
+        construction_status = "SHARED_SPEC", constructors = list(
+            list(name = "vi_line", input_kind = "table", required_roles = list(
+                "x", "y"), required_args = list(), inputs = list(
+                list(reference = "supplied", kind = "table", 
+                  structure = "supplied table")), interactions = list(
+                "tooltip", "multi_view", "supplied_frames", "identity_selection"), 
+                interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.", 
+                  identity_selection = "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."), 
+                minimal_spec = list(contract = "visualizationintelligence.spec", 
+                  version = "1.0", family = "vi_line", data = "supplied", 
+                  mapping = list(x = "time", y = "value"), args = structure(list(), names = character(0))), 
+                argument_names = list("x", "y", "smooth", "show_symbol", 
+                  "line_width", "group", "y_axis", "title", "theme", 
+                  "palette", "x_label", "y_label", "x_min", "x_max", 
+                  "y_min", "y_max", "legend", "zoom", "labels", 
+                  "font_size", "background", "foreground", "native", 
+                  "series_options", "metadata", "controls", "layers", 
+                  "secondary_label", "x_rotate", "tooltip_digits", 
+                  "tooltip_formatter", "label_by", "tooltip_fields"))), 
+        workflow = list(construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+            modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+            portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+            composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.", 
+            selection = "interactions=list(selection=list(keys=\"id\",scope=\"entity\")); only use routes advertising identity_selection.", 
+            frames = list(data_ref = "states", time = "time", 
+                keys = "id", scenario = "scenario", interval = 600L, 
+                loop = FALSE, playback_group = "shared-supplied-state", 
+                metadata = list(state_kind = "simulated")), frame_selection = "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.", 
+            frame_limits = "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only."), 
+        preparation = NULL, related = list(), example = NULL, 
+        limits = list("Canonical publication is governed separately; unrestricted option parity not claimed.")), 
+    list(id = "echarts.heatmap", label = "Heatmap", status = "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED", 
+        construction_status = "SHARED_SPEC_TEMPLATE", constructors = list(
+            list(name = "Heatmap", input_kind = "table", required_roles = list(
+                "XVar", "YVar", "ZVar"), required_args = list(), 
+                inputs = list(list(reference = "supplied", kind = "table", 
+                  structure = "Supplied x/y cells and values; no grid estimation or aggregation.")), 
+                interactions = list("tooltip", "multi_view"), 
+                interaction_requirements = structure(list(), names = character(0)), 
+                minimal_spec = list(contract = "visualizationintelligence.spec", 
+                  version = "1.0", family = "Heatmap", data = "supplied", 
+                  mapping = list(XVar = "x", YVar = "y", ZVar = "value"), 
+                  args = structure(list(), names = character(0))), 
+                argument_names = list("XVar", "YVar", "ZVar", 
+                  "title", "domain", "design", "registry", "palette", 
+                  "legend", "zoom", "labels", "font_size", "font_family", 
+                  "padding", "background", "foreground", "tooltip_digits", 
+                  "tooltip_formatter", "description", "on_click", 
+                  "on_hover", "x_formatter", "y_formatter", "secondary_formatter", 
+                  "label_overlap", "label_width", "width", "height", 
+                  "native"))), workflow = list(construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+            modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+            portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+            composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly."), 
+        preparation = NULL, related = list(), example = "examples/agent-convenience.R", 
+        limits = list("Equal-spaced rectangular grid for supplied surface views; no interpolation, derivative or marginal calculations."))), class = c("vi_discovery", 
+"list"), catalog_version = "0.3.0", discovery_version = "1.0.0", intent = "supplied state vectors and positions")
+vi_spec 
+function (family, data = NULL, mapping = list(), args = list(), 
+    layers = list(), style = list(), native = list(), children = list(), 
+    interactions = list(), frames = NULL, design = NULL) 
+NULL
+vi_spec_patch 
+function (spec, mapping = list(), args = list(), style = list(), 
+    native = list(), interactions = list()) 
+NULL
+vi_spec_modify 
+function (spec, ...) 
+NULL
+vi_design_register 
+function (registry, name, settings = list(), native = list(), 
+    kind = c("preset", "theme", "style", "project", "user"), 
+    version = "1.0", replace = FALSE) 
+NULL
+vi_evolution 
+function (chart, frames, index = 1L, labels = NULL, interval = 1000, 
+    loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL, 
+    transport = "auto", width = NULL, height = NULL, elementId = NULL, 
+    navigation = "auto", frame_order = "time", time = NULL, keys = NULL, 
+    scenario = NULL, frame_registry = NULL, metadata = list()) 
+NULL
+vi_export 
+function (x, path, title = "VisualizationIntelligence display") 
+NULL
+[Human Experience 2.0](HUMAN_EXPERIENCE_2.md) extends these interfaces with direct families, consistent native customization, profile modification and one-call evolution.
+
+# Human and agent experience 1.0
+
+`Bars(dt, XVar, YVar)`, `Lines()`, `Areas()` and `Points()` are one-call retained charts that display automatically. They expose familiar column mappings and named axes, limits, labels, legends, colors, tooltips, padding, typography and mixed `layers`. `Forest()`, `Ternary()` and `Surface3D()` share the exact scientific owner's parameters. Existing `vi_*` APIs are retained.
+
+```r
+Bars(quarters, XVar="quarter", YVar=c("actual","planned"), title="Actual and planned")
+Bars(quarters,"quarter","actual",
+     layers=list(vi_layer("rate",type="line",axis="right")),secondary_label="Conversion")
+```
+
+Use ordinary `vi_layer`, `vi_facet`, `vi_evolution`, `vi_board`, `vi_tabs` and `vi_sections`. There is no second composition grammar or separate renderer. Retained charts remain usable by `vi_customize`, `vi_selection`, `vi_update` and portable export. Printing supplies the widget automatically; explicit widget construction is unnecessary.
+
+## Semantic design and portable registration
+
+```r
+look <- vi_design(mode="dark",colors="#38bdf8",harmony="analogous",style="presentation")
+chart <- vi_design_apply(Bars(quarters,"quarter","actual"),look)
+r <- vi_design_register(vi_design_registry(),"team",settings=list(mode="dark",font_size=16))
+chart <- vi_design_apply(chart,"team",r)
+copy <- vi_design_import(vi_design_export(r))
+```
+
+Settings include preferred, monochromatic, analogous, complementary and contrasting palettes, flat/gradient color, minimal/professional/presentation/scientific styles, typography, contrast, spacing, label density and interaction preference. They are presentation choices, not a claim of audited accessibility. Native scientific colors and glyph-specific styles can intentionally override global palettes. Role patches reuse the owner resolver; they do not rewrite scientific geometry. `vi` and `vi-dark` remain the base registered renderer themes. Theme-kind entries use existing `registerTheme`; style/preset/project/user entries reuse identical semantic settings. Registry values are explicitly passed and returned: no hidden mutable session registry. Duplicate registration refuses unless replace=TRUE. Versioned JSON export is deterministic and refuses existing files. Import never evaluates R code.
+
+Retained-chart explicit configuration/native options win semantic defaults; the final `native=` argument wins both. Applying a design to an already materialized native chart is an explicit presentation operation. Build evolution after applying the design so every registered frame uses it. Applying to an already-bound onRender/player widget refuses rather than quietly styling only its first frame. Ordinary boards/tabs/sections can be styled recursively through the same public operation.
+
+## Dataset-external specifications
+
+```r
+s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
+             args=list(title="Actual"),style=list(mode="dark"))
+vi_spec_render(s,data=list(quarters=quarters))
+```
+
+Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+
+`children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
+
+Explicit singleton `{javascript: "function(p){...}"}` nodes in native/interaction fields become htmlwidgets JS callbacks. This is executable JavaScript supplied by the caller, just like the native R interface; do not render untrusted callback specifications. There is no R expression evaluator. Future Python/Polars consumers can use the same JSON representation; no Python implementation is included.
+
+`vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `interactions=list(selection=list(keys="id",scope="entity"))` uses the same supplied-identity selection lifecycle. Event records accept explicit JavaScript nodes through existing vi_controls. Semantic style updates preserve the chart initialization controls; explicitly changing initialization-only native themes still requires a remount.
+
+`vi_spec_update(proxy,spec,data)` delegates to the supported `vi_update` acknowledgement lifecycle. Displays use existing `vi_update_many`; a spec does not create a new application state manager.
+
+## Installed runnable demonstrations
+
+Run `Rscript <installed examples/human-agent-experience.R> <new-output-directory>` to export ten real pages: bars, lines, mixed dual axes, light/dark semantic choices, registered theme, scientific forest/ternary, supplied-frame playback, native JavaScript, compiled agent chart and tabbed agent workspace. The script returns its chart list when sourced without arguments. Export includes registry/spec/readback artifacts and local assets.
+
+## Usability scope and limitations
+
+Maintained AutoPlots benchmark is `R/PlotFunctions_NEW.R` plus maintained helpers; legacy PlotFunctions.R is excluded. Its Bar/Line common workflow is one call, often with aggregation policy and many dotted native parameters. VI now matches one-call construction with direct prepared tables, automatic printing, autocomplete on named common settings and same-object layers/native updates. No blanket user-study or cross-package visual-superiority score is claimed. Existing scientific owner structural/transport restrictions remain. Full chart keyboard/contrast qualification, broad production concurrency and sustained browser/GPU memory qualification remain open under VI-UPDATE-1.0.
+
+## Analytical intent discovery
+
+[Capability Intelligence](CAPABILITY_INTELLIGENCE.md) documents Dots' declared-intent discovery against the same authoritative catalog. `vi_discover("compare supplied effect intervals")` returns required roles, executable shared-spec templates and actual workflows; it does not infer scientific meaning from columns. There are executable templates and curated intent families, including supplied scientific structures and all 16 scientific sprint workflows. Eleven ecosystem experiences are `COMPOSED_SPEC` boards over copied Intelligence returns. [Installed intent demonstration](examples/intent-discovery.R), [upstream output demonstration](examples/ecosystem-discovery.R), and [ecosystem agent demonstration](examples/ecosystem-agent.R) compile through this same specification API. Historical owner source identities and browser receipts remain distinct from later integration sources.
+# Run against the installed package. Optional argument: NEW output root.
+library(VisualizationIntelligence)
+quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),actual=c(42,53,48,68),planned=c(45,50,55,65),rate=c(.12,.17,.15,.23))
+bars<-Bars(quarters,"quarter",c("actual","planned"),title="Actual and planned",y_label="Orders",legend="bottom",padding=48)
+lines<-Lines(quarters,"quarter",c("actual","planned"),title="Quarterly trend",smooth=FALSE)
+mixed<-Bars(quarters,"quarter","actual",layers=list(vi_layer("rate",type="line",axis="right",color="#c43b52")),secondary_label="Conversion",title="Orders and conversion")
+light<-vi_design_apply(bars,vi_design(colors="#2563eb",harmony="analogous",style="minimal"))
+dark<-vi_design_apply(lines,vi_design(mode="dark",colors="#38bdf8",harmony="complementary",fill="gradient",style="presentation"))
+registry<-vi_design_registry()
+registry<-vi_design_register(registry,"research",settings=list(mode="light",style="scientific",colors=c("#185c74","#d88030"),font_family="Georgia"),kind="project")
+registry<-vi_design_register(registry,"plum",kind="theme",native=list(backgroundColor="#1c1428",color=c("#d8a5ff","#ffcc80"),textStyle=list(color="#f7edff")),settings=list(mode="dark"))
+registered<-vi_design_apply(bars,"plum",registry)
+effects<-data.table::data.table(term=c("Exposure A","Exposure B","Exposure C"),effect=c(.8,1.3,1.7),lower=c(.6,1.1,1.2),upper=c(1,1.6,2.1))
+forest<-Forest(effects,label="term",estimate="effect",lower="lower",upper="upper",reference=1,title="Supplied effects and intervals")
+parts<-data.table::data.table(a=c(.2,.4,.1),b=c(.3,.2,.6),c=c(.5,.4,.3))
+ternary<-Ternary(parts,"a","b","c",title="Supplied compositions")
+frames<-data.table::data.table(time=rep(c(0,2,9),each=4),id=rep(1:4,3),quarter=rep(quarters$quarter,3),actual=c(quarters$actual,quarters$actual+5,quarters$actual+10),planned=rep(quarters$planned,3))
+player<-vi_evolution(Bars(frames[time==0],"quarter",c("actual","planned"),title="Supplied evolution"),frames,time="time",keys="id",interval=400,loop=TRUE)
+agent<-vi_spec("Bars","quarters",mapping=list(XVar="quarter",YVar=c("actual","planned")),args=list(title="Compiled from a portable specification"),style=list(mode="dark",colors="#38bdf8",harmony="analogous"))
+compiled<-vi_spec_render(agent,list(quarters=quarters),render=FALSE)
+workspace<-vi_spec("tabs",children=list(agent,vi_spec("vi_forest","effects",mapping=list(label="term",estimate="effect",lower="lower",upper="upper"))),args=list(titles=c("Performance","Scientific results")),design="research")
+coordinated<-vi_spec_render(workspace,list(quarters=quarters,effects=effects),designs=registry)
+native<-vi_spec("native",interactions=list(on=list(list(event="click",handler=list(javascript="function(p){window.viSpecClicked=p.value;}")))),native=list(title=list(text="Native options and JavaScript"),xAxis=list(type="category",data=quarters$quarter),yAxis=list(type="value"),series=list(list(type="bar",data=quarters$actual)),tooltip=list(trigger="item",formatter=list(javascript="function(p){return 'Supplied: '+p.value;}"))))
+examples<-list(bars=bars,lines=lines,mixed=mixed,semantic=vi_board(list(light,dark),columns=2),registered=registered,scientific=vi_board(list(forest,ternary),columns=2),evolution=player,native=vi_spec_render(native),agent=compiled,workspace=coordinated)
+args<-commandArgs(trailingOnly=TRUE)
+if(length(args)) {
+ root<-args[[1]];if(dir.exists(root))stop("Choose a new output directory")
+ dir.create(root,recursive=TRUE)
+ for(n in names(examples))vi_export(examples[[n]],file.path(root,n),title=paste("VI",n))
+ writeLines(vi_design_export(registry),file.path(root,"designs.json"))
+ writeLines(jsonlite::toJSON(agent,auto_unbox=TRUE,null="null",digits=17,pretty=TRUE),file.path(root,"agent.json"))
+ saveRDS(list(spec=agent,registry=registry,quarters=quarters),file.path(root,"readback.rds"))
+}
+invisible(examples)
+_N_a_v_i_g_a_t_e _a_n_d _p_l_a_y _s_u_p_p_l_i_e_d _a_n_a_l_y_t_i_c_a_l _f_r_a_m_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Uses existing native options, metadata and live updates. Playback
+     selects supplied states only, including registered empty states;
+     no interpolation or scientific inference.
+
+_U_s_a_g_e:
+
+     vi_evolution(chart, frames, index = 1L, labels = NULL, interval = 1000,
+       loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL,
+       transport = "auto", width = NULL, height = NULL, elementId = NULL,
+       navigation = "auto", frame_order = "time",
+       time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
+     vi_bind_frames(proxy, frames, chart = NULL, index = 1L, labels = NULL,
+       interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
+       playback_group = NULL, transport = "auto",
+       navigation = "auto", frame_order = "time",
+       time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
+     vi_seek(proxy, index = NULL, frame_key = NULL, time = NULL, scenario = NULL)
+     vi_play(proxy, interval = NULL, loop = NULL)
+     vi_pause(proxy)
+     
+_A_r_g_u_m_e_n_t_s:
+
+    keys: Identity column names for a raw table.
+
+frame_registry: Optional explicit raw-table registry, including empty
+          supplied states.
+
+metadata: Optional supplied raw-table metadata. Role arguments must be
+          omitted for existing frame containers.
+
+   chart: Retained chart/process scene, or a deterministic function
+          receiving one existing selected supplied frame and returning
+          a normal vi_visualization or vi_chart.
+
+  frames: Existing supplied or relationship/process frames, or a raw
+          supplied table with named roles.
+
+   index: One-based supplied frame position.
+
+  labels: Optional readable label per registered frame.
+
+interval: Playback milliseconds, at least16.
+
+loop, autoplay, show_controls: Logical playback and keyboard-control
+          settings.
+
+playback_group: Shared playback name; views align typed frame keys, not
+          row positions.
+
+transport: auto, columns or rows.
+
+navigation: auto provides scenario-scoped time navigation; frames
+          retains a flat frame list.
+
+frame_order: time orders the supplied time keys within each scenario;
+          supplied keeps registry order.
+
+width, height, elementId: Standard widget placement.
+
+   proxy: A VI proxy; optional frames in vi_proxy synchronize R
+          templates lazily.
+
+frame_key: One exact supplied key table, instead of index.
+
+    time: For raw-table construction/binding, the supplied time column
+          name. In vi_seek, one exact supplied time value retaining its
+          R storage and class.
+
+scenario: For raw-table construction/binding, optional supplied
+          scenario column names. In vi_seek, one value for a single
+          scenario role, or a named list of supplied scenario values.
+          Omitted roles use the acknowledged browser frame. Await its
+          receipt before partial-key commands; unavailable exact keys
+          are refused.
+
+_D_e_t_a_i_l_s:
+
+     Scenario changes retain an exactly matching supplied time when
+     available; otherwise they choose the first supplied state in the
+     selected scenario. Playback and stepping stay within that
+     scenario. Irregular times are shown exactly as supplied; interval
+     controls display cadence, without interpolating states or implying
+     proportional elapsed time. Function builders run in R once per
+     registered frame during vi_evolution construction; no R function
+     is evaluated in the browser. Keep their captured presentation
+     settings stable while bound; rebind after changing them. A native
+     chart without supplied metadata retains unknown metadata status.
+     Frame options are preloaded. Common renderer controls are shared;
+     no historical playback cache is accumulated. Presentation is
+     captured at registration; rebind to change every frame. Explicit
+     motion defaults are off. Use public JavaScript registerFrames,
+     seek, play, pause and frameState for external consumers.
+
+_V_a_l_u_e:
+
+     vi_evolution returns a normal htmlwidget; Shiny commands return
+     their proxy invisibly. Observe vi_state for actual browser
+     application and playback state.
+

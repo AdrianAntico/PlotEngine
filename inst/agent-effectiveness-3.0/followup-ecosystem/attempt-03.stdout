@@ -1,0 +1,300 @@
+structure(list(list(id = "experience.ranking", label = "Ranking uncertainty and stability", 
+    status = "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED", construction_status = "COMPOSED_SPEC", 
+    constructors = list(list(name = "vi_board", input_kind = "table", 
+        required_roles = list("x", "y", "value", "group", "label", 
+            "estimate", "lower", "upper"), required_args = list(), 
+        inputs = list(list(reference = "comparison", kind = "table", 
+            structure = "projected experience table"), list(reference = "pairs", 
+            kind = "table", structure = "projected experience table"), 
+            list(reference = "settings", kind = "table", structure = "projected experience table"), 
+            list(reference = "interval", kind = "table", structure = "projected experience table")), 
+        interactions = list("tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
+        minimal_spec = list(contract = "visualizationintelligence.spec", 
+            version = "1.0", family = "board", mapping = structure(list(), names = character(0)), 
+            args = list(columns = 2L), children = list(list(contract = "visualizationintelligence.spec", 
+                version = "1.0", family = "vi_bar", mapping = list(
+                  x = "item", y = list("point", "p_best")), args = list(
+                  y_axis = list(0L, 1L), secondary_label = "P(best)", 
+                  title = "Returned point scores and P(best)", 
+                  x_label = "Item", y_label = "Point", legend = "bottom", 
+                  tooltip_digits = 6L), native = list(animation = FALSE), 
+                data = "comparison"), list(contract = "visualizationintelligence.spec", 
+                version = "1.0", family = "vi_bar", mapping = list(
+                  x = "item", y = "expected_rank"), args = list(
+                  title = "Returned expected rank", x_label = "Item", 
+                  y_label = "Expected rank", tooltip_digits = 6L), 
+                native = list(animation = FALSE), data = "comparison"), 
+                list(contract = "visualizationintelligence.spec", 
+                  version = "1.0", family = "vi_heatmap", mapping = list(
+                    x = "other", y = "item", value = "probability"), 
+                  args = list(labels = FALSE, title = "Returned P(item > other). Hover reads the returned probability.", 
+                    colors = list("#e7eef8", "#1d4e89")), data = "pairs"), 
+                list(contract = "visualizationintelligence.spec", 
+                  version = "1.0", family = "vi_bar", mapping = list(
+                    x = "item", y = "probability", group = "setting"), 
+                  args = list(title = "Independence and the supplied copula", 
+                    x_label = "Item", y_label = "P(best)", legend = "bottom", 
+                    palette = list("#1d4e89", "#e07a2f"), tooltip_digits = 6L), 
+                  native = list(animation = FALSE), data = "settings"), 
+                list(contract = "visualizationintelligence.spec", 
+                  version = "1.0", family = "vi_forest", mapping = list(
+                    label = "item", estimate = "probability", 
+                    lower = "lower", upper = "upper"), args = list(
+                    kind = "returned copula interval", title = "Copula P(best) and the returned interval ends", 
+                    x_label = "P(best)"), data = "interval"))), 
+        argument_names = list("panels", "columns", "link", "min_column", 
+            "gap", "link_mode")), list(name = "vi_bar", input_kind = "table", 
+        required_roles = list("x", "y"), required_args = list(), 
+        inputs = list(list(reference = "comparison", kind = "table", 
+            structure = "point and P(best)")), interactions = list(
+            "tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
+        minimal_spec = list(contract = "visualizationintelligence.spec", 
+            version = "1.0", family = "vi_bar", mapping = list(
+                x = "item", y = list("point", "p_best")), args = list(
+                y_axis = list(0L, 1L), secondary_label = "P(best)", 
+                title = "Returned point scores and P(best)", 
+                x_label = "Item", y_label = "Point", legend = "bottom", 
+                tooltip_digits = 6L), native = list(animation = FALSE), 
+            data = "comparison"), argument_names = list("x", 
+            "y", "bar_width", "stack", "group", "y_axis", "title", 
+            "theme", "palette", "x_label", "y_label", "x_min", 
+            "x_max", "y_min", "y_max", "legend", "zoom", "labels", 
+            "font_size", "background", "foreground", "native", 
+            "series_options", "metadata", "controls", "layers", 
+            "secondary_label", "x_rotate", "tooltip_digits", 
+            "tooltip_formatter", "label_by", "tooltip_fields")), 
+        list(name = "vi_heatmap", input_kind = "table", required_roles = list(
+            "x", "y", "value"), required_args = list(), inputs = list(
+            list(reference = "pairs", kind = "table", structure = "pairwise probabilities")), 
+            interactions = list("tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
+            minimal_spec = list(contract = "visualizationintelligence.spec", 
+                version = "1.0", family = "vi_heatmap", mapping = list(
+                  x = "other", y = "item", value = "probability"), 
+                args = list(labels = FALSE, title = "Returned P(item > other). Hover reads the returned probability.", 
+                  colors = list("#e7eef8", "#1d4e89")), data = "pairs"), 
+            argument_names = list("x", "y", "value", "domain", 
+                "colors", "labels", "title", "theme", "series_options", 
+                "options", "controls")), list(name = "vi_forest", 
+            input_kind = "table", required_roles = list("label", 
+                "estimate", "lower", "upper"), required_args = list(), 
+            inputs = list(list(reference = "interval", kind = "table", 
+                structure = "returned copula interval")), interactions = list(
+                "tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
+            minimal_spec = list(contract = "visualizationintelligence.spec", 
+                version = "1.0", family = "vi_forest", mapping = list(
+                  label = "item", estimate = "probability", lower = "lower", 
+                  upper = "upper"), args = list(kind = "returned copula interval", 
+                  title = "Copula P(best) and the returned interval ends", 
+                  x_label = "P(best)"), data = "interval"), argument_names = list(
+                "label", "estimate", "lower", "upper", "id", 
+                "kind", "level", "reference", "title", "x_label", 
+                "color", "point_size", "line_width", "xlim", 
+                "metadata", "native", "controls"))), workflow = list(
+        construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+        modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+        portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+        composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly."), 
+    preparation = list(`function` = "vi_experience_tables", experience = "experience.ranking", 
+        call = "vi_experience_tables(\"experience.ranking\", existing_results)", 
+        required_returns = list(point = list("order", "scores"), 
+            best = list("probabilities (named)"), expected = list(
+                "expected_rank (named)"), pairs = list("matrix (named rows and columns)"), 
+            copula = list("probabilities (named)", "interval$q025 (named)", 
+                "interval$q975 (named)")), output_references = list(
+            "comparison", "pairs", "settings", "interval"), limits = "Copies supplied returns only. No independence intervals, estimates or rankings are calculated."), 
+    related = list(), example = "examples/ranking-stability.R", 
+    limits = list("No interval is drawn for the independence probabilities.", 
+        "A ranking is not a decision authorization.", "The Gaussian correlation is the caller's input to the copula call."))), class = c("vi_discovery", 
+"list"), catalog_version = "0.3.0", discovery_version = "1.0.0", intent = "ranking package returns")
+# Intent, discovery, supplied package returns, a rendered board, then a presentation change.
+# The Intelligence calls live in the package examples. This script does not recompute them.
+library(VisualizationIntelligence)
+library(data.table)
+
+agent_example_env <- function(file) {
+  path <- system.file("examples", file, package = "VisualizationIntelligence")
+  if (!nzchar(path)) stop("Install VisualizationIntelligence before running this example.", call. = FALSE)
+  env <- new.env(parent = globalenv())
+  sys.source(path, env)
+  env
+}
+
+agent_discover <- function(intent, id) {
+  hit <- vi_discover(intent, limit = 8)[[1]]
+  if (!identical(hit$id, id)) stop("Discovery did not lead with ", id, ".", call. = FALSE)
+  hit
+}
+
+ranking_env <- agent_example_env("ranking-stability.R")
+ranking_tables <- vi_experience_tables("experience.ranking", list(
+  point = ranking_env$ranking_point,
+  best = ranking_env$ranking_best,
+  expected = ranking_env$ranking_expected,
+  pairs = ranking_env$ranking_pairs,
+  copula = ranking_env$ranking_copula
+))
+ranking_hit <- agent_discover("ranking uncertainty changes the preferred alternative", "experience.ranking")
+ranking_board <- vi_spec_render(ranking_hit$constructors[[1]]$minimal_spec, ranking_tables, render = FALSE)
+ranking_bar <- ranking_hit$constructors[[2]]$minimal_spec
+ranking_args <- ranking_bar$args
+ranking_args$title <- "Preferred alternative under the returned uncertainty"
+ranking_changed <- vi_spec_modify(ranking_bar, args = ranking_args)
+ranking_chart <- vi_spec_render(ranking_changed, ranking_tables, render = FALSE)
+
+math_env <- agent_example_env("mathematical-structure.R")
+math_tables <- vi_experience_tables("experience.mathematical", list(
+  runs = list(rk4 = math_env$math_rk4, euler = math_env$math_euler),
+  eigen = math_env$math_eigen,
+  sensitivity = math_env$math_sensitivity
+))
+math_hit <- agent_discover("returned mathematical trajectory eigenvalues and step sensitivity", "experience.mathematical")
+math_board <- vi_spec_render(math_hit$constructors[[1]]$minimal_spec, math_tables, render = FALSE)
+
+structural_env <- agent_example_env("structural-decomposition.R")
+structural_tables <- vi_experience_tables("experience.structural", list(
+  fits = list(strong = structural_env$structural_strong, mild = structural_env$structural_mild),
+  refused = structural_env$structural_weak,
+  indicators = structural_env$structural_supplied
+))
+structural_hit <- agent_discover("explain structural decomposition and identification limitations", "experience.structural")
+structural_board <- vi_spec_render(structural_hit$constructors[[1]]$minimal_spec, structural_tables, render = FALSE)
+structural_line <- structural_hit$constructors[[3]]$minimal_spec
+structural_indicators <- vi_spec_render(structural_line, structural_tables, render = FALSE)
+
+survey_env <- agent_example_env("survey-population.R")
+survey_estimates <- c(
+  lapply(names(survey_env$survey_matched), function(name) {
+    list(design = "weights sum to N", method = name, fit = survey_env$survey_matched[[name]])
+  }),
+  lapply(names(survey_env$survey_heavy), function(name) {
+    list(design = "weights above N", method = name, fit = survey_env$survey_heavy[[name]])
+  })
+)
+survey_tables <- vi_experience_tables("experience.survey", list(estimates = survey_estimates))
+survey_hit <- agent_discover("survey estimates under different weighting assumptions", "experience.survey")
+survey_board <- vi_spec_render(survey_hit$constructors[[1]]$minimal_spec, survey_tables, render = FALSE)
+
+forecast_env <- agent_example_env("regime-forecast.R")
+forecast_scenario <- function(name, value) {
+  fit <- forecast_env$forecast_fit[[name]]
+  list(
+    value = value,
+    regime = fit$regime_path,
+    sigma = forecast_env$forecast_garch[[name]]$sigma,
+    transition = if (is.matrix(fit$transition)) fit$transition else NULL
+  )
+}
+forecast_tables <- vi_experience_tables("experience.forecast", list(
+  scenarios = list(
+    separated = forecast_scenario("separated", forecast_env$forecast_separated),
+    quiet = forecast_scenario("quiet", forecast_env$forecast_quiet)
+  )
+))
+forecast_hit <- agent_discover("returned regime path and sigma forecast", "experience.forecast")
+forecast_sigma <- forecast_hit$constructors[[2]]$minimal_spec
+quiet <- forecast_tables$sigma_limits[scenario == "quiet"]
+forecast_sigma_args <- forecast_sigma$args
+forecast_sigma_args$title <- "Quiet returned sigma. The axis pad is visual."
+forecast_sigma_args$y_min <- quiet$ymin
+forecast_sigma_args$y_max <- quiet$ymax
+forecast_sigma_changed <- vi_spec_modify(forecast_sigma, args = forecast_sigma_args)
+forecast_quiet <- forecast_tables
+forecast_quiet$sigma <- forecast_tables$sigma[scenario == "quiet"]
+forecast_sigma_chart <- vi_spec_render(forecast_sigma_changed, forecast_quiet, render = FALSE)
+
+agent_experience <- list(
+  ranking_board = ranking_board,
+  ranking_chart = ranking_chart,
+  ranking_tables = ranking_tables,
+  math_board = math_board,
+  structural_board = structural_board,
+  structural_indicators = structural_indicators,
+  survey_board = survey_board,
+  forecast_sigma_chart = forecast_sigma_chart,
+  forecast_tables = forecast_tables
+)
+
+agent_args <- commandArgs(trailingOnly = TRUE)
+if (length(agent_args)) {
+  out <- agent_args[[1]]
+  if (dir.exists(out)) stop("Choose a new output directory.", call. = FALSE)
+  dir.create(out, recursive = TRUE)
+  vi_export(ranking_board, file.path(out, "ranking"))
+  vi_export(ranking_chart, file.path(out, "ranking-retitled"))
+  vi_export(math_board, file.path(out, "mathematical"))
+  vi_export(structural_board, file.path(out, "structural"))
+  vi_export(survey_board, file.path(out, "survey"))
+  vi_export(forecast_sigma_chart, file.path(out, "forecast-quiet"))
+}
+
+PROJECTION HELP
+_P_r_o_j_e_c_t _I_n_t_e_l_l_i_g_e_n_c_e _r_e_t_u_r_n_s _i_n_t_o _e_x_p_e_r_i_e_n_c_e _t_a_b_l_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Copies fields the caller already received from an installed
+     Intelligence package. The projection does not call that package,
+     estimate a missing value, or build an interval from a standard
+     error.
+
+_U_s_a_g_e:
+
+     vi_experience_tables(experience, results)
+     ## S3 method for class 'vi_experience_tables'
+     print(x, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+experience: One experience id, such as '"experience.ranking"'.
+
+ results: Named list of package returns and supplied tables required by
+          that experience.
+
+       x: Experience tables.
+
+     ...: Reserved print arguments.
+
+_D_e_t_a_i_l_s:
+
+     'vi_discover()' names the experience, the required inputs, a board
+     specification, and the workflow example that performs the package
+     call. Pass the returned tables as the external data of
+     'vi_spec_render()'. Change titles, axes, and themes with
+     'vi_spec_modify()' without repeating the analytical call. A board
+     specification is a composition of existing constructors. It is not
+     a new chart type, and the experience id is intentionally ambiguous
+     so the returned specification is the one that renders.
+
+_V_a_l_u_e:
+
+     A named list of data.tables. Attributes record the experience id
+     and the limits of the projection. Draw them with the specification
+     returned by 'vi_discover()'.
+
+_S_e_e _A_l_s_o:
+
+     'vi_discover', 'vi_spec_render'
+
+[1] ""
+vi_spec 
+function (family, data = NULL, mapping = list(), args = list(), 
+    layers = list(), style = list(), native = list(), children = list(), 
+    interactions = list(), frames = NULL, design = NULL) 
+NULL
+vi_spec_patch 
+function (spec, mapping = list(), args = list(), style = list(), 
+    native = list(), interactions = list()) 
+NULL
+vi_spec_modify 
+function (spec, ...) 
+NULL
+vi_spec_inspect 
+function (spec, data = NULL, designs = NULL) 
+NULL
+vi_experience_tables 
+function (experience, results) 
+NULL
+vi_board 
+function (panels, columns = NULL, link = NULL, min_column = "280px", 
+    gap = "16px", link_mode = c("all", "selection")) 
+NULL

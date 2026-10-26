@@ -1,0 +1,729 @@
+
+QUERY  vector field 
+VI intent discovery: 2 result(s) for vector field
+analytical.phase_space | SHARED_SPEC | Supplied phase-space evolution
+echarts.surface | SHARED_SPEC | 3D Surface
+[
+  {
+    "id": "analytical.phase_space",
+    "label": "Supplied phase-space evolution",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_vector_field",
+        "input_kind": "table",
+        "required_roles": [
+          "x",
+          "y",
+          "xend",
+          "yend"
+        ],
+        "required_args": [],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "table",
+            "structure": "supplied table"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view",
+          "supplied_frames"
+        ],
+        "interaction_requirements": {
+          "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+        },
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_vector_field",
+          "data": "supplied",
+          "mapping": {
+            "x": "x",
+            "y": "y",
+            "xend": "xend",
+            "yend": "yend"
+          },
+          "args": {}
+        }
+      }
+    ],
+    "related": [
+      {
+        "id": "echarts.scatter",
+        "relationship": "inspect_supplied_entities"
+      },
+      {
+        "id": "compose.timeline",
+        "relationship": "navigate_supplied_states"
+      }
+    ],
+    "example": "examples/phase-explorer.R",
+    "limits": [
+      "Bounded supplied states; no field/trajectory estimation or interpolated motion semantics."
+    ]
+  },
+  {
+    "id": "echarts.surface",
+    "label": "3D Surface",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_surface_3d",
+        "input_kind": "table",
+        "required_roles": [
+          "x",
+          "y",
+          "z"
+        ],
+        "required_args": [],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "table",
+            "structure": "supplied table"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view"
+        ],
+        "interaction_requirements": {},
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_surface_3d",
+          "data": "supplied",
+          "mapping": {
+            "x": "x",
+            "y": "y",
+            "z": "z"
+          },
+          "args": {}
+        }
+      }
+    ],
+    "related": [],
+    "example": "examples/response-surface.R",
+    "limits": [
+      "Complete rectangular grid with at least two coordinates per axis; missing/duplicate cells refuse. No interpolation of analytical states."
+    ]
+  }
+] 
+
+QUERY  state vectors 
+VI intent discovery: 2 result(s) for state vectors
+echarts.sankey | SHARED_SPEC | Sankey
+analytical.ternary | SHARED_SPEC | Supplied ternary compositions
+[
+  {
+    "id": "echarts.sankey",
+    "label": "Sankey",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_sankey",
+        "input_kind": "prepared_network",
+        "required_roles": [],
+        "required_args": [],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "prepared_network",
+            "structure": "vi_prepare_network output: supplied nodes and links"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view"
+        ],
+        "interaction_requirements": {},
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_sankey",
+          "data": "supplied",
+          "mapping": {},
+          "args": {}
+        }
+      }
+    ],
+    "related": [],
+    "example": "examples/staged-flows.R",
+    "limits": [
+      "Requires supplied nonnegative acyclic flows; no balancing, conservation inference or cycle unrolling."
+    ]
+  },
+  {
+    "id": "analytical.ternary",
+    "label": "Supplied ternary compositions",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_ternary",
+        "input_kind": "table",
+        "required_roles": [
+          "a",
+          "b",
+          "c"
+        ],
+        "required_args": [],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "table",
+            "structure": "supplied table"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view",
+          "supplied_frames"
+        ],
+        "interaction_requirements": {
+          "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+        },
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_ternary",
+          "data": "supplied",
+          "mapping": {
+            "a": "a",
+            "b": "b",
+            "c": "c"
+          },
+          "args": {}
+        }
+      }
+    ],
+    "related": [],
+    "example": "examples/supplied-compositions.R",
+    "limits": [
+      "Fractional coordinates are supplied and assumed analytically valid; geometry alone does not validate a probability simplex."
+    ]
+  }
+] 
+
+QUERY  phase space 
+VI intent discovery: 2 result(s) for phase space
+analytical.phase_space | SHARED_SPEC | Supplied phase-space evolution
+compose.interval_band | SHARED_SPEC | Supplied uncertainty band
+[
+  {
+    "id": "analytical.phase_space",
+    "label": "Supplied phase-space evolution",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_vector_field",
+        "input_kind": "table",
+        "required_roles": [
+          "x",
+          "y",
+          "xend",
+          "yend"
+        ],
+        "required_args": [],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "table",
+            "structure": "supplied table"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view",
+          "supplied_frames"
+        ],
+        "interaction_requirements": {
+          "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+        },
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_vector_field",
+          "data": "supplied",
+          "mapping": {
+            "x": "x",
+            "y": "y",
+            "xend": "xend",
+            "yend": "yend"
+          },
+          "args": {}
+        }
+      }
+    ],
+    "related": [
+      {
+        "id": "echarts.scatter",
+        "relationship": "inspect_supplied_entities"
+      },
+      {
+        "id": "compose.timeline",
+        "relationship": "navigate_supplied_states"
+      }
+    ],
+    "example": "examples/phase-explorer.R",
+    "limits": [
+      "Bounded supplied states; no field/trajectory estimation or interpolated motion semantics."
+    ]
+  },
+  {
+    "id": "compose.interval_band",
+    "label": "Supplied uncertainty band",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_interval_fan",
+        "input_kind": "table",
+        "required_roles": [
+          "x",
+          "y"
+        ],
+        "required_args": [
+          "intervals",
+          "metadata"
+        ],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "table",
+            "structure": "table plus supplied uncertainty references"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view"
+        ],
+        "interaction_requirements": {},
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_interval_fan",
+          "data": "supplied",
+          "mapping": {
+            "x": "time",
+            "y": "estimate"
+          },
+          "args": {
+            "intervals": [
+              "interval"
+            ],
+            "metadata": {
+              "uncertainty": [
+                {
+                  "id": "interval",
+                  "target": {
+                    "table": "data",
+                    "column": "estimate"
+                  },
+                  "lower": {
+                    "table": "data",
+                    "column": "lower"
+                  },
+                  "upper": {
+                    "table": "data",
+                    "column": "upper"
+                  },
+                  "kind": "supplied interval",
+                  "level": 0.9
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "related": [],
+    "example": "examples/uncertainty-fan.R",
+    "limits": [
+      "Forest: missing pair draws no glyph; one-sided/unbounded endpoints unsupported.",
+      "Rectangles only; arbitrary contour rings, holes and probability integration are not claimed."
+    ]
+  }
+] 
+
+QUERY  scatter 
+VI intent discovery: 2 result(s) for scatter
+echarts.scatter | SHARED_SPEC | Scatter
+echarts.scatter3D | CATALOG_ONLY | 3D Scatter
+[
+  {
+    "id": "echarts.scatter",
+    "label": "Scatter",
+    "status": "IMPLEMENTED_NATIVE_OPTION_AUTHORING",
+    "construction_status": "SHARED_SPEC",
+    "constructors": [
+      {
+        "name": "vi_scatter",
+        "input_kind": "table",
+        "required_roles": [
+          "x",
+          "y"
+        ],
+        "required_args": [],
+        "inputs": [
+          {
+            "reference": "supplied",
+            "kind": "table",
+            "structure": "supplied table"
+          }
+        ],
+        "interactions": [
+          "tooltip",
+          "multi_view",
+          "supplied_frames",
+          "identity_selection"
+        ],
+        "interaction_requirements": {
+          "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.",
+          "identity_selection": "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+        },
+        "minimal_spec": {
+          "contract": "visualizationintelligence.spec",
+          "version": "1.0",
+          "family": "vi_scatter",
+          "data": "supplied",
+          "mapping": {
+            "x": "resource",
+            "y": "outcome"
+          },
+          "args": {}
+        }
+      }
+    ],
+    "related": [
+      {
+        "id": "echarts.parallel",
+        "relationship": "compare_supplied_dimensions"
+      }
+    ],
+    "example": {},
+    "limits": [
+      "Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.",
+      "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
+    ]
+  },
+  {
+    "id": "echarts.scatter3D",
+    "label": "3D Scatter",
+    "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+    "construction_status": "CATALOG_ONLY",
+    "constructors": [],
+    "related": [],
+    "example": {},
+    "limits": [
+      "WebGL required; volumetric density and general GL tooltip/identity-selection qualification are not claimed."
+    ]
+  }
+] 
+
+ vi_vector 
+
+ vi_phase_space 
+
+ vi_scatter 
+function (data, x, y, symbol_size = 8, symbol = "circle", group = NULL, 
+    y_axis = NULL, title = TRUE, theme = "report", palette = NULL, 
+    x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, 
+    y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, 
+    labels = NULL, font_size = NULL, background = NULL, foreground = NULL, 
+    native = list(), series_options = list(), metadata = list(), 
+    controls = NULL, layers = list(), secondary_label = NULL, 
+    x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, 
+    label_by = NULL, tooltip_fields = NULL, color_by = NULL, 
+    size_by = NULL, color_limits = NULL, size_limits = NULL, 
+    size_range = c(6, 24), color_scale = NULL) 
+NULL
+_C_r_e_a_t_e _o_r_d_i_n_a_r_y _p_l_o_t_s _d_i_r_e_c_t_l_y _f_r_o_m _s_u_p_p_l_i_e_d _d_a_t_a _a_n_d _v_a_r_i_a_b_l_e _n_a_m_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named entry points for the selected hybrid API. Supply a
+     data.frame/data.table or an existing prepared envelope; no
+     preparation object, unit declaration, sorting, aggregation or
+     scientific validation is required. Use vi_create() with
+     vi_series() components for mixed types and multiple axes, and
+     vi_chart()/vi_render() for complete native ECharts options. API
+     selection is selected. Rendering uses structural safeguards and
+     the owned serializer.
+
+_U_s_a_g_e:
+
+     vi_bar(data, x, y, bar_width = NULL, stack = NULL, group = NULL,
+         y_axis = NULL, title = TRUE, theme = "report", palette = NULL,
+         x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL,
+         y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL,
+         labels = NULL, font_size = NULL, background = NULL, foreground = NULL,
+         native = list(), series_options = list(), metadata = list(),
+         controls = NULL, layers = list(), secondary_label = NULL,
+         x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL,
+         label_by = NULL, tooltip_fields = NULL)
+     
+     vi_line(data, x, y, smooth = FALSE, show_symbol = TRUE, line_width = 2,
+         group = NULL, y_axis = NULL, title = TRUE, theme = "report",
+         palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL,
+         x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto",
+         zoom = NULL, labels = NULL, font_size = NULL, background = NULL,
+         foreground = NULL, native = list(), series_options = list(),
+         metadata = list(), controls = NULL, layers = list(), secondary_label = NULL,
+         x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL,
+         label_by = NULL, tooltip_fields = NULL)
+     
+     vi_area(data, x, y, smooth = FALSE, show_symbol = FALSE, line_width = 2,
+         opacity = 0.22, stack = NULL, group = NULL, y_axis = NULL,
+         title = TRUE, theme = "report", palette = NULL, x_label = NULL,
+         y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL,
+         y_max = NULL, legend = "auto", zoom = NULL, labels = NULL,
+         font_size = NULL, background = NULL, foreground = NULL, native = list(),
+         series_options = list(), metadata = list(), controls = NULL,
+         layers = list(), secondary_label = NULL, x_rotate = NULL,
+         tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL,
+         tooltip_fields = NULL)
+     
+     vi_scatter(data, x, y, symbol_size = 8, symbol = "circle", group = NULL,
+         y_axis = NULL, title = TRUE, theme = "report", palette = NULL,
+         x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL,
+         y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL,
+         labels = NULL, font_size = NULL, background = NULL, foreground = NULL,
+         native = list(), series_options = list(), metadata = list(),
+         controls = NULL, layers = list(), secondary_label = NULL,
+         x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL,
+         label_by = NULL, tooltip_fields = NULL, color_by = NULL,
+         size_by = NULL, color_limits = NULL, size_limits = NULL,
+         size_range = c(6, 24), color_scale = NULL)
+     
+_A_r_g_u_m_e_n_t_s:
+
+color_by, size_by, label_by: Supplied columns for native color, scatter
+          size and labels.
+
+tooltip_fields: Supplied tooltip columns.
+
+color_limits, size_limits: Optional explicit display bounds.
+
+size_range: Point diameters in pixels.
+
+color_scale: Optional display colors.
+
+    data: Supplied tabular data or prepared envelope; upstream owns
+          validity.
+
+    x, y: Column names; y may contain multiple measures.
+
+bar_width: Optional nonnegative native bar width in pixels.
+
+   stack: NULL/FALSE for unstacked; TRUE or a name for a named stack.
+          Long-format group stacking is supported for bars and areas.
+
+   group: Optional long-series grouping column.
+
+  y_axis: Optional left/right name or native zero-based index per
+          measure.
+
+   title: TRUE for generated title, FALSE/NULL to hide it, or literal
+          text.
+
+   theme: Reusable theme or report, paper, midnight or presentation
+          preset.
+
+ palette: Optional display colors.
+
+x_label, y_label: Optional literal axis titles.
+
+x_min, x_max, y_min, y_max: Optional explicit display bounds.
+
+  legend: auto, top, bottom, left, right or none.
+
+    zoom: Optional Cartesian zoom switch.
+
+  labels: Optional logical labels switch or vi_labels() settings.
+
+font_size: Optional base text size.
+
+background, foreground: Optional display colors.
+
+  native: Native root presentation options; JavaScript callbacks are
+          kept.
+
+series_options: Native series presentation options overriding named
+          defaults.
+
+metadata: Optional upstream metadata, retained without analytical
+          rescans.
+
+controls: Optional existing vi_controls() renderer/event settings.
+
+  layers: Additional vi_layer()/vi_series() components for mixed
+          charts.
+
+secondary_label: Optional secondary value-axis title.
+
+x_rotate: Optional x tick-label rotation.
+
+tooltip_digits: Optional displayed precision; supplied values remain
+          exact.
+
+tooltip_formatter: Optional explicit JavaScript formatter.
+
+smooth, show_symbol: Logical line presentation controls.
+
+line_width: Nonnegative line width in pixels.
+
+ opacity: Area fill opacity from zero to one.
+
+symbol_size: Nonnegative point size in pixels.
+
+  symbol: Native ECharts symbol name.
+
+_V_a_l_u_e:
+
+     A retained vi_visualization. vi_widget() defaults to efficient
+     column arrays for ordinary tables, preserving the legacy
+     object-row representation automatically when JavaScript callbacks
+     are present. This is not a live update.
+
+
+ vi_board 
+function (panels, columns = NULL, link = NULL, min_column = "280px", 
+    gap = "16px", link_mode = c("all", "selection")) 
+NULL
+_A_r_r_a_n_g_e _i_n_d_e_p_e_n_d_e_n_t _c_h_a_r_t_s _o_n _a _p_l_a_c_e_m_e_n_t _b_o_a_r_d.
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Each panel keeps its own ECharts option. The board places cells
+     with CSS grid. 'link' copies each widget and sets the same 'group'
+     and 'connect = TRUE' so the widget calls 'echarts.connect'. The
+     caller's chart is left unchanged. A panel that already has a
+     different group stops the board. Flowing cells use
+     'repeat(auto-fit, minmax())'. Placed cells use explicit 1-based
+     'row' and 'col' spans. A container query collapses the board to
+     one column when the board is at most 720px wide.
+
+_U_s_a_g_e:
+
+     vi_board(
+       panels,
+       columns = NULL,
+       link = NULL,
+       min_column = "280px",
+       gap = "16px",
+       link_mode = c("all", "selection")
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+link_mode: all shares native positional actions and supplied-identity
+          selection. selection shares only identities, suitable for
+          differently ordered or differently coordinated tables.
+
+  panels: A nonempty list of 'vi_panel()' cells or charts.
+
+ columns: Column count. For a placed board, 'NULL' uses the furthest
+          occupied column. For a flowing board, 'NULL' sizes columns
+          with 'minmax(min_column, 1fr)'; a count uses that many equal
+          columns.
+
+    link: A group id shared by every panel, or 'NULL'.
+
+min_column: Minimum column size for a flowing board.
+
+     gap: CSS gap between cells.
+
+_V_a_l_u_e:
+
+     A 'vi_board' of version '"0.2.0"'.
+
+
+ vi_spec_patch 
+function (spec, mapping = list(), args = list(), style = list(), 
+    native = list(), interactions = list()) 
+NULL
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+ vi_spec_inspect 
+function (spec) 
+NULL
+_O_n_e-_c_a_l_l _c_h_a_r_t_s, _p_o_r_t_a_b_l_e _d_e_s_i_g_n_s _a_n_d _d_e_c_l_a_r_a_t_i_v_e _v_i_s_u_a_l_i_z_a_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Named high-level constructors retain the existing VI chart
+     lifecycle and render when printed. Specifications refer to
+     external prepared datasets and compile through the same public
+     constructors. Design registries are explicit immutable
+     JSON-compatible values.
+
+_D_e_t_a_i_l_s:
+
+     See the installed 'HUMAN_AGENT_EXPERIENCE.md' and
+     'examples/human-agent-experience.R' for runnable examples.
+     Existing vi_* interfaces remain compatible. Use args for
+     constructor parameters and mapping for supplied column roles.
+     Validation checks structure and column existence only; upstream
+     consumers own analytical preparation. Registry import never
+     evaluates code. JavaScript remains available through ordinary
+     native R interfaces; portable specifications deliberately contain
+     no executable callbacks.
+
+_V_a_l_u_e:
+
+     Constructors return retained charts. Registry operations return
+     new lists or JSON text. Specification rendering returns a widget,
+     composition or retained chart with render=FALSE. Specification
+     modification changes the R specification only; vi_spec_update
+     delegates actual browser updates to vi_update and its existing
+     acknowledgement protocol.
+
+_S_e_e _A_l_s_o:
+
+     'vi_bar', 'vi_layer', 'vi_evolution', 'vi_update'
+
+
+ vi_frames 
+
+ vi_frame 

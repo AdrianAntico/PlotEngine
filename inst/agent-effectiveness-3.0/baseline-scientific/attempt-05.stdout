@@ -1,0 +1,221 @@
+# Installed example: Rscript phase-explorer.R [NEW_EXPORT_DIRECTORY]
+library(VisualizationIntelligence)
+source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"))
+fixture <- phase_fixture()
+widgets <- lapply(names(fixture$builders),function(name) vi_panel(
+ vi_evolution(fixture$builders[[name]],fixture$frames,playback_group="supplied-phase",
+  elementId=paste0("phase-",name),interval=900),height="440px"))
+names(widgets)<-c("Phase space","State x through time","State y through time")
+board <- vi_board(widgets,columns=1)
+args<-commandArgs(trailingOnly=TRUE)
+if(length(args))vi_export(board,args[[1]],title="Supplied phase-space states") else vi_board_html(board)
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualizationintelligence.org/schema/spec-1.0",
+  "title": "VisualizationIntelligence specification 1.0",
+  "type": "object",
+  "required": [
+    "contract",
+    "version",
+    "family"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "visualizationintelligence.spec"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "design": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mapping": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "args": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "style": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "native": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "interactions": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "#"
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "frames": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}
+function (data, x, y, xend, yend, id = NULL, title = NULL, x_label = x, 
+    y_label = y, color = "#1d4e89", width = 1.5, arrow_size = 8, 
+    xlim = NULL, ylim = NULL, native = list(), controls = NULL, 
+    metadata = list()) 
+NULL
+_V_i_s_u_a_l_i_z_e _S_u_p_p_l_i_e_d _V_e_c_t_o_r _F_i_e_l_d_s _a_n_d _J_o_i_n_t _C_o_n_t_o_u_r _G_e_o_m_e_t_r_y
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Creates native vi_chart objects for directed scientific fields and
+     supplied multivariate contour paths. Render with vi_render. These
+     adapters do not fit models, compute contours, estimate
+     probabilities, integrate trajectories, or generate analytical
+     states.
+
+_U_s_a_g_e:
+
+     vi_vector_field(data, x, y, xend, yend, id = NULL, title = NULL,
+       x_label = x, y_label = y, color = "#1d4e89", width = 1.5,
+       arrow_size = 8, xlim = NULL, ylim = NULL, native = list(),
+       controls = NULL, metadata = list())
+     vi_contour_geometry(data, x, y, path, level, title = NULL,
+       x_label = x, y_label = y,
+       colors = c("#1d4e89", "#e07a2f", "#0e8f7a", "#6b46c1"),
+       width = 2, xlim = NULL, ylim = NULL, native = list(),
+       controls = NULL, metadata = list(), points = NULL, point_x = x,
+       point_y = y, point_id = NULL, kind = NULL, point_size = 5,
+       point_color = "#475569")
+     
+_A_r_g_u_m_e_n_t_s:
+
+    data: A supplied data.frame/data.table or prepared envelope.
+
+x, y, xend, yend: Plain numeric coordinate column names. Vectors use
+          supplied start and end coordinates, never estimated
+          derivatives.
+
+      id: Optional supplied vector identity column retained in metadata
+          and displayed as the item name.
+
+    path: One or more typed columns identifying each supplied contour
+          path within its level.
+
+   level: A separate supplied contour-level or interval label column.
+          No probability interpretation is inferred.
+
+title, x_label, y_label: Display text.
+
+color, colors, width, arrow_size: Native display styling.
+
+xlim, ylim: Optional display bounds. NULL uses supplied coordinate
+          extents; no normalization.
+
+  native: Named native ECharts option overrides, merged as explicit
+          native option replacements.
+
+controls: Existing vi_controls value.
+
+  points: Optional supplied point table or existing prepared object
+          overlaid without pairing or containment inference.
+
+point_x, point_y, point_id: Point coordinate columns and optional
+          supplied identity.
+
+    kind: Optional description attached to supplied level labels; no
+          mass or coverage interpretation is inferred.
+
+point_size, point_color: Native point styling.
+
+metadata: Upstream metadata for raw tables. Prepared envelopes retain
+          their metadata.
+
+_D_e_t_a_i_l_s:
+
+     Vector endpoints retain source order. Contours group by typed
+     level/path tuples and preserve vertex order; repeat the first
+     vertex explicitly if closure is intended. Multiple disconnected
+     paths at the same level remain separate. Lines between vertices
+     are visual connections, not supplied intermediate states. Missing
+     coordinates refuse rather than becoming zero or silently joining
+     across a gap; provide separate complete paths. Nonfinite wire
+     values retain the renderer's refusal. Metadata and row mappings
+     are retained on the generic chart metadata field. Native overrides
+     are deliberate caller changes; they can replace supplied geometry.
+     Examples in inst/examples/scientific-geometry.R include exported
+     supplied fixtures, save/reopen, phase-trajectory overlays and
+     joint credible contours.
+
+_V_a_l_u_e:
+
+     A native vi_chart with supplied metadata and geometry-to-input
+     mappings. No separate scientific chart class or compiler.
+
+_E_x_a_m_p_l_e_s:
+
+     v <- data.frame(id=c("a","b"),x=c(0,1),y=c(0,1),xe=c(.5,1.2),ye=c(.2,.6))
+     w <- vi_render(vi_vector_field(v,"x","y","xe","ye",id="id"))
+     c <- data.frame(path=c(1,1,1,1),level="supplied boundary",
+       x=c(0,1,.5,0),y=c(0,0,1,0))
+     vi_render(vi_contour_geometry(c,"x","y","path","level"))
+     

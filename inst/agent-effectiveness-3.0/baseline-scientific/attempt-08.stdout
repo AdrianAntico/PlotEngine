@@ -1,0 +1,17 @@
+      scenario  time
+        <char> <num>
+1:    baseline   0.0
+2:    baseline   0.5
+3:    baseline   3.0
+4: alternative   0.0
+5: alternative   2.0
+[1] 5
+      scenario  time     id     x     y  xend  yend
+        <char> <num> <char> <num> <num> <num> <num>
+1: alternative     2      B     4     6   4.5   6.5
+2: alternative     2      A     2     4   2.5   4.5
+ABSENT TIME REQUEST: frame_key: every queried tuple must identify a supplied frame 
+[1] TRUE
+FIRST MODIFICATION SUCCESS
+C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/baseline-scientific/final/index.html 
+INPUTS IDENTICAL: TRUE 

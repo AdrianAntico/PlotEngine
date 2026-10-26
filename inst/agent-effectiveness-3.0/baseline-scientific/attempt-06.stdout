@@ -1,0 +1,217 @@
+[1] TRUE
+FIRST CONSTRUCTION SUCCESS
+$index
+[1] "C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/baseline-scientific/initial/index.html"
+
+$manifest
+[1] "C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/baseline-scientific/initial/manifest.json"
+
+$receipt
+$receipt$contract
+[1] "visualizationintelligence.export"
+
+$receipt$version
+[1] "1.0.0"
+
+$receipt$package_version
+[1] "0.3.0"
+
+$receipt$echarts_version
+[1] "6.1.0"
+
+$receipt$index
+[1] "index.html"
+
+$receipt$state
+[1] "authored snapshot"
+
+$receipt$checksum
+[1] "SHA-256 integrity inventory, not a signature"
+
+$receipt$files
+$receipt$files[[1]]
+$receipt$files[[1]]$path
+[1] "assets/echarts-6.1.0/echarts.min.js"
+
+$receipt$files[[1]]$sha256
+[1] "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57"
+
+$receipt$files[[1]]$bytes
+[1] 1121928
+
+
+$receipt$files[[2]]
+$receipt$files[[2]]$path
+[1] "assets/echarts-6.1.0/LICENSE"
+
+$receipt$files[[2]]$sha256
+[1] "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+
+$receipt$files[[2]]$bytes
+[1] 11560
+
+
+$receipt$files[[3]]
+$receipt$files[[3]]$path
+[1] "assets/echarts-6.1.0/NOTICE"
+
+$receipt$files[[3]]$sha256
+[1] "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784"
+
+$receipt$files[[3]]$bytes
+[1] 284
+
+
+$receipt$files[[4]]
+$receipt$files[[4]]$path
+[1] "assets/echarts-gl-2.1.0/echarts-gl.min.js"
+
+$receipt$files[[4]]$sha256
+[1] "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842"
+
+$receipt$files[[4]]$bytes
+[1] 639846
+
+
+$receipt$files[[5]]
+$receipt$files[[5]]$path
+[1] "assets/echarts-gl-2.1.0/LICENSE"
+
+$receipt$files[[5]]$sha256
+[1] "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4"
+
+$receipt$files[[5]]$bytes
+[1] 1539
+
+
+$receipt$files[[6]]
+$receipt$files[[6]]$path
+[1] "assets/echarts-gl-2.1.0/package.json"
+
+$receipt$files[[6]]$sha256
+[1] "85fc4a1d7951545cd75dfd8ddb3542594b3e087975ae87606448f1bf290a6529"
+
+$receipt$files[[6]]$bytes
+[1] 1687
+
+
+$receipt$files[[7]]
+$receipt$files[[7]]$path
+[1] "assets/htmlwidgets-1.6.4/htmlwidgets.js"
+
+$receipt$files[[7]]$sha256
+[1] "4578d2a0732228ac3381eb2b3dfd81d30dc1d8000beb96a1b20e4f2088b2b9a4"
+
+$receipt$files[[7]]$bytes
+[1] 33190
+
+
+$receipt$files[[8]]
+$receipt$files[[8]]$path
+[1] "assets/vi-live-1.0.0/vi-live.js"
+
+$receipt$files[[8]]$sha256
+[1] "12bc98e442565007adbaef83c2a3011c56c72adb182a50431758cfd1871d366f"
+
+$receipt$files[[8]]$bytes
+[1] 22130
+
+
+$receipt$files[[9]]
+$receipt$files[[9]]$path
+[1] "assets/vi-live-1.0.0/vi-player.js"
+
+$receipt$files[[9]]$sha256
+[1] "5ba9d0bdbe6210aa5e96f9ef5315a510b02b19fe8aad7424fbd0f27daf362343"
+
+$receipt$files[[9]]$bytes
+[1] 12611
+
+
+$receipt$files[[10]]
+$receipt$files[[10]]$path
+[1] "assets/vi-live-1.0.0/vi-selection.js"
+
+$receipt$files[[10]]$sha256
+[1] "fcfa1aac8a34cf251b604b5ba002292b2eeee4b18b24878514dc864853e4ff10"
+
+$receipt$files[[10]]$bytes
+[1] 4946
+
+
+$receipt$files[[11]]
+$receipt$files[[11]]$path
+[1] "assets/visualizationintelligence-binding-0.3.0/visualizationintelligence.js"
+
+$receipt$files[[11]]$sha256
+[1] "0c0510ac19e38c2318ca9e29fbf5a789650fe7f1d609835b80bc74fbc23c99f3"
+
+$receipt$files[[11]]$bytes
+[1] 44999
+
+
+$receipt$files[[12]]
+$receipt$files[[12]]$path
+[1] "index.html"
+
+$receipt$files[[12]]$sha256
+[1] "7ef0636d2ea38c4e1bee808f5eef9e32eef9c3dc6408df826909379f03f1ccef"
+
+$receipt$files[[12]]$bytes
+[1] 41081
+
+
+$receipt$files[[13]]
+$receipt$files[[13]]$path
+[1] "notices/htmlwidgets-LICENSE"
+
+$receipt$files[[13]]$sha256
+[1] "8eadcd80f6727adb020ad9a116088d2b253c23b033b129facaaee3f740e5e294"
+
+$receipt$files[[13]]$bytes
+[1] 109
+
+
+$receipt$files[[14]]
+$receipt$files[[14]]$path
+[1] "notices/MIT-license-text"
+
+$receipt$files[[14]]$sha256
+[1] "dabc720ac4a1dacea5f2d72070cef67e9fafb623e0db6e86aae3ff6e31db0d91"
+
+$receipt$files[[14]]$bytes
+[1] 1380
+
+
+$receipt$files[[15]]
+$receipt$files[[15]]$path
+[1] "notices/VisualizationIntelligence-LICENSE"
+
+$receipt$files[[15]]$sha256
+[1] "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+
+$receipt$files[[15]]$bytes
+[1] 35184
+
+
+$receipt$files[[16]]
+$receipt$files[[16]]$path
+[1] "README.txt"
+
+$receipt$files[[16]]$sha256
+[1] "930fd58222fc7659c91e314d48fed8672404281142bea45d290bba29df80a8f2"
+
+$receipt$files[[16]]$bytes
+[1] 499
+
+
+
+
+[1] TRUE
+FRAME PUBLIC EXPORTS
+ [1] "vi_relationship_frame"          "vi_frame_index"                
+ [3] "vi_seek"                        "vi_frame_data"                 
+ [5] "vi_proxy"                       "vi_frame_transition"           
+ [7] "vi_frame_chart"                 "vi_prepare_frames"             
+ [9] "vi_bind_frames"                 "vi_update_frame"               
+[11] "vi_prepare_relationship_frames"

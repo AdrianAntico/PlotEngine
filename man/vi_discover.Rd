@@ -13,7 +13,7 @@ vi_discover(intent = NULL, limit = 5L, include_unavailable = FALSE,
 \item{limit}{Maximum number of results, a positive integer.}
 \item{include_unavailable}{Include roadmap and deferred catalog records.}
 \item{compact}{Return small executable cards; full discovery descriptions remain the default.}
-\item{roles}{Explicit available primary constructor mapping-role names, not observed column names. All required roles must be available. NULL does not filter.}
+\item{roles}{Explicit available primary constructor mapping-role names or declared per-route aliases, not observed column names. All required roles must be available. Returned minimal specifications retain their original mapping names. NULL does not filter.}
 \item{interactions}{Required declared interaction IDs: tooltip, multi_view, supplied_frames or identity_selection. Unknown IDs refuse explicitly.}
 \item{executable}{Require an implemented shared-spec constructor.}
 \item{input_kind}{Explicit primary representation: table, prepared_distribution, prepared_network, prepared_hierarchy or prepared_process. Does not inspect or transform inputs.}

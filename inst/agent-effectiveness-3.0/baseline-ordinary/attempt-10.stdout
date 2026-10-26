@@ -1,0 +1,91 @@
+REQUEST: automatic fitted forecast estimation
+$id
+[1] "analytical.plot_forecast"
+
+$label
+[1] "Plot.Forecast"
+
+$status
+[1] "ROADMAP"
+
+$construction_status
+[1] "CATALOG_ONLY"
+
+$constructors
+list()
+
+$related
+list()
+
+$example
+NULL
+
+$limits
+$limits[[1]]
+[1] "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization."
+
+$limits[[2]]
+[1] "High-level convenience/composition and installed qualification remain to be implemented."
+
+
+FORECAST REQUEST REFUSED: SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor 
+$contract
+[1] "visualizationintelligence.spec"
+
+$version
+[1] "1.0"
+
+$family
+[1] "board"
+
+$data
+NULL
+
+$mapping
+list()
+
+$arguments
+[1] "columns"
+
+$children
+[1] 2
+
+$external_data
+[1] TRUE
+
+$live_update
+[1] FALSE
+
+$contract
+[1] "visualizationintelligence.spec"
+
+$version
+[1] "1.0"
+
+$family
+[1] "board"
+
+$data
+NULL
+
+$mapping
+list()
+
+$arguments
+[1] "columns"   "link"      "link_mode"
+
+$children
+[1] 2
+
+$external_data
+[1] TRUE
+
+$live_update
+[1] FALSE
+
+[1] TRUE
+initial-view HTML bytes: 8008 manifest verified
+planned-stage HTML bytes: 4400 manifest verified
+final-view HTML bytes: 8601 manifest verified
+Recovery: render supplied actual/adjusted/planned/rate values only. No fitting or inferred forecast.
+INPUTS IDENTICAL: TRUE 

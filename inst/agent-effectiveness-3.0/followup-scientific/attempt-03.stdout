@@ -1,0 +1,63 @@
+structure(list(list(id = "echarts.scatter", label = "Scatter", 
+    status = "IMPLEMENTED_NATIVE_OPTION_AUTHORING", construction_status = "SHARED_SPEC", 
+    constructors = list(list(name = "vi_scatter", input_kind = "table", 
+        required_roles = list("x", "y"), required_args = list(), 
+        inputs = list(list(reference = "supplied", kind = "table", 
+            structure = "supplied table")), interactions = list(
+            "tooltip", "multi_view", "supplied_frames", "identity_selection"), 
+        interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.", 
+            identity_selection = "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."), 
+        minimal_spec = list(contract = "visualizationintelligence.spec", 
+            version = "1.0", family = "vi_scatter", data = "supplied", 
+            mapping = list(x = "resource", y = "outcome"), args = structure(list(), names = character(0))), 
+        argument_names = list("x", "y", "symbol_size", "symbol", 
+            "group", "y_axis", "title", "theme", "palette", "x_label", 
+            "y_label", "x_min", "x_max", "y_min", "y_max", "legend", 
+            "zoom", "labels", "font_size", "background", "foreground", 
+            "native", "series_options", "metadata", "controls", 
+            "layers", "secondary_label", "x_rotate", "tooltip_digits", 
+            "tooltip_formatter", "label_by", "tooltip_fields", 
+            "color_by", "size_by", "color_limits", "size_limits", 
+            "size_range", "color_scale"))), workflow = list(construction = "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.", 
+        modification = "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.", 
+        portable = "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables.", 
+        composition = "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.", 
+        selection = "interactions=list(selection=list(keys=\"id\",scope=\"entity\")); only use routes advertising identity_selection.", 
+        frames = list(data_ref = "states", time = "time", keys = "id", 
+            scenario = "scenario", interval = 600L, loop = FALSE, 
+            playback_group = "shared-supplied-state", metadata = list(
+                state_kind = "simulated")), frame_selection = "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.", 
+        frame_limits = "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only."), 
+    preparation = NULL, related = list(list(id = "echarts.parallel", 
+        relationship = "compare_supplied_dimensions")), example = NULL, 
+    limits = list("Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.", 
+        "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."))), class = c("vi_discovery", 
+"list"), catalog_version = "0.3.0", discovery_version = "1.0.0", intent = "scatter")
+function (data, frame, keys, metadata = list(), scenario = character(), 
+    state_kind = NULL, entities = NULL, frame_registry = NULL) 
+NULL
+function (x, frame_key) 
+NULL
+function (data, x, y, symbol_size = 8, symbol = "circle", group = NULL, 
+    y_axis = NULL, title = TRUE, theme = "report", palette = NULL, 
+    x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, 
+    y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, 
+    labels = NULL, font_size = NULL, background = NULL, foreground = NULL, 
+    native = list(), series_options = list(), metadata = list(), 
+    controls = NULL, layers = list(), secondary_label = NULL, 
+    x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, 
+    label_by = NULL, tooltip_fields = NULL, color_by = NULL, 
+    size_by = NULL, color_limits = NULL, size_limits = NULL, 
+    size_range = c(6, 24), color_scale = NULL) 
+NULL
+# Installed example: Rscript phase-explorer.R [NEW_EXPORT_DIRECTORY]
+library(VisualizationIntelligence)
+source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"))
+fixture <- phase_fixture()
+widgets <- lapply(names(fixture$builders),function(name) vi_panel(
+ vi_evolution(fixture$builders[[name]],fixture$frames,playback_group="supplied-phase",
+  elementId=paste0("phase-",name),interval=900),height="440px"))
+names(widgets)<-c("Phase space","State x through time","State y through time")
+board <- vi_board(widgets,columns=1)
+args<-commandArgs(trailingOnly=TRUE)
+if(length(args))vi_export(board,args[[1]],title="Supplied phase-space states") else vi_board_html(board)

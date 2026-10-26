@@ -1,0 +1,22 @@
+{
+  "source": "347b715b00911452be29c929bf8effba7c586d5d",
+  "archive_sha256": "ffa51b3858e119172207a3eaa6ffd311e06b316ec91d8862309ebfa16adf37df",
+  "evidence_manifest_files_verified": 165,
+  "installed_examples": {
+    "ordinary": {
+      "exit": 0,
+      "initial": true,
+      "final": true
+    },
+    "scientific": {
+      "exit": 0,
+      "initial": true,
+      "final": true
+    },
+    "ecosystem": {
+      "exit": 0,
+      "initial": true,
+      "final": true
+    }
+  }
+}

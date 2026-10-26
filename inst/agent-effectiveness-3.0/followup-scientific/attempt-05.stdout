@@ -1,0 +1,62 @@
+[1] TRUE
+FIRST_CONSTRUCTION_SUCCESS
+EXACT_ALTERNATIVE_TIME2_INDEX 5 
+ABSENT_TIME1: frame_key: every queried tuple must identify a supplied frame 
+FIRST_MODIFICATION_SUCCESS
+$contract
+[1] "visualizationintelligence.spec"
+
+$version
+[1] "1.0"
+
+$family
+[1] "board"
+
+$data
+NULL
+
+$mapping
+list()
+
+$arguments
+[1] "columns"   "link"      "link_mode"
+
+$children
+[1] 2
+
+$external_data
+[1] TRUE
+
+$live_update
+[1] FALSE
+
+$binding
+[1] "unbound specification"
+
+$update_api
+[1] "vi_update_many"
+
+$arguments_values
+$arguments_values$columns
+[1] 2
+
+$arguments_values$link
+[1] "scientific-identities"
+
+$arguments_values$link_mode
+[1] "selection"
+
+
+$style
+list()
+
+$design
+NULL
+
+$frames
+NULL
+
+$interactions
+list()
+
+IDENTICAL_INPUTS_TRUE

@@ -2,6 +2,21 @@
 # Layered placement uses those edges. Painters are registered custom series.
 # This file does not interpret source or estimate a state.
 
+# Light text on a dark fill, dark text on a light fill. Non-hex paints keep dark ink.
+.vi_ink_on <- function(fill) {
+  if (!is.character(fill) || length(fill) != 1L || is.na(fill) || !nzchar(fill)) return("#14253d")
+  hex <- fill[[1L]]
+  if (grepl("^#[0-9A-Fa-f]{3}$", hex)) {
+    chars <- substring(hex, 2L, 4L)
+    hex <- paste0("#", paste0(strsplit(chars, "")[[1L]], strsplit(chars, "")[[1L]], collapse = ""))
+  }
+  if (!grepl("^#[0-9A-Fa-f]{6}$", hex)) return("#14253d")
+  channel <- strtoi(substring(hex, c(2L, 4L, 6L), c(3L, 5L, 7L)), 16L) / 255
+  linear <- ifelse(channel <= 0.03928, channel / 12.92, ((channel + 0.055) / 1.055) ^ 2.4)
+  luminance <- 0.2126 * linear[[1L]] + 0.7152 * linear[[2L]] + 0.0722 * linear[[3L]]
+  if ((1.05) / (luminance + 0.05) >= 4.5) "#f8fafc" else "#14253d"
+}
+
 .vi_scene_default_style <- function() {
   list(
     background = "#f5f7fb",
@@ -202,13 +217,13 @@
     list(
       name = "vi.scene.node",
       render = htmlwidgets::JS(
-        "function(params, api) { var x = api.value(0), y = api.value(1), w = api.value(2), h = api.value(3); var center = api.coord([x, y]); var edge = api.coord([x + w / 2, y + h / 2]); var width = Math.abs(edge[0] - center[0]) * 2; var height = Math.abs(edge[1] - center[1]) * 2; var payload = params.itemPayload || {}; var style = api.style(); if (!style.fill) style.fill = payload.fill; if (!style.stroke) style.stroke = payload.stroke; if (!style.lineWidth || style.lineWidth < 1) style.lineWidth = 1; if (style.shadowBlur == null) { style.shadowBlur = 10; style.shadowOffsetY = 3; style.shadowColor = 'rgba(15,23,42,0.18)'; } var label = payload.labelShow === false ? '' : (api.ordinalRawValue(4) || ''); return {type:'rect', transition:['shape'], shape:{x:center[0] - width / 2, y:center[1] - height / 2, width:width, height:height, r:payload.radius || 0}, style:style, emphasis:{style:{stroke:'#b45309', lineWidth:2}}, select:{style:{stroke:'#9a3412', lineWidth:2.5}}, textContent:{type:'text', style:{text:label, fill:payload.label || '#f8fafc', font:payload.font || '600 13px sans-serif', overflow:'truncate', width:Math.max(Math.min(width - 4, payload.labelWidth || Infinity), 8), ellipsis:'...'}}, textConfig:{position:'inside'}}; }"
+        "function(params, api) { var x = api.value(0), y = api.value(1), w = api.value(2), h = api.value(3); var center = api.coord([x, y]); var edge = api.coord([x + w / 2, y + h / 2]); var width = Math.abs(edge[0] - center[0]) * 2; var height = Math.abs(edge[1] - center[1]) * 2; var payload = params.itemPayload || {}; var style = api.style(); if (!style.fill) style.fill = payload.fill; if (!style.stroke) style.stroke = payload.stroke; if (!style.lineWidth || style.lineWidth < 1) style.lineWidth = 1; if (style.shadowBlur == null) { style.shadowBlur = 10; style.shadowOffsetY = 3; style.shadowColor = 'rgba(15,23,42,0.18)'; } var label = payload.labelShow === false ? '' : (api.ordinalRawValue(4) || ''); return {type:'rect', transition:['shape'], shape:{x:center[0] - width / 2, y:center[1] - height / 2, width:width, height:height, r:payload.radius || 0}, style:style, emphasis:{style:{stroke:'#b45309', lineWidth:2}}, select:{style:{stroke:'#9a3412', lineWidth:2.5}}, textContent:{type:'text', style:{text:label, fill:(params.data&&params.data.viLabelInk)||payload.label||'#f8fafc', font:payload.font || '600 13px sans-serif', overflow:'truncate', width:Math.max(Math.min(width - 4, payload.labelWidth || Infinity), 8), ellipsis:'...'}}, textConfig:{position:'inside'}}; }"
       )
     ),
     list(
       name = "vi.scene.edge",
       render = htmlwidgets::JS(
-        "function(params, api) { var x1 = api.value(0), y1 = api.value(1), x2 = api.value(2), y2 = api.value(3); var a = api.coord([x1, y1]); var b = api.coord([x2, y2]); var payload = params.itemPayload || {}; var style = api.style(); var stroke = style.stroke || style.fill || payload.color || '#64748b'; var lineWidth = api.value(4); if (!(lineWidth > 0)) lineWidth = payload.width || 1.5; if (style.lineWidth && style.lineWidth > lineWidth) lineWidth = style.lineWidth; var route = api.value(5); if (!(route > 0)) route = 0; var points; if(route >= 3) { points=[a,api.coord([api.value(7),api.value(8)]),api.coord([api.value(9),api.value(10)]),b]; } else if (route === 1) { points = [a, api.coord([(x1 + x2) / 2, y1]), api.coord([(x1 + x2) / 2, y2]), b]; } else if (route === 2) { points = [a, api.coord([x1, (y1 + y2) / 2]), api.coord([x2, (y1 + y2) / 2]), b]; } else { points = [a, b]; } var last = points[points.length - 1]; var prev = points[points.length - 2]; var dx = last[0] - prev[0], dy = last[1] - prev[1]; var len = Math.sqrt(dx * dx + dy * dy) || 1; var ux = dx / len, uy = dy / len; var showArrow = payload.arrow !== false; var size = showArrow ? Math.min(9, len * 0.55) : 0; var tip = last; var lineEnd = [last[0] - ux * size, last[1] - uy * size]; points = points.slice(); points[points.length - 1] = lineEnd; var children = [{type:route>=3?'bezierCurve':'polyline', transition:['shape'], shape:route>=3?{x1:a[0],y1:a[1],x2:lineEnd[0],y2:lineEnd[1],cpx1:points[1][0],cpy1:points[1][1],cpx2:points[2][0],cpy2:points[2][1]}:{points:points}, style:{stroke:stroke, lineWidth:lineWidth, fill:null}, emphasis:{style:{stroke:'#b45309', lineWidth:Math.max(lineWidth, 2)}}, select:{style:{stroke:'#9a3412', lineWidth:Math.max(lineWidth, 2.5)}}}]; if (showArrow) { var px = -uy * size * 0.42, py = ux * size * 0.42; children.push({type:'polygon', transition:['shape'], shape:{points:[tip, [lineEnd[0] + px, lineEnd[1] + py], [lineEnd[0] - px, lineEnd[1] - py]]}, style:{fill:stroke, stroke:stroke}, emphasis:{style:{fill:'#b45309', stroke:'#b45309'}}, select:{style:{fill:'#9a3412', stroke:'#9a3412'}}}); } var raw = api.ordinalRawValue(6); if (payload.labelShow !== false && typeof raw === 'string' && raw) { var mx, my; var lane=(params.data&&typeof params.data.viLabelLane==='number')?params.data.viLabelLane:0; if (route>=3) { mx=(a[0]+3*points[1][0]+3*points[2][0]+last[0])/8; my=(a[1]+3*points[1][1]+3*points[2][1]+last[1])/8; var bdx=b[0]-a[0], bdy=b[1]-a[1], bl=Math.hypot(bdx,bdy)||1; mx += -bdy/bl*lane*28; my += bdx/bl*lane*28; } else { var best=0, bi=0; for (var i=0;i<points.length-1;i++){ var sx=points[i+1][0]-points[i][0], sy=points[i+1][1]-points[i][1], sl=Math.sqrt(sx*sx+sy*sy); if(sl>best){best=sl;bi=i;} } var p0=points[bi], p1=points[bi+1]; var vx=p1[0]-p0[0], vy=p1[1]-p0[1], vl=Math.sqrt(vx*vx+vy*vy)||1; var frac=Math.max(0.34,Math.min(0.66,0.5+lane*0.08)); mx=p0[0]+vx*frac; my=p0[1]+vy*frac; mx += -vy/vl*(10+lane*30); my += vx/vl*(10+lane*30); } var da=Math.hypot(mx-a[0], my-a[1]), db=Math.hypot(mx-b[0], my-b[1]); if (lane===0 && Math.min(da,db)<42) { var near=da<db?a:b, ax=mx-near[0], ay=my-near[1], al=Math.hypot(ax,ay)||1; mx += ax/al*22; my += ay/al*22; } var chartW=api.getWidth(), chartH=api.getHeight(), half=raw.length*3.6+16; if (mx+half>chartW-6) mx=chartW-6-half; if (mx-half<6) mx=6+half; if (my<16) my=16; if (my>chartH-16) my=chartH-16; children.push({type:'text', x:mx, y:my, z2:20, transition:['x','y'], style:{text:raw, fill:payload.label || '#1e3a5f', font:payload.font || '600 12px sans-serif', align:'center', verticalAlign:'middle', backgroundColor:payload.background || '#ffffff', padding:[3,6], borderRadius:4, overflow:'none'}}); } return {type:'group', children:children}; }"
+        "function(params, api) { var x1 = api.value(0), y1 = api.value(1), x2 = api.value(2), y2 = api.value(3); var a = api.coord([x1, y1]); var b = api.coord([x2, y2]); var payload = params.itemPayload || {}; var style = api.style(); var stroke = style.stroke || style.fill || payload.color || '#64748b'; var lineWidth = api.value(4); if (!(lineWidth > 0)) lineWidth = payload.width || 1.5; if (style.lineWidth && style.lineWidth > lineWidth) lineWidth = style.lineWidth; var route = api.value(5); if (!(route > 0)) route = 0; var points; if(route >= 3) { points=[a,api.coord([api.value(7),api.value(8)]),api.coord([api.value(9),api.value(10)]),b]; } else if (route === 1) { points = [a, api.coord([(x1 + x2) / 2, y1]), api.coord([(x1 + x2) / 2, y2]), b]; } else if (route === 2) { points = [a, api.coord([x1, (y1 + y2) / 2]), api.coord([x2, (y1 + y2) / 2]), b]; } else { points = [a, b]; } var last = points[points.length - 1]; var prev = points[points.length - 2]; var dx = last[0] - prev[0], dy = last[1] - prev[1]; var len = Math.sqrt(dx * dx + dy * dy) || 1; var ux = dx / len, uy = dy / len; var showArrow = payload.arrow !== false; var size = showArrow ? Math.min(9, len * 0.55) : 0; var tip = last; var lineEnd = [last[0] - ux * size, last[1] - uy * size]; points = points.slice(); points[points.length - 1] = lineEnd; var children = [{type:route>=3?'bezierCurve':'polyline', transition:['shape'], shape:route>=3?{x1:a[0],y1:a[1],x2:lineEnd[0],y2:lineEnd[1],cpx1:points[1][0],cpy1:points[1][1],cpx2:points[2][0],cpy2:points[2][1]}:{points:points}, style:{stroke:stroke, lineWidth:lineWidth, fill:null}, emphasis:{style:{stroke:'#b45309', lineWidth:Math.max(lineWidth, 2)}}, select:{style:{stroke:'#9a3412', lineWidth:Math.max(lineWidth, 2.5)}}}]; if (showArrow) { var px = -uy * size * 0.42, py = ux * size * 0.42; children.push({type:'polygon', transition:['shape'], shape:{points:[tip, [lineEnd[0] + px, lineEnd[1] + py], [lineEnd[0] - px, lineEnd[1] - py]]}, style:{fill:stroke, stroke:stroke}, emphasis:{style:{fill:'#b45309', stroke:'#b45309'}}, select:{style:{fill:'#9a3412', stroke:'#9a3412'}}}); } var raw = api.ordinalRawValue(6); if (payload.labelShow !== false && typeof raw === 'string' && raw) { var mx, my; var lane=(params.data&&typeof params.data.viLabelLane==='number')?params.data.viLabelLane:0; var textW=Math.max(36, raw.length*7.2+18), textH=24; if (route>=3) { mx=(a[0]+3*points[1][0]+3*points[2][0]+last[0])/8; my=(a[1]+3*points[1][1]+3*points[2][1]+last[1])/8; var bdx=b[0]-a[0], bdy=b[1]-a[1], bl=Math.hypot(bdx,bdy)||1; var pitch=Math.abs(-bdy/bl)*textW+Math.abs(bdx/bl)*textH+10; mx += -bdy/bl*(12+lane*pitch); my += bdx/bl*(12+lane*pitch); } else { var best=0, bi=0; for (var i=0;i<points.length-1;i++){ var sx=points[i+1][0]-points[i][0], sy=points[i+1][1]-points[i][1], sl=Math.sqrt(sx*sx+sy*sy); if(sl>best){best=sl;bi=i;} } var p0=points[bi], p1=points[bi+1]; var vx=p1[0]-p0[0], vy=p1[1]-p0[1], vl=Math.sqrt(vx*vx+vy*vy)||1; var px=-vy/vl, py=vx/vl, pitch=Math.abs(px)*textW+Math.abs(py)*textH+10; mx=p0[0]+vx*0.5; my=p0[1]+vy*0.5; mx += px*(12+lane*pitch); my += py*(12+lane*pitch); } var da=Math.hypot(mx-a[0], my-a[1]), db=Math.hypot(mx-b[0], my-b[1]); if (lane===0 && Math.min(da,db)<42) { var near=da<db?a:b, ax=mx-near[0], ay=my-near[1], al=Math.hypot(ax,ay)||1; mx += ax/al*22; my += ay/al*22; } var chartW=api.getWidth(), chartH=api.getHeight(), half=textW/2, clamped=false; if (mx+half>chartW-8) { mx=chartW-8-half; clamped=true; } if (mx-half<8) { mx=8+half; clamped=true; } if (my<16) { my=16; clamped=true; } if (my>chartH-16) { my=chartH-16; clamped=true; } if (clamped) { my += lane*(textH+6); if (my<16) my=16; if (my>chartH-16) my=chartH-16; } children.push({type:'text', x:mx, y:my, z2:20, transition:['x','y'], style:{text:raw, fill:(params.data&&params.data.viLabelInk)||payload.label||'#1e3a5f', font:payload.font || '600 12px sans-serif', align:'center', verticalAlign:'middle', backgroundColor:payload.background || '#ffffff', padding:[3,6], borderRadius:4, overflow:'none'}}); } return {type:'group', children:children}; }"
       )
     ),
     list(
@@ -220,7 +235,7 @@
     list(
       name = "vi.scene.note",
       render = htmlwidgets::JS(
-        "function(params, api) { var p = api.coord([api.value(0), api.value(1)]); var payload = params.itemPayload || {}; var style = api.style(); var text = payload.labelShow === false ? '' : (api.ordinalRawValue(2) || ''); return {type:'text', x:p[0], y:p[1], transition:['x','y'], style:{text:text, fill:style.fill || payload.color || '#334155', font:payload.font || '12px sans-serif', align:'left', verticalAlign:'bottom'}}; }"
+        "function(params, api) { var p = api.coord([api.value(0), api.value(1)]); var payload = params.itemPayload || {}; var style = api.style(); var text = payload.labelShow === false ? '' : (api.ordinalRawValue(2) || ''); var chartW=api.getWidth(), chartH=api.getHeight(); var x=p[0], y=p[1]; if (x<12) x=12; if (x>chartW-16) x=chartW-16; if (y<18) y=18; if (y>chartH-12) y=chartH-12; return {type:'text', x:x, y:y, transition:['x','y'], style:{text:text, fill:style.fill || payload.color || '#334155', font:payload.font || '12px sans-serif', align:'left', verticalAlign:'middle', backgroundColor:payload.background || 'rgba(255,255,255,0.94)', padding:[3,6], borderRadius:4}}; }"
       )
     )
   )
@@ -544,7 +559,13 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
       is.na(title) || !nzchar(title))) {
     stop("`title` must be a non-empty string or NULL.", call. = FALSE)
   }
+  supplied_style <- is.list(style) && !is.data.frame(style) && !is.null(names(style))
+  label_explicit <- supplied_style && "label_color" %in% names(style)
+  group_label_explicit <- supplied_style && "group_label" %in% names(style)
+  note_explicit <- supplied_style && "note_color" %in% names(style)
   style <- .vi_scene_style(style)
+  if (!group_label_explicit) style$group_label <- .vi_ink_on(style$background)
+  if (!note_explicit) style$note_color <- .vi_ink_on(style$background)
   x_range <- .vi_scene_range(x_range, "x_range")
   y_range <- .vi_scene_range(y_range, "y_range")
   node_rows <- .vi_scene_rows(nodes, "nodes")
@@ -841,7 +862,9 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     .vi_scene_interactive(.vi_scene_series(
       "vi-scene-nodes", "Nodes", "vi.scene.node", node_payload,
       lapply(prepared, function(node) {
-        list(id = node$id, viKey=paste0("node:",node$id),viLabel=node$name,viGroup=if(is.null(node$group))NULL else paste0("group:",node$group),name = paste0("node:",node$id), value = node$value, itemStyle = node$itemStyle)
+        item <- list(id = node$id, viKey=paste0("node:",node$id),viLabel=node$name,viGroup=if(is.null(node$group))NULL else paste0("group:",node$group),name = paste0("node:",node$id), value = node$value, itemStyle = node$itemStyle)
+        if (!label_explicit) item$viLabelInk <- .vi_ink_on(node$itemStyle$color)
+        item
       }),
       3, transition, FALSE, .vi_scene_box_dimensions()
     ))
@@ -877,7 +900,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
   if (length(note_data)) {
     series <- c(series, list(.vi_scene_series(
       "vi-scene-notes", "Notes", "vi.scene.note",
-      list(color = style$note_color, font = "12px \"Segoe UI\", sans-serif"),
+      list(color = style$note_color, font = "12px \"Segoe UI\", sans-serif", background = style$background),
       note_data, 4, transition, FALSE, list(
         list(name = "x", type = "float"),
         list(name = "y", type = "float"),

@@ -791,6 +791,38 @@ VisualizationIntelligence::vi_board_html(motion_board)
 
 </details>
 
+## Presentation readings
+
+A default bar label is a four-significant-digit reading of the returned number. The series keeps that number. `tooltip_digits = 6` keeps six digits in the tooltip. An explicit `series_options` label formatter, or `label_by`, still replaces the reading. `labels = FALSE` hides it.
+
+The loadings below are the StructuralIntelligence returns from `inst/examples/structural-decomposition.R`. The first picture is the same chart before this reading: the full returned values were drawn on the bars and collided. The second picture is the installed default.
+
+<img src="man/figures/vi-present-loadings-before.png" width="720" alt="Returned structural loadings with full-precision labels colliding across strong and mild bars">
+
+<img src="man/figures/vi-present-loadings.png" width="720" alt="The same returned loadings with short readings above each bar">
+
+Strong and mild x2 both read 1.001, and both x3 readings are 0.9051, because those returned loadings agree at four significant digits. y2 reads 0.8575 and 0.8806. y3 reads 0.7857 and 0.8027. The tooltip still carries six digits. On a narrow panel, `hideOverlap` can omit a reading that would sit on its neighbor. The omitted value stays in the series and in the tooltip.
+
+`vi_design()` is the registered semantic design. These four panels are professional, scientific analogous navy, minimal monochromatic navy, and dark presentation complementary blue. No second theme system is involved. The scientific color scale of a heatmap stays the scale you pass unless the design itself supplies colors. Distinct scene fills stay distinct: the gold Repair label is dark ink, and the navy Need label is light ink.
+
+<img src="man/figures/vi-present-designs.png" width="720" alt="Professional, scientific, minimal, and dark presentation styles on the same returned loadings">
+
+<img src="man/figures/vi-present-relations.png" width="720" alt="Need, Claim, and Repair connected to Result, with separated relationship labels and dark ink on the gold node">
+
+The runnable script is `inst/examples/presentation-reading.R`.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/presentation-reading.R")
+presentation_loadings
+VisualizationIntelligence::vi_board_html(presentation_board)
+presentation_relations
+```
+
+</details>
+
 ## Analytical experiences
 
 These boards call installed package outputs and draw those returned values. Layered scene positions are a reading of the returned edges. The packages do not supply x and y.
@@ -799,7 +831,7 @@ Called here: ScopingIntelligence 0.2.1, NetworkIntelligence 0.3.0, ProbabilityEn
 
 Each of the five newer boards also compiles one `vi_spec("Bars", ...)` with `vi_spec_render(..., render = FALSE)`. The same eleven experiences are records in capability catalog 0.3.0. `vi_discover()` returns a board specification and the required inputs. `vi_experience_tables()` copies the package returns into those tables. Where a gallery bar prints a number, that print is a short reading. The series value is the returned number. The tooltip shows six digits.
 
-`examples/ecosystem-agent.R` discovers the ranking, mathematical, structural, survey, and forecast records from those same returns. The ranking board below is that discovered specification. A following `vi_spec_modify()` changes the title and leaves the returned probabilities in place. The same run writes `man/figures/vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`.
+`examples/ecosystem-agent.R` discovers the ranking, mathematical, structural, survey, and forecast records from those same returns. The ranking board below is that discovered specification. A following `vi_spec_modify()` changes the title and leaves the returned probabilities in place. The same run writes `man/figures/vi-discovered-mathematical.png`, `vi-discovered-structural.png`, and `vi-discovered-survey.png`. The structural discovery figure was recaptured with the default reading: strong beta reads 0.6994 and mild beta reads 0.2495, while the series keeps 0.6994252916263269 and 0.24949630119201216. On that half-width loadings panel, a reading that would cover its neighbor is omitted.
 
 <img src="man/figures/vi-discovered-ranking.png" width="720" alt="Discovered ranking board from the returned point, P(best), expected rank, pairwise probabilities, and copula interval">
 

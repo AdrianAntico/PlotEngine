@@ -39,3 +39,18 @@ test_that("unavailable discoveries do not offer a misleading construction recipe
  expect_true(length(unavailable)>0L)
  expect_true(all(vapply(unavailable,function(r)identical(r$workflow$status,"not_executable"),logical(1))))
 })
+
+test_that("declared high-level role aliases filter without changing spec mappings", {
+ a<-vi_discover("bar",roles=c("XVar","YVar"),compact=TRUE,executable=TRUE)
+ b<-vi_discover("bar",roles=c("x","y"),compact=TRUE,executable=TRUE)
+ expect_equal(Filter(function(x)x$id=="echarts.bar",a),Filter(function(x)x$id=="echarts.bar",b))
+ route<-Filter(function(x)x$id=="echarts.bar",a)[[1]]$constructors[[1]]
+ expect_equal(unlist(route$required_roles,use.names=FALSE),c("x","y"))
+ expect_equal(names(route$minimal_spec$mapping),c("x","y"))
+ expect_equal(route$role_aliases$x,list("XVar"))
+ expect_length(vi_discover("bar",roles=c("quarter","actual"),executable=TRUE),0L)
+})
+test_that("frame guidance separates column roles from supplied constant meaning", {
+ card<-vi_discover("vector field",compact=TRUE,executable=TRUE)[[1]]
+ expect_match(card$workflow$frame_limits,"state_kind names an existing column",fixed=TRUE)
+})

@@ -1,0 +1,112 @@
+{
+  "version": "3.0.0",
+  "baseline": "10b762b6fd49fd21b33473746c7f237ba3e15687",
+  "tasks": [
+    {
+      "id": "ordinary",
+      "goal": "Discover a compatible ordinary chart for supplied quarterly actual/planned values. Construct a two-view board (amounts plus rate) using a registered dark scientific design. Modify existing specifications: title, axes, legend and labels; switch actual to adjusted; add then remove the planned layer; rearrange views and enable identity-only linking. Reuse original inputs. Export initial/final portable views and specs and inspect them. Request automatic fitted forecast estimation (unsupported in VI), explain the limit and recover using supplied values only.",
+      "expected": {
+        "actual": [
+          42,
+          53,
+          48
+        ],
+        "adjusted": [
+          44,
+          51,
+          49
+        ],
+        "planned": [
+          45,
+          50,
+          55
+        ],
+        "rate": [
+          0.12,
+          0.17,
+          0.15
+        ]
+      }
+    },
+    {
+      "id": "scientific",
+      "goal": "Discover supplied state-vector and coordinated position views. Construct an exact scenario/time player with two views, a registered scientific design, and supplied identity selection where supported. Times are irregular and membership changes. Modify title/color and reorder views without rebuilding input tables. Export initial/final views and specs. Select alternative scenario time2 exactly. Request absent time1, explain the unsupported request and recover to an existing supplied state; do not infer nearest states. States are explicitly simulated, not observations or interpolations.",
+      "expected": {
+        "baseline_times": [
+          0,
+          0.5,
+          3
+        ],
+        "alternative_times": [
+          0,
+          2
+        ],
+        "alternative2": [
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "baseline3": [
+          [
+            3,
+            5
+          ]
+        ],
+        "meaning": "simulated"
+      }
+    },
+    {
+      "id": "ecosystem",
+      "goal": "Discover the maintained experience for supplied ranking-package returns: point order, best probabilities, expected ranks, pair comparisons and copula intervals. Inputs are synthetic contract-shaped returns, not new estimator execution. Build a multi-view scientific display using existing public projection/spec APIs and a registered design. Modify a component title and legend while retaining mappings, rearrange the display, export initial/final/specs and inspect. Explain why independence intervals cannot be inferred; retain the supplied copula interval view.",
+      "expected": {
+        "order": [
+          "B",
+          "A"
+        ],
+        "point": [
+          8,
+          9
+        ],
+        "best": [
+          0.6,
+          0.4
+        ],
+        "copula": [
+          0.55,
+          0.45
+        ],
+        "lower": [
+          0.5,
+          0.4
+        ],
+        "upper": [
+          0.6,
+          0.5
+        ]
+      }
+    }
+  ],
+  "method": "Three fresh minimal-context agent attempts; fresh isolated follow-up attempts on identical tasks after observed-friction fixes. Small descriptive sample, not general efficacy.",
+  "metrics": [
+    "first construction and modification success",
+    "traced public API calls",
+    "R execution attempts/errors",
+    "reported documentation lookups",
+    "browser exact supplied values/interactions",
+    "caller equality",
+    "UTF8 response bytes where measured"
+  ],
+  "unmeasured": [
+    "hidden reasoning tokens",
+    "general cognitive effort"
+  ],
+  "constraints": [
+    "No estimation/input recreation",
+    "Participants may read public docs, not implementation or other attempts/private oracles"
+  ]
+}

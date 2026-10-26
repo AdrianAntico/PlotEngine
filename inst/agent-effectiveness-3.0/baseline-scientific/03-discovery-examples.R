@@ -1,0 +1,7 @@
+source('bootstrap.R')
+d<-vi_discover('supplied state vector',limit=8); print(d); str(d)
+print(vi_discover('position scatter',limit=5))
+cat(readLines(system.file('HUMAN_AGENT_EXPERIENCE.md',package='VisualizationIntelligence')),sep='\n')
+cat(readLines(system.file('examples/human-agent-experience.R',package='VisualizationIntelligence')),sep='\n')
+for(n in c('vi_spec','vi_spec_modify','vi_design_register','vi_design','vi_design_registry','vi_spec_render','vi_evolution')) print(args(get(n)))
+h<-help('vi_evolution',package='VisualizationIntelligence');cat(tools::Rd2txt(utils:::.getHelpFile(h)))
