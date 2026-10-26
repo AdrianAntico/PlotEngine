@@ -72,7 +72,7 @@
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
-  if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label)
+  if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label, ink = ink, font = font)
   # Explicit native opt-in enables matched-vertex paint. Ordinary updates keep
   # supplied coordinates in native readback until the public motion boundary is qualified.
   option$viVisualMotion <- FALSE

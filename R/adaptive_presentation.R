@@ -205,13 +205,18 @@
     "if(rest.length)lines.push(rest);return lines.slice(0,3).join(String.fromCharCode(10));}/*viWrap*/"
   )))
 }
+.vi_category_plain_formatter <- function() {
+  .vi_columns_safe(htmlwidgets::JS(
+    "function(v){return v==null?'':String(v);}/*viPlain*/"
+  ))
+}
 .vi_needs_category_wrap <- function(labels) {
   if (is.null(labels) || !length(labels)) return(FALSE)
   labs <- as.character(labels)
   any(!is.na(labs) & nchar(labs) > 16L)
 }
 # Narrow media only. A cell that can hold the longest word wraps on spaces.
-# A cell that cannot holds the full name on a slant, with room beneath it.
+# A cell that cannot stands the full name on one upright line.
 .vi_category_axis <- function(labels, budget) {
   labs <- unique(as.character(labels))
   labs <- labs[!is.na(labs) & nzchar(labs)]
@@ -232,10 +237,22 @@
       bottom = as.integer(gap + 18L)
     ))
   }
-  rise <- as.integer(min(108L, max(72L, ceiling(longest * 5.6 * 0.91))))
+  rise <- as.integer(min(168L, max(88L, ceiling(longest * 6.5) + 18L)))
   list(
-    axis = list(nameGap = rise, axisLabel = list(rotate = 65, hideOverlap = FALSE, margin = 4)),
-    bottom = 18L
+    axis = list(
+      nameGap = rise,
+      axisLabel = list(
+        rotate = 90,
+        align = "right",
+        verticalAlign = "middle",
+        interval = 0,
+        hideOverlap = FALSE,
+        margin = 2,
+        fontSize = 11,
+        formatter = .vi_category_plain_formatter()
+      )
+    ),
+    bottom = 16L
   )
 }
 .vi_label_headroom <- function(n) {
@@ -259,7 +276,7 @@
     subtextStyle = list(width = width, overflow = "break", lineHeight = max(14L, line - 2L))
   )
 }
-.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL) {
+.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL, axes = TRUE) {
   grid_mid <- list(left = 8, right = 12, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   grid_narrow <- list(left = 4, right = 8, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   if (is.numeric(caption_top) && length(caption_top) == 1L && is.finite(caption_top)) {
@@ -278,6 +295,18 @@
     }
   }
   drop_null <- function(x) x[!vapply(x, is.null, logical(1L))]
+  # A graph or other non-cartesian chart can carry a caption grid. Inventing
+  # an axis there makes a narrow frame fail while it renders.
+  y_mid <- list(splitNumber = 5, axisLabel = list(hideOverlap = TRUE, margin = 8))
+  y_narrow <- list(splitNumber = 4, axisLabel = list(hideOverlap = TRUE, margin = 6))
+  if (!isTRUE(axes)) {
+    grid_mid <- NULL
+    grid_narrow <- NULL
+    x_mid <- NULL
+    x_narrow <- NULL
+    y_mid <- NULL
+    y_narrow <- NULL
+  }
   out<-list(
     list(
       query = list(maxWidth = 700),
@@ -285,7 +314,7 @@
         grid = grid_mid,
         legend = list(type = "scroll", itemGap = 8, textStyle = list(fontSize = 12)),
         xAxis = x_mid,
-        yAxis = list(splitNumber = 5, axisLabel = list(hideOverlap = TRUE, margin = 8)),
+        yAxis = y_mid,
         title = if (isTRUE(title_wrap)) .vi_title_wrap(620, 18) else NULL
       ))
     ),
@@ -295,12 +324,12 @@
         grid = grid_narrow,
         legend = list(type = "scroll", itemGap = 6, textStyle = list(fontSize = 11)),
         xAxis = x_narrow,
-        yAxis = list(splitNumber = 4, axisLabel = list(hideOverlap = TRUE, margin = 6)),
+        yAxis = y_narrow,
         title = if (isTRUE(title_wrap)) .vi_title_wrap(268, 16) else NULL
       ))
     )
   )
-  if(has_native)for(i in seq_along(out)) {
+  if(has_native && isTRUE(axes))for(i in seq_along(out)) {
     if(is.null(native_grid)||inherits(native_grid,c("vi_clear","vi_null","vi_replace")))out[[i]]$option$grid<-NULL else {
       if(!length(native_grid))next
       grids<-.vi_config_components(native_grid)
@@ -310,10 +339,17 @@
   }
   out
 }
-.vi_spatial_media <- function(x_label = NULL, y_label = NULL) {
+.vi_spatial_media <- function(x_label = NULL, y_label = NULL, ink = "#5c6b80",
+                              font = "600 13px \"Segoe UI\", system-ui, sans-serif") {
+  text_label <- function(text) is.character(text) && length(text) == 1L && !is.na(text) && nzchar(text)
+  # Media replaces the graphic array. A position-only element drops the title.
+  placed <- function(text, position) {
+    if (!text_label(text)) return(NULL)
+    c(position, list(type = "text", style = list(text = text, fill = ink, font = font)))
+  }
   narrow_graphic <- Filter(Negate(is.null), list(
-    if (is.character(x_label) && length(x_label) == 1L && !is.na(x_label) && nzchar(x_label)) list(left = "center", bottom = 4) else NULL,
-    if (is.character(y_label) && length(y_label) == 1L && !is.na(y_label) && nzchar(y_label)) list(right = 14, bottom = 26) else NULL
+    placed(x_label, list(left = 8, right = "auto", top = "auto", bottom = 16)),
+    placed(y_label, list(left = 8, right = "auto", top = 84, bottom = "auto"))
   ))
   list(
     list(
@@ -330,12 +366,12 @@
     list(
       query = list(maxWidth = 420),
       option = list(
-        grid3D = list(boxWidth = 64, boxDepth = 64, boxHeight = 44, left = 86, right = 22, top = 68, bottom = 52),
-        xAxis3D = list(axisLabel = list(fontSize = 10, margin = 4, hideOverlap = TRUE)),
-        yAxis3D = list(axisLabel = list(fontSize = 10, margin = 4, hideOverlap = TRUE)),
-        zAxis3D = list(axisLabel = list(fontSize = 10, margin = 4, hideOverlap = TRUE)),
+        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = 100, right = 36, top = 58, bottom = 48),
+        xAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
+        yAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
+        zAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
         legend = list(type = "scroll"),
-        visualMap = list(orient = "horizontal", left = "center", right = "auto", top = 42, bottom = "auto", itemWidth = 8, itemHeight = 108, textStyle = list(fontSize = 10)),
+        visualMap = list(orient = "horizontal", left = "center", right = "auto", top = 42, bottom = "auto", itemWidth = 8, itemHeight = 120, textStyle = list(fontSize = 10)),
         graphic = if (length(narrow_graphic)) narrow_graphic else NULL,
         title = .vi_title_wrap(268, 16)
       )
