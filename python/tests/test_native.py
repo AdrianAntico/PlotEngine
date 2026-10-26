@@ -278,3 +278,12 @@ def test_nanosecond_frame_order_and_supplied_scenario_order():
 def test_decimal_category_does_not_require_lossy_numeric_conversion():
     d=pl.DataFrame({'quarter':[Decimal('0.1'),Decimal('0.2')],'value':[1.,2.]})
     assert vi.Bars(d,'quarter','value').option['dataset'][0]['source']['quarter']==['0.1','0.2']
+
+
+def test_explicit_clear_survives_shared_spec_and_editable_reopen(df,tmp_path):
+    registry=vi.DesignRegistry().register('lab',mode='dark',font_family='Georgia')
+    c=vi.Bars(df,'quarter','actual',design='lab',registry=registry).customize(font_family=None,x_label=None)
+    c.save(tmp_path/'cleared.vi');r=vi.open_chart(tmp_path/'cleared.vi')
+    assert r.option['textStyle']['fontFamily'] is None
+    assert r.option['xAxis']['name']==''
+    assert r.customize(font_family='Arial').option['textStyle']['fontFamily']=='Arial'

@@ -110,7 +110,14 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         args['registry']=designs
         if s.get('style') or s.get('design'):
             args['design']=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
-        try:c=fun(**args)
+        try:
+            c=fun(**args)
+            # Constructor None defaults mean unspecified; shared specs record
+            # explicit NULL intent. Reapply those named edits to retain clears
+            # when an editable chart is reopened, including inherited designs.
+            fields=set(inspect.signature(Chart.customize).parameters)-{'self','native'}
+            clears={k:None for k,v in args.items() if v is None and k in fields}
+            if clears:c=c.customize(**clears)
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
     interactions=_refs(s.get('interactions') or {},data)
     for key in ('renderer','group','connect','on','theme','init','register_theme','register_series'):
