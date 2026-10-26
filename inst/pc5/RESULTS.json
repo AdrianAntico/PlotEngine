@@ -1,0 +1,106 @@
+{
+  "baseline_sha": "8376ed3d19ed1fc4bc1c51765e287de6f52243c0",
+  "runtime_sha": "7ec8c7764e9b912b08044ca2f57716d84c7a0016",
+  "assessment": "PARTIAL; Product-Ready8+ not demonstrated",
+  "full_installed_suite": {
+    "source_sha": "09acae46321ebe544dcce68188c1f85893eb43e8",
+    "expectations": 4229,
+    "failures": 0,
+    "warnings": 0,
+    "skipped": 0,
+    "tests": 435
+  },
+  "final_focused": {
+    "source_sha": "230aaf85e5cc55bf96df114bb6870baa93e0c5a3",
+    "expectations": 345,
+    "files": {
+      "completion-5": 46,
+      "frame-presentation": 72,
+      "process-scene": 62,
+      "adaptive-presentation": 65,
+      "presentation-excellence": 37,
+      "live-public": 63
+    },
+    "failures": 0,
+    "warnings": 0,
+    "skips": 0,
+    "scope_note": "Final7ec R tree unchanged from230aaf; subsequent change is JS recovery guard."
+  },
+  "browser_scopes": {
+    "player": {
+      "source_sha": "09acae46321ebe544dcce68188c1f85893eb43e8",
+      "checks": 8,
+      "pass": true
+    },
+    "paint-after": {
+      "source_sha": "09acae46321ebe544dcce68188c1f85893eb43e8",
+      "checks": 1,
+      "pass": true
+    },
+    "mount-cycles": {
+      "source_sha": "09acae46321ebe544dcce68188c1f85893eb43e8",
+      "checks": 2,
+      "pass": true
+    },
+    "live-final": {
+      "source_sha": "7ec8c7764e9b912b08044ca2f57716d84c7a0016",
+      "checks": 23,
+      "pass": true
+    },
+    "recovery": {
+      "source_sha": "c20d4dbee4ba24de7c74c229e90298c1eb612764",
+      "checks": 3,
+      "pass": true
+    },
+    "engine-failure": {
+      "source_sha": "c20d4dbee4ba24de7c74c229e90298c1eb612764",
+      "checks": 4,
+      "pass": true
+    },
+    "failed-init": {
+      "source_sha": "7ec8c7764e9b912b08044ca2f57716d84c7a0016",
+      "checks": 4,
+      "pass": true
+    },
+    "demonstration": {
+      "source_sha": "230aaf85e5cc55bf96df114bb6870baa93e0c5a3",
+      "checks": 6,
+      "pass": true
+    }
+  },
+  "browser_checks_total": 51,
+  "final_source_shiny_browser_checks": 27,
+  "performance": {
+    "library": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-completion-5.0/library-completed",
+    "rows": 36000,
+    "frames": 24,
+    "seconds": [
+      0.14,
+      0.14,
+      0.13,
+      0.14,
+      0.11
+    ],
+    "median_seconds": 0.14,
+    "original_wire_bytes": 1200694,
+    "final_style_wire_bytes": 591,
+    "size_before": 1296912,
+    "size_after": 1311360,
+    "repeated_edits": 20,
+    "wire_identical": true
+  },
+  "installed_dispatcher_sha256": "0fe450ebd93d1bd4b9181613116b7d09e854bd84becdfda5bab00f5fc4c0d0a8",
+  "contract_copies_equal": true,
+  "protected_repositories": {
+    "AnalyticsWorkstation": "594781da7f1eaf628c219eda424f65d1f002040d",
+    "AutoPlots": "fd94ec27898eaadb01b1351044cb1fab1591bae3"
+  },
+  "local_evidence_root": "C:\\Users\\Bizon\\Documents\\AnalyticsWorkstation-evidence\\VI-product-completion-5.0",
+  "limitations": [
+    "No new independent acceptance on7ec; historical assessments unchanged",
+    "No production-scale concurrency, timeout, heap/GPU or cross-browser guarantee",
+    "No full accessibility audit; dense labels and narrow3D layouts remain",
+    "POSIXct fractional precision and int64 limitations remain",
+    "No fresh full R CMD check on7ec; historical5f8 check had4 inherited notes"
+  ]
+}

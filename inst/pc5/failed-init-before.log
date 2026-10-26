@@ -1,0 +1,12 @@
+### Error
+Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'get')
+    at e.getSeries (http://127.0.0.1:28052/echarts-6.1.0/echarts.min.js:45:128383)
+    at items (http://127.0.0.1:28052/vi-live-1.0.0/vi-selection.js:5:44)
+    at state (http://127.0.0.1:28052/vi-live-1.0.0/vi-selection.js:18:64)
+    at Object.capture (http://127.0.0.1:28052/vi-live-1.0.0/vi-selection.js:34:347)
+    at run (http://127.0.0.1:28052/vi-live-1.0.0/vi-live.js:201:82)
+    at batch (http://127.0.0.1:28052/vi-live-1.0.0/vi-live.js:163:45)
+    at Object.updateMany (http://127.0.0.1:28052/vi-live-1.0.0/vi-live.js:302:41)
+    at eval (eval at evaluate (:368:30), <anonymous>:3:4)
+    at UtilityScript.evaluate (<anonymous>:370:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

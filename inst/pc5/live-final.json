@@ -1,0 +1,111 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "supplied identity selection links two chart families",
+      "pass": true
+    },
+    {
+      "name": "bars retains live chart instance",
+      "pass": true
+    },
+    {
+      "name": "bars retains frame collection after repeated restyling",
+      "pass": true
+    },
+    {
+      "name": "bars uses bounded presentation overlays",
+      "pass": true,
+      "detail": {
+        "mode": "path-overlay",
+        "paths": 7
+      }
+    },
+    {
+      "name": "bars retains supplied selection",
+      "pass": true
+    },
+    {
+      "name": "bars styles survive coordinated scenario/time seek",
+      "pass": true
+    },
+    {
+      "name": "lines retains live chart instance",
+      "pass": true
+    },
+    {
+      "name": "lines retains frame collection after repeated restyling",
+      "pass": true
+    },
+    {
+      "name": "lines uses bounded presentation overlays",
+      "pass": true,
+      "detail": {
+        "mode": "path-overlay",
+        "paths": 7
+      }
+    },
+    {
+      "name": "lines retains supplied selection",
+      "pass": true
+    },
+    {
+      "name": "lines styles survive coordinated scenario/time seek",
+      "pass": true
+    },
+    {
+      "name": "exact supplied Stress values remain",
+      "pass": true,
+      "detail": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "name": "model metadata remains current",
+      "pass": true
+    },
+    {
+      "name": "explicit accessible description survives style and seek",
+      "pass": true
+    },
+    {
+      "name": "keyboard navigation coordinates both live outputs",
+      "pass": true
+    },
+    {
+      "name": "keyboard play/pause coordinates both outputs",
+      "pass": true
+    },
+    {
+      "name": "live presentation edits preserve keyboard focus and control strip",
+      "pass": true
+    },
+    {
+      "name": "invalid named edit refuses without browser mutation",
+      "pass": true
+    },
+    {
+      "name": "valid edit recovers after refusal with original collection",
+      "pass": true
+    },
+    {
+      "name": "live semantic design keeps original frame collections",
+      "pass": true
+    },
+    {
+      "name": "semantic design survives future live supplied frames",
+      "pass": true
+    },
+    {
+      "name": "one physical click invokes one retained callback",
+      "pass": true
+    },
+    {
+      "name": "nextafter numerical witness survives live style and seek",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

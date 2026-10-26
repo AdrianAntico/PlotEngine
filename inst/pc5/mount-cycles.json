@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "repeated registrations bound motion listeners and control count without remount",
+      "pass": true
+    },
+    {
+      "name": "last removal releases motion listener and frame controller",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "measurement": {
+    "bounded": true,
+    "listeners": 1,
+    "afterRemoval": 0,
+    "controllerDisposed": true,
+    "elapsed_ms": 436.10000002384186,
+    "iterations": 30
+  }
+}

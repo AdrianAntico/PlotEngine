@@ -1,0 +1,13 @@
+{
+  "library": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-completion-5.0/library",
+  "rows": 36000,
+  "frames": 24,
+  "seconds": [0.14, 0.13, 0.12, 0.12, 0.14],
+  "median_seconds": 0.13,
+  "original_wire_bytes": 1200696,
+  "final_style_wire_bytes": 591,
+  "size_before": 1296920,
+  "size_after": 1311368,
+  "repeated_edits": 20,
+  "wire_identical": true
+}

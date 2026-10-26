@@ -1,0 +1,40 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "reduced motion suppresses supplied autoplay",
+      "pass": true
+    },
+    {
+      "name": "explicit playback remains available",
+      "pass": true
+    },
+    {
+      "name": "changed motion preference pauses active playback",
+      "pass": true
+    },
+    {
+      "name": "replacing registered frames retains focused control",
+      "pass": true
+    },
+    {
+      "name": "registration preserves actual ECharts instance",
+      "pass": true
+    },
+    {
+      "name": "keyboard navigation reaches irregular supplied time",
+      "pass": true
+    },
+    {
+      "name": "dynamic removal disposes frame controller",
+      "pass": true
+    },
+    {
+      "name": "removed player can register again without engine remount",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "seek_stage": "model_applied",
+  "settled_stage": "render_finished"
+}

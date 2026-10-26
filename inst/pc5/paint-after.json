@@ -1,0 +1,100 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "supplied frame receipt reaches completed paint on actual ECharts finished event",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "finished": 1,
+  "state": {
+    "revision": 3,
+    "request": {
+      "token": null,
+      "sequence": null
+    },
+    "status": "applied",
+    "stage": "render_finished",
+    "chart_id": "ec_1793027879230",
+    "metadata_status": "current",
+    "metadata": {
+      "frame": {
+        "index": 1,
+        "ref": {
+          "table": "data",
+          "column": "t"
+        },
+        "key": {
+          "t": [
+            3
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          0,
+          1
+        ],
+        "input_rows": [
+          3,
+          4
+        ],
+        "order": "input",
+        "missing_entities": "absent"
+      }
+    },
+    "handlers": 0,
+    "state_policy": {
+      "zoom": "reset-incompatible",
+      "legend": "surviving-names",
+      "selection": "supplied-identities-preserved"
+    },
+    "error": null,
+    "selection": {
+      "keys": [],
+      "active": [],
+      "latent": []
+    },
+    "batch": {
+      "id": "vi-batch-1793027879375",
+      "status": "applied",
+      "applied": [
+        "htmlwidget-22b3ef0cb6e226600f68"
+      ]
+    },
+    "recovery_required": false,
+    "recovery": null,
+    "rejection": null,
+    "playback": {
+      "id": "vi-frames-49b1c731a4815",
+      "index": 2,
+      "key": "frame:14:double:numeric9:V0x1.8p+1",
+      "label": "t=3",
+      "count": 3,
+      "presentation": {
+        "mode": "authored",
+        "paths": 0
+      },
+      "playing": false,
+      "reduced_motion": true,
+      "interval": 1000,
+      "loop": true,
+      "in_sync": true,
+      "error": null,
+      "navigation": {
+        "scenario_key": "all",
+        "scenario_label": "All supplied states",
+        "time": "3",
+        "time_name": "t",
+        "position": 2,
+        "count": 3,
+        "order": "time"
+      }
+    }
+  }
+}

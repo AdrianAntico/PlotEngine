@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "renderer exception produces failed uncertain recovery receipt",
+      "pass": true
+    },
+    {
+      "name": "complete recovery truthfully reports replacement identity",
+      "pass": true
+    },
+    {
+      "name": "recovered scene lifecycle still coordinates supplied scenario frames",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

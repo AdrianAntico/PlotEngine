@@ -1,0 +1,142 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "actual painter failure retains original error in failed receipt",
+      "pass": true
+    },
+    {
+      "name": "failed replacement reports current new identity and uncertain metadata",
+      "pass": true
+    },
+    {
+      "name": "valid complete update recovers after failed replacement",
+      "pass": true
+    },
+    {
+      "name": "coordinated frame navigation recovers after actual engine exceptions",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "receipts": [
+    {
+      "revision": 2,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "failed",
+      "stage": "not_applied",
+      "chart_id": "ec_1793028709622",
+      "metadata_status": "uncertain",
+      "metadata": null,
+      "handlers": 1,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": "completion5 actual painter failure",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "selection_error": null,
+      "batch": {
+        "id": "vi-batch-1793028711847",
+        "status": "partial",
+        "applied": []
+      },
+      "recovery_required": true,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-49fb010c32dcc",
+        "index": 1,
+        "key": "frame:19:character:character5:VBase14:double:numeric7:V0x0p+0",
+        "label": "scenario=Base, time=0",
+        "count": 6,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 800,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character5:VBase",
+          "scenario_label": "scenario=Base",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 3,
+          "order": "time"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "failed",
+      "stage": "not_applied",
+      "chart_id": "ec_1793028709623",
+      "metadata_status": "uncertain",
+      "metadata": null,
+      "handlers": 1,
+      "state_policy": {
+        "zoom": "reset",
+        "legend": "reset",
+        "selection": "reset"
+      },
+      "error": "completion5 actual painter failure",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "selection_error": null,
+      "batch": {
+        "id": "vi-batch-1793028711849",
+        "status": "partial",
+        "applied": []
+      },
+      "recovery_required": true,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-49fb010c32dcc",
+        "index": 1,
+        "key": "frame:19:character:character5:VBase14:double:numeric7:V0x0p+0",
+        "label": "scenario=Base, time=0",
+        "count": 6,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 800,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character5:VBase",
+          "scenario_label": "scenario=Base",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 3,
+          "order": "time"
+        }
+      }
+    }
+  ]
+}
