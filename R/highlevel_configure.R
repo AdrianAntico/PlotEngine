@@ -280,10 +280,11 @@
       comps<-if(is.null(names(ax)))ax else list(ax)
       any(vapply(comps,function(a) is.list(a)&&!is.null(a$axisLabel$formatter)&&grepl("viWrap",paste(as.character(a$axisLabel$formatter),collapse=""),fixed=TRUE),logical(1)))
     }
-    if(length(x_parts)&&identical(x_parts[[1L]]$type,"category")&&(is.null(orientation)||identical(orientation,"vertical"))&&is.null(config$x_axis$rotate)&&(!native_axis_formatter("xAxis")||wrap_only("xAxis"))) {
+    if(length(x_parts)&&identical(x_parts[[1L]]$type,"category")&&(is.null(orientation)||orientation%in%c("vertical","horizontal"))&&is.null(config$x_axis$rotate)&&(!native_axis_formatter("xAxis")||wrap_only("xAxis"))) {
       category_layout<-list(mid=.vi_category_axis(reading$categories,620),narrow=.vi_category_axis(reading$categories,300))
     }
-    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored),category_layout=category_layout)
+    y_parts<-if(length(ordinary$yAxis)).vi_config_components(ordinary$yAxis) else list()
+    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored),category_layout=category_layout,axes=length(x_parts)>0L||length(y_parts)>0L)
   }
   if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
     vm<-.vi_config_components(preview$visualMap)[[1L]]

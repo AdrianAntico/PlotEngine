@@ -1,3 +1,45 @@
+# Category media is built before the axis swap. Move it onto the category axis
+# and keep long names horizontal in the left margin.
+.vi_orient_media <- function(media) {
+  if (!length(media)) return(media)
+  lapply(media, function(m) {
+    opt <- m$option
+    if (!is.list(opt)) return(m)
+    x <- opt$xAxis
+    y <- opt$yAxis
+    opt$xAxis <- y
+    opt$yAxis <- x
+    ya <- opt$yAxis
+    if (is.list(ya) && is.list(ya$axisLabel) && is.numeric(ya$axisLabel$rotate)) {
+      gap <- if (is.numeric(ya$nameGap) && length(ya$nameGap) == 1L) ya$nameGap else 120
+      opt$yAxis <- list(
+        nameGap = 12L,
+        axisLabel = list(
+          width = 128L, overflow = "break", lineHeight = 14L, hideOverlap = FALSE,
+          margin = 4L, fontSize = 11L, formatter = .vi_category_plain_formatter()
+        )
+      )
+      if (is.list(opt$grid)) {
+        opt$grid$left <- as.integer(min(176L, max(132L, gap)))
+        if (is.numeric(opt$grid$bottom) && opt$grid$bottom < 48) opt$grid$bottom <- NULL
+      }
+    } else if (is.list(ya) && is.list(ya$axisLabel) && identical(ya$axisLabel$overflow, "break")) {
+      ya$axisLabel$formatter <- .vi_category_plain_formatter()
+      ya$axisLabel$hideOverlap <- FALSE
+      opt$yAxis <- ya
+      width <- ya$axisLabel$width
+      if (is.list(opt$grid)) {
+        reserve <- if (is.numeric(width) && length(width) == 1L) as.integer(width + 36L) else 120L
+        current <- if (is.numeric(opt$grid$left) && length(opt$grid$left) == 1L) opt$grid$left else 8
+        opt$grid$left <- as.integer(max(current, reserve))
+        if (is.numeric(opt$grid$bottom)) opt$grid$bottom <- NULL
+      }
+    }
+    opt <- opt[!vapply(opt, is.null, logical(1L))]
+    m$option <- opt
+    m
+  })
+}
 # A display-coordinate adapter: supplied data, identities and values stay unchanged.
 .vi_orient_option <- function(option,orientation=NULL,native=list()) {
  if(is.null(orientation)||orientation=="vertical")return(option)
@@ -19,6 +61,7 @@
   if(identical(z$type,"slider")){z$left<-NULL;z$right<-2;z$top<-60;z$bottom<-50;z$height<-NULL;z$width<-18}
   z
  })
+ option$media <- .vi_orient_media(option$media)
  if(length(native)) {
   after<-vi_resolve_config(defaults=option,user=native,allow_unknown=TRUE)$option
   .vi_config_mapping_check(option,after);option<-after

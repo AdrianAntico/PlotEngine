@@ -930,7 +930,7 @@ The same two charts sit on a board. At a 390px viewport both titles wrap, and th
 
 <img src="man/figures/vi-excel-scientific.png" width="720" alt="Scientific design line with open circles and a solid grid">
 
-A gap past twelve digits can still share a reading. A data-only update can keep the digit policy from the build. A very long title can still meet the plot when the chart did not already reserve caption room. A long series can still hide a reading that has no free cell. A 350px axis name can still sit near wrapped categories. Explicit formatters, and a native title width or overflow, skip the automatic wrap. Narrow stage names and a quiet surface at about 420px are continued in [Visual product](#visual-product).
+A gap past twelve digits can still share a reading. A data-only update can keep the digit policy from the build. A very long title can still meet the plot when the chart did not already reserve caption room. A long series can still hide a reading that has no free cell. A 350px axis name can still sit near wrapped categories. Explicit formatters, and a native title width or overflow, skip the automatic wrap. Narrow stage names and a quiet surface at about 420px are continued in [Visual product](#visual-product). Upright names, a horizontal reading, and a shared-target graph are in [Visual maturity](#visual-maturity).
 
 <details>
 <summary>Copy this example</summary>
@@ -965,7 +965,7 @@ The quiet surface uses z = 0.01207444 + 5.8e-7 * x. At about 420px the earlier f
 
 Below 420px, a crowded category axis uses this layout. Around 700px, a long name wraps on spaces when the cell can hold the longest word. Short categories stay on one line. A hover reading follows the same precision policy as the axis, through twelve digits. When the reader asks for reduced motion, the default animation stops. A focused chart and a focused board cell draw a blue outline.
 
-A category cell narrower than its longest word can still leave neighbors close. A quiet 3D tick can still meet the frame edge. An explicit formatter or an explicit rotation still takes precedence.
+A category cell narrower than its longest word can still leave neighbors close. A quiet 3D tick can still meet the frame edge. An explicit formatter or an explicit rotation still takes precedence. Upright names, horizontal names, quiet-surface titles, and a shared-target graph continue in [Visual maturity](#visual-maturity).
 
 <details>
 <summary>Copy this example</summary>
@@ -976,6 +976,47 @@ product_names_chart
 product_science
 product_dark
 product_surface
+```
+
+</details>
+
+## Visual maturity
+
+Long names, quiet-surface titles, and a graph that shares a target, at the widths where the previous frame was hard to read. These pictures are installed renderings of `inst/examples/visual-maturity.R`. The series are supplied fixtures. A bar uses `vi_design(style = "scientific")`. Stored values stay exact.
+
+Six stage names at about 360px: Calibration window, Held out sample, Quiet regime, Reported total, Decision point, and Reserve case. The previous frame turned each name about 65 degrees, and a name longer than sixteen characters broke onto two lines, so neighbors ran together. The same chart now stands each name on one upright line. The axis title Stage name stays beneath them. The bars still read 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9.
+
+<img src="man/figures/vi-product-names-after.png" width="280" alt="At about 360px, long stage names turned 65 degrees and running into their neighbors">
+
+<img src="man/figures/vi-mature-names.png" width="280" alt="The same chart with each stage name upright on one line and the axis title beneath them">
+
+The same six names on a horizontal bar at about 420px. Each name keeps one line on the left. The values at the bar ends are the supplied rows: Calibration window 3.2, Held out sample 2.8, Quiet regime 2.1, Reported total 4.4, Decision point 1.6, and Reserve case 3.9.
+
+<img src="man/figures/vi-mature-horizontal.png" width="360" alt="Horizontal bars with each stage name on one line at the left">
+
+The quiet surface uses z = 0.01207444 + 5.8e-7 * x. At about 420px the previous frame kept the color-bar ends and the z ticks, and left the axis titles off the picture. The same surface now places y under the color bar and x in the lower left. The color bar still ends at 0.01207444 and 0.01207502. The z ticks stay on that scale. The z name stays on the axis, beside the series mark. The camera distance stays 180. Open space remains under the color bar.
+
+<img src="man/figures/vi-product-surface-after.png" width="360" alt="Narrow quiet surface with readable z ticks and the axis titles off the picture">
+
+<img src="man/figures/vi-mature-surface.png" width="360" alt="The same surface with y under the color bar and x in the lower left">
+
+At about 640px, a graph keeps its own frame. Alpha source and Beta source both reach Shared target, and those two edges stay apart. Shared target continues to Later step. The supplied flows are 4, 7, and 3. Curve and layout distance are display-only. The source, target, and flow stay on the edge. These four names fit on one line. A longer node label can wrap at 96px, and a Sankey node label can wrap at 108px.
+
+<img src="man/figures/vi-mature-network.png" width="520" alt="Four supplied nodes, with two separated edges into Shared target">
+
+Preparing the narrow category layout for 480 labels, 200 times, took 0.06 seconds. Assigning a curve to 4,000 edges that share one target, 50 times, took 1.29 seconds.
+
+An upright name can still sit close to its neighbor when the cell is narrower than the letter height. A horizontal name wider than 128px can still leave the left column. An explicit formatter or an explicit rotation still takes precedence. A gap past twelve digits can still share a reading, and a data-only update can keep the digit policy from the build. The quiet surface still has open space under the color bar, and a tick can still meet the frame. Reduced motion still snaps to the supplied state. These checks are not a full accessibility audit.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/visual-maturity.R")
+maturity_names
+maturity_horizontal
+maturity_surface
+maturity_network
 ```
 
 </details>

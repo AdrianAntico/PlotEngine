@@ -156,10 +156,10 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     a$lineStyle <- .vi_object_merge(list(color = "gradient", curveness = 0.5, opacity = 0.62), if (is.null(a$lineStyle)) list() else a$lineStyle)
     if (is.null(a$nodeWidth)) a$nodeWidth <- 16
     if (is.null(a$nodeGap)) a$nodeGap <- 12
-    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12), if (is.null(a$label)) list() else a$label)
+    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, width = 108, overflow = "break"), if (is.null(a$label)) list() else a$label)
   }
   if (identical(type, "graph")) {
-    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, position = "right", textBorderColor = background, textBorderWidth = 3), if (is.null(a$label)) list() else a$label)
+    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, position = "right", textBorderColor = background, textBorderWidth = 3, width = 96, overflow = "break"), if (is.null(a$label)) list() else a$label)
     if (is.null(a$labelLayout)) a$labelLayout <- list(hideOverlap = TRUE)
   }
   if (identical(type, "heatmap")) {
