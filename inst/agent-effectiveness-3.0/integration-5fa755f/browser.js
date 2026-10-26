@@ -1,0 +1,12 @@
+async(page)=>{
+ await page.goto('http://127.0.0.1:52073');
+ await page.waitForFunction(()=>window.VisualizationIntelligence&&['bars','scene'].every(id=>{try{return VisualizationIntelligence.getChart(id)&&VisualizationIntelligence.frameState(id)?.count===6}catch(e){return false}}));
+ const settle=async()=>{await page.waitForFunction(()=>['bars','scene'].every(id=>VisualizationIntelligence.getChart(id).getZr().animation.isFinished()));};
+ const read=()=>page.evaluate(()=>{const out={};for(const id of ['bars','scene']){const c=VisualizationIntelligence.getChart(id),o=c.getOption(),s=VisualizationIntelligence.state(id),se=o.series.find(x=>x.id==='vi-scene-nodes'),d=c.getModel().getSeriesByIndex(0).getData(),f=o.yAxis?.[0]?.axisLabel?.formatter;out[id]={instance:c.id,keys:se?.data.map(x=>x.viKey),font:o.textStyle?.fontFamily,formatter:typeof f==='function'?f(3):typeof f==='string'?f.replace('{value}','3'):f,values:id==='bars'?Array.from({length:d.count()},(_,i)=>d.get(d.mapDimension('y'),i)):null,frame:s.metadata?.frame,playback:VisualizationIntelligence.frameState(id),selection:s.selection,status:s.status};}return out;});
+ await settle();const out={initial:await read()};
+ await page.getByRole('button',{name:'Restyle all frames',exact:true}).click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Styles applied');await settle();out.restyled=await read();
+ await page.getByRole('button',{name:'Seek Stress at 9',exact:true}).click();await page.waitForFunction(()=>['bars','scene'].every(id=>VisualizationIntelligence.frameState(id)?.label?.includes('Stress')&&VisualizationIntelligence.frameState(id)?.label?.includes('9')));await settle();out.navigated=await read();
+ await page.getByRole('button',{name:'Restyle all frames',exact:true}).click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Styles applied');await settle();out.repeated=await read();
+ await page.getByRole('button',{name:'Try invalid style',exact:true}).click();await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Refused:'));await settle();out.refused=await read();out.refusal=await page.locator('#status').innerText();
+ await page.screenshot({path:'C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/output/playwright/integration-5fa755f.png',fullPage:true});return out;
+}

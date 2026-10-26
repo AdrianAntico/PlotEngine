@@ -1,0 +1,47 @@
+[
+  {
+    "path": "actual-render.png",
+    "bytes": 174001,
+    "sha256": "c2ae3caa40180cab6ef5b4136a4e7d472057ad7db9de1362d1225d1f2caca1d7"
+  },
+  {
+    "path": "browser-original-syntax.log",
+    "bytes": 46,
+    "sha256": "98f0a94043809fc4baf34c26f1a27ad5d655cfa3ee18e3ec932ac5aefa89fa86"
+  },
+  {
+    "path": "browser.js",
+    "bytes": 2394,
+    "sha256": "1e4ace60f0253661d4305b5e866c24aabd1c15caccdd9ac07f8eda7e7aa9bc9d"
+  },
+  {
+    "path": "browser.json",
+    "bytes": 14129,
+    "sha256": "9aa854502a2eabd602d2fa5fbee03bfbd43154f72ec8616bfa7e969dce943f40"
+  },
+  {
+    "path": "browser.log",
+    "bytes": 10479,
+    "sha256": "bc134c17b448a7cd117f9a11b6f669963131ed088236c24dc376453dd3d29f04"
+  },
+  {
+    "path": "EXPECTED.json",
+    "bytes": 904,
+    "sha256": "a9492a6bd82c350d68b0194a8368c4490bf5fcc930b1452bb3c19c1f9d27168b"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1544,
+    "sha256": "d83d862ccd355968fd4b5684bc0fd2dac7f73de27e4559db959c634024088adb"
+  },
+  {
+    "path": "RESULTS.json",
+    "bytes": 887,
+    "sha256": "c4eecabdcf3960509711505535faf31a72888739e9d4b0c295ba9c288f2364e3"
+  },
+  {
+    "path": "SOURCE.json",
+    "bytes": 400,
+    "sha256": "641fda8a6882b407946824354df8938683c1804261fff528937c2912700cbb65"
+  }
+]

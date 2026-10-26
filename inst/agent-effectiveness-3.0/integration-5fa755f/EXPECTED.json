@@ -1,0 +1,12 @@
+﻿{
+  "scope": "Targeted replay of Codex public product-experience-3-live-app.R after immutable corrected source is published; no fresh-agent rerun",
+  "expectations": [
+    "Scene node viKey values remain the same supplied typed identities after restyling, rather than renderer node IDs",
+    "Combined Georgia font and y-axis formatter retain both requests; formatter displays 3 units",
+    "Exact Stress/time9 navigation preserves scene identities, formatter, and chart instances; bar values are supplied 8,9,10",
+    "A repeated restyle preserves the selected supplied state and chart instances",
+    "Invalid label width refuses and leaves supplied values and chart instances usable"
+  ],
+  "attribution": "Original 17 checks stay on dab3e220; this replay gets its own exact source and result",
+  "limits": "No broad concurrency, sustained memory, accessibility or general agent efficacy claim"
+}

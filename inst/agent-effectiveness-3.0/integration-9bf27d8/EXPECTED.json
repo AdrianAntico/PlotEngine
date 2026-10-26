@@ -1,0 +1,13 @@
+{
+  "source": "9bf27d894e7bf07c9409b064b3a65b46e3fc8576",
+  "case": "Restyle -> exact Stress9 -> Restyle; unchanged installed public example",
+  "assertions": [
+    "first-restyle finished axis tick paint light",
+    "second-restyle finished axis tick paint light",
+    "axis names retain light colors",
+    "Georgia and formatter retained",
+    "supplied Stress9 values8/9/10 retained",
+    "existing chart instances and supplied scene keys retained"
+  ],
+  "limits": "One narrowed affected case, no inherited17-check or six-agent acceptance"
+}
