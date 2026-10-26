@@ -257,7 +257,11 @@
     pols<-c(list(reading$default),reading$series,unname(reading$axes))
     digs<-vapply(pols,function(p)if(is.list(p)&&is.numeric(p$digits)&&length(p$digits)==1L)p$digits else 4,numeric(1))
     fuller<-as.integer(min(12,max(max(digs)+2,6)))
-    ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:",fuller,"}):v;}")))
+    ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0(
+      "function(v){if(typeof v!=='number'||!isFinite(v))return v;if(v===0)return '0';",
+      "var digits=", fuller, ";var a=Math.abs(v);if(a<1e-3||a>=1e6)return v.toExponential(Math.max(0,digits-1));",
+      "var t=v.toPrecision(digits);", .vi_reading_trim_js(), "return t;}/*viHover*/"
+    )))
   }
   if(is.null(base$media)&&is.null(config$native$media)&&(length(base$grid)||length(base$grid3D))) {
     authored<-chart$specification[["design_base_native"]]
@@ -265,7 +269,21 @@
     native_text<-authored$title$textStyle
     title_wrap<-!(is.list(native_text)&&(!is.null(native_text$width)||!is.null(native_text$overflow)))
     caption_top<-if(is.list(ordinary$grid)&&is.numeric(ordinary$grid$top)&&length(ordinary$grid$top)==1L) ordinary$grid$top else NULL
-    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored))
+    category_layout<-NULL
+    x_parts<-if(length(ordinary$xAxis)).vi_config_components(ordinary$xAxis) else list()
+    orientation<-chart$specification[["orientation"]]
+    # A copied automatic wrap is not an authored formatter. An explicit
+    # formatter or rotation still keeps the caller's category geometry.
+    wrap_only<-function(key) {
+      ax<-config$native[[key]]
+      if(is.null(ax))return(FALSE)
+      comps<-if(is.null(names(ax)))ax else list(ax)
+      any(vapply(comps,function(a) is.list(a)&&!is.null(a$axisLabel$formatter)&&grepl("viWrap",paste(as.character(a$axisLabel$formatter),collapse=""),fixed=TRUE),logical(1)))
+    }
+    if(length(x_parts)&&identical(x_parts[[1L]]$type,"category")&&(is.null(orientation)||identical(orientation,"vertical"))&&is.null(config$x_axis$rotate)&&(!native_axis_formatter("xAxis")||wrap_only("xAxis"))) {
+      category_layout<-list(mid=.vi_category_axis(reading$categories,620),narrow=.vi_category_axis(reading$categories,300))
+    }
+    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored),category_layout=category_layout)
   }
   if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
     vm<-.vi_config_components(preview$visualMap)[[1L]]

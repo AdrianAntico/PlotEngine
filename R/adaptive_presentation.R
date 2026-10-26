@@ -210,6 +210,34 @@
   labs <- as.character(labels)
   any(!is.na(labs) & nchar(labs) > 16L)
 }
+# Narrow media only. A cell that can hold the longest word wraps on spaces.
+# A cell that cannot holds the full name on a slant, with room beneath it.
+.vi_category_axis <- function(labels, budget) {
+  labs <- unique(as.character(labels))
+  labs <- labs[!is.na(labs) & nzchar(labs)]
+  n <- length(labs)
+  if (!n || !is.numeric(budget) || length(budget) != 1L || !is.finite(budget) || budget < 80) return(NULL)
+  longest <- max(nchar(labs))
+  words <- unlist(strsplit(labs, "[[:space:]_-]+", perl = TRUE))
+  word <- if (length(words)) max(nchar(words)) else longest
+  slot <- floor(budget / n)
+  if (longest * 7 <= slot) return(NULL)
+  if (word * 6.6 <= slot - 4 && slot >= 44) {
+    width <- as.integer(max(40L, min(as.integer(slot - 8L), 120L)))
+    per <- max(6L, as.integer(floor(width / 6.2)))
+    lines <- as.integer(min(4L, max(2L, ceiling(longest / per))))
+    gap <- as.integer(12L + lines * 14L)
+    return(list(
+      axis = list(nameGap = gap, axisLabel = list(width = width, overflow = "break", lineHeight = 14, hideOverlap = FALSE, margin = 8)),
+      bottom = as.integer(gap + 18L)
+    ))
+  }
+  rise <- as.integer(min(108L, max(72L, ceiling(longest * 5.6 * 0.91))))
+  list(
+    axis = list(nameGap = rise, axisLabel = list(rotate = 65, hideOverlap = FALSE, margin = 4)),
+    bottom = 18L
+  )
+}
 .vi_label_headroom <- function(n) {
   n <- suppressWarnings(as.numeric(n))
   if (length(n) != 1L || !is.finite(n) || n < 0) n <- 0
@@ -231,18 +259,33 @@
     subtextStyle = list(width = width, overflow = "break", lineHeight = max(14L, line - 2L))
   )
 }
-.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE) {
+.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL) {
+  grid_mid <- list(left = 8, right = 12, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   grid_narrow <- list(left = 4, right = 8, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   if (is.numeric(caption_top) && length(caption_top) == 1L && is.finite(caption_top)) {
     grid_narrow$top <- caption_top + 18
+  }
+  x_mid <- NULL
+  x_narrow <- list(nameGap = 36, axisLabel = list(hideOverlap = TRUE, margin = 8))
+  if (is.list(category_layout)) {
+    if (is.list(category_layout$mid)) {
+      x_mid <- category_layout$mid$axis
+      if (is.numeric(category_layout$mid$bottom)) grid_mid$bottom <- category_layout$mid$bottom
+    }
+    if (is.list(category_layout$narrow)) {
+      x_narrow <- category_layout$narrow$axis
+      if (is.numeric(category_layout$narrow$bottom)) grid_narrow$bottom <- category_layout$narrow$bottom
+    }
   }
   drop_null <- function(x) x[!vapply(x, is.null, logical(1L))]
   out<-list(
     list(
       query = list(maxWidth = 700),
       option = drop_null(list(
-        grid = list(left = 8, right = 12, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all"),
+        grid = grid_mid,
         legend = list(type = "scroll", itemGap = 8, textStyle = list(fontSize = 12)),
+        xAxis = x_mid,
+        yAxis = list(splitNumber = 5, axisLabel = list(hideOverlap = TRUE, margin = 8)),
         title = if (isTRUE(title_wrap)) .vi_title_wrap(620, 18) else NULL
       ))
     ),
@@ -251,7 +294,8 @@
       option = drop_null(list(
         grid = grid_narrow,
         legend = list(type = "scroll", itemGap = 6, textStyle = list(fontSize = 11)),
-        xAxis = list(nameGap = 36),
+        xAxis = x_narrow,
+        yAxis = list(splitNumber = 4, axisLabel = list(hideOverlap = TRUE, margin = 6)),
         title = if (isTRUE(title_wrap)) .vi_title_wrap(268, 16) else NULL
       ))
     )
@@ -266,12 +310,19 @@
   }
   out
 }
-.vi_spatial_media <- function() {
+.vi_spatial_media <- function(x_label = NULL, y_label = NULL) {
+  narrow_graphic <- Filter(Negate(is.null), list(
+    if (is.character(x_label) && length(x_label) == 1L && !is.na(x_label) && nzchar(x_label)) list(left = "center", bottom = 4) else NULL,
+    if (is.character(y_label) && length(y_label) == 1L && !is.na(y_label) && nzchar(y_label)) list(right = 14, bottom = 26) else NULL
+  ))
   list(
     list(
       query = list(maxWidth = 700),
       option = list(
-        grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = 48, right = 36),
+        grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = 72, right = 108, top = 68, bottom = 48),
+        xAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
+        yAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
+        zAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
         legend = list(type = "scroll"),
         title = .vi_title_wrap(620, 18)
       )
@@ -279,9 +330,13 @@
     list(
       query = list(maxWidth = 420),
       option = list(
-        grid3D = list(boxWidth = 78, boxDepth = 78, boxHeight = 56, left = 16, right = 12, top = 68, bottom = 36),
+        grid3D = list(boxWidth = 64, boxDepth = 64, boxHeight = 44, left = 86, right = 22, top = 68, bottom = 52),
+        xAxis3D = list(axisLabel = list(fontSize = 10, margin = 4, hideOverlap = TRUE)),
+        yAxis3D = list(axisLabel = list(fontSize = 10, margin = 4, hideOverlap = TRUE)),
+        zAxis3D = list(axisLabel = list(fontSize = 10, margin = 4, hideOverlap = TRUE)),
         legend = list(type = "scroll"),
-        visualMap = list(orient = "horizontal", left = "center", right = "auto", top = "auto", bottom = 0),
+        visualMap = list(orient = "horizontal", left = "center", right = "auto", top = 42, bottom = "auto", itemWidth = 8, itemHeight = 108, textStyle = list(fontSize = 10)),
+        graphic = if (length(narrow_graphic)) narrow_graphic else NULL,
         title = .vi_title_wrap(268, 16)
       )
     )

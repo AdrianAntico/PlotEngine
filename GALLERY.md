@@ -930,7 +930,7 @@ The same two charts sit on a board. At a 390px viewport both titles wrap, and th
 
 <img src="man/figures/vi-excel-scientific.png" width="720" alt="Scientific design line with open circles and a solid grid">
 
-A gap past twelve digits can still share a reading. A data-only update can keep the digit policy from the build. A very long title can still meet the plot when the chart did not already reserve caption room. A long series can still hide a reading that has no free cell. A 350px axis name can still sit near wrapped categories. Explicit formatters, and a native title width or overflow, skip the automatic wrap.
+A gap past twelve digits can still share a reading. A data-only update can keep the digit policy from the build. A very long title can still meet the plot when the chart did not already reserve caption room. A long series can still hide a reading that has no free cell. A 350px axis name can still sit near wrapped categories. Explicit formatters, and a native title width or overflow, skip the automatic wrap. Narrow stage names and a quiet surface at about 420px are continued in [Visual product](#visual-product).
 
 <details>
 <summary>Copy this example</summary>
@@ -943,6 +943,39 @@ excellence_surface
 excellence_scene
 excellence_scientific
 VisualizationIntelligence::vi_board_html(excellence_board)
+```
+
+</details>
+
+## Visual product
+
+A narrow frame keeps long stage names and a quiet surface readable. These pictures are installed renderings of `inst/examples/visual-product.R`. The series are supplied fixtures. The designs come from `vi_design()`. Stored values stay exact.
+
+Six stage names at about 360px: Calibration window, Held out sample, Quiet regime, Reported total, Decision point, and Reserve case. The earlier frame drew those names across one another, so only a couple remained readable. The same chart now turns each name, and the axis title Stage name sits beneath them. The bars still read 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9.
+
+<img src="man/figures/vi-product-names-before.png" width="280" alt="At about 360px, long stage names overwrite one another">
+
+<img src="man/figures/vi-product-names-after.png" width="280" alt="The same chart with each stage name turned and the axis title beneath them">
+
+The quiet surface uses z = 0.01207444 + 5.8e-7 * x. At about 420px the earlier frame clipped the z ticks and laid the color bar across the x axis. The color bar now sits under the title. Its ends read 0.01207444 and 0.01207502. The z ticks stay on that scale.
+
+<img src="man/figures/vi-product-surface-before.png" width="360" alt="Narrow quiet surface with clipped z ticks and a color bar across the x axis">
+
+<img src="man/figures/vi-product-surface-after.png" width="360" alt="The same surface with the color bar under the title and z ticks on the 0.012074 scale">
+
+Below 420px, a crowded category axis uses this layout. Around 700px, a long name wraps on spaces when the cell can hold the longest word. Short categories stay on one line. A hover reading follows the same precision policy as the axis, through twelve digits. When the reader asks for reduced motion, the default animation stops. A focused chart and a focused board cell draw a blue outline.
+
+A category cell narrower than its longest word can still leave neighbors close. A quiet 3D tick can still meet the frame edge. An explicit formatter or an explicit rotation still takes precedence.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/visual-product.R")
+product_names_chart
+product_science
+product_dark
+product_surface
 ```
 
 </details>

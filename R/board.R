@@ -274,6 +274,7 @@ vi_board_html <- function(x) {
     ".vi-board-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--vi-min-column,280px)),1fr));}",
     ".vi-board-counted,.vi-board-placed{grid-template-columns:repeat(var(--vi-board-columns),minmax(0,1fr));}",
     ".vi-board-cell{min-width:0;min-height:0;height:var(--vi-cell-height,400px);background:#ffffff;border:1px solid #e5edf5;border-radius:14px;box-shadow:0 8px 22px rgba(15,23,42,0.06);overflow:hidden;}",
+    ".vi-board-cell:focus-within{outline:2px solid #2563eb;outline-offset:2px;}",
     ".vi-board-cell .html-widget{width:100% !important;height:100% !important;}",
     "@container vi-board (max-width:720px){.vi-board{grid-template-columns:minmax(0,1fr);}",
     ".vi-board-cell{grid-column:auto !important;grid-row:auto !important;}}",

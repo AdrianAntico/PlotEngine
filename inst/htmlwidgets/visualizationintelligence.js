@@ -123,9 +123,9 @@ HTMLWidgets.widget({
       fitCaption();
     }
 
-    // A long provenance caption stays inside the chart. An explicit
-    // subtext width or overflow is left alone. Grid and legend move only
-    // from the built-in tops, and only when the caption actually wraps.
+    // A long provenance caption stays inside the chart. A numeric subtext
+    // width is the caller's measure. Overflow other than break is left alone.
+    // Grid and legend move only from the built-in tops, and only when the caption wraps.
     function singleComponent(component) {
       if (!component || Array.isArray(component)) return null;
       return component;
@@ -140,9 +140,11 @@ HTMLWidgets.widget({
       if (Array.isArray(title)) title = title[0];
       if (!title || title.subtext == null || title.subtext === "") return;
       var style = title.subtextStyle || {};
-      if (Object.prototype.hasOwnProperty.call(style, "width") ||
-          Object.prototype.hasOwnProperty.call(style, "overflow")) return;
-      var inner = Math.max(96, Math.round(width - 48));
+      var authoredWidth = typeof style.width === "number" ? style.width : null;
+      var overflow = style.overflow;
+      // A numeric width, or an overflow other than break, is the caller's constraint.
+      if (authoredWidth == null && overflow != null && overflow !== "break") return;
+      var inner = authoredWidth != null ? authoredWidth : Math.max(96, Math.round(width - 48));
       var fontSize = typeof style.fontSize === "number" ? style.fontSize : 11;
       var lineHeight = typeof style.lineHeight === "number" ? style.lineHeight : 15;
       var per = Math.max(8, inner / Math.max(5.2, fontSize * 0.52));
@@ -157,19 +159,22 @@ HTMLWidgets.widget({
       captionKey = key;
       var grid = singleComponent(sourceOption.grid);
       var legend = singleComponent(sourceOption.legend);
+      var titlePatch = authoredWidth != null ? null : {subtextStyle: {width: inner, overflow: "break"}};
       if (extra <= 0) {
         if (!captionApplied) return;
         captionApplied = false;
-        var restore = {title: {subtextStyle: {width: inner, overflow: "break"}}};
+        var restore = {};
+        if (titlePatch) restore.title = titlePatch;
         if (grid && typeof grid.top === "number") restore.grid = {top: grid.top};
         if (legend && (legend.top === 44 || legend.top === 62)) restore.legend = {top: legend.top};
         chart.setOption(restore);
         return;
       }
       var bump = extra * lineHeight + 20;
-      var patch = {title: {subtextStyle: {width: inner, overflow: "break"}}};
+      var patch = {};
+      if (titlePatch) patch.title = titlePatch;
       var gridTop = grid && typeof grid.top === "number" ? grid.top : null;
-      var gridMoves = gridTop == null || gridTop === 72 || gridTop === 92 || gridTop === 110 || gridTop === 135;
+      var gridMoves = gridTop == null || (typeof gridTop === "number" && gridTop >= 64 && gridTop <= 200);
       if (gridMoves) {
         var baseTop = gridTop == null ? 72 : gridTop;
         var nextTop = baseTop + bump;
@@ -806,6 +811,20 @@ HTMLWidgets.widget({
       return Object.assign({}, option, {aria: Object.assign({}, aria, {enabled: true, label: Object.assign({}, label, {description: description})})});
     }
 
+    // The reader setting wins at display time. The supplied option is unchanged.
+    function quietMotion(option) {
+      if (!option) return option; /*viQuietMotion*/
+      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return option;
+      var copy = {};
+      for (var key in option) {
+        if (Object.prototype.hasOwnProperty.call(option, key)) copy[key] = option[key];
+      }
+      copy.animation = false;
+      copy.animationDuration = 0;
+      copy.animationDurationUpdate = 0;
+      return copy;
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
       shown = keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""));
@@ -816,7 +835,7 @@ HTMLWidgets.widget({
         }
         shown = quiet;
       }
-      return detachVisualMap(accessibleOption(shown));
+      return detachVisualMap(accessibleOption(quietMotion(shown)));
     }
 
     function ensureViThemes() {
@@ -1036,8 +1055,19 @@ HTMLWidgets.widget({
       return copy;
     }
 
+    function markFocusable() {
+      if (!el || el.tabIndex >= 0) return;
+      el.tabIndex = 0; /*viFocus*/
+      if (document.getElementById("vi-focus-style")) return;
+      var style = document.createElement("style");
+      style.id = "vi-focus-style";
+      style.textContent = ".html-widget:focus-visible{outline:3px solid #2563eb;outline-offset:2px;}";
+      (document.head || document.documentElement).appendChild(style);
+    }
+
     return {
       renderValue: function(x) {
+        markFocusable();
         sourceOption = (x && x.option) || null;
         captionKey = "";
         captionApplied = false;

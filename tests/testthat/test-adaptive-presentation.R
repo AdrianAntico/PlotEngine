@@ -154,3 +154,61 @@ test_that("semantic families keep their own marks", {
   expect_false(isTRUE(axis_of(minimal$yAxis)$splitLine$show))
   expect_identical(minimal$series[[1]]$itemStyle$borderRadius, c(0, 0, 0, 0))
 })
+
+test_that("narrow frames keep long names, quiet surfaces, and exact hover readings", {
+  media_at <- function(option, width) {
+    option$media[[which(vapply(option$media, function(m) identical(m$query$maxWidth, width), logical(1)))]]
+  }
+  stages <- data.frame(
+    stage = c("Calibration window", "Held out sample", "Quiet regime", "Reported total", "Decision point", "Reserve case"),
+    value = c(3.2, 2.8, 2.1, 4.4, 1.6, 3.9)
+  )
+  named <- vi_plot_option(vi_bar(stages, "stage", "value", legend = "none"))
+  phone <- media_at(named, 420)
+  tablet <- media_at(named, 700)
+  expect_identical(phone$option$xAxis$axisLabel$rotate, 65)
+  expect_false(isTRUE(phone$option$xAxis$axisLabel$hideOverlap))
+  expect_gt(phone$option$xAxis$nameGap, 60)
+  expect_lt(phone$option$grid$bottom, 40)
+  designed_names <- vi_plot_option(vi_design_apply(
+    vi_bar(stages, "stage", "value", legend = "none"),
+    vi_design(style = "scientific")
+  ))
+  expect_identical(media_at(designed_names, 420)$option$xAxis$axisLabel$rotate, 65)
+  expect_gt(media_at(designed_names, 420)$option$xAxis$nameGap, 60)
+  expect_identical(tablet$option$xAxis$axisLabel$overflow, "break")
+  expect_null(tablet$option$xAxis$axisLabel$rotate)
+  short <- vi_plot_option(vi_bar(data.frame(a = c("A", "B"), b = c(1, 2)), "a", "b"))
+  expect_null(media_at(short, 420)$option$xAxis$axisLabel$rotate)
+  expect_identical(media_at(short, 420)$option$xAxis$nameGap, 36)
+  expect_identical(media_at(short, 420)$option$yAxis$splitNumber, 4)
+  expect_identical(media_at(short, 700)$option$yAxis$splitNumber, 5)
+  hover <- vi_plot_option(vi_bar(
+    data.frame(item = c("a", "b"), value = c(0.01207444, 0.01207502)),
+    "item", "value"
+  ))
+  expect_match(as.character(hover$tooltip$valueFormatter), "toPrecision", fixed = TRUE)
+  expect_match(as.character(hover$tooltip$valueFormatter), "viHover", fixed = TRUE)
+  expect_false(grepl("maximumFractionDigits", as.character(hover$tooltip$valueFormatter), fixed = TRUE))
+  expect_true(isTRUE(attr(hover$tooltip$valueFormatter, "vi_columns_safe")))
+  surface <- vi_surface_3d(
+    data.frame(x = c(0, 1, 0, 1), y = c(0, 0, 1, 1), z = c(0.01207444, 0.01207490, 0.01207502, 0.01207470)),
+    "x", "y", "z"
+  )
+  frame <- media_at(surface$option, 420)
+  expect_gte(frame$option$grid3D$left, 64)
+  expect_gte(frame$option$grid3D$bottom, 40)
+  expect_identical(frame$option$visualMap$orient, "horizontal")
+  expect_identical(frame$option$visualMap$top, 42)
+  expect_identical(frame$option$graphic[[2]]$right, 14)
+  script <- paste(readLines(system.file(
+    "htmlwidgets/visualizationintelligence.js",
+    package = "VisualizationIntelligence"
+  )), collapse = "\n")
+  expect_match(script, "viQuietMotion", fixed = TRUE)
+  expect_match(script, "authoredWidth", fixed = TRUE)
+  expect_match(script, "viFocus", fixed = TRUE)
+  expect_no_match(script, "eval(", fixed = TRUE)
+  board <- vi_board_html(vi_board(list(vi_panel(vi_bar(data.frame(a = c("A", "B"), b = 1:2), "a", "b")))))
+  expect_match(paste(as.character(board), collapse = " "), "focus-within", fixed = TRUE)
+})
