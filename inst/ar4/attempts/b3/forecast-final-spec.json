@@ -1,0 +1,97 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "t",
+        "y": "value",
+        "group": "scenario"
+      },
+      "args": {
+        "title": "Quiet scenario - exact supplied values",
+        "x_label": "Time",
+        "y_label": "Supplied value",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "series",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "horizon",
+        "y": "sigma",
+        "group": "scenario"
+      },
+      "args": {
+        "title": "Quiet scenario - returned sigma; visual axis padding",
+        "x_label": "Horizon",
+        "y_label": "Sigma",
+        "legend": "bottom",
+        "show_symbol": true,
+        "y_min": 0.012,
+        "y_max": 0.0122
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "sigma",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_scatter",
+      "data": "series",
+      "mapping": {
+        "x": "t",
+        "y": "value"
+      },
+      "args": {
+        "title": "Quiet scenario - supplied time navigation",
+        "x_label": "Supplied time",
+        "y_label": "Value"
+      },
+      "layers": [],
+      "style": {
+        "mode": "light",
+        "colors": "#007C91"
+      },
+      "native": [],
+      "children": [],
+      "interactions": [],
+      "frames": {
+        "data_ref": "series",
+        "time": "t",
+        "keys": "scenario"
+      },
+      "design": {}
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "series": true,
+  "sigma": true,
+  "sigma_limits": true,
+  "transition": true
+}

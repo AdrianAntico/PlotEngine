@@ -1,0 +1,52 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "t",
+        "y": "value",
+        "group": "scenario"
+      },
+      "args": {
+        "title": "Supplied series with the returned regime on each row",
+        "x_label": "Time",
+        "y_label": "Supplied value",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "series"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "horizon",
+        "y": "sigma",
+        "group": "scenario"
+      },
+      "args": {
+        "title": "Returned sigma. A shared axis can compress a much smaller returned range.",
+        "x_label": "Horizon",
+        "y_label": "Sigma",
+        "legend": "bottom",
+        "show_symbol": true
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "sigma"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "data": null,
+  "mapping": [],
+  "args": {
+    "columns": 2
+  },
+  "layers": [],
+  "style": [],
+  "native": [],
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_points_3d",
+      "data": "points",
+      "mapping": {
+        "x": "x",
+        "y": "y",
+        "z": "z",
+        "id": "id"
+      },
+      "args": {
+        "title": "Supplied simulated 3D points"
+      },
+      "layers": [],
+      "style": [],
+      "native": [],
+      "children": [],
+      "interactions": [],
+      "frames": {
+        "data_ref": "points",
+        "time": "time",
+        "keys": "id",
+        "scenario": "scenario",
+        "playback_group": "geometry"
+      },
+      "design": "scientific"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_scatter",
+      "data": "points",
+      "mapping": {
+        "x": "x",
+        "y": "y",
+        "group": "id"
+      },
+      "args": {
+        "title": "Supplied simulated XY positions"
+      },
+      "layers": [],
+      "style": [],
+      "native": [],
+      "children": [],
+      "interactions": [],
+      "frames": {
+        "data_ref": "points",
+        "time": "time",
+        "keys": "id",
+        "scenario": "scenario",
+        "playback_group": "geometry"
+      },
+      "design": "scientific"
+    }
+  ],
+  "interactions": [],
+  "frames": null,
+  "design": null
+}

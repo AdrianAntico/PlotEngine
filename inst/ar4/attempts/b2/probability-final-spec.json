@@ -1,0 +1,89 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "x",
+        "y": "survival",
+        "group": "law"
+      },
+      "args": {
+        "title": "Returned survival on the supplied x grid",
+        "x_label": "x",
+        "y_label": "Survival probability",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "curves",
+      "style": {
+        "mode": "dark",
+        "style": "scientific",
+        "contrast": "high"
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "x",
+        "y": "cdf",
+        "group": "law"
+      },
+      "args": {
+        "title": "Returned distribution ordinates",
+        "x_label": "x",
+        "y_label": "CDF",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "curves",
+      "style": {
+        "mode": "dark",
+        "style": "scientific",
+        "contrast": "high"
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "x",
+        "y": "survival",
+        "group": "law"
+      },
+      "args": {
+        "title": "Returned survival ordinates",
+        "x_label": "x",
+        "y_label": "Survival",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "curves",
+      "style": {
+        "mode": "dark",
+        "style": "scientific",
+        "contrast": "high"
+      },
+      "interactions": []
+    }
+  ]
+}

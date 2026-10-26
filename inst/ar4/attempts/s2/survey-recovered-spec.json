@@ -1,0 +1,78 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "data": {},
+  "mapping": [],
+  "args": {
+    "columns": 1
+  },
+  "layers": [],
+  "style": {
+    "mode": "dark",
+    "style": "scientific",
+    "contrast": "high",
+    "font_size": 14
+  },
+  "native": [],
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "method",
+        "y": "total",
+        "group": "design"
+      },
+      "args": {
+        "title": "Survey totals by weighting assumption",
+        "x_label": "Estimator",
+        "y_label": "Population total",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#c4962c"
+        ],
+        "x_rotate": 15
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "estimates",
+      "style": [],
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "method",
+        "y": "se",
+        "group": "design"
+      },
+      "args": {
+        "title": "Supplied uncertainty: standard errors",
+        "x_label": "Estimator",
+        "y_label": "Standard error",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#c4962c"
+        ],
+        "tooltip_digits": 6,
+        "x_rotate": 15
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "estimates",
+      "style": [],
+      "interactions": []
+    }
+  ],
+  "interactions": [],
+  "frames": {},
+  "design": {}
+}

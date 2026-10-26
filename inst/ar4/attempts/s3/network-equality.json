@@ -1,0 +1,32 @@
+[
+  {
+    "table": "trajectory",
+    "columns_identical": true,
+    "all_equal": true
+  },
+  {
+    "table": "counts",
+    "columns_identical": true,
+    "all_equal": true
+  },
+  {
+    "table": "reach",
+    "columns_identical": true,
+    "all_equal": true
+  },
+  {
+    "table": "betweenness",
+    "columns_identical": true,
+    "all_equal": true
+  },
+  {
+    "table": "edges",
+    "columns_identical": true,
+    "all_equal": true
+  },
+  {
+    "table": "scene_nodes",
+    "columns_identical": true,
+    "all_equal": true
+  }
+]

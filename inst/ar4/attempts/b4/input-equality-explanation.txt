@@ -1,0 +1,1 @@
+Original identical() checks were false because of data.table internal self-reference pointers. Column-wise exact equality for saved inquiry render inputs and geometry prepared inputs is verified. Mathematical input variables were not persisted after run, so retrospective in-memory equality cannot be independently recovered; script performs no input mutations.

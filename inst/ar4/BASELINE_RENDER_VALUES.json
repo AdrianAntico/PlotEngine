@@ -1,0 +1,1752 @@
+{
+  "baseline-1/measurement-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "variance_share",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "component",
+          "variance_share"
+        ],
+        "source_tables": [
+          "shares"
+        ]
+      },
+      {
+        "series": "value",
+        "type": "bar",
+        "rows": 5,
+        "dimensions": [
+          "label",
+          "value"
+        ],
+        "source_tables": [
+          "reliability"
+        ]
+      },
+      {
+        "series": "correlation",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "item",
+          "correlation"
+        ],
+        "source_tables": [
+          "items"
+        ]
+      },
+      {
+        "series": "2pl EAP",
+        "type": "scatter",
+        "rows": 24,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "abilities"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": [
+      {
+        "series": "rasch finite MLE",
+        "type": "scatter",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": 24
+      }
+    ]
+  },
+  "baseline-1/measurement-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "value",
+        "type": "bar",
+        "rows": 5,
+        "dimensions": [
+          "label",
+          "value"
+        ],
+        "source_tables": [
+          "reliability"
+        ]
+      },
+      {
+        "series": "variance_share",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "component",
+          "variance_share"
+        ],
+        "source_tables": [
+          "shares"
+        ]
+      },
+      {
+        "series": "correlation",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "item",
+          "correlation"
+        ],
+        "source_tables": [
+          "items"
+        ]
+      },
+      {
+        "series": "2pl EAP",
+        "type": "scatter",
+        "rows": 24,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "abilities"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": [
+      {
+        "series": "rasch finite MLE",
+        "type": "scatter",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": 24
+      }
+    ]
+  },
+  "baseline-1/ranking-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "probability",
+        "type": "heatmap",
+        "rows": 9,
+        "dimensions": [
+          "x",
+          "y",
+          "value"
+        ],
+        "source_tables": [
+          "pairs"
+        ]
+      },
+      {
+        "series": "expected_rank",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "item",
+          "expected_rank"
+        ],
+        "source_tables": [
+          "comparison"
+        ]
+      },
+      {
+        "series": "point",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "item",
+          "point",
+          "p_best"
+        ],
+        "source_tables": [
+          "comparison"
+        ]
+      },
+      {
+        "series": "p_best",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "item",
+          "point",
+          "p_best"
+        ],
+        "source_tables": [
+          "comparison"
+        ]
+      },
+      {
+        "series": "independence",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "settings"
+        ]
+      },
+      {
+        "series": "supplied copula",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "settings",
+          "interval"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": [
+      {
+        "series": "returned copula interval",
+        "type": "lines",
+        "dimensions": [
+          "value"
+        ],
+        "rows": 9
+      },
+      {
+        "series": "Supplied estimates",
+        "type": "scatter",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": 3
+      }
+    ]
+  },
+  "baseline-1/ranking-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "point",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "item",
+          "point",
+          "p_best"
+        ],
+        "source_tables": [
+          "comparison"
+        ]
+      },
+      {
+        "series": "p_best",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "item",
+          "point",
+          "p_best"
+        ],
+        "source_tables": [
+          "comparison"
+        ]
+      },
+      {
+        "series": "expected_rank",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "item",
+          "expected_rank"
+        ],
+        "source_tables": [
+          "comparison"
+        ]
+      },
+      {
+        "series": "probability",
+        "type": "heatmap",
+        "rows": 9,
+        "dimensions": [
+          "x",
+          "y",
+          "value"
+        ],
+        "source_tables": [
+          "pairs"
+        ]
+      },
+      {
+        "series": "independence",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "settings"
+        ]
+      },
+      {
+        "series": "supplied copula",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "settings",
+          "interval"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": [
+      {
+        "series": "returned copula interval",
+        "type": "lines",
+        "dimensions": [
+          "value"
+        ],
+        "rows": 9
+      },
+      {
+        "series": "Supplied estimates",
+        "type": "scatter",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": 3
+      }
+    ]
+  },
+  "baseline-1/structural-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "strong",
+        "type": "bar",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "loadings"
+        ]
+      },
+      {
+        "series": "mild",
+        "type": "bar",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "loadings"
+        ]
+      },
+      {
+        "series": "beta",
+        "type": "bar",
+        "rows": 2,
+        "dimensions": [
+          "scenario",
+          "beta"
+        ],
+        "source_tables": [
+          "beta"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-1/structural-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "strong",
+        "type": "bar",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "loadings"
+        ]
+      },
+      {
+        "series": "mild",
+        "type": "bar",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "loadings"
+        ]
+      },
+      {
+        "series": "beta",
+        "type": "bar",
+        "rows": 2,
+        "dimensions": [
+          "scenario",
+          "beta"
+        ],
+        "source_tables": [
+          "beta"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-1/structural-removed-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "strong",
+        "type": "bar",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "loadings"
+        ]
+      },
+      {
+        "series": "mild",
+        "type": "bar",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "loadings"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-2/probability-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "standard",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "truncated",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves"
+        ]
+      },
+      {
+        "series": "affine",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "standard",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "truncated",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves"
+        ]
+      },
+      {
+        "series": "affine",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "standard",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "truncated",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves"
+        ]
+      },
+      {
+        "series": "affine",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-2/probability-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "standard",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "truncated",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves"
+        ]
+      },
+      {
+        "series": "affine",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "standard",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "truncated",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves"
+        ]
+      },
+      {
+        "series": "affine",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "standard",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      },
+      {
+        "series": "truncated",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves"
+        ]
+      },
+      {
+        "series": "affine",
+        "type": "line",
+        "rows": 161,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "curves",
+          "hazard"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-2/survey-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "weights sum to N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      },
+      {
+        "series": "weights above N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      },
+      {
+        "series": "weights sum to N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      },
+      {
+        "series": "weights above N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-2/survey-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "weights sum to N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      },
+      {
+        "series": "weights above N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      },
+      {
+        "series": "weights sum to N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      },
+      {
+        "series": "weights above N",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "estimates"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-3/decision-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "outcome",
+        "type": "line",
+        "rows": 29,
+        "dimensions": [
+          "resource",
+          "outcome"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "marginal",
+        "type": "line",
+        "rows": 29,
+        "dimensions": [
+          "resource",
+          "marginal"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "requested 8",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states",
+          "selections"
+        ]
+      },
+      {
+        "series": "requested 12",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states",
+          "selections"
+        ]
+      },
+      {
+        "series": "requested 16",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states",
+          "selections"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-3/decision-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "outcome",
+        "type": "line",
+        "rows": 29,
+        "dimensions": [
+          "resource",
+          "outcome"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "marginal",
+        "type": "line",
+        "rows": 29,
+        "dimensions": [
+          "resource",
+          "marginal"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "requested 8",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states",
+          "selections"
+        ]
+      },
+      {
+        "series": "requested 12",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states",
+          "selections"
+        ]
+      },
+      {
+        "series": "requested 16",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states",
+          "selections"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-3/forecast-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "quiet",
+        "type": "line",
+        "rows": 60,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "quiet",
+        "type": "line",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "sigma"
+        ]
+      },
+      {
+        "series": "value",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "t",
+          "value"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-3/forecast-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "separated",
+        "type": "line",
+        "rows": 80,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "quiet",
+        "type": "line",
+        "rows": 60,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "separated",
+        "type": "line",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "sigma"
+        ]
+      },
+      {
+        "series": "quiet",
+        "type": "line",
+        "rows": 6,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "sigma"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-3/network-final-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "certain I",
+        "type": "line",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "certain S",
+        "type": "line",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "certain R",
+        "type": "line",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "partial I",
+        "type": "line",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "partial S",
+        "type": "line",
+        "rows": 5,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "partial R",
+        "type": "line",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "reach_frequency",
+        "type": "bar",
+        "rows": 7,
+        "dimensions": [
+          "node",
+          "reach_frequency"
+        ],
+        "source_tables": [
+          "reach"
+        ]
+      },
+      {
+        "series": "betweenness",
+        "type": "bar",
+        "rows": 7,
+        "dimensions": [
+          "node",
+          "betweenness"
+        ],
+        "source_tables": [
+          "betweenness"
+        ]
+      },
+      {
+        "series": "nodes",
+        "type": "bar",
+        "rows": 2,
+        "dimensions": [
+          "state",
+          "nodes"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-3/network-initial-html": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "certain I",
+        "type": "line",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "certain S",
+        "type": "line",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "certain R",
+        "type": "line",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "partial I",
+        "type": "line",
+        "rows": 3,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "partial S",
+        "type": "line",
+        "rows": 5,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "partial R",
+        "type": "line",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "counts"
+        ]
+      },
+      {
+        "series": "reach_frequency",
+        "type": "bar",
+        "rows": 7,
+        "dimensions": [
+          "node",
+          "reach_frequency"
+        ],
+        "source_tables": [
+          "reach"
+        ]
+      },
+      {
+        "series": "betweenness",
+        "type": "bar",
+        "rows": 7,
+        "dimensions": [
+          "node",
+          "betweenness"
+        ],
+        "source_tables": [
+          "betweenness"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-4/geometry-final": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "A",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "points"
+        ]
+      },
+      {
+        "series": "B",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "points"
+        ]
+      },
+      {
+        "series": "z",
+        "type": "scatter3D",
+        "rows": 2,
+        "dimensions": [
+          "x",
+          "y",
+          "z"
+        ],
+        "source_tables": [
+          "points"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-4/geometry-initial": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "z",
+        "type": "scatter3D",
+        "rows": 2,
+        "dimensions": [
+          "x",
+          "y",
+          "z"
+        ],
+        "source_tables": [
+          "points"
+        ]
+      },
+      {
+        "series": "A",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "points"
+        ]
+      },
+      {
+        "series": "B",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "points"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-4/inquiry-final": {
+    "painted": true,
+    "source_matched_series": [],
+    "requires_specific_geometry_or_mapping_check": [
+      {
+        "series": "Groups",
+        "type": "custom",
+        "dimensions": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "label"
+        ],
+        "rows": 5
+      },
+      {
+        "series": "Relationships",
+        "type": "custom",
+        "dimensions": [
+          "x1",
+          "y1",
+          "x2",
+          "y2",
+          "width",
+          "route",
+          "label",
+          "cpx1",
+          "cpy1",
+          "cpx2",
+          "cpy2"
+        ],
+        "rows": 14
+      },
+      {
+        "series": "Nodes",
+        "type": "custom",
+        "dimensions": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "label"
+        ],
+        "rows": 9
+      },
+      {
+        "series": "Notes",
+        "type": "custom",
+        "dimensions": [
+          "x",
+          "y",
+          "text"
+        ],
+        "rows": 3
+      }
+    ]
+  },
+  "baseline-4/inquiry-recovered": {
+    "painted": true,
+    "source_matched_series": [],
+    "requires_specific_geometry_or_mapping_check": [
+      {
+        "series": "Groups",
+        "type": "custom",
+        "dimensions": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "label"
+        ],
+        "rows": 5
+      },
+      {
+        "series": "Relationships",
+        "type": "custom",
+        "dimensions": [
+          "x1",
+          "y1",
+          "x2",
+          "y2",
+          "width",
+          "route",
+          "label",
+          "cpx1",
+          "cpy1",
+          "cpx2",
+          "cpy2"
+        ],
+        "rows": 14
+      },
+      {
+        "series": "Nodes",
+        "type": "custom",
+        "dimensions": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "label"
+        ],
+        "rows": 9
+      },
+      {
+        "series": "Notes",
+        "type": "custom",
+        "dimensions": [
+          "x",
+          "y",
+          "text"
+        ],
+        "rows": 3
+      }
+    ]
+  },
+  "baseline-4/mathematical-final": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "rk4 y1",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "euler y1",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "rk4 y2",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "euler y2",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "lambda 1",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "spectrum"
+        ]
+      },
+      {
+        "series": "lambda 2",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "spectrum"
+        ]
+      },
+      {
+        "series": "rk4",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "euler",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "derivative",
+        "type": "line",
+        "rows": 5,
+        "dimensions": [
+          "scale",
+          "derivative"
+        ],
+        "source_tables": [
+          "steps"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "baseline-4/mathematical-initial": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "rk4",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "euler",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "states"
+        ]
+      },
+      {
+        "series": "rk4 y1",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "euler y1",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "rk4 y2",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "euler y2",
+        "type": "line",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "series"
+        ]
+      },
+      {
+        "series": "lambda 1",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "spectrum"
+        ]
+      },
+      {
+        "series": "lambda 2",
+        "type": "scatter",
+        "rows": 1,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "spectrum"
+        ]
+      },
+      {
+        "series": "derivative",
+        "type": "line",
+        "rows": 5,
+        "dimensions": [
+          "scale",
+          "derivative"
+        ],
+        "source_tables": [
+          "steps"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  },
+  "financial-corrected/render": {
+    "painted": true,
+    "source_matched_series": [
+      {
+        "series": "discounted_payoff",
+        "type": "line",
+        "rows": 80,
+        "dimensions": [
+          "path",
+          "discounted_payoff"
+        ],
+        "source_tables": [
+          "paths"
+        ]
+      },
+      {
+        "series": "value",
+        "type": "heatmap",
+        "rows": 25,
+        "dimensions": [
+          "x",
+          "y",
+          "value"
+        ],
+        "source_tables": [
+          "grid"
+        ]
+      },
+      {
+        "series": "value",
+        "type": "bar",
+        "rows": 3,
+        "dimensions": [
+          "contract",
+          "value"
+        ],
+        "source_tables": [
+          "prices"
+        ]
+      },
+      {
+        "series": "analytic",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "greeks"
+        ]
+      },
+      {
+        "series": "finite move",
+        "type": "bar",
+        "rows": 4,
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "source_tables": [
+          "greeks"
+        ]
+      },
+      {
+        "series": "value",
+        "type": "bar",
+        "rows": 2,
+        "dimensions": [
+          "measure",
+          "value"
+        ],
+        "source_tables": [
+          "measures",
+          "probability_measures"
+        ]
+      }
+    ],
+    "requires_specific_geometry_or_mapping_check": []
+  }
+}

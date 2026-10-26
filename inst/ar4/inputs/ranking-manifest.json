@@ -1,0 +1,140 @@
+{
+  "experience": "ranking",
+  "status": "executed",
+  "source": "RankingIntelligence",
+  "version": "0.4.0",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/RankingIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "d0c51261fc6c399e42a49cb5099eb25e",
+  "public_calls": ["rk_items", "rk_fixture_point_vs_uncertainty", "rk_fixture_heterogeneous", "rk_rank", "rk_p_best", "rk_expected_rank", "rk_p_gt", "rk_p_best_gaussian_copula", "rk_ranking_revision"],
+  "provenance": "Supplied fixture item laws and copula correlation; returned scores, probabilities, expected ranks, pair matrix and copula interval ends. No independence interval.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "The copula probabilities are the returned call. The correlation matrix is the caller's input to that call. No interval is built for the independence probabilities. A ranking is not a decision authorization."],
+  "table_columns": [
+    {
+      "table": "comparison",
+      "column": "item",
+      "type": "character",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "comparison",
+      "column": "point",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "comparison",
+      "column": "p_best",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "comparison",
+      "column": "expected_rank",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "pairs",
+      "column": "item",
+      "type": "character",
+      "rows": 9,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "pairs",
+      "column": "other",
+      "type": "character",
+      "rows": 9,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "pairs",
+      "column": "probability",
+      "type": "numeric",
+      "rows": 9,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "settings",
+      "column": "item",
+      "type": "character",
+      "rows": 6,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "settings",
+      "column": "setting",
+      "type": "character",
+      "rows": 6,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "settings",
+      "column": "probability",
+      "type": "numeric",
+      "rows": 6,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "interval",
+      "column": "item",
+      "type": "character",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "interval",
+      "column": "probability",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "interval",
+      "column": "lower",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "interval",
+      "column": "upper",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "heterogeneous",
+      "column": "item",
+      "type": "character",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "heterogeneous",
+      "column": "point",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    },
+    {
+      "table": "heterogeneous",
+      "column": "p_best",
+      "type": "numeric",
+      "rows": 3,
+      "source": "RankingIntelligence 0.4.0; ranking-stability.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; ; 2026-09-02 04:35:40 UTC; windows"
+  },
+  "installed_description_md5": "2d3cf23a54a1e150751f6d61b63198cf",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "9396830e0784a403296d96f43984eb0f"
+}

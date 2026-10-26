@@ -1,0 +1,934 @@
+{
+  "baseline_source": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "successor_source": "d64288bbdf145f0b1c36cef007c58461c842e9f8",
+  "scope": "Fresh agents, four participants per phase, three tasks each. Same task text and eleven common input bundles. Financial is an unpaired recovered-input task. API returns and independently checked rendering are separate.",
+  "phases": {
+    "baseline": {
+      "tasks": {
+        "ranking": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "ranking",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.19
+            },
+            {
+              "event": "end",
+              "task": "ranking",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 5.45
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "ranking",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.19
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "ranking",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 5.45
+          }
+        },
+        "measurement": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "measurement",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.44
+            },
+            {
+              "event": "end",
+              "task": "measurement",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 2.46
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "measurement",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.44
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "measurement",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 2.46
+          }
+        },
+        "structural": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "structural",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.4
+            },
+            {
+              "event": "end",
+              "task": "structural",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 4.05
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "structural",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.4
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "structural",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 4.05
+          }
+        },
+        "survey": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "survey",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.49
+            },
+            {
+              "event": "end",
+              "task": "survey",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 3.41
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "survey",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.49
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "survey",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 3.41
+          }
+        },
+        "probability": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "probability",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 4.59
+            },
+            {
+              "event": "end",
+              "task": "probability",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 9.17
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "probability",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 4.59
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "probability",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 9.17
+          }
+        },
+        "forecast": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "forecast",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.79
+            },
+            {
+              "event": "end",
+              "task": "forecast",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 5.03
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "forecast",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.79
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "forecast",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 5.03
+          }
+        },
+        "decision": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "decision",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.02
+            },
+            {
+              "event": "end",
+              "task": "decision",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 3.37
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "decision",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.02
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "decision",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 3.37
+          }
+        },
+        "network": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.05
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "modification",
+              "status": "error",
+              "error": "INVALID_CHART_SPEC: specification: Mapped y columns must be plain numeric supplied values.",
+              "seconds": 2.96
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "recovery",
+              "status": "error",
+              "error": "identical(b, d) is not TRUE",
+              "seconds": 5.61
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 0.03
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "network",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.05
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "network",
+            "stage": "modification",
+            "status": "error",
+            "error": "INVALID_CHART_SPEC: specification: Mapped y columns must be plain numeric supplied values.",
+            "seconds": 2.96
+          }
+        },
+        "mathematical": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "mathematical",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.84
+            },
+            {
+              "event": "end",
+              "task": "mathematical",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 6.63
+            },
+            {
+              "event": "end",
+              "task": "mathematical",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 5.69
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "mathematical",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.84
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "mathematical",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 6.63
+          }
+        },
+        "inquiry": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "inquiry",
+              "stage": "construction",
+              "status": "error",
+              "error": "`edges[[1]]$label` must be a non-empty string.",
+              "seconds": 0.24
+            },
+            {
+              "event": "end",
+              "task": "inquiry",
+              "stage": "recovery",
+              "status": "error",
+              "error": "SPEC_DATA: missing external reference scene_edges_display",
+              "seconds": 0.11
+            },
+            {
+              "event": "end",
+              "task": "inquiry",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 0.35
+            },
+            {
+              "event": "end",
+              "task": "inquiry",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 0.62
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "inquiry",
+            "stage": "construction",
+            "status": "error",
+            "error": "`edges[[1]]$label` must be a non-empty string.",
+            "seconds": 0.24
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "inquiry",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 0.62
+          }
+        },
+        "geometry": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.87
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 2.82
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "modification",
+              "status": "error",
+              "error": "frame_key: every queried tuple must identify a supplied frame",
+              "seconds": 0.01
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 0
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "geometry",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.87
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "geometry",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 2.82
+          }
+        }
+      },
+      "traced_calls_including_recursive": {
+        "vi_discover": 39,
+        "vi_spec_inspect": 28,
+        "vi_spec_validate": 366,
+        "vi_spec_render": 27,
+        "vi_board": 22,
+        "vi_export": 23,
+        "vi_spec_patch": 44,
+        "vi_spec_modify": 15,
+        "vi_design": 210,
+        "vi_design_apply": 47,
+        "vi_customize": 35,
+        "vi_spec": 6,
+        "vi_prepare_frames": 9,
+        "vi_evolution": 6,
+        "vi_selection": 2,
+        "vi_design_register": 2,
+        "vi_design_registry": 1
+      },
+      "discovery_calls": 39
+    },
+    "successor": {
+      "tasks": {
+        "ranking": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "ranking",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.11
+            },
+            {
+              "event": "end",
+              "task": "ranking",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 4.17
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "ranking",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.11
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "ranking",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 4.17
+          }
+        },
+        "measurement": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "measurement",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.41
+            },
+            {
+              "event": "end",
+              "task": "measurement",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 2.26
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "measurement",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.41
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "measurement",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 2.26
+          }
+        },
+        "structural": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "structural",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.24
+            },
+            {
+              "event": "end",
+              "task": "structural",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 4.06
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "structural",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.24
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "structural",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 4.06
+          }
+        },
+        "survey": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "survey",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.59
+            },
+            {
+              "event": "end",
+              "task": "survey",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 3.6
+            },
+            {
+              "event": "end",
+              "task": "survey",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 3.63
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "survey",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.59
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "survey",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 3.6
+          }
+        },
+        "financial": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "financial",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.42
+            },
+            {
+              "event": "end",
+              "task": "financial",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 2.48
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "financial",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.42
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "financial",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 2.48
+          }
+        },
+        "probability": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "probability",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 4.44
+            },
+            {
+              "event": "end",
+              "task": "probability",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 9.47
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "probability",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 4.44
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "probability",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 9.47
+          }
+        },
+        "forecast": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "forecast",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.7
+            },
+            {
+              "event": "end",
+              "task": "forecast",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 19.51
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "forecast",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.7
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "forecast",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 19.51
+          }
+        },
+        "decision": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "decision",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 1.75
+            },
+            {
+              "event": "end",
+              "task": "decision",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 3.49
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "decision",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 1.75
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "decision",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 3.49
+          }
+        },
+        "network": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.02
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "modification",
+              "status": "error",
+              "error": "native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification",
+              "seconds": 4.83
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "recovery",
+              "status": "error",
+              "error": "native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification",
+              "seconds": 5
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 0.26
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "recovery",
+              "status": "error",
+              "error": "native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification",
+              "seconds": 5.11
+            },
+            {
+              "event": "end",
+              "task": "network",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 4.6
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "network",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.02
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "network",
+            "stage": "modification",
+            "status": "error",
+            "error": "native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification",
+            "seconds": 4.83
+          }
+        },
+        "mathematical": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "mathematical",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.69
+            },
+            {
+              "event": "end",
+              "task": "mathematical",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 6.12
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "mathematical",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.69
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "mathematical",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 6.12
+          }
+        },
+        "inquiry": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "inquiry",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 0.25
+            },
+            {
+              "event": "end",
+              "task": "inquiry",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 0.48
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "inquiry",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 0.25
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "inquiry",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 0.48
+          }
+        },
+        "geometry": {
+          "attempts": [
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "construction",
+              "status": "returned",
+              "seconds": 2.86
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "modification",
+              "status": "returned",
+              "seconds": 2.78
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "modification",
+              "status": "error",
+              "error": "frame_key: every queried tuple must identify a supplied frame",
+              "seconds": 0
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 0
+            },
+            {
+              "event": "end",
+              "task": "geometry",
+              "stage": "recovery",
+              "status": "returned",
+              "seconds": 3.74
+            }
+          ],
+          "first_construction": {
+            "event": "end",
+            "task": "geometry",
+            "stage": "construction",
+            "status": "returned",
+            "seconds": 2.86
+          },
+          "first_modification": {
+            "event": "end",
+            "task": "geometry",
+            "stage": "modification",
+            "status": "returned",
+            "seconds": 2.78
+          }
+        }
+      },
+      "traced_calls_including_recursive": {
+        "vi_discover": 18,
+        "vi_spec_validate": 526,
+        "vi_spec_inspect": 29,
+        "vi_spec_render": 31,
+        "vi_board": 25,
+        "vi_export": 28,
+        "vi_spec_patch": 36,
+        "vi_design": 156,
+        "vi_spec_modify": 34,
+        "vi_design_apply": 58,
+        "vi_customize": 41,
+        "vi_spec": 7,
+        "vi_design_register": 3,
+        "vi_design_registry": 2,
+        "vi_prepare_frames": 11,
+        "vi_evolution": 10
+      },
+      "discovery_calls": 18
+    }
+  },
+  "paired": {
+    "construction": {
+      "baseline": 10,
+      "successor": 11
+    },
+    "modification": {
+      "baseline": 10,
+      "successor": 10
+    },
+    "denominator": 11
+  },
+  "financial": {
+    "baseline": "not executed: actual projection required absent optional se",
+    "successor": "separately executed using same preserved actual upstream returns with corrected projection; not a paired success"
+  },
+  "not_measured": [
+    "model token use",
+    "total model context",
+    "general model efficacy",
+    "complete unnecessary-call count (trace lacks argument snapshots)"
+  ],
+  "limitations": [
+    "First modification remains10/11 on common tasks; failed network playback preserved.",
+    "Survey labels/subtitles clip; readability recovery separate.",
+    "Within-agent carryover across three tasks; no claim of independent model samples.",
+    "All upstream installed RemoteSha fields absent; package versions and DESCRIPTION hashes are recorded, not canonical commit execution credit."
+  ]
+}

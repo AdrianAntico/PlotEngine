@@ -1,0 +1,126 @@
+{
+  "experience": "probability",
+  "status": "executed",
+  "source": "ProbabilityEngine",
+  "version": "2.5.3",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/ProbabilityEngine",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "4e7ef5a88a414d11593e80b5228ff7b4",
+  "public_calls": ["pe_revision", "pe_truncate", "pe_transform", "pe_pdf", "pe_cdf", "pe_sf", "pe_hazard", "pe_quantile", "pe_moments"],
+  "provenance": "Supplied laws, x grid and probabilities; density/cdf/survival/hazard/quantile are ProbabilityEngine evaluations. Finite hazard filter only.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "Ordinates must already be package evaluations. Non-finite hazard rows are omitted from the hazard table and are not replaced."],
+  "table_columns": [
+    {
+      "table": "curves",
+      "column": "law",
+      "type": "character",
+      "rows": 483,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "curves",
+      "column": "x",
+      "type": "numeric",
+      "rows": 483,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "curves",
+      "column": "density",
+      "type": "numeric",
+      "rows": 483,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "curves",
+      "column": "cdf",
+      "type": "numeric",
+      "rows": 483,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "curves",
+      "column": "survival",
+      "type": "numeric",
+      "rows": 483,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "curves",
+      "column": "hazard",
+      "type": "numeric",
+      "rows": 483,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "hazard",
+      "column": "law",
+      "type": "character",
+      "rows": 382,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "hazard",
+      "column": "x",
+      "type": "numeric",
+      "rows": 382,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "hazard",
+      "column": "density",
+      "type": "numeric",
+      "rows": 382,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "hazard",
+      "column": "cdf",
+      "type": "numeric",
+      "rows": 382,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "hazard",
+      "column": "survival",
+      "type": "numeric",
+      "rows": 382,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "hazard",
+      "column": "hazard",
+      "type": "numeric",
+      "rows": 382,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "quantiles",
+      "column": "law",
+      "type": "character",
+      "rows": 147,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "quantiles",
+      "column": "p",
+      "type": "numeric",
+      "rows": 147,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    },
+    {
+      "table": "quantiles",
+      "column": "quantile",
+      "type": "numeric",
+      "rows": 147,
+      "source": "ProbabilityEngine 2.5.3; probability-geometry.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; x86_64-w64-mingw32; 2026-09-10 05:42:07 UTC; windows"
+  },
+  "installed_description_md5": "b5796ea5db52ee549c56542bac0f8fd3",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "80d1b09623709041ac5792fb1004bc47"
+}

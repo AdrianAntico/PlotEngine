@@ -1,0 +1,154 @@
+{
+  "before": [
+    {
+      "id": "htmlwidget-c750aea51a7295c147ea",
+      "instance": "ec_1792982327541",
+      "series": [
+        {
+          "type": "scatter",
+          "dimensions": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "scatter",
+          "dimensions": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "htmlwidget-dfee884c28c1558b1a9f",
+      "instance": "ec_1792982327542",
+      "series": [
+        {
+          "type": "scatter3D",
+          "dimensions": [
+            "x",
+            "y",
+            "z"
+          ],
+          "rows": [
+            {
+              "value": [
+                0,
+                1,
+                2
+              ],
+              "name": "A",
+              "id": "A"
+            },
+            {
+              "value": [
+                1,
+                0,
+                3
+              ],
+              "name": "B",
+              "id": "B"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "htmlwidget-c750aea51a7295c147ea",
+      "instance": "ec_1792982327541",
+      "series": [
+        {
+          "type": "scatter",
+          "dimensions": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "scatter",
+          "dimensions": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "htmlwidget-dfee884c28c1558b1a9f",
+      "instance": "ec_1792982327542",
+      "series": [
+        {
+          "type": "scatter3D",
+          "dimensions": [
+            "x",
+            "y",
+            "z"
+          ],
+          "rows": [
+            {
+              "value": [
+                2,
+                3,
+                5
+              ],
+              "name": "A",
+              "id": "A"
+            },
+            {
+              "value": [
+                3,
+                2,
+                6
+              ],
+              "name": "B",
+              "id": "B"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "selected": "scenario=alternative, time=3",
+      "options": [
+        "scenario=alternative, time=0",
+        "scenario=alternative, time=3"
+      ]
+    },
+    {
+      "selected": "scenario=alternative, time=3",
+      "options": [
+        "scenario=alternative, time=0",
+        "scenario=alternative, time=3"
+      ]
+    }
+  ]
+}

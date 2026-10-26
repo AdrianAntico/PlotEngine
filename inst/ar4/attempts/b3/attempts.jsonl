@@ -1,0 +1,16 @@
+{"event":"begin","task":"forecast","stage":"construction"} 
+{"event":"end","task":"forecast","stage":"construction","status":"returned","seconds":1.79} 
+{"event":"begin","task":"decision","stage":"construction"} 
+{"event":"end","task":"decision","stage":"construction","status":"returned","seconds":2.02} 
+{"event":"begin","task":"network","stage":"construction"} 
+{"event":"end","task":"network","stage":"construction","status":"returned","seconds":2.05} 
+{"event":"begin","task":"forecast","stage":"modification"} 
+{"event":"end","task":"forecast","stage":"modification","status":"returned","seconds":5.03} 
+{"event":"begin","task":"decision","stage":"modification"} 
+{"event":"end","task":"decision","stage":"modification","status":"returned","seconds":3.37} 
+{"event":"begin","task":"network","stage":"modification"} 
+{"event":"end","task":"network","stage":"modification","status":"error","error":"INVALID_CHART_SPEC: specification: Mapped y columns must be plain numeric supplied values.","seconds":2.96} 
+{"event":"begin","task":"network","stage":"recovery"} 
+{"event":"end","task":"network","stage":"recovery","status":"error","error":"identical(b, d) is not TRUE","seconds":5.61} 
+{"event":"begin","task":"network","stage":"recovery"} 
+{"event":"end","task":"network","stage":"recovery","status":"returned","seconds":0.03} 

@@ -1,0 +1,119 @@
+{
+  "experience": "mathematical",
+  "status": "executed",
+  "source": "MathematicalIntelligence",
+  "version": "0.3.0",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/MathematicalIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "a614e2c498fa1fc0cdd9c3781ccef1fa",
+  "public_calls": ["mathi_ode", "is_mathi_failure", "mathi_eigensystem", "mathi_step_sensitivity"],
+  "provenance": "Supplied derivative, initial values, time grid, matrix and sensitivity function; solutions, eigenvalues and derivatives returned. Real/imag split and labels are projection.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "Real and imaginary parts are the parts of the returned complex values. The phase chart uses the first two returned states."],
+  "table_columns": [
+    {
+      "table": "states",
+      "column": "method",
+      "type": "character",
+      "rows": 50,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "states",
+      "column": "t",
+      "type": "numeric",
+      "rows": 50,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "states",
+      "column": "y1",
+      "type": "numeric",
+      "rows": 50,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "states",
+      "column": "y2",
+      "type": "numeric",
+      "rows": 50,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "series",
+      "column": "method",
+      "type": "character",
+      "rows": 100,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "series",
+      "column": "t",
+      "type": "numeric",
+      "rows": 100,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "series",
+      "column": "value",
+      "type": "numeric",
+      "rows": 100,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "series",
+      "column": "state",
+      "type": "character",
+      "rows": 100,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "series",
+      "column": "series",
+      "type": "character",
+      "rows": 100,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "spectrum",
+      "column": "pair",
+      "type": "character",
+      "rows": 2,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "spectrum",
+      "column": "real",
+      "type": "numeric",
+      "rows": 2,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "spectrum",
+      "column": "imag",
+      "type": "numeric",
+      "rows": 2,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "steps",
+      "column": "scale",
+      "type": "numeric",
+      "rows": 5,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    },
+    {
+      "table": "steps",
+      "column": "derivative",
+      "type": "numeric",
+      "rows": 5,
+      "source": "MathematicalIntelligence 0.3.0; mathematical-structure.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; ; 2026-09-07 00:19:14 UTC; windows"
+  },
+  "installed_description_md5": "8a0eb9f029c61cee7f36b5d7b75c4b67",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "947d9693f41f80b498f2a660da667d62"
+}

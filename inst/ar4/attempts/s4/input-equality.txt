@@ -1,0 +1,2 @@
+mathematical      inquiry     geometry 
+        TRUE         TRUE         TRUE 

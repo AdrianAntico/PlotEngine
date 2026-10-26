@@ -1,0 +1,22 @@
+[
+  {
+    "table": "series",
+    "columns_identical": true,
+    "all_equal": "Datasets have different indices. 'target': [scenario]. 'current': has no index."
+  },
+  {
+    "table": "sigma",
+    "columns_identical": true,
+    "all_equal": "Datasets have different indices. 'target': [scenario]. 'current': has no index."
+  },
+  {
+    "table": "sigma_limits",
+    "columns_identical": true,
+    "all_equal": "Datasets have different indices. 'target': [scenario]. 'current': has no index."
+  },
+  {
+    "table": "transition",
+    "columns_identical": true,
+    "all_equal": true
+  }
+]

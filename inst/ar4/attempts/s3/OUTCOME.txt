@@ -1,0 +1,22 @@
+VI SUCCESSOR-3 OUTCOME
+
+Initial construction: forecast PASS, decision PASS, network PASS. These were the first real attempts, using discovered existing board specifications.
+First modification: forecast PASS, decision PASS, network FAIL. Eventual: forecast and decision exported; network exported supported static four-panel board including supplied relationships; network evolution remains failed/unverified.
+
+Forecast: initial two-panel scenario comparison, final exact quiet scenario with supplied time player, explicit returned regime view, revised titles and dark registered design. Quiet regime is 0; separated contains 0 and 1. Sigma quiet 0.01207444..0.01207502, separated 1.38670731..1.39846558. Final quiet sigma axis uses supplied visual-only ymin/ymax padding, not uncertainty. A missing time cannot be interpolated automatically: vi_evolution/vi_seek selects exact registered supplied states; interpolation would invent analytical values. Player exported but browser interaction not verified.
+
+Decision: all 29 states and three requested choices retained. Resource range 4..18; requested resources 8,12,16 return outcomes 14.75031,17.36523,19.11030. Revised titles, axes and registered design. Supplied bundle contains no explicit objective function, unavailable-result rows, feasibility flags or optimum designation. No objective/optimal state or unavailable result was invented; absent results remain unavailable evidence, not zeroes or extrapolated states.
+
+Network: initial returned counts/reach/betweenness board. Final adds supplied relationship scene with unchanged node IDs/endpoints, revised titles and scoped styling. Supplied certain states 0..3 and partial 0..4. Reach remains unrounded. ben betweenness is 2; others are 0. No node/state recoding or fabricated probabilities.
+
+Network first modification and two subsequent board recovery attempts failed with:
+'native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification'
+A standalone scene attempt succeeded, ruling out the initial suspicion that scene styling caused the error. The failing composition includes count-state evolution with time=time, keys=state, scenario=scenario. Removing evolution yields a successful final board. No claim that network time navigation works. No custom renderer used.
+
+Evidence: attempts.jsonl preserves all construction/modification/recovery outcomes; calls.jsonl records traced public API calls. Every invocation script and stdout/stderr file retained. Initial specs JSON/RDS and retained RDS: <task>-initial-*. Final equivalents forecast-final-*, decision-final-*, network-supported-final-*. HTML: forecast-final-html/index.html, decision-final-html/index.html, network-supported-final-html/index.html. Earlier failed-spec and separate scene outputs retained.
+
+Input equality: *-value-equality.json confirms all columns in all supplied tables identical to fresh load_inputs. Initial raw identical checks were FALSE and preserved; raw data.table identity is not a portable equality test across copy/read external pointers. Forecast filtering also attached data.table secondary scenario indices (recorded in *-equality.json); values, rows, storage classes and source RDS files unchanged. No upstream recomputation.
+
+Inspection: vi_spec_inspect/validate, retained structures and exported HTML contents/file sizes verified in logs. All six requested successful initial/final HTML artifacts exist with script payloads and expected panel counts. Browser paint/interaction inspection attempted via Edge CUA; runtime returned 'trusted Node process exited unexpectedly; kernel reset, rerun your request'. Browser verification is blocked, outcome not observed; it was not a denial. No screenshots or browser receipts claimed.
+
+Setup issues preserved separately: restricted shell could not access assigned directory; scoped escalated execution succeeded. First discovery script had a UTF-8 BOM parse failure; corrected and reran discovery before any task attempt. PowerShell profile warning avoided with login=false thereafter. LANG/LANGUAGE/LC_* stripped every R invocation, bootstrap sourced every invocation. No outside edits, package installs, network calls, source-code inspection or subagents.

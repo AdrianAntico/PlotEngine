@@ -1,0 +1,104 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "time",
+        "y": "nodes",
+        "group": "series"
+      },
+      "args": {
+        "title": "Network evidence: returned state counts",
+        "x_label": "Step",
+        "y_label": "Nodes",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "counts",
+      "style": [],
+      "interactions": [],
+      "design": "review"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "node",
+        "y": "reach_frequency"
+      },
+      "args": {
+        "title": "Network evidence: returned reach",
+        "x_label": "Node",
+        "y_label": "Reach frequency",
+        "y_min": 0,
+        "y_max": 1
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "reach",
+      "style": [],
+      "interactions": [],
+      "design": "review"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "node",
+        "y": "betweenness"
+      },
+      "args": {
+        "title": "Network evidence: returned betweenness",
+        "x_label": "Node",
+        "y_label": "Betweenness"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "betweenness",
+      "style": [],
+      "interactions": [],
+      "design": "review"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_scene",
+      "mapping": {},
+      "args": {
+        "nodes": {
+          "data_ref": "scene_nodes"
+        },
+        "edges": {
+          "data_ref": "edges"
+        },
+        "layout": "layered",
+        "transition": false,
+        "title": "Supplied relationships: persistent node IDs",
+        "style": {
+          "route": "orthogonal",
+          "background": "#111827",
+          "label_color": "#f8fafc"
+        }
+      },
+      "style": [],
+      "native": [],
+      "interactions": []
+    }
+  ],
+  "design": {}
+}

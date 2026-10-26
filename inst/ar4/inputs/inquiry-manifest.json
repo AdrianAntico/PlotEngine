@@ -1,0 +1,245 @@
+{
+  "experience": "inquiry",
+  "status": "executed",
+  "source": "ScopingIntelligence",
+  "version": "0.2.1",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/ScopingIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "21450f109e560d0860a2583d01c66837",
+  "public_calls": ["scp_gold_simpler_path", "scp_gold_infeasible_alternative", "scp_gold_missing_knowledge", "scp_graph_nodes", "scp_graph_edges", "scp_scope"],
+  "provenance": "Supplied installed gold graph fixtures; graph getters and scope outputs provide statuses, relations, feasibility, blocker count and cost rank. Colors, words and scene labels are presentation metadata.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "One scene is the first inquiry. Needs and repairs stay on the edge row; color is a visual encoding of the returned relation. The inquiry player is the workflow example."],
+  "table_columns": [
+    {
+      "table": "outcomes",
+      "column": "inquiry",
+      "type": "character",
+      "rows": 4,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "outcomes",
+      "column": "outcome",
+      "type": "character",
+      "rows": 4,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "outcomes",
+      "column": "feasible",
+      "type": "integer",
+      "rows": 4,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "outcomes",
+      "column": "blockers",
+      "type": "integer",
+      "rows": 4,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "paths",
+      "column": "inquiry",
+      "type": "character",
+      "rows": 5,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "paths",
+      "column": "path",
+      "type": "character",
+      "rows": 5,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "paths",
+      "column": "cost_rank",
+      "type": "integer",
+      "rows": 5,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "paths",
+      "column": "kind",
+      "type": "character",
+      "rows": 5,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "nodes",
+      "column": "inquiry",
+      "type": "character",
+      "rows": 26,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "nodes",
+      "column": "id",
+      "type": "character",
+      "rows": 26,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "nodes",
+      "column": "status",
+      "type": "character",
+      "rows": 26,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "nodes",
+      "column": "label",
+      "type": "character",
+      "rows": 26,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "nodes",
+      "column": "fill",
+      "type": "character",
+      "rows": 26,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "nodes",
+      "column": "group",
+      "type": "character",
+      "rows": 26,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "inquiry",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "id",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "source",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "target",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "relation",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "word",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "edges",
+      "column": "color",
+      "type": "character",
+      "rows": 35,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_nodes",
+      "column": "id",
+      "type": "character",
+      "rows": 9,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_nodes",
+      "column": "status",
+      "type": "character",
+      "rows": 9,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_nodes",
+      "column": "label",
+      "type": "character",
+      "rows": 9,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_nodes",
+      "column": "fill",
+      "type": "character",
+      "rows": 9,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_nodes",
+      "column": "group",
+      "type": "character",
+      "rows": 9,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_edges",
+      "column": "id",
+      "type": "character",
+      "rows": 14,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_edges",
+      "column": "source",
+      "type": "character",
+      "rows": 14,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_edges",
+      "column": "target",
+      "type": "character",
+      "rows": 14,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_edges",
+      "column": "relation",
+      "type": "character",
+      "rows": 14,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_edges",
+      "column": "color",
+      "type": "character",
+      "rows": 14,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    },
+    {
+      "table": "scene_edges",
+      "column": "label",
+      "type": "character",
+      "rows": 14,
+      "source": "ScopingIntelligence 0.2.1; inquiry-scope.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; ; 2026-09-07 02:39:23 UTC; windows"
+  },
+  "installed_description_md5": "d611427f79402b12952dcb1efb75446c",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "eeccf0cc0ab904292728a4ceb6ddbebf"
+}

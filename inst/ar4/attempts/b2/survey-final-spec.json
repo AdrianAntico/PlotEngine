@@ -1,0 +1,72 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "method",
+        "y": "total",
+        "group": "design"
+      },
+      "args": {
+        "title": "Survey totals by weighting assumption",
+        "x_label": "Returned estimator label",
+        "y_label": "Returned population total",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#c4962c"
+        ]
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "estimates",
+      "style": {
+        "mode": "dark",
+        "style": "scientific",
+        "contrast": "high"
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "method",
+        "y": "se",
+        "group": "design"
+      },
+      "args": {
+        "title": "Supplied uncertainty by weighting assumption",
+        "x_label": "Returned estimator label",
+        "y_label": "Returned standard error",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#c4962c"
+        ],
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "estimates",
+      "style": {
+        "mode": "dark",
+        "style": "scientific",
+        "contrast": "high"
+      },
+      "interactions": []
+    }
+  ]
+}

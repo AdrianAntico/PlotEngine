@@ -1,0 +1,68 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "resource",
+        "y": "outcome"
+      },
+      "args": {
+        "title": "Returned frontier. A selected state is not permission to act.",
+        "x_label": "Resource",
+        "y_label": "Outcome"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "states"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "resource",
+        "y": "marginal"
+      },
+      "args": {
+        "title": "Returned marginal outcome",
+        "x_label": "Resource",
+        "y_label": "Marginal"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "states"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_scatter",
+      "mapping": {
+        "x": "resource",
+        "y": "outcome",
+        "group": "choice"
+      },
+      "args": {
+        "title": "Returned selections",
+        "x_label": "Selected resource",
+        "y_label": "Selected outcome",
+        "legend": "bottom",
+        "symbol_size": 16
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "selections"
+    }
+  ]
+}

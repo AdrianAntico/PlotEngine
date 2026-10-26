@@ -1,0 +1,12 @@
+[
+  {
+    "table": "states",
+    "columns_identical": true,
+    "all_equal": true
+  },
+  {
+    "table": "selections",
+    "columns_identical": true,
+    "all_equal": true
+  }
+]
