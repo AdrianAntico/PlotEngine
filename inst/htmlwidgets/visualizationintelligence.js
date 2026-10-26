@@ -44,6 +44,7 @@ var viDefinition={
     var glideFrame = null;
     var motionFrom = null;
     var motionControls = null;
+    var lastShown = null;
 
     function stopGlide() {
       glideToken += 1;
@@ -83,6 +84,7 @@ var viDefinition={
           el.__viSuppliedFrame=null;el.__viSuppliedRows=null;
           el.__viMotionPhase='disposed';el.__viMotionT=null;
           el.__viInstance=null;
+          try { el.removeAttribute("data-vi-render"); } catch (ignoreRender) {}
           untrackWidget(el);
         }
       }
@@ -91,7 +93,10 @@ var viDefinition={
     function finishMotion() {
       if(!chartLive()||el.__viMotionPhase!=='visual')return false;
       stopGlide();el.__viMotionPhase='supplied';el.__viMotionT=1;
-      chart.setOption(shownOption(sourceOption,motionControls||{},true),{notMerge:true});
+      var shownMotion=shownOption(sourceOption,motionControls||{},true);
+      try{chart.setOption(shownMotion,{notMerge:true});}
+      catch(motionError){el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'};el.setAttribute('data-vi-render','VI_RENDER_INIT');throw motionError;}
+      viMarkPaint(el,chart,shownMotion);
       motionFrom=sourceOption;el.__viSuppliedRows=null;return true;
     }
 
@@ -911,7 +916,8 @@ var viDefinition={
         }
         shown = quiet;
       }
-      return detachVisualMap(accessibleOption(quietMotion(shown)));
+      lastShown = detachVisualMap(accessibleOption(quietMotion(shown)));
+      return lastShown;
     }
 
     function ensureViThemes() {
@@ -932,8 +938,11 @@ var viDefinition={
           controls.registerTheme.theme || {}
         );
       }
-      chart = echarts.init(el, controls.theme || "vi", initOpts);
-      chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true});
+      try { chart = echarts.init(el, controls.theme || "vi", initOpts); }
+      catch (initError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw initError; }
+      try { chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true}); }
+      catch (optionError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw optionError; }
+      viMarkPaint(el, chart, lastShown);
       motionFrom = (x && x.option) || null;
       el.__viMotionPhase = "supplied";
       el.__viMotionT = 1;
@@ -1160,6 +1169,8 @@ var viDefinition={
           el.__viMotionT = 1;
           el.__viSuppliedRows = null;
           chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls));
+          var mergePaint=viAssessPaint(chart, lastShown);
+          if(!mergePaint.ok || !mergePaint.empty){el.__viPaint=mergePaint;el.setAttribute('data-vi-render',mergePaint.ok?'ready':mergePaint.code);}
           unbind();
           var bound = bindHandlers(controls);
           var connected = applyGroup(controls);
@@ -1182,7 +1193,9 @@ var viDefinition={
             if (!chartLive() || token !== glideToken) return false;
             el.__viMotionPhase = phase;
             el.__viMotionT = at;
-            chart.setOption(shownOption(option, controls, true), {notMerge: true});
+            var shownSpatial=shownOption(option, controls, true);
+            chart.setOption(shownSpatial, {notMerge: true});
+            viMarkPaint(el, chart, shownSpatial);
             motionFrom = option;
             if (phase === "visual" && plan) {
               el.__viSuppliedRows = plan.map(function(item) {
@@ -1282,6 +1295,49 @@ function viInstanceOf(el) {
     } catch (ignore) {}
   }
   return el.__viInstance || null;
+}
+
+var VI_GL_SERIES={scatter3D:1,line3D:1,bar3D:1,surface:1,lines3D:1,polygons3D:1,scatterGL:1,graphGL:1,flowGL:1,map3D:1,linesGL:1};
+function viRequestedTypes(option) {
+  var series=option && option.series, types=[];
+  if(!series) return types;
+  if(!Array.isArray(series)) series=[series];
+  for(var i=0;i<series.length;i++){
+    if(series[i] && typeof series[i].type==='string' && series[i].type) types.push(series[i].type);
+  }
+  return types;
+}
+function viAssessPaint(chart, option) {
+  /*viPaintAssess*/
+  var requested=viRequestedTypes(option);
+  if(!requested.length) return {ok:true, empty:true, missing:[], code:null};
+  var present=Object.create(null);
+  try {
+    var model=chart && chart.getModel && chart.getModel();
+    if(!model || typeof model.eachSeries!=='function') throw new Error('model');
+    model.eachSeries(function(series){
+      var kind=series && (series.subType || (series.option && series.option.type));
+      if(kind) present[kind]=(present[kind]||0)+1;
+    });
+  } catch (ignore) {
+    return {ok:false, empty:false, missing:requested.slice(), code:'VI_RENDER_INIT'};
+  }
+  var wanted=Object.create(null);
+  requested.forEach(function(kind){wanted[kind]=(wanted[kind]||0)+1;});
+  var missing=[];
+  Object.keys(wanted).forEach(function(kind){
+    var short=(wanted[kind]||0)-(present[kind]||0);
+    for(var n=0;n<short;n++) missing.push(kind);
+  });
+  if(!missing.length) return {ok:true, empty:false, missing:[], code:null};
+  var extension=missing.every(function(kind){return VI_GL_SERIES[kind];});
+  return {ok:false, empty:false, missing:missing, code:extension?'VI_RENDER_EXTENSION':'VI_RENDER_SERIES'};
+}
+function viMarkPaint(el, chart, option) {
+  var result=viAssessPaint(chart, option);
+  el.__viPaint=result;
+  el.setAttribute('data-vi-render', result.ok ? 'ready' : result.code);
+  return result;
 }
 
 function viMount(el, x) {
@@ -1615,6 +1671,7 @@ viShared.mount = viMount;
 viShared.instance = viInstanceOf;
 viShared.designPatch = viDesignPatch;
 viShared.formatSupplied = viFormatSupplied;
+viShared.assessPaint = viAssessPaint;
 window.VisualizationIntelligence = viShared;
 
 // The supported class-bound adapter avoids htmlwidgets' per-static-widget global

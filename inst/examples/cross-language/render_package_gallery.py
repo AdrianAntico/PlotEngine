@@ -166,7 +166,7 @@ def page_html():
             'style="width:100%%;height:520px;min-width:0" role="img" aria-label="%s"></div></section>'
             % (ident, title, ident, label)
         )
-    payload = dumps({"charts": records, "live": None})
+    payload = dumps({"charts": records, "live": None}, host_trust=True)
     mount = (
         files("visualization_intelligence")
         .joinpath("assets/python-mount.js")

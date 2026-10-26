@@ -25,7 +25,7 @@ class LiveSession:
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
             def reply(self,status,data,kind='application/json'):
-                body=data.encode('utf-8') if isinstance(data,str) else dumps(data).encode('utf-8')
+                body=data.encode('utf-8') if isinstance(data,str) else dumps(data,host_trust=True).encode('utf-8')
                 self.send_response(status);self.send_header('Content-Type',kind+'; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.end_headers()
                 try:self.wfile.write(body)
                 except (BrokenPipeError,ConnectionResetError):pass

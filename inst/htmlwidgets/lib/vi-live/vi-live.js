@@ -24,8 +24,14 @@
     if (current !== "") results.push(current);
     return results;
   }
-  function compileMarked(code) {
-    return (new Function("return (" + code + ")"))();
+  function compileAuthorized(code) {
+    /*viCompileAuthorized*/
+    if (typeof code === "function") return code;
+    if (typeof code === "string") return (new Function("return (" + code + ")"))();
+    if (code && typeof code === "object" && typeof code.javascript === "string" && code.trust === "host") {
+      return (new Function("return (" + code.javascript + ")"))();
+    }
+    throw new Error("VI_CALLBACK: untrusted JavaScript was refused");
   }
   function applyMarked(owner, member) {
     var parts = splitMarked(String(member));
@@ -34,7 +40,8 @@
       var part = parts[i];
       if (node === null || typeof node !== "object" || !(part in node)) return;
       if (i === parts.length - 1) {
-        if (typeof node[part] === "string") node[part] = compileMarked(node[part]);
+        var marked = node[part];
+        if (typeof marked === "string" || (marked && typeof marked === "object" && typeof marked.javascript === "string")) node[part] = compileAuthorized(marked);
       } else node = node[part];
     }
   }
@@ -94,7 +101,7 @@
     var phase=s.needsRecovery||['disposed','unmounted'].includes(s.status)?'unavailable':t.el.__viMotionPhase==='visual'?'interpolating':'supplied';
     var out={visual_state:{phase:phase,progress:phase==='interpolating'?t.el.__viMotionT:phase==='supplied'?1:null,native_coordinates:phase==='interpolating'?'intermediate':phase==='supplied'?'supplied':'unknown'},revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
       chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
-      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:selection,selection_error:selectionError,batch:s.batch || null,
+      handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,render:t.el.getAttribute('data-vi-render') || null,selection:selection,selection_error:selectionError,batch:s.batch || null,
       recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null,delivery:copy(s.delivery||null),superseded:copy(s.superseded||null),disposal:copy(s.disposal||null),playback:['disposed','unmounted'].includes(s.status)?null:root.VIPlayer?root.VIPlayer.state(t.el):null};
     if (includeOption) {
       try{out.option=copy(t.chart.getOption());}catch(e){out.option=null;out.option_error=String(e.message||e);}
@@ -194,6 +201,8 @@
     function finished() {
       // Intermediate GL paints are not completion of the supplied analytical target.
       if(t.el.__viMotionPhase==='visual')return;
+      var renderState=t.el.getAttribute('data-vi-render');
+      if(renderState && renderState!=='ready')return;
       done=true;if(revision===null)return;
       t.chart.off('finished',finished);if(s.finish===finished)s.finish=null;
       if(s.revision===revision && s.status==='applied'){s.stage='render_finished';s.paint_revision=null;s.paint_request=null;
@@ -267,6 +276,8 @@
         if(!x.player_frame&&root.VIPlayer&&root.VIPlayer.has(t.el))root.VIPlayer.pause(t.el);
         if(recover && s.finish){t.chart.off('finished',s.finish);s.finish=null;}
         complete=recover?null:watch(t,s);mutating=true;t.widget.renderValue({option:option,controls:c});
+        var painted=t.el.getAttribute('data-vi-render');
+        if(painted && painted!=='ready')throw new Error(painted);
         if(recover){
           t.chart=t.widget.getChart();
           if(!t.chart || t.chart.isDisposed())throw new Error('VI_UPDATE_RECOVERY: replacement instance unavailable');
@@ -290,6 +301,13 @@
         // Cancel old paint attribution before settling an opt-in visual glide.
         complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
         complete=watch(t,s);t.chart.setOption(x.option,x.settings || {});
+        if(root.VisualizationIntelligence.assessPaint && x.option){
+          var paint=root.VisualizationIntelligence.assessPaint(t.chart,x.option);
+          if(!paint.ok || !paint.empty){
+            t.el.__viPaint=paint;t.el.setAttribute('data-vi-render',paint.ok?'ready':paint.code);
+            if(!paint.ok)throw new Error(paint.code+': '+(paint.missing||[]).join(','));
+          }
+        }
         if(x.metadata_known){s.metadata=copy(x.metadata);s.metadata_status='current';}
         else if(['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})) {s.metadata=null;s.metadata_status='unknown';}
       } else if(x.op==='append') {
@@ -304,6 +322,12 @@
       } else throw new Error('VI_UPDATE_OPERATION: unsupported command');
       // Frame operations delegate painting to the existing batch lifecycle.
       // Keep its revision so its finished listener remains attributable to this paint.
+      var renderState=t.el.getAttribute('data-vi-render');
+      if(renderState && renderState!=='ready'){
+        s.status='failed';s.stage='not_applied';s.error=renderState;
+        if(delivery)s.delivery=Object.assign({},delivery,{state:'failed',request:s.request});
+        emit(t,false);return read(t,false);
+      }
       var delegated=['frames','playback','frame_style'].includes(x.op)&&s.revision!==entryRevision;
       if(!delegated)s.revision++;s.status='applied';if(!delegated||s.stage!=='render_finished')s.stage='model_applied';s.error=null;
       if(delegated&&s.paint_revision===s.revision)s.paint_request=s.request;
@@ -374,6 +398,7 @@
     }
   }
   var viLiveApi={
+    compileAuthorized:compileAuthorized,
     _disposed:function(el,chart,error){
       var s=states.get(el);if(!s||!chart)return;
       if(s.finish){chart.off('finished',s.finish);s.finish=null;}
@@ -383,7 +408,7 @@
       s.request={token:null,sequence:null};s.metadata=null;s.metadata_status='unknown';
       return emit({el:el,widget:widgetOf(el),chart:chart},false);
     },
-    attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.error=null;s.stage='model_applied';s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';s.status='mounted';if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
+    attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';var renderState=t.el.getAttribute('data-vi-render');if(renderState && renderState!=='ready'){s.status='failed';s.stage='not_applied';s.error=renderState;}else{s.error=null;s.stage='model_applied';s.status='mounted';}if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
     updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset,player_frame:u.player_frame};})});},
     registerFrames:function(value,wire,initial){var x=decode(wire);x.id=target(value).el.id;x.initial=initial;return run(x);},
     restyleFrames:function(value,wire){var x=decode(wire);x.id=target(value).el.id;return run(x);},

@@ -24,7 +24,9 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  stop("SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor",call.=FALSE)
 }
 .vi_spec_refs <- function(x,data) {
- if(is.list(x)&&identical(names(x),"javascript")){.vi_hl_text(x$javascript,"javascript",FALSE);return(htmlwidgets::JS(x$javascript))}
+ # Imported JSON cannot authorize code. A trust field in the object is ignored.
+ if(is.list(x)&&!inherits(x,"JS_EVAL")&&!is.null(names(x))&&"javascript"%in%names(x)&&is.character(x$javascript)&&length(x$javascript)==1L&&!anyNA(x$javascript)&&all(names(x)%in%c("javascript","trust")))
+  stop("SPEC_CALLBACK: imported specifications cannot carry executable JavaScript",call.=FALSE)
  if(is.list(x)&&identical(names(x),"data_ref")) {
   .vi_hl_text(x$data_ref,"data_ref",FALSE)
   if(!x$data_ref%in%names(data))stop("SPEC_DATA: missing external reference ",x$data_ref,call.=FALSE)
@@ -32,6 +34,14 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  }
  if(is.list(x))return(lapply(x,.vi_spec_refs,data=data))
  x
+}
+.vi_spec_callback_args <- function(arguments) {
+ for(n in intersect(c("on_click","on_hover","tooltip_formatter"),names(arguments))) {
+  v<-arguments[[n]]
+  if(is.null(v)||inherits(v,"JS_EVAL"))next
+  if(is.character(v))stop("SPEC_CALLBACK: imported specifications cannot carry executable JavaScript",call.=FALSE)
+ }
+ arguments
 }
 .vi_spec_controls <- function(interactions,data) {
  interactions$selection<-NULL
@@ -135,7 +145,7 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
  else {
   fun<-.vi_spec_constructor(spec$family);fields<-names(formals(fun))
   mapping<-lapply(spec$mapping,function(x)if(is.list(x))unlist(x,use.names=FALSE) else x)
-  arguments<-.vi_spec_refs(spec$args,data)
+  arguments<-.vi_spec_callback_args(.vi_spec_refs(spec$args,data))
   vector_arguments<-c("intervals","palette","colors","variables","at_x","at_y","xlim","ylim","zlim","labels","domain","dimensions","size_range","color_limits","size_limits","color_scale","y_axis","keys","scenario")
   for(n in intersect(names(arguments),vector_arguments)) {
    v<-arguments[[n]]

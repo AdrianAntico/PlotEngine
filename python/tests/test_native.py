@@ -75,10 +75,26 @@ def test_registry_roundtrip(df,tmp_path):
 
 
 def test_shared_spec_refs_callbacks_and_modify(df,tmp_path):
-    s=vi.spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},args={'title':'Prepared'},layers=[{'y':'planned','type':'line','axis':1,'options':{}}],interactions={'on':[{'event':'click','handler':{'javascript':'function(p){window.clicked=p.name;}'}}]})
-    c=vi.from_spec(s,{'results':df});assert isinstance(c._controls['on'][0]['handler'],vi.JS)
+    s=vi.spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},args={'title':'Prepared'},layers=[{'y':'planned','type':'line','axis':1,'options':{}}])
+    c=vi.from_spec(s,{'results':df})
     assert 'source' not in json.dumps(c.to_spec());out=vi.from_spec(vi.modify_spec(s,args={'title':'Changed'}),{'results':df});assert out.option['title']['text']=='Changed'
     c.save(tmp_path/'s.vi');assert vi.open_chart(tmp_path/'s.vi').to_spec()==s
+    evil='function(p){window.clicked=p.name;}'
+    attacked=vi.spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},interactions={'on':[{'event':'click','handler':{'javascript':evil}}]})
+    with pytest.raises(vi.VIError,match='SPEC_CALLBACK'):vi.from_spec(attacked,{'results':df})
+    forged=vi.spec('native',native={'series':[{'type':'bar','data':[1]}],'tooltip':{'formatter':{'javascript':evil,'trust':'host'}}})
+    with pytest.raises(vi.VIError,match='SPEC_CALLBACK'):vi.from_spec(forged,{})
+    raw=vi.spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},args={'on_click':evil})
+    with pytest.raises(vi.VIError,match='SPEC_CALLBACK'):vi.from_spec(raw,{'results':df})
+    host=vi.Bars(df,'quarter','actual',on_click=vi.JS(evil))
+    page=host.to_html();assert '"trust":"host"' in page and evil in page and 'eval(' not in page
+    assert host.to_spec()['args']['on_click']=={'javascript':evil}
+    restored=vi.from_spec(host.to_spec(),host._datasets,trust_javascript=True)
+    assert isinstance(restored._controls['on'][0]['handler'],vi.JS)
+    assert isinstance(host.update(df)._controls['on'][0]['handler'],vi.JS)
+    host.save(tmp_path/'trusted.vi')
+    with pytest.raises(vi.VIError,match='SPEC_CALLBACK'):vi.open_chart(tmp_path/'trusted.vi')
+    assert isinstance(vi.open_chart(tmp_path/'trusted.vi',trust_javascript=True)._controls['on'][0]['handler'],vi.JS)
 
 @pytest.mark.parametrize('patch',[{'version':'99'},{'extra':1},{'family':'os.system'},{'mapping':{'XVar':'missing','YVar':'actual'}}])
 def test_invalid_specs_refuse(df,patch):
@@ -321,7 +337,7 @@ def test_explicit_clear_survives_shared_spec_and_editable_reopen(df,tmp_path):
 def test_python_host_uses_direct_shared_mount_without_htmlwidgets():
     from importlib.resources import files
     host=files('visualization_intelligence').joinpath('assets/python-mount.js').read_text(encoding='utf-8')
-    assert 'vi.mount(el,x)' in host and 'root.HTMLWidgets=' not in host
+    assert 'vi.mount(el,x)' in host and 'root.HTMLWidgets=' not in host and 'compileAuthorized' in host and 'Function(' not in host
 
 
 def test_native_escape_hatch_refuses_unsafe_browser_numbers():

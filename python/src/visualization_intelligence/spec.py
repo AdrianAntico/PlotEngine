@@ -36,15 +36,30 @@ def modify_spec(s: dict, **patch: Any) -> dict:
     out=deepcopy(s);out.update(deepcopy(patch));validate_spec(out);return out
 
 
-def _refs(value, data):
+def _refs(value, data, *, trust_javascript=False):
+    # Host JS() objects are already authorized. Imported JSON is not.
+    if isinstance(value, JS): return value
     if isinstance(value,dict):
-        if set(value)=={'javascript'} and isinstance(value['javascript'],str):return JS(value['javascript'])
-        if set(value)=={'data_ref'} and isinstance(value['data_ref'],str):
+        keys=set(value)
+        if isinstance(value.get('javascript'),str) and keys<= {'javascript','trust'}:
+            if not trust_javascript:raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
+            return JS(value['javascript'])
+        if keys=={'data_ref'} and isinstance(value.get('data_ref'),str):
             if value['data_ref'] not in data:raise VIError(f"SPEC_DATA: missing external reference {value['data_ref']}")
             return data[value['data_ref']]
-        return {k:_refs(v,data) for k,v in value.items()}
-    if isinstance(value,list):return [_refs(v,data) for v in value]
+        return {k:_refs(v,data,trust_javascript=trust_javascript) for k,v in value.items()}
+    if isinstance(value,list):return [_refs(v,data,trust_javascript=trust_javascript) for v in value]
     return value
+
+
+def _refuse_imported_handlers(value):
+    if isinstance(value,dict):
+        for name in ('on_click','on_hover'):
+            if isinstance(value.get(name),str):raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
+        on=value.get('on')
+        if isinstance(on,list):
+            for item in on:
+                if isinstance(item,dict) and isinstance(item.get('handler'),str):raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
 
 
 def _constructors():
@@ -54,8 +69,8 @@ def _constructors():
                 vi_bar=Bars,vi_line=Lines,vi_area=Areas,vi_scatter=Points,vi_points_3d=Points3D,vi_path_3d=Path3D,vi_vectors_3d=Vectors3D,vi_sankey=Sankey)
 
 
-def _native_refs(value,data):
-    v=_refs(value,data)
+def _native_refs(value,data,*,trust_javascript=False):
+    v=_refs(value,data,trust_javascript=trust_javascript)
     def convert(x):
         if isinstance(x,pl.DataFrame):return transport(x,x.columns)[0]
         if isinstance(x,dict):return {k:convert(y) for k,y in x.items()}
@@ -64,11 +79,11 @@ def _native_refs(value,data):
     return convert(v)
 
 
-def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegistry | None = None) -> Chart:
+def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegistry | None = None, trust_javascript: bool = False) -> Chart:
     validate_spec(s);data=data or {};designs=designs or DesignRegistry();family=s['family']
     if s.get('frames'):
         from .experience import _evolve
-        return _evolve(s,data,designs)
+        return _evolve(s,data,designs,trust_javascript=trust_javascript)
     if s.get('children'):
         if family not in ('board','tabs','sections'):raise VIError('SPEC_COMPOSITION: children require board/tabs/sections')
         from .experience import Composition
@@ -76,11 +91,12 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         for child in s['children']:
             c=deepcopy(child);c['style']=merge(s.get('style') or {},c.get('style') or {})
             if not c.get('design'):c['design']=s.get('design')
-            children.append(from_spec(c,data,designs=designs))
+            children.append(from_spec(c,data,designs=designs,trust_javascript=trust_javascript))
         return Composition(children,kind=family,**(s.get('args') or {}))
     if family=='native':
         if s.get('data') or s.get('mapping') or s.get('layers'):raise VIError('SPEC_NATIVE: use external data_ref inside native options')
-        c=Chart(_native_refs(s.get('native') or {},data))
+        native=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
+        c=Chart(native)
     else:
         constructors=_constructors()
         if family not in constructors:
@@ -88,7 +104,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             names={n['name'] for row in capabilities() if row['id']==family for n in row.get('discovery',{}).get('constructors',[]) if n['name'] in constructors}
             if len(names)!=1:raise VIError(f'SPEC_FAMILY: {family!r} is unavailable or ambiguous in Python; inspect capabilities()')
             family=next(iter(names))
-        fun=constructors[family];args=_refs(s.get('args') or {},data);mapping=deepcopy(s.get('mapping') or {})
+        fun=constructors[family];args=_refs(s.get('args') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(args);mapping=deepcopy(s.get('mapping') or {})
         if family in ('vi_bar','vi_line','vi_area','vi_scatter'):
             mapping={dict(x='XVar',y='YVar').get(k,k):v for k,v in mapping.items()}
         if s.get('data'):
@@ -96,7 +112,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             args['dt']=data[s['data']]
         args.update(mapping)
         if s.get('layers'):
-            args['layers']=[{('native' if k=='options' else k):v for k,v in _refs(l,data).items()} for l in s['layers']]
+            args['layers']=[{('native' if k=='options' else k):v for k,v in _refs(l,data,trust_javascript=trust_javascript).items()} for l in s['layers']]
         if args.get('legend')=='auto':args.pop('legend')
         if 'orientation' in args:args['horizontal']=args.pop('orientation')=='horizontal'
         if 'stack' in args:args['stacked']=bool(args.pop('stack'))
@@ -106,7 +122,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         if sel:
             args['keys']=sel.get('keys');args['selection']=sel.get('mode','multiple');args['selection_scope']=sel.get('scope','row')
         if interactions.get('group'):args['selection_group']=interactions['group']
-        args['native']=_native_refs(s.get('native') or {},data)
+        args['native']=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
         args['registry']=designs
         if s.get('style') or s.get('design'):
             args['design']=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
@@ -119,7 +135,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             clears={k:None for k,v in args.items() if v is None and k in fields}
             if clears:c=c.customize(**clears)
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
-    interactions=_refs(s.get('interactions') or {},data)
+    interactions=_refs(s.get('interactions') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(interactions)
     for key in ('renderer','group','connect','on','theme','init','register_theme','register_series'):
         if key in interactions:c._controls[{'register_theme':'registerTheme','register_series':'registerSeries'}.get(key,key)]=interactions[key]
     if set(interactions)-{'renderer','group','connect','on','selection','theme','init','register_theme','register_series'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')

@@ -1129,7 +1129,7 @@ The tetrahedron camera distance is 180 and the point size is 18. The chart reads
 
 <img src="man/figures/vi-shared-python-spatial.png" width="480" alt="Four supplied tetrahedron vertices in a dark 3D box from the Python package">
 
-`design()` carries contrast, spacing, labels, and quiet interaction, and paints the same canvas as `designPatch`. Color harmony stays in `design()`. A native option still wins. This package page installs the HTMLWidgets host shim so the canonical binding can register. The shared page above loads the scripts directly.
+`design()` carries contrast, spacing, labels, and quiet interaction, and paints the same canvas as `designPatch`. Color harmony stays in `design()`. A native option still wins. This package page calls `VisualizationIntelligence.mount`. It does not define HTMLWidgets. The shared page above loads the scripts directly.
 
 <details>
 <summary>Copy this example</summary>
@@ -1141,6 +1141,22 @@ python inst/examples/cross-language/render_package_gallery.py
 Open `inst/examples/cross-language/package/index.html` from the repository tree. The generator needs `visualization_intelligence` on `PYTHONPATH` or `VI_PYTHON_SRC`.
 
 </details>
+
+### Trust boundary and paint
+
+Imported specifications are data. `from_spec` and `vi_spec_render` refuse a `{javascript:}` node with `SPEC_CALLBACK`, including a forged `trust` field. Host functions stay on `vi.JS()`, `htmlwidgets::JS()`, `vi_on()`, and `from_spec(..., trust_javascript=True)` for a chart the process already authorized. Saved HTML marks those host functions with `"trust":"host"`. The renderer compiles that marker, and it compiles htmlwidgets' own marked strings. An envelope without `trust:"host"` throws `VI_CALLBACK` and does not mount.
+
+In Chrome, a portable Python page built with `on_click=vi.JS(...)` and a tooltip formatter compiled the formatter. Calling it returned `VALUE-42`. The registered click handler set `window.viHit` to `ran:Q1`. The same page with `"trust":"forged"` threw `VI_CALLBACK: untrusted JavaScript was refused`, left `window.viHit` unset, and created no chart. The page text contains no `eval(`.
+
+An R export of `vi_chart(..., tooltip formatter = htmlwidgets::JS(...), vi_on("click", ...))` did the same: the formatter returned `VALUE-42` and the click handler set `ran:Q1`. `vi_spec_render` of a native `{javascript:}` tooltip refused with `SPEC_CALLBACK` before a widget existed.
+
+A series type `not-a-real-series` mounted with `data-vi-render="VI_RENDER_SERIES"`, status `failed`, and stage `not_applied`. A later `VisualizationIntelligence.update` to a bar series reported `ready` and status `applied`. A bar series with an empty `data` array stayed `ready` and `mounted`. One `Points3D` chart had two canvases. After `dispose()`, `data-vi-gpu-released` was `1`, the canvas count was `0`, and `data-vi-render` was cleared. That `1` is a WebGL context release, not a measurement of GPU memory.
+
+The same six stage values, 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9, were read back from an R `Bars` export and from the Python package page. Both used background `#0f172a`, Georgia, and theme `vi-dark`. The Python page also kept the quiet-forecast ends 0.01207444 and 0.01207502, the tetrahedron vertices, camera distance 180, and point size 18. At a 1280px window the stage chart was 1233px wide, then 280px, and the six values stayed put. All three package charts reported `ready`. R's `Bars` constructor draws hatched bars and value labels. Python's `Bars` constructor draws the design fill. The supplied numbers and the shared canvas tokens are the same.
+
+<img src="man/figures/vi-shared-python-fidelity.png" width="720" alt="Python package page with dark stage bars on Reserve case, the quiet forecast line, and the tetrahedron">
+
+<img src="man/figures/vi-shared-r-stages-fidelity.png" width="720" alt="R Bars chart of the same six stage values on the dark scientific canvas">
 
 ## Analytical experiences
 

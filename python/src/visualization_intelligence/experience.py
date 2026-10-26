@@ -52,7 +52,7 @@ def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | li
     return from_spec(s,{'data':dt},designs=registry)
 
 
-def _evolve(s,data,designs):
+def _evolve(s,data,designs,trust_javascript=False):
     from .spec import from_spec
     fr=s['frames'];ref=fr.get('data_ref')
     if ref not in data or not s.get('data'):raise VIError('SPEC_FRAMES: external frame reference and constructor data reference required')
@@ -84,7 +84,7 @@ def _evolve(s,data,designs):
     original=None
     for i,g in enumerate(groups):
         dataset=dict(data);dataset[s['data']]=g
-        chart=from_spec(recipe,dataset,designs=designs)
+        chart=from_spec(recipe,dataset,designs=designs,trust_javascript=trust_javascript)
         if original is None:original=chart
         sk=str(tuple((str(g[n].dtype),g[n].cast(pl.String)[0]) for n in scenario)) if scenario else 'all'
         tk=str(g[time].cast(pl.String)[0]);fk=str((sk,str(g[time].dtype),tk))

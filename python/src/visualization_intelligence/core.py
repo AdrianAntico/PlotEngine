@@ -16,9 +16,12 @@ class JS:
     javascript: str
 
 
-def dumps(value: Any) -> str:
+def dumps(value: Any, *, host_trust: bool = False) -> str:
     def default(v):
-        if isinstance(v, JS): return {'javascript':v.javascript}
+        if isinstance(v, JS):
+            payload={'javascript':v.javascript}
+            if host_trust: payload['trust']='host'
+            return payload
         raise TypeError(f'VI_JSON: unsupported {type(v).__name__}')
     return json.dumps(value,default=default,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\u003c').replace('\u2028','\u2028').replace('\u2029','\u2029')
 
@@ -204,7 +207,7 @@ class Chart:
         from .spec import from_spec
         from ._data import frame
         datasets=dict(self._datasets);datasets[self._recipe['data']]=frame(data)
-        return from_spec(self.to_spec(),datasets,designs=self._designs).customize(**settings)
+        return from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True).customize(**settings)
     def save(self, path: str | Path, *, overwrite: bool = False) -> Path:
         path=Path(path)
         if path.exists() and not overwrite: raise FileExistsError(path)
@@ -240,10 +243,10 @@ class Chart:
         from .live import LiveSession
         return LiveSession(self,port=port,host=host)
 
-def open_chart(path: str | Path) -> Chart:
+def open_chart(path: str | Path, *, trust_javascript: bool = False) -> Chart:
     from .spec import from_spec
     try:
         with ZipFile(path) as z: p=json.loads(z.read('visualization.json'))
     except (ValueError,KeyError,OSError,BadZipFile) as e: raise VIError('VI_OPEN: expected an editable VI archive, not an exported HTML snapshot') from e
-    chart=from_spec(p['spec'],{k:decode_frame(v) for k,v in p['datasets'].items()},designs=DesignRegistry(p['designs']))
+    chart=from_spec(p['spec'],{k:decode_frame(v) for k,v in p['datasets'].items()},designs=DesignRegistry(p['designs']),trust_javascript=trust_javascript)
     chart.width=p.get('width','100%');chart.height=p.get('height',460);return chart

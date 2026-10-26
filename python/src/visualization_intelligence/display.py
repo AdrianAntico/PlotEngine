@@ -60,7 +60,7 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple
         asset=files(__package__).joinpath('assets/'+name)
         if inline:tags.append('<script>'+asset.read_text(encoding='utf-8').replace('</script',r'<\/script')+'</script>')
         else:tags.append('<script src="assets/'+name+'"></script>')
-    payload=dumps(dict(charts=records,live=live))
+    payload=dumps(dict(charts=records,live=live),host_trust=True)
     paper,ink=_page_ink(chart)
     css='body{margin:12px;font:13px/1.45 system-ui,sans-serif;color:%s;background:%s}*{box-sizing:border-box}[hidden]{display:none!important}.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:16px}.vi-board>section{min-width:0}button,summary{min-height:36px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}[role=tab]{border:1px solid #64748b;background:white;border-radius:6px;padding:8px 14px}[role=tab][aria-selected=true]{background:#1d4ed8;color:white}details{margin-bottom:12px}summary{padding:8px}@media(max-width:650px){.vi-board{grid-template-columns:1fr}}@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}' % (ink,paper)
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts

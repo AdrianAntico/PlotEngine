@@ -86,8 +86,7 @@ the shared canvas, type, and axis ink: dark paper `#0f172a`, dark ink `#f1f5f9`,
 scientific Georgia at 13px, and presentation type at 18px. Compact and roomy
 spacing use the shared 24 and 64 gaps. A field you set still wins. Color harmony
 stays on `design()`. Family-specific series decoration stays with each language's
-chart builder. Registry definitions are portable JSON; executable callbacks belong
-in a chart's marked native options or event handlers.
+chart builder. Registry definitions are portable JSON. Imported specifications refuse `{javascript:}` nodes, including a forged `trust` field. Executable callbacks belong in `vi.JS()` or `from_spec(..., trust_javascript=True)` for a chart this process already authorized. Saved HTML marks those host functions with `"trust":"host"`.
 
 ## Supplied scientific and analytical views
 

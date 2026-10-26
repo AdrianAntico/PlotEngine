@@ -20,8 +20,11 @@ agent<-vi_spec("Bars","quarters",mapping=list(XVar="quarter",YVar=c("actual","pl
 compiled<-vi_spec_render(agent,list(quarters=quarters),render=FALSE)
 workspace<-vi_spec("tabs",children=list(agent,vi_spec("vi_forest","effects",mapping=list(label="term",estimate="effect",lower="lower",upper="upper"))),args=list(titles=c("Performance","Scientific results")),design="research")
 coordinated<-vi_spec_render(workspace,list(quarters=quarters,effects=effects),designs=registry)
-native<-vi_spec("native",interactions=list(on=list(list(event="click",handler=list(javascript="function(p){window.viSpecClicked=p.value;}")))),native=list(title=list(text="Native options and JavaScript"),xAxis=list(type="category",data=quarters$quarter),yAxis=list(type="value"),series=list(list(type="bar",data=quarters$actual)),tooltip=list(trigger="item",formatter=list(javascript="function(p){return 'Supplied: '+p.value;}"))))
-examples<-list(bars=bars,lines=lines,mixed=mixed,semantic=vi_board(list(light,dark),columns=2),registered=registered,scientific=vi_board(list(forest,ternary),columns=2),evolution=player,native=vi_spec_render(native),agent=compiled,workspace=coordinated)
+native<-vi_chart(
+ list(title=list(text="Native options and JavaScript"),xAxis=list(type="category",data=quarters$quarter),yAxis=list(type="value"),series=list(list(type="bar",data=quarters$actual)),tooltip=list(trigger="item",formatter=htmlwidgets::JS("function(p){return 'Supplied: '+p.value;}"))),
+ vi_controls(on=list(vi_on("click","function(p){window.viSpecClicked=p.value;}")))
+)
+examples<-list(bars=bars,lines=lines,mixed=mixed,semantic=vi_board(list(light,dark),columns=2),registered=registered,scientific=vi_board(list(forest,ternary),columns=2),evolution=player,native=native,agent=compiled,workspace=coordinated)
 args<-commandArgs(trailingOnly=TRUE)
 if(length(args)) {
  root<-args[[1]];if(dir.exists(root))stop("Choose a new output directory")
