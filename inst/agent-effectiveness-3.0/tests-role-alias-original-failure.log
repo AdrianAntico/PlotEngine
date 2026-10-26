@@ -1,0 +1,18 @@
+agent-effectiveness: .............................................................................1.....
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Failure ('test-agent-effectiveness.R:46:2'): declared high-level role alia
+Expected `vapply(a, `[[`, "", "id")` to equal `vapply(b, `[[`, "", "id")`.
+Differences:
+    actual        | expected                    
+[1] "echarts.bar" | "echarts.bar"            [1]
+                  - "experience.ranking"     [2]
+                  - "experience.measurement" [3]
+                  - "experience.structural"  [4]
+                  - "experience.financial"   [5]
+
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+No one gets it right on their first try
+Error: !any(d$failed > 0) is not TRUE
+Execution halted

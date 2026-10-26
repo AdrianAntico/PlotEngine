@@ -367,7 +367,15 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "role_aliases": {
+              "x": [
+                "XVar"
+              ],
+              "y": [
+                "YVar"
+              ]
+            }
           }
         ],
         "dimensions_geometry": {
@@ -669,7 +677,15 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "role_aliases": {
+              "x": [
+                "XVar"
+              ],
+              "y": [
+                "YVar"
+              ]
+            }
           }
         ],
         "dimensions_geometry": {
@@ -1051,7 +1067,15 @@
                 "kind": "table",
                 "structure": "supplied table"
               }
-            ]
+            ],
+            "role_aliases": {
+              "x": [
+                "XVar"
+              ],
+              "y": [
+                "YVar"
+              ]
+            }
           }
         ],
         "dimensions_geometry": {
@@ -32969,7 +32993,7 @@
       ]
     },
     "agent_workflow": {
-      "construction": "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names.",
+      "construction": "Use minimal_spec with vi_spec_render(spec,data=external_tables,designs=registry). Bind column roles in mapping; ordinary named settings in args; layers/native/interactions are top-level, not args. Constructor signatures differ; use argument_names. Templates contain example column names. Discovery role_aliases apply only to filtering: use the returned minimal_spec mapping names when constructing.",
       "modification": "vi_spec_patch merges mapping/args/style/interactions; vi_spec_modify replaces layers/children/frames. Keep external data unchanged.",
       "composition": "vi_spec(\"board\", children=list(spec1,spec2), args=list(columns=2,link=\"shared\",link_mode=\"selection\")); reorder children explicitly.",
       "selection": "interactions=list(selection=list(keys=\"id\",scope=\"entity\")); only use routes advertising identity_selection.",
@@ -32986,7 +33010,7 @@
         }
       },
       "frame_selection": "For an explicit initial state, prepare=vi_prepare_frames(existing_states,frame=\"time\",keys=\"id\",scenario=\"scenario\"); index=vi_frame_index(prepare,data.table::data.table(time=2,scenario=\"alternative\")); set frames$index=index. Missing tuples refuse; no nearest state.",
-      "frame_limits": "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only.",
+      "frame_limits": "Frames metadata must describe supplied meaning. Omit scenario when absent; do not invent observed/simulated status. Existing player controls navigate supplied keys only. In vi_prepare_frames, state_kind names an existing column; a supplied constant meaning belongs in metadata=list(state_kind=\"simulated\"), not state_kind=\"simulated\".",
       "portable": "vi_export(chart, existing_parent/new_directory); save specs with vi_spec_export where available, or JSON without embedding tables."
     }
   }

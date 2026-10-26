@@ -1,0 +1,28 @@
+{
+  "source": "10b762b6fd49fd21b33473746c7f237ba3e15687",
+  "checks": {
+    "all_seven_exports_paint": true,
+    "ordinary_initial_supplied_values": true,
+    "ordinary_modified_mapping_and_reorder": true,
+    "planned_layer_added_then_removed": true,
+    "ordinary_physical_identity_link": true,
+    "scientific_exact_alternative2": true,
+    "scientific_supplied_positions": true,
+    "scientific_supplied_vectors": true,
+    "scientific_coordinated_half": true,
+    "scientific_absent_identity_latent": true,
+    "scientific_same_instances": true,
+    "ecosystem_point_order_values": true,
+    "ecosystem_best_probabilities": true,
+    "ecosystem_expected_ranks": true,
+    "ecosystem_copula_intervals": true,
+    "scientific_requested_scatter_color": false,
+    "scientific_requested_vector_color": false
+  },
+  "pass": 15,
+  "fail": 2,
+  "diagnostics": [
+    "Initial parent browser click was above the bar; corrected to inside bar. Original timeout preserved and not attributed to product.",
+    "Two requested scientific color changes remain failed despite successful R construction; owner correction requested."
+  ]
+}

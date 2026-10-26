@@ -1,0 +1,79 @@
+{
+  "ordinary": {
+    "r_executions": 10,
+    "public_calls": {
+      "vi_discover": 12,
+      "vi_design_register": 3,
+      "vi_design_registry": 3,
+      "vi_design": 13,
+      "vi_spec_modify": 6,
+      "vi_spec_validate": 53,
+      "vi_spec": 6,
+      "vi_spec_render": 3,
+      "vi_design_apply": 5,
+      "vi_customize": 5,
+      "vi_board": 2,
+      "vi_export": 3,
+      "vi_spec_patch": 2,
+      "vi_selection": 2,
+      "vi_spec_inspect": 7
+    },
+    "captured_stdout_bytes": 105389,
+    "tokens": "not measured",
+    "first_construction_success": false,
+    "first_modification_success": false,
+    "initial_discovery_success": false,
+    "trace_count_scope": "Includes internal public-function recursion; not an agent tool-call count."
+  },
+  "scientific": {
+    "r_executions": 8,
+    "public_calls": {
+      "vi_discover": 7,
+      "vi_design_register": 1,
+      "vi_design_registry": 1,
+      "vi_design": 34,
+      "vi_spec": 3,
+      "vi_spec_validate": 24,
+      "vi_spec_render": 2,
+      "vi_design_apply": 14,
+      "vi_evolution": 4,
+      "vi_selection": 2,
+      "vi_customize": 2,
+      "vi_board": 2,
+      "vi_export": 2,
+      "vi_spec_patch": 2,
+      "vi_spec_modify": 3
+    },
+    "captured_stdout_bytes": 120883,
+    "tokens": "not measured",
+    "first_construction_success": true,
+    "first_modification_success": true,
+    "initial_discovery_success": false,
+    "requested_color_render_success": false,
+    "trace_count_scope": "Includes internal public-function recursion; not an agent tool-call count."
+  },
+  "ecosystem": {
+    "r_executions": 5,
+    "public_calls": {
+      "vi_discover": 5,
+      "vi_experience_tables": 2,
+      "vi_design_register": 1,
+      "vi_design_registry": 1,
+      "vi_design": 21,
+      "vi_spec_modify": 3,
+      "vi_spec_validate": 43,
+      "vi_spec_render": 2,
+      "vi_design_apply": 10,
+      "vi_customize": 8,
+      "vi_board": 2,
+      "vi_export": 2,
+      "vi_spec_inspect": 1
+    },
+    "captured_stdout_bytes": 60084,
+    "tokens": "not measured",
+    "first_construction_success": true,
+    "first_modification_success": true,
+    "initial_discovery_success": false,
+    "trace_count_scope": "Includes internal public-function recursion; not an agent tool-call count."
+  }
+}

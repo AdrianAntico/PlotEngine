@@ -1,0 +1,29 @@
+Tracing function "vi_discover" in package "VisualizationIntelligence"
+Tracing function "vi_spec" in package "VisualizationIntelligence"
+Tracing function "vi_spec_validate" in package
+"VisualizationIntelligence"
+Tracing function "vi_spec_render" in package
+"VisualizationIntelligence"
+Tracing function "vi_spec_modify" in package
+"VisualizationIntelligence"
+Tracing function "vi_spec_patch" in package
+"VisualizationIntelligence"
+Tracing function "vi_spec_inspect" in package
+"VisualizationIntelligence"
+Tracing function "vi_export" in package "VisualizationIntelligence"
+Tracing function "vi_design_register" in package
+"VisualizationIntelligence"
+Tracing function "vi_design_registry" in package
+"VisualizationIntelligence"
+Tracing function "vi_design" in package "VisualizationIntelligence"
+Tracing function "vi_design_apply" in package
+"VisualizationIntelligence"
+Tracing function "vi_experience_tables" in package
+"VisualizationIntelligence"
+Tracing function "vi_customize" in package
+"VisualizationIntelligence"
+Tracing function "vi_evolution" in package
+"VisualizationIntelligence"
+Tracing function "vi_board" in package "VisualizationIntelligence"
+Tracing function "vi_selection" in package
+"VisualizationIntelligence"

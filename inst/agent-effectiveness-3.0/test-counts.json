@@ -1,0 +1,17 @@
+{
+  "test-agent-effectiveness.R": {
+    "passed": 83,
+    "failed": 0,
+    "errors": 0
+  },
+  "test-agent-discovery.R": {
+    "passed": 35,
+    "failed": 0,
+    "errors": 0
+  },
+  "test-intent-discovery.R": {
+    "passed": 311,
+    "failed": 0,
+    "errors": 0
+  }
+}

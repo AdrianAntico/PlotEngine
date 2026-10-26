@@ -1,0 +1,30 @@
+{
+  "source": "dab3e220b05548fc9047ea38b680a366ed60ea43",
+  "checks": {
+    "all_seven_exports_paint": true,
+    "ordinary_initial_supplied_values": true,
+    "ordinary_modified_mapping_and_reorder": true,
+    "planned_layer_added_then_removed": true,
+    "ordinary_physical_identity_link": true,
+    "scientific_exact_alternative2": true,
+    "scientific_supplied_positions": true,
+    "scientific_supplied_vectors": true,
+    "scientific_coordinated_half": true,
+    "scientific_absent_identity_latent": true,
+    "scientific_same_instances": true,
+    "ecosystem_point_order_values": true,
+    "ecosystem_best_probabilities": true,
+    "ecosystem_expected_ranks": true,
+    "ecosystem_copula_intervals": true,
+    "scientific_requested_scatter_color": true,
+    "scientific_requested_vector_color": true
+  },
+  "pass": 17,
+  "fail": 0,
+  "limits": [
+    "Seven renders are grouped in one paint check, not seven independent capabilities.",
+    "Physical identity selection is claimed for scatter/bar/line only, not vector glyphs.",
+    "Ranking explanatory subtitle wraps into plot top; typography/layout not fully qualified.",
+    "Harness quoting/syntax errors preserved separately; not product failures."
+  ]
+}

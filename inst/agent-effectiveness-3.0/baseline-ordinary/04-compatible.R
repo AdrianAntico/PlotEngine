@@ -1,0 +1,5 @@
+source('bootstrap.R')
+print(vi_discover('bar compare categories',roles=c('XVar','YVar'),executable=TRUE,input_kind='table'))
+print(vi_discover('automatic fitted forecast estimation',include_unavailable=TRUE))
+print(args(Bars));print(args(Lines))
+cat(readLines(system.file('HUMAN_EXPERIENCE_2.md',package='VisualizationIntelligence')),sep='\n')

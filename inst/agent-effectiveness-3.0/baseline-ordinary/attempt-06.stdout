@@ -1,0 +1,110 @@
+$id
+[1] "echarts.bar"
+
+$label
+[1] "Bar"
+
+$status
+[1] "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+
+$construction_status
+[1] "SHARED_SPEC"
+
+$constructors
+$constructors[[1]]
+$constructors[[1]]$name
+[1] "vi_bar"
+
+$constructors[[1]]$input_kind
+[1] "table"
+
+$constructors[[1]]$required_roles
+$constructors[[1]]$required_roles[[1]]
+[1] "x"
+
+$constructors[[1]]$required_roles[[2]]
+[1] "y"
+
+
+$constructors[[1]]$required_args
+list()
+
+$constructors[[1]]$inputs
+$constructors[[1]]$inputs[[1]]
+$constructors[[1]]$inputs[[1]]$reference
+[1] "supplied"
+
+$constructors[[1]]$inputs[[1]]$kind
+[1] "table"
+
+$constructors[[1]]$inputs[[1]]$structure
+[1] "supplied table"
+
+
+
+$constructors[[1]]$interactions
+$constructors[[1]]$interactions[[1]]
+[1] "tooltip"
+
+$constructors[[1]]$interactions[[2]]
+[1] "multi_view"
+
+$constructors[[1]]$interactions[[3]]
+[1] "supplied_frames"
+
+$constructors[[1]]$interactions[[4]]
+[1] "identity_selection"
+
+
+$constructors[[1]]$interaction_requirements
+$constructors[[1]]$interaction_requirements$supplied_frames
+[1] "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
+
+$constructors[[1]]$interaction_requirements$identity_selection
+[1] "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+
+
+$constructors[[1]]$minimal_spec
+$constructors[[1]]$minimal_spec$contract
+[1] "visualizationintelligence.spec"
+
+$constructors[[1]]$minimal_spec$version
+[1] "1.0"
+
+$constructors[[1]]$minimal_spec$family
+[1] "vi_bar"
+
+$constructors[[1]]$minimal_spec$data
+[1] "supplied"
+
+$constructors[[1]]$minimal_spec$mapping
+$constructors[[1]]$minimal_spec$mapping$x
+[1] "category"
+
+$constructors[[1]]$minimal_spec$mapping$y
+[1] "value"
+
+
+$constructors[[1]]$minimal_spec$args
+named list()
+
+
+
+
+$related
+list()
+
+$example
+NULL
+
+$limits
+$limits[[1]]
+[1] "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qualify all values, scientific claims or extreme-axis arithmetic."
+
+$limits[[2]]
+[1] "Independent final frozen-source review/affected challenges and canonical release gate admission."
+
+$limits[[3]]
+[1] "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+
+

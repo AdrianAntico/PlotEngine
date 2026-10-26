@@ -1,0 +1,640 @@
+List of 4
+ $ :List of 16
+  ..$ id                 : chr "experience.ranking"
+  ..$ label              : chr "Ranking uncertainty and stability"
+  ..$ family             : chr "ecosystem"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "ecosystem_experience"
+  ..$ matched_phrases    :List of 4
+  .. ..$ : chr "ranking uncertainty changes the preferred alternative"
+  .. ..$ : chr "probabilistic ranking stability"
+  .. ..$ : chr "experience.ranking"
+  .. ..$ : chr "Ranking uncertainty and stability"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "results"
+  .. .. ..$ structure         : chr "named list of package returns and supplied tables"
+  .. .. ..$ roles             :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. ..$ supplied_semantics: chr "Pass the list to vi_experience_tables. Pass that function's tables to vi_spec_render. Column names in the speci"| __truncated__
+  ..$ constructors       :List of 4
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_board"
+  .. .. ..$ mapping_roles           :List of 8
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "value"
+  .. .. .. ..$ : chr "group"
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "coordinated ranking board"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 8
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "value"
+  .. .. .. ..$ : chr "group"
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 4
+  .. .. .. ..$ :List of 3
+  .. .. .. ..$ :List of 3
+  .. .. .. ..$ :List of 3
+  .. .. .. ..$ :List of 3
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "board"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. ..$ children:List of 5
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ mapping_roles           :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "point and P(best)"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. ..$ args    :List of 7
+  .. .. .. ..$ native  :List of 1
+  .. .. .. ..$ data    : chr "comparison"
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_heatmap"
+  .. .. ..$ mapping_roles           :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "value"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "pairwise probabilities"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "value"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_heatmap"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. ..$ args    :List of 3
+  .. .. .. ..$ data    : chr "pairs"
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_forest"
+  .. .. ..$ mapping_roles           :List of 4
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "returned copula interval"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 4
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_forest"
+  .. .. .. ..$ mapping :List of 4
+  .. .. .. ..$ args    :List of 3
+  .. .. .. ..$ data    : chr "interval"
+  ..$ construction_status: chr "COMPOSED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 4
+  .. .. ..$ : chr "comparison"
+  .. .. ..$ : chr "pairs"
+  .. .. ..$ : chr "settings"
+  .. .. ..$ : chr "interval"
+  .. ..$ option_paths:List of 2
+  .. .. ..$ : chr "dataset"
+  .. .. ..$ : chr "series"
+  ..$ workflows          :List of 2
+  .. ..$ :List of 2
+  .. .. ..$ id   : chr "ranking-stability"
+  .. .. ..$ entry: chr "examples/ranking-stability.R"
+  .. ..$ :List of 2
+  .. .. ..$ id   : chr "ecosystem-agent"
+  .. .. ..$ entry: chr "examples/ecosystem-agent.R"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "The first constructor is a board of existing public constructors. Further constructors are single charts from the same tables."
+  .. ..$ limits: chr "The experience id is ambiguous on purpose. Render the returned specification. A board is not one native series."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "Workflow examples own the players. A discovered board is one supplied state."
+  .. ..$ limits: chr "No interpolated analytical state is created between returned frames."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "vi_spec_modify on the returned specification, then vi_spec_render with the same tables."
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 1
+  .. .. .. ..$ : chr "existing vi_theme and vi_design values"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "legend"
+  .. .. ..$ configuration:List of 5
+  .. .. .. ..$ : chr "title"
+  .. .. .. ..$ : chr "axis labels"
+  .. .. .. ..$ : chr "legend"
+  .. .. .. ..$ : chr "palette"
+  .. .. .. ..$ : chr "y limits"
+  ..$ ecosystem          :List of 1
+  .. ..$ :List of 8
+  .. .. ..$ package    : chr "RankingIntelligence"
+  .. .. ..$ source_sha : chr "unverified-install"
+  .. .. ..$ entry_point: chr "rk_rank; rk_p_best; rk_expected_rank; rk_p_gt; rk_p_best_gaussian_copula"
+  .. .. ..$ output_path: chr "order and scores; probabilities; expected_rank; matrix; copula probabilities and interval q025/q975"
+  .. .. ..$ field_map  :List of 7
+  .. .. .. ..$ item         : chr "returned id"
+  .. .. .. ..$ point        : chr "point$scores"
+  .. .. .. ..$ p_best       : chr "best$probabilities"
+  .. .. .. ..$ expected_rank: chr "expected$expected_rank"
+  .. .. .. ..$ probability  : chr "pairs$matrix or copula$probabilities"
+  .. .. .. ..$ lower        : chr "copula$interval$q025"
+  .. .. .. ..$ upper        : chr "copula$interval$q975"
+  .. .. ..$ status     : chr "INSTALLED_RUNTIME_OBSERVED"
+  .. .. ..$ limits     : chr "Heterogeneous returns are optional as results$hetero_point and results$hetero_best. Installed version observed "| __truncated__
+  .. .. ..$ owner_rule : chr "VI copies returned fields. RankingIntelligence retains the calculation and its scientific meaning."
+  ..$ limits             :List of 3
+  .. ..$ : chr "No interval is drawn for the independence probabilities."
+  .. ..$ : chr "A ranking is not a decision authorization."
+  .. ..$ : chr "The Gaussian correlation is the caller's input to the copula call."
+ $ :List of 16
+  ..$ id                 : chr "analytical.effect_intervals"
+  ..$ label              : chr "Supplied categorical effect intervals"
+  ..$ family             : chr "custom"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "probability_uncertainty"
+  ..$ matched_phrases    :List of 2
+  .. ..$ : chr "categorical uncertainty"
+  .. ..$ : chr "uncertainty"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. ..$ supplied_semantics: chr "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_forest"
+  .. .. ..$ mapping_roles           :List of 4
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_forest"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 4
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 4
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Supplied categorical labels, estimates and lower/upper endpoint columns with optional declared reference."
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "series.type=custom"
+  ..$ workflows          :List of 2
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "supplied-forest"
+  .. .. ..$ entry  : chr "examples/supplied-forest.R"
+  .. .. ..$ app    : chr "examples/supplied-forest-app.R"
+  .. .. ..$ receipt: chr "examples/supplied-forest/browser-results.json"
+  .. .. ..$ renders:List of 2
+  .. .. .. ..$ : chr "examples/supplied-forest/alternative.png"
+  .. .. .. ..$ : chr "examples/supplied-forest/identity-tooltip.png"
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "hierarchy-intervals"
+  .. .. ..$ entry  : chr "examples/hierarchy-intervals.R"
+  .. .. ..$ app    : chr "examples/hierarchy-intervals-app.R"
+  .. .. ..$ receipt: chr "examples/hierarchy-intervals/browser-results.json"
+  .. .. ..$ renders:List of 1
+  .. .. .. ..$ : chr "examples/hierarchy-intervals/alternative.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 1
+  .. .. .. ..$ : chr "Existing native/VI presentation settings"
+  .. .. ..$ interactions :List of 1
+  .. .. .. ..$ : chr "Existing scenario/time/selection controls only where explicitly evidenced"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "series.type=custom"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 1
+  .. ..$ : chr "Missing endpoint pairs draw no glyph; one-sided and unbounded intervals unsupported."
+ $ :List of 16
+  ..$ id                 : chr "compose.interval_band"
+  ..$ label              : chr "Supplied uncertainty band"
+  ..$ family             : chr "line"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "probability_uncertainty"
+  ..$ matched_phrases    :List of 3
+  .. ..$ : chr "forecast uncertainty"
+  .. ..$ : chr "uncertainty fan"
+  .. ..$ : chr "Supplied uncertainty band"
+  ..$ required_inputs    :List of 1
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "table plus supplied uncertainty references"
+  .. .. ..$ roles             :List of 2
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. ..$ supplied_semantics: chr "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+  ..$ constructors       :List of 1
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_interval_fan"
+  .. .. ..$ mapping_roles           :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           :List of 2
+  .. .. .. ..$ : chr "intervals"
+  .. .. .. ..$ : chr "metadata"
+  .. .. ..$ input_structure         : chr "table plus supplied uncertainty references"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_interval_fan"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. ..$ args    :List of 2
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Explicit estimates/endpoints/kind/level, supplied event-time values, or rectangle endpoints. No confidence/prob"| __truncated__
+  .. ..$ option_paths:List of 1
+  .. .. ..$ : chr "stack/custom series"
+  ..$ workflows          :List of 1
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "uncertainty-fan"
+  .. .. ..$ entry  : chr "examples/uncertainty-fan.R"
+  .. .. ..$ app    : chr "examples/uncertainty-fan-app.R"
+  .. .. ..$ receipt: chr "examples/uncertainty-fan/browser-results.json"
+  .. .. ..$ renders:List of 3
+  .. .. .. ..$ : chr "examples/uncertainty-fan/baseline.png"
+  .. .. .. ..$ : chr "examples/uncertainty-fan/intervention.png"
+  .. .. .. ..$ : chr "examples/uncertainty-fan/tooltip.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 2
+  .. .. .. ..$ : chr "vi_theme report/midnight/paper/presentation; reusable palette/font/background/axis/legend/tooltip/label settings"
+  .. .. .. ..$ : chr "vi_style retained reapplication; native family options through series_options"
+  .. .. ..$ interactions :List of 2
+  .. .. .. ..$ : chr "legend/tooltip where meaningful"
+  .. .. .. ..$ : chr "explicit native component references"
+  .. .. ..$ configuration:List of 1
+  .. .. .. ..$ : chr "stack/custom series"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 2
+  .. ..$ : chr "Forest: missing pair draws no glyph; one-sided/unbounded endpoints unsupported."
+  .. ..$ : chr "Rectangles only; arbitrary contour rings, holes and probability integration are not claimed."
+ $ :List of 16
+  ..$ id                 : chr "analytical.joint_geometry"
+  ..$ label              : chr "Supplied joint uncertainty geometry"
+  ..$ family             : chr "line"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ groups             :List of 1
+  .. ..$ : chr "probability_uncertainty"
+  ..$ matched_phrases    :List of 2
+  .. ..$ : chr "supplied uncertainty regions"
+  .. ..$ : chr "Supplied joint uncertainty geometry"
+  ..$ required_inputs    :List of 2
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. ..$ supplied_semantics: chr "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+  .. ..$ :List of 4
+  .. .. ..$ name              : chr "supplied"
+  .. .. ..$ structure         : chr "supplied table"
+  .. .. ..$ roles             :List of 5
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. .. ..$ :List of 4
+  .. .. ..$ supplied_semantics: chr "Assume supplied analytical values are prepared and valid. Preserve mapping, numbers and caller ownership."
+  ..$ constructors       :List of 2
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_contour_geometry"
+  .. .. ..$ mapping_roles           :List of 4
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "path"
+  .. .. .. ..$ : chr "level"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_contour_geometry"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 4
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 4
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "path"
+  .. .. .. ..$ : chr "level"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  .. ..$ :List of 10
+  .. .. ..$ name                    : chr "vi_rectangle_regions"
+  .. .. ..$ mapping_roles           :List of 5
+  .. .. .. ..$ : chr "x_lower"
+  .. .. .. ..$ : chr "x_upper"
+  .. .. .. ..$ : chr "y_lower"
+  .. .. .. ..$ : chr "y_upper"
+  .. .. .. ..$ : chr "region"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ input_structure         : chr "supplied table"
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_rectangle_regions"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 5
+  .. .. .. ..$ args    : Named list()
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 5
+  .. .. .. ..$ : chr "x_lower"
+  .. .. .. ..$ : chr "x_upper"
+  .. .. .. ..$ : chr "y_lower"
+  .. .. .. ..$ : chr "y_upper"
+  .. .. .. ..$ : chr "region"
+  .. .. ..$ supported_interactions  :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ external_inputs         :List of 1
+  .. .. .. ..$ :List of 3
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ dimensions_geometry:List of 2
+  .. ..$ roles       :List of 1
+  .. .. ..$ : chr "Supplied contour paths/levels/kind, original point draws, supplied marginal ordinates or explicit rectangle endpoints."
+  .. ..$ option_paths:List of 3
+  .. .. ..$ : chr "series.type=line"
+  .. .. ..$ : chr "series.type=scatter"
+  .. .. ..$ : chr "series.markArea"
+  ..$ workflows          :List of 2
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "joint-posterior"
+  .. .. ..$ entry  : chr "examples/joint-posterior.R"
+  .. .. ..$ app    : chr "examples/joint-posterior-app.R"
+  .. .. ..$ receipt: chr "examples/joint-posterior/browser-results.json"
+  .. .. ..$ renders:List of 1
+  .. .. .. ..$ : chr "examples/joint-posterior/alternative.png"
+  .. ..$ :List of 5
+  .. .. ..$ id     : chr "rectangle-regions"
+  .. .. ..$ entry  : chr "examples/rectangle-regions.R"
+  .. .. ..$ app    : chr "examples/rectangle-regions-app.R"
+  .. .. ..$ receipt: chr "examples/rectangle-regions/browser-results.json"
+  .. .. ..$ renders:List of 2
+  .. .. .. ..$ : chr "examples/rectangle-regions/reference.png"
+  .. .. .. ..$ : chr "examples/rectangle-regions/shifted.png"
+  ..$ composition        :List of 2
+  .. ..$ route : chr "existing board/tabs/sections and shared spec children"
+  .. ..$ limits: chr "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+  ..$ time_scenario      :List of 2
+  .. ..$ route : chr "shared spec frames delegates existing vi_evolution"
+  .. ..$ limits: chr "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+  ..$ customization      :List of 2
+  .. ..$ route    : chr "shared spec style/native; constructor args"
+  .. ..$ supported:List of 3
+  .. .. ..$ themes       :List of 1
+  .. .. .. ..$ : chr "Existing native/VI presentation settings"
+  .. .. ..$ interactions :List of 1
+  .. .. .. ..$ : chr "Existing scenario/time/selection controls only where explicitly evidenced"
+  .. .. ..$ configuration:List of 3
+  .. .. .. ..$ : chr "series.type=line"
+  .. .. .. ..$ : chr "series.type=scatter"
+  .. .. .. ..$ : chr "series.markArea"
+  ..$ ecosystem          : list()
+  ..$ limits             :List of 1
+  .. ..$ : chr "No arbitrary filled rings, holes, coverage validation, probability integration or marginal/contour estimation."
+ - attr(*, "class")= chr [1:2] "vi_discovery" "list"
+ - attr(*, "catalog_version")= chr "0.3.0"
+ - attr(*, "discovery_version")= chr "1.0.0"
+ - attr(*, "intent")= chr "ranking uncertainty stability"
+[Human Experience 2.0](HUMAN_EXPERIENCE_2.md) extends these interfaces with direct families, consistent native customization, profile modification and one-call evolution.
+
+# Human and agent experience 1.0
+
+`Bars(dt, XVar, YVar)`, `Lines()`, `Areas()` and `Points()` are one-call retained charts that display automatically. They expose familiar column mappings and named axes, limits, labels, legends, colors, tooltips, padding, typography and mixed `layers`. `Forest()`, `Ternary()` and `Surface3D()` share the exact scientific owner's parameters. Existing `vi_*` APIs are retained.
+
+```r
+Bars(quarters, XVar="quarter", YVar=c("actual","planned"), title="Actual and planned")
+Bars(quarters,"quarter","actual",
+     layers=list(vi_layer("rate",type="line",axis="right")),secondary_label="Conversion")
+```
+
+Use ordinary `vi_layer`, `vi_facet`, `vi_evolution`, `vi_board`, `vi_tabs` and `vi_sections`. There is no second composition grammar or separate renderer. Retained charts remain usable by `vi_customize`, `vi_selection`, `vi_update` and portable export. Printing supplies the widget automatically; explicit widget construction is unnecessary.
+
+## Semantic design and portable registration
+
+```r
+look <- vi_design(mode="dark",colors="#38bdf8",harmony="analogous",style="presentation")
+chart <- vi_design_apply(Bars(quarters,"quarter","actual"),look)
+r <- vi_design_register(vi_design_registry(),"team",settings=list(mode="dark",font_size=16))
+chart <- vi_design_apply(chart,"team",r)
+copy <- vi_design_import(vi_design_export(r))
+```
+
+Settings include preferred, monochromatic, analogous, complementary and contrasting palettes, flat/gradient color, minimal/professional/presentation/scientific styles, typography, contrast, spacing, label density and interaction preference. They are presentation choices, not a claim of audited accessibility. Native scientific colors and glyph-specific styles can intentionally override global palettes. Role patches reuse the owner resolver; they do not rewrite scientific geometry. `vi` and `vi-dark` remain the base registered renderer themes. Theme-kind entries use existing `registerTheme`; style/preset/project/user entries reuse identical semantic settings. Registry values are explicitly passed and returned: no hidden mutable session registry. Duplicate registration refuses unless replace=TRUE. Versioned JSON export is deterministic and refuses existing files. Import never evaluates R code.
+
+Retained-chart explicit configuration/native options win semantic defaults; the final `native=` argument wins both. Applying a design to an already materialized native chart is an explicit presentation operation. Build evolution after applying the design so every registered frame uses it. Applying to an already-bound onRender/player widget refuses rather than quietly styling only its first frame. Ordinary boards/tabs/sections can be styled recursively through the same public operation.
+
+## Dataset-external specifications
+
+```r
+s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
+             args=list(title="Actual"),style=list(mode="dark"))
+vi_spec_render(s,data=list(quarters=quarters))
+```
+
+Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+
+`children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
+
+Explicit singleton `{javascript: "function(p){...}"}` nodes in native/interaction fields become htmlwidgets JS callbacks. This is executable JavaScript supplied by the caller, just like the native R interface; do not render untrusted callback specifications. There is no R expression evaluator. Future Python/Polars consumers can use the same JSON representation; no Python implementation is included.
+
+`vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `interactions=list(selection=list(keys="id",scope="entity"))` uses the same supplied-identity selection lifecycle. Event records accept explicit JavaScript nodes through existing vi_controls. Semantic style updates preserve the chart initialization controls; explicitly changing initialization-only native themes still requires a remount.
+
+`vi_spec_update(proxy,spec,data)` delegates to the supported `vi_update` acknowledgement lifecycle. Displays use existing `vi_update_many`; a spec does not create a new application state manager.
+
+## Installed runnable demonstrations
+
+Run `Rscript <installed examples/human-agent-experience.R> <new-output-directory>` to export ten real pages: bars, lines, mixed dual axes, light/dark semantic choices, registered theme, scientific forest/ternary, supplied-frame playback, native JavaScript, compiled agent chart and tabbed agent workspace. The script returns its chart list when sourced without arguments. Export includes registry/spec/readback artifacts and local assets.
+
+## Usability scope and limitations
+
+Maintained AutoPlots benchmark is `R/PlotFunctions_NEW.R` plus maintained helpers; legacy PlotFunctions.R is excluded. Its Bar/Line common workflow is one call, often with aggregation policy and many dotted native parameters. VI now matches one-call construction with direct prepared tables, automatic printing, autocomplete on named common settings and same-object layers/native updates. No blanket user-study or cross-package visual-superiority score is claimed. Existing scientific owner structural/transport restrictions remain. Full chart keyboard/contrast qualification, broad production concurrency and sustained browser/GPU memory qualification remain open under VI-UPDATE-1.0.
+
+## Analytical intent discovery
+
+[Capability Intelligence](CAPABILITY_INTELLIGENCE.md) documents Dots' declared-intent discovery against the same authoritative catalog. `vi_discover("compare supplied effect intervals")` returns required roles, executable shared-spec templates and actual workflows; it does not infer scientific meaning from columns. There are executable templates and curated intent families, including supplied scientific structures and all 16 scientific sprint workflows. Eleven ecosystem experiences are `COMPOSED_SPEC` boards over copied Intelligence returns. [Installed intent demonstration](examples/intent-discovery.R), [upstream output demonstration](examples/ecosystem-discovery.R), and [ecosystem agent demonstration](examples/ecosystem-agent.R) compile through this same specification API. Historical owner source identities and browser receipts remain distinct from later integration sources.
+
+EXAMPLES
+# Run against the installed package. Optional argument: NEW output root.
+library(VisualizationIntelligence)
+quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),actual=c(42,53,48,68),planned=c(45,50,55,65),rate=c(.12,.17,.15,.23))
+bars<-Bars(quarters,"quarter",c("actual","planned"),title="Actual and planned",y_label="Orders",legend="bottom",padding=48)
+lines<-Lines(quarters,"quarter",c("actual","planned"),title="Quarterly trend",smooth=FALSE)
+mixed<-Bars(quarters,"quarter","actual",layers=list(vi_layer("rate",type="line",axis="right",color="#c43b52")),secondary_label="Conversion",title="Orders and conversion")
+light<-vi_design_apply(bars,vi_design(colors="#2563eb",harmony="analogous",style="minimal"))
+dark<-vi_design_apply(lines,vi_design(mode="dark",colors="#38bdf8",harmony="complementary",fill="gradient",style="presentation"))
+registry<-vi_design_registry()
+registry<-vi_design_register(registry,"research",settings=list(mode="light",style="scientific",colors=c("#185c74","#d88030"),font_family="Georgia"),kind="project")
+registry<-vi_design_register(registry,"plum",kind="theme",native=list(backgroundColor="#1c1428",color=c("#d8a5ff","#ffcc80"),textStyle=list(color="#f7edff")),settings=list(mode="dark"))
+registered<-vi_design_apply(bars,"plum",registry)
+effects<-data.table::data.table(term=c("Exposure A","Exposure B","Exposure C"),effect=c(.8,1.3,1.7),lower=c(.6,1.1,1.2),upper=c(1,1.6,2.1))
+forest<-Forest(effects,label="term",estimate="effect",lower="lower",upper="upper",reference=1,title="Supplied effects and intervals")
+parts<-data.table::data.table(a=c(.2,.4,.1),b=c(.3,.2,.6),c=c(.5,.4,.3))
+ternary<-Ternary(parts,"a","b","c",title="Supplied compositions")
+frames<-data.table::data.table(time=rep(c(0,2,9),each=4),id=rep(1:4,3),quarter=rep(quarters$quarter,3),actual=c(quarters$actual,quarters$actual+5,quarters$actual+10),planned=rep(quarters$planned,3))
+player<-vi_evolution(Bars(frames[time==0],"quarter",c("actual","planned"),title="Supplied evolution"),frames,time="time",keys="id",interval=400,loop=TRUE)
+agent<-vi_spec("Bars","quarters",mapping=list(XVar="quarter",YVar=c("actual","planned")),args=list(title="Compiled from a portable specification"),style=list(mode="dark",colors="#38bdf8",harmony="analogous"))
+compiled<-vi_spec_render(agent,list(quarters=quarters),render=FALSE)
+workspace<-vi_spec("tabs",children=list(agent,vi_spec("vi_forest","effects",mapping=list(label="term",estimate="effect",lower="lower",upper="upper"))),args=list(titles=c("Performance","Scientific results")),design="research")
+coordinated<-vi_spec_render(workspace,list(quarters=quarters,effects=effects),designs=registry)
+native<-vi_spec("native",interactions=list(on=list(list(event="click",handler=list(javascript="function(p){window.viSpecClicked=p.value;}")))),native=list(title=list(text="Native options and JavaScript"),xAxis=list(type="category",data=quarters$quarter),yAxis=list(type="value"),series=list(list(type="bar",data=quarters$actual)),tooltip=list(trigger="item",formatter=list(javascript="function(p){return 'Supplied: '+p.value;}"))))
+examples<-list(bars=bars,lines=lines,mixed=mixed,semantic=vi_board(list(light,dark),columns=2),registered=registered,scientific=vi_board(list(forest,ternary),columns=2),evolution=player,native=vi_spec_render(native),agent=compiled,workspace=coordinated)
+args<-commandArgs(trailingOnly=TRUE)
+if(length(args)) {
+ root<-args[[1]];if(dir.exists(root))stop("Choose a new output directory")
+ dir.create(root,recursive=TRUE)
+ for(n in names(examples))vi_export(examples[[n]],file.path(root,n),title=paste("VI",n))
+ writeLines(vi_design_export(registry),file.path(root,"designs.json"))
+ writeLines(jsonlite::toJSON(agent,auto_unbox=TRUE,null="null",digits=17,pretty=TRUE),file.path(root,"agent.json"))
+ saveRDS(list(spec=agent,registry=registry,quarters=quarters),file.path(root,"readback.rds"))
+}
+invisible(examples)
+
+ vi_spec 
+function (family, data = NULL, mapping = list(), args = list(), 
+    layers = list(), style = list(), native = list(), children = list(), 
+    interactions = list(), frames = NULL, design = NULL) 
+NULL
+
+ vi_spec_modify 
+function (spec, ...) 
+NULL
+
+ vi_spec_inspect 
+function (spec) 
+NULL
+
+ vi_design 
+function (mode = c("light", "dark"), colors = NULL, harmony = c("preferred", 
+    "monochromatic", "analogous", "complementary", "contrasting"), 
+    fill = c("flat", "gradient"), style = c("professional", "minimal", 
+        "presentation", "scientific"), font_family = NULL, font_size = NULL, 
+    contrast = c("standard", "high"), spacing = c("normal", "compact", 
+        "roomy"), labels = c("auto", "none", "all"), interaction = c("interactive", 
+        "quiet"), native = list()) 
+NULL
+
+ vi_design_registry 
+function () 
+NULL
+
+ vi_design_register 
+function (registry, name, settings = list(), native = list(), 
+    kind = c("preset", "theme", "style", "project", "user"), 
+    version = "1.0", replace = FALSE) 
+NULL
+
+ vi_spec_render 
+function (spec, data = list(), designs = NULL, render = TRUE) 
+NULL

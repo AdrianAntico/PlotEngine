@@ -1,0 +1,270 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "item",
+        "y": [
+          "point",
+          "p_best"
+        ]
+      },
+      "args": {
+        "y_axis": [
+          0,
+          1
+        ],
+        "secondary_label": "P(best)",
+        "title": "Returned point and P(best). Expected rank stays in the table.",
+        "x_label": "Item",
+        "y_label": "Point",
+        "legend": "bottom",
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "comparison"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "item",
+        "y": "expected_rank"
+      },
+      "args": {
+        "title": "Returned expected rank",
+        "x_label": "Item",
+        "y_label": "Expected rank",
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "comparison"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_heatmap",
+      "mapping": {
+        "x": "other",
+        "y": "item",
+        "value": "probability"
+      },
+      "args": {
+        "labels": false,
+        "title": "Returned P(item > other). Hover reads the returned probability.",
+        "colors": [
+          "#e7eef8",
+          "#1d4e89"
+        ]
+      },
+      "data": "pairs"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "item",
+        "y": "probability",
+        "group": "setting"
+      },
+      "args": {
+        "title": "Independence and the supplied copula",
+        "x_label": "Item",
+        "y_label": "P(best)",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#e07a2f"
+        ],
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "settings"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_forest",
+      "mapping": {
+        "label": "item",
+        "estimate": "probability",
+        "lower": "lower",
+        "upper": "upper"
+      },
+      "args": {
+        "kind": "returned copula interval",
+        "title": "Copula P(best) and the returned interval ends",
+        "x_label": "P(best)"
+      },
+      "data": "interval"
+    }
+  ]
+}
+EXAMPLE
+# Intent, discovery, supplied package returns, a rendered board, then a presentation change.
+# The Intelligence calls live in the package examples. This script does not recompute them.
+library(VisualizationIntelligence)
+library(data.table)
+
+agent_example_env <- function(file) {
+  path <- system.file("examples", file, package = "VisualizationIntelligence")
+  if (!nzchar(path)) stop("Install VisualizationIntelligence before running this example.", call. = FALSE)
+  env <- new.env(parent = globalenv())
+  sys.source(path, env)
+  env
+}
+
+agent_discover <- function(intent, id) {
+  hit <- vi_discover(intent, limit = 8)[[1]]
+  if (!identical(hit$id, id)) stop("Discovery did not lead with ", id, ".", call. = FALSE)
+  hit
+}
+
+ranking_env <- agent_example_env("ranking-stability.R")
+ranking_tables <- vi_experience_tables("experience.ranking", list(
+  point = ranking_env$ranking_point,
+  best = ranking_env$ranking_best,
+  expected = ranking_env$ranking_expected,
+  pairs = ranking_env$ranking_pairs,
+  copula = ranking_env$ranking_copula
+))
+ranking_hit <- agent_discover("ranking uncertainty changes the preferred alternative", "experience.ranking")
+ranking_board <- vi_spec_render(ranking_hit$constructors[[1]]$minimal_spec, ranking_tables, render = FALSE)
+ranking_bar <- ranking_hit$constructors[[2]]$minimal_spec
+ranking_args <- ranking_bar$args
+ranking_args$title <- "Preferred alternative under the returned uncertainty"
+ranking_changed <- vi_spec_modify(ranking_bar, args = ranking_args)
+ranking_chart <- vi_spec_render(ranking_changed, ranking_tables, render = FALSE)
+
+math_env <- agent_example_env("mathematical-structure.R")
+math_tables <- vi_experience_tables("experience.mathematical", list(
+  runs = list(rk4 = math_env$math_rk4, euler = math_env$math_euler),
+  eigen = math_env$math_eigen,
+  sensitivity = math_env$math_sensitivity
+))
+math_hit <- agent_discover("returned mathematical trajectory eigenvalues and step sensitivity", "experience.mathematical")
+math_board <- vi_spec_render(math_hit$constructors[[1]]$minimal_spec, math_tables, render = FALSE)
+
+structural_env <- agent_example_env("structural-decomposition.R")
+structural_tables <- vi_experience_tables("experience.structural", list(
+  fits = list(strong = structural_env$structural_strong, mild = structural_env$structural_mild),
+  refused = structural_env$structural_weak,
+  indicators = structural_env$structural_supplied
+))
+structural_hit <- agent_discover("explain structural decomposition and identification limitations", "experience.structural")
+structural_board <- vi_spec_render(structural_hit$constructors[[1]]$minimal_spec, structural_tables, render = FALSE)
+structural_line <- structural_hit$constructors[[3]]$minimal_spec
+structural_indicators <- vi_spec_render(structural_line, structural_tables, render = FALSE)
+
+survey_env <- agent_example_env("survey-population.R")
+survey_estimates <- c(
+  lapply(names(survey_env$survey_matched), function(name) {
+    list(design = "weights sum to N", method = name, fit = survey_env$survey_matched[[name]])
+  }),
+  lapply(names(survey_env$survey_heavy), function(name) {
+    list(design = "weights above N", method = name, fit = survey_env$survey_heavy[[name]])
+  })
+)
+survey_tables <- vi_experience_tables("experience.survey", list(estimates = survey_estimates))
+survey_hit <- agent_discover("survey estimates under different weighting assumptions", "experience.survey")
+survey_board <- vi_spec_render(survey_hit$constructors[[1]]$minimal_spec, survey_tables, render = FALSE)
+
+forecast_env <- agent_example_env("regime-forecast.R")
+forecast_scenario <- function(name, value) {
+  fit <- forecast_env$forecast_fit[[name]]
+  list(
+    value = value,
+    regime = fit$regime_path,
+    sigma = forecast_env$forecast_garch[[name]]$sigma,
+    transition = if (is.matrix(fit$transition)) fit$transition else NULL
+  )
+}
+forecast_tables <- vi_experience_tables("experience.forecast", list(
+  scenarios = list(
+    separated = forecast_scenario("separated", forecast_env$forecast_separated),
+    quiet = forecast_scenario("quiet", forecast_env$forecast_quiet)
+  )
+))
+forecast_hit <- agent_discover("returned regime path and sigma forecast", "experience.forecast")
+forecast_sigma <- forecast_hit$constructors[[2]]$minimal_spec
+quiet <- forecast_tables$sigma_limits[scenario == "quiet"]
+forecast_sigma_args <- forecast_sigma$args
+forecast_sigma_args$title <- "Quiet returned sigma. The axis pad is visual."
+forecast_sigma_args$y_min <- quiet$ymin
+forecast_sigma_args$y_max <- quiet$ymax
+forecast_sigma_changed <- vi_spec_modify(forecast_sigma, args = forecast_sigma_args)
+forecast_quiet <- forecast_tables
+forecast_quiet$sigma <- forecast_tables$sigma[scenario == "quiet"]
+forecast_sigma_chart <- vi_spec_render(forecast_sigma_changed, forecast_quiet, render = FALSE)
+
+agent_experience <- list(
+  ranking_board = ranking_board,
+  ranking_chart = ranking_chart,
+  ranking_tables = ranking_tables,
+  math_board = math_board,
+  structural_board = structural_board,
+  structural_indicators = structural_indicators,
+  survey_board = survey_board,
+  forecast_sigma_chart = forecast_sigma_chart,
+  forecast_tables = forecast_tables
+)
+
+agent_args <- commandArgs(trailingOnly = TRUE)
+if (length(agent_args)) {
+  out <- agent_args[[1]]
+  if (dir.exists(out)) stop("Choose a new output directory.", call. = FALSE)
+  dir.create(out, recursive = TRUE)
+  vi_export(ranking_board, file.path(out, "ranking"))
+  vi_export(ranking_chart, file.path(out, "ranking-retitled"))
+  vi_export(math_board, file.path(out, "mathematical"))
+  vi_export(structural_board, file.path(out, "structural"))
+  vi_export(survey_board, file.path(out, "survey"))
+  vi_export(forecast_sigma_chart, file.path(out, "forecast-quiet"))
+}
+VI experience tables: experience.ranking
+Tables: comparison, pairs, settings, interval
+VI copied returned fields. It did not call the source package and it did not estimate missing values.
+The copula probabilities are the returned call. The correlation matrix is the caller's input to that call. No interval is built for the independence probabilities. A ranking is not a decision authorization.
+List of 4
+ $ comparison:Classes 'data.table' and 'data.frame':	2 obs. of  4 variables:
+  ..$ item         : chr [1:2] "B" "A"
+  ..$ point        : num [1:2] 8 9
+  ..$ p_best       : num [1:2] 0.6 0.4
+  ..$ expected_rank: num [1:2] 1.4 1.6
+  ..- attr(*, ".internal.selfref")=<externalptr> 
+ $ pairs     :Classes 'data.table' and 'data.frame':	4 obs. of  3 variables:
+  ..$ item       : chr [1:4] "A" "B" "A" "B"
+  ..$ other      : chr [1:4] "A" "A" "B" "B"
+  ..$ probability: num [1:4] 0.5 0.7 0.3 0.5
+  ..- attr(*, ".internal.selfref")=<externalptr> 
+ $ settings  :Classes 'data.table' and 'data.frame':	4 obs. of  3 variables:
+  ..$ item       : chr [1:4] "A" "B" "B" "A"
+  ..$ setting    : chr [1:4] "independence" "independence" "supplied copula" "supplied copula"
+  ..$ probability: num [1:4] 0.4 0.6 0.55 0.45
+  ..- attr(*, ".internal.selfref")=<externalptr> 
+ $ interval  :Classes 'data.table' and 'data.frame':	2 obs. of  4 variables:
+  ..$ item       : chr [1:2] "B" "A"
+  ..$ probability: num [1:2] 0.55 0.45
+  ..$ lower      : num [1:2] 0.5 0.4
+  ..$ upper      : num [1:2] 0.6 0.5
+  ..- attr(*, ".internal.selfref")=<externalptr> 
+ - attr(*, "class")= chr [1:2] "vi_experience_tables" "list"
+ - attr(*, "experience")= chr "experience.ranking"
+ - attr(*, "limitations")= chr [1:2] "VI copied returned fields. It did not call the source package and it did not estimate missing values." "The copula probabilities are the returned call. The correlation matrix is the caller's input to that call. No i"| __truncated__

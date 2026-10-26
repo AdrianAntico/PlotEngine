@@ -1,0 +1,978 @@
+# Agent usability 2.0
+
+Discover from declared intent, supplied roles and representation, then use the existing shared specification. No column-name inference, scientific estimation, second registry or compiler is involved.
+
+```r
+library(VisualizationIntelligence)
+d <- data.table::data.table(term=c("A","B"), effect=c(.8,1.3), lower=c(.6,1.1), upper=c(1,1.6))
+card <- vi_discover("compare supplied effect intervals", limit=1,
+  roles=c("label","estimate","lower","upper"), input_kind="table",
+  interactions="multi_view", executable=TRUE, compact=TRUE)[[1]]
+spec <- card$constructors[[1]]$minimal_spec
+spec$data <- "effects"
+vi_spec_render(spec, data=list(effects=d))
+changed <- vi_spec_modify(spec, style=list(mode="dark", style="scientific", colors="#38bdf8"))
+vi_spec_inspect(changed)
+vi_spec_render(changed, data=list(effects=d))
+```
+
+`roles` declares available constructor roles, not column names. `input_kind` distinguishes ordinary tables from prepared distributions, networks, hierarchies and processes. Interaction filters use declared `tooltip`, `multi_view`, `supplied_frames` and `identity_selection` coverage. Unknown interaction/input-kind names refuse explicitly; incompatible requirements return no result. Related capabilities are curated complementary suggestions, not inferred relationships. Compact cards retain required inputs/arguments, exact shared templates and limitations. Default full descriptions remain available.
+
+## Runnable advanced workflow
+
+Run `Rscript` on the installed `examples/agent-usability.R` with a new output directory, using the library containing this package. Locate it with:
+
+```r
+system.file("examples", "agent-usability.R", package="VisualizationIntelligence", mustWork=TRUE)
+```
+
+The script writes four portable exports, specifications, inspection results, byte measurements and an RDS readback fixture:
+
+- Supplied effect intervals, then changed estimate mapping and dark semantic styling.
+- Supplied posterior boundaries and draws, preserving explicit level meaning (not inferred probability coverage).
+- A board of supplied vectors, positions and energy with exact irregular scenario/time navigation. Physical selection links the two ordinary point views by supplied identity; absent entities retain latent selection. The vector view does not claim selection support.
+
+[Workflow source](examples/agent-usability/workflow.R) uses only `data.table` fixtures and existing `vi_discover`, `vi_spec_modify`, `vi_spec`, `vi_spec_inspect` and `vi_spec_render`. No inferred intermediate states. [Evidence and screenshots](examples/agent-usability/README.md).
+
+## Measurement boundaries
+
+Three prospective examples compare UTF-8 JSON bytes for the identical filtered result set, full versus compact, with no whitespace, auto-unboxing and digits=17. Token counts are unmeasured. The basic example needs one discovery and one render call; a style modification needs one modify and one render call. These are explicit recipe calls, not a claim that internal calls or human cognitive effort decreased. Complex composition uses more calls and is shown in full rather than hidden behind another agent framework.
+
+Compatibility is declared coverage, not analytical validation. Not all catalog records have executable templates. The existing 23 templates remain compatible. Current demonstrations do not qualify broad concurrency, sustained memory, GPU behavior or accessibility; earlier source-bound results remain separate.
+List of 5
+ $ :List of 8
+  ..$ id                 : chr "echarts.bar"
+  ..$ label              : chr "Bar"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ constructors       :List of 1
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied table"
+  .. .. ..$ interactions            :List of 4
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. .. ..$ : chr "supplied_frames"
+  .. .. .. ..$ : chr "identity_selection"
+  .. .. ..$ interaction_requirements:List of 2
+  .. .. .. ..$ supplied_frames   : chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
+  .. .. .. ..$ identity_selection: chr "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "category"
+  .. .. .. .. ..$ y: chr "value"
+  .. .. .. ..$ args    : Named list()
+  ..$ related            : list()
+  ..$ example            : NULL
+  ..$ limits             :List of 3
+  .. ..$ : chr "Owner-scoped native payload correction1d0ee4b is integrated; release qualification is external and does not qua"| __truncated__
+  .. ..$ : chr "Independent final frozen-source review/affected challenges and canonical release gate admission."
+  .. ..$ : chr "Automatic grouping/faceting,multigroup/secondary intervals,statistical estimation and full maintained parity excluded."
+ $ :List of 8
+  ..$ id                 : chr "experience.ranking"
+  ..$ label              : chr "Ranking uncertainty and stability"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "COMPOSED_SPEC"
+  ..$ constructors       :List of 4
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_board"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 8
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "value"
+  .. .. .. ..$ : chr "group"
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 4
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "comparison"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "pairs"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "settings"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "interval"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "board"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. .. ..$ columns: int 2
+  .. .. .. ..$ children:List of 5
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 2
+  .. .. .. .. .. .. ..$ x: chr "item"
+  .. .. .. .. .. .. ..$ y:List of 2
+  .. .. .. .. .. .. .. ..$ : chr "point"
+  .. .. .. .. .. .. .. ..$ : chr "p_best"
+  .. .. .. .. .. ..$ args    :List of 7
+  .. .. .. .. .. .. ..$ y_axis         :List of 2
+  .. .. .. .. .. .. .. ..$ : int 0
+  .. .. .. .. .. .. .. ..$ : int 1
+  .. .. .. .. .. .. ..$ secondary_label: chr "P(best)"
+  .. .. .. .. .. .. ..$ title          : chr "Returned point and P(best). Expected rank stays in the table."
+  .. .. .. .. .. .. ..$ x_label        : chr "Item"
+  .. .. .. .. .. .. ..$ y_label        : chr "Point"
+  .. .. .. .. .. .. ..$ legend         : chr "bottom"
+  .. .. .. .. .. .. ..$ tooltip_digits : int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "comparison"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 2
+  .. .. .. .. .. .. ..$ x: chr "item"
+  .. .. .. .. .. .. ..$ y: chr "expected_rank"
+  .. .. .. .. .. ..$ args    :List of 4
+  .. .. .. .. .. .. ..$ title         : chr "Returned expected rank"
+  .. .. .. .. .. .. ..$ x_label       : chr "Item"
+  .. .. .. .. .. .. ..$ y_label       : chr "Expected rank"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "comparison"
+  .. .. .. .. ..$ :List of 6
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_heatmap"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "other"
+  .. .. .. .. .. .. ..$ y    : chr "item"
+  .. .. .. .. .. .. ..$ value: chr "probability"
+  .. .. .. .. .. ..$ args    :List of 3
+  .. .. .. .. .. .. ..$ labels: logi FALSE
+  .. .. .. .. .. .. ..$ title : chr "Returned P(item > other). Hover reads the returned probability."
+  .. .. .. .. .. .. ..$ colors:List of 2
+  .. .. .. .. .. .. .. ..$ : chr "#e7eef8"
+  .. .. .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. .. .. ..$ data    : chr "pairs"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "item"
+  .. .. .. .. .. .. ..$ y    : chr "probability"
+  .. .. .. .. .. .. ..$ group: chr "setting"
+  .. .. .. .. .. ..$ args    :List of 6
+  .. .. .. .. .. .. ..$ title         : chr "Independence and the supplied copula"
+  .. .. .. .. .. .. ..$ x_label       : chr "Item"
+  .. .. .. .. .. .. ..$ y_label       : chr "P(best)"
+  .. .. .. .. .. .. ..$ legend        : chr "bottom"
+  .. .. .. .. .. .. ..$ palette       :List of 2
+  .. .. .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. .. .. .. .. ..$ : chr "#e07a2f"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "settings"
+  .. .. .. .. ..$ :List of 6
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_forest"
+  .. .. .. .. .. ..$ mapping :List of 4
+  .. .. .. .. .. .. ..$ label   : chr "item"
+  .. .. .. .. .. .. ..$ estimate: chr "probability"
+  .. .. .. .. .. .. ..$ lower   : chr "lower"
+  .. .. .. .. .. .. ..$ upper   : chr "upper"
+  .. .. .. .. .. ..$ args    :List of 3
+  .. .. .. .. .. .. ..$ kind   : chr "returned copula interval"
+  .. .. .. .. .. .. ..$ title  : chr "Copula P(best) and the returned interval ends"
+  .. .. .. .. .. .. ..$ x_label: chr "P(best)"
+  .. .. .. .. .. ..$ data    : chr "interval"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "comparison"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "point and P(best)"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "item"
+  .. .. .. .. ..$ y:List of 2
+  .. .. .. .. .. ..$ : chr "point"
+  .. .. .. .. .. ..$ : chr "p_best"
+  .. .. .. ..$ args    :List of 7
+  .. .. .. .. ..$ y_axis         :List of 2
+  .. .. .. .. .. ..$ : int 0
+  .. .. .. .. .. ..$ : int 1
+  .. .. .. .. ..$ secondary_label: chr "P(best)"
+  .. .. .. .. ..$ title          : chr "Returned point and P(best). Expected rank stays in the table."
+  .. .. .. .. ..$ x_label        : chr "Item"
+  .. .. .. .. ..$ y_label        : chr "Point"
+  .. .. .. .. ..$ legend         : chr "bottom"
+  .. .. .. .. ..$ tooltip_digits : int 6
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "comparison"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_heatmap"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "value"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "pairs"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "pairwise probabilities"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_heatmap"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ x    : chr "other"
+  .. .. .. .. ..$ y    : chr "item"
+  .. .. .. .. ..$ value: chr "probability"
+  .. .. .. ..$ args    :List of 3
+  .. .. .. .. ..$ labels: logi FALSE
+  .. .. .. .. ..$ title : chr "Returned P(item > other). Hover reads the returned probability."
+  .. .. .. .. ..$ colors:List of 2
+  .. .. .. .. .. ..$ : chr "#e7eef8"
+  .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. ..$ data    : chr "pairs"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_forest"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 4
+  .. .. .. ..$ : chr "label"
+  .. .. .. ..$ : chr "estimate"
+  .. .. .. ..$ : chr "lower"
+  .. .. .. ..$ : chr "upper"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "interval"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "returned copula interval"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_forest"
+  .. .. .. ..$ mapping :List of 4
+  .. .. .. .. ..$ label   : chr "item"
+  .. .. .. .. ..$ estimate: chr "probability"
+  .. .. .. .. ..$ lower   : chr "lower"
+  .. .. .. .. ..$ upper   : chr "upper"
+  .. .. .. ..$ args    :List of 3
+  .. .. .. .. ..$ kind   : chr "returned copula interval"
+  .. .. .. .. ..$ title  : chr "Copula P(best) and the returned interval ends"
+  .. .. .. .. ..$ x_label: chr "P(best)"
+  .. .. .. ..$ data    : chr "interval"
+  ..$ related            : list()
+  ..$ example            : chr "examples/ranking-stability.R"
+  ..$ limits             :List of 3
+  .. ..$ : chr "No interval is drawn for the independence probabilities."
+  .. ..$ : chr "A ranking is not a decision authorization."
+  .. ..$ : chr "The Gaussian correlation is the caller's input to the copula call."
+ $ :List of 8
+  ..$ id                 : chr "experience.measurement"
+  ..$ label              : chr "Reliability and agreement"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "COMPOSED_SPEC"
+  ..$ constructors       :List of 3
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_board"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 4
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "reliability"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "shares"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "items"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "abilities"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "board"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. .. ..$ columns: int 2
+  .. .. .. ..$ children:List of 4
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 2
+  .. .. .. .. .. .. ..$ x: chr "label"
+  .. .. .. .. .. .. ..$ y: chr "value"
+  .. .. .. .. .. ..$ args    :List of 4
+  .. .. .. .. .. .. ..$ title         : chr "Returned reliability and agreement. Alpha is not validity."
+  .. .. .. .. .. .. ..$ x_label       : chr "Measure"
+  .. .. .. .. .. .. ..$ y_label       : chr "Returned value"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "reliability"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 2
+  .. .. .. .. .. .. ..$ x: chr "component"
+  .. .. .. .. .. .. ..$ y: chr "variance_share"
+  .. .. .. .. .. ..$ args    :List of 4
+  .. .. .. .. .. .. ..$ title         : chr "Returned variance shares"
+  .. .. .. .. .. .. ..$ x_label       : chr "Component"
+  .. .. .. .. .. .. ..$ y_label       : chr "Variance share"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "shares"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 2
+  .. .. .. .. .. .. ..$ x: chr "item"
+  .. .. .. .. .. .. ..$ y: chr "correlation"
+  .. .. .. .. .. ..$ args    :List of 4
+  .. .. .. .. .. .. ..$ title         : chr "Returned corrected item-total correlations"
+  .. .. .. .. .. .. ..$ x_label       : chr "Item"
+  .. .. .. .. .. .. ..$ y_label       : chr "Correlation"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "items"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_scatter"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "respondent"
+  .. .. .. .. .. .. ..$ y    : chr "ability"
+  .. .. .. .. .. .. ..$ group: chr "model"
+  .. .. .. .. .. ..$ args    :List of 5
+  .. .. .. .. .. .. ..$ title      : chr "Returned finite Rasch MLEs and 2PL EAP abilities"
+  .. .. .. .. .. .. ..$ x_label    : chr "Respondent"
+  .. .. .. .. .. .. ..$ y_label    : chr "Ability"
+  .. .. .. .. .. .. ..$ legend     : chr "bottom"
+  .. .. .. .. .. .. ..$ symbol_size: int 9
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "abilities"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "reliability"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "reliability bars"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "label"
+  .. .. .. .. ..$ y: chr "value"
+  .. .. .. ..$ args    :List of 4
+  .. .. .. .. ..$ title         : chr "Returned reliability and agreement. Alpha is not validity."
+  .. .. .. .. ..$ x_label       : chr "Measure"
+  .. .. .. .. ..$ y_label       : chr "Returned value"
+  .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "reliability"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_scatter"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "abilities"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "returned abilities"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_scatter"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ x    : chr "respondent"
+  .. .. .. .. ..$ y    : chr "ability"
+  .. .. .. .. ..$ group: chr "model"
+  .. .. .. ..$ args    :List of 5
+  .. .. .. .. ..$ title      : chr "Returned finite Rasch MLEs and 2PL EAP abilities"
+  .. .. .. .. ..$ x_label    : chr "Respondent"
+  .. .. .. .. ..$ y_label    : chr "Ability"
+  .. .. .. .. ..$ legend     : chr "bottom"
+  .. .. .. .. ..$ symbol_size: int 9
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "abilities"
+  ..$ related            : list()
+  ..$ example            : chr "examples/measurement-architecture.R"
+  ..$ limits             :List of 4
+  .. ..$ : chr "Non-finite Rasch abilities are omitted from the scatter and retained in the omitted table."
+  .. ..$ : chr "No Wald interval is drawn."
+  .. ..$ : chr "EAP is not the Rasch MLE."
+  .. ..$ : chr "The installed examples are fictional demonstration data."
+ $ :List of 8
+  ..$ id                 : chr "experience.structural"
+  ..$ label              : chr "Structural decomposition and identification"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "COMPOSED_SPEC"
+  ..$ constructors       :List of 3
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_board"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 2
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "loadings"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "beta"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "board"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. .. ..$ columns: int 2
+  .. .. .. ..$ children:List of 2
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "indicator"
+  .. .. .. .. .. .. ..$ y    : chr "loading"
+  .. .. .. .. .. .. ..$ group: chr "scenario"
+  .. .. .. .. .. ..$ args    :List of 6
+  .. .. .. .. .. .. ..$ title         : chr "Returned loadings. A refused fit has no bar."
+  .. .. .. .. .. .. ..$ x_label       : chr "Indicator"
+  .. .. .. .. .. .. ..$ y_label       : chr "Loading"
+  .. .. .. .. .. .. ..$ legend        : chr "bottom"
+  .. .. .. .. .. .. ..$ palette       :List of 2
+  .. .. .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. .. .. .. .. ..$ : chr "#0e8f7a"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "loadings"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 2
+  .. .. .. .. .. .. ..$ x: chr "scenario"
+  .. .. .. .. .. .. ..$ y: chr "beta"
+  .. .. .. .. .. ..$ args    :List of 4
+  .. .. .. .. .. .. ..$ title         : chr "Returned beta. Identification limits stay with the refusal code."
+  .. .. .. .. .. .. ..$ x_label       : chr "Supplied table"
+  .. .. .. .. .. .. ..$ y_label       : chr "Beta"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "beta"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "beta"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "returned beta"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "scenario"
+  .. .. .. .. ..$ y: chr "beta"
+  .. .. .. ..$ args    :List of 4
+  .. .. .. .. ..$ title         : chr "Returned beta. Identification limits stay with the refusal code."
+  .. .. .. .. ..$ x_label       : chr "Supplied table"
+  .. .. .. .. ..$ y_label       : chr "Beta"
+  .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "beta"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_line"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "indicators"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied indicators"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_line"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ x    : chr "index"
+  .. .. .. .. ..$ y    : chr "value"
+  .. .. .. .. ..$ group: chr "series"
+  .. .. .. ..$ args    :List of 4
+  .. .. .. .. ..$ title  : chr "Supplied indicators. Factor scores were not returned."
+  .. .. .. .. ..$ x_label: chr "Row"
+  .. .. .. .. ..$ y_label: chr "Supplied value"
+  .. .. .. .. ..$ legend : chr "bottom"
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "indicators"
+  ..$ related            : list()
+  ..$ example            : chr "examples/structural-decomposition.R"
+  ..$ limits             :List of 3
+  .. ..$ : chr "Factor scores are absent unless a future fit returns them."
+  .. ..$ : chr "The indicator line requires results$indicators, which are supplied values."
+  .. ..$ : chr "Installed StructuralIntelligence 0.1.0 exposes sti_fit_sem as the path calculator used here."
+ $ :List of 8
+  ..$ id                 : chr "experience.survey"
+  ..$ label              : chr "Survey totals under supplied weights"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "COMPOSED_SPEC"
+  ..$ constructors       :List of 2
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_board"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "estimates"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "board"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. .. ..$ columns: int 2
+  .. .. .. ..$ children:List of 2
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "method"
+  .. .. .. .. .. .. ..$ y    : chr "total"
+  .. .. .. .. .. .. ..$ group: chr "design"
+  .. .. .. .. .. ..$ args    :List of 5
+  .. .. .. .. .. .. ..$ title  : chr "Returned population totals"
+  .. .. .. .. .. .. ..$ x_label: chr "Estimator"
+  .. .. .. .. .. .. ..$ y_label: chr "Population total"
+  .. .. .. .. .. .. ..$ legend : chr "bottom"
+  .. .. .. .. .. .. ..$ palette:List of 2
+  .. .. .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. .. .. .. .. ..$ : chr "#c4962c"
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "estimates"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "method"
+  .. .. .. .. .. .. ..$ y    : chr "se"
+  .. .. .. .. .. .. ..$ group: chr "design"
+  .. .. .. .. .. ..$ args    :List of 6
+  .. .. .. .. .. .. ..$ title         : chr "Returned standard errors. No interval was constructed."
+  .. .. .. .. .. .. ..$ x_label       : chr "Estimator"
+  .. .. .. .. .. .. ..$ y_label       : chr "Standard error"
+  .. .. .. .. .. .. ..$ legend        : chr "bottom"
+  .. .. .. .. .. .. ..$ palette       :List of 2
+  .. .. .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. .. .. .. .. ..$ : chr "#c4962c"
+  .. .. .. .. .. .. ..$ tooltip_digits: int 6
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "estimates"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_bar"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "estimates"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "returned totals"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_bar"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ x    : chr "method"
+  .. .. .. .. ..$ y    : chr "total"
+  .. .. .. .. ..$ group: chr "design"
+  .. .. .. ..$ args    :List of 5
+  .. .. .. .. ..$ title  : chr "Returned population totals"
+  .. .. .. .. ..$ x_label: chr "Estimator"
+  .. .. .. .. ..$ y_label: chr "Population total"
+  .. .. .. .. ..$ legend : chr "bottom"
+  .. .. .. .. ..$ palette:List of 2
+  .. .. .. .. .. ..$ : chr "#1d4e89"
+  .. .. .. .. .. ..$ : chr "#c4962c"
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "estimates"
+  ..$ related            : list()
+  ..$ example            : chr "examples/survey-population.R"
+  ..$ limits             :List of 4
+  .. ..$ : chr "No Wald interval is constructed from the standard error."
+  .. ..$ : chr "A method note is copied and does not mean two estimators are equal."
+  .. ..$ : chr "Installed GREG takes no auxiliary regressor."
+  .. ..$ : chr "The supplied sample chart remains in the workflow example."
+ - attr(*, "class")= chr [1:2] "vi_discovery" "list"
+ - attr(*, "catalog_version")= chr "0.3.0"
+ - attr(*, "discovery_version")= chr "1.0.0"
+ - attr(*, "intent")= chr "bar"
+List of 4
+ $ :List of 8
+  ..$ id                 : chr "echarts.line"
+  ..$ label              : chr "Line"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ constructors       :List of 1
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_line"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "supplied table"
+  .. .. ..$ interactions            :List of 4
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. .. ..$ : chr "supplied_frames"
+  .. .. .. ..$ : chr "identity_selection"
+  .. .. ..$ interaction_requirements:List of 2
+  .. .. .. ..$ supplied_frames   : chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
+  .. .. .. ..$ identity_selection: chr "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_line"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "time"
+  .. .. .. .. ..$ y: chr "value"
+  .. .. .. ..$ args    : Named list()
+  ..$ related            : list()
+  ..$ example            : NULL
+  ..$ limits             :List of 1
+  .. ..$ : chr "Canonical publication is governed separately; unrestricted option parity not claimed."
+ $ :List of 8
+  ..$ id                 : chr "compose.interval_band"
+  ..$ label              : chr "Supplied uncertainty band"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "SHARED_SPEC"
+  ..$ constructors       :List of 1
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_interval_fan"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 2
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. ..$ required_args           :List of 2
+  .. .. .. ..$ : chr "intervals"
+  .. .. .. ..$ : chr "metadata"
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "supplied"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "table plus supplied uncertainty references"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_interval_fan"
+  .. .. .. ..$ data    : chr "supplied"
+  .. .. .. ..$ mapping :List of 2
+  .. .. .. .. ..$ x: chr "time"
+  .. .. .. .. ..$ y: chr "estimate"
+  .. .. .. ..$ args    :List of 2
+  .. .. .. .. ..$ intervals:List of 1
+  .. .. .. .. .. ..$ : chr "interval"
+  .. .. .. .. ..$ metadata :List of 1
+  .. .. .. .. .. ..$ uncertainty:List of 1
+  .. .. .. .. .. .. ..$ :List of 6
+  .. .. .. .. .. .. .. ..$ id    : chr "interval"
+  .. .. .. .. .. .. .. ..$ target:List of 2
+  .. .. .. .. .. .. .. .. ..$ table : chr "data"
+  .. .. .. .. .. .. .. .. ..$ column: chr "estimate"
+  .. .. .. .. .. .. .. ..$ lower :List of 2
+  .. .. .. .. .. .. .. .. ..$ table : chr "data"
+  .. .. .. .. .. .. .. .. ..$ column: chr "lower"
+  .. .. .. .. .. .. .. ..$ upper :List of 2
+  .. .. .. .. .. .. .. .. ..$ table : chr "data"
+  .. .. .. .. .. .. .. .. ..$ column: chr "upper"
+  .. .. .. .. .. .. .. ..$ kind  : chr "supplied interval"
+  .. .. .. .. .. .. .. ..$ level : num 0.9
+  ..$ related            : list()
+  ..$ example            : chr "examples/uncertainty-fan.R"
+  ..$ limits             :List of 2
+  .. ..$ : chr "Forest: missing pair draws no glyph; one-sided/unbounded endpoints unsupported."
+  .. ..$ : chr "Rectangles only; arbitrary contour rings, holes and probability integration are not claimed."
+ $ :List of 8
+  ..$ id                 : chr "analytical.plot_forecast"
+  ..$ label              : chr "Plot.Forecast"
+  ..$ status             : chr "ROADMAP"
+  ..$ construction_status: chr "CATALOG_ONLY"
+  ..$ constructors       : list()
+  ..$ related            : list()
+  ..$ example            : NULL
+  ..$ limits             :List of 2
+  .. ..$ : chr "Agreed owner-supplied/prepared quantity contract; no scientific estimator in visualization."
+  .. ..$ : chr "High-level convenience/composition and installed qualification remain to be implemented."
+ $ :List of 8
+  ..$ id                 : chr "experience.forecast"
+  ..$ label              : chr "Regime path and returned sigma"
+  ..$ status             : chr "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED"
+  ..$ construction_status: chr "COMPOSED_SPEC"
+  ..$ constructors       :List of 2
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_board"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 2
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "series"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "sigma"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "projected experience table"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 6
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "board"
+  .. .. .. ..$ mapping : Named list()
+  .. .. .. ..$ args    :List of 1
+  .. .. .. .. ..$ columns: int 2
+  .. .. .. ..$ children:List of 2
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_line"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "t"
+  .. .. .. .. .. .. ..$ y    : chr "value"
+  .. .. .. .. .. .. ..$ group: chr "scenario"
+  .. .. .. .. .. ..$ args    :List of 4
+  .. .. .. .. .. .. ..$ title  : chr "Supplied series with the returned regime on each row"
+  .. .. .. .. .. .. ..$ x_label: chr "Time"
+  .. .. .. .. .. .. ..$ y_label: chr "Supplied value"
+  .. .. .. .. .. .. ..$ legend : chr "bottom"
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "series"
+  .. .. .. .. ..$ :List of 7
+  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ version : chr "1.0"
+  .. .. .. .. .. ..$ family  : chr "vi_line"
+  .. .. .. .. .. ..$ mapping :List of 3
+  .. .. .. .. .. .. ..$ x    : chr "horizon"
+  .. .. .. .. .. .. ..$ y    : chr "sigma"
+  .. .. .. .. .. .. ..$ group: chr "scenario"
+  .. .. .. .. .. ..$ args    :List of 5
+  .. .. .. .. .. .. ..$ title      : chr "Returned sigma. A shared axis can compress a much smaller returned range."
+  .. .. .. .. .. .. ..$ x_label    : chr "Horizon"
+  .. .. .. .. .. .. ..$ y_label    : chr "Sigma"
+  .. .. .. .. .. .. ..$ legend     : chr "bottom"
+  .. .. .. .. .. .. ..$ show_symbol: logi TRUE
+  .. .. .. .. .. ..$ native  :List of 1
+  .. .. .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. .. .. ..$ data    : chr "sigma"
+  .. ..$ :List of 8
+  .. .. ..$ name                    : chr "vi_line"
+  .. .. ..$ input_kind              : chr "table"
+  .. .. ..$ required_roles          :List of 3
+  .. .. .. ..$ : chr "x"
+  .. .. .. ..$ : chr "y"
+  .. .. .. ..$ : chr "group"
+  .. .. ..$ required_args           : list()
+  .. .. ..$ inputs                  :List of 1
+  .. .. .. ..$ :List of 3
+  .. .. .. .. ..$ reference: chr "sigma"
+  .. .. .. .. ..$ kind     : chr "table"
+  .. .. .. .. ..$ structure: chr "returned sigma"
+  .. .. ..$ interactions            :List of 2
+  .. .. .. ..$ : chr "tooltip"
+  .. .. .. ..$ : chr "multi_view"
+  .. .. ..$ interaction_requirements: Named list()
+  .. .. ..$ minimal_spec            :List of 7
+  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ version : chr "1.0"
+  .. .. .. ..$ family  : chr "vi_line"
+  .. .. .. ..$ mapping :List of 3
+  .. .. .. .. ..$ x    : chr "horizon"
+  .. .. .. .. ..$ y    : chr "sigma"
+  .. .. .. .. ..$ group: chr "scenario"
+  .. .. .. ..$ args    :List of 5
+  .. .. .. .. ..$ title      : chr "Returned sigma. A shared axis can compress a much smaller returned range."
+  .. .. .. .. ..$ x_label    : chr "Horizon"
+  .. .. .. .. ..$ y_label    : chr "Sigma"
+  .. .. .. .. ..$ legend     : chr "bottom"
+  .. .. .. .. ..$ show_symbol: logi TRUE
+  .. .. .. ..$ native  :List of 1
+  .. .. .. .. ..$ animation: logi FALSE
+  .. .. .. ..$ data    : chr "sigma"
+  ..$ related            : list()
+  ..$ example            : chr "examples/regime-forecast.R"
+  ..$ limits             :List of 4
+  .. ..$ : chr "sigma_limits ymin and ymax include a visual pad. sigma_min and sigma_max are the returned ends."
+  .. ..$ : chr "The discovered sigma chart does not apply that pad. Set y_min and y_max from one scenario when you want the visual window."
+  .. ..$ : chr "Installed ForecastIntelligence has no fi_msgarch."
+  .. ..$ : chr "A shared axis is a comparison, not a claim that the scenarios share a scale."
+ - attr(*, "class")= chr [1:2] "vi_discovery" "list"
+ - attr(*, "catalog_version")= chr "0.3.0"
+ - attr(*, "discovery_version")= chr "1.0.0"
+ - attr(*, "intent")= chr "automatic fitted forecast estimation"

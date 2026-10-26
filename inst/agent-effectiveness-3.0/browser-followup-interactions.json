@@ -1,0 +1,308 @@
+{
+  "ordinary": [
+    {
+      "instance": "ec_1792972707261",
+      "selection": {
+        "keys": [
+          "node:19:character:character3:VQ2"
+        ],
+        "active": [
+          "node:19:character:character3:VQ2"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "instance": "ec_1792972707262",
+      "selection": {
+        "keys": [
+          "node:19:character:character3:VQ2"
+        ],
+        "active": [
+          "node:19:character:character3:VQ2"
+        ],
+        "latent": []
+      }
+    }
+  ],
+  "scientificInitial": [
+    {
+      "instance": "ec_1792972707405",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "frame": {
+        "index": 4,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "alternative"
+          ],
+          "time": [
+            2
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          1,
+          0
+        ],
+        "input_rows": [
+          8,
+          9
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      }
+    },
+    {
+      "instance": "ec_1792972707406",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "frame": {
+        "index": 4,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "alternative"
+          ],
+          "time": [
+            2
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          1,
+          0
+        ],
+        "input_rows": [
+          8,
+          9
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      }
+    }
+  ],
+  "half": [
+    {
+      "instance": "ec_1792972707405",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:VB"
+        ],
+        "active": [
+          "node:19:character:character2:VB"
+        ],
+        "latent": []
+      },
+      "frame": {
+        "index": 1,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "baseline"
+          ],
+          "time": [
+            0.5
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          1,
+          0
+        ],
+        "input_rows": [
+          3,
+          4
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      }
+    },
+    {
+      "instance": "ec_1792972707406",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:VB"
+        ],
+        "active": [],
+        "latent": [
+          "node:19:character:character2:VB"
+        ]
+      },
+      "frame": {
+        "index": 1,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "baseline"
+          ],
+          "time": [
+            0.5
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          1,
+          0
+        ],
+        "input_rows": [
+          3,
+          4
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      }
+    }
+  ],
+  "last": [
+    {
+      "instance": "ec_1792972707405",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:VB"
+        ],
+        "active": [],
+        "latent": [
+          "node:19:character:character2:VB"
+        ]
+      },
+      "frame": {
+        "index": 2,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "baseline"
+          ],
+          "time": [
+            3
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": 0,
+        "input_rows": 5,
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      }
+    },
+    {
+      "instance": "ec_1792972707406",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:VB"
+        ],
+        "active": [],
+        "latent": [
+          "node:19:character:character2:VB"
+        ]
+      },
+      "frame": {
+        "index": 2,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "baseline"
+          ],
+          "time": [
+            3
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": 0,
+        "input_rows": 5,
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      }
+    }
+  ]
+}

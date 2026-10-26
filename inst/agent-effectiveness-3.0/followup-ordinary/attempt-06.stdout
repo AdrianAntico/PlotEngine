@@ -1,0 +1,67 @@
+VI intent discovery: 1 result(s) for bar
+echarts.bar | SHARED_SPEC | Bar
+UNSUPPORTED FORECAST REQUEST:  SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor 
+RECOVERY: retain supplied adjusted amounts and rates; supplied planned layer was shown only as planned. No fit, extrapolation, or estimated uncertainty was generated.
+[1] TRUE
+initial export bytes 8047 
+[1] TRUE
+planned-added export bytes 4361 
+[1] TRUE
+final export bytes 8617 
+$contract
+[1] "visualizationintelligence.spec"
+
+$version
+[1] "1.0"
+
+$family
+[1] "board"
+
+$data
+NULL
+
+$mapping
+list()
+
+$arguments
+[1] "columns"   "link"      "link_mode"
+
+$children
+[1] 2
+
+$external_data
+[1] TRUE
+
+$live_update
+[1] FALSE
+
+$binding
+[1] "unbound specification"
+
+$update_api
+[1] "vi_update_many"
+
+$arguments_values
+$arguments_values$columns
+[1] 1
+
+$arguments_values$link
+[1] "quarter-identity"
+
+$arguments_values$link_mode
+[1] "selection"
+
+
+$style
+list()
+
+$design
+NULL
+
+$frames
+NULL
+
+$interactions
+list()
+
+INPUTS_IDENTICAL= TRUE 
