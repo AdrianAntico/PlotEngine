@@ -167,7 +167,7 @@ def test_design_uses_shared_canvas_tokens(df):
 def test_asset_provenance_and_discovery():
     import hashlib
     from importlib.resources import files
-    m=vi.shared_assets();assert len(m['source_sha'])==40 and all(c in '0123456789abcdef' for c in m['source_sha'])
+    m=vi.shared_assets();assert m['source_sha']=='9c6588b1dbbde24cb7983a7f7e306495e8f68eaf'
     for n,v in m['files'].items():assert hashlib.sha256(files('visualization_intelligence').joinpath('assets/'+n).read_bytes()).hexdigest()==v['sha256']
     rows=vi.capabilities('bar');assert rows;assert any(r['python_available'] for r in rows)
 

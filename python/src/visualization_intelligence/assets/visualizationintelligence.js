@@ -82,6 +82,7 @@ var viDefinition={
           chart=null;sourceOption=null;motionFrom=null;motionControls=null;authoredView=null;
           el.__viSuppliedFrame=null;el.__viSuppliedRows=null;
           el.__viMotionPhase='disposed';el.__viMotionT=null;
+          el.__viInstance=null;
           untrackWidget(el);
         }
       }
@@ -721,7 +722,7 @@ var viDefinition={
     function polishBars(option, themeName) {
       if (!option || !Array.isArray(option.series)) return option;
       var dark = themeName === "vi-dark" || themeName === "dark" || themeName === "midnight" ||
-        option.backgroundColor === "#111827";
+        option.backgroundColor === "#111827" || option.backgroundColor === "#0f172a";
       var builtin = !themeName || themeName === "vi" || themeName === "vi-dark" ||
         themeName === "dark" || themeName === "midnight";
       var palette = Array.isArray(option.color) && option.color.length
@@ -1137,11 +1138,11 @@ var viDefinition={
       if (document.getElementById("vi-focus-style")) return;
       var style = document.createElement("style");
       style.id = "vi-focus-style";
-      style.textContent = ".html-widget:focus-visible{outline:3px solid #38bdf8;outline-offset:2px;box-shadow:0 0 0 1px #0f172a;}"; /*viFocusHalo*/
+      style.textContent = ".html-widget:focus-visible,.visualizationintelligence:focus-visible{outline:3px solid #38bdf8;outline-offset:2px;box-shadow:0 0 0 1px #0f172a;}"; /*viFocusHalo*/
       (document.head || document.documentElement).appendChild(style);
     }
 
-    return {
+    var instance = {
       renderValue: function(x) {
         markFocusable();
         captionKey = "";
@@ -1267,8 +1268,355 @@ var viDefinition={
         return chart;
       }
     };
+    el.__viInstance = instance;
+    return instance;
   }
 };
+
+function viInstanceOf(el) {
+  if (!el) return null;
+  if (typeof HTMLWidgets !== "undefined" && HTMLWidgets && typeof HTMLWidgets.find === "function" && el.id) {
+    try {
+      var found = HTMLWidgets.find("#" + CSS.escape(el.id));
+      if (found) return found;
+    } catch (ignore) {}
+  }
+  return el.__viInstance || null;
+}
+
+function viMount(el, x) {
+  /*viSharedMount*/
+  if (!el || el.nodeType !== 1) throw new Error("VI_MOUNT: element required");
+  var prior = el.__viInstance;
+  if (prior && typeof prior.dispose === "function") {
+    try { prior.dispose(); } catch (ignore) {}
+  }
+  var instance = viDefinition.factory(el, el.clientWidth || 0, el.clientHeight || 0);
+  instance.renderValue(x || {});
+  return instance;
+}
+
+function viFormatSupplied(value, policy) {
+  policy = policy || {};
+  var digits = policy.digits == null ? 4 : (policy.digits | 0);
+  var fraction = policy.fraction == null ? 2 : (policy.fraction | 0);
+  var kind = policy.kind || "number";
+  var unit = policy.unit || "";
+  var notation = policy.notation || "decimal";
+  var v = value;
+  if (typeof v !== "number" || !isFinite(v)) return "";
+  var sym = "";
+  var key = String(unit || "").toLowerCase();
+  if (key === "usd" || key === "dollar" || key === "dollars") sym = "$";
+  else if (key === "eur" || key === "euro" || key === "euros") sym = "\u20ac";
+  else if (key === "gbp") sym = "\u00a3";
+  else if (key === "jpy" || key === "cny") sym = "\u00a5";
+  function money(n) {
+    var neg = n < 0 || Object.is(n, -0);
+    var body = Math.abs(n).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: fraction});
+    if (body.indexOf(".") >= 0) {
+      var cut = body.replace(/0+$/, "");
+      var frac = cut.slice(cut.indexOf(".") + 1);
+      body = frac.length < 2 ? cut + "0".repeat(2 - frac.length) : cut;
+    }
+    return (neg ? "-" : "") + sym + body + (sym ? "" : (unit ? " " + unit : ""));
+  }
+  if (v === 0) {
+    if (kind === "currency") return money(v);
+    return Object.is(v, -0) ? "-0" : "0";
+  }
+  var magnitude = Math.abs(v);
+  if (notation === "scientific" || (notation !== "decimal" && (magnitude < 1e-3 || magnitude >= 1e6))) {
+    return v.toExponential(Math.max(0, digits - 1));
+  }
+  if (kind === "currency") return money(v);
+  function trimFixed(text) {
+    if (text.indexOf("e") < 0 && text.indexOf(".") >= 0) text = text.replace(/0+$/, "").replace(/\.$/, "");
+    return text;
+  }
+  if (kind === "percent") {
+    var percent = trimFixed(v.toFixed(fraction));
+    return unit === "%" ? percent + "%" : percent + (unit ? " " + unit : "");
+  }
+  if (kind === "proportion") return trimFixed(v.toFixed(fraction));
+  return trimFixed(v.toPrecision(digits));
+}
+
+function viDesignPatch(option, spec) {
+  /*viDesignPatch*/
+  spec = spec || {};
+  function oneOf(value, allowed, fallback) {
+    return allowed.indexOf(value) >= 0 ? value : fallback;
+  }
+  var mode = spec.mode;
+  if (mode == null && (spec.theme === "vi-dark" || spec.theme === "dark")) mode = "dark";
+  if (mode == null && (spec.theme === "vi" || spec.theme === "light")) mode = "light";
+  mode = oneOf(mode, ["light", "dark"], "light");
+  var style = oneOf(spec.style, ["professional", "minimal", "presentation", "scientific"], "professional");
+  var contrast = oneOf(spec.contrast, ["standard", "high"], "standard");
+  var spacing = oneOf(spec.spacing, ["normal", "compact", "roomy"], "normal");
+  var labels = oneOf(spec.labels, ["auto", "none", "all"], "auto");
+  var interaction = oneOf(spec.interaction, ["interactive", "quiet"], "interactive");
+  var dark = mode === "dark";
+  var font = spec.font_family || (style === "scientific" ? "Georgia, serif" : "system-ui, sans-serif");
+  var size = spec.font_size == null ? (style === "presentation" ? 18 : 13) : spec.font_size;
+  if (typeof size !== "number" || !isFinite(size) || size < 8 || size > 72) size = style === "presentation" ? 18 : 13;
+  var fg = spec.foreground || (contrast === "high" ? (dark ? "#ffffff" : "#000000") : (dark ? "#f1f5f9" : "#14253d"));
+  var sub = dark ? "#e2e8f0" : "#52657a";
+  var gap = spacing === "compact" ? 24 : spacing === "roomy" ? 64 : 44;
+  var axisLine = contrast === "high" ? (dark ? "#e2e8f0" : "#334155") : "#94a3b8";
+  var split = dark ? "#4b6078" : "#e2e8f0";
+  var splitType = style === "scientific" ? "solid" : "dashed";
+  function captionRoom(subtext, floor) {
+    if (typeof subtext !== "string" || !subtext) return floor;
+    var breaks = subtext.split("\n").length;
+    var per = Math.max(22, Math.floor(320 / Math.max(size, 11)));
+    var wraps = Math.max(breaks, Math.ceil(subtext.length / per));
+    return Math.max(floor, 24 + size + 8 + wraps * Math.max(14, size - 1));
+  }
+  function isLeafArray(value) {
+    return Array.isArray(value) && value.every(function(item) {
+      return item == null || typeof item !== "object";
+    });
+  }
+  function clone(value) {
+    if (typeof value === "function" || value == null || typeof value !== "object") return value;
+    if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView(value)) return value;
+    if (isLeafArray(value)) return value;
+    if (Array.isArray(value)) return value.map(clone);
+    var out = {};
+    Object.keys(value).forEach(function(key) {
+      if (key === "__proto__" || key === "prototype" || key === "constructor") return;
+      out[key] = clone(value[key]);
+    });
+    return out;
+  }
+  function mergeInto(base, patch) {
+    if (typeof patch === "function" || patch == null || typeof patch !== "object") return patch;
+    if (Array.isArray(patch)) {
+      if (!Array.isArray(base)) return clone(patch);
+      return patch.map(function(item, index) { return mergeInto(base[index], item); });
+    }
+    var out = (base && typeof base === "object" && !Array.isArray(base)) ? Object.assign({}, base) : {};
+    Object.keys(patch).forEach(function(key) {
+      if (key === "__proto__" || key === "prototype" || key === "constructor") return;
+      out[key] = mergeInto(out[key], patch[key]);
+    });
+    return out;
+  }
+  function components(node) {
+    if (node == null) return [];
+    return Array.isArray(node) ? node : [node];
+  }
+  function restore(original, list) {
+    if (original == null) return null;
+    return Array.isArray(original) ? list : list[0];
+  }
+  var next = clone(option || {});
+  var textStyle = Object.assign({}, next.textStyle, {color: fg, fontFamily: font, fontSize: size});
+  next.textStyle = textStyle;
+  if (next.title) {
+    var titles = components(next.title).map(function(title) {
+      var painted = Object.assign({}, title);
+      painted.width = title && title.width != null ? title.width : "92%";
+      painted.textStyle = Object.assign({}, title && title.textStyle, {color: fg, fontFamily: font, overflow: "break", lineHeight: 20});
+      painted.subtextStyle = Object.assign({}, title && title.subtextStyle, {color: sub, fontFamily: font, overflow: "break", lineHeight: 16});
+      return painted;
+    });
+    next.title = restore(next.title, titles);
+  }
+  var legends = components(next.legend).map(function(legend) {
+    var painted = Object.assign({}, legend);
+    painted.textStyle = Object.assign({}, legend && legend.textStyle, {color: fg, fontFamily: font});
+    if (style === "presentation") painted.itemGap = 22;
+    if (style === "minimal") painted.itemGap = 8;
+    return painted;
+  });
+  if (legends.length) next.legend = restore(next.legend, legends);
+  var tip = Object.assign({}, next.tooltip);
+  tip.backgroundColor = dark ? "#172337" : "#ffffff";
+  tip.textStyle = Object.assign({}, tip.textStyle, {color: fg, fontFamily: font});
+  tip.show = interaction === "interactive";
+  next.tooltip = tip;
+  next.backgroundColor = spec.background || (dark ? "#0f172a" : "#ffffff");
+  next.animation = interaction === "interactive";
+  if (Array.isArray(spec.colors) && spec.colors.length) next.color = spec.colors.slice();
+  if (next.grid) {
+    var title0 = components(next.title)[0];
+    var subtext = title0 && title0.subtext;
+    var top = captionRoom(subtext, gap + 20);
+    var grids = components(next.grid).map(function(grid) {
+      return Object.assign({}, grid, {left: gap, right: gap, top: top, bottom: gap});
+    });
+    next.grid = restore(next.grid, grids);
+  }
+  if (next.grid3D) {
+    var grids3 = components(next.grid3D).map(function(grid) {
+      var painted = Object.assign({}, grid);
+      painted.axisLabel = Object.assign({}, grid && grid.axisLabel, {color: fg, fontSize: size, fontFamily: font});
+      painted.nameTextStyle = Object.assign({}, grid && grid.nameTextStyle, {color: fg, fontSize: size, fontFamily: font});
+      return painted;
+    });
+    next.grid3D = restore(next.grid3D, grids3);
+  }
+  ["xAxis", "yAxis", "xAxis3D", "yAxis3D", "zAxis3D"].forEach(function(name) {
+    if (next[name] == null) return;
+    var axes = components(next[name]).map(function(axis) {
+      var painted = Object.assign({}, axis);
+      painted.axisLabel = Object.assign({}, axis && axis.axisLabel, {color: fg, fontSize: size, fontFamily: font, hideOverlap: true});
+      painted.nameTextStyle = Object.assign({}, axis && axis.nameTextStyle, {color: fg, fontSize: size, fontFamily: font});
+      painted.nameGap = name.indexOf("x") === 0 ? 24 : 40;
+      painted.axisLine = Object.assign({}, axis && axis.axisLine, {
+        lineStyle: Object.assign({}, axis && axis.axisLine && axis.axisLine.lineStyle, {color: axisLine})
+      });
+      var showSplit = style !== "minimal";
+      painted.splitLine = Object.assign({}, axis && axis.splitLine, {
+        show: axis && axis.splitLine && axis.splitLine.show != null ? axis.splitLine.show : showSplit,
+        lineStyle: Object.assign({}, axis && axis.splitLine && axis.splitLine.lineStyle, {color: split, type: splitType})
+      });
+      return painted;
+    });
+    next[name] = restore(next[name], axes);
+  });
+  if (labels !== "auto" && next.series) {
+    var series = components(next.series).map(function(item) {
+      if (!item || typeof item !== "object") return item;
+      var painted = Object.assign({}, item);
+      painted.label = Object.assign({}, item.label, {show: labels === "all", color: fg, fontFamily: font, fontSize: size});
+      return painted;
+    });
+    next.series = restore(next.series, series);
+  }
+  if (spec.native && typeof spec.native === "object") next = mergeInto(next, spec.native);
+  if (dark) viLiftDarkText(next, spec.native || null, spec.foreground || null);
+  var controls = {theme: dark ? "vi-dark" : "vi", renderer: spec.renderer || "canvas"};
+  if (spec.group) controls.group = String(spec.group);
+  if (spec.connect === true) controls.connect = true;
+  if (spec.update === "merge" || spec.update === "reset" || spec.update === "replace") controls.update = spec.update;
+  return {option: next, controls: controls};
+}
+
+function viLiftDarkText(option, native, foreground) {
+  var ink = "#f1f5f9";
+  var muted = "#d6dee8";
+  var line = "#94a3b8";
+  var rule = "#4b6078";
+  function same(color, locked) {
+    return typeof locked === "string" && typeof color === "string" && color.toLowerCase() === locked.toLowerCase();
+  }
+  function text(color) {
+    if (same(color, foreground) || typeof color !== "string") return color;
+    var key = color.toLowerCase();
+    if (key === "#18263b" || key === "#14253d") return ink;
+    if (key === "#5c6b80" || key === "#6d6256" || key === "#9aa8bd" || key === "#52657a") return muted;
+    return color;
+  }
+  function stroke(color) {
+    if (same(color, foreground) || typeof color !== "string") return color;
+    var key = color.toLowerCase();
+    if (key === "#c5d0dc" || key === "#d9cbb8" || key === "#64748b") return line;
+    return color;
+  }
+  function grid(color) {
+    if (same(color, foreground) || typeof color !== "string") return color;
+    var key = color.toLowerCase();
+    if (key === "#e3eaf2" || key === "#e2e8f0" || key === "#eadfce" || key === "#334155") return rule;
+    return color;
+  }
+  function componentAt(root, index) {
+    if (!native || native[root] == null) return null;
+    var node = native[root];
+    if (Array.isArray(node)) return index < node.length ? node[index] : null;
+    return node;
+  }
+  function nativeSet(root, index, rest) {
+    var node = root == null ? native : componentAt(root, index);
+    if (!node) return false;
+    for (var i = 0; i < rest.length; i++) {
+      if (!node || typeof node !== "object" || node[rest[i]] == null) return false;
+      node = node[rest[i]];
+    }
+    return true;
+  }
+  function one(node, root, index) {
+    if (!node || typeof node !== "object") return node;
+    if (node.axisLabel && !nativeSet(root, index, ["axisLabel", "color"])) node.axisLabel.color = text(node.axisLabel.color);
+    if (node.nameTextStyle && !nativeSet(root, index, ["nameTextStyle", "color"])) node.nameTextStyle.color = text(node.nameTextStyle.color);
+    if (node.axisLine && node.axisLine.lineStyle && !nativeSet(root, index, ["axisLine", "lineStyle", "color"])) node.axisLine.lineStyle.color = stroke(node.axisLine.lineStyle.color);
+    if (node.splitLine && node.splitLine.lineStyle && !nativeSet(root, index, ["splitLine", "lineStyle", "color"])) node.splitLine.lineStyle.color = grid(node.splitLine.lineStyle.color);
+    if (node.textStyle && !nativeSet(root, index, ["textStyle", "color"])) node.textStyle.color = text(node.textStyle.color);
+    return node;
+  }
+  function walk(original, painter) {
+    if (original == null) return;
+    var list = Array.isArray(original) ? original : [original];
+    list.forEach(painter);
+  }
+  if (option.textStyle && !nativeSet(null, 0, ["textStyle", "color"])) option.textStyle.color = text(option.textStyle.color);
+  walk(option.title, function(node, index) {
+    if (!node) return;
+    if (node.textStyle && !nativeSet("title", index, ["textStyle", "color"])) node.textStyle.color = text(node.textStyle.color);
+    if (node.subtextStyle && !nativeSet("title", index, ["subtextStyle", "color"])) node.subtextStyle.color = text(node.subtextStyle.color);
+  });
+  walk(option.legend, function(node, index) { one(node, "legend", index); });
+  if (option.tooltip && typeof option.tooltip === "object") {
+    var tipBg = option.tooltip.backgroundColor;
+    var lightTip = typeof tipBg === "string" && ["rgba(255,255,255,0.98)", "#ffffff", "#fff", "white"].indexOf(tipBg.toLowerCase()) >= 0;
+    if (lightTip && !nativeSet("tooltip", 0, ["backgroundColor"])) {
+      option.tooltip.backgroundColor = "rgba(15,23,42,0.96)";
+      if (!nativeSet("tooltip", 0, ["borderColor"])) option.tooltip.borderColor = "rgba(148,163,184,0.45)";
+      if (typeof option.tooltip.extraCssText === "string" && option.tooltip.extraCssText.indexOf("rgba(15,23,42,0.12)") >= 0) {
+        option.tooltip.extraCssText = "border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.38);";
+      }
+    }
+    if (option.tooltip.textStyle && !nativeSet("tooltip", 0, ["textStyle", "color"])) option.tooltip.textStyle.color = text(option.tooltip.textStyle.color);
+  }
+  ["xAxis", "yAxis", "xAxis3D", "yAxis3D", "zAxis3D", "parallelAxis", "singleAxis", "angleAxis", "radiusAxis"].forEach(function(root) {
+    walk(option[root], function(node, index) { one(node, root, index); });
+  });
+  walk(option.series, function(node, index) {
+    if (!node || typeof node !== "object") return;
+    if (node.label && !nativeSet("series", index, ["label", "color"])) {
+      var before = node.label.color;
+      node.label.color = text(before);
+      if (before !== node.label.color && typeof node.label.textBorderColor === "string" && ["#ffffff", "#fff"].indexOf(node.label.textBorderColor.toLowerCase()) >= 0 && !nativeSet("series", index, ["label", "textBorderColor"])) {
+        node.label.textBorderColor = "#0f172a";
+      }
+    }
+    ["axisLabel", "title", "detail"].forEach(function(part) {
+      if (node[part] && typeof node[part] === "object" && !nativeSet("series", index, [part, "color"])) node[part].color = text(node[part].color);
+    });
+    if (node.select == null && ["bar", "line", "scatter", "graph"].indexOf(node.type) >= 0 && !nativeSet("series", index, ["select", "itemStyle", "borderColor"])) {
+      node.select = {itemStyle: {borderWidth: 2, borderColor: "#f8fafc"}};
+    }
+  });
+  walk(option.visualMap, function(node, index) {
+    if (node && node.textStyle && !nativeSet("visualMap", index, ["textStyle", "color"])) node.textStyle.color = text(node.textStyle.color);
+  });
+  walk(option.graphic, function(node, index) {
+    if (!node || !node.style) return;
+    if (node.type !== "text" && node.style.text == null) return;
+    if (!nativeSet("graphic", index, ["style", "fill"])) node.style.fill = text(node.style.fill);
+  });
+  if (option.calendar && typeof option.calendar === "object") {
+    ["dayLabel", "monthLabel", "yearLabel"].forEach(function(part) {
+      if (option.calendar[part] && !nativeSet("calendar", 0, [part, "color"])) option.calendar[part].color = text(option.calendar[part].color);
+    });
+  }
+  if (native == null || native.media == null) {
+    walk(option.media, function(entry) {
+      if (entry && entry.option) viLiftDarkText(entry.option, null, foreground);
+    });
+  }
+}
+
+var viShared = window.VisualizationIntelligence || {};
+viShared.mount = viMount;
+viShared.instance = viInstanceOf;
+viShared.designPatch = viDesignPatch;
+viShared.formatSupplied = viFormatSupplied;
+window.VisualizationIntelligence = viShared;
+
 // The supported class-bound adapter avoids htmlwidgets' per-static-widget global
 // resize/slide closures. VI already observes its own container and disposes that
 // observer. Keep the legacy callback fallback for browsers without ResizeObserver.
@@ -1276,5 +1624,8 @@ var binding={name:viDefinition.name,type:viDefinition.type,
   initialize:viDefinition.factory,
   renderValue:function(el,x,instance){return instance.renderValue(x);}};
 if(typeof ResizeObserver!=='function')binding.resize=function(el,w,h,instance){return instance.resize(w,h);};
-HTMLWidgets.widget(binding);
+/*viHtmlwidgetsOptional*/
+if (typeof HTMLWidgets !== "undefined" && HTMLWidgets && typeof HTMLWidgets.widget === "function") {
+  HTMLWidgets.widget(binding);
+}
 })();
