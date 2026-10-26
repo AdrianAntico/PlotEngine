@@ -87,7 +87,8 @@
   if(is.null(option$grid)) option$grid <- list(top=grid_top,bottom=40,left=28,right=24,containLabel=TRUE)
   else if(is.null(option$grid$top)||option$grid$top%in%c(72,92,110,135)) option$grid$top <- grid_top
   has_axes <- length(option$xAxis) > 0L || length(option$yAxis) > 0L
-  if(is.null(option$media)&&(length(option$grid)||length(option$grid3D))) option$media <- .vi_responsive_media(axes = has_axes)
+  vm_one <- is.list(option$visualMap) && length(option$visualMap) && !is.null(names(option$visualMap)) && !identical(option$visualMap$orient, "horizontal")
+  if(is.null(option$media)&&(length(option$grid)||length(option$grid3D))) option$media <- .vi_responsive_media(axes = has_axes, color_bar = vm_one)
   option
 }
 #' Grouped or signed stacked bars from prepared wide data

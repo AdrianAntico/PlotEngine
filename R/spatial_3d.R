@@ -26,9 +26,28 @@
   ax <- list(type="value",name=if(is.null(label))"" else label,scale=TRUE,nameGap=18,
     axisLabel=list(margin=10,hideOverlap=TRUE),
     nameTextStyle=list(fontSize=13,fontWeight="600"))
-  if(!is.null(readings))ax <- .vi_axis_reading(ax,.vi_reading_policy(readings))
+  if(!is.null(readings)) {
+    ax <- .vi_axis_reading(ax,.vi_reading_policy(readings))
+    finite <- readings[is.finite(readings)]
+    if(length(finite) >= 2L) {
+      span <- diff(range(finite))
+      scale <- max(abs(finite))
+      # A quiet span still receives one full reading. Fewer ticks keep those
+      # readings from stacking on the projected axis.
+      if(is.finite(span) && is.finite(scale) && scale > 0 && span / scale < 0.02) ax$splitNumber <- 4L
+    }
+  }
   if(!is.null(limits)){ax$min<-limits[1];ax$max<-limits[2]}
   ax
+}
+.vi_spatial_label_room <- function(readings, floor = 88L) {
+  finite <- readings[is.finite(readings)]
+  if(!length(finite)) return(as.integer(floor))
+  policy <- .vi_reading_policy(finite)
+  ends <- range(finite)
+  labels <- c(.vi_reading_label(ends[[1L]], policy), .vi_reading_label(ends[[2L]], policy))
+  chars <- max(nchar(labels), 1L, na.rm = TRUE)
+  as.integer(max(as.integer(floor), min(176L, 56L + chars * 10L)))
 }
 .vi_spatial_matrix <- function(...) {
   m <- cbind(...)
@@ -39,8 +58,10 @@
   # The GL axis-name offset for x and y lands inside the box. Those titles
   # sit in the margin. The z title stays on the axis, where it is readable.
   theme <- if(is.null(controls)||is.null(controls$theme))"" else controls$theme
-  ink <- if(grepl("dark|midnight",theme,ignore.case=TRUE))"#9aa8bd" else "#5c6b80"
+  dark <- grepl("dark|midnight", theme, ignore.case=TRUE)
+  ink <- if(dark)"#e8eef6" else "#5c6b80"
   font <- "600 13px \"Segoe UI\", system-ui, sans-serif"
+  z_room <- .vi_spatial_label_room(z_readings, 88L)
   option <- list(
     animation=FALSE,
     tooltip=list(trigger="item"),
@@ -48,7 +69,7 @@
     yAxis3D=.vi_spatial_axis(NULL,ylim,y_readings),
     zAxis3D=.vi_spatial_axis(z_label,zlim,z_readings),
     grid3D=list(
-      top=72,bottom=46,left=88,right=if(is.null(visual))48 else 112,
+      top=72,bottom=46,left=z_room,right=if(is.null(visual))48 else 112,
       boxWidth=120,boxDepth=120,boxHeight=84,
       axisPointer=list(show=TRUE,lineStyle=list(color="#1d4e89")),
       light=list(
@@ -63,6 +84,16 @@
     ),
     series=series
   )
+  if(dark) {
+    option$backgroundColor <- "#0f172a"
+    option$grid3D$environment <- "#0f172a"
+    for(key in c("xAxis3D","yAxis3D","zAxis3D")) {
+      option[[key]]$axisLabel$color <- ink
+      option[[key]]$nameTextStyle$color <- ink
+      option[[key]]$axisLine <- list(lineStyle=list(color="#94a3b8"))
+      option[[key]]$splitLine <- list(lineStyle=list(color="#4b6078"))
+    }
+  }
   if(!is.null(title))option$title <- list(text=title)
   option$legend <- list(show=legend,top=36)
   margin_title <- function(text,position) if(is.null(text)||!nzchar(text))NULL else c(position,list(type="text",style=list(text=text,fill=ink,font=font)))
@@ -72,7 +103,7 @@
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
-  if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label, ink = ink, font = font)
+  if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label, ink = ink, font = font, label_room = z_room)
   # Explicit native opt-in enables matched-vertex paint. Ordinary updates keep
   # supplied coordinates in native readback until the public motion boundary is qualified.
   option$viVisualMotion <- FALSE

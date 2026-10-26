@@ -256,9 +256,9 @@
   if(is.null(config$tooltip$digits)&&(label_js||axis_js)&&is.null(config$native$tooltip$formatter)&&is.null(config$native$tooltip$valueFormatter)) {
     pols<-c(list(reading$default),reading$series,unname(reading$axes))
     digs<-vapply(pols,function(p)if(is.list(p)&&is.numeric(p$digits)&&length(p$digits)==1L)p$digits else 4,numeric(1))
-    fuller<-as.integer(min(12,max(max(digs)+2,6)))
+    fuller<-as.integer(min(15,max(max(digs)+2,6)))
     ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0(
-      "function(v){if(typeof v!=='number'||!isFinite(v))return v;if(v===0)return '0';",
+      "function(v){if(typeof v!=='number'||!isFinite(v))return v;if(v===0)return Object.is(v,-0)?'-0':'0';",
       "var digits=", fuller, ";var a=Math.abs(v);if(a<1e-3||a>=1e6)return v.toExponential(Math.max(0,digits-1));",
       "var t=v.toPrecision(digits);", .vi_reading_trim_js(), "return t;}/*viHover*/"
     )))
@@ -284,14 +284,18 @@
       category_layout<-list(mid=.vi_category_axis(reading$categories,620),narrow=.vi_category_axis(reading$categories,300))
     }
     y_parts<-if(length(ordinary$yAxis)).vi_config_components(ordinary$yAxis) else list()
-    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored),category_layout=category_layout,axes=length(x_parts)>0L||length(y_parts)>0L)
+    vm_parts<-if(length(base$visualMap)).vi_config_components(base$visualMap) else list()
+    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored),category_layout=category_layout,axes=length(x_parts)>0L||length(y_parts)>0L,color_bar=length(vm_parts)==1L&&is.null(config$native$visualMap)&&!identical(vm_parts[[1L]]$orient,"horizontal"))
   }
   if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
     vm<-.vi_config_components(preview$visualMap)[[1L]]
     ordinary$visualMap<-list()
     if(is.null(vm$textStyle$color))ordinary$visualMap$textStyle$color<-fg
     if(is.null(vm$textStyle$fontSize))ordinary$visualMap$textStyle$fontSize<-size
-    if(is.null(vm$text))ordinary$visualMap$text<-c(format(vm$max,digits=17,trim=TRUE),format(vm$min,digits=17,trim=TRUE))
+    if(is.null(vm$text)) {
+      ends<-.vi_endpoint_text(vm$min,vm$max)
+      ordinary$visualMap$text<-if(is.null(ends))c(format(vm$max,digits=17,trim=TRUE),format(vm$min,digits=17,trim=TRUE)) else ends
+    }
     if(!is.null(config$palette)) {
       if(length(config$palette)<2L).vi_parameter_error("palette","heatmap color mapping requires at least two colors","Use a sequential/diverging palette, or native color options explicitly")
       ordinary$visualMap$inRange<-list(color=config$palette)
@@ -320,7 +324,9 @@
 vi_plot_option <- function(x) .vi_chart_try({
   if(!inherits(x,"vi_visualization"))stop("Requires vi_visualization.",call.=FALSE)
   out<-if(is.null(x$specification$configuration)).vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
-  .vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
+  out<-.vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
+  config<-x$specification$configuration
+  .vi_lift_dark_text(out, native=if(is.list(config)) config$native else NULL, foreground=if(is.list(config)) config$foreground else NULL)
 })
 #' Apply or update reusable configuration on any retained chart
 #'

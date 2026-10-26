@@ -1021,6 +1021,61 @@ maturity_network
 
 </details>
 
+## Visual readiness
+
+Dark-canvas text, supplied readings, a narrow stage chart, a quiet surface, and playback controls. These pictures are installed renderings of `inst/examples/visual-maturity-8.R`. The series are supplied demonstration values. They are not new estimates from the Intelligence packages.
+
+Orders and conversion on background `#0f172a`. The previous frame painted the title in the light muted ink. A pixel reading of that title band peaked at luminance about 105, color `(92, 107, 128)`. The same chart now paints the title `#f1f5f9`. The same band peaks at luminance about 244, color `(241, 245, 249)`. The bars still read 42, 53, and 68. Saving that chart and opening it again paints the same background and the same title.
+
+<img src="man/figures/vi-ready-dark-before.png" width="360" alt="Orders and conversion on a dark canvas with a dim title">
+
+<img src="man/figures/vi-ready-dark-after.png" width="360" alt="The same chart with a light title, axis names, and tick labels">
+
+Midnight names already used a light title. The axis names move from the older muted blue toward `#d6dee8`.
+
+<img src="man/figures/vi-ready-midnight-before.png" width="360" alt="Midnight theme before the brighter axis names">
+
+<img src="man/figures/vi-ready-midnight-after.png" width="360" alt="Midnight theme with brighter axis names">
+
+The light chart keeps the report ink. Its background stays white.
+
+<img src="man/figures/vi-ready-light.png" width="360" alt="The same orders chart on a white ground with dark text">
+
+One dark board holds four supplied readings. Ranking scores are 2.4, 1.05, and 0.95. Probabilities are 0.1659, 0.2326, and 0.6015. Terminal prices are call 10.45058 and put 5.573526, drawn as `$10.45058` and `$5.573526`. The dollar axis uses two places on a round tick, so 12 reads `$12.00`. The quiet forecast runs from 0.01207444 to 0.01207502.
+
+<img src="man/figures/vi-ready-board.png" width="720" alt="Dark board of supplied ranking scores, probabilities, dollar prices, and a quiet forecast">
+
+Six stage names at 400px stand on one upright line: Calibration window, Held out sample, Quiet regime, Reported total, Decision point, and Reserve case. The bars still read 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9. The axis title Stage name stays beneath them.
+
+<img src="man/figures/vi-ready-narrow.png" width="280" alt="Upright stage names on a dark canvas at 400px">
+
+The quiet surface uses z = 0.01207444 + 5.8e-7 * x and the dark control theme. The page ground is `#0f172a`. The color bar ends at 0.01207444 and 0.01207502. Z ticks stay on that scale. The camera distance stays 180.
+
+<img src="man/figures/vi-ready-surface.png" width="480" alt="Quiet surface on a dark ground with both color-bar ends visible">
+
+Playback controls sit on the same dark ground. Previous, Play, and Next are present. The status line reads State 1 of 2.
+
+<img src="man/figures/vi-ready-controls.png" width="480" alt="Dark playback controls above a supplied bar frame">
+
+Building an 8,000-row line option three times took 1.53 seconds. Lifting dark text on that option, 200 times, took 0.10 seconds. Four dark point clouds created 8 canvases. Disposing each one set `data-vi-gpu-released` to 1. In that browser pass, `usedJSHeapSize` stayed at 20,500,000. An earlier pass on the same page stayed at 60,300,000. Those numbers are JavaScript heap readings. They are not a GPU memory measurement. The renderer calls `WEBGL_lose_context` before `chart.dispose()`.
+
+A quiet z tick can still meet the z title. A dollar amount smaller than the six-decimal cap can still read as `$0.00`. An explicit formatter or an explicit color still takes precedence. A value that is the same double as its neighbor still shares a reading. `prefers-reduced-motion` skips matched-vertex glide in the installed script. This window did not time that glide in the browser. These checks are not a full accessibility audit.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/visual-maturity-8.R")
+ready_orders
+ready_board
+ready_narrow
+ready_surface
+ready_player
+ready_reopened
+```
+
+</details>
+
 ## Analytical experiences
 
 These boards call installed package outputs and draw those returned values. Layered scene positions are a reading of the returned edges. The packages do not supply x and y.

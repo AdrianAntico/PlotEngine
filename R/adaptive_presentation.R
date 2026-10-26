@@ -1,6 +1,8 @@
 # Context-aware readings and placement. Supplied values, units, and explicit
 # formatters stay untouched. Digits rise only far enough to separate values
-# above float dust, and they stop at 12. The stored number remains exact.
+# above float dust. They stop at 15 significant digits, the decimal width of
+# a double. Endpoint labels that still collide use a 17-digit round trip.
+# The stored number remains exact.
 .vi_reading_finite <- function(values) {
   values <- suppressWarnings(as.numeric(values))
   values[is.finite(values)]
@@ -18,7 +20,46 @@
   if (!length(gaps)) return(4L)
   need <- ceiling(log10(scale / min(gaps))) + 1
   if (!is.finite(need)) return(4L)
-  as.integer(max(4L, min(12L, need)))
+  as.integer(max(4L, min(15L, need)))
+}
+.vi_shown_decimals <- function(values, cap = 6L) {
+  v <- .vi_reading_finite(values)
+  if (!length(v)) return(0L)
+  cap <- as.integer(cap)
+  tol <- 100 * .Machine$double.eps
+  for (d in 0:cap) {
+    if (all(abs(round(v, d) - v) <= tol * pmax(1, abs(v)))) return(as.integer(d))
+  }
+  cap
+}
+.vi_reading_notation <- function(values) {
+  v <- abs(.vi_reading_finite(values))
+  v <- v[v > 0]
+  if (!length(v)) return("decimal")
+  med <- stats::median(v)
+  if (!is.finite(med)) return("decimal")
+  if (med < 1e-3 || med >= 1e6) return("scientific")
+  if (any(v < 1e-3 | v >= 1e6)) return("mixed")
+  "decimal"
+}
+.vi_currency_symbol <- function(unit) {
+  key <- tolower(trimws(if (is.character(unit) && length(unit) == 1L && !is.na(unit)) unit else ""))
+  switch(key,
+    usd = "$", dollar = "$", dollars = "$",
+    eur = "\u20ac", euro = "\u20ac", euros = "\u20ac",
+    gbp = "\u00a3",
+    jpy = "\u00a5", cny = "\u00a5",
+    ""
+  )
+}
+.vi_currency_body <- function(value, fraction) {
+  body <- formatC(abs(value), format = "f", digits = fraction, big.mark = ",")
+  body <- sub("(\\.[0-9]*[1-9])0+$", "\\1", body)
+  body <- sub("\\.0+$", "", body)
+  if (!grepl(".", body, fixed = TRUE)) return(paste0(body, ".00"))
+  frac <- sub(".*\\.", "", body)
+  if (nchar(frac) < 2L) body <- paste0(body, strrep("0", 2L - nchar(frac)))
+  body
 }
 .vi_to_precision <- function(value, digits) {
   digits <- as.integer(digits)
@@ -45,14 +86,21 @@
   kind <- policy$kind
   unit <- if (is.character(policy$unit) && length(policy$unit) == 1L && !is.na(policy$unit)) policy$unit else ""
   if (value == 0) {
-    if (identical(kind, "currency")) return(paste(formatC(0, format = "f", digits = fraction), unit))
-    return("0")
+    neg <- (1 / value) < 0
+    if (identical(kind, "currency")) {
+      symbol <- .vi_currency_symbol(unit)
+      return(paste0(if (neg) "-" else "", if (nzchar(symbol)) symbol else "", .vi_currency_body(0, fraction), if (!nzchar(symbol) && nzchar(unit)) paste0(" ", unit) else ""))
+    }
+    return(if (neg) "-0" else "0")
+  }
+  if (identical(kind, "currency")) {
+    symbol <- .vi_currency_symbol(unit)
+    return(paste0(if (value < 0) "-" else "", if (nzchar(symbol)) symbol else "", .vi_currency_body(value, fraction), if (!nzchar(symbol) && nzchar(unit)) paste0(" ", unit) else ""))
   }
   a <- abs(value)
   if (a < 1e-3 || a >= 1e6) return(formatC(value, format = "e", digits = max(0L, digits - 1L)))
-  if (identical(kind, "currency")) return(paste(formatC(value, format = "f", digits = fraction, big.mark = ","), unit))
   if (identical(kind, "percent")) {
-    t <- .vi_reading_trim(.vi_to_precision(value, digits))
+    t <- .vi_reading_trim(formatC(value, format = "f", digits = max(0L, fraction)))
     return(if (identical(unit, "%")) paste0(t, "%") else paste(t, unit))
   }
   if (identical(kind, "proportion")) return(.vi_reading_trim(formatC(value, format = "f", digits = fraction)))
@@ -73,8 +121,10 @@
   policy <- .vi_reading_policy(c(low, high))
   labels <- c(.vi_reading_label(high, policy), .vi_reading_label(low, policy))
   if (!identical(labels[[1L]], labels[[2L]])) return(labels)
-  policy$digits <- 12L
-  c(.vi_reading_label(high, policy), .vi_reading_label(low, policy))
+  policy$digits <- 15L
+  labels <- c(.vi_reading_label(high, policy), .vi_reading_label(low, policy))
+  if (!identical(labels[[1L]], labels[[2L]]) || high == low) return(labels)
+  format(c(high, low), trim = TRUE, digits = 17, scientific = FALSE)
 }
 .vi_reading_scientific <- function(values) {
   v <- abs(.vi_reading_finite(values))
@@ -116,9 +166,17 @@
   finite <- .vi_reading_finite(values)
   kind <- .vi_reading_kind(unit, finite)
   digits <- .vi_reading_digits(finite)
-  fraction <- if (identical(kind, "currency")) .vi_reading_currency_fraction(finite) else if (identical(kind, "proportion")) .vi_reading_proportion_fraction(finite) else digits
+  notation <- .vi_reading_notation(finite)
+  shown <- .vi_shown_decimals(finite, 6L)
+  fraction <- if (identical(kind, "currency")) {
+    as.integer(min(6L, max(.vi_reading_currency_fraction(finite), shown, 2L)))
+  } else if (identical(kind, "proportion")) {
+    as.integer(min(6L, max(.vi_reading_proportion_fraction(finite), shown)))
+  } else if (identical(kind, "percent")) {
+    as.integer(min(4L, shown))
+  } else digits
   declared <- if (!identical(kind, "number") && is.character(unit) && length(unit) == 1L && !is.na(unit) && nzchar(unit)) unit else ""
-  list(digits = as.integer(digits), fraction = as.integer(fraction), kind = kind, unit = as.character(declared), scientific = .vi_reading_scientific(finite))
+  list(digits = as.integer(digits), fraction = as.integer(fraction), kind = kind, unit = as.character(declared), scientific = !identical(notation, "decimal"), notation = notation)
 }
 .vi_reading_needs_axis <- function(policy) {
   isTRUE(policy$digits > 4L) || !identical(policy$kind, "number") || isTRUE(policy$scientific)
@@ -142,11 +200,17 @@
     "function(p){var v=p,key=", field, ";if(p&&typeof p==='object'){v=p.value;if(Array.isArray(v)){var at=typeof key==='number'?key:(p.dimensionNames?p.dimensionNames.indexOf(key):-1);v=at>=0?v[at]:v[v.length-1];}else if(v&&typeof v==='object'){if(key==null&&p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key!=null?v[key]:(v.value==null?NaN:v.value);}}",
     "if(typeof v!=='number'||!isFinite(v))return '';",
     "var digits=", as.integer(policy$digits), ",fraction=", as.integer(policy$fraction),
-    ",kind=", .vi_js_string(policy$kind), ",unit=", .vi_js_string(policy$unit), ";",
-    "if(v===0){if(kind==='currency')return (0).toLocaleString(undefined,{minimumFractionDigits:fraction,maximumFractionDigits:fraction})+' '+unit;return '0';}",
-    "var a=Math.abs(v);if(a<1e-3||a>=1e6)return v.toExponential(Math.max(0,digits-1));",
-    "if(kind==='currency')return v.toLocaleString(undefined,{minimumFractionDigits:fraction,maximumFractionDigits:fraction})+' '+unit;",
-    "if(kind==='percent'){var t=v.toPrecision(digits);", trim, "return unit==='%'?t+'%':t+' '+unit;}",
+    ",kind=", .vi_js_string(policy$kind), ",unit=", .vi_js_string(policy$unit),
+    ",notation=", .vi_js_string(if (is.null(policy$notation)) "decimal" else policy$notation), ";",
+    "var sym='';var key=String(unit||'').toLowerCase();",
+    "if(key==='usd'||key==='dollar'||key==='dollars')sym='$';",
+    "else if(key==='eur'||key==='euro'||key==='euros')sym='\\u20ac';",
+    "else if(key==='gbp')sym='\\u00a3';else if(key==='jpy'||key==='cny')sym='\\u00a5';",
+    "function money(v){var neg=v<0||Object.is(v,-0);var body=Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:fraction});if(body.indexOf('.')>=0){var cut=body.replace(/0+$/,'');var frac=cut.slice(cut.indexOf('.')+1);body=frac.length<2?cut+'0'.repeat(2-frac.length):cut;}return (neg?'-':'')+sym+body+(sym?'':(unit?' '+unit:''));}",
+    "if(v===0){if(kind==='currency')return money(v);return Object.is(v,-0)?'-0':'0';}",
+    "var a=Math.abs(v);if(notation==='scientific'||(notation!=='decimal'&&(a<1e-3||a>=1e6)))return v.toExponential(Math.max(0,digits-1));",
+    "if(kind==='currency')return money(v);",
+    "if(kind==='percent'){var t=v.toFixed(fraction);", trim, "return unit==='%'?t+'%':t+' '+unit;}",
     "if(kind==='proportion'){var t=v.toFixed(fraction);", trim, "return t;}",
     "var t=v.toPrecision(digits);", trim, "return t;}/*viReading*/"
   )))
@@ -276,7 +340,7 @@
     subtextStyle = list(width = width, overflow = "break", lineHeight = max(14L, line - 2L))
   )
 }
-.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL, axes = TRUE) {
+.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL, axes = TRUE, color_bar = FALSE) {
   grid_mid <- list(left = 8, right = 12, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   grid_narrow <- list(left = 4, right = 8, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   if (is.numeric(caption_top) && length(caption_top) == 1L && is.finite(caption_top)) {
@@ -299,6 +363,11 @@
   # an axis there makes a narrow frame fail while it renders.
   y_mid <- list(splitNumber = 5, axisLabel = list(hideOverlap = TRUE, margin = 8))
   y_narrow <- list(splitNumber = 4, axisLabel = list(hideOverlap = TRUE, margin = 6))
+  color_scale <- NULL
+  if (isTRUE(color_bar) && isTRUE(axes)) {
+    grid_narrow$bottom <- (if (is.numeric(grid_narrow$bottom)) grid_narrow$bottom else 16L) + 28L
+    color_scale <- list(orient = "horizontal", left = "center", right = "auto", top = "auto", bottom = 6, itemWidth = 140, itemHeight = 10, textStyle = list(fontSize = 10))
+  }
   if (!isTRUE(axes)) {
     grid_mid <- NULL
     grid_narrow <- NULL
@@ -306,6 +375,7 @@
     x_narrow <- NULL
     y_mid <- NULL
     y_narrow <- NULL
+    color_scale <- NULL
   }
   out<-list(
     list(
@@ -323,6 +393,7 @@
       option = drop_null(list(
         grid = grid_narrow,
         legend = list(type = "scroll", itemGap = 6, textStyle = list(fontSize = 11)),
+        visualMap = color_scale,
         xAxis = x_narrow,
         yAxis = y_narrow,
         title = if (isTRUE(title_wrap)) .vi_title_wrap(268, 16) else NULL
@@ -340,7 +411,8 @@
   out
 }
 .vi_spatial_media <- function(x_label = NULL, y_label = NULL, ink = "#5c6b80",
-                              font = "600 13px \"Segoe UI\", system-ui, sans-serif") {
+                              font = "600 13px \"Segoe UI\", system-ui, sans-serif",
+                              label_room = NULL) {
   text_label <- function(text) is.character(text) && length(text) == 1L && !is.na(text) && nzchar(text)
   # Media replaces the graphic array. A position-only element drops the title.
   placed <- function(text, position) {
@@ -351,11 +423,17 @@
     placed(x_label, list(left = 8, right = "auto", top = "auto", bottom = 16)),
     placed(y_label, list(left = 8, right = "auto", top = 84, bottom = "auto"))
   ))
+  mid_left <- 72L
+  narrow_left <- 100L
+  if (is.numeric(label_room) && length(label_room) == 1L && is.finite(label_room)) {
+    mid_left <- as.integer(max(72L, min(150L, label_room)))
+    narrow_left <- as.integer(max(100L, min(128L, label_room)))
+  }
   list(
     list(
       query = list(maxWidth = 700),
       option = list(
-        grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = 72, right = 108, top = 68, bottom = 48),
+        grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = mid_left, right = 108, top = 68, bottom = 48),
         xAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
         yAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
         zAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
@@ -366,7 +444,7 @@
     list(
       query = list(maxWidth = 420),
       option = list(
-        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = 100, right = 36, top = 58, bottom = 48),
+        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48),
         xAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
         yAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
         zAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),

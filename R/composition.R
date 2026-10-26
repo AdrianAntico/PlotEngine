@@ -89,12 +89,29 @@
   )
 }
 
-.vi_composition_css <- function() {
-  paste0(
+.vi_widget_background <- function(widget) {
+  if (inherits(widget, "htmlwidget") && is.list(widget$x) && is.list(widget$x$option)) widget$x$option$backgroundColor else NULL
+}
+.vi_displays_dark <- function(widgets) {
+  leaves <- list()
+  for (item in widgets) {
+    for (leaf in .vi_display_widgets(item)) leaves[[length(leaves) + 1L]] <- leaf
+  }
+  if (!length(leaves)) return(FALSE)
+  dark <- vapply(leaves, function(widget) isTRUE(.vi_color_dark(.vi_widget_background(widget))), logical(1))
+  sum(dark) * 2L >= length(dark)
+}
+.vi_board_dark <- function(x) {
+  if (!length(x$panels)) return(FALSE)
+  dark <- vapply(x$panels, function(panel) isTRUE(.vi_color_dark(.vi_widget_background(panel$widget))), logical(1))
+  sum(dark) * 2L >= length(dark)
+}
+.vi_composition_css <- function(dark = FALSE) {
+  css <- paste0(
     ".vi-tabs,.vi-sections{width:100%;container-type:inline-size;container-name:vi-composition;font-family:\"Segoe UI\",system-ui,-apple-system,sans-serif;color:#18263b;}",
     ".vi-tab-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}",
     ".vi-tab-list button{font:600 13px/1.2 \"Segoe UI\",system-ui,sans-serif;border:1px solid #d5e0ea;",
-    "background:#fff;color:#18263b;border-radius:999px;padding:8px 14px;cursor:pointer;}",
+    "background:#fff;color:#18263b;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;}",
     ".vi-tab-list button.is-selected{background:#1d4e89;border-color:#1d4e89;color:#f8fafc;box-shadow:0 6px 16px rgba(29,78,137,0.25);}",
     ".vi-tab-panel{min-width:0;background:#fff;border:1px solid #e5edf5;border-radius:14px;overflow:hidden;}",
     ".vi-tab-panel .html-widget,.vi-section .html-widget{width:100% !important;height:100% !important;}",
@@ -102,11 +119,21 @@
     ".vi-section{min-width:0;background:#fff;border:1px solid #e5edf5;border-radius:14px;padding:12px 14px;box-shadow:0 8px 22px rgba(15,23,42,0.05);}",
     ".vi-section h2,.vi-section summary{font-size:18px;font-weight:700;color:#18263b;margin:0 0 12px;overflow-wrap:anywhere;line-height:1.25;}",
     ".vi-section summary{cursor:pointer;overflow-wrap:anywhere;}",
-    ".vi-tab-list button{max-width:100%;overflow-wrap:anywhere;}.vi-tab-list button:focus-visible,.vi-tab-panel:focus-visible,.vi-section summary:focus-visible{outline:3px solid #2563eb;outline-offset:3px;}",
-    "@container vi-composition (max-width:700px){.vi-tab-list{gap:6px;}.vi-tab-list button{padding:6px 10px;font-size:12px;}.vi-section{padding:8px 10px;}}",
-    "@container vi-composition (max-width:420px){.vi-tab-list{gap:4px;}.vi-tab-list button{padding:5px 8px;font-size:12px;}",
-    ".vi-section{padding:6px 8px;border-radius:10px;box-shadow:none;margin-bottom:8px;}",
+    ".vi-tab-list button{max-width:100%;overflow-wrap:anywhere;}.vi-tab-list button:focus-visible,.vi-tab-panel:focus-visible,.vi-section summary:focus-visible{outline:3px solid #38bdf8;outline-offset:3px;box-shadow:0 0 0 1px #0f172a;}",
+    "@media (pointer:coarse){.vi-tab-list button{min-height:44px;min-width:44px;}}",
+    "@container vi-composition (max-width:700px){.vi-tab-list{gap:6px;}.vi-tab-list button{padding:8px 12px;font-size:12px;min-height:40px;}.vi-section{padding:8px 10px;}}",
+    "@container vi-composition (max-width:420px){.vi-tab-list{gap:6px;}.vi-tab-list button{padding:8px 12px;font-size:12px;min-height:40px;}",
+    ".vi-section{padding:8px 10px;border-radius:10px;box-shadow:none;margin-bottom:8px;}",
     ".vi-section h2,.vi-section summary{font-size:15px;}}"
+  )
+  if (!isTRUE(dark)) return(css)
+  paste0(css,
+    ".vi-tabs.vi-composition-dark,.vi-sections.vi-composition-dark{color:#e8eef6;}",
+    ".vi-composition-dark .vi-tab-list button{background:#1e293b;color:#e8eef6;border-color:#4b6078;}",
+    ".vi-composition-dark .vi-tab-list button.is-selected{background:#1d4e89;border-color:#1d4e89;color:#f8fafc;}",
+    ".vi-composition-dark .vi-tab-panel,.vi-composition-dark .vi-section{background:#0f172a;border-color:#4b6078;box-shadow:none;}",
+    ".vi-composition-dark .vi-section h2,.vi-composition-dark .vi-section summary{color:#e8eef6;}",
+    ".vi-composition-dark .vi-tab-list button:focus-visible,.vi-composition-dark .vi-tab-panel:focus-visible,.vi-composition-dark .vi-section summary:focus-visible{outline-color:#7dd3fc;}"
   )
 }
 
@@ -197,11 +224,12 @@ vi_tabs_html <- function(x) {
       x$widgets[[i]]
     )
   })
+  dark <- .vi_displays_dark(x$widgets)
   htmltools::browsable(htmltools::tagList(
-    htmltools::tags$style(htmltools::HTML(.vi_composition_css())),
+    htmltools::tags$style(htmltools::HTML(.vi_composition_css(dark))),
     htmltools::tags$div(
       id = root_id,
-      class = "vi-tabs",
+      class = if (dark) "vi-tabs vi-composition-dark" else "vi-tabs",
       `data-vi-tabs` = x$version,
       `data-vi-tabs-link` = if (is.null(x$link)) "" else x$link,
       htmltools::tags$div(class = "vi-tab-list", role = "tablist", `aria-label` = if(is.null(x$label))"Visualization views" else x$label, buttons),
@@ -354,11 +382,12 @@ vi_sections_html <- function(x) {
       )
     }
   })
+  dark <- .vi_displays_dark(x$boards)
   htmltools::browsable(htmltools::tagList(
-    htmltools::tags$style(htmltools::HTML(.vi_composition_css())),
+    htmltools::tags$style(htmltools::HTML(.vi_composition_css(dark))),
     htmltools::tags$div(
       id = root_id,
-      class = "vi-sections",
+      class = if (dark) "vi-sections vi-composition-dark" else "vi-sections",
       style = paste0("gap:", x$section_gap, ";"),
       `data-vi-sections` = x$version,
       `data-vi-sections-link` = if (is.null(x$link)) "" else x$link,

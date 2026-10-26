@@ -36,7 +36,7 @@
     }
    }
    if(s$id=="vi-scene-edges"){p$color<-if(dark)"#cbd5e1" else "#52657a";p$label<-fg;p$background<-if(dark)"#0f172a" else "#ffffff";pseries$data<-lapply(s$data,function(r){r$itemStyle$color<-p$color;r$itemStyle$stroke<-p$color;r})}
-   if(s$id=="vi-scene-groups"){p$fill<-if(dark)"rgba(56,189,248,0.10)" else "rgba(37,99,235,0.06)";p$stroke<-if(dark)"#64748b" else "#94a3b8";p$label<-fg;pseries$data<-lapply(s$data,function(r){r$itemStyle$fill<-p$fill;r$itemStyle$color<-p$fill;r$itemStyle$stroke<-p$stroke;r})}
+   if(s$id=="vi-scene-groups"){p$fill<-if(dark)"rgba(56,189,248,0.10)" else "rgba(37,99,235,0.06)";p$stroke<-"#94a3b8";p$label<-fg;pseries$data<-lapply(s$data,function(r){r$itemStyle$fill<-p$fill;r$itemStyle$color<-p$fill;r$itemStyle$stroke<-p$stroke;r})}
    if(s$id=="vi-scene-notes")p$color<-fg
    pseries$itemPayload<-p
   }

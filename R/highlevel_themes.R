@@ -48,8 +48,8 @@ vi_theme <- function(preset=c("report","midnight","paper","presentation"),palett
   dark <- preset=="midnight"; paper <- preset=="paper"
   bg <- if(dark)"#111827" else if(paper)"#fffdf8" else "#ffffff"
   fg <- if(dark)"#e5e7eb" else "#18263b"
-  muted <- if(dark)"#9aa8bd" else if(paper)"#6d6256" else "#5c6b80"
-  rule <- if(dark)"rgba(148,163,184,0.28)" else if(paper)"#eadfce" else "#e3eaf2"
+  muted <- if(dark)"#d6dee8" else if(paper)"#6d6256" else "#5c6b80"
+  rule <- if(dark)"rgba(148,163,184,0.42)" else if(paper)"#eadfce" else "#e3eaf2"
   harbor <- c("#1d4e89","#e07a2f","#0e8f7a","#c43b52","#6b46c1","#3c7ea6","#c4962c","#4a6741")
   night <- c("#7cb4ff","#ffb15a","#5eead4","#fb7185","#c4b5fd","#7dd3fc","#f5d27a","#9dcc8a")
   if(is.null(palette)) palette <- if(dark) night else harbor
@@ -71,7 +71,7 @@ vi_theme <- function(preset=c("report","midnight","paper","presentation"),palett
   tip_bg <- if(dark) "rgba(15,23,42,0.96)" else "rgba(255,255,255,0.98)"
   tip_shadow <- if(dark) "border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.38);" else "border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.12);"
   ax <- list(
-    axisLine=list(lineStyle=list(color=if(dark)"rgba(148,163,184,0.45)" else if(paper)"#d9cbb8" else "#c5d0dc",width=1)),
+    axisLine=list(lineStyle=list(color=if(dark)"rgba(214,222,232,0.78)" else if(paper)"#d9cbb8" else "#c5d0dc",width=1)),
     axisTick=list(show=FALSE),
     axisLabel=list(color=fg,fontSize=size,fontFamily=font,margin=12,hideOverlap=TRUE),
     nameTextStyle=list(color=muted,fontSize=size,fontFamily=font,fontWeight="600"),
@@ -251,4 +251,183 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
   if(!is.null(theme)){.vi_theme_check(theme);chart$specification$presentation<-list(theme=theme,series=list(),options=list())}
   vi_chart(vi_plot_option(chart),chart$specification$controls)
   chart
+}
+
+# Relative luminance of a hex or rgb/rgba color. Gradients use the first stop.
+.vi_hex_luminance <- function(hex) {
+  if (!is.character(hex) || length(hex) != 1L || is.na(hex) || !nzchar(hex)) return(NA_real_)
+  h <- hex
+  if (grepl("^rgba?\\(", h, ignore.case = TRUE)) {
+    nums <- as.numeric(regmatches(h, gregexpr("-?[0-9.]+", h, perl = TRUE))[[1L]])
+    if (length(nums) < 3L) return(NA_real_)
+    h <- sprintf("#%02x%02x%02x", nums[[1L]], nums[[2L]], nums[[3L]])
+  }
+  if (grepl("^#[0-9A-Fa-f]{3}$", h)) {
+    chars <- strsplit(substring(h, 2L, 4L), "", fixed = FALSE)[[1L]]
+    h <- paste0("#", paste0(chars, chars, collapse = ""))
+  }
+  if (!grepl("^#[0-9A-Fa-f]{6}$", h)) return(NA_real_)
+  channel <- strtoi(substring(h, c(2L, 4L, 6L), c(3L, 5L, 7L)), 16L) / 255
+  linear <- ifelse(channel <= 0.03928, channel / 12.92, ((channel + 0.055) / 1.055) ^ 2.4)
+  0.2126 * linear[[1L]] + 0.7152 * linear[[2L]] + 0.0722 * linear[[3L]]
+}
+.vi_color_dark <- function(color) {
+  if (is.list(color) && !is.null(color$colorStops) && length(color$colorStops)) {
+    return(isTRUE(.vi_color_dark(color$colorStops[[1L]]$color)))
+  }
+  lum <- .vi_hex_luminance(if (is.character(color) && length(color)) color[[1L]] else NA_character_)
+  !is.na(lum) && lum < 0.18
+}
+.vi_native_color_set <- function(native, root, index, rest) {
+  if (is.null(native) || !is.list(native) || is.null(native[[root]])) return(FALSE)
+  node <- native[[root]]
+  single <- is.list(node) && length(node) && !is.null(names(node)) && all(nzchar(names(node)))
+  if (!single) {
+    if (!is.list(node) || index > length(node)) return(FALSE)
+    node <- node[[index]]
+  }
+  for (key in rest) {
+    if (!is.list(node) || is.null(node[[key]])) return(FALSE)
+    node <- node[[key]]
+  }
+  TRUE
+}
+# Light presentation ink on a dark canvas is the shared contrast failure.
+# Explicit foreground and native colors stay. Series paints and color scales stay.
+.vi_lift_dark_text <- function(option, native = NULL, foreground = NULL, force = FALSE) {
+  if (!is.list(option)) return(option)
+  dark <- isTRUE(force) || isTRUE(.vi_color_dark(option$backgroundColor))
+  if (!dark) return(option)
+  ink <- "#f1f5f9"
+  muted <- "#d6dee8"
+  line <- "#94a3b8"
+  rule <- "#4b6078"
+  protected <- function(color) {
+    is.character(foreground) && length(foreground) == 1L && !is.na(foreground) &&
+      is.character(color) && length(color) == 1L && !is.na(color) &&
+      identical(tolower(color), tolower(foreground))
+  }
+  text <- function(color) {
+    if (protected(color) || !is.character(color) || length(color) != 1L || is.na(color)) return(color)
+    key <- tolower(color)
+    if (key %in% c("#18263b", "#14253d")) return(ink)
+    if (key %in% c("#5c6b80", "#6d6256", "#9aa8bd", "#52657a")) return(muted)
+    color
+  }
+  stroke <- function(color) {
+    if (protected(color) || !is.character(color) || length(color) != 1L || is.na(color)) return(color)
+    key <- tolower(color)
+    if (key %in% c("#c5d0dc", "#d9cbb8", "#64748b")) return(line)
+    color
+  }
+  grid <- function(color) {
+    if (protected(color) || !is.character(color) || length(color) != 1L || is.na(color)) return(color)
+    key <- tolower(color)
+    if (key %in% c("#e3eaf2", "#e2e8f0", "#eadfce", "#334155")) return(rule)
+    color
+  }
+  one <- function(node, root, index) {
+    if (!is.list(node)) return(node)
+    if (is.list(node$axisLabel) && !.vi_native_color_set(native, root, index, c("axisLabel", "color"))) node$axisLabel$color <- text(node$axisLabel$color)
+    if (is.list(node$nameTextStyle) && !.vi_native_color_set(native, root, index, c("nameTextStyle", "color"))) node$nameTextStyle$color <- text(node$nameTextStyle$color)
+    if (is.list(node$axisLine$lineStyle) && !.vi_native_color_set(native, root, index, c("axisLine", "lineStyle", "color"))) node$axisLine$lineStyle$color <- stroke(node$axisLine$lineStyle$color)
+    if (is.list(node$splitLine$lineStyle) && !.vi_native_color_set(native, root, index, c("splitLine", "lineStyle", "color"))) node$splitLine$lineStyle$color <- grid(node$splitLine$lineStyle$color)
+    if (is.list(node$textStyle) && !.vi_native_color_set(native, root, index, c("textStyle", "color"))) node$textStyle$color <- text(node$textStyle$color)
+    node
+  }
+  put <- function(original, comps) {
+    if (is.null(original)) return(NULL)
+    single <- is.list(original) && length(original) && !is.null(names(original)) && all(nzchar(names(original)))
+    if (single) comps[[1L]] else comps
+  }
+  if (is.list(option$textStyle) && !.vi_native_color_set(native, "textStyle", 1L, "color")) option$textStyle$color <- text(option$textStyle$color)
+  if (!is.null(option$title)) {
+    comps <- .vi_config_components(option$title)
+    comps <- lapply(seq_along(comps), function(i) {
+      node <- comps[[i]]
+      if (is.list(node$textStyle) && !.vi_native_color_set(native, "title", i, c("textStyle", "color"))) node$textStyle$color <- text(node$textStyle$color)
+      if (is.list(node$subtextStyle) && !.vi_native_color_set(native, "title", i, c("subtextStyle", "color"))) node$subtextStyle$color <- text(node$subtextStyle$color)
+      node
+    })
+    option$title <- put(option$title, comps)
+  }
+  if (!is.null(option$legend)) {
+    comps <- .vi_config_components(option$legend)
+    comps <- lapply(seq_along(comps), function(i) one(comps[[i]], "legend", i))
+    option$legend <- put(option$legend, comps)
+  }
+  if (is.list(option$tooltip)) {
+    tip_bg <- option$tooltip$backgroundColor
+    light_tip <- is.character(tip_bg) && length(tip_bg) == 1L && tolower(tip_bg) %in% c("rgba(255,255,255,0.98)", "#ffffff", "#fff", "white")
+    if (light_tip && !.vi_native_color_set(native, "tooltip", 1L, "backgroundColor")) {
+      option$tooltip$backgroundColor <- "rgba(15,23,42,0.96)"
+      if (!.vi_native_color_set(native, "tooltip", 1L, "borderColor")) option$tooltip$borderColor <- "rgba(148,163,184,0.45)"
+      if (is.character(option$tooltip$extraCssText) && grepl("rgba\\(15,23,42,0.12\\)", option$tooltip$extraCssText)) {
+        option$tooltip$extraCssText <- "border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.38);"
+      }
+    }
+    if (is.list(option$tooltip$textStyle) && !.vi_native_color_set(native, "tooltip", 1L, c("textStyle", "color"))) {
+      option$tooltip$textStyle$color <- text(option$tooltip$textStyle$color)
+    }
+  }
+  for (root in c("xAxis", "yAxis", "xAxis3D", "yAxis3D", "zAxis3D", "parallelAxis", "singleAxis", "angleAxis", "radiusAxis")) {
+    if (is.null(option[[root]])) next
+    comps <- .vi_config_components(option[[root]])
+    comps <- lapply(seq_along(comps), function(i) one(comps[[i]], root, i))
+    option[[root]] <- put(option[[root]], comps)
+  }
+  if (!is.null(option$series)) {
+    comps <- .vi_config_components(option$series)
+    comps <- lapply(seq_along(comps), function(i) {
+      node <- comps[[i]]
+      if (!is.list(node)) return(node)
+      if (is.list(node$label) && !.vi_native_color_set(native, "series", i, c("label", "color"))) {
+        before <- node$label$color
+        node$label$color <- text(before)
+        if (!identical(before, node$label$color) && is.character(node$label$textBorderColor) && tolower(node$label$textBorderColor) %in% c("#ffffff", "#fff")) {
+          if (!.vi_native_color_set(native, "series", i, c("label", "textBorderColor"))) node$label$textBorderColor <- "#0f172a"
+        }
+      }
+      for (part in c("axisLabel", "title", "detail")) {
+        if (is.list(node[[part]]) && !.vi_native_color_set(native, "series", i, c(part, "color"))) node[[part]]$color <- text(node[[part]]$color)
+      }
+      if (is.null(node$select) && node$type %in% c("bar", "line", "scatter", "graph") && !.vi_native_color_set(native, "series", i, c("select", "itemStyle", "borderColor"))) {
+        node$select <- list(itemStyle = list(borderWidth = 2, borderColor = "#f8fafc"))
+      }
+      node
+    })
+    option$series <- put(option$series, comps)
+  }
+  if (!is.null(option$visualMap)) {
+    comps <- .vi_config_components(option$visualMap)
+    comps <- lapply(seq_along(comps), function(i) {
+      node <- comps[[i]]
+      if (is.list(node$textStyle) && !.vi_native_color_set(native, "visualMap", i, c("textStyle", "color"))) node$textStyle$color <- text(node$textStyle$color)
+      node
+    })
+    option$visualMap <- put(option$visualMap, comps)
+  }
+  if (!is.null(option$graphic)) {
+    comps <- .vi_config_components(option$graphic)
+    comps <- lapply(seq_along(comps), function(i) {
+      node <- comps[[i]]
+      if (!is.list(node) || !is.list(node$style)) return(node)
+      if (!identical(node$type, "text") && is.null(node$style$text)) return(node)
+      if (!.vi_native_color_set(native, "graphic", i, c("style", "fill"))) node$style$fill <- text(node$style$fill)
+      node
+    })
+    option$graphic <- put(option$graphic, comps)
+  }
+  if (is.list(option$calendar)) {
+    for (part in c("dayLabel", "monthLabel", "yearLabel")) {
+      if (is.list(option$calendar[[part]]) && !.vi_native_color_set(native, "calendar", 1L, c(part, "color"))) option$calendar[[part]]$color <- text(option$calendar[[part]]$color)
+    }
+  }
+  if (!isTRUE(force) && is.null(native$media) && is.list(option$media)) {
+    option$media <- lapply(option$media, function(entry) {
+      if (is.list(entry$option)) entry$option <- .vi_lift_dark_text(entry$option, native = NULL, foreground = foreground, force = TRUE)
+      entry
+    })
+  }
+  option
 }

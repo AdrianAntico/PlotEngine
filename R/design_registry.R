@@ -111,7 +111,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(is.null(design$font_family))design$font_family<-if(design$style=="scientific")"Georgia, serif" else "system-ui, sans-serif"
  fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
  patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
-  textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20),subtextStyle=list(color=if(dark)"#cbd5e1" else "#52657a",overflow="break",lineHeight=16)),
+  textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20),subtextStyle=list(color=if(dark)"#e2e8f0" else "#52657a",overflow="break",lineHeight=16)),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
  if(!is.null(design$font_family)) {
   patch$textStyle$fontFamily<-design$font_family
@@ -137,8 +137,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  }
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
  axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
- axis$axisLine<-list(lineStyle=list(color=if(design$contrast=="high"){if(dark)"#cbd5e1" else "#334155"} else if(dark)"#64748b" else "#94a3b8"))
- axis$splitLine$lineStyle<-list(color=if(dark)"#334155" else "#e2e8f0",type=if(design$style=="scientific")"solid" else "dashed")
+ axis$axisLine<-list(lineStyle=list(color=if(design$contrast=="high"){if(dark)"#e2e8f0" else "#334155"} else "#94a3b8"))
+ axis$splitLine$lineStyle<-list(color=if(dark)"#4b6078" else "#e2e8f0",type=if(design$style=="scientific")"solid" else "dashed")
  if(design$style=="presentation")patch$legend$itemGap<-22
  if(design$style=="minimal")patch$legend$itemGap<-8
  if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
@@ -243,6 +243,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   }
   chart$option<-.vi_native_resolve(option,user=patch)
   if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
+  chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   if(!is.null(chart$scene))chart$scene$design<-design
  }
  chart

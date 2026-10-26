@@ -49,13 +49,32 @@ var viDefinition={
       glideToken += 1;
       if(glideFrame!==null){cancelAnimationFrame(glideFrame);glideFrame=null;}
     }
+    function releaseGpu(root) {
+      var released = 0; /*viGpuRelease*/
+      if (!root || typeof root.querySelectorAll !== "function") return released;
+      var canvases = root.querySelectorAll("canvas");
+      for (var i = 0; i < canvases.length; i++) {
+        var gl = null;
+        var kinds = ["webgl2", "webgl", "experimental-webgl"];
+        for (var k = 0; k < kinds.length && !gl; k++) {
+          try { gl = canvases[i].getContext(kinds[k]); } catch (ignore) { gl = null; }
+        }
+        if (!gl || (typeof gl.isContextLost === "function" && gl.isContextLost())) continue;
+        try {
+          var ext = gl.getExtension("WEBGL_lose_context");
+          if (ext && typeof ext.loseContext === "function") { ext.loseContext(); released += 1; }
+        } catch (ignore2) {}
+      }
+      try { root.setAttribute("data-vi-gpu-released", String(released)); } catch (ignore3) {}
+      return released;
+    }
     function dispose() {
       stopGlide();
       unbind();
       if(observer){observer.disconnect();observer=null;}
       if(window.VIPlayer)window.VIPlayer.dispose(el);
       var disposalError=null;
-      try{if(chartLive())chart.dispose();}
+      try{if(chartLive()){releaseGpu(el);chart.dispose();}}
       catch(e){disposalError=String(e.message||e);throw e;}
       finally{
         try{if(window.VisualizationIntelligence&&window.VisualizationIntelligence._disposed)window.VisualizationIntelligence._disposed(el,chart,disposalError);}
@@ -387,8 +406,8 @@ var viDefinition={
 
     function viTheme(dark) {
       var ink = dark ? "#e5e7eb" : "#18263b";
-      var muted = dark ? "#9aa8bd" : "#5c6b80";
-      var rule = dark ? "rgba(148,163,184,0.28)" : "#e3eaf2";
+      var muted = dark ? "#d6dee8" : "#5c6b80";
+      var rule = dark ? "rgba(214,222,232,0.42)" : "#e3eaf2";
       var accent = dark ? "#7cb4ff" : "#1d4e89";
       var palette = dark
         ? ["#7cb4ff", "#ffb15a", "#5eead4", "#fb7185", "#c4b5fd", "#7dd3fc", "#f5d27a", "#9dcc8a"]
@@ -421,7 +440,7 @@ var viDefinition={
         return {
           axisLine: {
             show: !split,
-            lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc", width: 1 }
+            lineStyle: { color: dark ? "rgba(214,222,232,0.78)" : "#c5d0dc", width: 1 }
           },
           axisTick: { show: false },
           axisLabel: { color: ink, fontSize: 12, fontFamily: viFont, margin: 12, hideOverlap: true },
@@ -487,7 +506,8 @@ var viDefinition={
           symbol: "circle",
           symbolSize: 7,
           smooth: false,
-          emphasis: { focus: "series", lineStyle: { width: 3.5 } }
+          emphasis: { focus: "series", lineStyle: { width: 3.5 } },
+          select: { lineStyle: { width: 3.5 }, itemStyle: { borderWidth: 2, borderColor: dark ? "#f8fafc" : "#18263b" } }
         },
         bar: {
           barMaxWidth: 64,
@@ -497,7 +517,8 @@ var viDefinition={
             shadowColor: dark ? "rgba(0,0,0,0.35)" : "rgba(15,23,42,0.10)",
             shadowOffsetY: 2
           },
-          emphasis: { focus: "series" }
+          emphasis: { focus: "series" },
+          select: { itemStyle: { borderWidth: 2, borderColor: dark ? "#f8fafc" : "#18263b" } }
         },
         scatter: {
           symbolSize: 12,
@@ -505,7 +526,8 @@ var viDefinition={
             shadowBlur: 6,
             shadowColor: dark ? "rgba(0,0,0,0.35)" : "rgba(15,23,42,0.12)"
           },
-          emphasis: { focus: "series", scale: 1.25 }
+          emphasis: { focus: "series", scale: 1.25 },
+          select: { itemStyle: { borderWidth: 2, borderColor: dark ? "#f8fafc" : "#18263b" } }
         },
         pie: {
           itemStyle: {
@@ -560,7 +582,8 @@ var viDefinition={
           itemStyle: { borderWidth: 1, borderColor: dark ? "rgba(255,255,255,0.7)" : "#ffffff" },
           lineStyle: { width: 1.5, opacity: 0.75, curveness: 0.08 },
           label: { color: ink, fontFamily: viFont, fontWeight: "600" },
-          emphasis: { focus: "adjacency" }
+          emphasis: { focus: "adjacency" },
+          select: { itemStyle: { borderWidth: 2, borderColor: dark ? "#f8fafc" : "#18263b" } }
         },
         treemap: {
           itemStyle: { borderWidth: 2, gapWidth: 2, borderColor: dark ? "#111827" : "#ffffff" },
@@ -613,7 +636,7 @@ var viDefinition={
         },
         grid3D: {
           environment: dark ? "#101826" : "#ffffff",
-          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          axisLine: { lineStyle: { color: dark ? "rgba(214,222,232,0.78)" : "#c5d0dc" } },
           axisPointer: {
             show: true,
             lineStyle: { color: accent },
@@ -640,19 +663,19 @@ var viDefinition={
         xAxis3D: {
           nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
           axisLabel: { color: ink, fontFamily: viFont, textStyle: { color: ink, fontFamily: viFont } },
-          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          axisLine: { lineStyle: { color: dark ? "rgba(214,222,232,0.78)" : "#c5d0dc" } },
           splitLine: { lineStyle: { color: rule } }
         },
         yAxis3D: {
           nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
           axisLabel: { color: ink, fontFamily: viFont, textStyle: { color: ink, fontFamily: viFont } },
-          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          axisLine: { lineStyle: { color: dark ? "rgba(214,222,232,0.78)" : "#c5d0dc" } },
           splitLine: { lineStyle: { color: rule } }
         },
         zAxis3D: {
           nameTextStyle: { color: muted, fontFamily: viFont, fontWeight: "600" },
           axisLabel: { color: ink, fontFamily: viFont, textStyle: { color: ink, fontFamily: viFont } },
-          axisLine: { lineStyle: { color: dark ? "rgba(148,163,184,0.45)" : "#c5d0dc" } },
+          axisLine: { lineStyle: { color: dark ? "rgba(214,222,232,0.78)" : "#c5d0dc" } },
           splitLine: { lineStyle: { color: rule } }
         },
         scatter3D: {
@@ -1114,7 +1137,7 @@ var viDefinition={
       if (document.getElementById("vi-focus-style")) return;
       var style = document.createElement("style");
       style.id = "vi-focus-style";
-      style.textContent = ".html-widget:focus-visible{outline:3px solid #2563eb;outline-offset:2px;}";
+      style.textContent = ".html-widget:focus-visible{outline:3px solid #38bdf8;outline-offset:2px;box-shadow:0 0 0 1px #0f172a;}"; /*viFocusHalo*/
       (document.head || document.documentElement).appendChild(style);
     }
 
@@ -1169,7 +1192,8 @@ var viDefinition={
             }
             return true;
           }
-          if (!plan) {
+          var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); /*viReducedGlide*/
+          if (!plan || reduceMotion) {
             applySpatial(nextOption, "supplied", 1);
           } else {
             var started = (window.performance && performance.now) ? performance.now() : Date.now();
@@ -1213,6 +1237,7 @@ var viDefinition={
         }
         unbind();
         if (chartLive()) {
+          releaseGpu(el);
           chart.dispose();
         }
         chart = null;
