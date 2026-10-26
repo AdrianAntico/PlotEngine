@@ -42,6 +42,28 @@ def _axes(option: dict, patch: dict) -> dict:
         else: out[k]=deepcopy(v)
     return out
 
+def presentation_patch(before: dict,after: dict) -> dict:
+    """Small native presentation patch; supplied observations never enter it."""
+    patch={}
+    for k,v in after.items():
+        if k=='dataset':
+            if before.get(k) is not v:raise VIError('VI_LIVE_STYLE: data changed; use update()')
+            continue
+        if k=='series':
+            old=before.get(k,[])
+            if len(old)!=len(v):raise VIError('VI_LIVE_STYLE: series count changed; use update()')
+            changes=[];modified=False
+            for a,b in zip(old,v):
+                item={'id':a['id']} if a.get('id') is not None else {}
+                for field,value in b.items():
+                    if field in ('data','encode','datasetIndex','id','type','coordinateSystem'):
+                        if a.get(field) is not value and a.get(field)!=value:raise VIError('VI_LIVE_STYLE: mapping/data changed; use update()')
+                    elif a.get(field) is not value and a.get(field)!=value:item[field]=value;modified=True
+                changes.append(item)
+            if modified:patch[k]=changes
+        elif before.get(k) is not v and before.get(k)!=v:patch[k]=v
+    return patch
+
 class Chart:
     """Immutable edits produce retained charts; they do not update a live browser."""
     def __init__(self, option: dict, *, controls: dict | None = None, metadata: dict | None = None,
@@ -155,6 +177,8 @@ class Chart:
             prior=list(self._frame_ops)
             for op in ops:
                 prior=[old for old in prior if old['path'][:len(op['path'])]!=op['path']];prior.append(op)
+            signatures={tuple((x.get('id'),x.get('type')) for x in f['widget']['option'].get('series',[])) for f in self._frames['frames']}
+            if len(signatures)>1 and any(op['path'][0]=='series' for op in prior):raise VIError('VI_FRAME_STYLE: nonuniform series require styling in the Evolution constructor')
             result._frame_ops=prior
         return result
     def to_spec(self) -> dict:

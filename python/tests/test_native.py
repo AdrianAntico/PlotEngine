@@ -247,3 +247,34 @@ def test_closing_python_session_wakes_pending_callers_and_releases_data(df):
 
 def test_factor_identity_matches_existing_r_type():
     assert identity(pl.DataFrame({'id':pl.Series(['a'],dtype=pl.Categorical)}),['id'])==['node:14:integer:factor2:Va']
+
+
+def test_live_style_patch_does_not_include_observations(df):
+    from visualization_intelligence.core import presentation_patch,dumps
+    c=vi.Bars(df,'quarter','actual');changed=c.customize(font_size=18,labels=True)
+    patch=presentation_patch(c._option,changed._option)
+    assert 'dataset' not in patch
+    assert all('data' not in s and 'encode' not in s for s in patch.get('series',[]))
+    assert len(dumps(patch))<500
+
+
+def test_nonuniform_frame_series_style_refuses_unsound_overlay():
+    d=pl.DataFrame({'t':[0,0,1],'g':['A','B','A'],'id':['a','b','a'],'y':[1.,2.,3.]})
+    c=vi.Evolution(d,'id','y',time='t',keys='id',type='bar',group='g')
+    with pytest.raises(vi.VIError,match='nonuniform'):c.customize(labels=True)
+    assert c.customize(font_size=18)._frames is c._frames
+
+
+def test_nanosecond_frame_order_and_supplied_scenario_order():
+    d=pl.DataFrame({'time':[1700000000000000002,1700000000000000001,1700000000000000003],'case':['B','B','A'],'id':['a']*3,'y':[2.,1.,3.]}).with_columns(pl.col('time').cast(pl.Datetime('ns','UTC')))
+    c=vi.Evolution(d,'id','y',time='time',keys='id',scenario='case',type='bar')
+    f=c._frames
+    assert f['navigation']['scenario_labels']==['case=B','case=A']
+    assert '000000001' in f['navigation']['time_labels'][0]
+    assert f['frames'][0]['widget']['option']['dataset'][0]['source']['y']==[1.]
+    assert '000000001' in f['frames'][0]['metadata']['frame']['key']['time']
+
+
+def test_decimal_category_does_not_require_lossy_numeric_conversion():
+    d=pl.DataFrame({'quarter':[Decimal('0.1'),Decimal('0.2')],'value':[1.,2.]})
+    assert vi.Bars(d,'quarter','value').option['dataset'][0]['source']['quarter']==['0.1','0.2']

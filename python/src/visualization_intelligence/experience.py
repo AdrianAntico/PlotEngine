@@ -65,7 +65,20 @@ def _evolve(s,data,designs):
     # Sort only the small frame registry; never reorder supplied observations.
     if fr.get('frame_order','time') not in ('time','supplied'):raise VIError('VI_FRAMES: frame_order is time or supplied')
     if not isinstance(fr.get('interval',1000),(int,float)) or fr.get('interval',1000)<=0:raise VIError('VI_FRAMES: positive interval required')
-    if fr.get('frame_order','time')=='time':groups=sorted(groups,key=lambda g:tuple(str(g[n][0]) for n in scenario)+(g[time][0] is None,g[time][0]))
+    if fr.get('frame_order','time')=='time':
+        # Native Polars ordering retains ns precision. Python datetime scalars
+        # would truncate it, and sorting scenarios would change supplied order.
+        registry=d.select(scenario+[time]).unique(maintain_order=True)
+        position='__vi_position'
+        while position in registry.columns:position+='_'
+        registry=registry.with_row_index(position)
+        if scenario:
+            rank='__vi_scenario'
+            while rank in registry.columns:rank+='_'
+            scenarios=d.select(scenario).unique(maintain_order=True).with_row_index(rank)
+            registry=registry.join(scenarios,on=scenario,how='left',nulls_equal=True).sort([rank,time],nulls_last=True)
+        else:registry=registry.sort(time,nulls_last=True)
+        groups=[groups[i] for i in registry[position].to_list()]
     options=[];frame_keys=[];labels=[];scenario_keys=[];time_keys=[];scenario_labels={}
     recipe=deepcopy(s);recipe['frames']=None
     original=None
@@ -73,10 +86,10 @@ def _evolve(s,data,designs):
         dataset=dict(data);dataset[s['data']]=g
         chart=from_spec(recipe,dataset,designs=designs)
         if original is None:original=chart
-        sk=str(tuple(g[n][0] for n in scenario)) if scenario else 'all'
-        tk=str(g[time].cast(pl.String)[0]);fk=str((sk,tk))
+        sk=str(tuple((str(g[n].dtype),g[n].cast(pl.String)[0]) for n in scenario)) if scenario else 'all'
+        tk=str(g[time].cast(pl.String)[0]);fk=str((sk,str(g[time].dtype),tk))
         if fk in frame_keys:raise VIError('VI_FRAMES: duplicate supplied frame identity')
-        frame_keys.append(fk);labels.append(tk);scenario_keys.append(sk);time_keys.append(tk);scenario_labels[sk]=', '.join(f'{n}={g[n][0]}' for n in scenario) or 'All supplied states'
+        frame_keys.append(fk);labels.append(tk);scenario_keys.append(sk);time_keys.append(tk);scenario_labels[sk]=', '.join(f'{n}={g[n].cast(pl.String)[0]}' for n in scenario) or 'All supplied states'
         from ._data import transport
         coordinates,types=transport(g.head(1),scenario+[time])
         chart._metadata['frame']=dict(key={n:v[0] for n,v in coordinates.items()},key_types=types,index=i+1)

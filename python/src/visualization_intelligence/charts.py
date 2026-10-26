@@ -43,7 +43,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     groups=d.partition_by(group,maintain_order=True) if group else [d]
     for gi,sub in enumerate(groups):
         g=sub[group][0] if group and sub.height else None
-        src,sch=transport(sub,cols,text={XVar} if axis_type=='category' and sub[XVar].dtype.is_integer() else set())
+        src,sch=transport(sub,cols,text={XVar} if axis_type=='category' and (sub[XVar].dtype.is_integer() or isinstance(sub[XVar].dtype,__import__('polars').Decimal)) else set())
         if key_cols:
             src[key_dimension]=sub[key_dimension].to_list()
         sources.append(dict(id=f'vi:data:{gi}',dimensions=list(src),source=src))

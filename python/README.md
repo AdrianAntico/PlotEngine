@@ -100,7 +100,7 @@ Cartesian vectors use the R foundation's `line3D` segments and endpoint marks;
 
 `Scene`, `Network` and `Transitions` consume prepared nodes and relationships,
 including numeric IDs and mapped edge values. They currently use native graph
-layout. Full R nested process-group boxes, orthogonal connector routing and
+layout. Group/relationship selection, full R nested process-group boxes, orthogonal connector routing and
 specialized process annotations are not yet ported. Self relationships remain
 in the graph data; native graph self-loop drawing is not qualified as equivalent
 to R's process painter.
@@ -170,6 +170,7 @@ live.show()                 # Or display live in a local notebook.
 live.wait_ready()
 receipt = live.update(chart.update(df, title="Updated comparison"))
 live.wait_painted(receipt)   # Separate model application from completed paint.
+live.customize(font_size=18, palette=['#2563eb', '#f59e0b'])
 live.update_many({0: chart}) # Board indices are flattened chart order.
 live.dispatch_action({"type": "showTip", "seriesIndex": 0, "dataIndex": 0})
 live.on("click", lambda event: print(event))
@@ -179,7 +180,9 @@ live.close()
 
 Live updates reuse the existing VI bridge. Series addition/removal, option patches,
 supported inline scatter/lines `append_data()`, actions, selection, frame seek,
-play/pause, callbacks and coordinated chart updates are exposed. Native unannotated
+play/pause, callbacks and coordinated chart updates are exposed. `live.customize()` sends small style/event patches, including future-frame
+overlays, without retransmitting mapped datasets. Nonuniform frame series need
+series styling at construction. Native unannotated
 updates report unknown metadata. Renderer/theme initialization changes refuse;
 use presentation options for live styling. Full DOM-composition replacement is
 not supported; update its chart indices instead.

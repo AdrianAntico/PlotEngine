@@ -38,8 +38,8 @@ def modify_spec(s: dict, **patch: Any) -> dict:
 
 def _refs(value, data):
     if isinstance(value,dict):
-        if set(value)=={'javascript'}:return JS(value['javascript'])
-        if set(value)=={'data_ref'}:
+        if set(value)=={'javascript'} and isinstance(value['javascript'],str):return JS(value['javascript'])
+        if set(value)=={'data_ref'} and isinstance(value['data_ref'],str):
             if value['data_ref'] not in data:raise VIError(f"SPEC_DATA: missing external reference {value['data_ref']}")
             return data[value['data_ref']]
         return {k:_refs(v,data) for k,v in value.items()}

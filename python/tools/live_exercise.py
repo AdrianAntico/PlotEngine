@@ -35,8 +35,20 @@ with chart.serve(port=8000,host='0.0.0.0') as live:
     live.play(index=2,interval=200,loop=True);live.pause(index=2);check('Python play pause',live.state(index=2)['playback']['playing'] is False)
     restyled=vi.Evolution(frames,'id','value',time='t',keys='id',type='bar',native={'animation':False}).customize(title='Future live style',font_size=19)
     live.update(restyled,index=2);live.seek(2,index=2)
+    sent=[];original_send=live._send
+    def spy(op,**fields):
+        from visualization_intelligence.core import dumps
+        sent.append({'op':op,'bytes':len(dumps(fields).encode('utf-8')),'has_chart':('chart' in fields)})
+        return original_send(op,**fields)
+    live._send=spy
+    live.customize(index=2,title='Tiny future style',font_size=21)
+    live.customize(index=0,font_size=18,labels=True)
+    live._send=original_send
+    check('live presentation sends small patches without frame or data retransmission',all(not r['has_chart'] and r['bytes']<2000 for r in sent))
+    check('live ordinary style retains known supplied metadata',live.state()['metadata_status']=='current')
+    (out/'style-messages.json').write_text(json.dumps(sent,indent=2),encoding='utf-8')
     current=live.state(index=2,include_option=True)
-    check('live frame restyling reaches future supplied frames',current['option']['title'][0]['text']=='Future live style' and current['metadata']['frame']['key']['t']==3)
+    check('live frame restyling reaches future supplied frames',current['option']['title'][0]['text']=='Tiny future style' and current['metadata']['frame']['key']['t']==3)
     live.update_many({0:bars(),2:restyled});live.seek(3,index=2)
     check('coordinated update registers frame lifecycle',live.state(index=2,include_option=True)['option']['title'][0]['text']=='Future live style')
     raw=vi.Chart({'animation':False,'xAxis':{'type':'value'},'yAxis':{'type':'value'},'series':[{'type':'scatter','data':[[1,2]]}]})
