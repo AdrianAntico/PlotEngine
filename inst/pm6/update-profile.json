@@ -1,0 +1,175 @@
+{
+  "elapsed_seconds": 7.69,
+  "total": [
+    {
+      "total.time": 2.51,
+      "total.pct": 100,
+      "self.time": 0,
+      "self.pct": 0,
+      "_row": "\"system.time\""
+    },
+    {
+      "total.time": 2.48,
+      "total.pct": 98.8,
+      "self.time": 0,
+      "self.pct": 0,
+      "_row": "\"vi_update\""
+    },
+    {
+      "total.time": 2.38,
+      "total.pct": 94.82,
+      "self.time": 0.055,
+      "self.pct": 2.19,
+      "_row": "\"tryCatchOne\""
+    },
+    {
+      "total.time": 2.38,
+      "total.pct": 94.82,
+      "self.time": 0.035,
+      "self.pct": 1.39,
+      "_row": "\"tryCatch\""
+    },
+    {
+      "total.time": 2.38,
+      "total.pct": 94.82,
+      "self.time": 0.025,
+      "self.pct": 1,
+      "_row": "\"doTryCatch\""
+    },
+    {
+      "total.time": 2.38,
+      "total.pct": 94.82,
+      "self.time": 0.025,
+      "self.pct": 1,
+      "_row": "\"tryCatchList\""
+    },
+    {
+      "total.time": 2.38,
+      "total.pct": 94.82,
+      "self.time": 0,
+      "self.pct": 0,
+      "_row": "\"force\""
+    },
+    {
+      "total.time": 2.375,
+      "total.pct": 94.62,
+      "self.time": 0,
+      "self.pct": 0,
+      "_row": "\".vi_chart_try\""
+    },
+    {
+      "total.time": 2.37,
+      "total.pct": 94.42,
+      "self.time": 0.005,
+      "self.pct": 0.2,
+      "_row": "\".vi_config_resolve_chart\""
+    },
+    {
+      "total.time": 2.37,
+      "total.pct": 94.42,
+      "self.time": 0,
+      "self.pct": 0,
+      "_row": "\"vi_plot_option\""
+    },
+    {
+      "total.time": 2.32,
+      "total.pct": 92.43,
+      "self.time": 0,
+      "self.pct": 0,
+      "_row": "\"vi_resolve_config\""
+    },
+    {
+      "total.time": 1.81,
+      "total.pct": 72.11,
+      "self.time": 0.11,
+      "self.pct": 4.38,
+      "_row": "\".vi_cfg_merge_into\""
+    }
+  ],
+  "self": [
+    {
+      "self.time": 0.455,
+      "self.pct": 18.13,
+      "total.time": 0.51,
+      "total.pct": 20.32,
+      "_row": "\"sub\""
+    },
+    {
+      "self.time": 0.17,
+      "self.pct": 6.77,
+      "total.time": 0.775,
+      "total.pct": 30.88,
+      "_row": "\".vi_cfg_zero_alias\""
+    },
+    {
+      "self.time": 0.11,
+      "self.pct": 4.38,
+      "total.time": 1.81,
+      "total.pct": 72.11,
+      "_row": "\".vi_cfg_merge_into\""
+    },
+    {
+      "self.time": 0.105,
+      "self.pct": 4.18,
+      "total.time": 0.11,
+      "total.pct": 4.38,
+      "_row": "\"paste0\""
+    },
+    {
+      "self.time": 0.1,
+      "self.pct": 3.98,
+      "total.time": 0.125,
+      "total.pct": 4.98,
+      "_row": "\"%in%\""
+    },
+    {
+      "self.time": 0.085,
+      "self.pct": 3.39,
+      "total.time": 0.655,
+      "total.pct": 26.1,
+      "_row": "\".vi_cfg_keys_match\""
+    },
+    {
+      "self.time": 0.085,
+      "self.pct": 3.39,
+      "total.time": 0.105,
+      "total.pct": 4.18,
+      "_row": "\"grepl\""
+    },
+    {
+      "self.time": 0.075,
+      "self.pct": 2.99,
+      "total.time": 0.08,
+      "total.pct": 3.19,
+      "_row": "\"is.factor\""
+    },
+    {
+      "self.time": 0.07,
+      "self.pct": 2.79,
+      "total.time": 0.075,
+      "total.pct": 2.99,
+      "_row": "\"unique\""
+    },
+    {
+      "self.time": 0.065,
+      "self.pct": 2.59,
+      "total.time": 0.12,
+      "total.pct": 4.78,
+      "_row": "\"startsWith\""
+    },
+    {
+      "self.time": 0.065,
+      "self.pct": 2.59,
+      "total.time": 0.085,
+      "total.pct": 3.39,
+      "_row": "\"anyDuplicated\""
+    },
+    {
+      "self.time": 0.06,
+      "self.pct": 2.39,
+      "total.time": 0.155,
+      "total.pct": 6.18,
+      "_row": "\".node_names_for\""
+    }
+  ]
+}

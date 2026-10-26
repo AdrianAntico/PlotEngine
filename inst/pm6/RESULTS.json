@@ -1,0 +1,114 @@
+{
+  "baseline_sha": "be054b8593c0cc8644b3ef38b12375b036e5dcc5",
+  "runtime_sha": "7c99a6926cc441da19ef9ab76db0f2add2777473",
+  "checked_source_sha": "6d958a0f73dc3225726bbd7b903b65aa2f5d6799",
+  "runtime_equivalence": "Only tests/testthat/test-contract.R differs between runtime and checked source; license-file metadata assertion correction.",
+  "status": "PARTIAL; Product-Ready 8+ not demonstrated",
+  "installed_suite": {
+    "expectations": 4339,
+    "failures": 0,
+    "warnings": 0,
+    "skipped": 0,
+    "source_sha": "6d958a0f73dc3225726bbd7b903b65aa2f5d6799"
+  },
+  "r_cmd_check": {
+    "errors": 0,
+    "warnings": 0,
+    "notes": 3,
+    "source_sha": "6d958a0f73dc3225726bbd7b903b65aa2f5d6799",
+    "remaining_notes": [
+      "Historical evidence tar paths",
+      "Existing htmlwidgets:::toJSON dependency",
+      "Existing data.table NSE/global bindings"
+    ]
+  },
+  "browser": {
+    "source_sha": "7c99a6926cc441da19ef9ab76db0f2add2777473",
+    "passed_checks": 40,
+    "receipts": [
+      {
+        "file": "integrated-live.json",
+        "checks": 9
+      },
+      {
+        "file": "integrated-browser.json",
+        "checks": 8
+      },
+      {
+        "file": "queue-main.json",
+        "checks": 4
+      },
+      {
+        "file": "glide-main.json",
+        "checks": 8
+      },
+      {
+        "file": "selection-main.json",
+        "checks": 1
+      },
+      {
+        "file": "resource-main.json",
+        "checks": 2
+      },
+      {
+        "file": "preloaded-browser.json",
+        "checks": 3
+      },
+      {
+        "file": "accessibility-main.json",
+        "checks": 5
+      }
+    ],
+    "scope": "Engineering checks on actual installed R package and Edge; not independent acceptance."
+  },
+  "historical_adverse_receipts": [
+    {
+      "file": "resource-before.json",
+      "classification": "Adverse observation/reproduction; pass flags describe observation, not product acceptance."
+    },
+    {
+      "file": "queue-before.json",
+      "classification": "Adverse observation/reproduction; pass flags describe observation, not product acceptance."
+    },
+    {
+      "file": "glide-before.json",
+      "classification": "Adverse observation/reproduction; pass flags describe observation, not product acceptance."
+    },
+    {
+      "file": "selection-before.json",
+      "classification": "Adverse observation/reproduction; pass flags describe observation, not product acceptance."
+    }
+  ],
+  "performance": {
+    "before_seconds": 7.69,
+    "candidate_seconds": 5.13,
+    "calls": 10,
+    "workload": "Construct callback-bearing Bars and forward through vi_update; includes constructor/update, individual Rprof runs.",
+    "candidate_source": "Pre-commit installed R source incorporated unchanged into cd7b7d5, before owner R merge. Not a timing claim on later main.",
+    "limitations": "No statistical benchmark claim; resolver overhead remains under owner coordination."
+  },
+  "resource_scope": "Eight forced-GC heap/DOM/listener/registry checkpoints per family, 200 ordinary and 32 3D removals; 100-frame player with 200 seeks and 40 style edits. No GPU/driver certification.",
+  "contracts": {
+    "payload": "0.1.1",
+    "update": "1.0.0",
+    "configuration": "0.3.0",
+    "echarts": "6.1.0",
+    "echarts_gl": "2.1.0"
+  },
+  "license_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+  "protected_sources": {
+    "AnalyticsWorkstation": "594781da7f1eaf628c219eda424f65d1f002040d",
+    "AutoPlots": "fd94ec27898eaadb01b1351044cb1fab1591bae3",
+    "working_trees": "Clean; unchanged"
+  },
+  "known_limitations": [
+    "Dark example axis contrast (Grok notified)",
+    "Windows/Edge only; screen-reader/full accessibility audit pending",
+    "Residual 3D heap growth and long-duration GPU/resource behavior unqualified",
+    "Legacy no-ResizeObserver fallback not resource-qualified",
+    "ASCII R locale Unicode-path translation limitation",
+    "POSIXct/int64 limitations retained",
+    "Mount deadline does not preempt synchronous engine code; no cross-engine transactional rollback",
+    "Independent exact-source acceptance pending"
+  ]
+}

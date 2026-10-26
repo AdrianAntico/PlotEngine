@@ -1,0 +1,328 @@
+{
+  "source_sha": "7c99a6926cc441da19ef9ab76db0f2add2777473",
+  "pass": true,
+  "checks": [
+    {
+      "name": "ordinary removed engines disposed at every checkpoint",
+      "pass": true
+    },
+    {
+      "name": "spatial removed engines disposed at every checkpoint",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "measurements": [
+    {
+      "family": "ordinary",
+      "checkpoints": [
+        {
+          "batch": 0,
+          "heap": {
+            "usedSize": 8591780,
+            "totalSize": 11866112,
+            "embedderHeapUsedSize": 1990952,
+            "backingStorageSize": 2012155
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 51,
+            "jsEventListeners": 28
+          }
+        },
+        {
+          "batch": 1,
+          "cycles": 25,
+          "live_removed": 0,
+          "elapsed_ms": 1027,
+          "heap": {
+            "usedSize": 10323568,
+            "totalSize": 13176832,
+            "embedderHeapUsedSize": 2364720,
+            "backingStorageSize": 2012531
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 2,
+          "cycles": 50,
+          "live_removed": 0,
+          "elapsed_ms": 956.6000000238419,
+          "heap": {
+            "usedSize": 10518024,
+            "totalSize": 13176832,
+            "embedderHeapUsedSize": 2394160,
+            "backingStorageSize": 2012931
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 3,
+          "cycles": 75,
+          "live_removed": 0,
+          "elapsed_ms": 946.3000000715256,
+          "heap": {
+            "usedSize": 10694100,
+            "totalSize": 13176832,
+            "embedderHeapUsedSize": 2429864,
+            "backingStorageSize": 2013331
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 4,
+          "cycles": 100,
+          "live_removed": 0,
+          "elapsed_ms": 936.2999999523163,
+          "heap": {
+            "usedSize": 10783296,
+            "totalSize": 13438976,
+            "embedderHeapUsedSize": 2437840,
+            "backingStorageSize": 2013731
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 5,
+          "cycles": 125,
+          "live_removed": 0,
+          "elapsed_ms": 937.3999999761581,
+          "heap": {
+            "usedSize": 10850692,
+            "totalSize": 13701120,
+            "embedderHeapUsedSize": 2438512,
+            "backingStorageSize": 2014131
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 6,
+          "cycles": 150,
+          "live_removed": 0,
+          "elapsed_ms": 938.1000000238419,
+          "heap": {
+            "usedSize": 11068076,
+            "totalSize": 14487552,
+            "embedderHeapUsedSize": 2439896,
+            "backingStorageSize": 2014531
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 7,
+          "cycles": 175,
+          "live_removed": 0,
+          "elapsed_ms": 956,
+          "heap": {
+            "usedSize": 11152208,
+            "totalSize": 13176832,
+            "embedderHeapUsedSize": 2440680,
+            "backingStorageSize": 2014931
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        },
+        {
+          "batch": 8,
+          "cycles": 200,
+          "live_removed": 0,
+          "elapsed_ms": 962.2000000476837,
+          "heap": {
+            "usedSize": 11182620,
+            "totalSize": 12914688,
+            "embedderHeapUsedSize": 2443880,
+            "backingStorageSize": 2015331
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 53,
+            "jsEventListeners": 29
+          }
+        }
+      ]
+    },
+    {
+      "family": "spatial",
+      "checkpoints": [
+        {
+          "batch": 0,
+          "heap": {
+            "usedSize": 6745692,
+            "totalSize": 7933952,
+            "embedderHeapUsedSize": 2204008,
+            "backingStorageSize": 1966913
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 59,
+            "jsEventListeners": 59
+          }
+        },
+        {
+          "batch": 1,
+          "cycles": 4,
+          "live_removed": 0,
+          "elapsed_ms": 372.39999997615814,
+          "heap": {
+            "usedSize": 8092260,
+            "totalSize": 9768960,
+            "embedderHeapUsedSize": 2463848,
+            "backingStorageSize": 1967135
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 2,
+          "cycles": 8,
+          "live_removed": 0,
+          "elapsed_ms": 337.3000000715256,
+          "heap": {
+            "usedSize": 8652052,
+            "totalSize": 9506816,
+            "embedderHeapUsedSize": 2432680,
+            "backingStorageSize": 1967199
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 3,
+          "cycles": 12,
+          "live_removed": 0,
+          "elapsed_ms": 342.2999999523163,
+          "heap": {
+            "usedSize": 8897356,
+            "totalSize": 10031104,
+            "embedderHeapUsedSize": 2399168,
+            "backingStorageSize": 1967263
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 4,
+          "cycles": 16,
+          "live_removed": 0,
+          "elapsed_ms": 336.1999999284744,
+          "heap": {
+            "usedSize": 9069472,
+            "totalSize": 10031104,
+            "embedderHeapUsedSize": 2395560,
+            "backingStorageSize": 1967327
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 5,
+          "cycles": 20,
+          "live_removed": 0,
+          "elapsed_ms": 339.60000002384186,
+          "heap": {
+            "usedSize": 9177228,
+            "totalSize": 10293248,
+            "embedderHeapUsedSize": 2394616,
+            "backingStorageSize": 1967391
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 6,
+          "cycles": 24,
+          "live_removed": 0,
+          "elapsed_ms": 347.39999997615814,
+          "heap": {
+            "usedSize": 9216164,
+            "totalSize": 10031104,
+            "embedderHeapUsedSize": 2391208,
+            "backingStorageSize": 1967455
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 7,
+          "cycles": 28,
+          "live_removed": 0,
+          "elapsed_ms": 358.89999997615814,
+          "heap": {
+            "usedSize": 9279292,
+            "totalSize": 10293248,
+            "embedderHeapUsedSize": 2396480,
+            "backingStorageSize": 1967519
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        },
+        {
+          "batch": 8,
+          "cycles": 32,
+          "live_removed": 0,
+          "elapsed_ms": 360.39999997615814,
+          "heap": {
+            "usedSize": 9332324,
+            "totalSize": 10293248,
+            "embedderHeapUsedSize": 2398384,
+            "backingStorageSize": 1967583
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 62,
+            "jsEventListeners": 60
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Same workload as baseline; forced-GC checkpoints plus registry and DOM counters, not a GPU/heap guarantee."
+}

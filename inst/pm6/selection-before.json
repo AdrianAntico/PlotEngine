@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "joining view baseline selection behavior observed",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "result": {
+    "before": {
+      "keys": [
+        "node:19:character:character2:Va"
+      ],
+      "active": [
+        "node:19:character:character2:Va"
+      ],
+      "latent": []
+    },
+    "after": [
+      {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    ],
+    "key": "node:19:character:character2:Va"
+  }
+}

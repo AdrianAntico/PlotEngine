@@ -1,0 +1,53 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "touch controls retain 44px targets at narrow width without horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "navigation names controlled chart and atomic status",
+      "pass": true
+    },
+    {
+      "name": "Home and End navigate supplied frames and preserve group keyboard focus",
+      "pass": true
+    },
+    {
+      "name": "automatic playback avoids repeated live status announcements",
+      "pass": true
+    },
+    {
+      "name": "pause restores polite manual status announcements",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "layout": {
+    "controls": "htmlwidget-6a50e1c188c9379c3a5f",
+    "atomic": "true",
+    "sizes": [
+      {
+        "h": 44,
+        "w": 72.15625
+      },
+      {
+        "h": 44,
+        "w": 46.390625
+      },
+      {
+        "h": 44,
+        "w": 50.09375
+      },
+      {
+        "h": 44,
+        "w": 63
+      },
+      {
+        "h": 44,
+        "w": 364
+      }
+    ],
+    "overflow": false
+  }
+}

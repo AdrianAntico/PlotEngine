@@ -1,0 +1,44 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "public Shiny bridge reports queued without claiming applied",
+      "pass": true
+    },
+    {
+      "name": "expired batch refuses every output even if targets mount before pump resumes",
+      "pass": true
+    },
+    {
+      "name": "expired batch never mutates existing model",
+      "pass": true
+    },
+    {
+      "name": "fresh public update recovers after mount timeout",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "timeout_receipts": {
+    "anchor": {
+      "queued_at": 1793038068542,
+      "wait_ms": 5312.399999976158,
+      "timeout_ms": 5000,
+      "state": "timed_out",
+      "request": {
+        "token": "anchor-vi-proxy-79307cee3fb3",
+        "sequence": 1
+      }
+    },
+    "late": {
+      "queued_at": 1793038068542,
+      "wait_ms": 5312.399999976158,
+      "timeout_ms": 5000,
+      "state": "timed_out",
+      "request": {
+        "token": "late-vi-proxy-79305679800",
+        "sequence": 1
+      }
+    }
+  }
+}

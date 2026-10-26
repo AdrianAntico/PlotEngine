@@ -1,0 +1,42 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "newly identity-mapped view adopts existing linked selection without clearing peers",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "result": {
+    "before": {
+      "keys": [
+        "node:19:character:character2:Va"
+      ],
+      "active": [
+        "node:19:character:character2:Va"
+      ],
+      "latent": []
+    },
+    "after": [
+      {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      },
+      {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    ],
+    "key": "node:19:character:character2:Va"
+  }
+}

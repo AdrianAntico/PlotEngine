@@ -1,0 +1,140 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "intermediate 3D geometry never claims completed target paint",
+      "pass": true
+    },
+    {
+      "name": "requested readback distinguishes exact supplied target from intermediate native geometry",
+      "pass": true
+    },
+    {
+      "name": "final target reaches supplied phase and completed paint on same engine",
+      "pass": true
+    },
+    {
+      "name": "native presentation edit settles supplied geometry and cannot be overwritten by old glide",
+      "pass": true
+    },
+    {
+      "name": "superseded visual paint is reported separately from applied model",
+      "pass": true
+    },
+    {
+      "name": "rapid successive visual updates retain at most one pending VI animation callback",
+      "pass": true
+    },
+    {
+      "name": "latest supplied geometry and metadata win after rapid updates",
+      "pass": true
+    },
+    {
+      "name": "reduced motion applies supplied target without visual interpolation",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "intermediate_samples": [
+    {
+      "stage": "model_applied",
+      "visual_state": {
+        "phase": "interpolating",
+        "progress": 0,
+        "native_coordinates": "intermediate"
+      }
+    },
+    {
+      "stage": "model_applied",
+      "visual_state": {
+        "phase": "interpolating",
+        "progress": 0.013523383543468014,
+        "native_coordinates": "intermediate"
+      }
+    },
+    {
+      "stage": "model_applied",
+      "visual_state": {
+        "phase": "interpolating",
+        "progress": 0.05003486029432871,
+        "native_coordinates": "intermediate"
+      }
+    },
+    {
+      "stage": "model_applied",
+      "visual_state": {
+        "phase": "interpolating",
+        "progress": 0.10599167037682734,
+        "native_coordinates": "intermediate"
+      }
+    },
+    {
+      "stage": "model_applied",
+      "visual_state": {
+        "phase": "interpolating",
+        "progress": 0.27693832426659504,
+        "native_coordinates": "intermediate"
+      }
+    }
+  ],
+  "burst": {
+    "pending": 1,
+    "state": {
+      "visual_state": {
+        "phase": "interpolating",
+        "progress": 0,
+        "native_coordinates": "intermediate"
+      },
+      "revision": 33,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "model_applied",
+      "chart_id": "ec_1793038059654",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "key": {
+            "time": 46
+          }
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "linked-if-available"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "selection_error": null,
+      "batch": {
+        "id": "vi-batch-1793038061696",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-4bb7ef0743a0ec418194"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "delivery": null,
+      "superseded": {
+        "revision": 32,
+        "request": {
+          "token": null,
+          "sequence": null
+        },
+        "state": "superseded"
+      },
+      "disposal": null,
+      "playback": null
+    }
+  }
+}

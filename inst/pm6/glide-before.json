@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "baseline early painted receipt observation recorded",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "samples": [
+    {
+      "stage": "render_finished",
+      "phase": "visual",
+      "progress": 0
+    },
+    {
+      "stage": "render_finished",
+      "phase": "visual",
+      "progress": 0.05168568089125927
+    },
+    {
+      "stage": "render_finished",
+      "phase": "visual",
+      "progress": 0.11920358347200001
+    },
+    {
+      "stage": "render_finished",
+      "phase": "visual",
+      "progress": 0.2800224480645926
+    },
+    {
+      "stage": "render_finished",
+      "phase": "visual",
+      "progress": 0.4731115348794075
+    }
+  ]
+}

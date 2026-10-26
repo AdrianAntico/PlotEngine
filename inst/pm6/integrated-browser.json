@@ -1,0 +1,38 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "reopened report fits narrow viewport",
+      "pass": true
+    },
+    {
+      "name": "reopened styled 3D report retains supplied 81point geometry",
+      "pass": true
+    },
+    {
+      "name": "reopened scene retains supplied nested process nodes",
+      "pass": true
+    },
+    {
+      "name": "saved reopened callback-bound player seeks future irregular frame",
+      "pass": true
+    },
+    {
+      "name": "cleared font choice does not reappear after callback rebind",
+      "pass": true
+    },
+    {
+      "name": "retained JavaScript hover callback fires from actual pointer input",
+      "pass": true
+    },
+    {
+      "name": "saved reopened retained layout exports without explicit widget construction",
+      "pass": true
+    },
+    {
+      "name": "binary64 nextafter value survives editable RDS and portable layout transport",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

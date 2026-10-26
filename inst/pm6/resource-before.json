@@ -1,0 +1,192 @@
+{
+  "source_sha": "be054b8593c0cc8644b3ef38b12375b036e5dcc5",
+  "pass": true,
+  "checks": [
+    {
+      "name": "ordinary baseline retained removed engines observed",
+      "pass": true
+    },
+    {
+      "name": "spatial baseline retained removed engines observed",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "measurements": [
+    {
+      "family": "ordinary",
+      "checkpoints": [
+        {
+          "batch": 0,
+          "heap": {
+            "usedSize": 11513216,
+            "totalSize": 12390400,
+            "embedderHeapUsedSize": 1006336,
+            "backingStorageSize": 2003540
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 51,
+            "jsEventListeners": 31
+          }
+        },
+        {
+          "batch": 1,
+          "cycles": 10,
+          "live_removed": 10,
+          "elapsed_ms": 1132.3999999761581,
+          "heap": {
+            "usedSize": 45317120,
+            "totalSize": 48041984,
+            "embedderHeapUsedSize": 4114536,
+            "backingStorageSize": 2544030
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 141,
+            "jsEventListeners": 201
+          }
+        },
+        {
+          "batch": 2,
+          "cycles": 20,
+          "live_removed": 20,
+          "elapsed_ms": 1008.1999999284744,
+          "heap": {
+            "usedSize": 70283812,
+            "totalSize": 75567104,
+            "embedderHeapUsedSize": 6796440,
+            "backingStorageSize": 3084618
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 231,
+            "jsEventListeners": 371
+          }
+        },
+        {
+          "batch": 3,
+          "cycles": 30,
+          "live_removed": 30,
+          "elapsed_ms": 1037.5,
+          "heap": {
+            "usedSize": 98984232,
+            "totalSize": 104927232,
+            "embedderHeapUsedSize": 9762712,
+            "backingStorageSize": 3625132
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 321,
+            "jsEventListeners": 541
+          }
+        },
+        {
+          "batch": 4,
+          "cycles": 40,
+          "live_removed": 40,
+          "elapsed_ms": 1022.6000000238419,
+          "heap": {
+            "usedSize": 125191084,
+            "totalSize": 132714496,
+            "embedderHeapUsedSize": 12610032,
+            "backingStorageSize": 4165646
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 411,
+            "jsEventListeners": 711
+          }
+        }
+      ]
+    },
+    {
+      "family": "spatial",
+      "checkpoints": [
+        {
+          "batch": 0,
+          "heap": {
+            "usedSize": 6445644,
+            "totalSize": 8458240,
+            "embedderHeapUsedSize": 1134600,
+            "backingStorageSize": 1958554
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 59,
+            "jsEventListeners": 62
+          }
+        },
+        {
+          "batch": 1,
+          "cycles": 2,
+          "live_removed": 2,
+          "elapsed_ms": 207.19999992847443,
+          "heap": {
+            "usedSize": 8597760,
+            "totalSize": 9506816,
+            "embedderHeapUsedSize": 1815384,
+            "backingStorageSize": 2080214
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 93,
+            "jsEventListeners": 158
+          }
+        },
+        {
+          "batch": 2,
+          "cycles": 4,
+          "live_removed": 4,
+          "elapsed_ms": 207.10000002384186,
+          "heap": {
+            "usedSize": 10532464,
+            "totalSize": 11866112,
+            "embedderHeapUsedSize": 2441096,
+            "backingStorageSize": 2201786
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 127,
+            "jsEventListeners": 254
+          }
+        },
+        {
+          "batch": 3,
+          "cycles": 6,
+          "live_removed": 6,
+          "elapsed_ms": 188.5,
+          "heap": {
+            "usedSize": 11932944,
+            "totalSize": 12652544,
+            "embedderHeapUsedSize": 3052136,
+            "backingStorageSize": 2323358
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 161,
+            "jsEventListeners": 350
+          }
+        },
+        {
+          "batch": 4,
+          "cycles": 8,
+          "live_removed": 8,
+          "elapsed_ms": 180.60000002384186,
+          "heap": {
+            "usedSize": 13582272,
+            "totalSize": 14487552,
+            "embedderHeapUsedSize": 3783760,
+            "backingStorageSize": 2444930
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 195,
+            "jsEventListeners": 446
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Baseline adverse observation, not a stability pass; forced-GC checkpoints and global engine registry."
+}

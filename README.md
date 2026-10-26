@@ -1,5 +1,7 @@
 # VisualizationIntelligence
 
+[Product Maturity 6.0](inst/PRODUCT_MATURITY_6.md): live lifecycle, supplied paint state, bounded resources and editable installed workflows.
+
 [Product Completion 5.0](inst/PRODUCT_COMPLETION_5.md): reliable named edits, editable workflows, reduced-motion controls and truthful engine recovery.
 
 [Product Completion 4.0 workflows](inst/PRODUCT_COMPLETION_4.md): compact player restyling, editable reports, coordinated live updates, and keyboard navigation.

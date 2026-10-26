@@ -1,0 +1,139 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "nonoverlapping live output proceeds while shared batch waits",
+      "pass": true
+    },
+    {
+      "name": "overlapping batch and shared edit apply in arrival order after delayed mount",
+      "pass": true
+    },
+    {
+      "name": "R readiness agrees with all mounted applied browser outputs",
+      "pass": true
+    },
+    {
+      "name": "fifty successive interleaved R updates finish on latest values with original engines",
+      "pass": true
+    },
+    {
+      "name": "completed interleaved paint has a current painted delivery receipt",
+      "pass": true
+    },
+    {
+      "name": "callback replacement remains once per event after interleaved updates",
+      "pass": true
+    },
+    {
+      "name": "R removal disposes engine and invalidates applied readiness",
+      "pass": true
+    },
+    {
+      "name": "remount uses new engine and does not inherit old applied readiness",
+      "pass": true
+    },
+    {
+      "name": "fresh public R update recovers readiness on remounted engine",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "stress_elapsed_ms": 27083,
+  "final": {
+    "anchor": {
+      "visual_state": {
+        "phase": "supplied",
+        "progress": 1,
+        "native_coordinates": "supplied"
+      },
+      "revision": 42,
+      "request": {
+        "token": "anchor-vi-proxy-79307f19477f",
+        "sequence": 42
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1793037840596",
+      "metadata_status": "current",
+      "metadata": [],
+      "handlers": 1,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "linked-if-available"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "selection_error": null,
+      "batch": null,
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "delivery": {
+        "queued_at": 1793037869465,
+        "wait_ms": 0,
+        "timeout_ms": 5000,
+        "state": "painted",
+        "request": {
+          "token": "anchor-vi-proxy-79307f19477f",
+          "sequence": 42
+        }
+      },
+      "superseded": null,
+      "disposal": null,
+      "playback": null
+    },
+    "other": {
+      "visual_state": {
+        "phase": "supplied",
+        "progress": 1,
+        "native_coordinates": "supplied"
+      },
+      "revision": 11,
+      "request": {
+        "token": "other-vi-proxy-79302ef7d85",
+        "sequence": 11
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1793037840595",
+      "metadata_status": "current",
+      "metadata": [],
+      "handlers": 1,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "linked-if-available"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "selection_error": null,
+      "batch": null,
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "delivery": {
+        "queued_at": 1793037869956,
+        "wait_ms": 0,
+        "timeout_ms": 5000,
+        "state": "painted",
+        "request": {
+          "token": "other-vi-proxy-79302ef7d85",
+          "sequence": 11
+        }
+      },
+      "superseded": null,
+      "disposal": null,
+      "playback": null
+    }
+  }
+}

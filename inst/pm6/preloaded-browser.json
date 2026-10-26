@@ -1,0 +1,396 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "200 navigations and 40 presentation edits reuse the engine and one control strip",
+      "pass": true
+    },
+    {
+      "name": "latest supplied preloaded frame and its navigation metadata agree",
+      "pass": true
+    },
+    {
+      "name": "removing preloaded player releases its engine and controls",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "source_sha": "7c99a6926cc441da19ef9ab76db0f2add2777473",
+  "supplied_frames": 100,
+  "supplied_observations": 50000,
+  "measurements": [
+    {
+      "batch": 0,
+      "heap": {
+        "usedSize": 11725420,
+        "totalSize": 14295040,
+        "embedderHeapUsedSize": 2048720,
+        "backingStorageSize": 1908565
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 1,
+      "elapsed_ms": 447.89999997615814,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 25,
+        "key": "frame:15:integer:integer9:V0x1.9p+4",
+        "label": "t=25",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "25",
+          "time_name": "t",
+          "position": 25,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12874504,
+        "totalSize": 15081472,
+        "embedderHeapUsedSize": 2251872,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 2,
+      "elapsed_ms": 433.3000000715256,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 50,
+        "key": "frame:15:integer:integer9:V0x1.9p+5",
+        "label": "t=50",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "50",
+          "time_name": "t",
+          "position": 50,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12764916,
+        "totalSize": 14557184,
+        "embedderHeapUsedSize": 2200704,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 3,
+      "elapsed_ms": 422.5,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 75,
+        "key": "frame:15:integer:integer10:V0x1.2cp+6",
+        "label": "t=75",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "75",
+          "time_name": "t",
+          "position": 75,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12616996,
+        "totalSize": 14032896,
+        "embedderHeapUsedSize": 2237744,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 4,
+      "elapsed_ms": 421.40000009536743,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 100,
+        "key": "frame:15:integer:integer9:V0x1.9p+6",
+        "label": "t=100",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "100",
+          "time_name": "t",
+          "position": 100,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12390868,
+        "totalSize": 14032896,
+        "embedderHeapUsedSize": 2237376,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 5,
+      "elapsed_ms": 423.3000000715256,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 25,
+        "key": "frame:15:integer:integer9:V0x1.9p+4",
+        "label": "t=25",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "25",
+          "time_name": "t",
+          "position": 25,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12518608,
+        "totalSize": 13770752,
+        "embedderHeapUsedSize": 2248848,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 6,
+      "elapsed_ms": 418.60000002384186,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 50,
+        "key": "frame:15:integer:integer9:V0x1.9p+5",
+        "label": "t=50",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "50",
+          "time_name": "t",
+          "position": 50,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12621008,
+        "totalSize": 14032896,
+        "embedderHeapUsedSize": 2225344,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 7,
+      "elapsed_ms": 420.39999997615814,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 75,
+        "key": "frame:15:integer:integer10:V0x1.2cp+6",
+        "label": "t=75",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "75",
+          "time_name": "t",
+          "position": 75,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12659376,
+        "totalSize": 14032896,
+        "embedderHeapUsedSize": 2250616,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "batch": 8,
+      "elapsed_ms": 422.40000009536743,
+      "state": {
+        "id": "vi-frames-44290271f44b2",
+        "index": 100,
+        "key": "frame:15:integer:integer9:V0x1.9p+6",
+        "label": "t=100",
+        "count": 100,
+        "presentation": {
+          "mode": "path-overlay",
+          "paths": 1
+        },
+        "playing": false,
+        "reduced_motion": true,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "all",
+          "scenario_label": "All supplied states",
+          "time": "100",
+          "time_name": "t",
+          "position": 100,
+          "count": 100,
+          "order": "time"
+        }
+      },
+      "engine": "ec_1793037977274",
+      "controls": 1,
+      "heap": {
+        "usedSize": 12674212,
+        "totalSize": 14032896,
+        "embedderHeapUsedSize": 2223728,
+        "backingStorageSize": 1916478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 692,
+        "jsEventListeners": 48
+      }
+    },
+    {
+      "removed": true,
+      "heap": {
+        "usedSize": 7697544,
+        "totalSize": 9314304,
+        "embedderHeapUsedSize": 1741512,
+        "backingStorageSize": 1900035
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 50,
+        "jsEventListeners": 28
+      }
+    }
+  ],
+  "scope": "Bounded forced-GC heap, DOM and global engine registry; no GPU-driver or long-duration guarantee."
+}
