@@ -1,0 +1,17 @@
+{
+  "source": "9bf27d894e7bf07c9409b064b3a65b46e3fc8576",
+  "case": "Restyle -> Stress9 -> Restyle",
+  "assertions": {
+    "first_finished_contrast": true,
+    "second_finished_contrast": true,
+    "axis_name_colors": true,
+    "font_formatter_retained": true,
+    "exact_supplied_values": true,
+    "instances_and_scene_identity": true
+  },
+  "passed_assertions": 6,
+  "failed_assertions": 0,
+  "case_passed": true,
+  "limits": "One narrow affected case. No transfer of previous17 browser checks or six-agent results; model acknowledgement remains distinct from completed paint.",
+  "remaining_visual_limit": "At the tested panel width, the vertical y-axis name overlaps long unit tick labels. Contrast correction passes; no blanket layout/accessibility qualification."
+}

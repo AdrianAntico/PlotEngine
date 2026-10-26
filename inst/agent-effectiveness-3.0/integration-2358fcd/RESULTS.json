@@ -1,0 +1,20 @@
+{
+  "source": "2358fcdfa7d0e8c1daf9b365a2b283fcc044d56f",
+  "checks": {
+    "supplied_scene_identity_after_restyle": true,
+    "combined_font_and_formatter": true,
+    "exact_navigation_values_identity_style_instances": true,
+    "repeated_restyle_preserves_state_instances": true,
+    "invalid_style_refuses_preserving_values_instances": true,
+    "finished_bar_axis_contrast": true
+  },
+  "pass": 6,
+  "fail": 0,
+  "original_harness_error": "Overbroad finished-event barriers timed out at initial scene bind and linked navigation; their states/logs remain preserved. The added contrast assertion applies only to first-restyle bar finished paint; the original five checks retain original model/state semantics.",
+  "source_attribution": "Independent targeted closure only; prior17checks remain on dab3e220",
+  "additional_observed_failure": {
+    "repeated_finished_bar_axis_contrast": false,
+    "evidence": "After second restyle, stage render_finished; option axis color and actual ZRender tick fill #18263b on #0f172a. First restyle was light. Reproduced in unchanged public app after exact Stress9 navigation.",
+    "scope": "Additional observed visual failure, not hidden by six passing scoped checks; reported to Codex."
+  }
+}

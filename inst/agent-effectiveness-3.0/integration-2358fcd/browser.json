@@ -1,0 +1,766 @@
+{
+  "initial": {
+    "bars": {
+      "instance": "ec_1792974947890",
+      "font": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "values": [
+        1,
+        1.0000000000000002,
+        3
+      ],
+      "frame": {
+        "index": 0,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "Base"
+          ],
+          "time": [
+            0
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          0,
+          1,
+          2
+        ],
+        "input_rows": [
+          1,
+          2,
+          3
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      },
+      "playback": {
+        "id": "vi-frames-440244e29242b",
+        "index": 1,
+        "key": "frame:19:character:character5:VBase14:double:numeric7:V0x0p+0",
+        "label": "scenario=Base, time=0",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character5:VBase",
+          "scenario_label": "scenario=Base",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "background": "#ffffff",
+      "axisColors": "#18263b",
+      "paintedUnits": []
+    },
+    "scene": {
+      "instance": "ec_1792974947889",
+      "keys": [
+        "node:19:character:character2:VA",
+        "node:19:character:character2:VB",
+        "node:19:character:character2:VC"
+      ],
+      "font": "\"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "values": null,
+      "playback": {
+        "id": "vi-frames-4402425f81c7",
+        "index": 1,
+        "key": "frame:19:character:character5:VBase14:double:numeric7:V0x0p+0",
+        "label": "scenario=Base, time=0",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character5:VBase",
+          "scenario_label": "scenario=Base",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "model_applied",
+      "background": "#f5f7fb",
+      "axisColors": "#18263b",
+      "paintedUnits": []
+    }
+  },
+  "restyled": {
+    "bars": {
+      "instance": "ec_1792974947890",
+      "font": "Georgia",
+      "formatter": "3 units",
+      "values": [
+        1,
+        1.0000000000000002,
+        3
+      ],
+      "frame": {
+        "index": 0,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "Base"
+          ],
+          "time": [
+            0
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          0,
+          1,
+          2
+        ],
+        "input_rows": [
+          1,
+          2,
+          3
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      },
+      "playback": {
+        "id": "vi-frames-440241315c66",
+        "index": 1,
+        "key": "frame:19:character:character5:VBase14:double:numeric7:V0x0p+0",
+        "label": "scenario=Base, time=0",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character5:VBase",
+          "scenario_label": "scenario=Base",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "background": "#0f172a",
+      "axisColors": "#f1f5f9",
+      "paintedUnits": [
+        {
+          "text": "0 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "0.5 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "1 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "1.5 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "2 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "2.5 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "3 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "3.5 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        }
+      ]
+    },
+    "scene": {
+      "instance": "ec_1792974947889",
+      "keys": [
+        "node:19:character:character2:VA",
+        "node:19:character:character2:VB",
+        "node:19:character:character2:VC"
+      ],
+      "font": "Georgia",
+      "values": null,
+      "playback": {
+        "id": "vi-frames-440244a444b58",
+        "index": 1,
+        "key": "frame:19:character:character5:VBase14:double:numeric7:V0x0p+0",
+        "label": "scenario=Base, time=0",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character5:VBase",
+          "scenario_label": "scenario=Base",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "model_applied",
+      "background": "#0f172a",
+      "axisColors": "#f1f5f9",
+      "paintedUnits": []
+    }
+  },
+  "navigated": {
+    "bars": {
+      "instance": "ec_1792974947890",
+      "font": "Georgia",
+      "formatter": "3 units",
+      "values": [
+        8,
+        9,
+        10
+      ],
+      "frame": {
+        "index": 5,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "Stress"
+          ],
+          "time": [
+            9
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          0,
+          1,
+          2
+        ],
+        "input_rows": [
+          16,
+          17,
+          18
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      },
+      "playback": {
+        "id": "vi-frames-440241315c66",
+        "index": 6,
+        "key": "frame:19:character:character7:VStress14:double:numeric9:V0x1.2p+3",
+        "label": "scenario=Stress, time=9",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character7:VStress",
+          "scenario_label": "scenario=Stress",
+          "time": "9",
+          "time_name": "time",
+          "position": 3,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "model_applied",
+      "background": "#0f172a",
+      "axisColors": "#f1f5f9",
+      "paintedUnits": [
+        {
+          "text": "0 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "2 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "4 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "6 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "8 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "10 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "12 units",
+          "fill": "#f1f5f9",
+          "font": "normal normal 13px Georgia"
+        }
+      ]
+    },
+    "scene": {
+      "instance": "ec_1792974947889",
+      "keys": [
+        "node:19:character:character2:VA",
+        "node:19:character:character2:VB",
+        "node:19:character:character2:VC"
+      ],
+      "font": "Georgia",
+      "values": null,
+      "playback": {
+        "id": "vi-frames-440244a444b58",
+        "index": 6,
+        "key": "frame:19:character:character7:VStress14:double:numeric9:V0x1.2p+3",
+        "label": "scenario=Stress, time=9",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character7:VStress",
+          "scenario_label": "scenario=Stress",
+          "time": "9",
+          "time_name": "time",
+          "position": 3,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "background": "#0f172a",
+      "axisColors": "#f1f5f9",
+      "paintedUnits": []
+    }
+  },
+  "repeated": {
+    "bars": {
+      "instance": "ec_1792974947890",
+      "font": "Georgia",
+      "formatter": "3 units",
+      "values": [
+        8,
+        9,
+        10
+      ],
+      "frame": {
+        "index": 5,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "Stress"
+          ],
+          "time": [
+            9
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          0,
+          1,
+          2
+        ],
+        "input_rows": [
+          16,
+          17,
+          18
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      },
+      "playback": {
+        "id": "vi-frames-4402458ac70b1",
+        "index": 6,
+        "key": "frame:19:character:character7:VStress14:double:numeric9:V0x1.2p+3",
+        "label": "scenario=Stress, time=9",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character7:VStress",
+          "scenario_label": "scenario=Stress",
+          "time": "9",
+          "time_name": "time",
+          "position": 3,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "background": "#0f172a",
+      "axisColors": "#18263b",
+      "paintedUnits": [
+        {
+          "text": "0 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "2 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "4 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "6 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "8 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "10 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "12 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        }
+      ]
+    },
+    "scene": {
+      "instance": "ec_1792974947889",
+      "keys": [
+        "node:19:character:character2:VA",
+        "node:19:character:character2:VB",
+        "node:19:character:character2:VC"
+      ],
+      "font": "Georgia",
+      "values": null,
+      "playback": {
+        "id": "vi-frames-440241f932f34",
+        "index": 6,
+        "key": "frame:19:character:character7:VStress14:double:numeric9:V0x1.2p+3",
+        "label": "scenario=Stress, time=9",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character7:VStress",
+          "scenario_label": "scenario=Stress",
+          "time": "9",
+          "time_name": "time",
+          "position": 3,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "model_applied",
+      "background": "#0f172a",
+      "axisColors": "#f1f5f9",
+      "paintedUnits": []
+    }
+  },
+  "refused": {
+    "bars": {
+      "instance": "ec_1792974947890",
+      "font": "Georgia",
+      "formatter": "3 units",
+      "values": [
+        8,
+        9,
+        10
+      ],
+      "frame": {
+        "index": 5,
+        "ref": {
+          "table": "data",
+          "column": "time"
+        },
+        "key": {
+          "scenario": [
+            "Stress"
+          ],
+          "time": [
+            9
+          ]
+        },
+        "keys": [
+          {
+            "table": "data",
+            "column": "id"
+          }
+        ],
+        "entity_index": [
+          0,
+          1,
+          2
+        ],
+        "input_rows": [
+          16,
+          17,
+          18
+        ],
+        "order": "input",
+        "missing_entities": "absent",
+        "scenario": [
+          {
+            "table": "data",
+            "column": "scenario"
+          }
+        ]
+      },
+      "playback": {
+        "id": "vi-frames-4402458ac70b1",
+        "index": 6,
+        "key": "frame:19:character:character7:VStress14:double:numeric9:V0x1.2p+3",
+        "label": "scenario=Stress, time=9",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character7:VStress",
+          "scenario_label": "scenario=Stress",
+          "time": "9",
+          "time_name": "time",
+          "position": 3,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "background": "#0f172a",
+      "axisColors": "#18263b",
+      "paintedUnits": [
+        {
+          "text": "0 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "2 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "4 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "6 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "8 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "10 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        },
+        {
+          "text": "12 units",
+          "fill": "#18263b",
+          "font": "normal normal 13px Georgia"
+        }
+      ]
+    },
+    "scene": {
+      "instance": "ec_1792974947889",
+      "keys": [
+        "node:19:character:character2:VA",
+        "node:19:character:character2:VB",
+        "node:19:character:character2:VC"
+      ],
+      "font": "Georgia",
+      "values": null,
+      "playback": {
+        "id": "vi-frames-440241f932f34",
+        "index": 6,
+        "key": "frame:19:character:character7:VStress14:double:numeric9:V0x1.2p+3",
+        "label": "scenario=Stress, time=9",
+        "count": 6,
+        "playing": false,
+        "interval": 300,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character7:VStress",
+          "scenario_label": "scenario=Stress",
+          "time": "9",
+          "time_name": "time",
+          "position": 3,
+          "count": 3,
+          "order": "time"
+        }
+      },
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "status": "applied",
+      "stage": "model_applied",
+      "background": "#0f172a",
+      "axisColors": "#f1f5f9",
+      "paintedUnits": []
+    }
+  },
+  "refusal": "Refused: label_width: requires one finite number between 1 and Inf. Correct this setting and recreate the chart"
+}

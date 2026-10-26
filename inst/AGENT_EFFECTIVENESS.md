@@ -63,3 +63,25 @@ The scripts use `data.table`, registered designs, shared specs and public modifi
 Limitations: ranking explanatory subtitles wrap into the plot top at the tested panel width; no blanket typography/accessibility claim. Vector glyph identity selection is not advertised or claimed. Automatic fitting, absent states and unsupplied independence intervals remain unsupported rather than invented. Three development tasks do not establish general agent superiority or Product-Ready 8+ acceptance.
 
 Focused final discovery checks: 429 expectations passed. Clean archive installation `347b715b00911452be29c929bf8effba7c586d5d` ran all three installed examples successfully and verified every evidence-manifest file. Later receipt/documentation commits do not change the tested runtime or transfer fresh-agent execution credit.
+
+
+## Integrated live-restyling closure
+
+The final agent workflow source is an ancestor of the subsequent owner integration. Independent closure did not rerun fresh agents or unrelated scientific controls:
+
+- Exact `5fa755fb3828876fd7fa1bee238238620f4e68ce`: five predeclared live-state checks passed (scene supplied identities, font/formatter, exact Stress9 values and instances, repeated-restyle state retention, invalid-style recovery).
+- Exact `2358fcdfa7d0e8c1daf9b365a2b283fcc044d56f`: those checks plus first-restyle finished contrast passed, but a second restyle after navigation painted dark axis text on a dark background. [Original failed visual witness](agent-effectiveness-3.0/integration-2358fcd/actual-render.png) and actual paint values are preserved.
+- Exact `9bf27d894e7bf07c9409b064b3a65b46e3fc8576`: the narrowed Restyle → Stress9 → Restyle case passes all six assertions, including both finished tick paints, axis-name colors, Georgia/formatter, supplied8/9/10, and existing instances/typed scene keys. [Corrected actual render](agent-effectiveness-3.0/integration-9bf27d8/actual-render.png) · [source and assertions](agent-effectiveness-3.0/integration-9bf27d8/RESULTS.json).
+
+Use the maintained public [live Shiny witness](examples/product-experience-3-live-app.R):
+
+```r
+shiny::runApp(system.file("examples/product-experience-3-live-app.R",
+  package="VisualizationIntelligence", mustWork=TRUE))
+```
+
+`vi_ready(proxy)` acknowledges current model/collection application; it is not a universal completed-paint guarantee. Requiring `render_finished` for every initial/no-op/linked operation timed out in the harness; those diagnostics remain preserved. Relevant contrast assertions wait for actual bar finished paint and inspect ZRender text fills. Original17 checks and six-agent outcomes remain tied to their own sources, not inherited by these successors.
+
+The2/3 first-construction rate was unchanged, but the failing task changed: ordinary API arguments at baseline, scientific state-kind column/constant confusion on the successor. Discovery now explicitly states that `state_kind` names an existing column and constant supplied meaning belongs in `metadata`; focused tests cover this guidance. No further agent trial was run to improve the score.
+
+Remaining layout limitation: the vertical axis name overlaps long unit tick labels at the tested narrow panel width. Correct contrast and retained semantics do not establish blanket layout/accessibility or Product-Ready8+ qualification. Full owner package-check receipts are separate from this independent narrowed replay.

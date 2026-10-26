@@ -1,0 +1,15 @@
+{
+  "source": "5fa755fb3828876fd7fa1bee238238620f4e68ce",
+  "checks": {
+    "supplied_scene_identity_after_restyle": true,
+    "combined_font_and_formatter": true,
+    "exact_navigation_values_identity_style_instances": true,
+    "repeated_restyle_preserves_state_instances": true,
+    "invalid_style_refuses_preserving_values_instances": true
+  },
+  "pass": 5,
+  "fail": 0,
+  "original_harness_error": "Multiline Windows CLI argument caused pre-execution JavaScript syntax error; original log retained, corrected by one-line argument. No product expectation changed.",
+  "source_attribution": "Independent targeted closure only; prior17checks remain on dab3e220",
+  "visual_limit": "Screenshot shows low-contrast dark bar axis labels/titles on the dark background after restyling; targeted runtime passes are not a complete visual/accessibility pass. Reported to Codex."
+}
