@@ -1,0 +1,8 @@
+{
+  "trajectory": true,
+  "counts": true,
+  "reach": true,
+  "betweenness": true,
+  "edges": true,
+  "scene_nodes": true
+}

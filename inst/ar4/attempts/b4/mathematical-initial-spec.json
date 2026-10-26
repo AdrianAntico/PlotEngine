@@ -1,0 +1,90 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "y1",
+        "y": "y2",
+        "group": "method"
+      },
+      "args": {
+        "title": "Returned states. The first two coordinates are drawn.",
+        "x_label": "State 1",
+        "y_label": "State 2",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "states"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "t",
+        "y": "value",
+        "group": "series"
+      },
+      "args": {
+        "title": "Returned state against time",
+        "x_label": "Time",
+        "y_label": "State",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "series"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_scatter",
+      "mapping": {
+        "x": "real",
+        "y": "imag",
+        "group": "pair"
+      },
+      "args": {
+        "title": "Real and imaginary parts of the returned eigenvalues",
+        "x_label": "Real",
+        "y_label": "Imaginary",
+        "legend": "bottom",
+        "symbol_size": 16
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "spectrum"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "scale",
+        "y": "derivative"
+      },
+      "args": {
+        "title": "Returned derivative against step scale",
+        "x_label": "Step scale",
+        "y_label": "Derivative"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "steps"
+    }
+  ]
+}

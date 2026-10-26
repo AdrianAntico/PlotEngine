@@ -1,0 +1,15 @@
+{
+  "definition": "Repeated discovery with identical intent and effective filters, before any changed requirement or corrective error response. A repeated validation after a correction is not unnecessary.",
+  "baseline_verified_lower_bound": 9,
+  "witnesses": [
+    {"participant":"baseline-1","scripts":["routes.R","templates.R"],"repeats":3},
+    {"participant":"baseline-2","scripts":["routes.R","templates.R"],"repeats":2},
+    {"participant":"baseline-3","scripts":["routes.R","details.R"],"repeats":3},
+    {"participant":"baseline-4","scripts":["discover3.R","discover4.R"],"repeats":1}
+  ],
+  "successor_observed_repeats_in_literal_subset": 0,
+  "successor_literal_calls_reviewed": 15,
+  "successor_total_traced_discovery_calls": 18,
+  "excluded": "Baseline construct.R aborted after an input-equality harness error; do not assume all its parsed loop calls executed. Dynamic calls and repeated validation are not fully classified. The raw static candidate count of11 is not the verified unnecessary-call count.",
+  "limit": "Lower-bound witnesses only, not complete tool-call or cognitive-effort measurement. No token usage was observable. The primary comparison is first-attempt construction/modification, not these counts."
+}

@@ -1,0 +1,26 @@
+{
+  "source": "d64288bbdf145f0b1c36cef007c58461c842e9f8",
+  "execution": "Installed final working tree immediately before commit; fresh agent successor separately installed from exact git archive",
+  "counts": {
+    "agent-reliability": {
+      "pass": 14,
+      "fail": 0
+    },
+    "agent-effectiveness": {
+      "pass": 83,
+      "fail": 0
+    },
+    "agent-discovery": {
+      "pass": 35,
+      "fail": 0
+    },
+    "intent-discovery": {
+      "pass": 311,
+      "fail": 0
+    },
+    "ecosystem-experiences": {
+      "pass": 57,
+      "fail": 0
+    }
+  }
+}

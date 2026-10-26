@@ -1,0 +1,12 @@
+{"event":"begin","task":"ranking","stage":"construction"} 
+{"event":"end","task":"ranking","stage":"construction","status":"returned","seconds":2.19} 
+{"event":"begin","task":"measurement","stage":"construction"} 
+{"event":"end","task":"measurement","stage":"construction","status":"returned","seconds":2.44} 
+{"event":"begin","task":"structural","stage":"construction"} 
+{"event":"end","task":"structural","stage":"construction","status":"returned","seconds":1.4} 
+{"event":"begin","task":"ranking","stage":"modification"} 
+{"event":"end","task":"ranking","stage":"modification","status":"returned","seconds":5.45} 
+{"event":"begin","task":"measurement","stage":"modification"} 
+{"event":"end","task":"measurement","stage":"modification","status":"returned","seconds":2.46} 
+{"event":"begin","task":"structural","stage":"modification"} 
+{"event":"end","task":"structural","stage":"modification","status":"returned","seconds":4.05} 

@@ -1,0 +1,89 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "resource",
+        "y": "outcome"
+      },
+      "args": {
+        "title": "Returned resource frontier - no inferred optimum",
+        "x_label": "Supplied resource amount",
+        "y_label": "Returned outcome"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "states",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "resource",
+        "y": "marginal"
+      },
+      "args": {
+        "title": "Supplied decision results - view 2",
+        "x_label": "Supplied resource amount",
+        "y_label": "Returned marginal outcome"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "states",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_scatter",
+      "mapping": {
+        "x": "resource",
+        "y": "outcome",
+        "group": "choice"
+      },
+      "args": {
+        "title": "Supplied requested selections",
+        "x_label": "Returned selected resource",
+        "y_label": "Returned selected outcome",
+        "legend": "bottom",
+        "symbol_size": 16
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "selections",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": []
+    }
+  ]
+}

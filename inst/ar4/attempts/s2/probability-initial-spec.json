@@ -1,0 +1,78 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "data": {},
+  "mapping": [],
+  "args": {
+    "columns": 2
+  },
+  "layers": [],
+  "style": [],
+  "native": [],
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "x",
+        "y": "density",
+        "group": "law"
+      },
+      "args": {
+        "title": "Returned density ordinates",
+        "x_label": "x",
+        "y_label": "Density",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "curves"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "x",
+        "y": "cdf",
+        "group": "law"
+      },
+      "args": {
+        "title": "Returned distribution ordinates",
+        "x_label": "x",
+        "y_label": "CDF",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "curves"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "x",
+        "y": "survival",
+        "group": "law"
+      },
+      "args": {
+        "title": "Returned survival ordinates",
+        "x_label": "x",
+        "y_label": "Survival",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "curves"
+    }
+  ],
+  "interactions": [],
+  "frames": {},
+  "design": {}
+}

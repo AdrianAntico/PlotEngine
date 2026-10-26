@@ -1,0 +1,20 @@
+{"event":"begin","task":"forecast","stage":"construction"} 
+{"event":"end","task":"forecast","stage":"construction","status":"returned","seconds":1.7} 
+{"event":"begin","task":"decision","stage":"construction"} 
+{"event":"end","task":"decision","stage":"construction","status":"returned","seconds":1.75} 
+{"event":"begin","task":"network","stage":"construction"} 
+{"event":"end","task":"network","stage":"construction","status":"returned","seconds":2.02} 
+{"event":"begin","task":"forecast","stage":"modification"} 
+{"event":"end","task":"forecast","stage":"modification","status":"returned","seconds":19.51} 
+{"event":"begin","task":"decision","stage":"modification"} 
+{"event":"end","task":"decision","stage":"modification","status":"returned","seconds":3.49} 
+{"event":"begin","task":"network","stage":"modification"} 
+{"event":"end","task":"network","stage":"modification","status":"error","error":"native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification","seconds":4.83} 
+{"event":"begin","task":"network","stage":"recovery"} 
+{"event":"end","task":"network","stage":"recovery","status":"error","error":"native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification","seconds":5} 
+{"event":"begin","task":"network","stage":"recovery"} 
+{"event":"end","task":"network","stage":"recovery","status":"returned","seconds":0.26} 
+{"event":"begin","task":"network","stage":"recovery"} 
+{"event":"end","task":"network","stage":"recovery","status":"error","error":"native options: cannot replace admitted data, roles, axes or analytical geometry. Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification","seconds":5.11} 
+{"event":"begin","task":"network","stage":"recovery"} 
+{"event":"end","task":"network","stage":"recovery","status":"returned","seconds":4.6} 

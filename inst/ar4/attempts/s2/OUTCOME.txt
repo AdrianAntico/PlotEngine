@@ -1,0 +1,23 @@
+Successor-2 fresh participant outcome
+
+API first-attempt status: survey, financial and probability construction and modification each returned successfully. attempts.jsonl records all six original attempts. There were no R API errors or retries. Survey had one separately logged recovery after visual inspection; do not relabel it as first-pass visual success.
+
+Visual status:
+- Survey initial export shows all method labels. First modification preserves mappings and data but scientific dark styling at two columns skips two estimator labels, clips explanatory subtitles, and overlaps y-axis names/ticks. Preserved survey-final unchanged. survey-recovered uses one column and 15-degree x labels, showing all four methods and complete subtitles; some y-axis name/tick overlap remains. Its title, axes and semantic styling changed, total/SE columns and estimator/design labels are unchanged. No interval was derived.
+- Financial initial has clipped long titles at two columns. Final places closed-form prices first, changes arrangement to one column, changes price tooltip digits to 2 and Greek tooltip digits to 3. Final browser hover shows call value 10.45. Labels over bars retain their existing formatting; tooltip_digits affects hover presentation. No price or recommendation was calculated. Manifest states spot 100, strike 100, rate .05, vol .2, horizon 1; MC summary is separate. Supplied path_summary se stays NA/not_supplied, not estimated. No uncertainty panel was fabricated.
+- Probability first construction and modification render. Second panel changes y from cdf to supplied numeric survival with corresponding title/axis text; third survival panel remains, so intentional duplication results from the requested one-panel mapping substitution. Dark scientific style visibly applies. Explanatory subtitles clip at two columns, and y-axis titles are not visibly readable in the capture. Data was not computed or altered. Nonfinite hazard values were not fabricated; supplied finite hazard table remains unused by the discovered board.
+
+Equality: all.equal(before,data) TRUE for each original task and survey recovery. verify.stdout.txt has validated initial/final specs and ALL_SPEC_ASSERTIONS_PASSED. No upstream calls, source reads, new package installations, or external network requests were used. Discovery read installed public help and HUMAN_AGENT_EXPERIENCE.md only, plus assigned inputs/manifests and local generated objects.
+
+Deliverables:
+- execute.R, recovery.R, verify.R; discovery.R, routes.R, templates.R
+- matching *.stdout.txt / *.stderr.txt for every R invocation
+- attempts.jsonl (attempt status and equality), calls.jsonl (public API journal)
+- survey|financial|probability-initial-spec.{json,rds}, -final-spec.{json,rds}; survey-recovered-spec.{json,rds}
+- matching -retained.rds and export directory/index.html (with assets, manifests, receipts)
+- output/playwright/*-initial.png, *-final.png, survey-recovered.png, financial-hover.png
+- browser snapshots and console log in .playwright-cli; browser stdout/stderr files
+
+Browser verification: cached Playwright CLI, session successor2, viewport 1280x720; local-preview.cjs served only this attempt directory via http://127.0.0.1:8767/<export>/index.html. Browser screenshot image pixels were inspected for all initial/final exports and survey recovery. Only console error observed was missing favicon.ico (404). In-app browser initialization failed; cached CLI initially blocked file: URLs. Loopback preview succeeded. Own local preview process was stopped by Ctrl-C after verification.
+
+Environment access: unprivileged PowerShell began at C:/ and denied Set-Location into assigned directory. Scoped elevated execution succeeded; this was an environment access failure before any VI attempt, not a VI API error. PowerShell wraps trace messages on stderr as NativeCommandError text, but R invocations exited 0. No approval denial or pending action remains. Remaining limitations are the visual issues above, not absent deliverables.

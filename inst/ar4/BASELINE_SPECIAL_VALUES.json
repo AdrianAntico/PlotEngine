@@ -1,0 +1,45 @@
+[
+  {
+    "page": "baseline-1/measurement-final-html",
+    "check": "finite abilities exact; omitted abilities remain gaps, not zero",
+    "status": "PASS",
+    "gaps": 10
+  },
+  {
+    "page": "baseline-1/measurement-initial-html",
+    "check": "finite abilities exact; omitted abilities remain gaps, not zero",
+    "status": "PASS",
+    "gaps": 10
+  },
+  {
+    "page": "baseline-1/ranking-final-html",
+    "check": "exact supplied interval estimate/endpoints and labels",
+    "status": "PASS",
+    "rows": 12
+  },
+  {
+    "page": "baseline-1/ranking-initial-html",
+    "check": "exact supplied interval estimate/endpoints and labels",
+    "status": "PASS",
+    "rows": 12
+  },
+  {
+    "page": "baseline-3/network-final-html",
+    "check": "same supplied node maps to same selection identity across views",
+    "status": "PASS"
+  },
+  {
+    "page": "baseline-4/inquiry-final",
+    "check": "supplied node order and directional relationship identity/endpoints",
+    "status": "PASS",
+    "nodes": 9,
+    "edges": 14
+  },
+  {
+    "page": "baseline-4/inquiry-recovered",
+    "check": "supplied node order and directional relationship identity/endpoints",
+    "status": "PASS",
+    "nodes": 9,
+    "edges": 14
+  }
+]

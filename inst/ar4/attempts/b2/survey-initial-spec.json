@@ -1,0 +1,60 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "method",
+        "y": "total",
+        "group": "design"
+      },
+      "args": {
+        "title": "Returned population totals",
+        "x_label": "Estimator",
+        "y_label": "Population total",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#c4962c"
+        ]
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "estimates"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "method",
+        "y": "se",
+        "group": "design"
+      },
+      "args": {
+        "title": "Returned standard errors. No interval was constructed.",
+        "x_label": "Estimator",
+        "y_label": "Standard error",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#c4962c"
+        ],
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "estimates"
+    }
+  ]
+}

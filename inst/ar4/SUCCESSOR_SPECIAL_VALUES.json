@@ -1,0 +1,40 @@
+[
+  {
+    "page": "successor-1/measurement-final-html",
+    "check": "finite abilities exact; omitted abilities remain gaps, not zero",
+    "status": "PASS",
+    "gaps": 10
+  },
+  {
+    "page": "successor-1/measurement-initial-html",
+    "check": "finite abilities exact; omitted abilities remain gaps, not zero",
+    "status": "PASS",
+    "gaps": 10
+  },
+  {
+    "page": "successor-1/ranking-final-html",
+    "check": "exact supplied interval estimate/endpoints and labels",
+    "status": "PASS",
+    "rows": 12
+  },
+  {
+    "page": "successor-1/ranking-initial-html",
+    "check": "exact supplied interval estimate/endpoints and labels",
+    "status": "PASS",
+    "rows": 12
+  },
+  {
+    "page": "successor-4/inquiry-final",
+    "check": "supplied node order and directional relationship identity/endpoints",
+    "status": "PASS",
+    "nodes": 9,
+    "edges": 14
+  },
+  {
+    "page": "successor-4/inquiry-initial",
+    "check": "supplied node order and directional relationship identity/endpoints",
+    "status": "PASS",
+    "nodes": 9,
+    "edges": 14
+  }
+]

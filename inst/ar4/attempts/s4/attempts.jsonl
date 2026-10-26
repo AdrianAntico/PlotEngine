@@ -1,0 +1,18 @@
+{"event":"begin","task":"mathematical","stage":"construction"} 
+{"event":"end","task":"mathematical","stage":"construction","status":"returned","seconds":2.69} 
+{"event":"begin","task":"mathematical","stage":"modification"} 
+{"event":"end","task":"mathematical","stage":"modification","status":"returned","seconds":6.12} 
+{"event":"begin","task":"inquiry","stage":"construction"} 
+{"event":"end","task":"inquiry","stage":"construction","status":"returned","seconds":0.25} 
+{"event":"begin","task":"inquiry","stage":"modification"} 
+{"event":"end","task":"inquiry","stage":"modification","status":"returned","seconds":0.48} 
+{"event":"begin","task":"geometry","stage":"construction"} 
+{"event":"end","task":"geometry","stage":"construction","status":"returned","seconds":2.86} 
+{"event":"begin","task":"geometry","stage":"modification"} 
+{"event":"end","task":"geometry","stage":"modification","status":"returned","seconds":2.78} 
+{"event":"begin","task":"geometry","stage":"modification"} 
+{"event":"end","task":"geometry","stage":"modification","status":"error","error":"frame_key: every queried tuple must identify a supplied frame","seconds":0} 
+{"event":"begin","task":"geometry","stage":"recovery"} 
+{"event":"end","task":"geometry","stage":"recovery","status":"returned","seconds":0} 
+{"event":"begin","task":"geometry","stage":"recovery"} 
+{"event":"end","task":"geometry","stage":"recovery","status":"returned","seconds":3.74} 

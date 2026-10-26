@@ -1,0 +1,72 @@
+{
+  "version": "4.0.0",
+  "baseline": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "tasks": [
+    {
+      "id": "ranking",
+      "goal": "Compare returned ranking probabilities, pair comparisons and supplied uncertainty. Construct the existing coordinated experience; then change its title and semantic palette, rearrange two panels, and preserve the supplied interval meanings."
+    },
+    {
+      "id": "measurement",
+      "goal": "Explain returned measurement architecture and reliability. Construct the existing coordinated experience; then change title, legend presentation and a panel order without changing returned values or inventing confidence intervals."
+    },
+    {
+      "id": "structural",
+      "goal": "Explain returned structural decomposition and identification limits. Construct its coordinated experience; then retitle and restyle it and remove and restore one compatible view without treating a refused fit as a valid estimate."
+    },
+    {
+      "id": "survey",
+      "goal": "Compare returned survey estimates under weighting assumptions. Construct its coordinated experience; then modify title, axis labels and semantic design while preserving estimate labels and supplied uncertainty."
+    },
+    {
+      "id": "financial",
+      "goal": "Inspect the returned financial claim, quantities and assumptions. Construct its existing experience; then modify title, numeric presentation and a view arrangement without inferring a valuation or investment recommendation."
+    },
+    {
+      "id": "probability",
+      "goal": "Inspect returned probability geometry and distribution values. Construct its existing scientific experience; then modify design, title and one displayed variable mapping to another explicitly supplied compatible ordinate, if present; otherwise explain the mapping limit without fabricating data."
+    },
+    {
+      "id": "forecast",
+      "goal": "Inspect returned regime paths and sigma across scenarios. Construct its existing coordinated experience; then show one exact supplied scenario and its time navigation where supported, change title and styling, and explain why an absent time cannot be interpolated automatically."
+    },
+    {
+      "id": "decision",
+      "goal": "Inspect returned decision frontiers and stipulated objectives. Construct its experience; then modify title, axes and design while preserving feasible versus unavailable results and avoiding an invented optimum."
+    },
+    {
+      "id": "network",
+      "goal": "Inspect returned network evolution and relationships. Construct its experience; then change title and styling, navigate supplied states where supported and preserve entity identity; explain any unsupported interaction instead of claiming it works."
+    },
+    {
+      "id": "mathematical",
+      "goal": "Inspect returned mathematical trajectories, eigenvalues and sensitivity. Construct its scientific experience; then change its title/design and rearrange its views without recomputing trajectories or inferring missing states."
+    },
+    {
+      "id": "inquiry",
+      "goal": "Explain supplied inquiry scope and process relationships. Construct its existing scene experience; then change title/design and inspect the resulting specification without adding inferred relationships."
+    },
+    {
+      "id": "geometry",
+      "goal": "Visualize the explicitly supplied simulated 3D points and a coordinated 2D position view. Use supplied irregular time and scenario identities in the existing player, with a registered semantic design. Then change title and palette, rearrange the views, and request an absent time before recovering to an exact existing state. Do not normalize coordinates, estimate trajectories or relabel simulation as observation."
+    }
+  ],
+  "first_construction": "First declared construction attempt reaching vi_spec_render; API refusal or wrong/missing required display is failure. Validation/exploration before construction is counted separately, not called construction success.",
+  "first_modification": "First declared attempt modifying the constructed existing specification/display and rendering it; refused call or incorrect requested result is failure. Eventual recovery never replaces first result.",
+  "correctness": "Independently compare rendered series/data/metadata against frozen input tables and requested modifications; R return alone is not rendered success.",
+  "unnecessary_calls": "Repeated discovery with identical intent and filters and no new requirement, or repeated validation of identical spec/data with no intervening error correction. Count only directly witnessed repetitions, distinguish necessary diagnostic retries.",
+  "isolation": "Fresh baseline and successor agents with identical TASK text/input bytes. No prior attempts, private oracles, implementation source or another agent history. Public function help and discovery allowed. Each agent handles three cases; report within-agent carryover as a limit.",
+  "provenance": "Eleven actual upstream-output bundles or explicit unavailable cases. Separate geometry fixture is synthetic supplied coordinates, not upstream evidence.",
+  "measurements": [
+    "first and eventual construction/modification",
+    "R invocations and traced public calls (recursive calls labeled)",
+    "rendered correctness",
+    "input isolation",
+    "unsupported recovery"
+  ],
+  "unmeasured": [
+    "model token use unless tool supplies it",
+    "general model efficacy",
+    "cognitive effort"
+  ]
+}

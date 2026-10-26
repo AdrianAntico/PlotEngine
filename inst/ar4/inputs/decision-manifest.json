@@ -1,0 +1,64 @@
+{
+  "experience": "decision",
+  "status": "executed",
+  "source": "DecisionIntelligence",
+  "version": "0.1.5",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/DecisionIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "fa37146103d01f22f23c9b1aa1ac5a23",
+  "public_calls": ["aq_opt_fixture_direct", "aq_opt_unit", "aq_opt_mapping_direct", "aq_opt_spec", "aq_opt_build_frontier", "aq_opt_select"],
+  "provenance": "Supplied direct-spend fixture, bounds, traversal and requested resources; states and selected outcome/resource returned by upstream.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "Rows follow the returned resource order for the line. A selected state is not permission to act."],
+  "table_columns": [
+    {
+      "table": "states",
+      "column": "resource",
+      "type": "numeric",
+      "rows": 29,
+      "source": "DecisionIntelligence 0.1.5; decision-frontier.R"
+    },
+    {
+      "table": "states",
+      "column": "outcome",
+      "type": "numeric",
+      "rows": 29,
+      "source": "DecisionIntelligence 0.1.5; decision-frontier.R"
+    },
+    {
+      "table": "states",
+      "column": "marginal",
+      "type": "numeric",
+      "rows": 29,
+      "source": "DecisionIntelligence 0.1.5; decision-frontier.R"
+    },
+    {
+      "table": "selections",
+      "column": "choice",
+      "type": "character",
+      "rows": 3,
+      "source": "DecisionIntelligence 0.1.5; decision-frontier.R"
+    },
+    {
+      "table": "selections",
+      "column": "resource",
+      "type": "numeric",
+      "rows": 3,
+      "source": "DecisionIntelligence 0.1.5; decision-frontier.R"
+    },
+    {
+      "table": "selections",
+      "column": "outcome",
+      "type": "numeric",
+      "rows": 3,
+      "source": "DecisionIntelligence 0.1.5; decision-frontier.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Remotes": "AdrianAntico/ResponseIntelligence@c03a7eefd8f8cdb24ed0cc544755d9b937f45045",
+    "Built": "R 4.5.2; ; 2026-09-10 05:44:15 UTC; windows"
+  },
+  "installed_description_md5": "2012d94e88a7e9e114d4286c14076b20",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "af6075028a2d3d95480c1502f69fbd7f"
+}

@@ -1,0 +1,84 @@
+{
+  "experience": "survey",
+  "status": "executed",
+  "source": "SurveyIntelligence",
+  "version": "0.1.0",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/SurveyIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "7b02547535bf6f27f521dec0c5401ac7",
+  "public_calls": ["svi_ht_total", "svi_hajek_total", "svi_greg_total"],
+  "provenance": "Supplied sample values, weights, strata, PSUs and N; returned total, se, N_hat, method_note. No SE-derived confidence intervals.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "Standard errors are returned values. No interval is constructed. A method note is copied and is not interpreted as equality of estimators."],
+  "table_columns": [
+    {
+      "table": "estimates",
+      "column": "design",
+      "type": "character",
+      "rows": 8,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "estimates",
+      "column": "method",
+      "type": "character",
+      "rows": 8,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "estimates",
+      "column": "total",
+      "type": "numeric",
+      "rows": 8,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "estimates",
+      "column": "se",
+      "type": "numeric",
+      "rows": 8,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "estimates",
+      "column": "n_hat",
+      "type": "numeric",
+      "rows": 8,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "estimates",
+      "column": "note",
+      "type": "character",
+      "rows": 8,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "sample",
+      "column": "unit",
+      "type": "character",
+      "rows": 12,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "sample",
+      "column": "stratum",
+      "type": "character",
+      "rows": 12,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    },
+    {
+      "table": "sample",
+      "column": "weight",
+      "type": "numeric",
+      "rows": 12,
+      "source": "SurveyIntelligence 0.1.0; survey-population.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; ; 2026-09-12 06:36:31 UTC; windows"
+  },
+  "installed_description_md5": "2ce18a8ffb0e568f15c588197c40b833",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "4ea2417942531a5ec8602827d6ce7942"
+}

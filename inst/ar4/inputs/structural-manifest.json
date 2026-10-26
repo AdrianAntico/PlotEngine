@@ -1,0 +1,84 @@
+{
+  "experience": "structural",
+  "status": "executed",
+  "source": "StructuralIntelligence",
+  "version": "0.1.0",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/StructuralIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "a4374bcc0ab369077957b044ebafba46",
+  "public_calls": ["sti_fit_sem", "is_sti_failure"],
+  "provenance": "Supplied deterministic indicator tables from example; fitted beta/loadings and refusal code returned. indicators table remains supplied data; no factor scores invented.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "A refused fit contributes its code and no beta. Factor scores are drawn only when the fit returned them. Supplied indicator rows stay the caller's values."],
+  "table_columns": [
+    {
+      "table": "loadings",
+      "column": "scenario",
+      "type": "character",
+      "rows": 12,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "loadings",
+      "column": "indicator",
+      "type": "character",
+      "rows": 12,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "loadings",
+      "column": "loading",
+      "type": "numeric",
+      "rows": 12,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "beta",
+      "column": "scenario",
+      "type": "character",
+      "rows": 2,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "beta",
+      "column": "beta",
+      "type": "numeric",
+      "rows": 2,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "indicators",
+      "column": "index",
+      "type": "numeric",
+      "rows": 120,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "indicators",
+      "column": "series",
+      "type": "character",
+      "rows": 120,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "indicators",
+      "column": "value",
+      "type": "numeric",
+      "rows": 120,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    },
+    {
+      "table": "refused",
+      "column": "code",
+      "type": "character",
+      "rows": 1,
+      "source": "StructuralIntelligence 0.1.0; structural-decomposition.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; ; 2026-09-12 06:36:32 UTC; windows"
+  },
+  "installed_description_md5": "12bff4c9a40029941a164d5510179079",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "9defc7d6ded7dccd57305c14f93b88c8"
+}

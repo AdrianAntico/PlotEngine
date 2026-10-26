@@ -1,0 +1,89 @@
+[
+  {
+    "id": "htmlwidget-c750aea51a7295c147ea",
+    "instance": "ec_1792982327541",
+    "finished": true,
+    "series": [
+      {
+        "type": "scatter",
+        "rows": [
+          [
+            2,
+            3
+          ]
+        ],
+        "layouts": [
+          [
+            466.3914388020833,
+            131
+          ]
+        ],
+        "paint": [
+          {
+            "x": 466.3914388020833,
+            "y": 131
+          }
+        ]
+      },
+      {
+        "type": "scatter",
+        "rows": [
+          [
+            3,
+            2
+          ]
+        ],
+        "layouts": [
+          [
+            679,
+            161.66666666666666
+          ]
+        ],
+        "paint": [
+          {
+            "x": 679,
+            "y": 161.66666666666666
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "htmlwidget-dfee884c28c1558b1a9f",
+    "instance": "ec_1792982327542",
+    "finished": true,
+    "series": [
+      {
+        "type": "scatter3D",
+        "rows": [
+          {
+            "value": [
+              2,
+              3,
+              5
+            ],
+            "name": "A",
+            "id": "A"
+          },
+          {
+            "value": [
+              3,
+              2,
+              6
+            ],
+            "name": "B",
+            "id": "B"
+          }
+        ],
+        "layouts": [
+          [],
+          []
+        ],
+        "paint": [
+          null,
+          null
+        ]
+      }
+    ]
+  }
+]

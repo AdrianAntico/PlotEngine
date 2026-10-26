@@ -1,0 +1,11 @@
+{"task":"financial","status":"blocked_not_executed","reason":"Input manifest unavailable_or_failed: mc$summary$se must be finite returned numbers."} 
+{"event":"begin","task":"survey","stage":"construction"} 
+{"event":"end","task":"survey","stage":"construction","status":"returned","seconds":1.49} 
+{"event":"begin","task":"survey","stage":"modification"} 
+{"event":"end","task":"survey","stage":"modification","status":"returned","seconds":3.41} 
+{"task":"survey","event":"input_equality","identical":true,"reload_equal":true} 
+{"event":"begin","task":"probability","stage":"construction"} 
+{"event":"end","task":"probability","stage":"construction","status":"returned","seconds":4.59} 
+{"event":"begin","task":"probability","stage":"modification"} 
+{"event":"end","task":"probability","stage":"modification","status":"returned","seconds":9.17} 
+{"task":"probability","event":"input_equality","identical":true,"reload_equal":true} 

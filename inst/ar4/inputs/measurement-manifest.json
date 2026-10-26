@@ -1,0 +1,99 @@
+{
+  "experience": "measurement",
+  "status": "executed",
+  "source": "MeasurementIntelligence",
+  "version": "0.5.0",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/MeasurementIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "592f45337dea69aec8712b77206e3ba1",
+  "public_calls": ["meas_example", "meas_cronbach", "meas_split_half", "meas_icc", "meas_dimensionality", "meas_item_total", "meas_proxy", "meas_rasch_fit", "meas_2pl_fit", "meas_qualify_downstream"],
+  "provenance": "Supplied installed fictional meas_example tables; all coefficients, shares, correlations, abilities returned. Nonfinite Rasch entries omitted only from abilities.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "Non-finite Rasch abilities stay in the omitted table and are absent from the scatter. Alpha is not construct validity. No Wald interval is drawn from a standard error."],
+  "table_columns": [
+    {
+      "table": "reliability",
+      "column": "label",
+      "type": "character",
+      "rows": 5,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "reliability",
+      "column": "value",
+      "type": "numeric",
+      "rows": 5,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "shares",
+      "column": "component",
+      "type": "character",
+      "rows": 4,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "shares",
+      "column": "variance_share",
+      "type": "numeric",
+      "rows": 4,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "items",
+      "column": "item",
+      "type": "character",
+      "rows": 4,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "items",
+      "column": "correlation",
+      "type": "numeric",
+      "rows": 4,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "abilities",
+      "column": "respondent",
+      "type": "character",
+      "rows": 38,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "abilities",
+      "column": "ability",
+      "type": "numeric",
+      "rows": 38,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "abilities",
+      "column": "model",
+      "type": "character",
+      "rows": 38,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "omitted",
+      "column": "respondent",
+      "type": "character",
+      "rows": 10,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    },
+    {
+      "table": "omitted",
+      "column": "ability",
+      "type": "numeric",
+      "rows": 10,
+      "source": "MeasurementIntelligence 0.5.0; measurement-architecture.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Packaged": "2026-10-05 16:25:15 UTC; Bizon",
+    "Built": "R 4.5.2; ; 2026-10-05 16:40:48 UTC; windows"
+  },
+  "installed_description_md5": "320a5275fc56e1f9b105f5df3b7cf853",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "f3e9038be1abb514f8ceb38acb954ebc"
+}

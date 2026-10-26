@@ -1,0 +1,121 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "data": {},
+  "mapping": [],
+  "args": {
+    "columns": 2
+  },
+  "layers": [],
+  "style": [],
+  "native": [],
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "path",
+        "y": "discounted_payoff"
+      },
+      "args": {
+        "show_symbol": false,
+        "title": "Returned discounted payoffs. The closed form is a separate panel.",
+        "x_label": "Path",
+        "y_label": "Discounted payoff"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "paths"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_heatmap",
+      "mapping": {
+        "x": "volatility",
+        "y": "spot",
+        "value": "value"
+      },
+      "args": {
+        "labels": false,
+        "title": "Each cell is a returned closed-form value. Hover reads it.",
+        "colors": [
+          "#e7eef8",
+          "#1d4e89"
+        ]
+      },
+      "data": "grid"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "contract",
+        "y": "value"
+      },
+      "args": {
+        "title": "Returned call, put, and forward",
+        "x_label": "Closed form",
+        "y_label": "Value",
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "prices"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "greek",
+        "y": "value",
+        "group": "source"
+      },
+      "args": {
+        "title": "Analytic greeks and the package finite moves",
+        "x_label": "Greek",
+        "y_label": "Returned derivative",
+        "legend": "bottom",
+        "palette": [
+          "#1d4e89",
+          "#e07a2f"
+        ],
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "greeks"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "measure",
+        "y": "value"
+      },
+      "args": {
+        "y_min": 0,
+        "y_max": 1,
+        "title": "Returned downside probability and hitting. Other measures stay in the measures table.",
+        "x_label": "Probability measure",
+        "y_label": "Returned value",
+        "tooltip_digits": 6
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "probability_measures"
+    }
+  ],
+  "interactions": [],
+  "frames": {},
+  "design": {}
+}

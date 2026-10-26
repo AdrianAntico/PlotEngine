@@ -1,0 +1,10 @@
+{
+  "provenance": "Newly authored synthetic supplied coordinates, not upstream package outputs or estimated states",
+  "tables": {
+    "points": {
+      "columns": ["id", "scenario", "time", "x", "y", "z", "state_kind"],
+      "rows": 8,
+      "types": ["character", "character", "numeric", "numeric", "numeric", "numeric", "character"]
+    }
+  }
+}

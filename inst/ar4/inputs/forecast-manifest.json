@@ -1,0 +1,140 @@
+{
+  "experience": "forecast",
+  "status": "executed",
+  "source": "ForecastIntelligence",
+  "version": "0.5.1",
+  "installed_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/ForecastIntelligence",
+  "example_commit": "0104a91bca1b5db81553d75bc574330f81974ff5",
+  "example_md5": "b892311095ce836018d7d3f0ef2409d2",
+  "public_calls": ["fi_fit_markov_switching", "fi_garch_forecast", "fi_garch_fit"],
+  "provenance": "Supplied example series; regime, sigma and transition returned. Time/horizon indices added; sigma min/max and visual-only axis padding computed by VI projection, not uncertainty estimates.",
+  "limitations": ["VI copied returned fields. It did not call the source package and it did not estimate missing values.", "Sigma limits include a visual pad in ymin and ymax; sigma_min and sigma_max are the returned ends. A shared axis compresses series whose returned ranges differ. The pad is not applied unless you set it on the spec."],
+  "table_columns": [
+    {
+      "table": "series",
+      "column": "scenario",
+      "type": "character",
+      "rows": 140,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "series",
+      "column": "t",
+      "type": "integer",
+      "rows": 140,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "series",
+      "column": "value",
+      "type": "numeric",
+      "rows": 140,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "series",
+      "column": "regime",
+      "type": "numeric",
+      "rows": 140,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma",
+      "column": "scenario",
+      "type": "character",
+      "rows": 12,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma",
+      "column": "horizon",
+      "type": "integer",
+      "rows": 12,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma",
+      "column": "sigma",
+      "type": "numeric",
+      "rows": 12,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma_limits",
+      "column": "scenario",
+      "type": "character",
+      "rows": 2,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma_limits",
+      "column": "sigma_min",
+      "type": "numeric",
+      "rows": 2,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma_limits",
+      "column": "sigma_max",
+      "type": "numeric",
+      "rows": 2,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma_limits",
+      "column": "ymin",
+      "type": "numeric",
+      "rows": 2,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma_limits",
+      "column": "ymax",
+      "type": "numeric",
+      "rows": 2,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "sigma_limits",
+      "column": "pad_is_visual",
+      "type": "logical",
+      "rows": 2,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "transition",
+      "column": "from",
+      "type": "character",
+      "rows": 4,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "transition",
+      "column": "to",
+      "type": "character",
+      "rows": 4,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "transition",
+      "column": "probability",
+      "type": "numeric",
+      "rows": 4,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    },
+    {
+      "table": "transition",
+      "column": "scenario",
+      "type": "character",
+      "rows": 4,
+      "source": "ForecastIntelligence 0.5.1; regime-forecast.R"
+    }
+  ],
+  "installed_package_metadata": {
+    "Built": "R 4.5.2; ; 2026-09-15 04:31:23 UTC; windows"
+  },
+  "installed_description_md5": "bcd913fd3059e0b79db5cd21aaa662f0",
+  "installed_source_commit": null,
+  "installed_commit_note": "Version alone does not establish a canonical source SHA; absent RemoteSha is unknown.",
+  "bundle_md5": "756f01d8479fd10f2fdf877dc406019c"
+}

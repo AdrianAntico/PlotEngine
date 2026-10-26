@@ -1,0 +1,20 @@
+{
+  "source": "d64288bbdf145f0b1c36cef007c58461c842e9f8",
+  "archive_sha256": "1ef352fc72eb4ff7ec0059c7e865b9696a69cc474325b50352c88c14232ea690",
+  "library": "C:\\Users\\Bizon\\Documents\\Codex\\2026-10-23\\task-3\\agent-reliability-4.0\\library-successor",
+  "task_text_equal": true,
+  "common_input_hashes": {
+    "decision.rds": "f234105d2a2736380bf893e66decf2b3e70d44c4737910de8051f6ad96f058eb",
+    "forecast.rds": "a4315c94d323bacc5921d01c32690f7e0d742aa3c350199b90961c78a8df91e0",
+    "geometry.rds": "1983e9b1a7ee7eacc2df2c6a8cde4691557c3f162aa64947970d48e5b7f28703",
+    "inquiry.rds": "4e554ccafeb91cc2ad4def1d8a45ce656313e17cc9c727561f4c559d371f2857",
+    "mathematical.rds": "96b7e16cc6d066610e5f0345466477e17dacc107d4ae3276ab2b0a9a1b2fd564",
+    "measurement.rds": "461f0a6385305773b4d751cbdfd2c25c8a4557f3cb129563d521fecbf8173644",
+    "network.rds": "eb5a9f54170e40c7023d145631c8d6405df6e1b22dd0e7e39d7fd9a85aed01e2",
+    "probability.rds": "6936db6a9a7380c89ce1c150fea21edfcbc9f9fd967e118a122d9feca665ca4e",
+    "ranking.rds": "e31d5534ae034cdca3349f3884f87d4b399a42621dc9029140434d90225b282c",
+    "structural.rds": "438d45109af612b83a6ca5c47373854ab869a747410135afc231cb67b1178963",
+    "survey.rds": "f829959a4d870332fe7fb6957ccd08f940e6f969fc1d40a5bc8bce46afe2cde6"
+  },
+  "financial_unpaired_recovered_input": true
+}

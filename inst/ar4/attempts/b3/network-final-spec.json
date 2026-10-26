@@ -1,0 +1,132 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "time",
+        "y": "nodes",
+        "group": "series"
+      },
+      "args": {
+        "title": "Supplied network results - view 1",
+        "x_label": "Step",
+        "y_label": "Nodes",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "counts",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": []
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "node",
+        "y": "reach_frequency"
+      },
+      "args": {
+        "title": "Supplied network results - view 2",
+        "x_label": "Node",
+        "y_label": "Reach frequency",
+        "y_min": 0,
+        "y_max": 1
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "reach",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": {
+        "selection": {
+          "keys": "node",
+          "scope": "entity"
+        }
+      }
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "node",
+        "y": "betweenness"
+      },
+      "args": {
+        "title": "Supplied network results - view 3",
+        "x_label": "Node",
+        "y_label": "Betweenness"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "betweenness",
+      "style": {
+        "mode": "light",
+        "colors": ["#007C91", "#D55E00"],
+        "style": "scientific",
+        "font_size": 14
+      },
+      "interactions": {
+        "selection": {
+          "keys": "node",
+          "scope": "entity"
+        }
+      }
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "data": "counts",
+      "mapping": {
+        "x": "state",
+        "y": "nodes"
+      },
+      "args": {
+        "title": "Returned state counts - exact scenario and time",
+        "x_label": "Returned state",
+        "y_label": "Supplied node count",
+        "y_min": 0,
+        "y_max": 7
+      },
+      "layers": [],
+      "style": {
+        "mode": "light",
+        "colors": "#007C91"
+      },
+      "native": [],
+      "children": [],
+      "interactions": [],
+      "frames": {
+        "data_ref": "counts",
+        "time": "time",
+        "keys": "state",
+        "scenario": "scenario"
+      },
+      "design": {}
+    }
+  ]
+}

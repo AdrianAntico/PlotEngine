@@ -1,0 +1,69 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "board",
+  "mapping": {},
+  "args": {
+    "columns": 2
+  },
+  "children": [
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_line",
+      "mapping": {
+        "x": "time",
+        "y": "nodes",
+        "group": "series"
+      },
+      "args": {
+        "title": "Counts of returned node states",
+        "x_label": "Step",
+        "y_label": "Nodes",
+        "legend": "bottom"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "counts"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "node",
+        "y": "reach_frequency"
+      },
+      "args": {
+        "title": "Returned ensemble reach",
+        "x_label": "Node",
+        "y_label": "Reach frequency",
+        "y_min": 0,
+        "y_max": 1
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "reach"
+    },
+    {
+      "contract": "visualizationintelligence.spec",
+      "version": "1.0",
+      "family": "vi_bar",
+      "mapping": {
+        "x": "node",
+        "y": "betweenness"
+      },
+      "args": {
+        "title": "Returned betweenness",
+        "x_label": "Node",
+        "y_label": "Betweenness"
+      },
+      "native": {
+        "animation": false
+      },
+      "data": "betweenness"
+    }
+  ]
+}

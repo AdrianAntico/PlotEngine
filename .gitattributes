@@ -2,3 +2,4 @@
 inst/catalog/*.json -text
 inst/catalog/*.rds -text
 inst/agent-effectiveness-3.0/** -text
+inst/ar4/** -text

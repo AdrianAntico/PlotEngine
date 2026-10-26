@@ -1,0 +1,3 @@
+source('bootstrap.R')
+walk<-function(x,path='root'){if(is.list(x)){for(i in seq_along(x)){n<-names(x)[i];if(is.null(n)||is.na(n)||n=='')n<-as.character(i);p<-paste(path,n,sep='.');if(n %in% c('color','backgroundColor','title','playback_group','frame_keys','state_kind')){cat(p,'\n');str(x[[i]],max.level=2)};walk(x[[i]],p)}}}
+for(id in c('mathematical','inquiry','geometry'))for(st in c('initial','final')){cat('\nINSPECT',id,st,'\n');obj<-readRDS(paste0(id,'-',st,'-retained.rds'));walk(obj);h<-readLines(paste0(id,'-',st,'/index.html'),warn=FALSE);cat('HTML lines',length(h),'bytes',file.info(paste0(id,'-',st,'/index.html'))$size,'\n');cat('Widget JSON lines',sum(grepl('application/json',h)),'\n')}

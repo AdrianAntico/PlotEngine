@@ -1,0 +1,51 @@
+{
+  "contract": "visualizationintelligence.spec",
+  "version": "1.0",
+  "family": "vi_scene",
+  "mapping": {},
+  "args": {
+    "nodes": {
+      "data_ref": "scene_nodes"
+    },
+    "edges": {
+      "data_ref": "scene_edges_display"
+    },
+    "layout": "layered",
+    "transition": false,
+    "title": "Supplied simpler inquiry: needs, repairs and realizes",
+    "style": {
+      "route": "orthogonal",
+      "background": "#f5f7fb",
+      "label_color": "#f8fafc"
+    },
+    "annotations": [
+      {
+        "id": "key-needs",
+        "text": "navy needs",
+        "x": 0,
+        "y": -78,
+        "color": "#1d4e89"
+      },
+      {
+        "id": "key-repairs",
+        "text": "gold repairs",
+        "x": 42,
+        "y": -78,
+        "color": "#c4962c"
+      },
+      {
+        "id": "key-realizes",
+        "text": "teal realizes",
+        "x": 86,
+        "y": -78,
+        "color": "#0e8f7a"
+      }
+    ]
+  },
+  "style": {
+    "mode": "light",
+    "font_size": 16
+  },
+  "native": [],
+  "interactions": []
+}
