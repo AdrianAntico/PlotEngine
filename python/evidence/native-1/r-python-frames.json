@@ -1,0 +1,38 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "R/Python preserve supplied scenario order",
+      "pass": true
+    },
+    {
+      "name": "R/Python navigate exact irregular time and scenario without estimating a nearest state",
+      "pass": true
+    },
+    {
+      "name": "R/Python final supplied frame values agree",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "states": {
+    "r": {
+      "scenarios": [
+        "case=B",
+        "case=A"
+      ],
+      "time": "3",
+      "scenario": "case=A",
+      "value": 103
+    },
+    "py-runtime": {
+      "scenarios": [
+        "case=B",
+        "case=A"
+      ],
+      "time": "3",
+      "scenario": "case=A",
+      "value": 103
+    }
+  }
+}

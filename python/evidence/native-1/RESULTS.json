@@ -1,0 +1,90 @@
+{
+  "assessment": "WORKING_NATIVE_PYTHON_PACKAGE; CROSS_LANGUAGE_PARITY_PARTIAL",
+  "source_sha": "ea7cc542b62aea8edf30d6cf88c8c54a1a6369c9",
+  "python_distribution": "visualization-intelligence",
+  "version": "0.1.0",
+  "r_reference_source": "9081d39914ee267eff9cb892abac4728f31c699b",
+  "shared_renderer_source": "35feb8c49a7c6929cd44b8356c7673f4a0431c5c",
+  "docker_image": "sha256:6e31b5cda6f1a009a7bb86352cab640646a581e3f1de747df2544fd54b245a04",
+  "base_image": "python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704",
+  "installed_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "52",
+    "time": "3.407",
+    "timestamp": "2026-10-26T22:47:56.499942+00:00",
+    "hostname": "9543a951d9fd"
+  },
+  "browser_checks": {
+    "gallery-browser": {
+      "pass": true,
+      "checks": 20
+    },
+    "report-browser": {
+      "pass": true,
+      "checks": 6
+    },
+    "notebook-browser": {
+      "pass": true,
+      "checks": 4
+    },
+    "live-browser": {
+      "pass": true,
+      "checks": 3
+    },
+    "r-python-parity": {
+      "pass": true,
+      "checks": 6
+    },
+    "r-python-frames": {
+      "pass": true,
+      "checks": 3
+    },
+    "live-python": {
+      "pass": true,
+      "checks": 25
+    }
+  },
+  "primitive_identity_comparison": "text UTF-8, categorical/factor, Int32, double and logical exact match",
+  "design_registry_R_roundtrip": "exact parsed JSON match",
+  "independent_python_acceptance": "PENDING; engineering checks only; no R acceptance transferred",
+  "initialization_regression": {
+    "a1ef36e6177d3b520efad51b5590652fb6c60ea9": "raw native live replacement failed omitted initialization controls",
+    "53d08ec709f205a134db468f97961fe55e9e4ab8": "first correction failed because public readback intentionally excludes controls",
+    "ea7cc542b62aea8edf30d6cf88c8c54a1a6369c9": "mount-time initialization cache; full live regression passes"
+  },
+  "protected_repositories": {
+    "AnalyticsWorkstation": "594781da7f1eaf628c219eda424f65d1f002040d",
+    "AutoPlots": "fd94ec27898eaadb01b1351044cb1fab1591bae3"
+  },
+  "artifact_sha256": {
+    "benchmark.json": "81bab1a3785a4fe83c2c08f47390c0bb42e7e5913ccb0264355cad052ac7eea8",
+    "docker-build.log": "30ff39ca129e80029716020e6fe74f5dba93613fcfcf6aa10e1667e5f61eda0c",
+    "frames-data.json": "16c855c1f58e19b63f0fd0a9f65d15a1724e1db53f2d54b2cb21a8da74400407",
+    "frames-spec.json": "370d1b5b66d07b4202cb068630e32bb58e0b4b0e2a57eb8d37af14396b0099a2",
+    "gallery-browser.json": "39341b14881a054924ad16da642b3a094f0ef884df5bf56b6b5871fda151756a",
+    "installed-environment.json": "abb2bfbe992c50fff7ece3ac51acd0cf20157a63081dc701b096580c6c2ac5d3",
+    "installed-tests.log": "82e5f6c7e7822b0325664e8bfedceb8056105ee5e89047881b551348de4aa519",
+    "installed-tests.xml": "80cd9d5ac78d79ce7a49a2660842f10c21615dce3a71f1c1634e7e4653f5c0ef",
+    "live-browser.json": "dd55d1b9995dd526b9ce526bcf99bfd48e22f36e7be68545d0ce18854cf9f52a",
+    "live-python.json": "0852cb7623a0e26be95f3ff06c604dc05cd6cc9bb9ec636383f6ff72d1bdf23f",
+    "live-style-payloads.json": "3b9869b1841eb6c930ecb3559f7c09c705994fa002ae3e0f4c2dd68cec82445b",
+    "no-r-run.log": "0dff505ca44247e95687a0bc64fb2bf79335e3efce4943a87f94a3eeb33138ce",
+    "notebook-browser.json": "bcf52db2629eb441cf49f70ba49915366533f4f74998e4d921d305e8db13bc8d",
+    "pip-freeze.txt": "71819ebbc0de693920915cd0ccfc9417885065837f69fb6174cd786050a25084",
+    "python-designs.json": "743a6e8c6a670c8b14d53ad5d9c9e53cf06214f0c3531c8c308dec4c6d7cba0f",
+    "python-identities.json": "1c09e964831396ea3181f6afa5431d8f3b5d0a48d332883c273fcdf9aebf5396",
+    "r-designs.json": "cd902eb2c2c141db9c2608efaf0193b06cff5c422559f1bff4eda7ff1b62e0b3",
+    "r-identities.json": "99c92894ae0f61e64d3b73235e24da91649040ff88fc059a5fcb1a3f20787082",
+    "r-python-frames.json": "0db7eced8b8e6c37303a4934dbd3fc4bdd6f20b485b6655abb74627985e4e993",
+    "r-python-parity.json": "0904bb2df6f2bdc373ce688fa4c6329f721cb6e885a817578f8796046827526d",
+    "reference-data.json": "a0af7479509876725909d20885612962eb2dd1b83a5b2221afe4b806c3f4f271",
+    "reference-specs.json": "55b82fc61db916ef34d09f74cf72b19e78ea0ac28ff53df23d9c3af943473856",
+    "report-browser.json": "099cfdab5619def330df6e482fa90d94765dba740e9f136548df728152e01e75",
+    "report.png": "a4339082cfd6534ae9fb784cd5ab25f5a21dc4958846497c14220125ee8b3a73",
+    "surface.png": "95037f97da9842e24c06038779d968e50ddbdd94ef8c1ab43bfff9736f11afe1",
+    "wheel-provenance.json": "d26d0dbaa0673cb316e274e3ce7ddc83e104758b012eaf26710992c6a34204e4"
+  }
+}

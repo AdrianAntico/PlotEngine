@@ -1,0 +1,181 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "bars actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "bar",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "lines actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "line",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "areas actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "line",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "points actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "scatter",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "distribution actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "line",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "diagnostics actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "scatter",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "forest actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "custom",
+        "marks": 2,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "boxes actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "boxplot",
+        "marks": 2,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "heatmap actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "heatmap",
+        "marks": 4,
+        "canvas": 3
+      }
+    },
+    {
+      "name": "candles actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "candlestick",
+        "marks": 2,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "pie actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "pie",
+        "marks": 2,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "sankey actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "sankey",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "network actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "graph",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "transitions actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "graph",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "scene actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "graph",
+        "marks": 3,
+        "canvas": 1
+      }
+    },
+    {
+      "name": "surface actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "surface",
+        "marks": 4,
+        "canvas": 2
+      }
+    },
+    {
+      "name": "points3d actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "scatter3D",
+        "marks": 3,
+        "canvas": 2
+      }
+    },
+    {
+      "name": "path3d actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "line3D",
+        "marks": 3,
+        "canvas": 2
+      }
+    },
+    {
+      "name": "vectors3d actual shared-engine rendering",
+      "pass": true,
+      "result": {
+        "type": "line3D",
+        "marks": 2,
+        "canvas": 2
+      }
+    },
+    {
+      "name": "collapsible supplied sections use native accessible disclosure controls",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

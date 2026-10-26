@@ -1,0 +1,22 @@
+{
+  "text": [
+    "node:19:character:character2:Va",
+    "node:19:character:character6:Vcafé"
+  ],
+  "factor": [
+    "node:14:integer:factor2:Va",
+    "node:14:integer:factor6:Vcafé"
+  ],
+  "integer": [
+    "node:15:integer:integer7:V0x1p+0",
+    "node:15:integer:integer7:V0x1p+1"
+  ],
+  "numeric": [
+    "node:14:double:numeric9:V0x1.8p+0",
+    "node:14:double:numeric7:V0x0p+0"
+  ],
+  "logical": [
+    "node:15:logical:logical5:VTRUE",
+    "node:15:logical:logical6:VFALSE"
+  ]
+}

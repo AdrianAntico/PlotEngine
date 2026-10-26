@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "actual no-R Python server drove updates and append into live browser",
+      "pass": true
+    },
+    {
+      "name": "JavaScript callback fires exactly once from actual pointer input after twenty concurrent updates",
+      "pass": true
+    },
+    {
+      "name": "no R/Shiny/HTMLWidgets browser infrastructure used",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36"
+}

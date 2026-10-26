@@ -1,0 +1,210 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "same supplied ordinary values and nextafter",
+      "pass": true
+    },
+    {
+      "name": "same mixed series mappings and multiple axes",
+      "pass": true
+    },
+    {
+      "name": "explicit shared presentation controls and native overrides agree",
+      "pass": true
+    },
+    {
+      "name": "same scientific surface coordinates and mesh order",
+      "pass": true
+    },
+    {
+      "name": "same supplied scientific interval estimates and bounds",
+      "pass": true
+    },
+    {
+      "name": "signed zero preserved in actual R and Python widget paths",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "witnesses": {
+    "r": {
+      "mixed": {
+        "source": {
+          "quarter": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "actual": [
+            1,
+            1.0000000000000002,
+            0
+          ],
+          "planned": [
+            2,
+            3,
+            4
+          ]
+        },
+        "types": [
+          "bar",
+          "line"
+        ],
+        "mapping": [
+          {
+            "x": "quarter",
+            "y": "actual"
+          },
+          {
+            "x": "quarter",
+            "y": "planned"
+          }
+        ],
+        "axes": [
+          0,
+          1
+        ],
+        "title": "Shared mixed",
+        "font_size": 14,
+        "foreground": "#27364b",
+        "background": "#ffffff",
+        "nextafter": true,
+        "negative_zero": true
+      },
+      "surface": {
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1.0000000000000002
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "type": "surface",
+        "nextafter": true,
+        "negative_zero": true
+      },
+      "interval": {
+        "records": [
+          [
+            1.5,
+            "A",
+            1,
+            2
+          ],
+          [
+            2,
+            "B",
+            1.5,
+            3
+          ]
+        ]
+      }
+    },
+    "py-runtime": {
+      "mixed": {
+        "source": {
+          "quarter": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "actual": [
+            1,
+            1.0000000000000002,
+            0
+          ],
+          "planned": [
+            2,
+            3,
+            4
+          ]
+        },
+        "types": [
+          "bar",
+          "line"
+        ],
+        "mapping": [
+          {
+            "x": "quarter",
+            "y": "actual"
+          },
+          {
+            "x": "quarter",
+            "y": "planned"
+          }
+        ],
+        "axes": [
+          0,
+          1
+        ],
+        "title": "Shared mixed",
+        "font_size": 14,
+        "foreground": "#27364b",
+        "background": "#ffffff",
+        "nextafter": true,
+        "negative_zero": true
+      },
+      "surface": {
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1.0000000000000002
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "type": "surface",
+        "nextafter": true,
+        "negative_zero": true
+      },
+      "interval": {
+        "records": [
+          [
+            1.5,
+            "A",
+            1,
+            2
+          ],
+          [
+            2,
+            "B",
+            1.5,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "r_source": "9081d39914ee267eff9cb892abac4728f31c699b",
+  "scope": "Engineering comparison; defaults and paint styles are not claimed pixel-identical; no independent R acceptance transferred."
+}

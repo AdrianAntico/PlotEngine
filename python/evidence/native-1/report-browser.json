@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "native Python saved/reopened report mounts all shared renderer instances",
+      "pass": true
+    },
+    {
+      "name": "mixed layers and two axes render supplied values",
+      "pass": true
+    },
+    {
+      "name": "actual ECharts GL paints four supplied surface vertices",
+      "pass": true
+    },
+    {
+      "name": "supplied interval custom series paints without estimating bounds",
+      "pass": true
+    },
+    {
+      "name": "supplied feedback and self relationship data reaches shared engine",
+      "pass": true
+    },
+    {
+      "name": "irregular frame navigation keeps lazy restyling on future supplied frame",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

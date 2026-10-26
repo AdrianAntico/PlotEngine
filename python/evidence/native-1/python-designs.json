@@ -1,0 +1,27 @@
+{
+  "contract": "visualizationintelligence.designs",
+  "version": "1.0",
+  "entries": {
+    "shared": {
+      "name": "shared",
+      "kind": "preset",
+      "version": "1.0",
+      "settings": {
+        "mode": "dark",
+        "style": "professional",
+        "colors": [
+          "#38bdf8"
+        ],
+        "harmony": "preferred",
+        "font_family": "Georgia",
+        "font_size": 14,
+        "fill": "gradient",
+        "contrast": "standard",
+        "spacing": "normal",
+        "labels": "auto",
+        "interaction": "interactive"
+      },
+      "native": {}
+    }
+  }
+}

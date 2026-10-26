@@ -1,0 +1,27 @@
+{
+  "rows": 50000,
+  "construct_calls": 10,
+  "constructor_seconds": [
+    0.03880869993008673,
+    0.04081970010884106,
+    0.07175020012073219,
+    0.08082190016284585,
+    0.04005190008319914,
+    0.07326899981126189,
+    0.06082739983685315,
+    0.03699910012073815,
+    0.0442588001023978,
+    0.03640870004892349
+  ],
+  "constructor_median_seconds": 0.04253925010561943,
+  "style_calls": 100,
+  "style_total_seconds": 0.016404999885708094,
+  "style_source_identity_preserved": true,
+  "style_python_traced_peak_bytes": 6304,
+  "style_python_traced_current_bytes": 2920,
+  "single_file_export_seconds": 0.18614819995127618,
+  "html_bytes": 2033894,
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "polars": "1.35.2",
+  "scope": "Single-machine individual workload timings and Python allocation tracing; no browser/GPU, comparative superiority or long-duration stability claim."
+}

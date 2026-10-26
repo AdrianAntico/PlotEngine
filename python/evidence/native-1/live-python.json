@@ -1,0 +1,928 @@
+{
+  "checks": [
+    {
+      "name": "actual Python update reuses mounted browser engine",
+      "pass": true
+    },
+    {
+      "name": "completed paint is distinct and acknowledged",
+      "pass": true
+    },
+    {
+      "name": "actual updated column values",
+      "pass": true
+    },
+    {
+      "name": "selection links supplied string identities",
+      "pass": true
+    },
+    {
+      "name": "series addition",
+      "pass": true
+    },
+    {
+      "name": "series removal and selection preservation",
+      "pass": true
+    },
+    {
+      "name": "twenty concurrent requests retain engine identities",
+      "pass": true
+    },
+    {
+      "name": "coordinated update preserves both mounted instances",
+      "pass": true
+    },
+    {
+      "name": "Python frame navigation uses exact irregular supplied time",
+      "pass": true
+    },
+    {
+      "name": "Python play pause",
+      "pass": true
+    },
+    {
+      "name": "live semantic appearance changes without reinitializing engine",
+      "pass": true
+    },
+    {
+      "name": "live presentation sends small patches without frame or data retransmission",
+      "pass": true
+    },
+    {
+      "name": "live ordinary style retains known supplied metadata",
+      "pass": true
+    },
+    {
+      "name": "live frame restyling reaches future supplied frames",
+      "pass": true
+    },
+    {
+      "name": "coordinated update registers frame lifecycle",
+      "pass": true
+    },
+    {
+      "name": "unannotated native update does not invent known metadata",
+      "pass": true
+    },
+    {
+      "name": "native appendData on supported inline scatter",
+      "pass": true
+    },
+    {
+      "name": "native dispatchAction remains public",
+      "pass": true
+    },
+    {
+      "name": "unsupported dataset append explicitly refuses",
+      "pass": true
+    },
+    {
+      "name": "late ACK does not change a prior timeout into success",
+      "pass": true
+    },
+    {
+      "name": "unsupported renderer-init change refuses without replacing engine",
+      "pass": true
+    },
+    {
+      "name": "valid update recovers after renderer refusal",
+      "pass": true
+    },
+    {
+      "name": "Python receives real browser click",
+      "pass": true
+    },
+    {
+      "name": "Python receives linked selection event",
+      "pass": true
+    },
+    {
+      "name": "callback errors bounded and empty",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "events": [
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 2,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [
+          "node:19:character:character2:Va"
+        ],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [
+          "node:19:character:character2:Va"
+        ],
+        "active": [],
+        "latent": [
+          "node:19:character:character2:Va"
+        ]
+      }
+    },
+    {
+      "index": 0,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 1,
+      "event": "viSelection",
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      }
+    },
+    {
+      "index": 0,
+      "event": "click",
+      "name": "a",
+      "value": [
+        "a",
+        1,
+        "node:19:character:character2:Va"
+      ]
+    }
+  ],
+  "initial_engine": "ec_1793054932520"
+}

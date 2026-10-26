@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "native notebook representation actually renders in an iframe",
+      "pass": true
+    },
+    {
+      "name": "single-file offline export paints without CDN requests",
+      "pass": true
+    },
+    {
+      "name": "Python composition keyboard tabs select and retain focus",
+      "pass": true
+    },
+    {
+      "name": "native report remains responsive at 390px",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "remote": []
+}
