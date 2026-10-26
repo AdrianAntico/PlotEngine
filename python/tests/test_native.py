@@ -316,3 +316,9 @@ def test_explicit_clear_survives_shared_spec_and_editable_reopen(df,tmp_path):
     assert r.option['textStyle']['fontFamily'] is None
     assert r.option['xAxis']['name']==''
     assert r.customize(font_family='Arial').option['textStyle']['fontFamily']=='Arial'
+
+
+def test_python_host_uses_direct_shared_mount_without_htmlwidgets():
+    from importlib.resources import files
+    host=files('visualization_intelligence').joinpath('assets/python-mount.js').read_text(encoding='utf-8')
+    assert 'vi.mount(el,x)' in host and 'root.HTMLWidgets=' not in host

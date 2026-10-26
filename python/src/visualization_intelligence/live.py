@@ -129,6 +129,11 @@ class LiveSession:
             if v is not _UNSET:settings[k]=v
         if settings.get('native') and any(k in settings['native'] for k in ('dataset','series')):raise VIError('VI_LIVE_STYLE: use update/patch for native data or series changes')
         edited=template.customize(**settings);receipt=None
+        # Presentation changes do not change the live engine's init contract.
+        # Standalone edited charts may choose a new theme on their next mount.
+        for field in ('theme','renderer','registerTheme','init'):
+            if field in template._controls:edited._controls[field]=template._controls[field]
+            else:edited._controls.pop(field,None)
         if template._frames:
             if edited._frame_ops:receipt=self._send('frame_style',index=index,timeout=timeout,ops=edited._frame_ops)
         else:

@@ -44,6 +44,10 @@ with chart.serve(port=8000,host='0.0.0.0') as live:
     live.customize(index=2,title='Tiny future style',font_size=21)
     live.customize(index=0,font_size=18,labels=True)
     live._send=original_send
+    before_mode=live.state()['chart_id'];live.customize(index=0,design=vi.design(mode='dark'))
+    mode=live.state(include_option=True)
+    check('live semantic appearance changes without reinitializing engine',mode['chart_id']==before_mode and mode['option']['backgroundColor']=='#0f172a')
+    live.customize(index=0,design=vi.design(mode='light'))
     check('live presentation sends small patches without frame or data retransmission',all(not r['has_chart'] and r['bytes']<2000 for r in sent))
     check('live ordinary style retains known supplied metadata',live.state()['metadata_status']=='current')
     (out/'style-messages.json').write_text(json.dumps(sent,indent=2),encoding='utf-8')

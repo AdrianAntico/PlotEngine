@@ -3,8 +3,8 @@
 Native Polars visualization with the shared VisualizationIntelligence ECharts
 6.1.0 / ECharts-GL 2.1.0 renderer. No R, Rscript, rpy2, Shiny, R service, or
 installed R package is needed. Python compiles data, specifications, designs,
-frames and public APIs natively. The small browser host adapter mounts the
-existing renderer and calls its existing update/selection/player interfaces.
+frames and public APIs natively. The small browser host adapter calls the shared `mount()` API and existing
+update/selection/player interfaces. It neither loads nor defines HTMLWidgets.
 
 ## Install and plot
 
