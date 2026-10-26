@@ -5,11 +5,12 @@
       axes=lapply(option[intersect(names(option),c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D","grid","grid3D"))],function(x)length(.vi_config_components(x))))
 }
 .vi_style_safe_path <- function(path) {
+ if(length(path)&&path[[1]]=="media")return(length(path)>=4L&&grepl("^[0-9]+$",path[[2]])&&path[[3]]=="option"&&.vi_style_safe_path(path[-seq_len(3L)]))
  roots<-c("title","legend","tooltip","grid","grid3D","xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D","color","backgroundColor","textStyle","aria","animation","animationDuration","animationEasing","visualMap","dataZoom","toolbox","series")
  if(!length(path)||!path[[1]]%in%roots)return(FALSE)
  if(path[[1]]=="series")return(length(path)>=3L&&path[[3]]%in%c("itemStyle","lineStyle","areaStyle","label","labelLayout","emphasis","blur","select","symbolSize","symbol","showSymbol","smooth","barWidth","barMaxWidth","barMinWidth","opacity"))
  # Data and component identities remain owned by the supplied chart.
- !any(path%in%c("data","source","dimensions","encode","id","type","coordinateSystem","seriesIndex","dimension"))
+ !any(path%in%c("data","source","dimensions","encode","id","type","coordinateSystem","seriesIndex","dimension","gridIndex","gridId","xAxisIndex","xAxisId","yAxisIndex","yAxisId","polarIndex","polarId"))
 }
 .vi_style_delta <- function(before,after) {
  ops<-list();safe<-TRUE
@@ -22,7 +23,10 @@
    for(k in ks){ia<-if(named)k else as.integer(k)+1L;pa<-if(named)k%in%names(a) else TRUE;pb<-if(named)k%in%names(b) else TRUE
     walk(if(pa)a[[ia]] else NULL,if(pb)b[[ia]] else NULL,c(path,k),pa,pb)}
   } else {
-   unsafe_value<-function(v){is.list(v)&&!inherits(v,"JS_EVAL")&&(any(names(v)%in%c("data","source","dimensions","encode","datasetIndex","coordinateSystem","seriesIndex"))||any(vapply(v,unsafe_value,logical(1))))}
+   inner<-path;if(length(inner)&&inner[[1]]=="media")inner<-inner[-seq_len(3L)]
+   axis_type<-length(inner)&&inner[[1]]%in%c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D")
+   blocked<-c("data","source","dimensions","encode","datasetIndex","coordinateSystem","seriesIndex","id","gridIndex","gridId","xAxisIndex","xAxisId","yAxisIndex","yAxisId","polarIndex","polarId",if(axis_type)"type")
+   unsafe_value<-function(v)is.list(v)&&!inherits(v,"JS_EVAL")&&(any(names(v)%in%blocked)||any(vapply(v,unsafe_value,logical(1))))
    if(!.vi_style_safe_path(path)||unsafe_value(b)){safe<<-FALSE;return(invisible(NULL))}
    op<-list(path=as.list(path),remove=!b_present);if(b_present)op["value"]<-list(b)
    ops[[length(ops)+1L]]<<-op

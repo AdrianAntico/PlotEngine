@@ -123,3 +123,28 @@ test_that("live replacement data refreshes generated group styles through the sa
  expect_identical(msg$widget$controls$theme,"vi-dark")
  expect_identical(proxy$chart$prepared$data$y,supplied$y)
 })
+
+test_that("merged title wrapping distinguishes semantic defaults from authored native overrides", {
+ d<-data.frame(x=c("a","b"),y=c(1,2))
+ c<-vi_plot_option(vi_design_apply(Bars(d,"x","y"),vi_design(mode="dark")))
+ expect_equal(c$media[[2]]$option$title$textStyle$width,268)
+ c<-vi_plot_option(Bars(d,"x","y",native=list(title=list(textStyle=list(width=144,overflow="truncate")))))
+ expect_null(c$media[[2]]$option$title)
+ expect_equal(c$title$textStyle$width,144)
+})
+
+test_that("responsive presentation changes remain compact without admitting media data or queries", {
+ delta<-VisualizationIntelligence:::.vi_style_delta
+ a<-list(media=list(list(query=list(maxWidth=420),option=list(grid=list(top=80)))))
+ b<-a;b$media[[1]]$option$grid$top<-100
+ expect_length(delta(a,b),1)
+ b<-a;b$media[[1]]$query$maxWidth<-500;expect_null(delta(a,b))
+ b<-a;b$media[[1]]$option$dataset<-list(source=list(y=1));expect_null(delta(a,b))
+ d<-data.frame(t=rep(1:2,each=2),id=rep(c("a","b"),2),y=1:4)
+ f<-vi_prepare_frames(d,"t","id");chart<-Bars(vi_frame_data(f,1),"id","y")
+ s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
+ p<-vi_proxy("plot",s,chart);vi_bind_frames(p,f)
+ VisualizationIntelligence:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))
+ vi_design_apply(p,vi_design(mode="dark",colors="#38bdf8"))
+ expect_identical(VisualizationIntelligence:::.vi_wire_read(s$wire)$op,"frame_style")
+})
