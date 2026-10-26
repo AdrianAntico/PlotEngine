@@ -322,3 +322,8 @@ def test_python_host_uses_direct_shared_mount_without_htmlwidgets():
     from importlib.resources import files
     host=files('visualization_intelligence').joinpath('assets/python-mount.js').read_text(encoding='utf-8')
     assert 'vi.mount(el,x)' in host and 'root.HTMLWidgets=' not in host
+
+
+def test_native_escape_hatch_refuses_unsafe_browser_numbers():
+    c=vi.Chart({'xAxis':{'max':2**53+1},'series':[]})
+    with pytest.raises(vi.VIError,match='VI_INTEGER'):c.to_html()

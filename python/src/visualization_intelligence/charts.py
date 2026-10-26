@@ -2,6 +2,7 @@
 from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Sequence
+import polars as pl
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
 from .design import merge, design_option, DesignRegistry, theme_name
@@ -32,7 +33,6 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         while key_dimension in d.columns:key_dimension+='_'
         encoded=identity(d,key_cols)
         if selection_scope=='row' and len(set(encoded))!=len(encoded):raise VIError("VI_SELECTION: duplicate row identities; use selection_scope='entity' for repeated entities")
-        import polars as pl
         d=d.with_columns(pl.Series(key_dimension,encoded))
     schema={n:str(d.schema[n]) for n in dict.fromkeys(cols)}
     axis_type='category' if kind=='bar' or not d[XVar].dtype.is_numeric() else 'value'
@@ -44,7 +44,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     groups=d.partition_by(group,maintain_order=True) if group else [d]
     for gi,sub in enumerate(groups):
         g=sub[group][0] if group and sub.height else None
-        src,sch=transport(sub,cols,text={XVar} if axis_type=='category' and (sub[XVar].dtype.is_integer() or isinstance(sub[XVar].dtype,__import__('polars').Decimal)) else set())
+        src,sch=transport(sub,cols,text={XVar} if axis_type=='category' and (sub[XVar].dtype.is_integer() or isinstance(sub[XVar].dtype,pl.Decimal)) else set())
         if key_cols:
             src[key_dimension]=sub[key_dimension].to_list()
         sources.append(dict(id=f'vi:data:{gi}',dimensions=list(src),source=src))

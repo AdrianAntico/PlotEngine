@@ -24,6 +24,7 @@ def dumps(value: Any) -> str:
 
 def eval_paths(value: Any, path: list | None = None) -> list[list]:
     path=[] if path is None else path
+    if isinstance(value,int) and abs(value)>2**53-1:raise VIError('VI_INTEGER: native values exceed JavaScript safe integers; use explicit strings or upstream conversion')
     if isinstance(value,JS):return [path]
     if isinstance(value,dict):return [p for k,v in value.items() for p in eval_paths(v,path+[k])]
     if isinstance(value,(list,tuple)):return [p for i,v in enumerate(value) for p in eval_paths(v,path+[i])]
