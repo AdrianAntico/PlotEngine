@@ -187,7 +187,7 @@
   }
   ordinary$tooltip<-list(show=config$tooltip$show)
   if(config$tooltip$trigger!="auto")ordinary$tooltip$trigger<-config$tooltip$trigger
-  if(!is.null(config$tooltip$digits))ordinary$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",config$tooltip$digits))
+  if(!is.null(config$tooltip$digits))ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(sprintf("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",config$tooltip$digits)))
   if(isTRUE(config$zoom)) {
     if(!length(base$xAxis)).vi_parameter_error("zoom","requires a Cartesian chart","Use the specialized family's native interactions")
     ordinary$dataZoom<-vi_zoom_options()$dataZoom
@@ -214,7 +214,7 @@
     explicit_read<-!is.null(item$label$formatter)||!is.null(config$native_series$label$formatter)||!is.null(item$encode$label)
     series_policy<-if(length(reading$series)==length(series))reading$series[[i]] else reading$default
     if(isTRUE(patch$label$show)&&!explicit_read&&item$type%in%c("bar","line","scatter")){
-      patch$label$formatter<-.vi_reading_formatter(series_policy)
+      patch$label$formatter<-.vi_reading_formatter(series_policy, item$encode$y)
       if(is.null(patch$label$minMargin))patch$label$minMargin<-4
       patch$labelLayout<-.vi_label_layout()
     }
@@ -256,7 +256,7 @@
     pols<-c(list(reading$default),reading$series,unname(reading$axes))
     digs<-vapply(pols,function(p)if(is.list(p)&&is.numeric(p$digits)&&length(p$digits)==1L)p$digits else 4,numeric(1))
     fuller<-as.integer(min(8,max(max(digs)+2,6)))
-    ordinary$tooltip$valueFormatter<-htmlwidgets::JS(paste0("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:",fuller,"}):v;}"))
+    ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:",fuller,"}):v;}")))
   }
   if(is.null(base$media)&&is.null(config$native$media)&&(length(base$grid)||length(base$grid3D)))
     ordinary$media<-.vi_responsive_media()

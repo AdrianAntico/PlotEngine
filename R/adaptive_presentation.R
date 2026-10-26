@@ -74,11 +74,16 @@
 .vi_reading_trim_js <- function() {
   paste0("if(t.indexOf('e')<0&&t.indexOf('.')>=0){t=t.replace(/0+$/,'').replace(/", "\\", ".$/,'');}")
 }
-.vi_reading_formatter <- function(policy = NULL) {
+.vi_columns_safe <- function(reading) {
+  attr(reading, "vi_columns_safe") <- TRUE
+  reading
+}
+.vi_reading_formatter <- function(policy = NULL, value_dimension = NULL) {
   if (is.null(policy)) policy <- .vi_reading_policy(NULL)
   trim <- .vi_reading_trim_js()
-  htmlwidgets::JS(paste0(
-    "function(p){var v=p;if(p&&typeof p==='object'){v=p.value;if(Array.isArray(v))v=v[v.length-1];else if(v&&typeof v==='object'){var key=null;if(p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key?v[key]:(v.value==null?NaN:v.value);}}",
+  field <- as.character(jsonlite::toJSON(value_dimension, auto_unbox = TRUE, null = "null"))
+  .vi_columns_safe(htmlwidgets::JS(paste0(
+    "function(p){var v=p,key=", field, ";if(p&&typeof p==='object'){v=p.value;if(Array.isArray(v)){var at=typeof key==='number'?key:(p.dimensionNames?p.dimensionNames.indexOf(key):-1);v=at>=0?v[at]:v[v.length-1];}else if(v&&typeof v==='object'){if(key==null&&p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key!=null?v[key]:(v.value==null?NaN:v.value);}}",
     "if(typeof v!=='number'||!isFinite(v))return '';",
     "var digits=", as.integer(policy$digits), ",fraction=", as.integer(policy$fraction),
     ",kind=", .vi_js_string(policy$kind), ",unit=", .vi_js_string(policy$unit), ";",
@@ -88,7 +93,7 @@
     "if(kind==='percent'){var t=v.toPrecision(digits);", trim, "return unit==='%'?t+'%':t+' '+unit;}",
     "if(kind==='proportion'){var t=v.toFixed(fraction);", trim, "return t;}",
     "var t=v.toPrecision(digits);", trim, "return t;}/*viReading*/"
-  ))
+  )))
 }
 .vi_shared_unit <- function(prepared, columns) {
   columns <- unique(as.character(columns))
@@ -123,22 +128,22 @@
   list(default = if (length(axes)) axes[[1L]] else empty, series = series, axes = axes, x = x_policy, categories = categories)
 }
 .vi_label_layout <- function() {
-  htmlwidgets::JS(paste0(
+  .vi_columns_safe(htmlwidgets::JS(paste0(
     "function(params){var out={moveOverlap:'shiftY',hideOverlap:true};",
     "var lab=params&&params.labelRect,box=params&&params.rect;",
     "if(lab&&box&&lab.width>box.width&&box.width>0){",
     "var size=lab.height&&lab.height>0?Math.round(lab.height*0.72):12;",
     "out.fontSize=Math.max(9,Math.min(size,Math.floor(size*box.width/lab.width)));}",
     "return out;}/*viShift*/"
-  ))
+  )))
 }
 .vi_category_wrap_formatter <- function() {
-  htmlwidgets::JS(paste0(
+  .vi_columns_safe(htmlwidgets::JS(paste0(
     "function(v){var s=v==null?'':String(v);if(s.length<=16)return s;",
     "var lines=[],rest=s,n=0;while(rest.length>16&&n<2){var cut=rest.lastIndexOf(' ',16);",
     "if(cut<8)cut=16;lines.push(rest.slice(0,cut));rest=rest.slice(cut).replace(/^ /,'');n++;}",
     "if(rest.length)lines.push(rest);return lines.slice(0,3).join(String.fromCharCode(10));}/*viWrap*/"
-  ))
+  )))
 }
 .vi_needs_category_wrap <- function(labels) {
   if (is.null(labels) || !length(labels)) return(FALSE)
