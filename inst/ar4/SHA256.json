@@ -167,6 +167,10 @@
     "bytes": 112687,
     "sha256": "9e04cbdd19481b9468f33745b255f1eae98593820cff166844c4c38b74dc5f06"
   },
+  "renders/network-corrected-5f8.png": {
+    "bytes": 330659,
+    "sha256": "6f5b6874f00b9945cfc22dedc659d9d2d0065df76d55f60911d4fa802bcb984e"
+  },
   "renders/portable-modified.png": {
     "bytes": 149957,
     "sha256": "0aa8d27aa2549a131b7f68bebc5053b56f19eaba067b4fce6e6a77942bdafa61"
@@ -182,6 +186,26 @@
   "renders/survey-clipping.png": {
     "bytes": 206992,
     "sha256": "ed51e57740229dc4404a182809ae2706de191773bb07c7a4ab96af04723fcdc1"
+  },
+  "replay-5f8/browser-initial-error.log": {
+    "bytes": 110,
+    "sha256": "b6023f60f232783442ca0bd70ae7ba8d51ee68ea8d8e70d938ddbc0b79c16374"
+  },
+  "replay-5f8/BROWSER.json": {
+    "bytes": 27652,
+    "sha256": "3c2aef18e04ec81050263df1c24004abdefc24e80c2e531de3fa652b7e11f049"
+  },
+  "replay-5f8/network-receipt.json": {
+    "bytes": 3086,
+    "sha256": "74928c3825bb14794e45f180963cdd70ee40b14e2b7655bb7206aeb3e25d057a"
+  },
+  "replay-5f8/RESULTS.json": {
+    "bytes": 1925,
+    "sha256": "5265de813ca9c27ccb1217f145e666c5bf8f83d8aa814e0ecb8a62b1f7405327"
+  },
+  "replay-5f8/SOURCE.json": {
+    "bytes": 149,
+    "sha256": "a9e63acd38f3f0e24480e3a1e5e8e4ba5c73528124320adac8f19b257c00f5fa"
   },
   "attempts/b1/attempts.jsonl": {
     "bytes": 945,

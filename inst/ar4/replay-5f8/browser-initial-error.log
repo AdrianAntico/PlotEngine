@@ -1,0 +1,2 @@
+SyntaxError: Unexpected token ')'
+Harness parse error before navigation; corrected closing callback syntax.

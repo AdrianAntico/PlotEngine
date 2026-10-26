@@ -1,0 +1,87 @@
+{
+  "source": "5f8ea5bb355eaa7615dc3433700747c36361c35b",
+  "original_failed_spec_sha256": "e234879ed49efd4ffb9b1350098f6a640c3abb281f9215ec182a4a8c4b3ae817",
+  "construction": "PASS",
+  "caller_columns_unchanged": true,
+  "frame_checks": [
+    {
+      "frame": "scenario=certain, time=0",
+      "pass_": true,
+      "series": [
+        "certain I",
+        "certain S"
+      ]
+    },
+    {
+      "frame": "scenario=certain, time=1",
+      "pass_": true,
+      "series": [
+        "certain R",
+        "certain I",
+        "certain S"
+      ]
+    },
+    {
+      "frame": "scenario=certain, time=2",
+      "pass_": true,
+      "series": [
+        "certain R",
+        "certain I",
+        "certain S"
+      ]
+    },
+    {
+      "frame": "scenario=certain, time=3",
+      "pass_": true,
+      "series": [
+        "certain R",
+        "certain S"
+      ]
+    },
+    {
+      "frame": "scenario=partial, time=0",
+      "pass_": true,
+      "series": [
+        "partial I",
+        "partial S"
+      ]
+    },
+    {
+      "frame": "scenario=partial, time=1",
+      "pass_": true,
+      "series": [
+        "partial R",
+        "partial I",
+        "partial S"
+      ]
+    },
+    {
+      "frame": "scenario=partial, time=2",
+      "pass_": true,
+      "series": [
+        "partial R",
+        "partial S",
+        "partial I"
+      ]
+    },
+    {
+      "frame": "scenario=partial, time=3",
+      "pass_": true,
+      "series": [
+        "partial R",
+        "partial S"
+      ]
+    },
+    {
+      "frame": "scenario=partial, time=4",
+      "pass_": true,
+      "series": [
+        "partial R",
+        "partial S"
+      ]
+    }
+  ],
+  "instances": 1,
+  "first_attempt_score_changed": false,
+  "harness_note": "Initial browser JavaScript parse error occurred before navigation; corrected harness only. Original trial and specification unchanged."
+}

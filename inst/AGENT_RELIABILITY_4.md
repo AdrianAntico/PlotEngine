@@ -90,3 +90,9 @@ The [frozen task set](ar4/FROZEN_TASKS.json), [first-attempt records](ar4/ATTEMP
 ## Focused implementation checks
 
 The five affected installed suites passed 500 expectations on the final working tree immediately before d642 was committed ([counts](ar4/FOCUSED_TESTS.json)). The portable installed example generated both exports successfully; each painted three charts in the browser ([modified output](ar4/renders/portable-modified.png), [native readback](ar4/browser-portable.json)). This does not transfer the frozen agent results to later runtime successors.
+
+## Narrow integrated correction replay
+
+Exact archived and installed source `5f8ea5bb355eaa7615dc3433700747c36361c35b` successfully renders the original failed network specification with its original input tables and design registry unchanged. Caller column values remained unchanged. Actual scenario/frame controls traversed all nine supplied states: current series names and numeric values matched the saved counts exactly, frame metadata was current and matched the selected keys, completed rendering was observed, and one chart instance was retained. See [source-bound results](ar4/replay-5f8/RESULTS.json), [browser readback](ar4/replay-5f8/BROWSER.json) and [actual output](ar4/renders/network-corrected-5f8.png).
+
+This is a targeted correction replay, not a new fresh-agent attempt. The d642 first-modification failure and all baseline/successor scores remain unchanged. A local browser-harness parse error occurred before navigation; its corrected syntax did not change the application or original specification. Owner-wide installed/browser results are separate from these nine independent frame checks.

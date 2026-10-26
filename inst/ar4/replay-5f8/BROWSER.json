@@ -1,0 +1,1232 @@
+[
+  {
+    "scenario": "scenario=certain",
+    "frame": "scenario=certain, time=0",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 3,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 0,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "certain"
+            ],
+            "time": [
+              0
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            0,
+            1
+          ],
+          "input_rows": [
+            1,
+            2
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092421",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 1,
+        "key": "frame:19:character:character8:Vcertain15:integer:integer7:V0x0p+0",
+        "label": "scenario=certain, time=0",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vcertain",
+          "scenario_label": "scenario=certain",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 4,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "certain I",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "certain S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            0,
+            6
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=certain",
+    "frame": "scenario=certain, time=1",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 4,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 1,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "certain"
+            ],
+            "time": [
+              1
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            0,
+            1
+          ],
+          "input_rows": [
+            3,
+            4,
+            5
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092477",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 2,
+        "key": "frame:19:character:character8:Vcertain15:integer:integer7:V0x1p+0",
+        "label": "scenario=certain, time=1",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vcertain",
+          "scenario_label": "scenario=certain",
+          "time": "1",
+          "time_name": "time",
+          "position": 2,
+          "count": 4,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "certain R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "certain I",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "certain S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=certain",
+    "frame": "scenario=certain, time=2",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 5,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 2,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "certain"
+            ],
+            "time": [
+              2
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            0,
+            1
+          ],
+          "input_rows": [
+            6,
+            7,
+            8
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092528",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 3,
+        "key": "frame:19:character:character8:Vcertain15:integer:integer7:V0x1p+1",
+        "label": "scenario=certain, time=2",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vcertain",
+          "scenario_label": "scenario=certain",
+          "time": "2",
+          "time_name": "time",
+          "position": 3,
+          "count": 4,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "certain R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "name": "certain I",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "certain S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=certain",
+    "frame": "scenario=certain, time=3",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 6,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 3,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "certain"
+            ],
+            "time": [
+              3
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            1
+          ],
+          "input_rows": [
+            9,
+            10
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092581",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 4,
+        "key": "frame:19:character:character8:Vcertain15:integer:integer9:V0x1.8p+1",
+        "label": "scenario=certain, time=3",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vcertain",
+          "scenario_label": "scenario=certain",
+          "time": "3",
+          "time_name": "time",
+          "position": 4,
+          "count": 4,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "certain R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "name": "certain S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=partial",
+    "frame": "scenario=partial, time=0",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 8,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 4,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "partial"
+            ],
+            "time": [
+              0
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            0,
+            1
+          ],
+          "input_rows": [
+            11,
+            12
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092652",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 5,
+        "key": "frame:19:character:character8:Vpartial15:integer:integer7:V0x0p+0",
+        "label": "scenario=partial, time=0",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vpartial",
+          "scenario_label": "scenario=partial",
+          "time": "0",
+          "time_name": "time",
+          "position": 1,
+          "count": 5,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "partial I",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "partial S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            0,
+            6
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=partial",
+    "frame": "scenario=partial, time=1",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 9,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 5,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "partial"
+            ],
+            "time": [
+              1
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            0,
+            1
+          ],
+          "input_rows": [
+            13,
+            14,
+            15
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092693",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 6,
+        "key": "frame:19:character:character8:Vpartial15:integer:integer7:V0x1p+0",
+        "label": "scenario=partial, time=1",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vpartial",
+          "scenario_label": "scenario=partial",
+          "time": "1",
+          "time_name": "time",
+          "position": 2,
+          "count": 5,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "partial R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "partial I",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "partial S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=partial",
+    "frame": "scenario=partial, time=2",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 10,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 6,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "partial"
+            ],
+            "time": [
+              2
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            1,
+            0
+          ],
+          "input_rows": [
+            16,
+            17,
+            18
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092743",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 7,
+        "key": "frame:19:character:character8:Vpartial15:integer:integer7:V0x1p+1",
+        "label": "scenario=partial, time=2",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vpartial",
+          "scenario_label": "scenario=partial",
+          "time": "2",
+          "time_name": "time",
+          "position": 3,
+          "count": 5,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "partial R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "partial S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "name": "partial I",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=partial",
+    "frame": "scenario=partial, time=3",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 11,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 7,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "partial"
+            ],
+            "time": [
+              3
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            1
+          ],
+          "input_rows": [
+            19,
+            20
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092793",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 8,
+        "key": "frame:19:character:character8:Vpartial15:integer:integer9:V0x1.8p+1",
+        "label": "scenario=partial, time=3",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vpartial",
+          "scenario_label": "scenario=partial",
+          "time": "3",
+          "time_name": "time",
+          "position": 4,
+          "count": 5,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "partial R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "name": "partial S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "scenario=partial",
+    "frame": "scenario=partial, time=4",
+    "instance": "ec_1792984008469",
+    "state": {
+      "revision": 12,
+      "request": {
+        "token": null,
+        "sequence": null
+      },
+      "status": "applied",
+      "stage": "render_finished",
+      "chart_id": "ec_1792984008469",
+      "metadata_status": "current",
+      "metadata": {
+        "frame": {
+          "index": 8,
+          "ref": {
+            "table": "data",
+            "column": "time"
+          },
+          "key": {
+            "scenario": [
+              "partial"
+            ],
+            "time": [
+              4
+            ]
+          },
+          "keys": [
+            {
+              "table": "data",
+              "column": "state"
+            }
+          ],
+          "entity_index": [
+            2,
+            1
+          ],
+          "input_rows": [
+            21,
+            22
+          ],
+          "order": "input",
+          "missing_entities": "absent",
+          "scenario": [
+            {
+              "table": "data",
+              "column": "scenario"
+            }
+          ]
+        }
+      },
+      "handlers": 0,
+      "state_policy": {
+        "zoom": "reset-incompatible",
+        "legend": "surviving-names",
+        "selection": "supplied-identities-preserved"
+      },
+      "error": null,
+      "selection": {
+        "keys": [],
+        "active": [],
+        "latent": []
+      },
+      "batch": {
+        "id": "vi-batch-1792984092843",
+        "status": "applied",
+        "applied": [
+          "htmlwidget-6b234d1373b3fe8ab483"
+        ]
+      },
+      "recovery_required": false,
+      "recovery": null,
+      "rejection": null,
+      "playback": {
+        "id": "vi-frames-464f86dd1304",
+        "index": 9,
+        "key": "frame:19:character:character8:Vpartial15:integer:integer7:V0x1p+2",
+        "label": "scenario=partial, time=4",
+        "count": 9,
+        "presentation": {
+          "mode": "authored",
+          "paths": 0
+        },
+        "playing": false,
+        "interval": 1000,
+        "loop": false,
+        "in_sync": true,
+        "error": null,
+        "navigation": {
+          "scenario_key": "scenario:19:character:character8:Vpartial",
+          "scenario_label": "scenario=partial",
+          "time": "4",
+          "time_name": "time",
+          "position": 5,
+          "count": 5,
+          "order": "time"
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "partial R",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "name": "partial S",
+        "dimensions": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    ]
+  }
+]
