@@ -198,13 +198,14 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
   for(n in provided) {
     v<-values[[n]]
     if(n=="title")patch$title<-list(text=if(is.null(v)||identical(v,FALSE))"" else v)
-    if(n=="background")patch$backgroundColor<-v
+    if(n=="background")patch$backgroundColor<-if(is.null(v))vi_null() else v
     if(n=="palette")patch$color<-unname(v)
-    if(n=="font_size")patch$textStyle$fontSize<-v
+    if(n=="font_size")patch$textStyle$fontSize<-if(is.null(v))vi_null() else v
     if(n=="font_family"){.vi_hl_text(v,"font_family");patch$textStyle$fontFamily<-if(is.null(v))vi_null() else v}
     if(n=="foreground") {
-      patch$textStyle$color<-v;patch$title$textStyle$color<-v
-      patch$legend$textStyle$color<-v;patch$tooltip$textStyle$color<-v
+      paint<-if(is.null(v))vi_null() else v
+      patch$textStyle$color<-paint;patch$title$textStyle$color<-paint
+      patch$legend$textStyle$color<-paint;patch$tooltip$textStyle$color<-paint
     }
     if(n=="legend") {
       .vi_parameter_choice(v,c("auto","top","bottom","left","right","none"),"legend")
@@ -233,9 +234,9 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(paste0(dimension,"_label")%in%provided)changes$name<-values[[paste0(dimension,"_label")]]
     if(dimension=="x"&&"x_rotate"%in%provided)changes$axisLabel$rotate<-values$x_rotate
     for(bound in c("min","max"))if(paste0(dimension,"_",bound)%in%provided)changes[bound]<-list(values[[paste0(dimension,"_",bound)]])
-    if("font_size"%in%provided){changes$axisLabel$fontSize<-values$font_size;changes$nameTextStyle$fontSize<-values$font_size}
+    if("font_size"%in%provided){changes$axisLabel$fontSize<-if(is.null(values$font_size))vi_null() else values$font_size;changes$nameTextStyle$fontSize<-if(is.null(values$font_size))vi_null() else values$font_size}
     if("font_family"%in%provided){changes$axisLabel$fontFamily<-if(is.null(values$font_family))vi_null() else values$font_family;changes$nameTextStyle$fontFamily<-if(is.null(values$font_family))vi_null() else values$font_family}
-    if("foreground"%in%provided){changes$axisLabel$color<-values$foreground;changes$nameTextStyle$color<-values$foreground}
+    if("foreground"%in%provided){changes$axisLabel$color<-if(is.null(values$foreground))vi_null() else values$foreground;changes$nameTextStyle$color<-if(is.null(values$foreground))vi_null() else values$foreground}
     if(length(changes)||(dimension=="y"&&"secondary_label"%in%provided)) {
      if(grepl("Axis3D$",key))axis_intent[[key]]<-lapply(.vi_config_components(option[[key]]),function(a)changes)
      patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;p})

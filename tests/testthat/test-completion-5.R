@@ -47,3 +47,19 @@ test_that("style materialization can add object paths absent in a future frame",
  expect_identical(out$textStyle$fontFamily,"Georgia")
  expect_identical(out$series,f$series)
 })
+
+test_that("native 2D and 3D named typography and paint support explicit removal", {
+ d<-data.frame(x=c(1,2),y=c(2,3),z=c(3,4))
+ for(c in list(vi_chart(vi_plot_option(Bars(d,"x","y"))),vi_points_3d(d,"x","y","z"))) {
+  styled<-vi_customize(c,font_size=23,background="#123456",foreground="#abcdef")
+  out<-vi_customize(styled,font_size=NULL,background=NULL,foreground=NULL)
+  p<-out$option
+  for(v in list(p$textStyle$fontSize,p$textStyle$color,p$backgroundColor))expect_true(is.null(v)||inherits(v,"vi_null"))
+  for(k in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(p)))for(a in VisualizationIntelligence:::.vi_config_components(p[[k]])) {
+   expect_true(is.null(a$axisLabel$fontSize)||inherits(a$axisLabel$fontSize,"vi_null"))
+   expect_true(is.null(a$axisLabel$color)||inherits(a$axisLabel$color,"vi_null"))
+  }
+  explicit<-vi_customize(out,font_size=NULL,native=list(textStyle=list(fontSize=31)))
+  expect_identical(explicit$option$textStyle$fontSize,31)
+ }
+})

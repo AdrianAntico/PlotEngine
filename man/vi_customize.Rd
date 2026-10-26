@@ -22,7 +22,7 @@ vi_customize(chart, title = NULL, theme = NULL, palette = NULL,
 \item{label_overlap}{Hide overlapping native labels where supported.}
 \item{label_width}{Maximum mark label width in pixels, with truncation; supplied labels remain intact.}
 \item{padding}{Display margins in pixels: one value or top, right, bottom, left.}
-\item{font_family}{Display font family.}
+\item{font_family}{Display font family. Explicit NULL removes an authored family from root and axis text.}
 \item{on_click, on_hover}{JavaScript event handlers; explicit NULL removes the named handler.}
 \item{description}{Caller-authored accessible chart description. NULL restores native generation. This is scoped label customization, not full accessibility qualification.}
 \item{color_by, size_by, label_by, tooltip_fields}{Supplied display columns; explicit NULL removes a mapping.}
