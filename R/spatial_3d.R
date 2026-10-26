@@ -79,8 +79,11 @@
   option
 }
 .vi_spatial_visual <- function(values,dimension,series_index) {
-  list(show=TRUE,calculable=TRUE,dimension=as.integer(dimension),seriesIndex=series_index,
-    min=min(values),max=max(values),orient="vertical",right=12,top="middle",
+  precision <- .vi_visual_precision(min(values), max(values))
+  list(show=TRUE,calculable=precision<=2L,dimension=as.integer(dimension),seriesIndex=series_index,
+    min=min(values),max=max(values),text=.vi_endpoint_text(min(values),max(values)),
+    precision=precision,
+    orient="vertical",right=12,top="middle",
     inRange=list(color=.vi_spatial_ramp))
 }
 .vi_spatial_pixels <- function(values,size_range) {

@@ -50,6 +50,7 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
       absence="NA input-row reference denotes an absent cell, not zero")
     m
   }
+  bar_precision <- .vi_visual_precision(domain[1], domain[2])
   cells <- lapply(seq_len(nrow(d)),function(i)list(id=paste0("cell-",i),
     name=paste0(x_label,"=",d[[x]][i],", ",y_label,"=",d[[y]][i]),
     value=list(xi[i]-1L,yi[i]-1L,d[[value]][i]),
@@ -58,7 +59,8 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
     grid=list(left=80,right=35,top=85,bottom=105),tooltip=list(trigger="item",formatter=htmlwidgets::JS("function(p){return p.name+': '+(p.value[2]===null?'missing':String(p.value[2]));}")),
     xAxis=list(type="category",data=as.list(as.character(xs)),name=x_label,nameLocation="middle",nameGap=30),
     yAxis=list(type="category",data=as.list(as.character(ys)),name=y_label,nameLocation="middle",nameGap=55),
-    visualMap=list(min=domain[1],max=domain[2],dimension=2L,text=list(as.character(domain[2]),as.character(domain[1])),orient="horizontal",left="center",bottom=0,inRange=list(color=as.list(palette))),
+    visualMap=list(min=domain[1],max=domain[2],dimension=2L,text=.vi_endpoint_text(domain[1],domain[2]),precision=bar_precision,calculable=bar_precision<=2L,orient="horizontal",left="center",bottom=0,inRange=list(color=as.list(palette))),
+    media=.vi_responsive_media(),
     series=list(list(id="supplied-surface",type="heatmap",data=cells))),controls,metadata=meta("surface",seq_len(nrow(d))))
   section <- function(horizontal) {
     axis <- if(horizontal)xs else ys

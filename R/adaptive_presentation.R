@@ -1,6 +1,6 @@
 # Context-aware readings and placement. Supplied values, units, and explicit
-# formatters stay untouched. A gap smaller than the 8-digit cap can still share
-# a painted reading; the stored number remains exact.
+# formatters stay untouched. Digits rise only far enough to separate values
+# above float dust, and they stop at 12. The stored number remains exact.
 .vi_reading_finite <- function(values) {
   values <- suppressWarnings(as.numeric(values))
   values[is.finite(values)]
@@ -18,7 +18,63 @@
   if (!length(gaps)) return(4L)
   need <- ceiling(log10(scale / min(gaps))) + 1
   if (!is.finite(need)) return(4L)
-  as.integer(max(4, min(8, need)))
+  as.integer(max(4L, min(12L, need)))
+}
+.vi_to_precision <- function(value, digits) {
+  digits <- as.integer(digits)
+  if (!is.finite(value) || digits < 1L) return("")
+  if (value == 0) return("0")
+  sign <- if (value < 0) "-" else ""
+  x <- abs(value)
+  exp <- floor(log10(x))
+  if (!is.finite(exp)) return("0")
+  if (exp < -6 || exp >= digits) {
+    return(paste0(sign, formatC(x, format = "e", digits = digits - 1L)))
+  }
+  paste0(sign, formatC(x, format = "f", digits = max(0L, digits - exp - 1L)))
+}
+.vi_reading_trim <- function(text) {
+  if (!is.character(text) || length(text) != 1L || is.na(text)) return("")
+  if (grepl("e", text, fixed = TRUE) || !grepl(".", text, fixed = TRUE)) return(text)
+  sub("\\.$", "", sub("0+$", "", text))
+}
+.vi_reading_label <- function(value, policy) {
+  if (!is.numeric(value) || length(value) != 1L || !is.finite(value)) return("")
+  digits <- as.integer(policy$digits)
+  fraction <- as.integer(policy$fraction)
+  kind <- policy$kind
+  unit <- if (is.character(policy$unit) && length(policy$unit) == 1L && !is.na(policy$unit)) policy$unit else ""
+  if (value == 0) {
+    if (identical(kind, "currency")) return(paste(formatC(0, format = "f", digits = fraction), unit))
+    return("0")
+  }
+  a <- abs(value)
+  if (a < 1e-3 || a >= 1e6) return(formatC(value, format = "e", digits = max(0L, digits - 1L)))
+  if (identical(kind, "currency")) return(paste(formatC(value, format = "f", digits = fraction, big.mark = ","), unit))
+  if (identical(kind, "percent")) {
+    t <- .vi_reading_trim(.vi_to_precision(value, digits))
+    return(if (identical(unit, "%")) paste0(t, "%") else paste(t, unit))
+  }
+  if (identical(kind, "proportion")) return(.vi_reading_trim(formatC(value, format = "f", digits = fraction)))
+  .vi_reading_trim(.vi_to_precision(value, digits))
+}
+.vi_visual_precision <- function(low, high) {
+  gap <- abs(high - low)
+  if (!is.finite(gap) || gap <= 0) return(0L)
+  decimals <- ceiling(-log10(gap)) + 1
+  if (!is.finite(decimals) || decimals < 1) return(0L)
+  as.integer(min(8L, decimals))
+}
+.vi_endpoint_text <- function(low, high) {
+  if (!is.numeric(low) || !is.numeric(high) || length(low) != 1L || length(high) != 1L || !is.finite(low) || !is.finite(high)) return(NULL)
+  default <- format(c(high, low), trim = TRUE, scientific = FALSE)
+  default <- ifelse(grepl(".", default, fixed = TRUE) & !grepl("e", default, fixed = TRUE), sub("\\.$", "", sub("0+$", "", default)), default)
+  if (!identical(default[[1L]], default[[2L]])) return(unname(default))
+  policy <- .vi_reading_policy(c(low, high))
+  labels <- c(.vi_reading_label(high, policy), .vi_reading_label(low, policy))
+  if (!identical(labels[[1L]], labels[[2L]])) return(labels)
+  policy$digits <- 12L
+  c(.vi_reading_label(high, policy), .vi_reading_label(low, policy))
 }
 .vi_reading_scientific <- function(values) {
   v <- abs(.vi_reading_finite(values))
@@ -54,7 +110,7 @@
   scale <- max(abs(v))
   if (!is.finite(scale) || scale <= 0) return(2L)
   frac <- digits - 1 - floor(log10(scale))
-  as.integer(max(2L, min(8L, frac)))
+  as.integer(max(2L, min(12L, frac)))
 }
 .vi_reading_policy <- function(values, unit = NULL) {
   finite <- .vi_reading_finite(values)
@@ -127,10 +183,14 @@
   categories <- if (is.null(x_vals)) character() else as.character(x_vals)
   list(default = if (length(axes)) axes[[1L]] else empty, series = series, axes = axes, x = x_policy, categories = categories)
 }
-.vi_label_layout <- function() {
+.vi_label_layout <- function(n = NULL) {
+  # A short series keeps every reading and lets shift separate them.
+  # A long series may still hide a reading that has no free cell.
+  hide <- if (is.numeric(n) && length(n) == 1L && is.finite(n) && n <= 10) "false" else "true"
   .vi_columns_safe(htmlwidgets::JS(paste0(
-    "function(params){var out={moveOverlap:'shiftY',hideOverlap:true};",
+    "function(params){var out={moveOverlap:'shiftY',hideOverlap:", hide, "};",
     "var lab=params&&params.labelRect,box=params&&params.rect;",
+    "if(box&&box.width>box.height)out.moveOverlap='shiftX';",
     "if(lab&&box&&lab.width>box.width&&box.width>0){",
     "var size=lab.height&&lab.height>0?Math.round(lab.height*0.72):12;",
     "out.fontSize=Math.max(9,Math.min(size,Math.floor(size*box.width/lab.width)));}",
@@ -165,21 +225,35 @@
   axis$axisLabel <- label
   axis
 }
-.vi_responsive_media <- function() {
+.vi_title_wrap <- function(width, line) {
+  list(
+    textStyle = list(width = width, overflow = "break", lineHeight = line),
+    subtextStyle = list(width = width, overflow = "break", lineHeight = max(14L, line - 2L))
+  )
+}
+.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE) {
+  grid_narrow <- list(left = 4, right = 8, containLabel = TRUE)
+  if (is.numeric(caption_top) && length(caption_top) == 1L && is.finite(caption_top)) {
+    grid_narrow$top <- caption_top + 18
+  }
+  drop_null <- function(x) x[!vapply(x, is.null, logical(1L))]
   list(
     list(
       query = list(maxWidth = 700),
-      option = list(
+      option = drop_null(list(
         grid = list(left = 8, right = 12, containLabel = TRUE),
-        legend = list(itemGap = 8, textStyle = list(fontSize = 12))
-      )
+        legend = list(type = "scroll", itemGap = 8, textStyle = list(fontSize = 12)),
+        title = if (isTRUE(title_wrap)) .vi_title_wrap(620, 18) else NULL
+      ))
     ),
     list(
       query = list(maxWidth = 420),
-      option = list(
-        grid = list(left = 4, right = 8, containLabel = TRUE),
-        legend = list(type = "scroll", itemGap = 6, textStyle = list(fontSize = 11))
-      )
+      option = drop_null(list(
+        grid = grid_narrow,
+        legend = list(type = "scroll", itemGap = 6, textStyle = list(fontSize = 11)),
+        xAxis = list(nameGap = 36),
+        title = if (isTRUE(title_wrap)) .vi_title_wrap(268, 16) else NULL
+      ))
     )
   )
 }
@@ -189,14 +263,17 @@
       query = list(maxWidth = 700),
       option = list(
         grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = 48, right = 36),
-        legend = list(type = "scroll")
+        legend = list(type = "scroll"),
+        title = .vi_title_wrap(620, 18)
       )
     ),
     list(
       query = list(maxWidth = 420),
       option = list(
-        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 52, left = 24, right = 16, top = 56),
-        legend = list(type = "scroll")
+        grid3D = list(boxWidth = 78, boxDepth = 78, boxHeight = 56, left = 16, right = 12, top = 68, bottom = 36),
+        legend = list(type = "scroll"),
+        visualMap = list(orient = "horizontal", left = "center", right = "auto", top = "auto", bottom = 0),
+        title = .vi_title_wrap(268, 16)
       )
     )
   )

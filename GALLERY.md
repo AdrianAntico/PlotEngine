@@ -793,7 +793,7 @@ VisualizationIntelligence::vi_board_html(motion_board)
 
 ## Presentation readings
 
-A default bar label reads the returned number. The series keeps that number. The reading uses four significant digits when the values are well separated, and it adds digits, up to eight, when a smaller gap would make distinct values look the same. `tooltip_digits = 6` keeps six digits in the tooltip. An explicit `series_options` label formatter, or `label_by`, still replaces the reading. `labels = FALSE` hides it. A suffix appears only when the column declares a unit.
+A default bar label reads the returned number. The series keeps that number. The reading uses four significant digits when the values are well separated, and it adds digits, up to twelve, when a smaller gap would make distinct values look the same. `tooltip_digits = 6` keeps six digits in the tooltip. An explicit `series_options` label formatter, or `label_by`, still replaces the reading. `labels = FALSE` hides it. A suffix appears only when the column declares a unit.
 
 The loadings below are the StructuralIntelligence returns from `inst/examples/structural-decomposition.R`. The first picture draws the full returned values and they collide. The second picture is the earlier four-significant-digit reading. The current reading of the same returns is in [Adaptive presentation](#adaptive-presentation).
 
@@ -825,7 +825,7 @@ presentation_relations
 
 ## Adaptive presentation
 
-The current default chooses the reading from the values on the axis, a declared unit, and an explicit formatter. Four significant digits remain the floor. The ceiling is eight. Scientific notation is used for a nonzero magnitude below 0.001 or at least one million. A probability or percent suffix requires the declared unit `probability`, `proportion`, `percent`, or `%`. Currency tokens such as `USD` print grouped digits and cents, and the declared unit text is the suffix. Other declared units stay on the axis title. An explicit formatter, `label_by`, `labels = FALSE`, `tooltip_digits`, `label_overlap`, and a native axis formatter all win over the default.
+The current default chooses the reading from the values on the axis, a declared unit, and an explicit formatter. Four significant digits remain the floor. The ceiling is twelve. The pictures in this section were captured when the ceiling was eight. A pair past eight digits, a title that clipped near 350px, and a quiet color bar that printed 0 are continued in [Visual excellence](#visual-excellence). Scientific notation is used for a nonzero magnitude below 0.001 or at least one million. A probability or percent suffix requires the declared unit `probability`, `proportion`, `percent`, or `%`. Currency tokens such as `USD` print grouped digits and cents, and the declared unit text is the suffix. Other declared units stay on the axis title. An explicit formatter, `label_by`, `labels = FALSE`, `tooltip_digits`, `label_overlap`, and a native axis formatter all win over the default.
 
 These pictures use supplied display fixtures from `inst/examples/adaptive-presentation.R`, except the structural pair, which uses the returned loadings. The left or upper picture is the previous four-digit reading. The right or lower picture is the current reading.
 
@@ -865,7 +865,7 @@ A long relationship label wraps on underscores in the painted scene. The edge st
 
 <img src="man/figures/vi-adapt-scene-after.png" width="720" alt="The same scene with NECESSARY_FOR_THE_CLAIM wrapped across lines">
 
-The same four supplied charts sit on one board. At about 1,360px the board keeps two columns. At a 700px viewport the frame stacks into one column and the cell height stays 420px. At about 350px the stack remains readable: the fifth digits, the wrapped stage names, the USD suffix, and the quiet tick are still there. A long chart title stays on one line, so the cell clips its ends.
+The same four supplied charts sit on one board. At about 1,360px the board keeps two columns. At a 700px viewport the frame stacks into one column and the cell height stays 420px. At about 350px the stack remains readable: the fifth digits, the wrapped stage names, the USD suffix, and the quiet tick are still there. In this capture a long chart title stays on one line, so the cell clips its ends. The later wrap is in [Visual excellence](#visual-excellence).
 
 <img src="man/figures/vi-adapt-board-before.png" width="720" alt="Two-column board with four-digit readings, unwrapped stage names, and prices without a USD suffix">
 
@@ -875,11 +875,11 @@ The same four supplied charts sit on one board. At about 1,360px the board keeps
 
 <img src="man/figures/vi-adapt-board-mobile.png" width="280" alt="The adaptive board stacked at about 350px, with long titles clipped at the cell edge">
 
-A supplied surface, `sin(pi x) cos(pi y)`, still paints in WebGL. Axis titles sit with a margin of 10. A quiet z range keeps ticks at the 0.012074 scale. The color-bar ends of a range that small can still print as 0.
+A supplied surface, `sin(pi x) cos(pi y)`, still paints in WebGL. Axis titles sit with a margin of 10. A quiet z range keeps ticks at the 0.012074 scale. In this capture the color-bar ends of a range that small print as 0. [Visual excellence](#visual-excellence) prints those ends.
 
 <img src="man/figures/vi-adapt-surface.png" width="640" alt="Supplied sine-cosine surface painted in the 3D view">
 
-Choosing the reading sorts the finite values once when the chart is built. Twenty calls on 20,000 values took 0.09 seconds. A later data-only update can keep the digit policy from that build. Differences past the eighth significant digit can still share a reading. The stored series value stays exact.
+Choosing the reading sorts the finite values once when the chart is built. Twenty calls on 20,000 values took 0.09 seconds. A later data-only update can keep the digit policy from that build. In these captures, differences past the eighth significant digit can still share a reading. The ceiling is now twelve, and a gap past twelve digits can still share a reading. The stored series value stays exact.
 
 <details>
 <summary>Copy this example</summary>
@@ -888,6 +888,61 @@ Choosing the reading sorts the finite values once when the chart is built. Twent
 source("inst/examples/adaptive-presentation.R")
 adaptive_close_chart
 adaptive_board
+```
+
+</details>
+
+## Visual excellence
+
+A minimal chart keeps a long title, a close pair, a quiet color bar, and a crowded note inside the frame. These pictures are installed renderings of `inst/examples/visual-excellence.R`. The series are supplied fixtures. The stored values stay exact. An explicit formatter, `label_by`, `labels = FALSE`, `tooltip_digits`, `label_overlap`, and a native axis or title formatter still take precedence.
+
+The title is "Supplied comparison of returned loadings across the two identified scenarios". At about 350px the earlier title stayed on one line and the cell clipped it to "n of returned loadings across the two". The same chart now wraps the full title onto three lines. The bars still read 0.6994 and 0.2495, because those supplied loadings, 0.6994252916263269 and 0.24949630119201216, are well separated. The caption stays "Source: unspecified; currentness: unknown".
+
+<img src="man/figures/vi-excel-title-before.png" width="280" alt="At about 350px the long title is clipped to the middle of the sentence">
+
+<img src="man/figures/vi-excel-title-after.png" width="280" alt="The same 350px chart with the full title wrapped onto three lines">
+
+Supplied readings 1.234567891 and 1.234567899. The earlier ceiling of eight printed both as 1.2345679. The current reading prints 1.234567891 and 1.234567899. Digits rise only far enough to separate values above float dust, and they stop at twelve. A well-separated pair stays at four digits. Trailing zeros are not added.
+
+<img src="man/figures/vi-excel-digits-before.png" width="720" alt="Two bars both labeled 1.2345679">
+
+<img src="man/figures/vi-excel-digits-after.png" width="720" alt="The same bars labeled 1.234567891 and 1.234567899">
+
+A quiet supplied surface uses z = 0.01207444 + 5.8e-7 * x on a 10 by 10 grid, so the range runs from 0.01207444 to 0.01207502. The earlier color bar printed 0 at both ends while the z ticks stayed near 0.012074. The current ends print 0.01207502 and 0.01207444. On a range this fine the slider is omitted, so those ends appear once. The surface keeps the supplied grid.
+
+<img src="man/figures/vi-excel-surface-before.png" width="640" alt="Quiet surface whose color bar prints 0 at both ends">
+
+<img src="man/figures/vi-excel-surface-after.png" width="640" alt="The same surface with color-bar ends 0.01207502 and 0.01207444">
+
+At 640 by 420, the relationship labels "Necessary condition for the claim" and "Realized path under the model" wrap onto two lines. The note reads in full: "Supplied note: the full relationship stays available when the painted line wraps inside the frame." The earlier note stopped at "wraps". An underscore label such as `NECESSARY_FOR_THE_CLAIM` still breaks on the underscore.
+
+<img src="man/figures/vi-excel-scene-before.png" width="520" alt="Narrow scene with one-line relationship labels and a note cut off at wraps">
+
+<img src="man/figures/vi-excel-scene-after.png" width="520" alt="The same scene with wrapped relationship labels and the full note">
+
+The same two charts sit on a board. At a 390px viewport both titles wrap, and the close pair stays distinct.
+
+<img src="man/figures/vi-excel-board-before.png" width="280" alt="Mobile board with both long titles clipped and both readings printed as 1.2345679">
+
+<img src="man/figures/vi-excel-board-after.png" width="280" alt="The same mobile board with wrapped titles and readings 1.234567891 and 1.234567899">
+
+`vi_design(style = "scientific")` on a supplied line uses the scientific mark from the existing design registry: open circles, a solid grid, and the registry type. The readings are 0.12, 0.28, 0.31, 0.47, 0.46, and 0.62.
+
+<img src="man/figures/vi-excel-scientific.png" width="720" alt="Scientific design line with open circles and a solid grid">
+
+A gap past twelve digits can still share a reading. A data-only update can keep the digit policy from the build. A very long title can still meet the plot when the chart did not already reserve caption room. A long series can still hide a reading that has no free cell. A 350px axis name can still sit near wrapped categories. Explicit formatters, and a native title width or overflow, skip the automatic wrap.
+
+<details>
+<summary>Copy this example</summary>
+
+```r
+source("inst/examples/visual-excellence.R")
+excellence_digits_chart
+excellence_title_chart
+excellence_surface
+excellence_scene
+excellence_scientific
+VisualizationIntelligence::vi_board_html(excellence_board)
 ```
 
 </details>
