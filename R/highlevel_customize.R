@@ -78,7 +78,12 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   out<-vi_configure(chart,config=.vi_customize_config(chart,values,provided))
   if(!is.null(chart$specification[["design_base_native"]])) {
    explicit<-.vi_presentation_patch(vi_plot_option(chart),values,provided)
-   if("font_family"%in%provided){explicit$textStyle$fontFamily<-values$font_family;for(key in c("xAxis","yAxis"))explicit[[key]]<-list(axisLabel=list(fontFamily=values$font_family),nameTextStyle=list(fontFamily=values$font_family))}
+   if("font_family"%in%provided){
+    font<-if(is.null(values$font_family))vi_null() else values$font_family
+    fields<-list(textStyle=list(fontFamily=font))
+    for(key in c("xAxis","yAxis"))fields[[key]]<-list(axisLabel=list(fontFamily=font),nameTextStyle=list(fontFamily=font))
+    explicit<-.vi_presentation_merge(explicit,fields)
+   }
    if("padding"%in%provided&&!is.null(values$padding)){explicit$grid<-.vi_display_grid(values$padding,out$specification$configuration$legend$position=="bottom")}
    if("description"%in%provided)explicit<-.vi_object_merge(explicit,.vi_description_option(values$description))
    if("tooltip_formatter"%in%provided)explicit$tooltip$formatter<-if(is.null(values$tooltip_formatter))vi_null() else vi_as_handler(values$tooltip_formatter)

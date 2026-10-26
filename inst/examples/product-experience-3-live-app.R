@@ -18,7 +18,7 @@ server<-function(input,output,session) {
  status<-reactiveVal("Ready")
  observeEvent(input$restyle,{
   vi_design_apply(pb,vi_design(mode="dark",colors="#38bdf8"))
-  vi_customize(pb,title="Restyled supplied scenarios",font_family="Georgia",y_formatter="{value} units",label_overlap=TRUE,on_click=htmlwidgets::JS("function(p){window.viProductClicks=(window.viProductClicks||0)+1;}"))
+  vi_customize(pb,title="Restyled supplied scenarios",font_family="Georgia",y_formatter="{value} units",label_overlap=TRUE,on_click=htmlwidgets::JS("function(p){window.viProductClicks=(window.viProductClicks||0)+1;window.viProductLastValue=p.value.value;}"))
   vi_design_apply(ps,vi_design(mode="dark",colors="#38bdf8",fill="gradient"))
   vi_customize(ps,font_family="Georgia",labels=FALSE)
   status("Style submitted; inspect browser receipts")

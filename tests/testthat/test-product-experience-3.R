@@ -203,3 +203,16 @@ test_that("shared frame updates preserve callback row contracts when events are 
  expect_length(controls$on,1)
  expect_match(as.character(controls$on[[1]]$handler),"p.value.extra",fixed=TRUE)
 })
+
+test_that("repeated semantic restyling preserves axis contrast and explicit typography",{
+ chart<-Bars(data.frame(id=c("A","B"),value=c(1,2)),"id","value")
+ for(mode in c("dark","dark","light","dark")) {
+  chart<-vi_design_apply(chart,vi_design(mode=mode,colors="#38bdf8"))
+  chart<-vi_customize(chart,font_family="Georgia",y_formatter="{value} units",label_overlap=TRUE)
+  o<-vi_plot_option(chart);axes<-VisualizationIntelligence:::.vi_config_components(o$yAxis)
+  expect_identical(axes[[1]]$axisLabel$color,if(mode=="dark")"#f1f5f9" else "#14253d")
+  expect_identical(axes[[1]]$nameTextStyle$color,if(mode=="dark")"#f1f5f9" else "#14253d")
+  expect_identical(axes[[1]]$axisLabel$fontFamily,"Georgia")
+  expect_identical(axes[[1]]$axisLabel$formatter,"{value} units")
+ }
+})

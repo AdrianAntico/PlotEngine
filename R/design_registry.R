@@ -204,7 +204,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   }
   chart$specification$controls<-controls
   chart$specification$design_base_native<-NULL
-  chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_object_merge(patch,explicit))
+  chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_presentation_merge(patch,explicit))
   chart$specification$design_base_native<-if(is.null(prior))list() else prior
  } else {
   patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
