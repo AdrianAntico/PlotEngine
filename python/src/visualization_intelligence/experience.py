@@ -23,10 +23,10 @@ class Composition(Chart):
         children=[];datasets={};entries={}
         for i,c in enumerate(charts):
             names={k:f'view_{i}_{k}' for k in c._datasets};children.append(_rename(c.to_spec(),names));datasets.update({names[k]:v for k,v in c._datasets.items()})
-            for name,value in c._designs._entries.items():
+            for name,value in c._designs._records.items():
                 if name in entries and entries[name]!=value:raise VIError('VI_DESIGN: conflicting registered designs in composition')
                 entries[name]=value
-        self._datasets=datasets;self._designs=DesignRegistry(entries)
+        self._datasets=datasets;self._designs=DesignRegistry(dict(contract='visualizationintelligence.designs',version='1.0',entries=entries))
         self._recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label),children=children)
     def customize(self,**settings):
         return Composition([c.customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label)
@@ -47,8 +47,9 @@ def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | li
     from .spec import spec,from_spec
     family={'bar':'Bars','line':'Lines','area':'Areas','scatter':'Points'}.get(type)
     if family is None:raise VIError('VI_EVOLUTION: bar/line/area/scatter supplied frames supported')
-    s=spec(family,'data',mapping=dict(XVar=XVar,YVar=YVar),args=dict(title=title,**settings),frames=dict(data_ref='data',time=time,keys=[keys] if isinstance(keys,str) else keys,scenario=[scenario] if isinstance(scenario,str) else scenario or [],interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group))
-    return from_spec(s,{'data':dt})
+    native=settings.pop('native',None);layers=settings.pop('layers',None);design=settings.pop('design',None);registry=settings.pop('registry',None);selection_group=settings.pop('selection_group',None)
+    s=spec(family,'data',mapping=dict(XVar=XVar,YVar=YVar),args=dict(title=title,**settings),native=native,layers=layers,style=design if isinstance(design,dict) else None,design=design if isinstance(design,str) else None,interactions=dict(selection=dict(keys=[keys] if isinstance(keys,str) else keys),**({'group':selection_group} if selection_group else {})),frames=dict(data_ref='data',time=time,keys=[keys] if isinstance(keys,str) else keys,scenario=[scenario] if isinstance(scenario,str) else scenario or [],interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group))
+    return from_spec(s,{'data':dt},designs=registry)
 
 
 def _evolve(s,data,designs):
@@ -62,7 +63,9 @@ def _evolve(s,data,designs):
     groups=d.partition_by(scenario+[time],maintain_order=True)
     if not groups:raise VIError('SPEC_FRAMES: empty frame collection')
     # Sort only the small frame registry; never reorder supplied observations.
-    if fr.get('frame_order','time')=='time':groups=sorted(groups,key=lambda g:tuple(str(g[n][0]) for n in scenario)+(g[time][0],))
+    if fr.get('frame_order','time') not in ('time','supplied'):raise VIError('VI_FRAMES: frame_order is time or supplied')
+    if not isinstance(fr.get('interval',1000),(int,float)) or fr.get('interval',1000)<=0:raise VIError('VI_FRAMES: positive interval required')
+    if fr.get('frame_order','time')=='time':groups=sorted(groups,key=lambda g:tuple(str(g[n][0]) for n in scenario)+(g[time][0] is None,g[time][0]))
     options=[];frame_keys=[];labels=[];scenario_keys=[];time_keys=[];scenario_labels={}
     recipe=deepcopy(s);recipe['frames']=None
     original=None
@@ -74,7 +77,9 @@ def _evolve(s,data,designs):
         tk=str(g[time].cast(pl.String)[0]);fk=str((sk,tk))
         if fk in frame_keys:raise VIError('VI_FRAMES: duplicate supplied frame identity')
         frame_keys.append(fk);labels.append(tk);scenario_keys.append(sk);time_keys.append(tk);scenario_labels[sk]=', '.join(f'{n}={g[n][0]}' for n in scenario) or 'All supplied states'
-        chart._metadata['frame']=dict(key={n:scalar(g[n][0],text=True) for n in scenario+[time]},index=i+1)
+        from ._data import transport
+        coordinates,types=transport(g.head(1),scenario+[time])
+        chart._metadata['frame']=dict(key={n:v[0] for n,v in coordinates.items()},key_types=types,index=i+1)
         options.append(dict(widget=dict(option=chart._option,controls=chart._controls),metadata=chart._metadata))
     scenarios=list(scenario_labels)
     nav=dict(scenarios=scenarios,scenario_keys=scenario_keys,scenario_labels=list(scenario_labels.values()),scenario_names=scenario,time_name=time,time_labels=labels,time_keys=time_keys,
@@ -84,4 +89,4 @@ def _evolve(s,data,designs):
     selected=options[index-1]
     original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
               navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=True)
-    original._recipe=deepcopy(s);original._datasets={k:frame(v) for k,v in data.items()};return original
+    original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s['data']};original._datasets={k:frame(data[k]) for k in used if k in data};return original

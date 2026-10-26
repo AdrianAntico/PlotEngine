@@ -6,16 +6,18 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 import hashlib
 import os
-from .core import Chart,dumps
+from .core import Chart,dumps,eval_paths
 from .experience import Composition
 from ._data import VIError
 
 _BASE=['python-mount.js','echarts.min.js','vi-selection.js','vi-live.js','vi-player.js','visualizationintelligence.js']
 
 def chart_payload(chart: Chart) -> dict:
+    if isinstance(chart,Composition):raise VIError('VI_LIVE: update individual chart indices with update_many; replacing the DOM composition is not supported')
     out=dict(option=chart._option,controls=chart._controls,metadata=chart._metadata)
     if chart._frames:out['frames']=chart._frames
     if getattr(chart,'_frame_ops',None):out['frame_ops']=chart._frame_ops
+    out['evals']=eval_paths(out)
     return out
 
 def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple[str,list[str]]:
@@ -47,7 +49,7 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple
         if inline:tags.append('<script>'+asset.read_text(encoding='utf-8').replace('</script',r'<\/script')+'</script>')
         else:tags.append('<script src="assets/'+name+'"></script>')
     payload=dumps(dict(charts=records,live=live))
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><style>body{margin:12px;font:14px Arial,sans-serif;color:#27364b;background:#fff}*{box-sizing:border-box}[hidden]{display:none!important}.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:16px}.vi-board>section{min-width:0}button,summary{min-height:36px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}[role=tab]{border:1px solid #64748b;background:white;border-radius:6px;padding:8px 14px}[role=tab][aria-selected=true]{background:#1d4ed8;color:white}details{margin-bottom:12px}summary{padding:8px}@media(max-width:650px){.vi-board{grid-template-columns:1fr}}@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}</style>'+''.join(tags)+'</head><body>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>body{margin:12px;font:14px Arial,sans-serif;color:#27364b;background:#fff}*{box-sizing:border-box}[hidden]{display:none!important}.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:16px}.vi-board>section{min-width:0}button,summary{min-height:36px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}[role=tab]{border:1px solid #64748b;background:white;border-radius:6px;padding:8px 14px}[role=tab][aria-selected=true]{background:#1d4ed8;color:white}details{margin-bottom:12px}summary{padding:8px}@media(max-width:650px){.vi-board{grid-template-columns:1fr}}@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}</style>'+''.join(tags)+'</head><body>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
 
 def html_document(chart: Chart, *, inline: bool=True) -> str:
     if not inline:raise VIError('VI_HTML: use export(directory) to write external offline assets')

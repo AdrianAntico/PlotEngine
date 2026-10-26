@@ -22,13 +22,22 @@ def dumps(value: Any) -> str:
         raise TypeError(f'VI_JSON: unsupported {type(v).__name__}')
     return json.dumps(value,default=default,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\u003c').replace('\u2028','\u2028').replace('\u2029','\u2029')
 
+def eval_paths(value: Any, path: list | None = None) -> list[list]:
+    path=[] if path is None else path
+    if isinstance(value,JS):return [path]
+    if isinstance(value,dict):return [p for k,v in value.items() for p in eval_paths(v,path+[k])]
+    if isinstance(value,(list,tuple)):return [p for i,v in enumerate(value) for p in eval_paths(v,path+[i])]
+    return []
+
 _UNSET = object()
 
 def _axes(option: dict, patch: dict) -> dict:
     out = dict(option)
     for k,v in patch.items():
         if k in ('xAxis','yAxis') and k not in out and any(t in out for t in ('xAxis3D','yAxis3D')): continue
-        if k in ('xAxis','yAxis') and isinstance(out.get(k),list) and isinstance(v,dict): out[k]=[merge(a,v) for a in out[k]]
+        if k in ('xAxis','yAxis') and isinstance(out.get(k),list) and isinstance(v,dict):
+            primary=bool(set(v)&{'name','min','max'}) or 'formatter' in v.get('axisLabel',{})
+            out[k]=[merge(a,v) if i==0 or not primary else a for i,a in enumerate(out[k])]
         elif isinstance(out.get(k),dict) and isinstance(v,dict): out[k]=merge(out[k],v)
         else: out[k]=deepcopy(v)
     return out
@@ -40,25 +49,28 @@ class Chart:
                  frames: dict | None = None, width: str | int = '100%', height: str | int = 460,
                  designs: DesignRegistry | None = None):
         if not isinstance(option,dict): raise VIError('VI_OPTION: native option object required')
-        self._option=option; self._controls=controls or {}; self._metadata=metadata or {}
+        self._option=option; self._controls=controls or {}; self._metadata=metadata
         self._recipe=recipe; self._datasets=datasets or {};self._frames=frames
         self._frame_ops=[]
         self.width=width;self.height=height;self._designs=designs or DesignRegistry()
     @property
     def option(self) -> dict: return deepcopy(self._option)
     @property
-    def metadata(self) -> dict: return deepcopy(self._metadata)
+    def metadata(self) -> dict | None: return deepcopy(self._metadata)
     def inspect(self) -> dict:
         return dict(family=self._recipe.get('family','native') if self._recipe else 'native',binding='retained; no live browser update',
                     series=[dict(id=s.get('id'),type=s.get('type')) for s in self._option.get('series',[])],
                     datasets={k:{'rows':v.height,'schema':{n:str(t) for n,t in v.schema.items()}} for k,v in self._datasets.items()},
-                    metadata=self.metadata,frames=len(self._frames['frames']) if self._frames else 0)
+                    metadata=self.metadata,frames=len(self._frames['frames']) if self._frames else 0,
+                    mapping=deepcopy(self._recipe.get('mapping',{})) if self._recipe else {},
+                    native_keys=list(self._option),design=self._recipe.get('design') if self._recipe else None,
+                    handlers=[v['event'] for v in self._controls.get('on',[])])
     def customize(self, *, title: Any = _UNSET, x_label: Any = _UNSET, y_label: Any = _UNSET,
-                  secondary_label: Any = _UNSET, legend: Any = _UNSET, tooltip: Any = _UNSET,
+                  secondary_label: Any = _UNSET, z_label: Any = _UNSET, legend: Any = _UNSET, tooltip: Any = _UNSET,
                   palette: Any = _UNSET, font_size: Any = _UNSET, font_family: Any = _UNSET,
                   background: Any = _UNSET, foreground: Any = _UNSET, padding: Any = _UNSET,
-                  labels: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET,
-                  x_formatter: Any = _UNSET, y_formatter: Any = _UNSET, description: Any = _UNSET,
+                  labels: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET, zlim: Any = _UNSET,
+                  x_formatter: Any = _UNSET, y_formatter: Any = _UNSET, z_formatter: Any = _UNSET, secondary_formatter: Any = _UNSET, tooltip_formatter: Any = _UNSET, tooltip_digits: Any = _UNSET, description: Any = _UNSET,
                   design: Any = _UNSET, on_click: Any = _UNSET, on_hover: Any = _UNSET,
                   native: dict | None = None) -> 'Chart':
         values={k:v for k,v in locals().items() if k not in ('self','native') and v is not _UNSET}
@@ -66,8 +78,10 @@ class Chart:
         if 'design' in values:
             d=values['design'];d=self._designs.get(d) if isinstance(d,str) else d
             patch=design_option(d)
+            for axis,base in [('xAxis3D','xAxis'),('yAxis3D','yAxis'),('zAxis3D','yAxis')]:
+                if axis in self._option:patch[axis]=deepcopy(patch[base])
         if title is not _UNSET: patch=merge(patch,{'title':{'text':title or ''}})
-        for n,k in [('x_label','xAxis'),('y_label','yAxis'),('x_formatter','xAxis'),('y_formatter','yAxis')]:
+        for n,k in [('x_label','xAxis'),('y_label','yAxis'),('x_formatter','xAxis'),('y_formatter','yAxis'),('z_label','zAxis3D'),('z_formatter','zAxis3D')]:
             if n in values:
                 p={'name':values[n] or ''} if n.endswith('label') else {'axisLabel':{'formatter':values[n]}}
                 patch=merge(patch,{k:p})
@@ -80,14 +94,21 @@ class Chart:
         for n,key in [('legend','legend'),('tooltip','tooltip'),('background','backgroundColor'),('palette','color')]:
             if n in values: patch[key]={'show':bool(values[n])} if n in ('legend','tooltip') else values[n]
         if padding is not _UNSET:
-            if isinstance(padding,(int,float)): patch['grid']={k:padding for k in ('top','right','bottom','left')}
-            elif isinstance(padding,dict): patch['grid']=padding
+            grid='grid3D' if 'grid3D' in self._option else 'grid'
+            if isinstance(padding,(int,float)): patch[grid]={k:padding for k in ('top','right','bottom','left')}
+            elif isinstance(padding,dict): patch[grid]=padding
             else: raise VIError('VI_PADDING: supply a number or named grid padding')
-        for n,axis in [('xlim','xAxis'),('ylim','yAxis')]:
+        for n,axis in [('xlim','xAxis'),('ylim','yAxis'),('zlim','zAxis3D')]:
             if n in values:
+                if axis+'3D' in self._option:axis+='3D'
+                if axis=='zAxis3D' and axis not in self._option:raise VIError('VI_AXIS: z limits require a 3D chart')
                 v=values[n]
                 if v is not None and len(v)!=2: raise VIError('VI_LIMITS: supply two limits or None')
                 patch[axis]=merge(patch.get(axis,{}),dict(min=v[0] if v else None,max=v[1] if v else None))
+        if tooltip_formatter is not _UNSET:patch.setdefault('tooltip',{})['formatter']=tooltip_formatter
+        if tooltip_digits is not _UNSET:
+            if tooltip_digits is not None and (not isinstance(tooltip_digits,int) or not 0<=tooltip_digits<=17):raise VIError('VI_TOOLTIP: digits must be 0..17 or None')
+            patch.setdefault('tooltip',{})['valueFormatter']=JS("function(v){return typeof v==='number'&&isFinite(v)?v.toFixed("+str(tooltip_digits)+"):v;}") if tooltip_digits is not None else None
         if description is not _UNSET: patch['aria']=dict(enabled=True,label=dict(description=description or ''))
         if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside'),dict(type='slider')] if zoom else []
         out=_axes(self._option,patch)
@@ -97,6 +118,10 @@ class Chart:
             axes=out.get('yAxis',{});axes=axes if isinstance(axes,list) else [axes]
             if len(axes)<2: axes=[*axes,dict(type='value')]
             out['yAxis']=[axes[0],merge(axes[1],dict(name=secondary_label or '')),*axes[2:]]
+        if secondary_formatter is not _UNSET:
+            axes=out.get('yAxis')
+            if not isinstance(axes,list) or len(axes)<2:raise VIError('VI_AXIS: secondary formatter requires a secondary axis')
+            out['yAxis']=[axes[0],merge(axes[1],dict(axisLabel=dict(formatter=secondary_formatter))),*axes[2:]]
         for n,event in [('on_click','click'),('on_hover','mouseover')]:
             if n in values:
                 fn=values[n]
@@ -137,7 +162,7 @@ class Chart:
         args=value.get('args',{})
         if 'tooltip' in args:value['native']=merge(value.get('native',{}),{'tooltip':{'show':args.pop('tooltip')}})
         for name,prefix in [('xlim','x'),('ylim','y')]:
-            if name in args:
+            if name in args and value['family'] in ('Bars','Lines','Areas','Points','Diagnostics','vi_bar','vi_line','vi_area','vi_scatter'):
                 limits=args.pop(name);args[prefix+'_min']=limits[0] if limits else None;args[prefix+'_max']=limits[1] if limits else None
         return json.loads(dumps(value))
     def update(self, data: Any = None, **settings: Any) -> 'Chart':
@@ -152,7 +177,7 @@ class Chart:
         if path.exists() and not overwrite: raise FileExistsError(path)
         path.parent.mkdir(parents=True,exist_ok=True)
         # Storage envelope only: authoritative spec remains the shared 1.0 contract.
-        payload={'spec':self.to_spec(),'designs':self._designs._entries,'width':self.width,'height':self.height,
+        payload={'spec':self.to_spec(),'designs':self._designs.to_dict(),'width':self.width,'height':self.height,
                  'datasets':{k:encode_frame(v) for k,v in self._datasets.items()}}
         import os,tempfile
         fd,tmp=tempfile.mkstemp(dir=path.parent,suffix='.vi.tmp');os.close(fd)
@@ -171,9 +196,13 @@ class Chart:
     def show(self) -> None:
         import webbrowser,tempfile
         path=Path(tempfile.mkdtemp(prefix='vi-'))/'index.html';self.export(path);webbrowser.open(path.as_uri())
-    def _repr_html_(self) -> str:
+    def iframe(self, *, width: str = '100%', height: int | str | None = None) -> str:
         from html import escape
-        return '<iframe title="VisualizationIntelligence interactive visualization" style="border:0;width:100%;height:'+str(self.height if isinstance(self.height,int) else 500)+'px" srcdoc="'+escape(self.to_html(),quote=True)+'"></iframe>'
+        h=self.height if height is None else height
+        h=str(h)+'px' if isinstance(h,(int,float)) else str(h)
+        return '<iframe title="VisualizationIntelligence interactive visualization" style="border:0;width:'+escape(width,quote=True)+';height:'+escape(h,quote=True)+'" srcdoc="'+escape(self.to_html(),quote=True)+'"></iframe>'
+    def _repr_html_(self) -> str:
+        return self.iframe()
     def serve(self, *, port: int = 0, host: str = '127.0.0.1'):
         from .live import LiveSession
         return LiveSession(self,port=port,host=host)

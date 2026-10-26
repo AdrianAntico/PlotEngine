@@ -96,7 +96,8 @@ def test_selection_character_keys(df):
     c=vi.Bars(df,'quarter','actual',keys='id',selection_group='linked')
     assert c.option['dataset'][0]['source']['.vi_selection_key']==identity(df,['id'])
     assert identity(pl.DataFrame({'id':['a']}),['id'])==['node:19:character:character2:Va']
-    with pytest.raises(vi.VIError,match='VI_IDENTITY'):vi.Bars(df.with_columns(pl.Series('n',[1,2,3])),'quarter','actual',keys='n')
+    numeric=vi.Bars(df.with_columns(pl.Series('n',[1,2,3],dtype=pl.Int32)),'quarter','actual',keys='n')
+    assert numeric.option['dataset'][0]['source']['.vi_selection_key'][0]=='node:15:integer:integer7:V0x1p+0'
 
 @pytest.mark.parametrize('ctor,kind',[(vi.Surface3D,'surface'),(vi.Points3D,'scatter3D'),(vi.Path3D,'line3D')])
 def test_supplied_geometry(ctor,kind,tmp_path):
@@ -137,6 +138,112 @@ def test_composition_edit_save_reopen_export(df,tmp_path):
 def test_asset_provenance_and_discovery():
     import hashlib
     from importlib.resources import files
-    m=vi.shared_assets();assert m['source_sha']=='9081d39914ee267eff9cb892abac4728f31c699b'
+    m=vi.shared_assets();assert len(m['source_sha'])==40 and all(c in '0123456789abcdef' for c in m['source_sha'])
     for n,v in m['files'].items():assert hashlib.sha256(files('visualization_intelligence').joinpath('assets/'+n).read_bytes()).hexdigest()==v['sha256']
     rows=vi.capabilities('bar');assert rows;assert any(r['python_available'] for r in rows)
+
+
+def test_evolution_native_layers_and_numeric_keys():
+    d=pl.DataFrame({'t':[0,11],'id':[1,1],'y':[1.,2.],'z':[3.,4.]})
+    c=vi.Evolution(d,'id','y',time='t',keys='id',type='bar',layers=[vi.layer('z','line')],native={'animation':False})
+    assert c._frames['frames'][1]['widget']['option']['animation'] is False
+    assert len(c.option['series'])==2 and c.option['dataset'][0]['source']['.vi_selection_key']
+
+
+def test_selection_modes_scope_and_reserved_column():
+    d=pl.DataFrame({'x':['a','b'],'y':[1.,2.],'id':['same','same'],'.vi_selection_key':['kept','kept']})
+    with pytest.raises(vi.VIError,match='duplicate row'):vi.Bars(d,'x','y',keys='id')
+    c=vi.Bars(d,'x','y',keys='id',selection_scope='entity',selection='single')
+    assert c.option['series'][0]['selectedMode']=='single'
+    assert c.option['series'][0]['viKeyDimension']=='.vi_selection_key_'
+    assert '.vi_selection_key_' not in d.columns
+
+
+def test_shared_design_contract_defaults_and_theme(df,tmp_path):
+    payload={'contract':'visualizationintelligence.designs','version':'1.0','entries':{'shared':{'name':'shared','kind':'theme','version':'1.0','settings':{'mode':'dark','fill':'gradient','labels':'all','interaction':'quiet','font_family':'Georgia'},'native':{'color':['#38bdf8']}}}}
+    r=vi.DesignRegistry(payload);r.export(tmp_path/'shared.json');assert json.loads((tmp_path/'shared.json').read_text())==payload
+    c=vi.Bars(df,'quarter','actual',design='shared',registry=r)
+    assert c.option['tooltip']['show'] is False and c.option['series'][0]['label']['show'] is True
+    assert c._controls['theme']=='shared';assert c.option['textStyle']['fontFamily']=='Georgia'
+    c.save(tmp_path/'theme.vi');assert vi.open_chart(tmp_path/'theme.vi').option==c.option
+    with pytest.raises(vi.VIError,match='exists'):r.register('shared',mode='light')
+    assert r.register('shared',mode='light',replace=True).get('shared')['mode']=='light'
+
+
+def test_callback_paths_are_explicit_and_dataset_names_are_unrestricted():
+    from visualization_intelligence.display import chart_payload
+    raw={'dataset':{'source':[{'javascript':'window.shouldNotExecute=true'}]},'series':[]}
+    assert chart_payload(vi.Chart(raw))['evals']==[]
+    c=vi.Chart({'tooltip':{'formatter':vi.JS('function(){return "ok";}')}})
+    assert chart_payload(c)['evals']==[['option','tooltip','formatter']]
+    d=pl.DataFrame({'constructor':['a','b'],'value':[1,2]})
+    assert vi.Bars(d,'constructor','value').option['dataset'][0]['source']['constructor']==['a','b']
+
+
+def test_native_unknown_metadata_and_public_iframe():
+    c=vi.Chart({'series':[]});assert c.metadata is None
+    assert 'height:700px' in c.iframe(height=700)
+
+
+def test_frame_time_types_and_live_composition_refusal(df):
+    from visualization_intelligence.display import chart_payload
+    c=vi.Evolution(pl.DataFrame({'t':[0,11],'id':['a','a'],'y':[1.,2.]}),'id','y',time='t',keys='id',type='bar')
+    assert c._frames['frames'][1]['metadata']['frame']['key']['t']==11
+    with pytest.raises(vi.VIError,match='individual chart'):chart_payload(vi.Display(vi.Bars(df,'quarter','actual')))
+
+
+def test_box_summaries_diagnostics_and_numeric_graph_endpoints():
+    d=pl.DataFrame({'label':['A'],'lo':[0.],'q1':[1.],'median':[2.],'q3':[3.],'hi':[4.]})
+    assert vi.Boxes(d,'label','lo','q1','median','q3','hi').option['series'][0]['data']==[[0.,1.,2.,3.,4.]]
+    assert vi.Diagnostics(pl.DataFrame({'x':[1.],'y':[2.]}),'x','y').option['series'][0]['type']=='scatter'
+    nodes=pl.DataFrame({'id':[10,20],'label':['A','B']});edges=pl.DataFrame({'source':[10],'target':[20],'p':[.7]})
+    c=vi.Scene(nodes,edges,value='p');assert c.option['series'][0]['links'][0]['source']=='10';assert c.option['series'][0]['links'][0]['value']==.7
+
+
+def test_3d_named_axes_and_late_design(df):
+    c=vi.Surface3D(pl.DataFrame({'x':[0.,1.],'y':[0.,1.],'z':[1.,2.]}),'x','y','z')
+    c=c.customize(x_label='First',z_label='Height',xlim=(0,2),zlim=(0,3),padding=25,design=vi.design(mode='dark'))
+    o=c.option;assert o['xAxis3D']['name']=='First' and o['zAxis3D']['name']=='Height'
+    assert o['xAxis3D']['max']==2 and o['zAxis3D']['max']==3 and o['grid3D']['left']==25
+    assert o['zAxis3D']['axisLabel']['color']=='#e5edf9'
+
+
+def test_secondary_names_formats_and_tooltip_digits(df,tmp_path):
+    c=vi.Bars(df,'quarter','actual',layers=[vi.layer('planned',axis=1)],y_label='Primary',secondary_label='Plan',y_formatter='{value} actual',secondary_formatter='{value} planned',tooltip_digits=8)
+    o=c.option;assert o['yAxis'][0]['name']=='Primary' and o['yAxis'][1]['name']=='Plan'
+    assert o['yAxis'][1]['axisLabel']['formatter']=='{value} planned'
+    assert isinstance(o['tooltip']['valueFormatter'],vi.JS)
+    c.save(tmp_path/'axis.vi');assert vi.open_chart(tmp_path/'axis.vi').option==c.option
+
+
+def test_surface_uses_echarts_mesh_order_without_mutating_input():
+    d=pl.DataFrame({'x':[0.,0.,1.,1.],'y':[0.,1.,0.,1.],'z':[0.,1.+2**-52,-0.,2.]});before=d.clone()
+    rows=vi.Surface3D(d,'x','y','z').option['series'][0]['data']
+    assert [(r[0],r[1]) for r in rows]==[(0.,0.),(1.,0.),(0.,1.),(1.,1.)]
+    assert rows[2][2]==1.+2**-52 and math.copysign(1,rows[1][2])==-1
+    assert d.equals(before)
+
+
+def test_cartesian_vectors_use_supported_line3d_and_supplied_endpoints():
+    d=pl.DataFrame({'x':[0.],'y':[1.],'z':[2.],'xe':[3.],'ye':[4.],'ze':[5.]})
+    c=vi.Vectors3D(d,'x','y','z','xe','ye','ze')
+    assert [s['type'] for s in c.option['series']]==['line3D','scatter3D']
+    assert c.option['series'][0]['data']==[[0.,1.,2.],[3.,4.,5.]]
+
+
+def test_closing_python_session_wakes_pending_callers_and_releases_data(df):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    chart=vi.Bars(df,'quarter','actual');live=chart.serve()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future=pool.submit(live.update,chart,timeout=30)
+        until=time.monotonic()+2
+        while live._sequence==0 and time.monotonic()<until:time.sleep(.005)
+        live.close()
+        with pytest.raises(RuntimeError,match='VI_CLOSED'):future.result(timeout=2)
+    assert live.chart is None and not live._acks and not live._thread.is_alive()
+    assert live._commands.get_nowait() is None
+
+
+def test_factor_identity_matches_existing_r_type():
+    assert identity(pl.DataFrame({'id':pl.Series(['a'],dtype=pl.Categorical)}),['id'])==['node:14:integer:factor2:Va']

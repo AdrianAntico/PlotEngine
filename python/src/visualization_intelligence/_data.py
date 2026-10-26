@@ -73,19 +73,33 @@ def transport(data: pl.DataFrame, names: list[str], text: set[str] | None = None
     return source, schema
 
 def identity(data: pl.DataFrame, names: list[str], kind: str = 'node') -> list[str]:
-    """Portable v1 textual identity subset matches R character keys byte for byte.
+    """Existing R length-prefixed identity contract, portable primitive subset.
 
-    Numeric/temporal identities must be explicitly cast to String until a shared
-    cross-language numeric identity contract exists. No invented Python key type.
+    Int32 maps to R integer; safe Int64/Float64 map to R double/numeric.
+    Strings/categories and booleans match their existing R primitive encodings.
+    Temporal/composite object types require explicit String identities for now.
     """
     columns(data, names)
-    if not names or any(data[n].dtype not in (pl.String, pl.Categorical, pl.Enum) and not isinstance(data[n].dtype, (pl.Categorical, pl.Enum)) for n in names):
-        raise VIError("VI_IDENTITY: use explicit String/categorical identity columns for portable R/Python linking")
-    cols = [data[n].cast(pl.String).to_list() for n in names]
-    def part(v):
-        t = 'character:character'; v = 'M' if v is None else 'V' + v
-        return f'{len(t.encode())}:{t}{len(v.encode())}:{v}'
-    return [kind + ':' + ''.join(part(v) for v in row) for row in zip(*cols)]
+    if not names:raise VIError('VI_IDENTITY: at least one identity column required')
+    fields=[]
+    def hexfloat(v):
+        value=float(v)
+        if not math.isfinite(value):raise VIError('VI_IDENTITY: finite or null numeric identity required')
+        if value==0:value=0.0
+        mant,exp=value.hex().split('p');mant=mant.rstrip('0').rstrip('.') if '.' in mant else mant
+        return mant+'p'+exp
+    for n in names:
+        s=data[n];dtype=s.dtype
+        if dtype==pl.String or isinstance(dtype,(pl.Categorical,pl.Enum)) or dtype==pl.Categorical:
+            t='character:character' if dtype==pl.String else 'integer:factor';values=s.cast(pl.String).to_list()
+        elif dtype==pl.Boolean:
+            t='logical:logical';values=[None if v is None else 'TRUE' if v else 'FALSE' for v in s.to_list()]
+        elif dtype.is_integer() or dtype.is_float():
+            t='integer:integer' if dtype in (pl.Int8,pl.Int16,pl.Int32,pl.UInt8,pl.UInt16) else 'double:numeric'
+            values=[None if v is None else hexfloat(scalar(v)) for v in s.to_list()]
+        else:raise VIError('VI_IDENTITY: unsupported key type; use explicit String identities')
+        fields.append([f'{len(t.encode())}:{t}'+f'{len(value.encode())}:{value}' for v in values for value in ['M' if v is None else 'V'+v]])
+    return [kind+':' + ''.join(row) for row in zip(*fields)]
 
 def encode_frame(data: pl.DataFrame) -> str:
     b = BytesIO(); data.write_ipc(b, compression='zstd')

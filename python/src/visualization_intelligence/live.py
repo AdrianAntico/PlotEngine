@@ -10,14 +10,14 @@ from queue import Queue,Empty
 from secrets import token_urlsafe
 import json,time
 from typing import Any,Callable
-from .core import Chart,dumps
+from .core import Chart,dumps,eval_paths
 from .display import _document,chart_payload
 from ._data import VIError
 
 class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
         self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._commands=Queue(maxsize=256)
-        self._sequence=0;self._acks={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
+        self._sequence=0;self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         owner=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
@@ -28,7 +28,8 @@ class LiveSession:
                 except (BrokenPipeError,ConnectionResetError):pass
             def valid(self):return self.path.startswith('/'+owner._token+'/')
             def do_GET(self):
-                if self.path=='/'+owner._token+'/':return self.reply(200,_document(chart,live='/'+owner._token)[0],'text/html')
+                if owner._closed:return self.reply(410,{})
+                if self.path=='/'+owner._token+'/':return self.reply(200,_document(owner.chart,live='/'+owner._token)[0],'text/html')
                 if not self.valid():return self.reply(404,{})
                 if self.path.endswith('/events'):
                     if owner._closed:return self.reply(410,{})
@@ -45,6 +46,7 @@ class LiveSession:
                     length=int(self.headers.get('Content-Length','0'))
                     if length>16*1024*1024:return self.reply(413,{})
                     data=json.loads(self.rfile.read(length))
+                    if not isinstance(data,dict):return self.reply(400,{})
                 except (ValueError,TypeError):return self.reply(400,{})
                 kind=self.path.rsplit('/',1)[-1]
                 with owner._cv:
@@ -52,7 +54,7 @@ class LiveSession:
                     elif kind=='ack':
                         seq=data.get('sequence')
                         if not isinstance(seq,int) or seq<1 or seq>owner._sequence:return self.reply(400,{})
-                        owner._acks[seq]=data
+                        data['late']=seq in owner._expired;owner._acks[seq]=data
                         # Retain bounded receipts; timed-out callers may still inspect
                         # a late ACK but it never becomes a prior timeout success.
                         while len(owner._acks)>256:owner._acks.pop(next(iter(owner._acks)))
@@ -81,27 +83,44 @@ class LiveSession:
                 self._cv.wait(remaining)
             return self._ready[index]
     def _send(self,op: str,*,index: int=0,timeout: float=10,**values) -> dict:
+        if not isinstance(index,int) or index<0:raise VIError('VI_INDEX: nonnegative chart index required')
         with self._cv:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
             self._sequence+=1;seq=self._sequence
             command=dict(op=op,index=index,sequence=seq,**values)
+            command['evals']=eval_paths(command)
             try:self._commands.put_nowait(command)
             except Exception as e:raise RuntimeError('VI_QUEUE: pending command limit reached') from e
             end=time.monotonic()+timeout
             while seq not in self._acks:
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
                 remaining=end-time.monotonic()
-                if remaining<=0:raise TimeoutError(f'VI_TIMEOUT: request {seq} unacknowledged; browser may apply it later')
+                if remaining<=0:
+                    self._expired[seq]=time.monotonic()
+                    while len(self._expired)>256:self._expired.pop(next(iter(self._expired)))
+                    raise TimeoutError(f'VI_TIMEOUT: request {seq} unacknowledged; browser may apply it later')
                 self._cv.wait(remaining)
             ack=self._acks[seq]
             if not ack['ok']:raise VIError('VI_BROWSER: '+str(ack.get('error') or ack.get('state',{}).get('error')))
             return ack['state']
+    def receipt(self,sequence: int) -> dict | None:
+        from copy import deepcopy
+        with self._cv:return deepcopy(self._acks.get(sequence))
     def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
         return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart))
     def update_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
         return self._send('many',timeout=timeout,charts=[dict(index=i,chart=chart_payload(c)) for i,c in charts.items()])
     def state(self,*,index: int=0,include_option: bool=False,timeout: float=10) -> dict:
         return self._send('state',index=index,timeout=timeout,include_option=include_option)
+    def wait_painted(self,receipt: dict,*,index: int=0,timeout: float=10) -> dict:
+        end=time.monotonic()+timeout
+        while True:
+            state=self.state(index=index,timeout=max(.001,end-time.monotonic()))
+            if state['chart_id']!=receipt['chart_id'] or state['revision']!=receipt['revision']:
+                raise VIError('VI_SUPERSEDED: target revision no longer current')
+            if state.get('stage')=='render_finished':return state
+            if time.monotonic()>=end:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
+            time.sleep(.01)
     def patch(self,option: dict,*,index: int=0,settings: dict | None=None,timeout: float=10) -> dict:
         return self._send('patch',index=index,option=option,settings=settings or {},timeout=timeout)
     def append_data(self,params: dict,*,index: int=0,timeout: float=10) -> dict:
@@ -115,14 +134,22 @@ class LiveSession:
     def pause(self,*,index: int=0,timeout: float=10) -> dict:return self._send('pause',index=index,timeout=timeout)
     def select(self,keys: list[str],*,index: int=0,replace: bool=True,timeout: float=10) -> dict:
         return self._send('select',index=index,keys=keys,settings=dict(replace=replace),timeout=timeout)
+    def iframe(self,*,height: int=600) -> str:
+        from html import escape
+        return '<iframe title="Live VisualizationIntelligence session" src="'+escape(self.url,quote=True)+'" style="width:100%;height:'+str(int(height))+'px;border:0"></iframe>'
+    def _repr_html_(self) -> str:return self.iframe()
     def show(self):
         import webbrowser
         webbrowser.open(self.url)
     def close(self):
         if self._closed:return
         with self._cv:self._closed=True;self._cv.notify_all()
+        while True:
+            try:self._commands.get_nowait()
+            except Empty:break
         try:self._commands.put_nowait(None)
         except Exception:pass
         self._server.shutdown();self._server.server_close();self._thread.join(timeout=2)
+        self._acks.clear();self._ready.clear();self._expired.clear();self._callbacks.clear();self.chart=None
     def __enter__(self):return self
     def __exit__(self,*args):self.close()

@@ -1,3 +1,222 @@
 # VisualizationIntelligence for Python
 
-Native Polars analytical visualization. No R installation or service is used.
+Native Polars visualization with the shared VisualizationIntelligence ECharts
+6.1.0 / ECharts-GL 2.1.0 renderer. No R, Rscript, rpy2, Shiny, R service, or
+installed R package is needed. Python compiles data, specifications, designs,
+frames and public APIs natively. The small browser host adapter mounts the
+existing renderer and calls its existing update/selection/player interfaces.
+
+## Install and plot
+
+From this repository:
+
+```sh
+python -m pip install ./python
+# Optional Pandas boundary support:
+python -m pip install "./python[pandas]"
+# Or install the Python subdirectory directly from Git:
+python -m pip install "git+https://github.com/AdrianAntico/VisualizationIntelligence.git#subdirectory=python"
+```
+
+A wheel is built with `python -m build python`. No PyPI publication is claimed.
+
+```python
+import polars as pl
+import visualization_intelligence as vi
+
+df = pl.DataFrame({"quarter": ["Q1", "Q2", "Q3"],
+                   "actual": [42, 53, 68], "planned": [40, 55, 65]})
+chart = vi.Bars(dt=df, XVar="quarter", YVar=["actual", "planned"],
+                title="Actual and planned", y_label="Orders", labels=True)
+chart.show()                 # Desktop browser, offline interactive HTML.
+chart                       # Automatic iframe display in a notebook.
+chart.export("report")      # report/index.html + local assets; no CDN.
+chart.export("report.html") # One self-contained interactive HTML file.
+chart.iframe(height=600)     # Embeddable HTML string.
+```
+
+Polars DataFrames are canonical. Optional Pandas DataFrames convert once at the
+boundary, including nullable/categorical types. Caller data are not mutated.
+LazyFrames never collect implicitly: use `vi.materialize(lazy_frame)` explicitly.
+Only mapped plotting columns are transmitted, as column arrays for ordinary charts.
+VI does not estimate or assess the statistical correctness of supplied results.
+
+## Mixed layers and named edits
+
+```python
+mixed = vi.Bars(df, "quarter", "actual",
+    layers=[vi.layer("planned", "line", axis=1)],
+    y_label="Actual", secondary_label="Plan",
+    y_formatter="{value} orders", secondary_formatter="{value} planned",
+    tooltip_digits=2, padding=45)
+edited = mixed.customize(title="Comparison", font_family="Georgia",
+                         font_size=16, palette=["#2563eb", "#f59e0b"])
+# Complete native ECharts options and explicitly marked JavaScript remain available.
+edited = edited.customize(native={"tooltip": {"formatter": vi.JS(
+    "function(p){return 'Prepared comparison';}")}})
+```
+
+`Bars`, `Lines`, `Areas`, `Points` expose named signatures for autocomplete.
+Grouping, stacks, horizontal bars, mixed series, two axes, labels, typography,
+limits, tooltips, palettes, zoom, descriptions and callbacks are supported.
+`customize()` is shared with scientific/3D charts; it includes `z_label`, `zlim`
+and `z_formatter`. Constructor/native options override semantic presentation.
+Explicit native overrides remain authoritative when reopening an editable chart.
+Named edits never silently reinterpret an explicit native override.
+Object edits return a retained chart; they do **not** claim a live browser update.
+
+## Reusable designs
+
+```python
+registry = vi.DesignRegistry().register("research", mode="dark",
+    colors="#38bdf8", harmony="analogous", fill="gradient",
+    style="scientific", font_family="Georgia", spacing="roomy")
+chart = vi.Bars(df, "quarter", "actual", design="research", registry=registry)
+registry.export("designs.json")
+registry = vi.DesignRegistry.open("designs.json")
+```
+
+Designs use the existing `visualizationintelligence.designs` 1.0 contract.
+Kinds `theme`, `style`, `preset`, `project` and `user`, versions and native settings
+are preserved on import/export. Replacing a name requires `replace=True`.
+Modes, preferred/monochromatic/analogous/complementary/contrasting colors,
+flat/gradient fill, minimal/professional/scientific/presentation styles, typography,
+spacing, labels, contrast and quiet interaction are available. Defaults and
+some family styling are not pixel-identical to R. Explicit native chart options
+win. Registry definitions are portable JSON; executable callbacks belong in a
+chart's marked native options or event handlers.
+
+## Supplied scientific and analytical views
+
+Use `Forest` for supplied estimates and bounds, `Boxes` for five supplied box
+summaries, `Distribution` for supplied density/histogram/QQ coordinates, and
+`Diagnostics` for supplied residual/calibration/ROC coordinates. These APIs do
+not calculate quantiles, intervals, residuals, ROC/AUC or distributions.
+
+`Surface3D`, `Points3D`, `Path3D`, `Vectors3D` represent supplied geometry.
+Surface vertices are ordered for the ECharts mesh without changing values.
+Cartesian vectors use the R foundation's `line3D` segments and endpoint marks;
+`lines3D` does not support Cartesian geometry. No model trajectories are calculated.
+
+`Scene`, `Network` and `Transitions` consume prepared nodes and relationships,
+including numeric IDs and mapped edge values. They currently use native graph
+layout. Full R nested process-group boxes, orthogonal connector routing and
+specialized process annotations are not yet ported. Self relationships remain
+in the graph data; native graph self-loop drawing is not qualified as equivalent
+to R's process painter.
+
+`Heatmap`, `Candles`, `Pie` and `Sankey` provide ordinary high-level access to
+existing families. Other ECharts/GL capabilities remain available with
+`vi.Chart(native_option)`. No second visualization engine or capability catalog
+is introduced.
+
+## Composition, supplied frames and editable reports
+
+```python
+board = vi.Display(chart, mixed, columns=2)
+report = vi.Tabs(board, chart, titles=["Overview", "Detail"])
+sections = vi.Sections(chart, mixed, titles=["Actual", "Comparison"])
+report.save("editable.vi")
+reopened = vi.open_chart("editable.vi").customize(font_size=17)
+reopened.export("reopened-report")
+
+history = pl.DataFrame({"time": [0, 3, 11], "id": ["A", "A", "A"],
+                         "value": [42., 45., 53.]})
+player = vi.Evolution(history, "id", "value", time="time", keys="id",
+                      type="bar", interval=1000)
+player = player.customize(title="Supplied evolution", font_size=18)
+player.show()
+```
+
+Frames preserve irregular supplied times and scenario coordinates; controls
+support play/pause, stepping, seeking, scenarios, linked playback, reduced motion,
+and keyboard navigation through the existing player. Restyling uses small overlays
+on preloaded frames. Interpolation is visual, never an estimated analytical state.
+
+Editable `.vi` archives contain the existing shared specification and external
+Polars IPC datasets, preserving types, nulls, dates, zones, categorical dictionaries,
+integer/decimal storage and nanosecond timestamps. Large tables are not embedded
+in shared spec JSON. HTML is a rendered snapshot; reopen the editable archive to
+modify the analysis. Save/export refuse existing destinations unless overwrite is
+explicit. Only trusted marked JavaScript executes when a visualization is rendered.
+
+## Shared agent specifications and discovery
+
+```python
+spec = vi.spec("Bars", "sales", mapping={"XVar": "quarter", "YVar": "actual"},
+               layers=[{"y": "planned", "type": "line", "axis": 1}])
+chart = vi.from_spec(spec, data={"sales": df})
+chart.inspect()  # Roles/schema/capabilities; no copy of observations.
+vi.write_spec(chart.to_spec(), "chart.json")
+chart = vi.from_spec(vi.read_spec("chart.json"), {"sales": df})
+vi.capabilities("uncertainty")
+```
+
+This is the authoritative `visualizationintelligence.spec` 1.0 contract, not a
+Python-only agent compiler grammar. External `data_ref`, mappings, layers, child
+compositions, registered designs, frames, selection, marked callbacks and native
+extensions flow through the same constructors as human-authored charts.
+Unknown/unsupported families and arguments explicitly refuse. Catalog records
+come from the packaged authoritative catalog; `python_bindings` and actual Python
+signatures are derived from compiler bindings. Constructor availability does not
+claim full R capability parity or independent acceptance. R-only specialized
+supplied-package witnesses and semantic structures remain explicit porting gaps.
+
+## Actual live Python updates
+
+```python
+live = chart.serve()         # Local Python HTTP server; no framework/R required.
+live.show()                 # Or display live in a local notebook.
+live.wait_ready()
+receipt = live.update(chart.update(df, title="Updated comparison"))
+live.wait_painted(receipt)   # Separate model application from completed paint.
+live.update_many({0: chart}) # Board indices are flattened chart order.
+live.dispatch_action({"type": "showTip", "seriesIndex": 0, "dataIndex": 0})
+live.on("click", lambda event: print(event))
+state = live.state(include_option=True)
+live.close()
+```
+
+Live updates reuse the existing VI bridge. Series addition/removal, option patches,
+supported inline scatter/lines `append_data()`, actions, selection, frame seek,
+play/pause, callbacks and coordinated chart updates are exposed. Native unannotated
+updates report unknown metadata. Renderer/theme initialization changes refuse;
+use presentation options for live styling. Full DOM-composition replacement is
+not supported; update its chart indices instead.
+
+The transport targets one active browser per session, not multi-user hosting or
+an authenticated deployment service. Remote notebooks need explicit port
+forwarding; static notebook display needs no server. Timeout means unacknowledged,
+not canceled: the browser may apply a queued request later. `receipt(sequence)`
+marks late ACKs. The queue and receipt history are bounded; engine rollback across
+multiple outputs is not transactional. Exceptions from Python event handlers are
+retained in a bounded error list. Close sessions/context managers to release servers.
+
+## Fidelity and supported limits
+
+Finite binary64 values, including nextafter and signed zero, retain round-trip
+JSON precision. Numeric values outside JavaScript's safe integer range and decimals
+not exactly representable as binary64 explicitly refuse; convert upstream or use
+explicit string categories/identities. Nonfinite values refuse; nullable values
+remain null. IPC archives preserve original types even in unused columns.
+Date/time labels retain zone offsets and nanoseconds as strings; this does not
+claim native ECharts time-axis precision below milliseconds. Unsupported durations
+and object cells refuse. Text/categorical, boolean, Int32 and safe numeric selection
+keys use the existing R primitive key encoding; temporal/int64-extension identity
+parity is not claimed. Python Int64 keys map to R double/numeric identities, so
+use matching explicit types for cross-language linking.
+
+## Installed examples and qualification
+
+```sh
+python -m visualization_intelligence.examples.complete_workflow my-analysis
+python -m visualization_intelligence.examples.gallery gallery
+```
+
+These installed examples cover every public visualization family, mixed layers,
+semantic designs, scientific views, saved/reopened reports, player navigation and
+compositions. `Dockerfile` installs the wheel in a pinned clean Python Linux image
+with no R installed; `tools/no_r_check.py` verifies that absence and runs installed
+examples/tests. `tools/live_exercise.py` qualifies actual browser ACKs, not merely
+retained object edits. Source-bound receipts and parity limitations are recorded
+in `NATIVE_PYTHON_1.md`. No Product-Ready 8+ or R acceptance is transferred to Python.

@@ -49,8 +49,8 @@ def _refs(value, data):
 
 def _constructors():
     from .charts import Bars,Lines,Areas,Points
-    from .advanced import Forest,Surface3D,Points3D,Path3D,Vectors3D,Heatmap,Candles,Pie,Scene,Sankey
-    return dict(Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,Surface3D=Surface3D,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,
+    from .advanced import Forest,Boxes,Diagnostics,Surface3D,Points3D,Path3D,Vectors3D,Heatmap,Candles,Pie,Scene,Sankey
+    return dict(Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,Boxes=Boxes,Diagnostics=Diagnostics,Surface3D=Surface3D,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,
                 vi_bar=Bars,vi_line=Lines,vi_area=Areas,vi_scatter=Points,vi_points_3d=Points3D,vi_path_3d=Path3D,vi_vectors_3d=Vectors3D,vi_sankey=Sankey)
 
 
@@ -97,12 +97,14 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         args.update(mapping)
         if s.get('layers'):
             args['layers']=[{('native' if k=='options' else k):v for k,v in _refs(l,data).items()} for l in s['layers']]
+        if args.get('legend')=='auto':args.pop('legend')
         if 'orientation' in args:args['horizontal']=args.pop('orientation')=='horizontal'
         if 'stack' in args:args['stacked']=bool(args.pop('stack'))
         if 'x_min' in args or 'x_max' in args:args['xlim']=(args.pop('x_min',None),args.pop('x_max',None))
         if 'y_min' in args or 'y_max' in args:args['ylim']=(args.pop('y_min',None),args.pop('y_max',None))
         interactions=s.get('interactions') or {};sel=interactions.get('selection')
-        if sel:args['keys']=sel.get('keys')
+        if sel:
+            args['keys']=sel.get('keys');args['selection']=sel.get('mode','multiple');args['selection_scope']=sel.get('scope','row')
         if interactions.get('group'):args['selection_group']=interactions['group']
         args['native']=_native_refs(s.get('native') or {},data)
         args['registry']=designs
@@ -111,9 +113,9 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         try:c=fun(**args)
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
     interactions=_refs(s.get('interactions') or {},data)
-    for key in ('renderer','group','connect','on'):
-        if key in interactions:c._controls[key]=interactions[key]
-    if set(interactions)-{'renderer','group','connect','on','selection'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')
+    for key in ('renderer','group','connect','on','theme','init','register_theme','register_series'):
+        if key in interactions:c._controls[{'register_theme':'registerTheme','register_series':'registerSeries'}.get(key,key)]=interactions[key]
+    if set(interactions)-{'renderer','group','connect','on','selection','theme','init','register_theme','register_series'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')
     c._recipe=deepcopy(s);c._designs=designs
     # Keep external references, not a JSON copy of observations.
     used=set()

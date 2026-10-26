@@ -26,7 +26,8 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
 
 
 def _geometry(dt,x,y,z,kind,*,name,**settings):
-    d=frame(dt);s,sch=transport(d,[x,y,z]);rows=[list(v) for v in zip(s[x],s[y],s[z])]
+    d=frame(dt);mesh=d.select([x,y,z]).sort([y,x],nulls_last=True) if kind=='surface' else d
+    s,sch=transport(mesh,[x,y,z]);rows=[list(v) for v in zip(s[x],s[y],s[z])]
     axes={k:dict(type='value',name=n) for k,n in [('xAxis3D',x),('yAxis3D',y),('zAxis3D',z)]}
     option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,
                 series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=7)])
@@ -42,14 +43,25 @@ def Points3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dic
 def Path3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
     return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)
 
-def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,title=None,**settings) -> Chart:
-    d=frame(dt);names=[x,y,z,xend,yend,zend];s,_=transport(d,names)
-    rows=[dict(coords=[list(v[:3]),list(v[3:])]) for v in zip(*(s[n] for n in names))]
-    option=dict(grid3D={},xAxis3D=dict(type='value'),yAxis3D=dict(type='value'),zAxis3D=dict(type='value'),
-                series=[dict(id='vi:vectors',type='lines3D',coordinateSystem='cartesian3D',data=rows,lineStyle=dict(width=2))])
-    return _chart(option,'vi_vectors_3d',{'data':d},dict(zip(names,names)) if False else dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend),title=title,**settings)
+def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: str | None=None,title=None,**settings) -> Chart:
+    """Supplied Cartesian segments plus endpoint marks, as in the R foundation.
 
-_INTERVAL=JS("""function(p,api){var c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:'#2563eb',lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:'#2563eb'}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:'#2563eb'}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:'#2563eb'}}]};}""")
+    ECharts-GL lines3D is globe/geo3D-only. Cartesian vectors therefore use
+    line3D per segment and one scatter3D endpoint series; no scientific estimates.
+    """
+    d=frame(dt);names=[x,y,z,xend,yend,zend];s,_=transport(d,names)
+    if id:columns(d,[id])
+    ids=d[id].to_list() if id else list(range(1,d.height+1))
+    if len(set(ids))!=len(ids):raise VIError('VI_GEOMETRY: supplied vector IDs must be unique')
+    rows=[list(v) for v in zip(*(s[n] for n in names))]
+    series=[dict(id='vector:'+str(ids[i]) if id else 'vector-'+str(i+1),name=str(ids[i]),type='line3D',coordinateSystem='cartesian3D',data=[r[:3],r[3:]],lineStyle=dict(width=2),animation=False) for i,r in enumerate(rows)]
+    if rows:series.append(dict(id='supplied-vector-ends',name='Endpoints',type='scatter3D',data=[r[3:] for r in rows],symbolSize=8,animation=False))
+    option=dict(grid3D={},xAxis3D=dict(type='value'),yAxis3D=dict(type='value'),zAxis3D=dict(type='value'),series=series)
+    c=_chart(option,'vi_vectors_3d',{'data':d},dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend),args=dict(id=id),title=title,**settings)
+    c._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),interpolation='visual segments; no analytical intermediate states')
+    return c
+
+_INTERVAL=JS("""function(p,api){var ink=api.visual('color')||'#2563eb',c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:ink}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:ink}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:ink}}]};}""")
 
 def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,**settings) -> Chart:
     d=frame(dt);s,_=transport(d,[label,estimate,lower,upper]);rows=[list(v) for v in zip(s[estimate],s[label],s[lower],s[upper])]
@@ -84,24 +96,29 @@ def Pie(dt: Any,LabelVar: str,ValueVar: str,*,title=None,**settings) -> Chart:
 
 
 def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
-          x: str | None = None,y: str | None = None,layout: str | None = None,title=None,selection_group: str | None = None,**settings) -> Chart:
+          x: str | None = None,y: str | None = None,value: str | None = None,layout: str | None = None,title=None,selection_group: str | None = None,**settings) -> Chart:
     d=frame(nodes);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
+    supplied_ids=s[id]
+    if any(v is None for v in supplied_ids) or len(set(supplied_ids))!=len(supplied_ids):raise VIError('VI_IDENTITY: process nodes require distinct non-null supplied IDs')
+    node_ids=set(supplied_ids)
     marks=[]
     for i,n in enumerate(s[id]):
-        m=dict(id=n,name=s.get(label,s[id])[i],viKey=key[i],symbolSize=35)
+        m=dict(id=str(n),name=s.get(label,s[id])[i],viKey=key[i],symbolSize=35)
         if x and y:m.update(x=s[x][i],y=s[y][i])
         marks.append(m)
     links=[];datasets={'nodes':d}
     if relationships is not None:
-        edges=frame(relationships);columns(edges,[source,target]);src,_=transport(edges,[source,target]);datasets['relationships']=edges
+        edges=frame(relationships);columns(edges,[source,target]);src,_=transport(edges,[source,target]+([value] if value else []));datasets['relationships']=edges
         # Structural endpoints only; supplied weights/estimates are not assessed.
-        if any(v not in set(s[id]) for c in (source,target) for v in src[c]):raise VIError('VI_RELATIONSHIP: endpoint missing from supplied nodes')
-        links=[dict(source=a,target=b,lineStyle=dict(curveness=.25 if a==b else .12)) for a,b in zip(src[source],src[target])]
+        if any(v not in node_ids for c in (source,target) for v in src[c]):raise VIError('VI_RELATIONSHIP: endpoint missing from supplied nodes')
+        links=[dict(source=str(a),target=str(b),lineStyle=dict(curveness=.25 if a==b else .12),**({'value':src[value][i]} if value else {})) for i,(a,b) in enumerate(zip(src[source],src[target]))]
     option=dict(series=[dict(type='graph',id='vi:process',layout=layout or ('none' if x and y else 'force'),roam=True,selectedMode='multiple',data=marks,links=links,
                             edgeSymbol=['none','arrow'],label=dict(show=True),force=dict(repulsion=250,edgeLength=100))])
-    args=dict(nodes={'data_ref':'nodes'},id=id,label=label,source=source,target=target,x=x,y=y,layout=layout,selection_group=selection_group)
+    args=dict(nodes={'data_ref':'nodes'},id=id,label=label,source=source,target=target,x=x,y=y,value=value,layout=layout,selection_group=selection_group)
     if relationships is not None:args['relationships']={'data_ref':'relationships'}
-    c=_chart(option,'Scene',datasets,args=args,title=title,**settings);c._controls['group']=selection_group or '';return c
+    c=_chart(option,'Scene',datasets,args=args,title=title,**settings);
+    if selection_group:c._controls['group']=selection_group
+    return c
 
 
 def Network(nodes: Any,relationships: Any,**settings) -> Chart:
@@ -115,3 +132,19 @@ def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',s
 def Sankey(dt: Any,source: str,target: str,value: str,*,title=None,**settings) -> Chart:
     d=frame(dt);s,_=transport(d,[source,target,value]);names=list(dict.fromkeys(s[source]+s[target]));links=[dict(source=a,target=b,value=v) for a,b,v in zip(s[source],s[target],s[value])]
     return _chart(dict(series=[dict(id='vi:sankey',type='sankey',data=[dict(name=n) for n in names],links=links)]),'vi_sankey',{'data':d},dict(source=source,target=target,value=value),title=title,**settings)
+
+
+def Boxes(dt: Any,LabelVar: str,Lower: str,Q1: str,Median: str,Q3: str,Upper: str,*,title=None,**settings) -> Chart:
+    """Plot five supplied summaries. No quantiles or outliers are estimated."""
+    d=frame(dt);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
+    option=dict(xAxis=dict(type='category',data=s[LabelVar]),yAxis=dict(type='value'),series=[dict(id='vi:boxes',type='boxplot',data=[list(v) for v in zip(*(s[n] for n in [Lower,Q1,Median,Q3,Upper]))])])
+    return _chart(option,'Boxes',{'data':d},dict(LabelVar=LabelVar,Lower=Lower,Q1=Q1,Median=Median,Q3=Q3,Upper=Upper),title=title,**settings)
+
+
+def Diagnostics(dt: Any,XVar: str,YVar: str,*,kind: str='residuals',title=None,**settings) -> Chart:
+    """Show supplied residual, calibration or ROC coordinates without fitting."""
+    from .charts import Points
+    if kind not in ('residuals','calibration','roc'):raise VIError('VI_DIAGNOSTIC: residuals, calibration or roc supplied coordinates required')
+    c=Points(dt,XVar,YVar,title=title,**settings)
+    c._recipe['family']='Diagnostics';c._recipe['args']['kind']=kind
+    return c
