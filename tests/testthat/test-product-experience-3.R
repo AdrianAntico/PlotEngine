@@ -189,3 +189,17 @@ test_that("default painted readings retain compact columns and exact series valu
  expect_identical(widget$x$option$dataset$source$z,d$z)
  expect_true(isTRUE(attr(widget$x$option$series[[1]]$label$formatter,"vi_columns_safe")))
 })
+
+test_that("shared frame updates preserve callback row contracts when events are retained",{
+ d<-data.frame(t=c(0,0,3,3),id=c("A","B","A","B"),y=1:4,extra=5:8)
+ session<-new.env();session$input<-list();session$ns<-identity;session$wire<-NULL;session$sendCustomMessage<-function(type,message)session$wire<-message
+ b<-Bars(d[1:2,],"id","y",on_click=htmlwidgets::JS("function(p){window.extra=p.value.extra;}"))
+ proxy<-vi_proxy("plot",session,b)
+ spec<-vi_spec("Bars","d",mapping=list(XVar="id",YVar="y"),frames=list(data_ref="d",time="t",keys="id"))
+ vi_spec_update(proxy,spec,list(d=d))
+ message<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ expect_equal(message$spec$frames[[2]]$widget$option$dataset$source[[1]]$extra,7)
+ controls<-if(is.null(message$spec$frames[[2]]$widget$controls))message$spec$controls else message$spec$frames[[2]]$widget$controls
+ expect_length(controls$on,1)
+ expect_match(as.character(controls$on[[1]]$handler),"p.value.extra",fixed=TRUE)
+})

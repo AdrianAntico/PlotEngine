@@ -204,12 +204,15 @@ vi_spec_update <- function(proxy,spec,data=list(),designs=NULL,...) {
   old<-if(inherits(proxy$chart,"vi_visualization"))proxy$chart$specification$controls else proxy$chart$controls
   builder<-local({template<-recipe;inputs<-data;registry<-designs;reference<-spec$data;initial<-vi_as_controls(old)
    preserve_init<-(length(spec$style)||!is.null(spec$design))&&is.null(spec$interactions$theme)
+   keep_events<-is.null(spec$interactions$on)&&!any(c("on_click","on_hover")%in%names(spec$args))
    function(frame){
     values<-inputs;if(!is.null(reference))values[reference]<-list(frame)
     x<-.vi_spec_compile(template,values,registry)
     if(preserve_init){controls<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls;controls<-vi_as_controls(controls)
      controls$theme<-initial$theme;controls$register_theme<-initial$register_theme
      if(inherits(x,"vi_visualization"))x$specification$controls<-controls else {x$controls<-controls;if(!is.null(x$scene))x$scene$initialization_controls<-controls}}
+    if(keep_events){controls<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls;controls<-vi_as_controls(controls);controls$on<-initial$on
+     if(inherits(x,"vi_visualization"))x$specification$controls<-controls else x$controls<-controls}
     x
    }
   })
@@ -217,7 +220,7 @@ vi_spec_update <- function(proxy,spec,data=list(),designs=NULL,...) {
   settings$labels<-NULL
   settings<-.vi_object_merge(settings,supplied$args)
   if(is.null(settings$index))settings$index<-if(is.null(proxy$frame_position))1L else proxy$frame_position
-  if(!is.null(spec$interactions$on)) {
+  if(!is.null(spec$interactions$on)||any(c("on_click","on_hover")%in%names(spec$args))) {
    sample<-.vi_frame_chart(builder,supplied$frames,settings$index)
    controls<-if(inherits(sample,"vi_visualization"))sample$specification$controls else sample$controls
    vi_events(proxy,on=controls$on)
