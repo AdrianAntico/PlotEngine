@@ -87,8 +87,8 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
    if("padding"%in%provided&&!is.null(values$padding)){explicit$grid<-.vi_display_grid(values$padding,out$specification$configuration$legend$position=="bottom")}
    if("description"%in%provided)explicit<-.vi_object_merge(explicit,.vi_description_option(values$description))
    if("tooltip_formatter"%in%provided)explicit$tooltip$formatter<-if(is.null(values$tooltip_formatter))vi_null() else vi_as_handler(values$tooltip_formatter)
-   if("native"%in%provided)explicit<-.vi_object_merge(explicit,values$native)
-   out$specification$design_base_native<-.vi_object_merge(chart$specification$design_base_native,explicit)
+   if("native"%in%provided)explicit<-.vi_presentation_merge(explicit,values$native)
+   out$specification$design_base_native<-.vi_presentation_merge(chart$specification$design_base_native,explicit)
   }
   out
 }
@@ -125,7 +125,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   }
   if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))
   if("tooltip_formatter"%in%provided)patch<-.vi_object_merge(patch,list(tooltip=list(formatter=if(is.null(tooltip_formatter))vi_null() else vi_as_handler(tooltip_formatter))))
-  if("native"%in%provided){.vi_hl_named(native,"native");patch<-.vi_object_merge(patch,native)}
+  if("native"%in%provided){.vi_hl_named(native,"native");patch<-.vi_presentation_merge(patch,native)}
   if(any(c("tooltip_formatter","description","native","padding","font_family","x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width")%in%provided))changes$native<-patch
   if(length(changes))config<-do.call(vi_config_update,c(list(config=config),changes))
   config

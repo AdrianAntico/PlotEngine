@@ -216,3 +216,14 @@ test_that("repeated semantic restyling preserves axis contrast and explicit typo
   expect_identical(axes[[1]]$axisLabel$formatter,"{value} units")
  }
 })
+
+test_that("one-call named typography and native precedence match later customization",{
+ d<-data.frame(x=c("A","B"),y=c(1,2))
+ for(fn in list(Bars,Lines,Areas,Points)) {
+  o<-vi_plot_option(fn(d,"x","y",font_family="Georgia",design=vi_design(mode="dark"),y_formatter="{value} units",native=list(yAxis=list(axisLabel=list(formatter="native")))))
+  axes<-VisualizationIntelligence:::.vi_config_components(o$yAxis)
+  expect_identical(axes[[1]]$axisLabel$fontFamily,"Georgia")
+  expect_identical(axes[[1]]$nameTextStyle$fontFamily,"Georgia")
+  expect_identical(axes[[1]]$axisLabel$formatter,"native")
+ }
+})

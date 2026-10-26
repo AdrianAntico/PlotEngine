@@ -28,8 +28,8 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
- if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
@@ -50,8 +50,8 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=TRUE,line_width=2,group=
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
- if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
@@ -72,8 +72,8 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
- if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
@@ -94,8 +94,8 @@ Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=
  if(!is.null(height))chart$display$height<-height
  if(!is.null(on_click))chart<-vi_customize(chart,on_click=on_click)
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
- extra<-Filter(Negate(is.null),mget(c("x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
- if(length(extra))chart<-do.call(vi_customize,c(list(chart=chart),extra))
+ extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width"),envir=environment(),inherits=FALSE))
+ if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  chart
 }
 
