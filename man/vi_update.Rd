@@ -56,7 +56,7 @@ vi_update(
 )
 }
 \arguments{
-\item{x_formatter, y_formatter, z_formatter}{Native axis label template such as "{value} kg", or JavaScript. NULL clears the formatter.}
+\item{x_formatter, y_formatter, z_formatter}{Native axis label template or JavaScript; see the product experience examples. NULL clears the formatter.}
 \item{secondary_formatter}{Separate formatter for the second value axis in a mixed chart.}
 \item{z_label, z_min, z_max}{Named 3D vertical axis title and display bounds.}
 \item{label_overlap}{Hide overlapping native labels where supported.}
