@@ -32,7 +32,7 @@ player <- vi_design_apply(player,"team",r)
 player <- vi_customize(player,title="Supplied scenarios",y_formatter="{value} units")
 ```
 
-These edits update every preloaded frame, including callbacks and navigation metadata. For a proxy bound with `vi_bind_frames()`, `vi_customize(proxy,...)`, named `vi_update(proxy,...)`, and `vi_design_apply(proxy,...)` restyle the existing collection through the same public bridge. They preserve supported current keys, selection and player settings; browser receipts establish success. Explicit complete-chart/data replacement retains its existing meaning. Semantic edits retain engine initialization; an explicit renderer/initialization change still requires a remount.
+These edits update every preloaded frame, including callbacks and navigation metadata. For a proxy bound with `vi_bind_frames()`, `vi_customize(proxy,...)`, named `vi_update(proxy,...)`, and `vi_design_apply(proxy,...)` restyle the existing collection through the same public bridge. They preserve supported current keys, selection and player settings; `vi_ready(proxy)` checks actual acknowledgement of the latest model/collection, including linked-player receipts; `vi_state(proxy)` supplies details. Neither reports completion from an R send alone. Explicit complete-chart/data replacement retains its existing meaning. Semantic edits retain engine initialization; an explicit renderer/initialization change still requires a remount.
 
 Automatic scene placement now assigns each supplied node once, so self-links and feedback cannot push nodes repeatedly across the canvas. Nested groups and directional connectors retain the existing scene model. Placement is display geometry, not an inferred analytical order or a globally optimized graph layout.
 
@@ -49,7 +49,7 @@ RDS saves an editable authored R visualization, including its supplied data, fra
 
 ## Agents use the same lifecycle
 
-`vi_spec_validate(spec,data=inputs,designs=r)` accepts the registry used for rendering. `vi_spec_inspect()` labels the object as an unbound specification, with the applicable update API and authored settings. `vi_spec_export()` and `vi_spec_import()` round-trip JSON with external data references; large tables remain outside JSON. `vi_spec_patch()` merges small changes; `vi_spec_modify()` retains whole-field replacement. Scientific frame specs construct the first chart from the selected supplied state, avoiding a repeated full grid as the initial surface. Python/Polars and MCP remain future consumers of this shared contract.
+`vi_spec_validate(spec,data=inputs,designs=r)` accepts the registry used for rendering. `vi_spec_inspect()` labels the object as an unbound specification, with the applicable update API and authored settings. `vi_spec_export()` and `vi_spec_import()` round-trip JSON with external data references; large tables remain outside JSON. `vi_spec_update()` binds or replaces a supplied frame collection through `vi_bind_frames()`, retaining the normal browser acknowledgement and initialization rules. `vi_spec_patch()` merges small changes; `vi_spec_modify()` retains whole-field replacement. Scientific frame specs construct the first chart from the selected supplied state, avoiding a repeated full grid as the initial surface. Python/Polars and MCP remain future consumers of this shared contract.
 
 ## Runnable installed workflows
 

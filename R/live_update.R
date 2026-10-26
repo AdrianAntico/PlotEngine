@@ -361,3 +361,18 @@ vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRU
   for(i in seq_along(proxies)){p<-proxies[[i]];p$sequence<-p$sequence+1L;p$chart<-charts[[i]];.vi_record_template(p)}
   invisible(proxies)
 }
+
+#' Check whether the latest requested model or collection has browser acknowledgement
+#' @param proxy A vi_proxy. In Shiny this reads the reactive vi_state() receipt.
+#' @return FALSE while queued/refused/failed, TRUE after actual model/binding acknowledgement.
+#' @details This does not claim animation completion or analytical correctness.
+#' @export
+vi_ready <- function(proxy) {
+ .vi_proxy_check(proxy);s<-vi_state(proxy)
+ if(is.null(s)||!s$status%in%c("mounted","applied")||is.null(s$chart_id)||isTRUE(s$recovery_required))return(FALSE)
+ if(!is.null(proxy$frame_pending_sequence))return(FALSE)
+ if(proxy$sequence==0L)return(TRUE)
+ if(!is.null(proxy$frame_binding_sequence)&&identical(proxy$pending_sequence,proxy$frame_binding_sequence))
+  return(!is.null(s$playback$id)&&identical(s$playback$id,proxy$frame_collection))
+ proxy$ack_sequence>=proxy$pending_sequence
+}

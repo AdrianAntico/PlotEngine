@@ -108,12 +108,15 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("secondary_label"%in%provided)changes$secondary_axis<-axis(config$secondary_axis,c(secondary_label="label"))
   if("tooltip_digits"%in%provided){args<-unclass(config$tooltip);args["digits"]<-list(tooltip_digits);changes$tooltip<-do.call(vi_tooltip,args)}
   if("tooltip_formatter"%in%provided&&!is.null(tooltip_formatter)&&identical(config$tooltip$trigger,"auto")) {args<-unclass(if(is.null(changes$tooltip))config$tooltip else changes$tooltip);args$trigger<-"item";changes$tooltip<-do.call(vi_tooltip,args)}
-  patch<-.vi_object_merge(config$native,.vi_presentation_patch(vi_plot_option(chart),values,provided))
+  patch<-.vi_presentation_merge(config$native,.vi_presentation_patch(vi_plot_option(chart),values,provided))
   if("padding"%in%provided&&!is.null(values$padding))patch<-.vi_object_merge(patch,list(grid=.vi_display_grid(values$padding,config$legend$position=="bottom")))
   if("font_family"%in%provided){.vi_hl_text(values$font_family,"font_family");patch<-.vi_object_merge(patch,list(textStyle=list(fontFamily=if(is.null(values$font_family))vi_null() else values$font_family)))}
   if("font_family"%in%provided&&!is.null(values$font_family)) {
     option<-vi_plot_option(chart)
-    for(key in intersect(c("xAxis","yAxis"),names(option)))patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(a){a$axisLabel$fontFamily<-values$font_family;a$nameTextStyle$fontFamily<-values$font_family;a})
+    for(key in intersect(c("xAxis","yAxis"),names(option))) {
+      axes<-.vi_config_components(option[[key]]);prior<-.vi_config_components(patch[[key]])
+      patch[[key]]<-lapply(seq_along(axes),function(i){a<-if(length(prior)>=i)prior[[i]] else list();a$axisLabel$fontFamily<-values$font_family;a$nameTextStyle$fontFamily<-values$font_family;a})
+    }
   }
   if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))
   if("tooltip_formatter"%in%provided)patch<-.vi_object_merge(patch,list(tooltip=list(formatter=if(is.null(tooltip_formatter))vi_null() else vi_as_handler(tooltip_formatter))))

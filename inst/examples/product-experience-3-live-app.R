@@ -8,7 +8,7 @@ d[,`:=`(x=rep(c(0,100,200),6),y=20,label=id)]
 f<-vi_prepare_frames(d,"time","id",scenario="scenario")
 links<-d[,.(id=c("ab","bc","ca"),from=c("A","B","C"),to=c("B","C","A")),by=.(scenario,time)]
 process<-vi_process_structure(vi_prepare_relationship_frames(f,vi_prepare_frames(links,"time","id",scenario="scenario"),"from","to"),node_label="label")
-ui<-fluidPage(actionButton("restyle","Restyle all frames"),actionButton("nextstate","Seek Stress at 9"),actionButton("reject","Try invalid style"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars",height="500px")),column(6,visualizationintelligenceOutput("scene",height="500px"))))
+ui<-fluidPage(actionButton("restyle","Restyle all frames"),actionButton("nextstate","Seek Stress at 9"),actionButton("reject","Try invalid style"),actionButton("shared","Apply shared spec"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars",height="500px")),column(6,visualizationintelligenceOutput("scene",height="500px"))))
 server<-function(input,output,session) {
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",title="Supplied scenarios"),"id")
  s<-Scene(process,title="Supplied process",node_width=55,node_height=10)
@@ -25,6 +25,10 @@ server<-function(input,output,session) {
  })
  observeEvent(input$nextstate,{vi_seek(pb,time=9,scenario="Stress");status("Exact supplied Stress at 9 requested")})
  observeEvent(input$reject,{status(tryCatch({vi_customize(pb,label_width=-1);"Unexpected"},error=function(e)paste("Refused:",conditionMessage(e))))})
- output$status<-renderText(status())
+ observeEvent(input$shared,{
+  spec<-vi_spec("Bars","supplied",mapping=list(XVar="id",YVar="value"),args=list(title="Spec supplied states",font_family="Georgia",y_formatter="{value} units"),style=list(mode="dark",colors="#e07a2f"),frames=list(data_ref="supplied",time="time",keys="id",scenario="scenario",interval=300))
+  vi_spec_update(pb,spec,list(supplied=d));status("Shared specification submitted")
+ })
+ output$status<-renderText({text<-status();if(startsWith(text,"Style submitted")&&vi_ready(pb)&&vi_ready(ps))"Styles applied" else if(text=="Shared specification submitted"&&vi_ready(pb))"Shared specification applied" else text})
 }
 shinyApp(ui,server)

@@ -63,11 +63,11 @@
  proxy$chart<-out;proxy$applied_chart<-out;proxy$frame_dirty<-FALSE;invisible(proxy)
 }
 .vi_frame_binding <- function(proxy) {
- keys<-c("frame_source","frame_template","frame_keys","frame_collection","frame_settings")
+ keys<-c("frame_source","frame_template","frame_keys","frame_collection","frame_settings","frame_binding_sequence")
  stats::setNames(lapply(keys,function(k)proxy[[k]]),keys)
 }
 .vi_frame_binding_set <- function(proxy,binding) {
- for(k in c("frame_source","frame_template","frame_keys","frame_collection","frame_settings"))proxy[[k]]<-binding[[k]]
+ for(k in c("frame_source","frame_template","frame_keys","frame_collection","frame_settings","frame_binding_sequence"))proxy[[k]]<-binding[[k]]
  proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
  invisible(proxy)
 }
@@ -160,6 +160,7 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
  .vi_send(proxy,"frames",spec=spec)
  proxy$frame_settings<-mget(c("labels","interval","loop","autoplay","show_controls","playback_group","transport","navigation","frame_order"),envir=environment(),inherits=FALSE)
  proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
+ proxy$frame_binding_sequence<-proxy$sequence
  proxy$frame_pending_sequence<-proxy$sequence;invisible(proxy)
 }
 #' Seek an existing supplied frame in a Shiny evolution widget

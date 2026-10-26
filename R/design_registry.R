@@ -201,9 +201,9 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    chart$controls$theme<-paste0(entry$name,"@",entry$version)
    chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
   }
-  chart$option<-.vi_native_resolve(option,user=.vi_object_merge(patch,explicit))
+  chart$option<-.vi_native_resolve(option,user=patch)
+  if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
   if(!is.null(chart$scene))chart$scene$design<-design
-  chart$option<-.vi_native_resolve(chart$option,user=native)
  }
  chart
 }

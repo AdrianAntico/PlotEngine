@@ -121,3 +121,62 @@ test_that("explicit presentation intent survives native and retained materializa
  b<-vi_widget(Bars(d,"x","y",palette="#b45309"))
  expect_identical(vi_design_apply(b,vi_design(colors="#185c74"))$x$option$series[[1]]$itemStyle$color,"#b45309")
 })
+
+test_that("shared specs update an existing live frame collection through public binding",{
+ d<-data.frame(t=c(0,0,3,3),id=c("A","B","A","B"),y=c(1,2,3,4))
+ session<-new.env();session$input<-list();session$ns<-identity;session$wire<-NULL;session$sendCustomMessage<-function(type,message)session$wire<-message
+ proxy<-vi_proxy("plot",session,Bars(d[1:2,],"id","y"))
+ s<-vi_spec("Bars","d",mapping=list(XVar="id",YVar="y"),args=list(title="Spec states"),frames=list(data_ref="d",time="t",keys="id",interval=230))
+ vi_spec_update(proxy,s,list(d=d))
+ packet<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ expect_identical(packet$op,"frames");expect_equal(packet$spec$interval,230)
+ expect_identical(packet$spec$frames[[2]]$widget$option$title$text,"Spec states")
+ expect_equal(unlist(packet$spec$frames[[2]]$widget$option$dataset$source$y),c(3,4))
+ expect_identical(vi_spec_inspect(s)$binding,"unbound specification")
+ expect_identical(vi_spec_inspect(s)$update_api,"vi_spec_update")
+})
+
+test_that("combined font and formatter edits persist across process frame identity replay",{
+ d<-data.frame(t=rep(c(0,3),each=2),id=rep(c("A","B"),2),x=rep(c(0,100),2),y=20,value=1:4)
+ f<-vi_prepare_frames(d,"t","id")
+ scene<-vi_customize(Scene(f),labels=FALSE,font_family="Georgia")
+ rebuilt<-VisualizationIntelligence:::.vi_frame_chart(scene,f,2)
+ i<-which(vapply(rebuilt$option$series,function(s)s$id=="vi-scene-nodes",logical(1)))
+ expect_identical(rebuilt$option$series[[i]]$data[[1]]$viKey,VisualizationIntelligence:::.vi_entity_keys(d[1,,drop=FALSE],"id","node")[[1]])
+ expect_false(is.null(rebuilt$metadata));expect_false(rebuilt$scene$native_data_override)
+ chart<-vi_customize(Bars(d[1:2,],"id","value"),font_family="Georgia",y_formatter="{value} units")
+ axes<-VisualizationIntelligence:::.vi_config_components(vi_plot_option(chart)$yAxis)
+ expect_identical(axes[[1]]$axisLabel$formatter,"{value} units")
+ expect_identical(axes[[1]]$axisLabel$fontFamily,"Georgia")
+})
+
+test_that("sparse GL formatting does not freeze semantic colors or lose bounds",{
+ d<-data.frame(x=c(0,1,0,1),y=c(0,0,1,1),z=c(0,.25,.5,1))
+ a<-Surface3D(d,"x","y","z",zlim=c(-1,3),z_formatter="{value} m")
+ b<-vi_design_apply(a,vi_design(mode="dark"))
+ b<-vi_customize(b,z_label="Supplied",font_family="Georgia")
+ c<-vi_design_apply(b,vi_design(mode="light"))
+ axis<-VisualizationIntelligence:::.vi_config_components
+ expect_identical(axis(b$option$zAxis3D)[[1]]$nameTextStyle$color,"#f1f5f9")
+ expect_identical(axis(c$option$zAxis3D)[[1]]$nameTextStyle$color,"#14253d")
+ expect_equal(axis(c$option$zAxis3D)[[1]]$min,-1);expect_equal(axis(c$option$zAxis3D)[[1]]$max,3)
+ expect_identical(axis(c$option$zAxis3D)[[1]]$axisLabel$formatter,"{value} m")
+ expect_identical(c$option$series[[1]]$data,a$option$series[[1]]$data)
+})
+
+test_that("combined native label width and visibility keep both requests",{
+ a<-vi_customize(Scene(data.frame(id=c("A","B")),data.frame(source="A",target="B")),labels=FALSE,label_width=60,font_family="Georgia")
+ nodes<-a$option$series[[which(vapply(a$option$series,function(s)s$id=="vi-scene-nodes",logical(1)))]]
+ expect_false(nodes$itemPayload$labelShow);expect_equal(nodes$itemPayload$labelWidth,60)
+ expect_match(nodes$itemPayload$font,"Georgia",fixed=TRUE)
+})
+
+test_that("ready distinguishes queued models and actual collection acknowledgements",{
+ d<-data.frame(t=c(0,3),id=c("A","A"),y=c(1,2));f<-vi_prepare_frames(d,"t","id")
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)NULL
+ p<-vi_proxy("plot",session,Bars(d[1,,drop=FALSE],"id","y"))
+ expect_false(vi_ready(p));vi_bind_frames(p,f);expect_false(vi_ready(p))
+ session$input$plot_vi_state<-jsonlite::toJSON(list(status="applied",stage="model_applied",chart_id="actual",revision=1,metadata_status="current",playback=list(id=p$frame_collection,key=p$frame_keys[[1]],index=1)),auto_unbox=TRUE)
+ expect_true(vi_ready(p))
+ vi_bind_frames(p,f);expect_false(vi_ready(p))
+})

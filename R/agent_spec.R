@@ -90,15 +90,21 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
  }
  invisible(TRUE)
 }
+.vi_spec_frame_source <- function(spec,data) {
+ fr<-.vi_spec_refs(spec$frames,data);.vi_hl_named(fr,"frames")
+ .vi_hl_text(fr$data_ref,"frame data reference",FALSE)
+ if(!fr$data_ref%in%names(data))stop("SPEC_FRAMES: missing external frame reference",call.=FALSE)
+ if(length(spec$children))stop("SPEC_FRAMES: put frames on display children",call.=FALSE)
+ ref<-fr$data_ref;fr$data_ref<-NULL
+ for(n in c("keys","scenario","labels"))if(is.list(fr[[n]]))fr[[n]]<-unlist(fr[[n]],use.names=FALSE)
+ roles<-intersect(names(fr),c("time","keys","scenario","frame_registry","metadata"))
+ frames<-do.call(.vi_evolution_frames,c(list(frames=data[[ref]],provided=roles),fr[roles]));fr[roles]<-NULL
+ list(frames=frames,args=fr)
+}
 .vi_spec_compile <- function(spec,data,designs,inherited=list()) {
  if(!is.null(spec$frames)) {
-  fr<-spec$frames;.vi_hl_named(fr,"frames")
-  if(is.null(fr$data_ref)||!fr$data_ref%in%names(data))stop("SPEC_FRAMES: missing external frame reference",call.=FALSE)
-  if(length(spec$children))stop("SPEC_FRAMES: put frames on display children",call.=FALSE)
-  ref<-fr$data_ref;fr$data_ref<-NULL
-  for(n in c("keys","scenario","labels"))if(is.list(fr[[n]]))fr[[n]]<-unlist(fr[[n]],use.names=FALSE)
-  roles<-intersect(names(fr),c("time","keys","scenario","frame_registry","metadata"))
-  frames<-do.call(.vi_evolution_frames,c(list(frames=data[[ref]],provided=roles),fr[roles]));fr[roles]<-NULL
+  supplied<-.vi_spec_frame_source(spec,data)
+  frames<-supplied$frames;fr<-supplied$args
   index<-if(is.null(fr$index))1L else fr$index
   first<-if(inherits(frames,"vi_relationship_frames"))vi_relationship_frame(frames,index) else vi_frame_data(frames,index)
   recipe<-spec;recipe$frames<-NULL;inputs<-data
@@ -191,6 +197,33 @@ vi_spec_modify <- function(spec,...) {
  vi_spec_validate(spec);spec
 }
 vi_spec_update <- function(proxy,spec,data=list(),designs=NULL,...) {
+ vi_spec_validate(spec,data,designs)
+ if(!is.null(spec$frames)) {
+  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
+  supplied<-.vi_spec_frame_source(spec,data);recipe<-spec;recipe$frames<-NULL
+  old<-if(inherits(proxy$chart,"vi_visualization"))proxy$chart$specification$controls else proxy$chart$controls
+  builder<-local({template<-recipe;inputs<-data;registry<-designs;reference<-spec$data;initial<-vi_as_controls(old)
+   preserve_init<-(length(spec$style)||!is.null(spec$design))&&is.null(spec$interactions$theme)
+   function(frame){
+    values<-inputs;if(!is.null(reference))values[reference]<-list(frame)
+    x<-.vi_spec_compile(template,values,registry)
+    if(preserve_init){controls<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls;controls<-vi_as_controls(controls)
+     controls$theme<-initial$theme;controls$register_theme<-initial$register_theme
+     if(inherits(x,"vi_visualization"))x$specification$controls<-controls else {x$controls<-controls;if(!is.null(x$scene))x$scene$initialization_controls<-controls}}
+    x
+   }
+  })
+  settings<-proxy$frame_settings;if(is.null(settings))settings<-list()
+  settings$labels<-NULL
+  settings<-.vi_object_merge(settings,supplied$args)
+  if(is.null(settings$index))settings$index<-if(is.null(proxy$frame_position))1L else proxy$frame_position
+  if(!is.null(spec$interactions$on)) {
+   sample<-.vi_frame_chart(builder,supplied$frames,settings$index)
+   controls<-if(inherits(sample,"vi_visualization"))sample$specification$controls else sample$controls
+   vi_events(proxy,on=controls$on)
+  }
+  return(do.call(vi_bind_frames,c(list(proxy=proxy,frames=supplied$frames,chart=builder),settings,list(...))))
+ }
  chart<-vi_spec_render(spec,data,designs,render=FALSE)
  if(!inherits(chart,c("vi_visualization","vi_chart")))stop("SPEC_UPDATE: update one chart per proxy; use vi_update_many for displays",call.=FALSE)
  # Semantic designs are option updates, not engine initialization changes.

@@ -1,9 +1,10 @@
 # Named presentation conveniences compile to the existing option resolver.
-.vi_presentation_patch <- function(option,values,provided) {
+.vi_presentation_patch <- function(option,values,provided,complete=TRUE) {
+ if(!any(c("x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width")%in%provided))return(list())
  out<-list()
  component<-function(key,patch,at=NULL) {
   old<-out[[key]]
-  if(is.null(old))old<-lapply(.vi_config_components(option[[key]]),function(a)if(grepl("Axis3D$",key))a else list())
+  if(is.null(old))old<-lapply(.vi_config_components(option[[key]]),function(a)if(complete&&grepl("Axis3D$",key))a else list())
   out[[key]]<<-lapply(seq_along(old),function(i)if(is.null(at)||i%in%at).vi_object_merge(old[[i]],patch) else old[[i]])
  }
  for(d in c("x","y","z")) {
@@ -38,7 +39,7 @@
    if("label_overlap"%in%provided)p$labelLayout<-list(hideOverlap=if(is.null(values$label_overlap))vi_clear() else values$label_overlap)
    if("label_width"%in%provided) {
     p$label<-list(width=if(is.null(values$label_width))vi_clear() else values$label_width,overflow="truncate")
-    if(!is.null(s$itemPayload)&&startsWith(s$id,"vi-scene-"))p$itemPayload$labelWidth<-values$label_width
+    if(!is.null(s$itemPayload)&&startsWith(s$id,"vi-scene-"))p$itemPayload$labelWidth<-if(is.null(values$label_width))vi_clear() else values$label_width
    }
    p
   })

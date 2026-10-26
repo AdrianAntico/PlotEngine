@@ -34,11 +34,13 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
  layout=NULL,route="orthogonal",arrow=TRUE,edge_label=NULL,selection=c("multiple","single","none"),node_width=NULL,node_height=NULL) {
   selection<-match.arg(selection)
   args<-as.list(environment());args$data<-NULL;args$index<-NULL
+  args$native_data_override<-any(c("series","dataset")%in%names(native))
   .vi_process_scene_build(data,index,args)
 }
 
 .vi_process_scene_build <- function(data,index,args) {
   empty_input<-is.data.frame(data)&&!nrow(data)
+  native_data_override<-if(is.null(args$native_data_override))any(c("series","dataset")%in%names(args$native)) else isTRUE(args$native_data_override)
   selected_owned<-inherits(data,c("vi_relationship_frames","vi_supplied_frames"))
   if(inherits(data,"vi_relationship_frames"))data<-vi_relationship_frame(data,index)
   if(inherits(data,"vi_supplied_frames"))data<-vi_frame_data(data,index)
@@ -121,11 +123,11 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     relationship_type=if(is.null(links))NULL else semantic(p$relationship_type,links$data),
     state_kind=semantic(n$metadata$frame$state_kind,n$data))
   if(!selected_owned)chart$metadata<-data.table::copy(chart$metadata)
-  if(empty_input||any(c("series","dataset")%in%names(args$native)))chart$metadata<-NULL
+  if(empty_input||native_data_override)chart$metadata<-NULL
   node_keys<-.vi_entity_keys(n$data,vapply(n$metadata$frame$keys,`[[`,"","column"),"node")
   link_keys<-if(is.null(links)||!nrow(links$data))character() else .vi_entity_keys(links$data,vapply(links$metadata$frame$keys,`[[`,"","column"),"relationship")
   group_keys<-if(is.null(p$groups))character() else .vi_entity_keys(p$groups,p$group_id$column,"group")
-  if(!any(c("series","dataset")%in%names(args$native)))for(i in seq_along(chart$option$series)) {
+  if(!native_data_override)for(i in seq_along(chart$option$series)) {
     se<-chart$option$series[[i]]
     for(j in seq_along(se$data)) {
       item<-se$data[[j]]
@@ -174,7 +176,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     original<-option[[key]]
     if(is.null(original))return(NULL)
     single<-!is.null(names(original));items<-if(single)list(original) else original
-    result<-lapply(seq_along(items),function(i).vi_object_merge(items[[i]],fn(items[[i]],i)))
+    result<-lapply(seq_along(items),function(i)if(grepl("Axis3D$",key)).vi_object_merge(items[[i]],fn(items[[i]],i)) else fn(items[[i]],i))
     if(single)result[[1]] else result
   }
   if(any(c("font_size","font_family","labels")%in%provided)) {
@@ -224,6 +226,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(n=="description")patch<-.vi_object_merge(patch,.vi_description_option(v))
     if(n=="tooltip_formatter")patch$tooltip$formatter<-if(is.null(v))vi_null() else vi_as_handler(v)
   }
+  axis_intent<-list()
   for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
     dimension<-substr(key,1,1)
     changes<-list()
@@ -233,13 +236,26 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if("font_size"%in%provided){changes$axisLabel$fontSize<-values$font_size;changes$nameTextStyle$fontSize<-values$font_size}
     if("font_family"%in%provided){changes$axisLabel$fontFamily<-values$font_family;changes$nameTextStyle$fontFamily<-values$font_family}
     if("foreground"%in%provided){changes$axisLabel$color<-values$foreground;changes$nameTextStyle$color<-values$foreground}
-    if(length(changes)||(dimension=="y"&&"secondary_label"%in%provided))patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;p})
+    if(length(changes)||(dimension=="y"&&"secondary_label"%in%provided)) {
+     if(grepl("Axis3D$",key))axis_intent[[key]]<-lapply(.vi_config_components(option[[key]]),function(a)changes)
+     patch[[key]]<-component(key,function(a,i){p<-changes;if(dimension=="y"&&i==2L&&"secondary_label"%in%provided)p$name<-values$secondary_label;p})
+    }
   }
-  patch<-.vi_object_merge(patch,.vi_presentation_patch(option,values,provided))
-  if("native"%in%provided)patch<-.vi_object_merge(patch,values$native)
+  patch<-.vi_presentation_merge(patch,.vi_presentation_patch(option,values,provided))
+  if("native"%in%provided)patch<-.vi_presentation_merge(patch,values$native)
   chart$option<-.vi_native_resolve(option,user=patch)
-  if(!is.null(chart$scene))chart$scene$native<-.vi_object_merge(chart$scene$native,patch)
-  chart$presentation_native<-.vi_object_merge(if(is.null(chart$presentation_native))list() else chart$presentation_native,patch)
+  if(!is.null(chart$scene)) {
+   if(is.null(chart$scene$native_data_override))chart$scene$native_data_override<-any(c("series","dataset")%in%names(chart$scene$native))
+   if("native"%in%provided&&any(c("series","dataset")%in%names(values$native)))chart$scene$native_data_override<-TRUE
+   chart$scene$native<-.vi_presentation_merge(chart$scene$native,patch)
+  }
+  intent<-patch;small<-.vi_presentation_patch(option,values,provided,complete=FALSE)
+  for(key in intersect(c("xAxis3D","yAxis3D","zAxis3D"),names(intent))) {
+   a<-axis_intent[[key]];b<-small[[key]];count<-max(length(a),length(b))
+   intent[[key]]<-if(count)lapply(seq_len(count),function(i).vi_object_merge(if(length(a)>=i)a[[i]] else list(),if(length(b)>=i)b[[i]] else list())) else NULL
+  }
+  if("native"%in%provided)intent<-.vi_object_merge(intent,values$native)
+  chart$presentation_native<-.vi_presentation_merge(if(is.null(chart$presentation_native))list() else chart$presentation_native,intent)
   if("native"%in%provided&&any(c("series","dataset")%in%names(values$native)))chart$metadata<-NULL
   # These patches change presentation only; original scientific witnesses remain.
   chart
