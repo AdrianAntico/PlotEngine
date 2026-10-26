@@ -14,7 +14,7 @@ Description: Authors native Apache ECharts options, composes prepared analytical
     Configuration 0.3.0 resolves native ECharts options from defaults, themes,
     reusable fragments, chart-family settings, series overrides, and explicit
     user values, and checks them against the pinned ECharts 6.1.0 option schema.
-License: AGPL (>= 3)
+License: AGPL (>= 3) + file LICENSE
 URL: https://github.com/AdrianAntico/VisualizationIntelligence
 BugReports: https://github.com/AdrianAntico/VisualizationIntelligence/issues
 Depends: R (>= 4.1.0)

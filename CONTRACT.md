@@ -1,3 +1,37 @@
+## Product Maturity 6.0 current lifecycle addendum
+
+This additive policy supersedes the earlier private-target/readback restriction
+below for the supported opt-in matched-vertex motion path. Default 3D motion stays
+off. Payload 0.1.1, update 1.0.0, configuration 0.3.0, ECharts 6.1.0 and GL 2.1.0 remain.
+`VisualizationIntelligence.state(id)` reports `visual_state` (supplied,
+interpolating or unavailable); during interpolation native model coordinates are
+visual paint, while upstream frame metadata names the supplied target. Explicit
+`state(id, true)` additionally returns `supplied_option` during interpolation,
+with callback text descriptors under the existing readback policy. It allocates
+that snapshot only on requested readback. `render_finished` waits for the supplied
+target, not an intermediate engine finished event. Native presentation patches
+settle a pending visual glide before applying the patch.
+
+The Shiny queue reports `queued`/`waiting_for_target`, and additive `delivery`
+fields distinguish waiting, applied, painted, refused/failed and `timed_out`.
+The five-second monotonic deadline concerns mount waiting before execution;
+a late ready target cannot bypass it. Overlapping requests retain arrival order.
+`superseded` describes cancelled unfinished paint, not rollback of an applied
+model or automatic coalescing of queued data. Batch partial-failure limits remain.
+
+Removed widgets dispose their engine/observers and notify live consumers with
+`disposed` (or `unmounted` plus a disposal error), `not_mounted`, and unknown
+analytical metadata. R readiness is not retained across unproved ordinary
+remounts or refused commands. Authored R recipes remain available after disposal
+for supported rebind/update calls. A matching registered collection remains an
+accepted acknowledgement under the existing frame contract. Readiness is model
+application, never a completed-paint or zero-network-latency assertion.
+Modern ResizeObserver browsers avoid per-static-widget global resize handlers;
+the legacy fallback is not resource-qualified. Hiding connected tabs retains
+engines; physical asynchronous removal requires a new instance. Explicit remount
+readback identifies the previous/new engine. Newly mapped views can adopt linked
+peer identities without clearing peers; explicit reset semantics are unchanged.
+
 ## Spatial visual-motion boundary
 
 Ordinary 3D constructors set `viVisualMotion=FALSE`, so current native coordinate readback remains the supplied frame immediately after an update. `native=list(viVisualMotion="matched-vertices")` explicitly enables the renderer's visual-only glide; the mathematical-evolution example opts in. In that mode native ECharts model/callback/readback coordinates may be intermediate paint for about1500ms while supplied-frame metadata identifies the target. The private supplied-frame target is not a qualified public readback contract. Do not treat interpolated paint as additional analytical observations. Default motion remains off pending that public transition/data boundary; no payload/update contract version changes.

@@ -1,7 +1,7 @@
 # Portable rendering delegates to the existing widget and composition lifecycle.
 #' Export a chart or coordinated display with local assets and an integrity inventory
 #' @param x Retained chart, VI widget, board, tabs or sections.
-#' @param path New export directory; existing paths are never overwritten.
+#' @param path New export directory; missing parents are created and existing paths are never overwritten.
 #' @param title Browser document title.
 #' @return Invisible receipt with index and SHA-256 manifest paths.
 #' @details Supplied data and callbacks are embedded in HTML. Export only material
@@ -13,8 +13,8 @@ vi_export <- function(x,path,title="VisualizationIntelligence display") {
  .vi_parameter_text(path,"path",FALSE);.vi_parameter_text(title,"title",FALSE)
  if(!requireNamespace("digest",quietly=TRUE))stop("VI_EXPORT: install the suggested digest package for SHA-256 receipts",call.=FALSE)
  if(file.exists(path)||dir.exists(path))stop("VI_EXPORT: choose a new output directory",call.=FALSE)
- content<-if(inherits(x,"vi_board"))vi_board_html(x) else if(inherits(x,"vi_tabs"))vi_tabs_html(x) else if(inherits(x,"vi_sections"))vi_sections_html(x) else if(inherits(x,"htmlwidget")&&inherits(x,"visualizationintelligence"))x else if(inherits(x,c("vi_visualization","vi_chart")))vi_widget(x) else stop("VI_EXPORT: requires a VI chart, widget or composition",call.=FALSE)
- parent<-dirname(path);if(!dir.exists(parent))stop("VI_EXPORT: output parent must exist",call.=FALSE)
+ content<-if(inherits(x,"vi_chart_layout"))vi_layout_widget(x) else if(inherits(x,"vi_board"))vi_board_html(x) else if(inherits(x,"vi_tabs"))vi_tabs_html(x) else if(inherits(x,"vi_sections"))vi_sections_html(x) else if(inherits(x,"htmlwidget")&&inherits(x,"visualizationintelligence"))x else if(inherits(x,c("vi_visualization","vi_chart")))vi_widget(x) else stop("VI_EXPORT: requires a VI chart, widget or composition",call.=FALSE)
+ parent<-dirname(path);if(!dir.exists(parent)&&!dir.create(parent,recursive=TRUE,showWarnings=FALSE))stop("VI_EXPORT: cannot create output parent: ",parent,call.=FALSE)
  # Stage beside destination; failure never leaves a half-written final bundle.
  staging<-tempfile("vi-export-",tmpdir=parent);dir.create(staging)
  on.exit(if(dir.exists(staging)&&identical(normalizePath(dirname(staging)),normalizePath(parent))&&startsWith(basename(staging),"vi-export-"))unlink(staging,recursive=TRUE),add=TRUE)

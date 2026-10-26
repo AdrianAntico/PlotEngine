@@ -45,11 +45,12 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     return(do.call(vi_update,c(list(proxy=chart),mget(fields,envir=environment(),inherits=FALSE))))
   }
-  if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections"))) {
+  if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections","vi_chart_layout"))) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     values<-mget(fields,envir=environment(),inherits=FALSE)
     fn<-function(x)do.call(vi_customize,c(list(chart=x),values))
     if(inherits(chart,"visualizationintelligence"))return(.vi_widget_transform(chart,fn))
+    if(inherits(chart,"vi_chart_layout")){chart$plots<-lapply(chart$plots,fn);return(chart)}
     if(inherits(chart,"vi_tabs")){chart$widgets<-lapply(chart$widgets,function(w)do.call(vi_customize,c(list(chart=w),values)));return(chart)}
     return(.vi_display_map(chart,function(w)do.call(vi_customize,c(list(chart=w),values))))
   }
@@ -62,6 +63,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     at<-match(names(args),names(swap));names(args)[!is.na(at)]<-unname(swap[at[!is.na(at)]])
     out<-do.call(vi_customize,c(list(chart=chart),args));out$specification$orientation<-"horizontal";return(out)
   }
+  if(!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_CUSTOMIZE: use a retained VI chart, widget or display",call.=FALSE)
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
   aesthetic_fields<-intersect(provided,.vi_aesthetic_names)
   if(inherits(chart,"vi_chart")&&length(aesthetic_fields))stop("VI_AESTHETICS: use a retained data chart for column mappings",call.=FALSE)
@@ -74,6 +76,9 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     if(inherits(chart,"vi_chart"))chart$controls<-control else chart$specification$controls<-control
   }
   provided<-setdiff(provided,c("on_click","on_hover"))
+  # Event-only edits change controls, not data/configuration. Do not copy the
+  # supplied frame or recompile a complete native option just to bind a handler.
+  if(!length(setdiff(provided,c("","chart"))))return(chart)
   if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
   out<-vi_configure(chart,config=.vi_customize_config(chart,values,provided))
   if(!is.null(chart$specification[["design_base_native"]])) {

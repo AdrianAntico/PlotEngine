@@ -28,7 +28,7 @@ vi_customize(chart, title = NULL, theme = NULL, palette = NULL,
 \item{color_by, size_by, label_by, tooltip_fields}{Supplied display columns; explicit NULL removes a mapping.}
 \item{color_limits, size_limits, size_range, color_scale}{Optional native display scale settings.}
 
-\item{chart}{A retained VI chart.}
+\item{chart}{A VI chart, widget, retained layout or display.}
 
 \item{title, theme, palette}{Common display settings.}
 

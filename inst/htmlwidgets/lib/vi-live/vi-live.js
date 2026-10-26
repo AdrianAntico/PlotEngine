@@ -4,6 +4,7 @@
   var batchContext=null;
   var states = new WeakMap(), jobs = [], queueTimer = null, pumping = false, registered = null;
   var mountTimeout = 5000, maxPending = 256;
+  function clock(){return root.performance&&root.performance.now?root.performance.now():Date.now();}
   function object(value, label) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(label + ": object required");
   }
@@ -43,19 +44,21 @@
     } else if (s.chart !== t.chart) {
       s.recovery={reason:'external-remount',remounted:true,previous_chart_id:s.chart&&s.chart.id,chart_id:t.chart.id};
       s.revision++;s.metadata=null;s.metadata_status='unknown';s.chart=t.chart;s.initialized=false;s.stage='model_applied';
-      s.controls=controlsFromDOM(t.el);s.finish=null;s.status='externally_reinitialized';
+      s.controls=controlsFromDOM(t.el);s.finish=null;s.disposal=null;s.needsRecovery=false;s.status='externally_reinitialized';
     }
     return s;
   }
   function read(t, includeOption) {
     var s=state(t),selection=null,selectionError=null;
-    if(root.VISelection)try{selection=root.VISelection.read(t.chart);}catch(e){selectionError=String(e.message||e);}
-    var out={revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
+    if(root.VISelection&&!['disposed','unmounted'].includes(s.status))try{selection=root.VISelection.read(t.chart);}catch(e){selectionError=String(e.message||e);}
+    var phase=s.needsRecovery||['disposed','unmounted'].includes(s.status)?'unavailable':t.el.__viMotionPhase==='visual'?'interpolating':'supplied';
+    var out={visual_state:{phase:phase,progress:phase==='interpolating'?t.el.__viMotionT:phase==='supplied'?1:null,native_coordinates:phase==='interpolating'?'intermediate':phase==='supplied'?'supplied':'unknown'},revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
       chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
       handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,selection:selection,selection_error:selectionError,batch:s.batch || null,
-      recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null,playback:root.VIPlayer?root.VIPlayer.state(t.el):null};
+      recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null,delivery:copy(s.delivery||null),superseded:copy(s.superseded||null),disposal:copy(s.disposal||null),playback:['disposed','unmounted'].includes(s.status)?null:root.VIPlayer?root.VIPlayer.state(t.el):null};
     if (includeOption) {
-      out.option=copy(t.chart.getOption());
+      try{out.option=copy(t.chart.getOption());}catch(e){out.option=null;out.option_error=String(e.message||e);}
+      if(phase==='interpolating'&&t.widget.getSuppliedOption)out.supplied_option=copy(t.widget.getSuppliedOption());
       out.callback_readback='text descriptors; not executable';
     }
     return out;
@@ -138,15 +141,18 @@
     return x;
   }
   function watch(t,s) {
-    if(s.finish)t.chart.off('finished',s.finish);
+    if(s.finish){t.chart.off('finished',s.finish);if(s.paint_revision!=null)s.superseded={revision:s.paint_revision,request:s.paint_request,state:'superseded'};}
     var revision=null,done=false;
     function finished() {
+      // Intermediate GL paints are not completion of the supplied analytical target.
+      if(t.el.__viMotionPhase==='visual')return;
       done=true;if(revision===null)return;
       t.chart.off('finished',finished);if(s.finish===finished)s.finish=null;
-      if(s.revision===revision && s.status==='applied'){s.stage='render_finished';emit(t,false);}
+      if(s.revision===revision && s.status==='applied'){s.stage='render_finished';s.paint_revision=null;s.paint_request=null;
+        if(s.delivery&&s.delivery.request&&s.request&&s.delivery.request.token===s.request.token&&s.delivery.request.sequence===s.request.sequence)s.delivery.state='painted';emit(t,false);}
     }
     s.finish=finished;t.chart.on('finished',finished);
-    return function(rev){revision=rev;if(done)finished();};
+    return function(rev){revision=rev;s.paint_revision=rev;s.paint_request=s.request;if(done)finished();};
   }
   function preflight(x) {
     if(x.op!=='chart')throw new Error('VI_BATCH: complete chart updates required');
@@ -155,27 +161,28 @@
     if(x.token&&Number.isInteger(x.request)&&(s.tokens[x.token]||0)>=x.request)throw new Error('VI_UPDATE_STALE: duplicate/out-of-order batch request');
     return t;
   }
-  function batch(x) {
+  function batch(x,delivery) {
     if(!Array.isArray(x.updates)||!x.updates.length)throw new Error('VI_BATCH: nonempty update array required');
     var targets=[],seen=new Set(),id=x.batch_id||('vi-batch-'+Date.now());
     try{x.updates.forEach(function(u){if(seen.has(u.id))throw new Error('VI_BATCH: duplicate target');seen.add(u.id);targets.push(preflight(u));});}
-    catch(e){refuse(x,String(e.message||e));throw e;}
+    catch(e){refuse(x,String(e.message||e),delivery?Object.assign({},delivery,{state:'refused'}):null);throw e;}
     var context={targets:new Map()},applied=[],error=null;targets.forEach(function(t){state(t).batch={id:id,status:'applying',applied:[]};});batchContext=context;
-    try{for(var i=0;i<x.updates.length;i++){run(x.updates[i]);applied.push(x.updates[i].id);}}catch(e){error=e;}
+    try{for(var i=0;i<x.updates.length;i++){run(x.updates[i],delivery);applied.push(x.updates[i].id);}}catch(e){error=e;}
     batchContext=null;
     targets.forEach(function(t,i){t=target(t.el);var s=state(t);s.batch={id:id,status:error?'partial':'applied',applied:applied.slice()};if(error&&applied.indexOf(t.el.id)<0&&s.status!=='failed'){s.request={token:x.updates[i].token,sequence:x.updates[i].request};s.status='refused';s.stage='not_applied';s.error='VI_BATCH: not applied after earlier engine failure';}emit(t,false);});
     if(error)throw error;return {id:id,status:'applied',outputs:applied};
   }
-  function run(x) {
-    if(x.op==='batch')return batch(x);
+  function run(x,delivery) {
+    if(x.op==='batch')return batch(x,delivery);
     var t=target(x.id),s=state(t),entryRevision=s.revision,mutating=false,known=false,complete=null;
     // A stale packet must not replace the current successful request/status.
     if(x.token && Number.isInteger(x.request) && (s.tokens[x.token] || 0)>=x.request) {
-      s.rejection={request:{token:x.token,sequence:x.request},error:'VI_UPDATE_STALE: duplicate/out-of-order request'};
+      s.rejection={state:'superseded',request:{token:x.token,sequence:x.request},error:'VI_UPDATE_STALE: duplicate/out-of-order request'};
       emit(t,false);throw new Error(s.rejection.error);
     }
     if(!batchContext&&(x.op==='chart'||x.op==='append'||(x.op==='patch'&&x.option&&('series' in x.option||'dataset' in x.option))))s.batch=null;
     s.request={token:x.token || null,sequence:x.request || null};
+    if(delivery)s.delivery=Object.assign({},delivery,{state:'applying',request:s.request});
     try {
     if(x.token && Number.isInteger(x.request)) {
       s.tokens[x.token]=x.request;
@@ -199,7 +206,11 @@
         // template must not silently disconnect its board/tab consumer.
         if(c.group==null && controlsFromDOM(t.el).group){c.group=controlsFromDOM(t.el).group;c.connect=controlsFromDOM(t.el).connect;}
         checkEngine(t,s,c);
-        var selectedKeys=root.VISelection&&x.preserve&&!x.reset&&!s.needsRecovery?root.VISelection.capture(t.chart):[];
+        var selectedKeys=[];
+        if(root.VISelection&&x.preserve&&!x.reset){
+          selectedKeys=s.needsRecovery?null:root.VISelection.capture(t.chart);
+          if(selectedKeys&&selectedKeys.length===0&&!root.VISelection.has(t.chart))selectedKeys=null;
+        }
         var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
         s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
         var recover=!!s.needsRecovery,oldId=t.chart.id;
@@ -214,7 +225,8 @@
           s.chart=t.chart;s.needsRecovery=false;
           s.recovery={reason:'engine-failure',remounted:true,previous_chart_id:oldId,chart_id:t.chart.id};
         } else if(t.widget.getChart()!==t.chart)throw new Error('VI_UPDATE_IDENTITY: unexpected reinitialization');
-        if(root.VISelection)root.VISelection.select(t.chart,selectedKeys,true,true);
+        if(root.VISelection&&selectedKeys!==null)root.VISelection.select(t.chart,selectedKeys,true,true);
+        if(selectedKeys===null)s.policy.selection='linked-if-available';
         s.controls=c;s.initialized=true;known=!!x.metadata_known;
         s.metadata=known ? copy(x.metadata) : null;s.metadata_status=known ? 'current' : 'unknown';
         if(!x.player_frame&&root.VIPlayer)root.VIPlayer.synchronize(t.el,s.metadata);
@@ -227,7 +239,9 @@
       } else if(x.op==='patch') {
         object(x.option,'VI_UPDATE_OPTION');object(x.settings || {},'VI_UPDATE_SETTINGS');
         if(x.metadata_known || ['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})){s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';}
-        complete=watch(t,s);mutating=true;t.chart.setOption(x.option,x.settings || {});
+        // Cancel old paint attribution before settling an opt-in visual glide.
+        complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
+        complete=watch(t,s);t.chart.setOption(x.option,x.settings || {});
         if(x.metadata_known){s.metadata=copy(x.metadata);s.metadata_status='current';}
         else if(['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})) {s.metadata=null;s.metadata_status='unknown';}
       } else if(x.op==='append') {
@@ -244,6 +258,8 @@
       // Keep its revision so its finished listener remains attributable to this paint.
       var delegated=['frames','playback','frame_style'].includes(x.op)&&s.revision!==entryRevision;
       if(!delegated)s.revision++;s.status='applied';if(!delegated||s.stage!=='render_finished')s.stage='model_applied';s.error=null;
+      if(delegated&&s.paint_revision===s.revision)s.paint_request=s.request;
+      if(delivery)s.delivery=Object.assign({},delivery,{state:s.stage==='render_finished'?'painted':'applied',request:s.request});
       // Acknowledgement is explicitly model application, not a claim of animation completion.
       var result=emit(t,false);if(complete)complete(s.revision);return result;
     } catch(e) {
@@ -251,6 +267,7 @@
       // instance, preserving the original exception even if its model is incomplete.
       try{t=target(t.el);s=state(t);if(s.needsRecovery)mutating=true;}catch(ignore){}
       s.status=mutating ? 'failed' : 'refused';s.stage='not_applied';s.error=String(e.message || e);
+      if(delivery)s.delivery=Object.assign({},delivery,{state:s.status,request:s.request});
       if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
       if(mutating){s.metadata=null;s.metadata_status='uncertain';s.needsRecovery=true;}
       emit(t,false);throw e;
@@ -260,9 +277,10 @@
     if(e.vi_packet)refuse(e.vi_packet,'VI_UPDATE_CALLBACK: '+e.message);
   }
   function outputs(x) {return x.op==='batch' ? x.updates || [] : [x];}
-  function refuse(x,error) {
+  function refuse(x,error,delivery) {
     outputs(x).forEach(function(u){
       var receipt={status:'refused',stage:'not_applied',error:error,request:{token:u.token,sequence:u.request}};
+      if(delivery)receipt.delivery=Object.assign({},delivery,{request:receipt.request});
       if(x.op==='batch')receipt.batch={id:x.batch_id,status:'refused',applied:[]};
       try{
         var t=target(u.id),s=state(t);
@@ -278,19 +296,28 @@
     var ids=outputs(x).map(function(u){return u.id;});
     if(!ids.length || ids.some(function(id){return typeof id!=='string';}))return;
     if(jobs.length>=maxPending){refuse(x,'VI_UPDATE_QUEUE_FULL: pending mount queue is full; retry after targets mount');return;}
-    jobs.push({x:x,ids:ids,deadline:Date.now()+mountTimeout});pump();
+    var start=clock();jobs.push({x:x,ids:ids,start:start,queued_at:Date.now(),deadline:start+mountTimeout,notified:false});pump();
   }
   function pump() {
     if(pumping)return;pumping=true;
     if(queueTimer!==null){root.clearTimeout(queueTimer);queueTimer=null;}
     var blocked=new Set();
     try{for(var i=0;i<jobs.length;){
-      var job=jobs[i],waiting=job.ids.some(function(id){return blocked.has(id);});
+      var job=jobs[i],delivery={queued_at:job.queued_at,wait_ms:Math.max(0,clock()-job.start),timeout_ms:mountTimeout};
+      // Expiration is independent of readiness: a blocked event loop must not
+      // turn a late mount into success after the public mount deadline.
+      if(clock()>=job.deadline){jobs.splice(i,1);delivery.state='timed_out';refuse(job.x,'VI_UPDATE_TARGET: timeout waiting for all live widgets',delivery);continue;}
+      var waiting=job.ids.some(function(id){return blocked.has(id);});
       if(!waiting){try{job.ids.forEach(target);}catch(e){waiting=true;}}
-      if(waiting && Date.now()<job.deadline){job.ids.forEach(function(id){blocked.add(id);});i++;continue;}
-      jobs.splice(i,1);
-      if(waiting)refuse(job.x,'VI_UPDATE_TARGET: timeout waiting for all live widgets');
-      else try{run(job.x);}catch(e){/* Public receipts report refusal/failure. */}
+      if(waiting){
+        if(!job.notified){job.notified=true;outputs(job.x).forEach(function(u){
+          var request={token:u.token,sequence:u.request},note={status:'queued',stage:'waiting_for_target',request:request,delivery:Object.assign({},delivery,{state:'queued',request:request})};
+          try{var t=target(u.id),s=state(t);s.delivery=note.delivery;note.chart_id=t.chart.id;note.revision=s.revision;}catch(ignore){}
+          if(root.Shiny&&typeof root.Shiny.setInputValue==='function')root.Shiny.setInputValue(u.id+'_vi_state',stringify(note),{priority:'event'});
+        });}
+        job.ids.forEach(function(id){blocked.add(id);});i++;continue;
+      }
+      jobs.splice(i,1);try{run(job.x,delivery);}catch(e){/* Public receipts report refusal/failure. */}
     }}finally{pumping=false;if(jobs.length)queueTimer=root.setTimeout(pump,25);}
   }
   function register() {
@@ -299,6 +326,15 @@
     }
   }
   root.VisualizationIntelligence={
+    _disposed:function(el,chart,error){
+      var s=states.get(el);if(!s||!chart)return;
+      if(s.finish){chart.off('finished',s.finish);s.finish=null;}
+      s.paint_revision=null;s.paint_request=null;
+      s.disposal={engine_disposed:chart.isDisposed(),error:error||null};
+      s.status=s.disposal.engine_disposed?'disposed':'unmounted';s.stage='not_mounted';
+      s.request={token:null,sequence:null};s.metadata=null;s.metadata_status='unknown';
+      return emit({el:el,widget:root.HTMLWidgets.getInstance(el),chart:chart},false);
+    },
     attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.error=null;s.stage='model_applied';s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';s.status='mounted';if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
     updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset,player_frame:u.player_frame};})});},
     registerFrames:function(value,wire,initial){var x=decode(wire);x.id=target(value).el.id;x.initial=initial;return run(x);},

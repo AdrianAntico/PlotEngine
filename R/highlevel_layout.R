@@ -44,7 +44,7 @@ vi_layout_widget <- function(x) .vi_chart_try({
 print.vi_chart_layout <- function(x,...) {print(vi_layout_widget(x),...);invisible(x)}
 #' Save a chart or layout with local assets
 #' @param x A VI chart, player, layout, board, tabs or sections.
-#' @param file HTML or editable RDS output path.
+#' @param file HTML or editable RDS output path; missing parents are created.
 #' @param format auto chooses editable RDS for a .rds extension; otherwise HTML.
 #' @param overwrite Explicitly replace an existing file.
 #' @return file invisibly. Dependencies are saved alongside the HTML; keep them
@@ -57,6 +57,7 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
   if(file.exists(file)&&!overwrite)stop("VI_SAVE: file exists; choose overwrite=TRUE or another path",call.=FALSE)
   supported<-inherits(x,c("vi_visualization","vi_chart","vi_chart_layout","visualizationintelligence","vi_board","vi_tabs","vi_sections"))
   if(!supported)stop("VI_SAVE: requires a VI chart, player or display",call.=FALSE)
+  parent<-dirname(file);if(!dir.exists(parent)&&!dir.create(parent,recursive=TRUE,showWarnings=FALSE))stop("VI_SAVE: cannot create output parent: ",parent,call.=FALSE)
   if(format=="rds") {
    saveRDS(list(contract="visualizationintelligence.saved",version="1.0",visualization=x),file=file,version=3)
   } else if(inherits(x,"vi_chart_layout"))htmltools::save_html(vi_layout_widget(x),file=file)
@@ -72,7 +73,8 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
 #' @export
 vi_open <- function(file) {
  .vi_hl_text(file,"file",FALSE)
- saved<-readRDS(file)
+ if(!file.exists(file)||dir.exists(file))stop("VI_OPEN: saved file not found; supply an editable RDS created with vi_save()",call.=FALSE)
+ saved<-tryCatch(readRDS(file),error=function(e)stop("VI_OPEN: cannot read editable RDS; use vi_save(format='rds') for editable output. HTML exports are browser snapshots. Details: ",conditionMessage(e),call.=FALSE))
  if(!is.list(saved)||!identical(saved$contract,"visualizationintelligence.saved")||!identical(saved$version,"1.0"))stop("VI_OPEN: unsupported saved visualization",call.=FALSE)
  x<-saved$visualization
  if(!inherits(x,c("vi_visualization","vi_chart","vi_chart_layout","visualizationintelligence","vi_board","vi_tabs","vi_sections")))stop("VI_OPEN: invalid visualization",call.=FALSE)

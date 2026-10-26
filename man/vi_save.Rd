@@ -9,7 +9,7 @@ vi_save(x, file, format = c("auto", "html", "rds"), overwrite = FALSE)
 \arguments{
 \item{x}{Retained vi_visualization or vi_chart_layout; revalidated before export.}
 
-\item{file}{HTML or editable RDS output path.}
+\item{file}{HTML or editable RDS output path. Missing parent directories are created.}
 \item{format}{auto selects editable RDS for a .rds extension; otherwise HTML.}
 \item{overwrite}{Explicitly replace an existing file.}
 }

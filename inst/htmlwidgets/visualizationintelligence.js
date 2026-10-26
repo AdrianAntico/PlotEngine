@@ -43,6 +43,7 @@ var viDefinition={
     var glideToken = 0;
     var glideFrame = null;
     var motionFrom = null;
+    var motionControls = null;
 
     function stopGlide() {
       glideToken += 1;
@@ -53,13 +54,25 @@ var viDefinition={
       unbind();
       if(observer){observer.disconnect();observer=null;}
       if(window.VIPlayer)window.VIPlayer.dispose(el);
+      var disposalError=null;
       try{if(chartLive())chart.dispose();}
+      catch(e){disposalError=String(e.message||e);throw e;}
       finally{
-        chart=null;sourceOption=null;motionFrom=null;authoredView=null;
-        el.__viSuppliedFrame=null;el.__viSuppliedRows=null;
-        el.__viMotionPhase='disposed';el.__viMotionT=null;
-        untrackWidget(el);
+        try{if(window.VisualizationIntelligence&&window.VisualizationIntelligence._disposed)window.VisualizationIntelligence._disposed(el,chart,disposalError);}
+        finally{
+          chart=null;sourceOption=null;motionFrom=null;motionControls=null;authoredView=null;
+          el.__viSuppliedFrame=null;el.__viSuppliedRows=null;
+          el.__viMotionPhase='disposed';el.__viMotionT=null;
+          untrackWidget(el);
+        }
       }
+    }
+
+    function finishMotion() {
+      if(!chartLive()||el.__viMotionPhase!=='visual')return false;
+      stopGlide();el.__viMotionPhase='supplied';el.__viMotionT=1;
+      chart.setOption(shownOption(sourceOption,motionControls||{},true),{notMerge:true});
+      motionFrom=sourceOption;el.__viSuppliedRows=null;return true;
     }
 
     function plainInit(incoming) {
@@ -1108,13 +1121,14 @@ var viDefinition={
     return {
       renderValue: function(x) {
         markFocusable();
-        sourceOption = (x && x.option) || null;
         captionKey = "";
         captionApplied = false;
         var controls = (x && x.controls) || {};
         // Named painters are page-global. Register before merge, reset, and init.
         registeredSeries = registerPainters(controls);
         var mode = updateMode(controls);
+        if(mode==='merge')finishMotion();
+        sourceOption=(x&&x.option)||null;
         if (mode === "merge" && chartLive()) {
           stopGlide();
           motionFrom = null;
@@ -1134,6 +1148,7 @@ var viDefinition={
         }
         if (mode === "reset" && chartLive() && sameEngine(controls)) {
           var nextOption = (x && x.option) || {};
+          motionControls=controls;
           el.__viSuppliedFrame = nextOption;
           var plan = glidePlan(motionFrom, nextOption);
           stopGlide();
@@ -1141,10 +1156,10 @@ var viDefinition={
           var keys = null;
           function applySpatial(option, phase, at) {
             if (!chartLive() || token !== glideToken) return false;
-            chart.setOption(shownOption(option, controls, true), {notMerge: true});
-            motionFrom = option;
             el.__viMotionPhase = phase;
             el.__viMotionT = at;
+            chart.setOption(shownOption(option, controls, true), {notMerge: true});
+            motionFrom = option;
             if (phase === "visual" && plan) {
               el.__viSuppliedRows = plan.map(function(item) {
                 return item.toRows.map(function(row) { return [row.x, row.y, row.z]; });
@@ -1221,6 +1236,8 @@ var viDefinition={
         resizeTo(newWidth, newHeight);
       },
       dispose: dispose,
+      finishMotion: finishMotion,
+      getSuppliedOption: function(){return sourceOption;},
       getChart: function() {
         return chart;
       }

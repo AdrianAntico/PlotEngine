@@ -36,7 +36,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   out<-new.env(parent=emptyenv());out$id<-if(is.function(session$ns))session$ns(output_id) else output_id
   out$session<-session;out$chart<-chart;out$sequence<-0L;out$input_id<-paste0(output_id,"_vi_state")
   out$ack<-NULL;out$ack_sequence<-0L
-  out$applied_chart<-chart;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
+  out$applied_chart<-chart;out$applied_chart_id<-NULL;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
   out$token<-paste0(output_id,"-",basename(tempfile("vi-proxy-")))
   if(!is.null(frames)){.vi_frame_source(frames);if(is.null(chart))stop("VI_PROXY: frames require a chart template",call.=FALSE);out$frame_source<-frames;out$frame_template<-recipe;out$frame_keys<-.vi_frame_keys(frames)}
   class(out)<-"vi_proxy"
@@ -62,6 +62,14 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   request<-ack$request
   if(is.null(request)||!identical(request$token,proxy$token)) {
     .vi_playback_receipt(proxy,ack);proxy$ack<-ack
+    if(isTRUE(ack$status%in%c("disposed","unmounted"))) {
+      proxy$applied_chart<-NULL;proxy$applied_chart_id<-NULL
+      return(invisible(proxy)) # Retain the authored recipe for a supported retry.
+    }
+    if(!is.null(proxy$applied_chart_id)&&!is.null(ack$chart_id)&&!identical(proxy$applied_chart_id,ack$chart_id)) {
+      proxy$applied_chart<-NULL;proxy$applied_chart_id<-NULL
+      if(proxy$pending_sequence<=proxy$applied_sequence)proxy$chart<-NULL
+    }
     if(identical(ack$metadata_status,"uncertain")||identical(ack$metadata_status,"unknown")) {
       proxy$applied_chart<-NULL
       if(proxy$pending_sequence<=proxy$applied_sequence)proxy$chart<-NULL
@@ -70,11 +78,25 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   }
   sequence<-request$sequence
   if(!is.numeric(sequence)||length(sequence)!=1L||is.na(sequence)||!is.finite(sequence)||sequence<1||sequence!=floor(sequence)||sequence>proxy$sequence)return(invisible(proxy))
-  if(sequence<max(proxy$applied_sequence,proxy$ack_sequence))return(invisible(proxy))
+  if(sequence<max(proxy$applied_sequence,proxy$ack_sequence)) {
+    # A newer refusal can precede an older queued request that subsequently
+    # applies. A higher browser revision is real state, not a stale R template.
+    if(identical(ack$status,"applied")&&!is.null(prior)&&identical(ack$chart_id,prior$chart_id)&&is.numeric(ack$revision)&&is.numeric(prior$revision)&&length(ack$revision)==1L&&length(prior$revision)==1L&&ack$revision>prior$revision) {
+      proxy$ack<-ack;proxy$applied_chart<-NULL;proxy$applied_sequence<-max(sequence,proxy$applied_sequence)
+      if(proxy$pending_sequence<=proxy$ack_sequence)proxy$chart<-NULL
+    }
+    return(invisible(proxy))
+  }
+  # Queue feedback is not a model acknowledgement. Advancing ack_sequence here
+  # would discard an older model that applies while a newer request waits.
+  if(identical(ack$status,"queued")) {
+    if(sequence>max(proxy$applied_sequence,proxy$ack_sequence))proxy$ack<-ack
+    return(invisible(proxy))
+  }
   .vi_playback_receipt(proxy,ack);proxy$ack<-ack;proxy$ack_sequence<-sequence
   if(identical(ack$status,"applied")) {
     if(sequence==proxy$pending_sequence) {
-      proxy$applied_chart<-proxy$pending_chart;proxy$applied_sequence<-sequence
+      proxy$applied_chart<-proxy$pending_chart;proxy$applied_chart_id<-ack$chart_id;proxy$applied_sequence<-sequence
     } else if(sequence>proxy$applied_sequence) {
       # Bound retained memory to latest queued and applied templates. If an
       # intermediate request applied while newer requests were queued, its R
@@ -370,10 +392,11 @@ vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRU
 #' @export
 vi_ready <- function(proxy) {
  .vi_proxy_check(proxy);s<-vi_state(proxy)
- if(is.null(s)||!s$status%in%c("mounted","applied")||is.null(s$chart_id)||isTRUE(s$recovery_required))return(FALSE)
+ if(is.null(s)||!isTRUE(s$status%in%c("mounted","applied"))||is.null(s$chart_id)||isTRUE(s$recovery_required))return(FALSE)
  if(!is.null(proxy$frame_pending_sequence))return(FALSE)
  if(proxy$sequence==0L)return(TRUE)
  if(!is.null(proxy$frame_binding_sequence)&&identical(proxy$pending_sequence,proxy$frame_binding_sequence))
   return(!is.null(s$playback$id)&&identical(s$playback$id,proxy$frame_collection))
- proxy$ack_sequence>=proxy$pending_sequence
+ if(is.null(proxy$applied_chart_id)||!identical(s$chart_id,proxy$applied_chart_id))return(FALSE)
+ proxy$applied_sequence>=proxy$pending_sequence
 }

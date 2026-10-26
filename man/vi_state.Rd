@@ -15,3 +15,5 @@ NULL before browser acknowledgement, otherwise revision/status/metadata readback
 \description{
 Read the latest actual browser acknowledgement
 }
+
+\details{Readiness concerns actual model acknowledgement, not visual paint. Public browser readback distinguishes supplied and interpolating geometry, queued delivery, timeouts, superseded paint and disposal. Physical remounts need a matching acknowledgement; an authored R recipe alone does not establish browser success.}
