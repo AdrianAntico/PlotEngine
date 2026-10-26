@@ -1,5 +1,5 @@
 {
-  "source_sha": "9081d39914ee267eff9cb892abac4728f31c699b",
+  "source_sha": "35feb8c49a7c6929cd44b8356c7673f4a0431c5c",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -17,15 +17,15 @@
     },
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
-      "sha256": "45a2744081f8c3cc49c426a462843acdc4ff6d7ce538a4545031dec02e5ba208"
+      "sha256": "11ce94cea311fc9a5942f450055484d6440abc5bc51f171e1b9cd3f5ed701631"
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
-      "sha256": "220c220feb934694573dab6d854e0ce2dab1d0696849aff8847be1494044c5f1"
+      "sha256": "c6bdf8eb5a5e2596236c44d5811730a815db6607f5894ac4639719fabc80a148"
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
-      "sha256": "b70a41dd620781fb0bf5c65490d5550d1a142731ecf959114dff109e33bc7bfd"
+      "sha256": "0a093f173c04f895b0a80d56cb48173e59c0dcbd4aad2706ccca5b43244e1798"
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",

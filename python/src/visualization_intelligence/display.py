@@ -20,6 +20,18 @@ def chart_payload(chart: Chart) -> dict:
     out['evals']=eval_paths(out)
     return out
 
+def _page_ink(chart: Chart) -> tuple[str,str]:
+    papers=[]
+    def walk(node):
+        if isinstance(node, Composition):
+            for child in node.charts: walk(child)
+            return
+        bg=node._option.get('backgroundColor')
+        if isinstance(bg,str): papers.append(bg.lower())
+    walk(chart)
+    if papers and all(item=='#0f172a' for item in papers): return '#0f172a','#f1f5f9'
+    return '#ffffff','#14253d'
+
 def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple[str,list[str]]:
     records=[];count=0
     def node(c):
@@ -49,7 +61,9 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple
         if inline:tags.append('<script>'+asset.read_text(encoding='utf-8').replace('</script',r'<\/script')+'</script>')
         else:tags.append('<script src="assets/'+name+'"></script>')
     payload=dumps(dict(charts=records,live=live))
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>body{margin:12px;font:14px Arial,sans-serif;color:#27364b;background:#fff}*{box-sizing:border-box}[hidden]{display:none!important}.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:16px}.vi-board>section{min-width:0}button,summary{min-height:36px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}[role=tab]{border:1px solid #64748b;background:white;border-radius:6px;padding:8px 14px}[role=tab][aria-selected=true]{background:#1d4ed8;color:white}details{margin-bottom:12px}summary{padding:8px}@media(max-width:650px){.vi-board{grid-template-columns:1fr}}@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}</style>'+''.join(tags)+'</head><body>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
+    paper,ink=_page_ink(chart)
+    css='body{margin:12px;font:13px/1.45 system-ui,sans-serif;color:%s;background:%s}*{box-sizing:border-box}[hidden]{display:none!important}.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:16px}.vi-board>section{min-width:0}button,summary{min-height:36px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}[role=tab]{border:1px solid #64748b;background:white;border-radius:6px;padding:8px 14px}[role=tab][aria-selected=true]{background:#1d4ed8;color:white}details{margin-bottom:12px}summary{padding:8px}@media(max-width:650px){.vi-board{grid-template-columns:1fr}}@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}' % (ink,paper)
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
 
 def html_document(chart: Chart, *, inline: bool=True) -> str:
     if not inline:raise VIError('VI_HTML: use export(directory) to write external offline assets')

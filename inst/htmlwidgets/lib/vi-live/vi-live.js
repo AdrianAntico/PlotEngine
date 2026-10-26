@@ -8,10 +8,50 @@
   function object(value, label) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(label + ": object required");
   }
+  function splitMarked(value) {
+    var results = [], escapeMode = false, current = "";
+    for (var pos = 0; pos < value.length; pos++) {
+      var ch = value.charAt(pos);
+      if (!escapeMode) {
+        if (ch === ".") { results.push(current); current = ""; }
+        else if (ch === "\\") escapeMode = true;
+        else current += ch;
+      } else {
+        current += ch;
+        escapeMode = false;
+      }
+    }
+    if (current !== "") results.push(current);
+    return results;
+  }
+  function compileMarked(code) {
+    return (new Function("return (" + code + ")"))();
+  }
+  function applyMarked(owner, member) {
+    var parts = splitMarked(String(member));
+    var node = owner;
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (node === null || typeof node !== "object" || !(part in node)) return;
+      if (i === parts.length - 1) {
+        if (typeof node[part] === "string") node[part] = compileMarked(node[part]);
+      } else node = node[part];
+    }
+  }
+  function widgetOf(el) {
+    /*viInstanceTarget*/
+    if (el && root.HTMLWidgets && typeof root.HTMLWidgets.find === "function" && el.id) {
+      try {
+        var found = root.HTMLWidgets.find("#" + root.CSS.escape(el.id));
+        if (found) return found;
+      } catch (ignore) {}
+    }
+    return el && el.__viInstance || null;
+  }
   function target(value) {
     var el = typeof value === "string" ? document.getElementById(value) : value;
-    if (!el || !el.id || !root.HTMLWidgets) throw new Error("VI_UPDATE_TARGET: rendered widget required");
-    var widget = root.HTMLWidgets.find("#" + root.CSS.escape(el.id));
+    if (!el || !el.id) throw new Error("VI_UPDATE_TARGET: rendered widget required");
+    var widget = widgetOf(el);
     var chart = widget && widget.getChart && widget.getChart();
     if (!chart || chart.isDisposed()) throw new Error("VI_UPDATE_TARGET: live VI instance required");
     return {el:el, widget:widget, chart:chart};
@@ -136,8 +176,16 @@
     object(envelope,'VI_UPDATE_PACKET');
     var x=envelope.x || envelope;
     if(x.contract!=='visualizationintelligence.update' || x.version!=='1.0.0')throw new Error('VI_UPDATE_CONTRACT: unsupported packet');
-    // Only explicitly marked htmlwidgets JS paths are evaluated, exactly as initial widgets.
-    try{list(envelope.evals).forEach(function(path){root.HTMLWidgets.evaluateStringMember(x,path);});}catch(e){e.vi_packet=x;throw e;}
+    // Marked paths become functions. The htmlwidgets runtime keeps its own reader.
+    // Unmarked option strings stay strings.
+    try {
+      var marked = list(envelope.evals);
+      if (root.HTMLWidgets && typeof root.HTMLWidgets.evaluateStringMember === "function") {
+        marked.forEach(function(path){ root.HTMLWidgets.evaluateStringMember(x, path); });
+      } else {
+        marked.forEach(function(path){ applyMarked(x, path); });
+      }
+    } catch (e) { e.vi_packet = x; throw e; }
     return x;
   }
   function watch(t,s) {
@@ -325,7 +373,7 @@
       root.Shiny.addCustomMessageHandler('vi-live-1.0',deliver);registered=root.Shiny;
     }
   }
-  root.VisualizationIntelligence={
+  var viLiveApi={
     _disposed:function(el,chart,error){
       var s=states.get(el);if(!s||!chart)return;
       if(s.finish){chart.off('finished',s.finish);s.finish=null;}
@@ -333,7 +381,7 @@
       s.disposal={engine_disposed:chart.isDisposed(),error:error||null};
       s.status=s.disposal.engine_disposed?'disposed':'unmounted';s.stage='not_mounted';
       s.request={token:null,sequence:null};s.metadata=null;s.metadata_status='unknown';
-      return emit({el:el,widget:root.HTMLWidgets.getInstance(el),chart:chart},false);
+      return emit({el:el,widget:widgetOf(el),chart:chart},false);
     },
     attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.error=null;s.stage='model_applied';s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';s.status='mounted';if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
     updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset,player_frame:u.player_frame};})});},
@@ -351,6 +399,11 @@
     append:function(value,params){var t=target(value);run({id:t.el.id,op:'append',params:params});return t.chart;},
     action:function(value,action,options){var t=target(value);object(action,'VI_ACTION');run({id:t.el.id,op:'action',action:action,options:options});return t.chart;}
   };
+  var viPrior=root.VisualizationIntelligence||{};
+  Object.keys(viPrior).forEach(function(key){
+    if(!Object.prototype.hasOwnProperty.call(viLiveApi,key))viLiveApi[key]=viPrior[key];
+  });
+  root.VisualizationIntelligence=viLiveApi;
   register();
   if(root.jQuery)root.jQuery(document).on('shiny:connected.viLive',register);
   document.addEventListener('DOMContentLoaded',register);

@@ -81,10 +81,13 @@ Kinds `theme`, `style`, `preset`, `project` and `user`, versions and native sett
 are preserved on import/export. Replacing a name requires `replace=True`.
 Modes, preferred/monochromatic/analogous/complementary/contrasting colors,
 flat/gradient fill, minimal/professional/scientific/presentation styles, typography,
-spacing, labels, contrast and quiet interaction are available. Defaults and
-some family styling are not pixel-identical to R. Explicit native chart options
-win. Registry definitions are portable JSON; executable callbacks belong in a
-chart's marked native options or event handlers.
+spacing, labels, contrast and quiet interaction are available. `design()` paints
+the shared canvas, type, and axis ink: dark paper `#0f172a`, dark ink `#f1f5f9`,
+scientific Georgia at 13px, and presentation type at 18px. Compact and roomy
+spacing use the shared 24 and 64 gaps. A field you set still wins. Color harmony
+stays on `design()`. Family-specific series decoration stays with each language's
+chart builder. Registry definitions are portable JSON; executable callbacks belong
+in a chart's marked native options or event handlers.
 
 ## Supplied scientific and analytical views
 
