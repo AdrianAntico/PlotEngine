@@ -49,7 +49,7 @@
   if (!is.character(subtext) || length(subtext) != 1L || is.na(subtext) || !nzchar(subtext)) return(floor)
   if (!is.numeric(size) || length(size) != 1L || !is.finite(size)) size <- 13
   breaks <- length(strsplit(subtext, "\n", fixed = TRUE)[[1L]])
-  per <- max(24L, as.integer(floor(460 / max(size, 11))))
+  per <- max(22L, as.integer(floor(320 / max(size, 11))))
   wraps <- max(breaks, as.integer(ceiling(nchar(subtext) / per)))
   max(floor, 24 + size + 8 + wraps * max(14, size - 1))
 }
@@ -157,6 +157,7 @@
         label$lineHeight<-14
         patch$axisLabel<-label
       }
+
     }
     patch
   })
@@ -216,7 +217,7 @@
     if(isTRUE(patch$label$show)&&!explicit_read&&item$type%in%c("bar","line","scatter")){
       patch$label$formatter<-.vi_reading_formatter(series_policy, item$encode$y)
       if(is.null(patch$label$minMargin))patch$label$minMargin<-4
-      patch$labelLayout<-.vi_label_layout()
+      patch$labelLayout<-.vi_label_layout(label_rows)
     }
     if(identical(item$type,"bar")&&isTRUE(patch$label$show)&&is.null(config$labels$position)&&is.null(item$label$distance))patch$label$distance<-6
     if(isTRUE(patch$label$show)&&item$type%in%c("bar","line","scatter")&&
@@ -255,13 +256,16 @@
   if(is.null(config$tooltip$digits)&&(label_js||axis_js)&&is.null(config$native$tooltip$formatter)&&is.null(config$native$tooltip$valueFormatter)) {
     pols<-c(list(reading$default),reading$series,unname(reading$axes))
     digs<-vapply(pols,function(p)if(is.list(p)&&is.numeric(p$digits)&&length(p$digits)==1L)p$digits else 4,numeric(1))
-    fuller<-as.integer(min(8,max(max(digs)+2,6)))
+    fuller<-as.integer(min(12,max(max(digs)+2,6)))
     ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:",fuller,"}):v;}")))
   }
   if(is.null(base$media)&&is.null(config$native$media)&&(length(base$grid)||length(base$grid3D))) {
     authored<-chart$specification[["design_base_native"]]
     if(is.null(authored))authored<-config$native
-    ordinary$media<-.vi_responsive_media(authored$grid,"grid"%in%names(authored))
+    native_text<-authored$title$textStyle
+    title_wrap<-!(is.list(native_text)&&(!is.null(native_text$width)||!is.null(native_text$overflow)))
+    caption_top<-if(is.list(ordinary$grid)&&is.numeric(ordinary$grid$top)&&length(ordinary$grid$top)==1L) ordinary$grid$top else NULL
+    ordinary$media<-.vi_responsive_media(caption_top=caption_top,title_wrap=title_wrap,native_grid=authored$grid,has_native="grid"%in%names(authored))
   }
   if(length(base$visualMap)&&any(vapply(series,function(s)s$type=="heatmap",logical(1)))) {
     vm<-.vi_config_components(preview$visualMap)[[1L]]

@@ -1,7 +1,7 @@
 # Presentation readings from the installed package.
 # The loadings are the StructuralIntelligence returns in structural-decomposition.R.
 # A default bar label reads the returned number. The series keeps that number.
-# The reading uses at least four significant digits and adds digits, up to eight,
+# The reading uses at least four significant digits and adds digits, up to twelve,
 # when nearby values would otherwise collapse. tooltip_digits = 6 keeps six
 # digits in the tooltip. Each design is applied to its own chart. An explicit
 # chart palette is not set on those panels, so the registered design colors

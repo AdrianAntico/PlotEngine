@@ -6,6 +6,9 @@ test_that("readings use the visible gap and keep stored values exact", {
   expect_identical(digits(c(1.0005, 1.0015)), 5L)
   expect_identical(digits(c(0.6994252916263269, 1.001)), 4L)
   expect_identical(digits(c(1000, 2000)), 4L)
+  beyond <- digits(c(1.234567891, 1.234567899))
+  expect_gt(beyond, 8L)
+  expect_lte(beyond, 12L)
   kind <- VisualizationIntelligence:::.vi_reading_kind
   expect_identical(kind(NULL, c(0.2, 0.4)), "number")
   expect_identical(kind("%", c(12, 40)), "percent")
@@ -97,7 +100,7 @@ test_that("heatmap, forest, scene, and 3D keep supplied values", {
   scale <- if (is.null(names(heat$visualMap))) heat$visualMap[[1L]] else heat$visualMap
   expect_identical(scale$inRange$color, c("#e7eef8", "#1d4e89"))
   ends <- if (is.null(names(heat$visualMap))) heat$visualMap[[1L]]$text else heat$visualMap$text
-  expect_identical(ends, format(c(2, 0.6994252916263269), trim = TRUE, scientific = FALSE))
+  expect_identical(ends, c("2", "0.6994253"))
   forest_data <- data.frame(label = c("A", "B"), estimate = c(1.25, 2.5), lower = c(0.5, 2), upper = c(1.5, 3))
   forest <- vi_forest(forest_data, "label", "estimate", "lower", "upper")
   expect_identical(forest$option$series[[2]]$data[[1]]$viEstimate, 1.25)
@@ -130,6 +133,16 @@ test_that("heatmap, forest, scene, and 3D keep supplied values", {
   )
   expect_match(as.character(close_surface$option$zAxis3D$axisLabel$formatter), "digits=", fixed = TRUE)
   expect_true(all(close_surface$option$series[[1]]$data[, 3] %in% c(0.01207444, 0.01207490, 0.01207502, 0.01207470)))
+  quiet_text <- close_surface$option$visualMap$text
+  expect_false(identical(quiet_text[[1]], quiet_text[[2]]))
+  expect_false(identical(quiet_text[[1]], "0"))
+  expect_gt(close_surface$option$visualMap$precision, 0)
+  expect_false(isTRUE(close_surface$option$visualMap$calculable))
+  expect_true(isTRUE(surface$option$visualMap$calculable))
+  title_media <- vi_plot_option(vi_bar(data.frame(a = c("A", "B"), b = c(1, 2)), "a", "b"))$media
+  narrow <- title_media[[which(vapply(title_media, function(m) identical(m$query$maxWidth, 420), logical(1)))]]
+  expect_identical(narrow$option$title$textStyle$overflow, "break")
+  expect_identical(narrow$option$title$textStyle$width, 268)
 })
 
 test_that("semantic families keep their own marks", {
