@@ -1,0 +1,30 @@
+/* Language host adapter only. The canonical VI/ECharts renderer is unchanged. */
+(function(root){'use strict';
+ const bindings=new Map(),instances=new WeakMap();
+ root.HTMLWidgets={widget:b=>bindings.set(b.name,b),find:q=>{const e=document.querySelector(q);return e?instances.get(e):null;},getInstance:e=>instances.get(e),
+ evaluateStringMember:(o,path)=>{const p=path.split('.');let at=o;for(let i=0;i<p.length-1;i++)at=at[p[i]];at[p.at(-1)]=Function('return ('+at[p.at(-1)]+');')();}};
+ function revive(v){if(v&&typeof v==='object'){if(!Array.isArray(v)&&Object.keys(v).length===1&&typeof v.javascript==='string')return Function('return ('+v.javascript+');')();Object.keys(v).forEach(k=>{if(['__proto__','constructor','prototype'].includes(k))throw Error('VI_NATIVE: unsafe key');v[k]=revive(v[k]);});}return v;}
+ function mount(el,x){const b=bindings.get('visualizationintelligence');if(!b)throw Error('VI_PYTHON: canonical binding missing');const v=b.initialize(el,el.clientWidth,el.clientHeight);instances.set(el,v);b.renderValue(el,x,v);root.VisualizationIntelligence.attach(el,x.controls||{},x.metadata||{});if(x.frames)root.VisualizationIntelligence.registerFrames(el,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frames',spec:x.frames},x);if(x.frame_ops&&x.frame_ops.length)root.VisualizationIntelligence.restyleFrames(el,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frame_style',ops:x.frame_ops});}
+ function apply(command){const vi=root.VisualizationIntelligence,ids=[...document.querySelectorAll('.visualizationintelligence')].map(e=>e.id),id=ids[command.index||0];
+  if(!id)throw Error('VI_TARGET: chart index unavailable');
+  if(command.op==='chart'){const x=revive(command.chart);vi.updateMany([{id:id,option:x.option,controls:x.controls,metadata:x.metadata,preserve:true}]);if(x.frames)vi.registerFrames(id,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frames',spec:x.frames},x);}
+  else if(command.op==='many'){vi.updateMany(command.charts.map(c=>{const x=revive(c.chart);return{id:ids[c.index],option:x.option,controls:x.controls,metadata:x.metadata,preserve:true};}));}
+  else if(command.op==='patch')vi.update(id,revive(command.option),command.settings||{});
+  else if(command.op==='append')vi.append(id,command.params);
+  else if(command.op==='action')vi.action(id,command.action);
+  else if(command.op==='seek')vi.seek(id,command.frame);
+  else if(command.op==='play')vi.play(id,command.settings);
+  else if(command.op==='pause')vi.pause(id);
+  else if(command.op==='select')vi.select(id,command.keys,command.settings);
+  else if(command.op!=='state')throw Error('VI_COMMAND: unsupported operation');
+  return vi.state(id,!!command.include_option);
+ }
+ root.VIPython={mount:mount,revive:revive,apply:apply};
+ document.addEventListener('DOMContentLoaded',()=>{const tag=document.getElementById('vi-python-data');if(!tag)return;const payload=revive(JSON.parse(tag.textContent));tag.remove();payload.charts.forEach(c=>mount(document.getElementById(c.id),c.value));
+ document.querySelectorAll('[data-vi-tabs]').forEach(group=>{const tabs=[...group.querySelectorAll(':scope > [role=tablist] > [role=tab]')];function choose(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j;});requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>choose(i));b.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();choose(n);tabs[n].focus();});});});
+ if(payload.live){const base=payload.live;const post=(kind,value)=>fetch(base+'/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+ const ids=payload.charts.map(c=>c.id);ids.forEach((id,index)=>{post('ready',{index:index,state:root.VisualizationIntelligence.state(id)});['click','viSelection'].forEach(event=>root.VisualizationIntelligence.getChart(id).on(event,p=>post('event',{index:index,event:event,name:p.name,value:p.value,selection:p.selection})));});
+ (async function poll(){while(true){try{const response=await fetch(base+'/events');if(response.status===410)return;const commands=await response.json();for(const command of commands){try{const state=apply(command);await post('ack',{sequence:command.sequence,ok:state.status!=='failed'&&state.status!=='refused',state:state});}catch(e){await post('ack',{sequence:command.sequence,ok:false,error:String(e.message||e)});}}}catch(e){await new Promise(r=>setTimeout(r,500));}}})();}
+ });
+})(window);

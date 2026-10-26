@@ -1,0 +1,145 @@
+"""Autocompletable prepared-data constructors and reusable mixed layers."""
+from __future__ import annotations
+from copy import deepcopy
+from typing import Any, Sequence
+from ._data import frame, transport, identity, columns, VIError
+from .core import Chart, JS
+from .design import merge, design_option, DesignRegistry
+
+
+def layer(y: str, type: str = 'line', *, axis: int = 0, name: str | None = None,
+          stack: str | None = None, color: str | None = None, native: dict | None = None) -> dict:
+    if type not in ('bar','line','area','scatter'): raise VIError('VI_LAYER: use bar, line, area or scatter')
+    if axis not in (0,1): raise VIError('VI_AXIS: axis is 0 or 1')
+    return dict(y=y,type=type,axis=axis,name=name,stack=stack,color=color,native=native or {})
+
+
+def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
+               layers: list[dict] | None = None, group: str | None = None,
+               stacked: bool = False, horizontal: bool = False, keys: str | list[str] | None = None,
+               selection_group: str | None = None, design: dict | str | None = None,
+               registry: DesignRegistry | None = None, native: dict | None = None,
+               width: str | int = '100%', height: str | int = 460, **settings: Any) -> Chart:
+    d=frame(dt); ys=[YVar] if isinstance(YVar,str) else list(YVar)
+    if not ys: raise VIError('VI_MAPPING: nonempty YVar required')
+    ls=[layer(y,kind,stack='total' if stacked else None) for y in ys]+deepcopy(layers or [])
+    cols=[XVar]+[l['y'] for l in ls]+([group] if group else [])
+    key_cols=[keys] if isinstance(keys,str) else list(keys or [])
+    columns(d,cols+key_cols)
+    schema={n:str(d.schema[n]) for n in dict.fromkeys(cols)}
+    axis_type='category' if kind=='bar' or not d[XVar].dtype.is_numeric() else 'value'
+    base=design_option(registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else None)
+    option=merge(base,dict(tooltip=dict(trigger='axis' if kind!='scatter' else 'item'),legend=dict(show=len(ls)>1 or group is not None),
+                         grid=dict(top=75,right=75,bottom=65,left=70,containLabel=True),xAxis=dict(type=axis_type),yAxis=dict(type='value')))
+    sources=[];series=[]
+    groups=d[group].unique(maintain_order=True).to_list() if group else [None]
+    for gi,g in enumerate(groups):
+        sub=d.filter(d[group].is_null() if g is None else d[group]==g) if group else d
+        src,sch=transport(sub,cols,text={XVar} if axis_type=='category' and sub[XVar].dtype.is_integer() else set())
+        if key_cols:
+            src['.vi_selection_key']=identity(sub,key_cols)
+        sources.append(dict(id=f'vi:data:{gi}',dimensions=list(src),source=src))
+        for j,l in enumerate(ls):
+            s=dict(id=f'vi:{gi}:{j}:{l["y"]}',name=l.get('name') or (str(g)+' / ' if group else '')+l['y'],type='line' if l['type']=='area' else l['type'],
+                   datasetIndex=gi,encode=dict(x=l['y'] if horizontal else XVar,y=XVar if horizontal else l['y']),
+                   yAxisIndex=l.get('axis',0),showSymbol=l['type']=='scatter')
+            if horizontal: s.pop('yAxisIndex');s['xAxisIndex']=l.get('axis',0)
+            if l.get('stack'):s['stack']=l['stack']
+            for key in ('smooth','symbol'):
+                if key in l:s[key]=l[key]
+            if 'show_symbol' in l:s['showSymbol']=l['show_symbol']
+            if 'line_width' in l:s['lineStyle']=dict(width=l['line_width'])
+            if 'opacity' in l:s.setdefault('itemStyle',{})['opacity']=l['opacity']
+            if 'symbol_size' in l:s['symbolSize']=l['symbol_size']
+            if 'labels' in l:s['label']=dict(show=l['labels'])
+            if l['type']=='area':s['areaStyle']={}
+            if l.get('color'):s['itemStyle']=dict(color=l['color'])
+            if key_cols:s.update(viKeyDimension='.vi_selection_key',selectedMode='multiple')
+            series.append(merge(s,l.get('native',{})))
+    option.update(dataset=sources,series=series)
+    if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
+    if any(l.get('axis')==1 for l in ls):
+        a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]
+    recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',
+                mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {})),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
+    # Null optional constructor arguments remain explicit and portable.
+    controls=dict(renderer='canvas',update='replace',group=selection_group or '',connect=False)
+    c=Chart(option,controls=controls,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',roles=dict(x=XVar,y=ys),schema=schema),
+            recipe=recipe,datasets={'data':d},width=width,height=height,designs=registry)
+    return c.customize(native=native,**settings)
+
+
+def Bars(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+    x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
+    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
+    legend: bool = True, tooltip: bool = True, labels: bool = False, zoom: bool = False,
+    palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
+    padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
+    x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
+    background: str | None = None, foreground: str | None = None,
+    design: dict | str | None = None, registry: DesignRegistry | None = None,
+    on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
+    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    """Plot supplied columns directly; native ECharts options override presentation."""
+    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    # Unspecified optional choices preserve the semantic design defaults.
+    args={k:v for k,v in args.items() if v is not None}
+    return _cartesian(dt,XVar,YVar,kind="bar",**args)
+
+
+def Lines(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+    x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
+    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
+    legend: bool = True, tooltip: bool = True, labels: bool = False, zoom: bool = False,
+    palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
+    padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
+    x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
+    background: str | None = None, foreground: str | None = None,
+    design: dict | str | None = None, registry: DesignRegistry | None = None,
+    on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
+    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    """Plot supplied columns directly; native ECharts options override presentation."""
+    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    # Unspecified optional choices preserve the semantic design defaults.
+    args={k:v for k,v in args.items() if v is not None}
+    return _cartesian(dt,XVar,YVar,kind="line",**args)
+
+
+def Areas(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+    x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
+    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
+    legend: bool = True, tooltip: bool = True, labels: bool = False, zoom: bool = False,
+    palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
+    padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
+    x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
+    background: str | None = None, foreground: str | None = None,
+    design: dict | str | None = None, registry: DesignRegistry | None = None,
+    on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
+    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    """Plot supplied columns directly; native ECharts options override presentation."""
+    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    # Unspecified optional choices preserve the semantic design defaults.
+    args={k:v for k,v in args.items() if v is not None}
+    return _cartesian(dt,XVar,YVar,kind="area",**args)
+
+
+def Points(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+    x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
+    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
+    legend: bool = True, tooltip: bool = True, labels: bool = False, zoom: bool = False,
+    palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
+    padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
+    x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
+    background: str | None = None, foreground: str | None = None,
+    design: dict | str | None = None, registry: DesignRegistry | None = None,
+    on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
+    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    """Plot supplied columns directly; native ECharts options override presentation."""
+    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    # Unspecified optional choices preserve the semantic design defaults.
+    args={k:v for k,v in args.items() if v is not None}
+    return _cartesian(dt,XVar,YVar,kind="scatter",**args)

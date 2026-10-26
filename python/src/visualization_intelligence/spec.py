@@ -1,0 +1,137 @@
+"""Native compiler for the authoritative visualizationintelligence.spec 1.0."""
+from __future__ import annotations
+from copy import deepcopy
+import inspect
+import json
+from pathlib import Path
+from typing import Any
+import polars as pl
+from ._data import VIError, frame, transport
+from .core import Chart, JS
+from .design import DesignRegistry, merge
+
+_FIELDS={'contract','version','family','data','mapping','args','layers','style','native','children','interactions','frames','design'}
+
+def spec(family: str, data: str | None = None, *, mapping: dict | None = None, args: dict | None = None,
+         layers: list | None = None, style: dict | None = None, native: dict | None = None,
+         children: list | None = None, interactions: dict | None = None, frames: dict | None = None, design: str | None = None) -> dict:
+    s=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data=data,mapping=mapping or {},args=args or {},layers=layers or [],style=style or {},native=native or {},children=children or [],interactions=interactions or {},frames=frames,design=design)
+    validate_spec(s);return s
+
+
+def validate_spec(s: dict) -> None:
+    if not isinstance(s,dict) or s.get('contract')!='visualizationintelligence.spec' or s.get('version')!='1.0':raise VIError('SPEC_VERSION: expected shared spec 1.0')
+    if set(s)-_FIELDS:raise VIError(f'SPEC_FIELD: unknown fields {set(s)-_FIELDS}')
+    if not isinstance(s.get('family'),str) or not s['family']:raise VIError('SPEC_FAMILY: nonempty family required')
+    for k in ('mapping','args','style','native','interactions'):
+        if not isinstance(s.get(k,{}),dict) and s.get(k)!=[]:raise VIError(f'SPEC_STRUCTURE: {k} requires an object')
+    if s.get('data') is not None and not isinstance(s['data'],str):raise VIError('SPEC_DATA: reference must be a name')
+    if set(s.get('mapping') or {})&set(s.get('args') or {}):raise VIError('SPEC_ARGUMENT: duplicated mapping/argument')
+    if set(s.get('args') or {})&{'data','dt','native','options','layers','controls'}:raise VIError('SPEC_ARGUMENT: reserved argument')
+    if not isinstance(s.get('layers',[]),list) or not isinstance(s.get('children',[]),list):raise VIError('SPEC_STRUCTURE: children/layers are arrays')
+    for child in s.get('children',[]):validate_spec(child)
+
+
+def modify_spec(s: dict, **patch: Any) -> dict:
+    out=deepcopy(s);out.update(deepcopy(patch));validate_spec(out);return out
+
+
+def _refs(value, data):
+    if isinstance(value,dict):
+        if set(value)=={'javascript'}:return JS(value['javascript'])
+        if set(value)=={'data_ref'}:
+            if value['data_ref'] not in data:raise VIError(f"SPEC_DATA: missing external reference {value['data_ref']}")
+            return data[value['data_ref']]
+        return {k:_refs(v,data) for k,v in value.items()}
+    if isinstance(value,list):return [_refs(v,data) for v in value]
+    return value
+
+
+def _constructors():
+    from .charts import Bars,Lines,Areas,Points
+    from .advanced import Forest,Surface3D,Points3D,Path3D,Vectors3D,Heatmap,Candles,Pie,Scene,Sankey
+    return dict(Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,Surface3D=Surface3D,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,
+                vi_bar=Bars,vi_line=Lines,vi_area=Areas,vi_scatter=Points,vi_points_3d=Points3D,vi_path_3d=Path3D,vi_vectors_3d=Vectors3D,vi_sankey=Sankey)
+
+
+def _native_refs(value,data):
+    v=_refs(value,data)
+    def convert(x):
+        if isinstance(x,pl.DataFrame):return transport(x,x.columns)[0]
+        if isinstance(x,dict):return {k:convert(y) for k,y in x.items()}
+        if isinstance(x,list):return [convert(y) for y in x]
+        return x
+    return convert(v)
+
+
+def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegistry | None = None) -> Chart:
+    validate_spec(s);data=data or {};designs=designs or DesignRegistry();family=s['family']
+    if s.get('frames'):
+        from .experience import _evolve
+        return _evolve(s,data,designs)
+    if s.get('children'):
+        if family not in ('board','tabs','sections'):raise VIError('SPEC_COMPOSITION: children require board/tabs/sections')
+        from .experience import Composition
+        children=[]
+        for child in s['children']:
+            c=deepcopy(child);c['style']=merge(s.get('style') or {},c.get('style') or {})
+            if not c.get('design'):c['design']=s.get('design')
+            children.append(from_spec(c,data,designs=designs))
+        return Composition(children,kind=family,**(s.get('args') or {}))
+    if family=='native':
+        if s.get('data') or s.get('mapping') or s.get('layers'):raise VIError('SPEC_NATIVE: use external data_ref inside native options')
+        c=Chart(_native_refs(s.get('native') or {},data))
+    else:
+        constructors=_constructors()
+        if family not in constructors:
+            from .discovery import capabilities
+            names={n['name'] for row in capabilities() if row['id']==family for n in row.get('discovery',{}).get('constructors',[]) if n['name'] in constructors}
+            if len(names)!=1:raise VIError(f'SPEC_FAMILY: {family!r} is unavailable or ambiguous in Python; inspect capabilities()')
+            family=next(iter(names))
+        fun=constructors[family];args=_refs(s.get('args') or {},data);mapping=deepcopy(s.get('mapping') or {})
+        if family in ('vi_bar','vi_line','vi_area','vi_scatter'):
+            mapping={dict(x='XVar',y='YVar').get(k,k):v for k,v in mapping.items()}
+        if s.get('data'):
+            if s['data'] not in data:raise VIError(f"SPEC_DATA: missing dataset {s['data']!r}")
+            args['dt']=data[s['data']]
+        args.update(mapping)
+        if s.get('layers'):
+            args['layers']=[{('native' if k=='options' else k):v for k,v in _refs(l,data).items()} for l in s['layers']]
+        if 'orientation' in args:args['horizontal']=args.pop('orientation')=='horizontal'
+        if 'stack' in args:args['stacked']=bool(args.pop('stack'))
+        if 'x_min' in args or 'x_max' in args:args['xlim']=(args.pop('x_min',None),args.pop('x_max',None))
+        if 'y_min' in args or 'y_max' in args:args['ylim']=(args.pop('y_min',None),args.pop('y_max',None))
+        interactions=s.get('interactions') or {};sel=interactions.get('selection')
+        if sel:args['keys']=sel.get('keys')
+        if interactions.get('group'):args['selection_group']=interactions['group']
+        args['native']=_native_refs(s.get('native') or {},data)
+        args['registry']=designs
+        if s.get('style') or s.get('design'):
+            args['design']=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
+        try:c=fun(**args)
+        except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
+    interactions=_refs(s.get('interactions') or {},data)
+    for key in ('renderer','group','connect','on'):
+        if key in interactions:c._controls[key]=interactions[key]
+    if set(interactions)-{'renderer','group','connect','on','selection'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')
+    c._recipe=deepcopy(s);c._designs=designs
+    # Keep external references, not a JSON copy of observations.
+    used=set()
+    def refs(x):
+        if isinstance(x,dict):
+            if isinstance(x.get('data_ref'),str):used.add(x['data_ref'])
+            if isinstance(x.get('data'),str):used.add(x['data'])
+            for v in x.values():refs(v)
+        elif isinstance(x,list):
+            for v in x:refs(v)
+    refs(s);c._datasets={k:frame(data[k]) for k in used if k in data}
+    return c
+
+
+def write_spec(value: dict,path: str | Path) -> Path:
+    from .core import dumps
+    validate_spec(value);path=Path(path);path.write_text(dumps(value),encoding='utf-8');return path
+
+
+def read_spec(path: str | Path) -> dict:
+    value=json.loads(Path(path).read_text(encoding='utf-8'));validate_spec(value);return value

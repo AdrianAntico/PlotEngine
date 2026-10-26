@@ -1,0 +1,117 @@
+"""Represent supplied scientific geometry and analytical results; never estimate."""
+from __future__ import annotations
+from copy import deepcopy
+from typing import Any
+import polars as pl
+from ._data import frame, transport, columns, identity, VIError
+from .core import Chart, JS
+from .design import design_option, merge, DesignRegistry
+from .charts import Bars, Lines, layer
+
+
+def _chart(option, family, datasets, mapping=None, args=None, **settings):
+    registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
+    selected=registry.get(d) if isinstance(d,str) and registry else d if isinstance(d,dict) else None
+    base=design_option(selected)
+    if any(k in option for k in ('xAxis3D','grid3D')):
+        base.pop('xAxis',None);base.pop('yAxis',None)
+        axis=dict(axisLabel=dict(color='#e5edf9' if selected and selected.get('mode')=='dark' else '#27364b'),nameTextStyle=dict(color='#e5edf9' if selected and selected.get('mode')=='dark' else '#27364b'))
+        for k in ('xAxis3D','yAxis3D','zAxis3D'):option[k]=merge(axis,option.get(k,{}))
+    elif not any(k in option for k in ('xAxis','yAxis')):base.pop('xAxis',None);base.pop('yAxis',None)
+    out=merge(base,option)
+    recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
+                mapping=mapping or {},args=args or {},style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
+    c=Chart(out,recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True))
+    return c.customize(native=native,**settings)
+
+
+def _geometry(dt,x,y,z,kind,*,name,**settings):
+    d=frame(dt);s,sch=transport(d,[x,y,z]);rows=[list(v) for v in zip(s[x],s[y],s[z])]
+    axes={k:dict(type='value',name=n) for k,n in [('xAxis3D',x),('yAxis3D',y),('zAxis3D',z)]}
+    option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,
+                series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=7)])
+    c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),**settings);c._metadata['schema']=sch;return c
+
+def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: dict | str | None = None,
+              registry: DesignRegistry | None = None,native: dict | None = None,**settings) -> Chart:
+    return _geometry(dt,x,y,z,'surface',name='Surface3D',title=title,design=design,registry=registry,native=native,**settings)
+
+def Points3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+    return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,**settings)
+
+def Path3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+    return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)
+
+def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,title=None,**settings) -> Chart:
+    d=frame(dt);names=[x,y,z,xend,yend,zend];s,_=transport(d,names)
+    rows=[dict(coords=[list(v[:3]),list(v[3:])]) for v in zip(*(s[n] for n in names))]
+    option=dict(grid3D={},xAxis3D=dict(type='value'),yAxis3D=dict(type='value'),zAxis3D=dict(type='value'),
+                series=[dict(id='vi:vectors',type='lines3D',coordinateSystem='cartesian3D',data=rows,lineStyle=dict(width=2))])
+    return _chart(option,'vi_vectors_3d',{'data':d},dict(zip(names,names)) if False else dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend),title=title,**settings)
+
+_INTERVAL=JS("""function(p,api){var c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:'#2563eb',lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:'#2563eb'}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:'#2563eb'}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:'#2563eb'}}]};}""")
+
+def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,**settings) -> Chart:
+    d=frame(dt);s,_=transport(d,[label,estimate,lower,upper]);rows=[list(v) for v in zip(s[estimate],s[label],s[lower],s[upper])]
+    option=dict(xAxis=dict(type='value'),yAxis=dict(type='category',data=s[label]),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),
+                series=[dict(id='vi:interval',type='custom',renderItem=_INTERVAL,data=rows,encode=dict(x=[0,2,3],y=1))])
+    if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,data=[dict(xAxis=reference)])))
+    return _chart(option,'Forest',{'data':d},dict(label=label,estimate=estimate,lower=lower,upper=upper),title=title,**settings)
+
+
+def Distribution(dt: Any,x: str,y: str,*,kind: str = 'density',title=None,**settings) -> Chart:
+    if kind not in ('density','histogram','qq'):raise VIError('VI_DISTRIBUTION: supply density, histogram or qq coordinates')
+    c=(Bars if kind=='histogram' else Lines)(dt,x,y,title=title,**settings)
+    # This public convenience is represented using existing Lines/Bars specs; no
+    # new shared family and no binning, smoothing, quantiles or density estimation.
+    return c
+
+
+def Heatmap(dt: Any,XVar: str,YVar: str,ZVar: str,*,title=None,**settings) -> Chart:
+    d=frame(dt);s,_=transport(d,[XVar,YVar,ZVar]);xs=list(dict.fromkeys(s[XVar]));ys=list(dict.fromkeys(s[YVar]));xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
+    rows=[[xi[x],yi[y],v] for x,y,v in zip(s[XVar],s[YVar],s[ZVar])];values=[v for v in s[ZVar] if v is not None]
+    option=dict(xAxis=dict(type='category',data=xs),yAxis=dict(type='category',data=ys),visualMap=dict(min=min(values,default=0),max=max(values,default=1),calculable=True),series=[dict(type='heatmap',id='vi:heatmap',data=rows)])
+    return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),title=title,**settings)
+
+
+def Candles(dt: Any,XVar: str,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,title=None,**settings) -> Chart:
+    d=frame(dt);s,_=transport(d,[XVar,Open,Close,Low,High]);rows=[list(v) for v in zip(s[Open],s[Close],s[Low],s[High])]
+    return _chart(dict(xAxis=dict(type='category',data=s[XVar]),yAxis=dict(type='value'),series=[dict(type='candlestick',id='vi:candles',data=rows)]),'Candles',{'data':d},dict(XVar=XVar,Open=Open,Close=Close,Low=Low,High=High),title=title,**settings)
+
+
+def Pie(dt: Any,LabelVar: str,ValueVar: str,*,title=None,**settings) -> Chart:
+    d=frame(dt);s,_=transport(d,[LabelVar,ValueVar]);return _chart(dict(series=[dict(type='pie',id='vi:pie',radius=['0%','70%'],data=[dict(name=n,value=v) for n,v in zip(s[LabelVar],s[ValueVar])])]),'Pie',{'data':d},dict(LabelVar=LabelVar,ValueVar=ValueVar),title=title,**settings)
+
+
+def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
+          x: str | None = None,y: str | None = None,layout: str | None = None,title=None,selection_group: str | None = None,**settings) -> Chart:
+    d=frame(nodes);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
+    marks=[]
+    for i,n in enumerate(s[id]):
+        m=dict(id=n,name=s.get(label,s[id])[i],viKey=key[i],symbolSize=35)
+        if x and y:m.update(x=s[x][i],y=s[y][i])
+        marks.append(m)
+    links=[];datasets={'nodes':d}
+    if relationships is not None:
+        edges=frame(relationships);columns(edges,[source,target]);src,_=transport(edges,[source,target]);datasets['relationships']=edges
+        # Structural endpoints only; supplied weights/estimates are not assessed.
+        if any(v not in set(s[id]) for c in (source,target) for v in src[c]):raise VIError('VI_RELATIONSHIP: endpoint missing from supplied nodes')
+        links=[dict(source=a,target=b,lineStyle=dict(curveness=.25 if a==b else .12)) for a,b in zip(src[source],src[target])]
+    option=dict(series=[dict(type='graph',id='vi:process',layout=layout or ('none' if x and y else 'force'),roam=True,selectedMode='multiple',data=marks,links=links,
+                            edgeSymbol=['none','arrow'],label=dict(show=True),force=dict(repulsion=250,edgeLength=100))])
+    args=dict(nodes={'data_ref':'nodes'},id=id,label=label,source=source,target=target,x=x,y=y,layout=layout,selection_group=selection_group)
+    if relationships is not None:args['relationships']={'data_ref':'relationships'}
+    c=_chart(option,'Scene',datasets,args=args,title=title,**settings);c._controls['group']=selection_group or '';return c
+
+
+def Network(nodes: Any,relationships: Any,**settings) -> Chart:
+    return Scene(nodes,relationships,**settings)
+
+
+def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',source: str='source',target: str='target',**settings) -> Chart:
+    return Scene(states,transitions,id=id,label=label,source=source,target=target,**settings)
+
+
+def Sankey(dt: Any,source: str,target: str,value: str,*,title=None,**settings) -> Chart:
+    d=frame(dt);s,_=transport(d,[source,target,value]);names=list(dict.fromkeys(s[source]+s[target]));links=[dict(source=a,target=b,value=v) for a,b,v in zip(s[source],s[target],s[value])]
+    return _chart(dict(series=[dict(id='vi:sankey',type='sankey',data=[dict(name=n) for n in names],links=links)]),'vi_sankey',{'data':d},dict(source=source,target=target,value=value),title=title,**settings)

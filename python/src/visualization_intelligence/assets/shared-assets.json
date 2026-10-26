@@ -1,0 +1,59 @@
+{
+  "source_sha": "9081d39914ee267eff9cb892abac4728f31c699b",
+  "echarts": "6.1.0",
+  "echarts_gl": "2.1.0",
+  "files": {
+    "echarts.min.js": {
+      "source": "inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js",
+      "sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57"
+    },
+    "echarts-gl.min.js": {
+      "source": "inst/htmlwidgets/lib/echarts-gl-2.1.0/echarts-gl.min.js",
+      "sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842"
+    },
+    "vi-selection.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-selection.js",
+      "sha256": "7c0d8b2a54efc8a1f276502448b8759536a9b6c36213724ba06c85c2f207dc36"
+    },
+    "vi-live.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
+      "sha256": "45a2744081f8c3cc49c426a462843acdc4ff6d7ce538a4545031dec02e5ba208"
+    },
+    "vi-player.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
+      "sha256": "220c220feb934694573dab6d854e0ce2dab1d0696849aff8847be1494044c5f1"
+    },
+    "visualizationintelligence.js": {
+      "source": "inst/htmlwidgets/visualizationintelligence.js",
+      "sha256": "b70a41dd620781fb0bf5c65490d5550d1a142731ecf959114dff109e33bc7bfd"
+    },
+    "capabilities.json": {
+      "source": "inst/catalog/visualization-capabilities-0.3.0.json",
+      "sha256": "7019d2ac2c430f9514c261363c7093c0d0771835331bf2f4b99335f7b0c6970e"
+    },
+    "spec.schema.json": {
+      "source": "inst/schema/visualization-spec-1.0.json",
+      "sha256": "b98ebdfd02c7052c4cacae4e66ad6df0a88e9b38e0d2f455a83ea509f0af91df"
+    },
+    "CONTRACT.md": {
+      "source": "CONTRACT.md",
+      "sha256": "0a75a379514125e0237c08d76ea9a5e89098b2b3b59bb5ab42d0114df7a8814d"
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+    },
+    "LICENSE.echarts": {
+      "source": "inst/htmlwidgets/lib/echarts-6.1.0/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "NOTICE.echarts": {
+      "source": "inst/htmlwidgets/lib/echarts-6.1.0/NOTICE",
+      "sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784"
+    },
+    "LICENSE.echarts-gl": {
+      "source": "inst/htmlwidgets/lib/echarts-gl-2.1.0/LICENSE",
+      "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4"
+    }
+  }
+}

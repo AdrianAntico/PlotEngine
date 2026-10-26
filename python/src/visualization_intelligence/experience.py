@@ -1,0 +1,87 @@
+"""Existing supplied frames and coordinated DOM compositions, one chart lifecycle."""
+from __future__ import annotations
+from copy import deepcopy
+from typing import Any
+import polars as pl
+from .core import Chart
+from ._data import frame, columns, identity, scalar, VIError
+from .design import DesignRegistry
+
+
+def _rename(s, names):
+    if isinstance(s,dict):return {k:(names.get(v,v) if k in ('data','data_ref') and isinstance(v,str) else _rename(v,names)) for k,v in s.items()}
+    if isinstance(s,list):return [_rename(x,names) for x in s]
+    return s
+
+class Composition(Chart):
+    def __init__(self, charts: list[Chart], *, kind='board',columns: int=2,titles: list[str] | None=None,height=460,width='100%',label='Analytical views'):
+        if not charts or any(not isinstance(c,Chart) for c in charts):raise VIError('VI_DISPLAY: nonempty VI charts required')
+        if kind not in ('board','tabs','sections') or columns<1:raise VIError('VI_DISPLAY: invalid kind/columns')
+        super().__init__({},width=width,height=height);self.charts=tuple(charts);self.kind=kind;self.columns=columns
+        self.titles=list(titles or [f'View {i+1}' for i in range(len(charts))]);self.label=label
+        if len(self.titles)!=len(charts):raise VIError('VI_DISPLAY: one title per chart required')
+        children=[];datasets={};entries={}
+        for i,c in enumerate(charts):
+            names={k:f'view_{i}_{k}' for k in c._datasets};children.append(_rename(c.to_spec(),names));datasets.update({names[k]:v for k,v in c._datasets.items()})
+            for name,value in c._designs._entries.items():
+                if name in entries and entries[name]!=value:raise VIError('VI_DESIGN: conflicting registered designs in composition')
+                entries[name]=value
+        self._datasets=datasets;self._designs=DesignRegistry(entries)
+        self._recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label),children=children)
+    def customize(self,**settings):
+        return Composition([c.customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label)
+    def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])
+
+def Display(*charts: Chart, columns: int=2, titles: list[str] | None=None,height=460,width='100%') -> Composition:
+    return Composition(list(charts),columns=columns,titles=titles,height=height,width=width)
+
+def Tabs(*charts: Chart,titles: list[str] | None=None,height=460,label='Analytical views') -> Composition:
+    return Composition(list(charts),kind='tabs',titles=titles,height=height,label=label)
+
+def Sections(*charts: Chart,titles: list[str] | None=None,height=460,label='Analytical sections') -> Composition:
+    return Composition(list(charts),kind='sections',titles=titles,height=height,label=label)
+
+
+def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | list[str],scenario: str | list[str] | None=None,
+              type: str='line',interval: int=1000,loop: bool=False,autoplay: bool=False,playback_group: str | None=None,title=None,**settings) -> Chart:
+    from .spec import spec,from_spec
+    family={'bar':'Bars','line':'Lines','area':'Areas','scatter':'Points'}.get(type)
+    if family is None:raise VIError('VI_EVOLUTION: bar/line/area/scatter supplied frames supported')
+    s=spec(family,'data',mapping=dict(XVar=XVar,YVar=YVar),args=dict(title=title,**settings),frames=dict(data_ref='data',time=time,keys=[keys] if isinstance(keys,str) else keys,scenario=[scenario] if isinstance(scenario,str) else scenario or [],interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group))
+    return from_spec(s,{'data':dt})
+
+
+def _evolve(s,data,designs):
+    from .spec import from_spec
+    fr=s['frames'];ref=fr.get('data_ref')
+    if ref not in data or not s.get('data'):raise VIError('SPEC_FRAMES: external frame reference and constructor data reference required')
+    d=frame(data[ref]);time=fr.get('time');keys=fr.get('keys');scenario=fr.get('scenario') or []
+    keys=[keys] if isinstance(keys,str) else keys;scenario=[scenario] if isinstance(scenario,str) else scenario
+    if not time or not keys:raise VIError('SPEC_FRAMES: supplied time and keys required')
+    columns(d,scenario+[time]+keys)
+    groups=d.partition_by(scenario+[time],maintain_order=True)
+    if not groups:raise VIError('SPEC_FRAMES: empty frame collection')
+    # Sort only the small frame registry; never reorder supplied observations.
+    if fr.get('frame_order','time')=='time':groups=sorted(groups,key=lambda g:tuple(str(g[n][0]) for n in scenario)+(g[time][0],))
+    options=[];frame_keys=[];labels=[];scenario_keys=[];time_keys=[];scenario_labels={}
+    recipe=deepcopy(s);recipe['frames']=None
+    original=None
+    for i,g in enumerate(groups):
+        dataset=dict(data);dataset[s['data']]=g
+        chart=from_spec(recipe,dataset,designs=designs)
+        if original is None:original=chart
+        sk=str(tuple(g[n][0] for n in scenario)) if scenario else 'all'
+        tk=str(g[time].cast(pl.String)[0]);fk=str((sk,tk))
+        if fk in frame_keys:raise VIError('VI_FRAMES: duplicate supplied frame identity')
+        frame_keys.append(fk);labels.append(tk);scenario_keys.append(sk);time_keys.append(tk);scenario_labels[sk]=', '.join(f'{n}={g[n][0]}' for n in scenario) or 'All supplied states'
+        chart._metadata['frame']=dict(key={n:scalar(g[n][0],text=True) for n in scenario+[time]},index=i+1)
+        options.append(dict(widget=dict(option=chart._option,controls=chart._controls),metadata=chart._metadata))
+    scenarios=list(scenario_labels)
+    nav=dict(scenarios=scenarios,scenario_keys=scenario_keys,scenario_labels=list(scenario_labels.values()),scenario_names=scenario,time_name=time,time_labels=labels,time_keys=time_keys,
+             positions=[[i+1 for i,k in enumerate(scenario_keys) if k==sc] for sc in scenarios],order=fr.get('frame_order','time'))
+    index=fr.get('index',1)
+    if not isinstance(index,int) or not 1<=index<=len(options):raise VIError('VI_FRAME_INDEX: one-based supplied frame index required')
+    selected=options[index-1]
+    original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
+              navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=True)
+    original._recipe=deepcopy(s);original._datasets={k:frame(v) for k,v in data.items()};return original

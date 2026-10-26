@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visualization-intelligence"
+version = "0.1.0"
+description = "Native Polars analytical visualization using the shared VisualizationIntelligence ECharts renderer"
+requires-python = ">=3.10"
+dependencies = ["polars>=1.30,<2"]
+license = {text = "AGPL-3.0-or-later"}
+readme = "README.md"
+authors = [{name = "VisualizationIntelligence contributors"}]
+
+[project.optional-dependencies]
+pandas = ["pandas>=2", "pyarrow>=14"]
+notebook = ["ipython>=8"]
+test = ["pytest>=8", "pandas>=2", "pyarrow>=14"]
+
+[project.urls]
+Repository = "https://github.com/AdrianAntico/VisualizationIntelligence"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+visualization_intelligence = ["py.typed", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
