@@ -62,7 +62,7 @@
 }
 
 .vi_style_apply_r <- function(option,ops) {
- set<-function(x,path,op){key<-path[[1]];at<-if(is.null(names(x)))as.integer(key)+1L else key
+ set<-function(x,path,op){key<-path[[1]];at<-if(is.null(names(x))&&grepl("^[0-9]+$",key))as.integer(key)+1L else key
   if(length(path)==1L){if(isTRUE(op$remove))x[at]<-NULL else x[at]<-list(op$value)} else x[at]<-list(set(x[[at]],path[-1L],op));x}
  for(op in ops)option<-set(option,unlist(op$path,use.names=FALSE),op)
  option

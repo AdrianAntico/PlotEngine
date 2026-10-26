@@ -165,7 +165,7 @@
   }
   function run(x) {
     if(x.op==='batch')return batch(x);
-    var t=target(x.id),s=state(t),mutating=false,known=false,complete=null;
+    var t=target(x.id),s=state(t),entryRevision=s.revision,mutating=false,known=false,complete=null;
     // A stale packet must not replace the current successful request/status.
     if(x.token && Number.isInteger(x.request) && (s.tokens[x.token] || 0)>=x.request) {
       s.rejection={request:{token:x.token,sequence:x.request},error:'VI_UPDATE_STALE: duplicate/out-of-order request'};
@@ -237,7 +237,10 @@
         object(x.action,'VI_ACTION');if(typeof x.action.type!=='string')throw new Error('VI_ACTION: type required');
         complete=watch(t,s);mutating=true;var identityAction=root.VISelection&&root.VISelection.has(t.chart)&&['select','unselect','toggleSelect'].indexOf(x.action.type)>=0;var action=identityAction?Object.assign({},x.action,{escapeConnect:true}):x.action;t.chart.dispatchAction(action,x.options);if(identityAction)root.VISelection.adopt(t.chart);
       } else throw new Error('VI_UPDATE_OPERATION: unsupported command');
-      s.revision++;s.status='applied';s.stage='model_applied';s.error=null;
+      // Frame operations delegate painting to the existing batch lifecycle.
+      // Keep its revision so its finished listener remains attributable to this paint.
+      var delegated=['frames','playback','frame_style'].includes(x.op)&&s.revision!==entryRevision;
+      if(!delegated)s.revision++;s.status='applied';if(!delegated||s.stage!=='render_finished')s.stage='model_applied';s.error=null;
       // Acknowledgement is explicitly model application, not a claim of animation completion.
       var result=emit(t,false);if(complete)complete(s.revision);return result;
     } catch(e) {

@@ -116,11 +116,11 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   patch<-.vi_presentation_merge(config$native,.vi_presentation_patch(vi_plot_option(chart),values,provided))
   if("padding"%in%provided&&!is.null(values$padding))patch<-.vi_object_merge(patch,list(grid=.vi_display_grid(values$padding,config$legend$position=="bottom")))
   if("font_family"%in%provided){.vi_hl_text(values$font_family,"font_family");patch<-.vi_object_merge(patch,list(textStyle=list(fontFamily=if(is.null(values$font_family))vi_null() else values$font_family)))}
-  if("font_family"%in%provided&&!is.null(values$font_family)) {
+  if("font_family"%in%provided) {
     option<-vi_plot_option(chart)
     for(key in intersect(c("xAxis","yAxis"),names(option))) {
       axes<-.vi_config_components(option[[key]]);prior<-.vi_config_components(patch[[key]])
-      patch[[key]]<-lapply(seq_along(axes),function(i){a<-if(length(prior)>=i)prior[[i]] else list();a$axisLabel$fontFamily<-values$font_family;a$nameTextStyle$fontFamily<-values$font_family;a})
+      patch[[key]]<-lapply(seq_along(axes),function(i){a<-if(length(prior)>=i)prior[[i]] else list();a$axisLabel$fontFamily<-if(is.null(values$font_family))vi_null() else values$font_family;a$nameTextStyle$fontFamily<-if(is.null(values$font_family))vi_null() else values$font_family;a})
     }
   }
   if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))

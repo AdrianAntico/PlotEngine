@@ -187,8 +187,8 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if("labels"%in%provided)p$itemPayload$labelShow<-if(inherits(values$labels,"vi_labels"))!identical(values$labels$show,FALSE) else isTRUE(values$labels)
     if(any(c("font_size","font_family")%in%provided)) {
      prior<-ss[[i]]$itemPayload$font
-     size<-if("font_size"%in%provided)values$font_size else as.numeric(sub(".*?([0-9]+)px.*","\\1",prior))
-     family<-if("font_family"%in%provided)values$font_family else sub("^.*?[0-9]+px *","",prior)
+     size<-if("font_size"%in%provided)if(is.null(values$font_size))13 else values$font_size else as.numeric(sub(".*?([0-9]+)px.*","\\1",prior))
+     family<-if("font_family"%in%provided)if(is.null(values$font_family))"sans-serif" else values$font_family else sub("^.*?[0-9]+px *","",prior)
      p$itemPayload$font<-paste0("600 ",size,"px ",family)
     }
     if(length(patch$series)<length(ss))length(patch$series)<-length(ss)
@@ -201,7 +201,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(n=="background")patch$backgroundColor<-v
     if(n=="palette")patch$color<-unname(v)
     if(n=="font_size")patch$textStyle$fontSize<-v
-    if(n=="font_family")patch$textStyle$fontFamily<-v
+    if(n=="font_family"){.vi_hl_text(v,"font_family");patch$textStyle$fontFamily<-if(is.null(v))vi_null() else v}
     if(n=="foreground") {
       patch$textStyle$color<-v;patch$title$textStyle$color<-v
       patch$legend$textStyle$color<-v;patch$tooltip$textStyle$color<-v
@@ -213,7 +213,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
       if(v%in%c("left","right")){patch$legend$orient<-"vertical";patch$legend$top<-"middle";patch$legend[[v]]<-12}
     }
     if(n=="padding"&&!is.null(v))patch$grid<-.vi_display_grid(v,identical(values$legend,"bottom"))
-    if(n=="tooltip_digits"&&!is.null(v)){.vi_parameter_number(v,"tooltip_digits",0,20,integer=TRUE);patch$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",v))}
+    if(n=="tooltip_digits"){if(is.null(v))patch$tooltip$valueFormatter<-vi_clear() else {.vi_parameter_number(v,"tooltip_digits",0,20,integer=TRUE);patch$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",v))}}
     if(n=="zoom") {
       .vi_parameter_flag(v,"zoom",TRUE)
       if(isTRUE(v)&&is.null(option$xAxis))stop("VI_CUSTOMIZE: zoom needs Cartesian 2D axes",call.=FALSE)
@@ -234,7 +234,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(dimension=="x"&&"x_rotate"%in%provided)changes$axisLabel$rotate<-values$x_rotate
     for(bound in c("min","max"))if(paste0(dimension,"_",bound)%in%provided)changes[bound]<-list(values[[paste0(dimension,"_",bound)]])
     if("font_size"%in%provided){changes$axisLabel$fontSize<-values$font_size;changes$nameTextStyle$fontSize<-values$font_size}
-    if("font_family"%in%provided){changes$axisLabel$fontFamily<-values$font_family;changes$nameTextStyle$fontFamily<-values$font_family}
+    if("font_family"%in%provided){changes$axisLabel$fontFamily<-if(is.null(values$font_family))vi_null() else values$font_family;changes$nameTextStyle$fontFamily<-if(is.null(values$font_family))vi_null() else values$font_family}
     if("foreground"%in%provided){changes$axisLabel$color<-values$foreground;changes$nameTextStyle$color<-values$foreground}
     if(length(changes)||(dimension=="y"&&"secondary_label"%in%provided)) {
      if(grepl("Axis3D$",key))axis_intent[[key]]<-lapply(.vi_config_components(option[[key]]),function(a)changes)
