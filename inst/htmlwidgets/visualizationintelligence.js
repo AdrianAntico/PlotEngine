@@ -1,7 +1,27 @@
+(function(){
+  // One document observer releases the existing renderer when a mounted widget leaves.
+  // Hiding a tab or synchronously moving a node keeps its instance intact.
+  var mountedWidgets=new Map(),mountObserver=null;
+  function trackWidget(el,dispose){
+    mountedWidgets.set(el,{dispose:dispose,connected:el.isConnected});
+    if(!mountObserver&&typeof MutationObserver==='function'){
+      mountObserver=new MutationObserver(function(){
+        mountedWidgets.forEach(function(entry,node){
+          if(node.isConnected)entry.connected=true;
+          else if(entry.connected)try{entry.dispose();}catch(e){node.setAttribute('data-vi-dispose-error',String(e.message||e));}
+        });
+      });
+      mountObserver.observe(document.documentElement,{childList:true,subtree:true});
+    }
+  }
+  function untrackWidget(el){
+    mountedWidgets.delete(el);
+    if(!mountedWidgets.size&&mountObserver){mountObserver.disconnect();mountObserver=null;}
+  }
 // Dispose or merge, init, setOption, then chart.on.
 // Option strings are not evaluated. JavaScript functions arrive only as
 // htmlwidgets JS values already placed on the object.
-HTMLWidgets.widget({
+var viDefinition={
   name: "visualizationintelligence",
   type: "output",
   factory: function(el, width, height) {
@@ -21,7 +41,26 @@ HTMLWidgets.widget({
     var captionApplied = false;
     var authoredView = null;
     var glideToken = 0;
+    var glideFrame = null;
     var motionFrom = null;
+
+    function stopGlide() {
+      glideToken += 1;
+      if(glideFrame!==null){cancelAnimationFrame(glideFrame);glideFrame=null;}
+    }
+    function dispose() {
+      stopGlide();
+      unbind();
+      if(observer){observer.disconnect();observer=null;}
+      if(window.VIPlayer)window.VIPlayer.dispose(el);
+      try{if(chartLive())chart.dispose();}
+      finally{
+        chart=null;sourceOption=null;motionFrom=null;authoredView=null;
+        el.__viSuppliedFrame=null;el.__viSuppliedRows=null;
+        el.__viMotionPhase='disposed';el.__viMotionT=null;
+        untrackWidget(el);
+      }
+    }
 
     function plainInit(incoming) {
       var initOpts = {};
@@ -870,6 +909,7 @@ HTMLWidgets.widget({
       }
       mark(controls, bound, connected);
       observe();
+      trackWidget(el,dispose);
     }
 
     function finite3(value) {
@@ -1076,7 +1116,7 @@ HTMLWidgets.widget({
         registeredSeries = registerPainters(controls);
         var mode = updateMode(controls);
         if (mode === "merge" && chartLive()) {
-          glideToken += 1;
+          stopGlide();
           motionFrom = null;
           el.__viMotionPhase = "supplied";
           el.__viMotionT = 1;
@@ -1096,7 +1136,8 @@ HTMLWidgets.widget({
           var nextOption = (x && x.option) || {};
           el.__viSuppliedFrame = nextOption;
           var plan = glidePlan(motionFrom, nextOption);
-          var token = ++glideToken;
+          stopGlide();
+          var token = glideToken;
           var keys = null;
           function applySpatial(option, phase, at) {
             if (!chartLive() || token !== glideToken) return false;
@@ -1122,6 +1163,7 @@ HTMLWidgets.widget({
             var lastPaint = started;
             applySpatial(paintGlide(nextOption, plan, 0), "visual", 0);
             function tick(now) {
+              glideFrame=null;
               if (token !== glideToken || !chartLive()) return;
               if (keys === null && window.VISelection) {
                 try { keys = window.VISelection.capture(chart) || []; } catch (ignore) { keys = []; }
@@ -1140,9 +1182,9 @@ HTMLWidgets.widget({
                 var eased = u * u * (3 - 2 * u);
                 applySpatial(paintGlide(nextOption, plan, eased), "visual", eased);
               }
-              requestAnimationFrame(tick);
+              glideFrame=requestAnimationFrame(tick);
             }
-            requestAnimationFrame(tick);
+            glideFrame=requestAnimationFrame(tick);
           }
           unbind();
           var resetBound = bindHandlers(controls);
@@ -1159,7 +1201,7 @@ HTMLWidgets.widget({
           chart.dispose();
         }
         chart = null;
-        glideToken += 1;
+        stopGlide();
         motionFrom = null;
         el.__viMotionPhase = "supplied";
         el.__viMotionT = 1;
@@ -1178,9 +1220,19 @@ HTMLWidgets.widget({
         }
         resizeTo(newWidth, newHeight);
       },
+      dispose: dispose,
       getChart: function() {
         return chart;
       }
     };
   }
-});
+};
+// The supported class-bound adapter avoids htmlwidgets' per-static-widget global
+// resize/slide closures. VI already observes its own container and disposes that
+// observer. Keep the legacy callback fallback for browsers without ResizeObserver.
+var binding={name:viDefinition.name,type:viDefinition.type,
+  initialize:viDefinition.factory,
+  renderValue:function(el,x,instance){return instance.renderValue(x);}};
+if(typeof ResizeObserver!=='function')binding.resize=function(el,w,h,instance){return instance.resize(w,h);};
+HTMLWidgets.widget(binding);
+})();

@@ -41,7 +41,8 @@
         controls:controlsFromDOM(t.el),tokens:Object.create(null),chart:t.chart,initialized:false,finish:null};
       states.set(t.el,s);
     } else if (s.chart !== t.chart) {
-      s.revision++;s.metadata=null;s.metadata_status='unknown';s.chart=t.chart;s.initialized=false;
+      s.recovery={reason:'external-remount',remounted:true,previous_chart_id:s.chart&&s.chart.id,chart_id:t.chart.id};
+      s.revision++;s.metadata=null;s.metadata_status='unknown';s.chart=t.chart;s.initialized=false;s.stage='model_applied';
       s.controls=controlsFromDOM(t.el);s.finish=null;s.status='externally_reinitialized';
     }
     return s;
