@@ -198,7 +198,7 @@
         // template must not silently disconnect its board/tab consumer.
         if(c.group==null && controlsFromDOM(t.el).group){c.group=controlsFromDOM(t.el).group;c.connect=controlsFromDOM(t.el).connect;}
         checkEngine(t,s,c);
-        var selectedKeys=root.VISelection&&x.preserve&&!x.reset?root.VISelection.capture(t.chart):[];
+        var selectedKeys=root.VISelection&&x.preserve&&!x.reset&&!s.needsRecovery?root.VISelection.capture(t.chart):[];
         var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
         s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
         var recover=!!s.needsRecovery,oldId=t.chart.id;
