@@ -770,6 +770,11 @@
     "sha256": "177875d2855971fa3e0f8c566155359299ae31a4edf0943a1895a11a6ec2865f"
   },
   {
+    "path": "INSTALLED_EXAMPLES.json",
+    "bytes": 498,
+    "sha256": "80aa81eee2387df2e4a33fc245c2e1cc8ae15296f47f02ce5638cbb08f8397e8"
+  },
+  {
     "path": "PROTOCOL.json",
     "bytes": 1311,
     "sha256": "fd1a638cc3d5166c95676ccc0dda5b78c9e03b8019a65812dfd23a1b2776cbad"

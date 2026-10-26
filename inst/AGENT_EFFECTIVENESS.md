@@ -61,3 +61,5 @@ The scripts use `data.table`, registered designs, shared specs and public modifi
 - [Unchanged baseline color replay](agent-effectiveness-3.0/renders/color-replay-dab3e220.png)
 
 Limitations: ranking explanatory subtitles wrap into the plot top at the tested panel width; no blanket typography/accessibility claim. Vector glyph identity selection is not advertised or claimed. Automatic fitting, absent states and unsupplied independence intervals remain unsupported rather than invented. Three development tasks do not establish general agent superiority or Product-Ready 8+ acceptance.
+
+Focused final discovery checks: 429 expectations passed. Clean archive installation `347b715b00911452be29c929bf8effba7c586d5d` ran all three installed examples successfully and verified every evidence-manifest file. Later receipt/documentation commits do not change the tested runtime or transfer fresh-agent execution credit.
