@@ -19,7 +19,7 @@ class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
         self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._commands=Queue(maxsize=256)
         self._event_queue=Queue(maxsize=64);self._event_threads=[]
-        self._sequence=0;self._inflight=set();self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
+        self._sequence=0;self._inflight=set();self._waiters={};self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         from .experience import Composition
         def flatten(c):return [x for child in c.charts for x in flatten(child)] if isinstance(c,Composition) else [c]
         self._templates=dict(enumerate(flatten(chart)))
@@ -64,10 +64,11 @@ class LiveSession:
                         if type(seq) is not int or type(data.get('ok')) is not bool:return self.reply(400,{})
                         if ('state' in data or data['ok']) and not isinstance(data.get('state'),dict):return self.reply(400,{})
                         # A retried delivery cannot rewrite the first completion.
-                        if seq in owner._acks:return self.reply(200,{'ok':True})
+                        if seq in owner._acks or owner._waiters.get(seq):return self.reply(200,{'ok':True})
                         if seq not in owner._inflight:return self.reply(400,{})
                         owner._inflight.remove(seq)
                         data['late']=seq in owner._expired;owner._acks[seq]=data
+                        if seq in owner._waiters:owner._waiters[seq].append(data)
                         owner._retain_ack(seq,data.get('ok') is True)
                         # Retain bounded receipts; timed-out callers may still inspect
                         # a late ACK but it never becomes a prior timeout success.
@@ -139,29 +140,34 @@ class LiveSession:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
             if _retain is not None and len(self._template_pending)>=256:
                 raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
-            if len(self._inflight)>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
+            if len(self._inflight | self._waiters.keys())>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
             self._sequence+=1;seq=self._sequence
             command=dict(op=op,index=index,sequence=seq,**values)
             command['evals']=eval_paths(command)
             if _retain is not None:self._template_pending[seq]=(_retain,_expected)
+            completion=[];self._waiters[seq]=completion
             self._inflight.add(seq)
-            try:self._commands.put_nowait(command)
-            except Exception as e:
-                self._template_pending.pop(seq,None)
-                self._inflight.discard(seq)
-                raise RuntimeError('VI_QUEUE: pending command limit reached') from e
-            end=time.monotonic()+timeout
-            while seq not in self._acks:
-                if self._closed:raise RuntimeError('VI_CLOSED: session closed')
-                remaining=end-time.monotonic()
-                if remaining<=0:
-                    self._expired[seq]=time.monotonic()
-                    while len(self._expired)>256:self._expired.pop(next(iter(self._expired)))
-                    raise TimeoutError(f'VI_TIMEOUT: request {seq} unacknowledged; browser may apply it later')
-                self._cv.wait(remaining)
-            ack=self._acks[seq]
-            if not ack['ok']:raise VIError('VI_BROWSER: '+str(ack.get('error') or ack.get('state',{}).get('error')))
-            return deepcopy(ack['state'])
+            try:
+                try:self._commands.put_nowait(command)
+                except Exception as e:
+                    self._template_pending.pop(seq,None)
+                    self._inflight.discard(seq)
+                    raise RuntimeError('VI_QUEUE: pending command limit reached') from e
+                end=time.monotonic()+timeout
+                # The bounded public history can roll over while this caller is
+                # descheduled. Keep its first ACK until this call consumes it.
+                while not completion:
+                    if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                    remaining=end-time.monotonic()
+                    if remaining<=0:
+                        self._expired[seq]=time.monotonic()
+                        while len(self._expired)>256:self._expired.pop(next(iter(self._expired)))
+                        raise TimeoutError(f'VI_TIMEOUT: request {seq} unacknowledged; browser may apply it later')
+                    self._cv.wait(remaining)
+                ack=completion[0]
+                if not ack['ok']:raise VIError('VI_BROWSER: '+str(ack.get('error') or ack.get('state',{}).get('error')))
+                return deepcopy(ack['state'])
+            finally:self._waiters.pop(seq,None)
     def receipt(self,sequence: int) -> dict | None:
         with self._cv:return deepcopy(self._acks.get(sequence))
     def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
@@ -241,6 +247,6 @@ class LiveSession:
         try:self._commands.put_nowait(None)
         except Exception:pass
         self._server.shutdown();self._server.server_close();self._thread.join(timeout=2)
-        self._acks.clear();self._ready.clear();self._expired.clear();self._callbacks.clear();self._templates.clear();self._template_pending.clear();self._template_versions.clear();self.chart=None
+        self._acks.clear();self._waiters.clear();self._inflight.clear();self._ready.clear();self._expired.clear();self._callbacks.clear();self._templates.clear();self._template_pending.clear();self._template_versions.clear();self.chart=None
     def __enter__(self):return self
     def __exit__(self,*args):self.close()

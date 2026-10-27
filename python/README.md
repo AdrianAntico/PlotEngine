@@ -298,8 +298,10 @@ Live calls return independent state snapshots. Editing a returned dictionary or 
 an issued command is authoritative; retries are acknowledged without replacing
 that result. Malformed or unknown completions are refused. At most 256 issued
 commands can await completion, including timed-out commands that may still apply;
-a later valid completion releases capacity. Receipts retain the latest 256
-completions. Closing the session is the recovery for a permanently lost consumer.
+a later valid completion releases transport capacity. Active calls also count
+against the 256-command capacity until they return or time out. Receipts retain
+the latest 256 completions. A descheduled active caller retains its first ACK
+even after public receipt-history eviction, without extending that history. Closing the session is the recovery for a permanently lost consumer.
 
 A failed mutating command conservatively invalidates its affected retained Python
 recipes. A multi-chart operation may apply some outputs before another fails; it
