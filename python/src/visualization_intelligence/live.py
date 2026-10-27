@@ -17,6 +17,7 @@ from ._data import VIError
 class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
         self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._commands=Queue(maxsize=256)
+        self._event_queue=Queue(maxsize=64);self._event_threads=[]
         self._sequence=0;self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         from .experience import Composition
         def flatten(c):return [x for child in c.charts for x in flatten(child)] if isinstance(c,Composition) else [c]
@@ -48,7 +49,8 @@ class LiveSession:
                 if origin and origin!='http://'+self.headers.get('Host',''):return self.reply(403,{})
                 try:
                     length=int(self.headers.get('Content-Length','0'))
-                    if length>16*1024*1024:return self.reply(413,{})
+                    limit=1024*1024 if self.path.rsplit('/',1)[-1]=='event' else 16*1024*1024
+                    if length<0 or length>limit:return self.reply(413,{})
                     data=json.loads(self.rfile.read(length))
                     if not isinstance(data,dict):return self.reply(400,{})
                 except (ValueError,TypeError):return self.reply(400,{})
@@ -63,20 +65,43 @@ class LiveSession:
                         # a late ACK but it never becomes a prior timeout success.
                         while len(owner._acks)>256:owner._acks.pop(next(iter(owner._acks)))
                     elif kind=='event':
-                        for callback in owner._callbacks.get(data.get('event'),[]):
-                            Thread(target=owner._event,args=(callback,data),daemon=True).start()
+                        callbacks=tuple(owner._callbacks.get(data.get('event'),[]))
+                        if callbacks:
+                            if owner._event_queue.full():
+                                error='VI_EVENT_QUEUE: callback queue full; event was not accepted'
+                                owner._record_callback_error(error)
+                                return self.reply(429,{'error':error})
+                            owner._event_queue.put_nowait((callbacks,data))
                     else:return self.reply(404,{})
                     owner._cv.notify_all()
                 return self.reply(200,{'ok':True})
         self._server=ThreadingHTTPServer((host,port),Handler);self._server.daemon_threads=True
         self.url=f'http://127.0.0.1:{self._server.server_port}/{self._token}/'
         self._thread=Thread(target=self._server.serve_forever,daemon=True);self._thread.start()
+    def _record_callback_error(self,error):
+        with self._cv:
+            self.callback_errors.append(str(error))
+            del self.callback_errors[:-100]
     def _event(self,callback,data):
         try:callback(data)
-        except Exception as e:self.callback_errors.append(str(e));self.callback_errors=self.callback_errors[-100:]
+        except Exception as e:self._record_callback_error(e)
+    def _event_worker(self):
+        while not self._closed:
+            try:callbacks,data=self._event_queue.get(timeout=.1)
+            except Empty:continue
+            for callback in callbacks:
+                with self._cv:
+                    if self._closed:return
+                self._event(callback,data)
     def on(self,event: str,callback: Callable) -> 'LiveSession':
         if event not in ('click','viSelection'):raise VIError('VI_EVENT: Python forwarding currently supports click and viSelection; use vi.JS for other events')
-        self._callbacks.setdefault(event,[]).append(callback);return self
+        with self._cv:
+            if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            self._callbacks.setdefault(event,[]).append(callback)
+            if not self._event_threads:
+                self._event_threads=[Thread(target=self._event_worker,daemon=True) for _ in range(2)]
+                for worker in self._event_threads:worker.start()
+        return self
     def wait_ready(self,timeout: float=10,index: int=0) -> dict:
         end=time.monotonic()+timeout
         with self._cv:
@@ -178,7 +203,11 @@ class LiveSession:
         webbrowser.open(self.url)
     def close(self):
         if self._closed:return
-        with self._cv:self._closed=True;self._cv.notify_all()
+        with self._cv:
+            self._closed=True;self._cv.notify_all()
+            while True:
+                try:self._event_queue.get_nowait()
+                except Empty:break
         while True:
             try:self._commands.get_nowait()
             except Empty:break

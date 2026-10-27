@@ -239,3 +239,25 @@ with no R installed; `tools/no_r_check.py` verifies that absence and runs instal
 examples/tests. `tools/live_exercise.py` qualifies actual browser ACKs, not merely
 retained object edits. Source-bound receipts and parity limitations are recorded
 in `NATIVE_PYTHON_1.md`. No Product-Ready 8+ or R acceptance is transferred to Python.
+
+## Bounded Python event delivery
+
+`live.on("click", callback)` and `live.on("viSelection", callback)` use two lazy
+daemon workers per session and at most 64 queued event deliveries. Registered
+handlers for one event run in registration order; two events may run concurrently.
+An accepted delivery is not a claim that its callback has finished. Callback
+exceptions remain in the bounded `live.callback_errors` list and do not kill the
+workers. Slow handlers cannot create one new thread for every browser event.
+
+A full event queue returns HTTP 429 with `VI_EVENT_QUEUE` and records the refusal
+in `live.callback_errors`. The current browser forwarder does not retry refused
+events. Events larger than 1 MiB receive HTTP 413; normal command receipts keep
+the existing 16 MiB transport limit. No truncation or invented success occurs.
+Consumers requiring lossless high-rate delivery need a suitable producer policy;
+this local evaluation bridge is not a durable event bus.
+
+`close()` stops accepting handlers, discards queued callbacks and wakes command
+waiters. A callback already running must return cooperatively; Python cannot
+safely interrupt arbitrary user code. Workers are daemon threads, not a sandbox.
+Chart instance reuse, supplied values, callback authorization and the shared
+browser renderer are unchanged.
