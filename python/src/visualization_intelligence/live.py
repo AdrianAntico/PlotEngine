@@ -23,7 +23,7 @@ class LiveSession:
         self._sequence=0;self._inflight=set();self._waiters={};self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         from .experience import Composition
         def flatten(c):return [x for child in c.charts for x in flatten(child)] if isinstance(c,Composition) else [c]
-        self._templates=dict(enumerate(flatten(chart)))
+        self._templates=dict(enumerate(flatten(chart)));self._chart_count=len(self._templates)
         self._template_pending={};self._template_versions={}
         owner=self
         class Handler(BaseHTTPRequestHandler):
@@ -74,7 +74,11 @@ class LiveSession:
                 except (ValueError,TypeError):return self.reply(400,{})
                 kind=self.path.rsplit('/',1)[-1]
                 with owner._cv:
-                    if kind=='ready':owner._ready[data['index']]=data['state']
+                    if kind=='ready':
+                        index=data.get('index')
+                        if not owner._valid_index(index) or not isinstance(data.get('state'),dict):
+                            return self.reply(400,{'error':'VI_READY: mounted chart index and state object required'})
+                        owner._ready[index]=data['state']
                     elif kind=='ack':
                         seq=data.get('sequence')
                         if type(seq) is not int or type(data.get('ok')) is not bool:return self.reply(400,{})
@@ -90,7 +94,11 @@ class LiveSession:
                         # a late ACK but it never becomes a prior timeout success.
                         while len(owner._acks)>256:owner._acks.pop(next(iter(owner._acks)))
                     elif kind=='event':
-                        callbacks=tuple(owner._callbacks.get(data.get('event'),[]))
+                        event=data.get('event')
+                        if not isinstance(event,str):return self.reply(400,{'error':'VI_EVENT: string event name required'})
+                        if 'index' in data and not owner._valid_index(data['index']):
+                            return self.reply(400,{'error':'VI_INDEX: mounted chart index required'})
+                        callbacks=tuple(owner._callbacks.get(event,[]))
                         if callbacks:
                             if owner._event_queue.full():
                                 error='VI_EVENT_QUEUE: callback queue full; event was not accepted'
@@ -103,6 +111,8 @@ class LiveSession:
         self._server=ThreadingHTTPServer((host,port),Handler);self._server.daemon_threads=True
         self.url=f'http://127.0.0.1:{self._server.server_port}/{self._token}/'
         self._thread=Thread(target=self._server.serve_forever,daemon=True);self._thread.start()
+    def _valid_index(self,index):
+        return type(index) is int and 0<=index<self._chart_count
     def _retain_ack(self,sequence,ok):
         pending=self._template_pending.pop(sequence,None)
         if not pending:return

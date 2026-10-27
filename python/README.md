@@ -385,3 +385,12 @@ before it waits for another event. Detaching an unqueued, otherwise unreferenced
 consumer does not require another click or closing the visualization to release
 its closure. Accepted queued work and references retained by user code still
 have their ordinary ownership.
+
+
+The local Python bridge refuses malformed readiness/event routing with HTTP 400
+and a `VI_READY`, `VI_EVENT` or `VI_INDEX` error. Readiness requires a mounted
+integer output index (not a boolean) and a state object. Events require a string
+name; when an index is supplied it must name a mounted output. Unindexed events,
+unknown string event names, extra fields and arbitrary supplied values remain
+compatible. Refusal does not poison readiness, invoke callbacks or prevent a
+subsequent valid packet. These are routing checks, not analytical validation.
