@@ -320,3 +320,11 @@ not turn a successful subset update into a failure. These snapshots describe
 application, not completed paint; `wait_painted(index=...)` remains explicit.
 A failed batch still raises `VI_BROWSER`; inspect each output with `state()`
 to see partial application and recovery requirements.
+
+
+A timed-out command retains its `late` marker until its first ACK or session
+closure. Other completed commands cannot age that marker out. Completion releases
+it; the stored receipt retains the classification. Marker storage is bounded by
+the existing outstanding-command capacity, not by a separate rolling history.
+A late failure remains a failure, and a late success never retroactively changes
+the timed-out caller's result.

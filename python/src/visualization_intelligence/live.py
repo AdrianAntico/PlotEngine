@@ -67,7 +67,7 @@ class LiveSession:
                         if seq in owner._acks or owner._waiters.get(seq):return self.reply(200,{'ok':True})
                         if seq not in owner._inflight:return self.reply(400,{})
                         owner._inflight.remove(seq)
-                        data['late']=seq in owner._expired;owner._acks[seq]=data
+                        data['late']=seq in owner._expired;owner._expired.pop(seq,None);owner._acks[seq]=data
                         if seq in owner._waiters:owner._waiters[seq].append(data)
                         owner._retain_ack(seq,data.get('ok') is True)
                         # Retain bounded receipts; timed-out callers may still inspect
@@ -161,7 +161,8 @@ class LiveSession:
                     remaining=end-time.monotonic()
                     if remaining<=0:
                         self._expired[seq]=time.monotonic()
-                        while len(self._expired)>256:self._expired.pop(next(iter(self._expired)))
+                        # Only timed-out, uncompleted commands own markers;
+                        # the shared outstanding capacity bounds them to 256.
                         raise TimeoutError(f'VI_TIMEOUT: request {seq} unacknowledged; browser may apply it later')
                     self._cv.wait(remaining)
                 ack=completion[0]
