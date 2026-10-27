@@ -261,17 +261,39 @@ class LiveSession:
         return receipt if receipt is not None else self._send('state',index=index,timeout=timeout,_retain={index:edited},_expected={index:expected})
     def state(self,*,index: int=0,include_option: bool=False,timeout: float=10) -> dict:
         return self._send('state',index=index,timeout=timeout,include_option=include_option)
-    def wait_painted(self,receipt: dict,*,index: int=0,timeout: float=10) -> dict:
+    def wait_painted(self,receipt: dict,*,index: int | None=None,timeout: float=10) -> dict:
+        """Wait for the receipt's output(s), or one explicitly selected output.
+
+        Batch targets share one deadline. Results are observations of each target,
+        not an atomic snapshot. Legacy single receipts without an index use zero.
+        """
+        batch=receipt.get('outputs')
+        if batch is not None:
+            targets=[(o['index'],o['state']) for o in batch]
+            if index is not None:targets=[t for t in targets if t[0]==index]
+        else:targets=[(receipt.get('index',0) if index is None else index,receipt)]
+        if not targets or any(not self._valid_index(i) for i,_ in targets) or (index is not None and not self._valid_index(index)):
+            raise VIError('VI_INDEX: paint receipt target unavailable')
         end=time.monotonic()+timeout
+        painted={}
         while True:
-            state=self.state(index=index,timeout=max(.001,end-time.monotonic()))
-            if state['chart_id']!=receipt['chart_id'] or state['revision']!=receipt['revision']:
-                raise VIError('VI_SUPERSEDED: target revision no longer current')
-            if state.get('recovery_required') or state.get('status') in ('failed','refused','disposed','unmounted'):
-                raise VIError('VI_BROWSER: '+str(state.get('error') or 'paint unavailable: '+str(state.get('status'))))
-            if state.get('stage')=='render_finished':return state
-            if time.monotonic()>=end:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
-            time.sleep(.01)
+            for target,expected in targets:
+                if target in painted:continue
+                remaining=end-time.monotonic()
+                if remaining<=0:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
+                state=self.state(index=target,timeout=remaining)
+                if state['chart_id']!=expected['chart_id'] or state['revision']!=expected['revision']:
+                    raise VIError('VI_SUPERSEDED: target revision no longer current')
+                if state.get('recovery_required') or state.get('status') in ('failed','refused','disposed','unmounted'):
+                    raise VIError('VI_BROWSER: '+str(state.get('error') or 'paint unavailable: '+str(state.get('status'))))
+                if state.get('stage')=='render_finished':painted[target]=state
+            if len(painted)==len(targets):
+                if batch is None or index is not None:return painted[targets[0][0]]
+                outputs=[dict(index=i,state=painted[i]) for i,_ in targets]
+                return dict(outputs[0]['state'],outputs=outputs)
+            remaining=end-time.monotonic()
+            if remaining<=0:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
+            time.sleep(min(.01,remaining))
     def patch(self,option: dict,*,index: int=0,settings: dict | None=None,timeout: float=10) -> dict:
         return self._send('patch',index=index,option=option,settings=settings or {},timeout=timeout,_retain={index:None} if any(k in option for k in ('series','dataset')) else None)
     def append_data(self,params: dict,*,index: int=0,timeout: float=10) -> dict:

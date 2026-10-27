@@ -8,7 +8,7 @@
  function apply(command){const vi=root.VisualizationIntelligence,ids=[...document.querySelectorAll('.visualizationintelligence')].map(e=>e.id),id=ids[command.index||0];
   if(!id)throw Error('VI_TARGET: chart index unavailable');
   if(command.op==='chart'){const x=revive(command.chart,command.chart.evals);vi.updateMany([{id:id,option:x.option,controls:updateControls(vi,id,x.controls),metadata:x.metadata,preserve:true}]);installFrames(id,x);}
-  else if(command.op==='many'){vi.updateMany(command.charts.map(c=>{const x=revive(c.chart,c.chart.evals);return{id:ids[c.index],option:x.option,controls:updateControls(vi,ids[c.index],x.controls),metadata:x.metadata,preserve:true};}));command.charts.forEach(c=>installFrames(ids[c.index],c.chart));const outputs=command.charts.map(c=>({index:c.index,state:vi.state(ids[c.index],!!command.include_option)}));return Object.assign({},outputs[0].state,{outputs:outputs});}
+  else if(command.op==='many'){vi.updateMany(command.charts.map(c=>{const x=revive(c.chart,c.chart.evals);return{id:ids[c.index],option:x.option,controls:updateControls(vi,ids[c.index],x.controls),metadata:x.metadata,preserve:true};}));command.charts.forEach(c=>installFrames(ids[c.index],c.chart));const outputs=command.charts.map(c=>({index:c.index,state:vi.state(ids[c.index],!!command.include_option)}));return Object.assign({},outputs[0].state,{index:outputs[0].index,outputs:outputs});}
   else if(command.op==='frame_style')vi.restyleFrames(id,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frame_style',ops:command.ops});
   else if(command.op==='style')vi.apply({contract:'visualizationintelligence.update',version:'1.0.0',id:id,op:'patch',option:command.option,metadata_known:command.metadata!=null,metadata:command.metadata});
   else if(command.op==='events')vi.apply({contract:'visualizationintelligence.update',version:'1.0.0',id:id,op:'events',on:command.on});
@@ -20,7 +20,7 @@
   else if(command.op==='pause')vi.pause(id);
   else if(command.op==='select')vi.select(id,command.keys,command.settings);
   else if(command.op!=='state')throw Error('VI_COMMAND: unsupported operation');
-  return vi.state(id,!!command.include_option);
+  return Object.assign({},vi.state(id,!!command.include_option),{index:command.index||0});
  }
  root.VIPython={mount:mount,revive:revive,apply:apply};
  document.addEventListener('DOMContentLoaded',()=>{const tag=document.getElementById('vi-python-data');if(!tag)return;const payload=JSON.parse(tag.textContent);tag.remove();payload.charts.forEach(c=>{const el=document.getElementById(c.id);try{mount(el,revive(c.value,c.value.evals));}catch(e){if(el){const message=String(e&&e.message||e);el.setAttribute('data-vi-render',message.indexOf('VI_CALLBACK')>=0?'VI_CALLBACK':'VI_RENDER_INIT');el.setAttribute('data-vi-error',message);}throw e;}});

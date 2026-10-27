@@ -317,7 +317,14 @@ infer which earlier recipe remains safe.
 ordinary state fields and adds `outputs`, a list of `{index, state}` snapshots
 for every requested output in supplied order. An unrelated failed chart does
 not turn a successful subset update into a failure. These snapshots describe
-application, not completed paint; `wait_painted(index=...)` remains explicit.
+application, not completed paint. `wait_painted(receipt)` follows the single
+output index or waits for every batch output under one shared timeout.
+`wait_painted(receipt, index=1)` selects just that requested batch output.
+Single state receipts include their zero-based `index`; older single receipts
+without it still default to zero (or an explicit index). Batch paint results
+retain the ordered `outputs` shape. Each output is observed independently,
+not as an atomic multi-chart snapshot. Already observed paints are not polled
+again. Genuine renderer completion is required; application alone is insufficient.
 A failed batch still raises `VI_BROWSER`; inspect each output with `state()`
 to see partial application and recovery requirements.
 

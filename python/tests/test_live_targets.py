@@ -24,6 +24,24 @@ process.stdout.write(JSON.stringify({receipt,updates}));
     result=json.loads(subprocess.check_output([node,"-e",program,json.dumps(indices)],input=source.encode()))
     assert [u["id"] for u in result["updates"]] == [["left", "right"][i] for i in indices]
     receipt=result["receipt"]
+    assert receipt["index"] == indices[0]
     assert receipt["status"] == "applied"
     assert receipt["chart_id"] == "engine-" + ["left", "right"][indices[0]]
     assert receipt["outputs"] == [{"index":i,"state":{"chart_id":"engine-"+["left","right"][i],"status":"applied","revision":1}} for i in indices]
+
+
+def test_single_host_state_includes_nonzero_target():
+    node=shutil.which("node")
+    if not node:pytest.skip("Node required for host adapter execution")
+    source=files("visualization_intelligence").joinpath("assets/python-mount.js").read_text(encoding="utf-8")
+    program=r"""
+const vm=require('node:vm'),fs=require('node:fs');
+const raw={chart_id:'right-engine',revision:7};
+const context={WeakMap,document:{addEventListener(){},querySelectorAll(){return [{id:'left'},{id:'right'}];}},window:{VisualizationIntelligence:{state(id){if(id!=='right')throw Error('wrong target');return raw;}}}};
+vm.runInNewContext(fs.readFileSync(0,'utf8'),context);
+const receipt=context.window.VIPython.apply({op:'state',index:1});
+process.stdout.write(JSON.stringify({receipt,raw}));
+"""
+    result=json.loads(subprocess.check_output([node,"-e",program],input=source.encode()))
+    assert result["receipt"]==dict(chart_id='right-engine',revision=7,index=1)
+    assert 'index' not in result['raw']  # Host metadata must not mutate renderer state.
