@@ -278,6 +278,11 @@ class Chart:
     def to_spec(self) -> dict:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='visualizationintelligence.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))
         args=value.get('args',{})
+        # Accept Python names at construction, but emit existing shared names.
+        value['family']={'Points3D':'vi_points_3d','Path3D':'vi_path_3d','Vectors3D':'vi_vectors_3d','Sankey':'vi_sankey'}.get(value['family'],value['family'])
+        if value['family'] in ('vi_points_3d','echarts.scatter3D') and 'symbol_size' in args:
+            if 'point_size' in args:raise VIError('SPEC_ARGUMENT: supply point_size or symbol_size, not both')
+            args['point_size']=args.pop('symbol_size')
         if 'tooltip' in args:value['native']=merge(value.get('native',{}),{'tooltip':{'show':args.pop('tooltip')}})
         for name,prefix in [('xlim','x'),('ylim','y')]:
             if name in args and value['family'] in ('Bars','Lines','Areas','Points','Diagnostics','vi_bar','vi_line','vi_area','vi_scatter'):

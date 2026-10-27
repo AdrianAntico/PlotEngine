@@ -121,6 +121,9 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             if s['data'] not in data:raise VIError(f"SPEC_DATA: missing dataset {s['data']!r}")
             args['dt']=data[s['data']]
         args.update(mapping)
+        if family in ('Points3D','vi_points_3d') and 'point_size' in args:
+            if 'symbol_size' in args:raise VIError('SPEC_ARGUMENT: supply point_size or symbol_size, not both')
+            args['symbol_size']=args.pop('point_size')
         if s.get('layers'):
             args['layers']=[{('native' if k=='options' else k):v for k,v in _refs(l,data,trust_javascript=trust_javascript).items()} for l in s['layers']]
         if args.get('legend')=='auto':args.pop('legend')

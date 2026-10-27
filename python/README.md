@@ -110,11 +110,15 @@ summaries, `Distribution` for supplied density/histogram/QQ coordinates, and
 not calculate quantiles, intervals, residuals, ROC/AUC or distributions.
 
 `Surface3D`, `Points3D`, `Path3D`, `Vectors3D` represent supplied geometry.
-Shared specifications accept the public constructor names `Points3D`, `Path3D`,
+The Python specification compiler accepts public constructor names `Points3D`, `Path3D`,
 `Vectors3D` and `Sankey`, as well as their existing `vi_*` aliases and supported
 capability IDs. `Points3D(..., symbol_size=31)` retains that explicit marker size
 through specification compilation, editable save/reopen, data updates and boards.
 Marker size controls presentation; it does not change supplied coordinates.
+Exported specifications use the existing shared `vi_*` family names and
+`point_size` argument. Python accepts either size spelling when compiling a spec,
+but refuses both together. Cross-language capability parity remains partial;
+for example, Python permits zero-size hidden points while R requires positive size.
 Older archives that omitted an explicit size retain the historical default of 18;
 the missing original size cannot be recovered from those archives.
 Surface vertices are ordered for the ECharts mesh without changing values.

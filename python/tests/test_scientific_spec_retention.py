@@ -27,6 +27,7 @@ def test_public_scientific_constructor_names_compile(family,alias,kind,geometry)
     named=vi.from_spec(vi.spec(family,'supplied',mapping=mapping),{'supplied':geometry})
     existing=vi.from_spec(vi.spec(alias,'supplied',mapping=mapping),{'supplied':geometry})
     assert named.option==existing.option
+    assert named.to_spec()['family']==alias
     assert named.option['series'][0]['type']==kind
     assert geometry.equals(original)
 
@@ -42,7 +43,8 @@ def test_point_size_survives_spec_archive_and_data_modification(geometry,tmp_pat
     modified=reopened.update(new).customize(title='Modified supplied geometry')
     for chart in (c,compiled,reopened,modified):
         assert chart.option['series'][0]['symbolSize']==size
-        assert chart.to_spec()['args']['symbol_size']==size
+        assert chart.to_spec()['args']['point_size']==size
+        assert 'symbol_size' not in chart.to_spec()['args']
         rows=chart.option['series'][0]['data']
         assert math.copysign(1,rows[0][0])==-1
         assert rows[0][1]==1e-9 and rows[1][0]==1.+2**-52
@@ -64,3 +66,18 @@ def test_marker_size_is_discoverable_and_native_override_stays_authoritative(geo
     c=vi.Points3D(geometry,'x','y','z',symbol_size=31,native=native)
     c.save(tmp_path/'native.vi')
     assert vi.open_chart(tmp_path/'native.vi').option==c.option
+
+
+@pytest.mark.parametrize('family',['Points3D','vi_points_3d','echarts.scatter3D'])
+def test_existing_shared_point_size_argument_and_conflict(geometry,family):
+    shared=vi.spec(family,'supplied',mapping=dict(x='x',y='y',z='z'),args=dict(point_size=23))
+    chart=vi.from_spec(shared,{'supplied':geometry})
+    assert chart.option['series'][0]['symbolSize']==23
+    assert chart.to_spec()['args']['point_size']==23
+    python_spelling=vi.modify_spec(shared,args=dict(symbol_size=23))
+    exported=vi.from_spec(python_spelling,{'supplied':geometry}).to_spec()
+    assert exported['args']['point_size']==23 and 'symbol_size' not in exported['args']
+    assert python_spelling['args']==dict(symbol_size=23)
+    shared['args']['symbol_size']=31
+    with pytest.raises(vi.VIError,match='SPEC_ARGUMENT.*not both'):
+        vi.from_spec(shared,{'supplied':geometry})

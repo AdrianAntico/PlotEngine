@@ -32,7 +32,7 @@ def _geometry(dt,x,y,z,kind,*,name,symbol_size: int = 7,**settings):
     axes={k:dict(type='value',name=n) for k,n in [('xAxis3D',x),('yAxis3D',y),('zAxis3D',z)]}
     option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,
                 series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=symbol_size)])
-    args=dict(symbol_size=symbol_size) if kind=='scatter3D' else None
+    args=dict(point_size=symbol_size) if kind=='scatter3D' else None
     c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),args=args,**settings);c._metadata['schema']=sch;return c
 
 def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: dict | str | None = None,
