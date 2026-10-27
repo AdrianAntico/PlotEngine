@@ -345,3 +345,11 @@ marks its recipe unavailable. The delayed ACK cannot revive the superseded
 recipe. Other outputs remain independent. Inspect browser state and supply a
 known complete `update()` before further high-level edits; native inspection
 and patching remain available. This guard adds no data copies or wire fields.
+
+
+`wait_painted()` preserves target identity/revision checks (`VI_SUPERSEDED`).
+For the matching target, a known failed, refused, disposed, unmounted or
+recovery-required state raises `VI_BROWSER` with the reported error immediately.
+It neither polls a known failure until timeout nor treats an old finished stage
+as successful paint when recovery is required. Healthy unfinished targets still
+wait for actual `render_finished`; missing ACKs still time out normally.

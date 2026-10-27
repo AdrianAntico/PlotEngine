@@ -232,6 +232,8 @@ class LiveSession:
             state=self.state(index=index,timeout=max(.001,end-time.monotonic()))
             if state['chart_id']!=receipt['chart_id'] or state['revision']!=receipt['revision']:
                 raise VIError('VI_SUPERSEDED: target revision no longer current')
+            if state.get('recovery_required') or state.get('status') in ('failed','refused','disposed','unmounted'):
+                raise VIError('VI_BROWSER: '+str(state.get('error') or 'paint unavailable: '+str(state.get('status'))))
             if state.get('stage')=='render_finished':return state
             if time.monotonic()>=end:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
             time.sleep(.01)
