@@ -32,6 +32,21 @@ class LiveSession:
                 self.send_response(status);self.send_header('Content-Type',kind+'; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.end_headers()
                 try:self.wfile.write(body)
                 except (BrokenPipeError,ConnectionResetError):pass
+            def refuse_size(self,length):
+                self.reply(413,{})
+                # Closing with an unread ordinary upload races 413 delivery on
+                # Windows. Discard bounded chunks after sending the refusal;
+                # never parse the body or wait indefinitely for a slow sender.
+                remaining=min(max(0,length),16*1024*1024);end=time.monotonic()+1
+                try:
+                    while remaining:
+                        timeout=end-time.monotonic()
+                        if timeout<=0:break
+                        self.connection.settimeout(timeout)
+                        chunk=self.rfile.read1(min(65536,remaining))
+                        if not chunk:break
+                        remaining-=len(chunk)
+                except OSError:pass
             def valid(self):return self.path.startswith('/'+owner._token+'/')
             def do_GET(self):
                 if owner._closed:return self.reply(410,{})
@@ -52,7 +67,7 @@ class LiveSession:
                 try:
                     length=int(self.headers.get('Content-Length','0'))
                     limit=1024*1024 if self.path.rsplit('/',1)[-1]=='event' else 16*1024*1024
-                    if length<0 or length>limit:return self.reply(413,{})
+                    if length<0 or length>limit:return self.refuse_size(length)
                     data=json.loads(self.rfile.read(length))
                     if not isinstance(data,dict):return self.reply(400,{})
                 except (ValueError,TypeError):return self.reply(400,{})

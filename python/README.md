@@ -328,3 +328,11 @@ it; the stored receipt retains the classification. Marker storage is bounded by
 the existing outstanding-command capacity, not by a separate rolling history.
 A late failure remains a failure, and a late success never retroactively changes
 the timed-out caller's result.
+
+
+Oversize uploads receive an immediate 413. To prevent unread-body connection
+resets from hiding that response on Windows, the host then discards at most
+16 MiB in chunks of at most 64 KiB for at most one second. It never parses or
+delivers a refused event. Slower or larger unfinished uploads may still end in
+connection closure; this bounded grace does not admit larger messages. Normal
+requests and chart updates use their existing limits and lifecycle.
