@@ -336,3 +336,12 @@ resets from hiding that response on Windows, the host then discards at most
 delivers a refused event. Slower or larger unfinished uploads may still end in
 connection closure; this bounded grace does not admit larger messages. Normal
 requests and chart updates use their existing limits and lifecycle.
+
+
+A presentation edit can apply while an earlier data command's ACK is delayed.
+Its success does not certify a recipe built from the preceding dataset. When
+that output still has an earlier unacknowledged retained mutation, the host
+marks its recipe unavailable. The delayed ACK cannot revive the superseded
+recipe. Other outputs remain independent. Inspect browser state and supply a
+known complete `update()` before further high-level edits; native inspection
+and patching remain available. This guard adds no data copies or wire fields.

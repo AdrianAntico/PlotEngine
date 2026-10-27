@@ -110,8 +110,13 @@ class LiveSession:
             if sequence<=self._template_versions.get(index,0):continue
             # Presentation was built against this retained context. A concurrent
             # data replacement makes that recipe uncertain, never silently old.
-            if not ok or (expected is not None and self._templates.get(index) is not expected.get(index)):
-                chart=None
+            if expected is not None:
+                # A newer presentation ACK cannot certify the old recipe while
+                # an earlier write to this output is still unacknowledged.
+                unresolved=any(seq<sequence and index in pending[0]
+                               for seq,pending in self._template_pending.items())
+                if unresolved or self._templates.get(index) is not expected.get(index):chart=None
+            if not ok:chart=None
             self._templates[index]=chart
             self._template_versions[index]=sequence
     def _record_callback_error(self,error):
