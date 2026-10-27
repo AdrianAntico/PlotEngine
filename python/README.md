@@ -309,3 +309,12 @@ further high-level customization. Newer successful contexts are never erased by
 older failures. Read-only failures do not invalidate retained charts. A failed
 preflight can also require a complete update because the Python host does not
 infer which earlier recipe remains safe.
+
+
+`update_many({index: chart, ...})` reports the first requested output in its
+ordinary state fields and adds `outputs`, a list of `{index, state}` snapshots
+for every requested output in supplied order. An unrelated failed chart does
+not turn a successful subset update into a failure. These snapshots describe
+application, not completed paint; `wait_painted(index=...)` remains explicit.
+A failed batch still raises `VI_BROWSER`; inspect each output with `state()`
+to see partial application and recovery requirements.
