@@ -5,7 +5,7 @@ refer to actual browser application, never merely to a Python object edit.
 """
 from __future__ import annotations
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from threading import Thread,Condition
+from threading import Thread,Condition,Lock
 from queue import Queue,Empty
 from secrets import token_urlsafe
 import json,time
@@ -18,7 +18,7 @@ from ._data import VIError
 
 class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
-        self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._commands=Queue(maxsize=256)
+        self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._admission=Lock();self._commands=Queue(maxsize=256)
         self._event_queue=Queue(maxsize=64);self._event_threads=[]
         self._sequence=0;self._inflight=set();self._waiters={};self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         from .experience import Composition
@@ -188,29 +188,34 @@ class LiveSession:
         return current
     def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,**values) -> dict:
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
-        with self._cv:
-            if self._closed:raise RuntimeError('VI_CLOSED: session closed')
-            if _retain is not None and len(self._template_pending)>=256:
-                raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
-            if len(self._inflight | self._waiters.keys())>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
-            seq=self._sequence+1
+        # Serialize admissions, not ACKs/events/closure. The lifecycle condition
+        # must remain available while large native payloads are encoded.
+        with self._admission:
+            with self._cv:
+                if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                if _retain is not None and len(self._template_pending)>=256:
+                    raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
+                if len(self._inflight | self._waiters.keys())>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
+                seq=self._sequence+1
             command=dict(op=op,index=index,sequence=seq,**values)
             command['evals']=eval_paths(command)
-            # Serialize once at admission, before bookkeeping owns the command.
-            # Queue immutable wire JSON so later caller mutations cannot rewrite
-            # delivered values/settings or disagree with retained-context rules.
             wire=dumps([command],host_trust=True)
-            self._sequence=seq
-            if _retain is not None:self._template_pending[seq]=(_retain,_expected)
-            completion=[];self._waiters[seq]=completion
-            self._inflight.add(seq)
-            try:
+            with self._cv:
+                # close() may finish during encoding. No other admission can
+                # overtake us; ACKs can only release existing capacity.
+                if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                self._sequence=seq
+                if _retain is not None:self._template_pending[seq]=(_retain,_expected)
+                completion=[];self._waiters[seq]=completion
+                self._inflight.add(seq)
                 try:self._commands.put_nowait(wire)
                 except Exception as e:
                     self._template_pending.pop(seq,None)
-                    self._inflight.discard(seq)
+                    self._inflight.discard(seq);self._waiters.pop(seq,None)
                     raise RuntimeError('VI_QUEUE: pending command limit reached') from e
                 end=time.monotonic()+timeout
+        with self._cv:
+            try:
                 # The bounded public history can roll over while this caller is
                 # descheduled. Keep its first ACK until this call consumes it.
                 while not completion:

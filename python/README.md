@@ -432,3 +432,12 @@ bytes without a second serialization. Unsupported JSON values are refused at
 admission, without a pending command or a misleading timeout receipt. A timeout
 after successful admission retains its existing may-apply-later semantics.
 Do not mutate input objects concurrently while a call is admitting them.
+
+
+Command encoding is serialized by an admission mutex, separately from the
+existing ACK/event lifecycle condition. Large native options therefore do not
+hold that lifecycle lock while encoding. Other admissions cannot overtake an
+encoding command; the queue and outstanding-command bounds are unchanged.
+Closing during encoding refuses that command before enqueue. Python scheduling
+and encoder/GIL time can still delay other threads; this does not promise
+real-time ACK latency or parallel serialization.
