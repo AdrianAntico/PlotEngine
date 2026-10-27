@@ -69,7 +69,7 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
     option=dict(xAxis=dict(type='value'),yAxis=dict(type='category',data=s[label]),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),
                 series=[dict(id='vi:interval',type='custom',renderItem=_INTERVAL,data=rows,encode=dict(x=[0,2,3],y=1))])
     if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,data=[dict(xAxis=reference)])))
-    return _chart(option,'Forest',{'data':d},dict(label=label,estimate=estimate,lower=lower,upper=upper),title=title,**settings)
+    return _chart(option,'Forest',{'data':d},dict(label=label,estimate=estimate,lower=lower,upper=upper),args=dict(reference=reference),title=title,**settings)
 
 
 def Distribution(dt: Any,x: str,y: str,*,kind: str = 'density',title=None,**settings) -> Chart:
