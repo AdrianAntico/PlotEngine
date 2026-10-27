@@ -123,17 +123,19 @@ class LiveSession:
         with self._cv:
             self.callback_errors.append(str(error))
             del self.callback_errors[:-100]
-    def _event(self,callback,data):
-        try:callback(data)
+    def _event(self,callback,data,*,isolate=False):
+        try:callback(deepcopy(data) if isolate else data)
         except Exception as e:self._record_callback_error(e)
     def _event_worker(self):
         while not self._closed:
             try:callbacks,data=self._event_queue.get(timeout=.1)
             except Empty:continue
-            for callback in callbacks:
+            for index,callback in enumerate(callbacks):
                 with self._cv:
                     if self._closed:return
-                self._event(callback,data)
+                # Earlier handlers receive snapshots; the last owns the original.
+                # One-handler events keep their existing zero-copy path.
+                self._event(callback,data,isolate=index<len(callbacks)-1)
     def on(self,event: str,callback: Callable) -> 'LiveSession':
         if event not in ('click','viSelection'):raise VIError('VI_EVENT: Python forwarding currently supports click and viSelection; use vi.JS for other events')
         with self._cv:

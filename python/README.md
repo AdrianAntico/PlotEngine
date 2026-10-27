@@ -353,3 +353,12 @@ recovery-required state raises `VI_BROWSER` with the reported error immediately.
 It neither polls a known failure until timeout nor treats an old finished stage
 as successful paint when recovery is required. Healthy unfinished targets still
 wait for actual `render_finished`; missing ACKs still time out normally.
+
+
+Python event handlers receive independent payloads. Mutating or retaining one
+handler's nested values or selection keys cannot alter another handler's event,
+even when the mutating handler fails. Copies are made only for additional
+handlers at delivery time; one handler uses the original payload. The existing
+two workers, 64-event queue, 1 MiB event limit and bounded error history remain.
+Handlers for one admitted event run in registration order; separate events can
+execute concurrently. Callback acceptance remains distinct from completion.
