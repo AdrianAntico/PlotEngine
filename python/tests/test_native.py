@@ -189,6 +189,26 @@ def test_asset_provenance_and_discovery():
     rows=vi.capabilities('bar');assert rows;assert any(r['python_available'] for r in rows)
 
 
+def test_points3d_and_playback_are_discoverable():
+    rows=vi.capabilities('points3d')
+    hit=next(r for r in rows if r['id']=='echarts.scatter3D')
+    assert hit['python_available'] and hit['python_constructors']==['Points3D']
+    assert hit['python_bindings'][0]['route']=='discovery_constructor'
+    signature=hit['python_bindings'][0]['signature']
+    assert signature.startswith('(dt:') and 'x:' in signature and 'z:' in signature
+    supplied=pl.DataFrame({'x':[0.0,1.0],'y':[0.0,1.0],'z':[1.0,2.0]})
+    chart=vi.from_spec(vi.spec('echarts.scatter3D','supplied',mapping={'x':'x','y':'y','z':'z'}),{'supplied':supplied})
+    assert chart.option['series'][0]['type']=='scatter3D'
+    assert chart.option['series'][0]['data']==[[0.0,0.0,1.0],[1.0,1.0,2.0]]
+    playback=next(r for r in vi.capabilities('playback') if r['id']=='interaction.frame_controls')
+    assert playback['python_constructors']==['Evolution']
+    assert playback['python_bindings'][0]['route']=='direct_call'
+    layout=next(r for r in vi.capabilities() if r['id']=='config.layout')
+    assert layout['python_constructors']==['Display','Sections','Tabs']
+    with pytest.raises(vi.VIError, match='SPEC_FAMILY'):
+        vi.from_spec(vi.spec('interaction.frame_controls','supplied'),{'supplied':supplied})
+
+
 def test_evolution_native_layers_and_numeric_keys():
     d=pl.DataFrame({'t':[0,11],'id':[1,1],'y':[1.,2.],'z':[3.,4.]})
     c=vi.Evolution(d,'id','y',time='t',keys='id',type='bar',layers=[vi.layer('z','line')],native={'animation':False})

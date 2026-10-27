@@ -4884,10 +4884,130 @@
         "groups": [
           "scatter3D"
         ],
-        "intents": [],
-        "constructors": [],
-        "construction_status": "CATALOG_ONLY",
-        "workflows": [],
+        "intents": [
+          {
+            "id": "echarts.scatter3D.intent",
+            "phrases": [
+              "points3d",
+              "supplied 3d points"
+            ],
+            "purpose": "3D Scatter"
+          }
+        ],
+        "required_inputs": [
+          {
+            "name": "supplied",
+            "structure": "supplied table",
+            "roles": [
+              {
+                "name": "x",
+                "required": true,
+                "representation": "column-name string",
+                "example": "x"
+              },
+              {
+                "name": "y",
+                "required": true,
+                "representation": "column-name string",
+                "example": "y"
+              },
+              {
+                "name": "z",
+                "required": true,
+                "representation": "column-name string",
+                "example": "z"
+              }
+            ],
+            "supplied_semantics": "Preserve supplied numbers/units/uncertainty/source/currentness. No implicit refit or scientific authority."
+          }
+        ],
+        "constructors": [
+          {
+            "name": "vi_points_3d",
+            "mapping_roles": [
+              "x",
+              "y",
+              "z"
+            ],
+            "required_args": [],
+            "input_structure": "supplied table",
+            "minimal_spec": {
+              "contract": "visualizationintelligence.spec",
+              "version": "1.0",
+              "family": "vi_points_3d",
+              "data": "supplied",
+              "mapping": {
+                "x": "x",
+                "y": "y",
+                "z": "z"
+              },
+              "args": {}
+            },
+            "input_kind": "table",
+            "required_roles": [
+              "x",
+              "y",
+              "z"
+            ],
+            "supported_interactions": [
+              "tooltip",
+              "multi_view"
+            ],
+            "interaction_requirements": {},
+            "external_inputs": [
+              {
+                "reference": "supplied",
+                "kind": "table",
+                "structure": "supplied table"
+              }
+            ],
+            "mapping_contract": {
+              "x": "supplied column; see constructor representation",
+              "y": "supplied column; see constructor representation",
+              "z": "supplied column; see constructor representation"
+            }
+          }
+        ],
+        "dimensions_geometry": {
+          "roles": [
+            "Supplied finite numeric Cartesian coordinates and optional style/identity columns."
+          ],
+          "option_paths": [
+            "series.type=scatter3D"
+          ]
+        },
+        "construction_status": "SHARED_SPEC",
+        "workflows": [
+          {
+            "id": "transport-particles",
+            "entry": "examples/transport-3d/workflow.R",
+            "receipt": "examples/transport-3d/browser-results.json"
+          }
+        ],
+        "composition": {
+          "route": "existing board/tabs/sections and shared spec children",
+          "limits": "Interactions are constructor-specific; a linked identity claim requires its documented mapping."
+        },
+        "time_scenario": {
+          "route": "shared spec frames delegates existing vi_evolution",
+          "limits": "Only existing builder-compatible charts; supplied exact states, no nearest state or analytical interpolation."
+        },
+        "customization": {
+          "route": "shared spec style/native; constructor args",
+          "supported": {
+            "themes": [
+              "native option palette/typography",
+              "registered theme via renderer when compatible"
+            ],
+            "interactions": [
+              "legend/tooltip where meaningful",
+              "explicit native component references"
+            ],
+            "configuration": [
+              "series.type=scatter3D"
+            ]
+          }
+        },
         "ecosystem": [],
         "related": []
       }
