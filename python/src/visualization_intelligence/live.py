@@ -175,6 +175,7 @@ class LiveSession:
             else:self._callbacks.pop(event,None)
         return self
     def wait_ready(self,timeout: float=10,index: int=0) -> dict:
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         end=time.monotonic()+timeout
         with self._cv:
             while index not in self._ready:
@@ -186,7 +187,7 @@ class LiveSession:
         if current.get('status') not in ('mounted','applied') or current.get('recovery_required') or not current.get('chart_id'):raise VIError('VI_NOT_READY: browser did not acknowledge a healthy current instance')
         return current
     def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,**values) -> dict:
-        if not isinstance(index,int) or index<0:raise VIError('VI_INDEX: nonnegative chart index required')
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         with self._cv:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
             if _retain is not None and len(self._template_pending)>=256:
@@ -223,9 +224,11 @@ class LiveSession:
     def receipt(self,sequence: int) -> dict | None:
         with self._cv:return deepcopy(self._acks.get(sequence))
     def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart),_retain={index:chart})
     def update_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
         charts=dict(charts)
+        if not charts or not all(self._valid_index(i) for i in charts):raise VIError('VI_INDEX: nonempty mapping of mounted integer chart indices required')
         return self._send('many',timeout=timeout,charts=[dict(index=i,chart=chart_payload(c)) for i,c in charts.items()],_retain=charts)
     def customize(self,*,index: int=0,timeout: float=10,title: Any=_UNSET,font_size: Any=_UNSET,
                   font_family: Any=_UNSET,palette: Any=_UNSET,background: Any=_UNSET,foreground: Any=_UNSET,**settings) -> dict:
@@ -234,6 +237,7 @@ class LiveSession:
         Frames use the existing presentation-overlay protocol. Unknown native
         data changes require update(), and arbitrary ECharts patches use patch().
         """
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         with self._cv:template=self._templates.get(index)
         if template is None:raise VIError('VI_LIVE_STYLE: retained context unavailable; use update() or native patch()')
         for k,v in dict(title=title,font_size=font_size,font_family=font_family,palette=palette,background=background,foreground=foreground).items():

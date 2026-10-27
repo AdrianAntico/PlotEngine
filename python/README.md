@@ -394,3 +394,12 @@ name; when an index is supplied it must name a mounted output. Unindexed events,
 unknown string event names, extra fields and arbitrary supplied values remain
 compatible. Refusal does not poison readiness, invoke callbacks or prevent a
 subsequent valid packet. These are routing checks, not analytical validation.
+
+
+Public live operations use zero-based integer output indices from the mounted
+chart/display. Boolean, string, negative and unavailable indices raise `VI_INDEX`
+before a command is queued. `update_many()` requires a nonempty mapping and
+checks every key before serializing or applying any chart. Sparse mappings such
+as `{1: updated_chart}` remain supported. String keys are not coerced: this avoids
+updating browser output 1 while retaining a separate Python recipe under `"1"`.
+These routing checks inspect only output indices, not observations.
