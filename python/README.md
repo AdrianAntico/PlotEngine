@@ -261,3 +261,20 @@ waiters. A callback already running must return cooperatively; Python cannot
 safely interrupt arbitrary user code. Workers are daemon threads, not a sandbox.
 Chart instance reuse, supplied values, callback authorization and the shared
 browser renderer are unchanged.
+
+## Overlapping live updates
+
+Python retained context follows acknowledged browser command sequence, not the
+order in which waiting Python threads resume. An older `update`, `update_many`,
+data `patch` or `append_data` cannot overwrite a newer acknowledged context.
+Bookkeeping stays in Python; it is not serialized into chart commands and does
+not copy the supplied datasets or reinitialize chart instances.
+
+A timed-out call still raises `VI_TIMEOUT`: its later browser ACK is recorded as
+`late` and synchronizes retained context if no newer command superseded it.
+That late ACK does not retroactively complete the timed-out Python call.
+Unacknowledged retained contexts are bounded to 256 commands and released on
+close. A presentation edit constructed against replaced data invalidates its
+uncertain retained recipe; use a known `update` before further high-level edits.
+It does not silently restore the earlier dataset. Completion and completed paint
+remain distinct; use `wait_painted` when the latter is required.

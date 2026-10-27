@@ -39,7 +39,8 @@ with chart.serve(port=8000,host='0.0.0.0') as live:
     sent=[];original_send=live._send
     def spy(op,**fields):
         from visualization_intelligence.core import dumps
-        sent.append({'op':op,'bytes':len(dumps(fields).encode('utf-8')),'has_chart':('chart' in fields)})
+        wire={k:v for k,v in fields.items() if not k.startswith('_')}
+        sent.append({'op':op,'bytes':len(dumps(wire).encode('utf-8')),'has_chart':('chart' in wire)})
         return original_send(op,**fields)
     live._send=spy
     live.customize(index=2,title='Tiny future style',font_size=21)

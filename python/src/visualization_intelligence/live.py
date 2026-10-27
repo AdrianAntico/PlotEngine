@@ -22,6 +22,7 @@ class LiveSession:
         from .experience import Composition
         def flatten(c):return [x for child in c.charts for x in flatten(child)] if isinstance(c,Composition) else [c]
         self._templates=dict(enumerate(flatten(chart)))
+        self._template_pending={};self._template_versions={}
         owner=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
@@ -61,6 +62,7 @@ class LiveSession:
                         seq=data.get('sequence')
                         if not isinstance(seq,int) or seq<1 or seq>owner._sequence:return self.reply(400,{})
                         data['late']=seq in owner._expired;owner._acks[seq]=data
+                        owner._retain_ack(seq,data.get('ok') is True)
                         # Retain bounded receipts; timed-out callers may still inspect
                         # a late ACK but it never becomes a prior timeout success.
                         while len(owner._acks)>256:owner._acks.pop(next(iter(owner._acks)))
@@ -78,6 +80,18 @@ class LiveSession:
         self._server=ThreadingHTTPServer((host,port),Handler);self._server.daemon_threads=True
         self.url=f'http://127.0.0.1:{self._server.server_port}/{self._token}/'
         self._thread=Thread(target=self._server.serve_forever,daemon=True);self._thread.start()
+    def _retain_ack(self,sequence,ok):
+        pending=self._template_pending.pop(sequence,None)
+        if not pending or not ok:return
+        updates,expected=pending
+        for index,chart in updates.items():
+            if sequence<=self._template_versions.get(index,0):continue
+            # Presentation was built against this retained context. A concurrent
+            # data replacement makes that recipe uncertain, never silently old.
+            if expected is not None and self._templates.get(index) is not expected.get(index):
+                chart=None
+            self._templates[index]=chart
+            self._template_versions[index]=sequence
     def _record_callback_error(self,error):
         with self._cv:
             self.callback_errors.append(str(error))
@@ -113,15 +127,20 @@ class LiveSession:
         current=self.state(index=index,timeout=max(.001,end-time.monotonic()))
         if current.get('status') not in ('mounted','applied') or current.get('recovery_required') or not current.get('chart_id'):raise VIError('VI_NOT_READY: browser did not acknowledge a healthy current instance')
         return current
-    def _send(self,op: str,*,index: int=0,timeout: float=10,**values) -> dict:
+    def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,**values) -> dict:
         if not isinstance(index,int) or index<0:raise VIError('VI_INDEX: nonnegative chart index required')
         with self._cv:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            if _retain is not None and len(self._template_pending)>=256:
+                raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
             self._sequence+=1;seq=self._sequence
             command=dict(op=op,index=index,sequence=seq,**values)
             command['evals']=eval_paths(command)
+            if _retain is not None:self._template_pending[seq]=(_retain,_expected)
             try:self._commands.put_nowait(command)
-            except Exception as e:raise RuntimeError('VI_QUEUE: pending command limit reached') from e
+            except Exception as e:
+                self._template_pending.pop(seq,None)
+                raise RuntimeError('VI_QUEUE: pending command limit reached') from e
             end=time.monotonic()+timeout
             while seq not in self._acks:
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
@@ -138,9 +157,10 @@ class LiveSession:
         from copy import deepcopy
         with self._cv:return deepcopy(self._acks.get(sequence))
     def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
-        receipt=self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart));self._templates[index]=chart;return receipt
+        return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart),_retain={index:chart})
     def update_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
-        receipt=self._send('many',timeout=timeout,charts=[dict(index=i,chart=chart_payload(c)) for i,c in charts.items()]);self._templates.update(charts);return receipt
+        charts=dict(charts)
+        return self._send('many',timeout=timeout,charts=[dict(index=i,chart=chart_payload(c)) for i,c in charts.items()],_retain=charts)
     def customize(self,*,index: int=0,timeout: float=10,title: Any=_UNSET,font_size: Any=_UNSET,
                   font_family: Any=_UNSET,palette: Any=_UNSET,background: Any=_UNSET,foreground: Any=_UNSET,**settings) -> dict:
         """Apply Chart.customize settings without retransmitting mapped data.
@@ -148,7 +168,7 @@ class LiveSession:
         Frames use the existing presentation-overlay protocol. Unknown native
         data changes require update(), and arbitrary ECharts patches use patch().
         """
-        template=self._templates.get(index)
+        with self._cv:template=self._templates.get(index)
         if template is None:raise VIError('VI_LIVE_STYLE: retained context unavailable; use update() or native patch()')
         for k,v in dict(title=title,font_size=font_size,font_family=font_family,palette=palette,background=background,foreground=foreground).items():
             if v is not _UNSET:settings[k]=v
@@ -159,15 +179,16 @@ class LiveSession:
         for field in ('theme','renderer','registerTheme','init'):
             if field in template._controls:edited._controls[field]=template._controls[field]
             else:edited._controls.pop(field,None)
+        expected=template
         if template._frames:
-            if edited._frame_ops:receipt=self._send('frame_style',index=index,timeout=timeout,ops=edited._frame_ops)
+            if edited._frame_ops:receipt=self._send('frame_style',index=index,timeout=timeout,ops=edited._frame_ops,_retain={index:edited},_expected={index:expected})
         else:
             patch=presentation_patch(template._option,edited._option)
-            if patch:receipt=self._send('style',index=index,timeout=timeout,option=patch,metadata=edited._metadata)
+            if patch:receipt=self._send('style',index=index,timeout=timeout,option=patch,metadata=edited._metadata,_retain={index:edited},_expected={index:expected})
+        if receipt is not None:expected=edited
         if edited._controls.get('on')!=template._controls.get('on'):
-            receipt=self._send('events',index=index,timeout=timeout,on=edited._controls.get('on',[]))
-        self._templates[index]=edited
-        return receipt if receipt is not None else self.state(index=index,timeout=timeout)
+            receipt=self._send('events',index=index,timeout=timeout,on=edited._controls.get('on',[]),_retain={index:edited},_expected={index:expected})
+        return receipt if receipt is not None else self._send('state',index=index,timeout=timeout,_retain={index:edited},_expected={index:expected})
     def state(self,*,index: int=0,include_option: bool=False,timeout: float=10) -> dict:
         return self._send('state',index=index,timeout=timeout,include_option=include_option)
     def wait_painted(self,receipt: dict,*,index: int=0,timeout: float=10) -> dict:
@@ -180,11 +201,9 @@ class LiveSession:
             if time.monotonic()>=end:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
             time.sleep(.01)
     def patch(self,option: dict,*,index: int=0,settings: dict | None=None,timeout: float=10) -> dict:
-        result=self._send('patch',index=index,option=option,settings=settings or {},timeout=timeout)
-        if any(k in option for k in ('series','dataset')):self._templates[index]=None
-        return result
+        return self._send('patch',index=index,option=option,settings=settings or {},timeout=timeout,_retain={index:None} if any(k in option for k in ('series','dataset')) else None)
     def append_data(self,params: dict,*,index: int=0,timeout: float=10) -> dict:
-        result=self._send('append',index=index,params=params,timeout=timeout);self._templates[index]=None;return result
+        return self._send('append',index=index,params=params,timeout=timeout,_retain={index:None})
     def dispatch_action(self,action: dict,*,index: int=0,timeout: float=10) -> dict:
         return self._send('action',index=index,action=action,timeout=timeout)
     def seek(self,frame: int,*,index: int=0,timeout: float=10) -> dict:
@@ -214,6 +233,6 @@ class LiveSession:
         try:self._commands.put_nowait(None)
         except Exception:pass
         self._server.shutdown();self._server.server_close();self._thread.join(timeout=2)
-        self._acks.clear();self._ready.clear();self._expired.clear();self._callbacks.clear();self._templates.clear();self.chart=None
+        self._acks.clear();self._ready.clear();self._expired.clear();self._callbacks.clear();self._templates.clear();self._template_pending.clear();self._template_versions.clear();self.chart=None
     def __enter__(self):return self
     def __exit__(self,*args):self.close()
