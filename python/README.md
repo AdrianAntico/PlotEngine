@@ -410,3 +410,15 @@ checks every key before serializing or applying any chart. Sparse mappings such
 as `{1: updated_chart}` remain supported. String keys are not coerced: this avoids
 updating browser output 1 while retaining a separate Python recipe under `"1"`.
 These routing checks inspect only output indices, not observations.
+
+
+Native `patch()` forwards ECharts settings unchanged. A `notMerge` replacement,
+or `replaceMerge` targeting `series`/`dataset`, makes the retained Python recipe
+unavailable even when those keys are absent from the option: ECharts can remove
+omitted components. This uses the existing ACK, timeout and sequence rules;
+a delayed older ACK cannot revive a superseded recipe. Ordinary presentation
+patches (including title/legend replacement) retain their existing context.
+After native data replacement, supply a known complete `update(chart)` before
+high-level `customize()`. Native inspection and patches remain available.
+Shared-renderer metadata reporting for replacement settings remains an owner
+handoff; Python recipe invalidation does not qualify that metadata.

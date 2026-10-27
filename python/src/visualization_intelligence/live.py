@@ -295,7 +295,17 @@ class LiveSession:
             if remaining<=0:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
             time.sleep(min(.01,remaining))
     def patch(self,option: dict,*,index: int=0,settings: dict | None=None,timeout: float=10) -> dict:
-        return self._send('patch',index=index,option=option,settings=settings or {},timeout=timeout,_retain={index:None} if any(k in option for k in ('series','dataset')) else None)
+        settings=settings or {}
+        replaced=settings.get('replaceMerge')
+        if not isinstance(replaced,(str,list,tuple)):replaced=()
+        if isinstance(replaced,str):replaced=[replaced]
+        # Native replacement can remove data even when the patch omits it.
+        # Track it through the same ACK/causality rules as explicit data patches.
+        not_merge=settings.get('notMerge')
+        # JSON arrays/objects are truthy in JavaScript, including empty ones.
+        reset=bool(not_merge) or isinstance(not_merge,(list,tuple,dict))
+        data_change=reset or any(k in option or k in replaced for k in ('series','dataset'))
+        return self._send('patch',index=index,option=option,settings=settings,timeout=timeout,_retain={index:None} if data_change else None)
     def append_data(self,params: dict,*,index: int=0,timeout: float=10) -> dict:
         return self._send('append',index=index,params=params,timeout=timeout,_retain={index:None})
     def dispatch_action(self,action: dict,*,index: int=0,timeout: float=10) -> dict:
