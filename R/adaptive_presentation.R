@@ -95,7 +95,9 @@
   }
   if (identical(kind, "currency")) {
     symbol <- .vi_currency_symbol(unit)
-    return(paste0(if (value < 0) "-" else "", if (nzchar(symbol)) symbol else "", .vi_currency_body(value, fraction), if (!nzchar(symbol) && nzchar(unit)) paste0(" ", unit) else ""))
+    body <- .vi_currency_body(value, fraction)
+    if (value != 0 && identical(body, "0.00")) body <- sub("e([+-])0+", "e\\1", formatC(abs(value), format = "e", digits = 1L), perl = TRUE)
+    return(paste0(if (value < 0) "-" else "", if (nzchar(symbol)) symbol else "", body, if (!nzchar(symbol) && nzchar(unit)) paste0(" ", unit) else ""))
   }
   a <- abs(value)
   if (a < 1e-3 || a >= 1e6) return(formatC(value, format = "e", digits = max(0L, digits - 1L)))
@@ -206,7 +208,7 @@
     "if(key==='usd'||key==='dollar'||key==='dollars')sym='$';",
     "else if(key==='eur'||key==='euro'||key==='euros')sym='\\u20ac';",
     "else if(key==='gbp')sym='\\u00a3';else if(key==='jpy'||key==='cny')sym='\\u00a5';",
-    "function money(v){var neg=v<0||Object.is(v,-0);var body=Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:fraction});if(body.indexOf('.')>=0){var cut=body.replace(/0+$/,'');var frac=cut.slice(cut.indexOf('.')+1);body=frac.length<2?cut+'0'.repeat(2-frac.length):cut;}return (neg?'-':'')+sym+body+(sym?'':(unit?' '+unit:''));}",
+    "function money(v){var neg=v<0||Object.is(v,-0);var body=Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:fraction});if(body.indexOf('.')>=0){var cut=body.replace(/0+$/,'');var frac=cut.slice(cut.indexOf('.')+1);body=frac.length<2?cut+'0'.repeat(2-frac.length):cut;}if(v!==0&&body==='0.00')body=Math.abs(v).toExponential(1);return (neg?'-':'')+sym+body+(sym?'':(unit?' '+unit:''));}",
     "if(v===0){if(kind==='currency')return money(v);return Object.is(v,-0)?'-0':'0';}",
     "var a=Math.abs(v);if(notation==='scientific'||(notation!=='decimal'&&(a<1e-3||a>=1e6)))return v.toExponential(Math.max(0,digits-1));",
     "if(kind==='currency')return money(v);",

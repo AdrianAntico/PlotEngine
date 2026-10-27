@@ -1059,7 +1059,7 @@ Playback controls sit on the same dark ground. Previous, Play, and Next are pres
 
 Building an 8,000-row line option three times took 1.53 seconds. Lifting dark text on that option, 200 times, took 0.10 seconds. Four dark point clouds created 8 canvases. Disposing each one set `data-vi-gpu-released` to 1. In that browser pass, `usedJSHeapSize` stayed at 20,500,000. An earlier pass on the same page stayed at 60,300,000. Those numbers are JavaScript heap readings. They are not a GPU memory measurement. The renderer calls `WEBGL_lose_context` before `chart.dispose()`.
 
-A quiet z tick can still meet the z title. A dollar amount smaller than the six-decimal cap can still read as `$0.00`. An explicit formatter or an explicit color still takes precedence. A value that is the same double as its neighbor still shares a reading. `prefers-reduced-motion` skips matched-vertex glide in the installed script. This window did not time that glide in the browser. These checks are not a full accessibility audit.
+A quiet z tick can still meet the z title. A nonzero dollar amount that would round to zero at six decimals is written in scientific form, such as `$4.0e-7`. An explicit formatter or an explicit color still takes precedence. A value that is the same double as its neighbor still shares a reading. `prefers-reduced-motion` skips matched-vertex glide in the installed script. This window did not time that glide in the browser. These checks are not a full accessibility audit.
 
 <details>
 <summary>Copy this example</summary>

@@ -1375,6 +1375,7 @@ function viFormatSupplied(value, policy) {
       var frac = cut.slice(cut.indexOf(".") + 1);
       body = frac.length < 2 ? cut + "0".repeat(2 - frac.length) : cut;
     }
+    if (n !== 0 && body === "0.00") body = Math.abs(n).toExponential(1);
     return (neg ? "-" : "") + sym + body + (sym ? "" : (unit ? " " + unit : ""));
   }
   if (v === 0) {

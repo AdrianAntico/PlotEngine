@@ -78,6 +78,12 @@ test_that("scientific readings separate close values and keep units exact", {
   expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(money)), "sym='$'", fixed = TRUE)
   expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(money)), "minimumFractionDigits:2", fixed = TRUE)
   expect_identical(VisualizationIntelligence:::.vi_reading_label(12, money), "$12.00")
+  tiny <- VisualizationIntelligence:::.vi_reading_policy(c(4e-7, 8e-7), "USD")
+  expect_identical(VisualizationIntelligence:::.vi_reading_label(4e-7, tiny), "$4.0e-7")
+  expect_identical(VisualizationIntelligence:::.vi_reading_label(-4e-7, tiny), "-$4.0e-7")
+  expect_identical(VisualizationIntelligence:::.vi_reading_label(8e-7, tiny), "$0.000001")
+  expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(tiny)), "toExponential(1)", fixed = TRUE)
+  expect_identical(VisualizationIntelligence:::.vi_reading_label(0.004, VisualizationIntelligence:::.vi_reading_policy(0.004, "USD")), "$0.004")
 
   percent <- VisualizationIntelligence:::.vi_reading_policy(c(12.5, 40), "%")
   expect_identical(VisualizationIntelligence:::.vi_reading_label(12.5, percent), "12.5%")
