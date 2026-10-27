@@ -422,3 +422,13 @@ After native data replacement, supply a known complete `update(chart)` before
 high-level `customize()`. Native inspection and patches remain available.
 Shared-renderer metadata reporting for replacement settings remains an owner
 handoff; Python recipe invalidation does not qualify that metadata.
+
+
+Live commands are serialized once when admitted, using the existing callback-aware
+JSON serializer. Later caller edits to an option/settings dictionary cannot
+rewrite an already queued command, even if its caller timed out before browser
+delivery. The queue stores immutable wire JSON; the HTTP handler sends those
+bytes without a second serialization. Unsupported JSON values are refused at
+admission, without a pending command or a misleading timeout receipt. A timeout
+after successful admission retains its existing may-apply-later semantics.
+Do not mutate input objects concurrently while a call is admitting them.

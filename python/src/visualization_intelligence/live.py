@@ -58,7 +58,7 @@ class LiveSession:
                     try:command=owner._commands.get(timeout=10)
                     except Empty:return self.reply(200,[])
                     if command is None:return self.reply(410,{})
-                    return self.reply(200,[command])
+                    return self.reply(200,command)
                 return self.reply(404,{})
             def do_POST(self):
                 if owner._closed:return self.reply(410,{})
@@ -193,14 +193,19 @@ class LiveSession:
             if _retain is not None and len(self._template_pending)>=256:
                 raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
             if len(self._inflight | self._waiters.keys())>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
-            self._sequence+=1;seq=self._sequence
+            seq=self._sequence+1
             command=dict(op=op,index=index,sequence=seq,**values)
             command['evals']=eval_paths(command)
+            # Serialize once at admission, before bookkeeping owns the command.
+            # Queue immutable wire JSON so later caller mutations cannot rewrite
+            # delivered values/settings or disagree with retained-context rules.
+            wire=dumps([command],host_trust=True)
+            self._sequence=seq
             if _retain is not None:self._template_pending[seq]=(_retain,_expected)
             completion=[];self._waiters[seq]=completion
             self._inflight.add(seq)
             try:
-                try:self._commands.put_nowait(command)
+                try:self._commands.put_nowait(wire)
                 except Exception as e:
                     self._template_pending.pop(seq,None)
                     self._inflight.discard(seq)
