@@ -2,6 +2,7 @@
 # source(system.file("examples", "product-maturity-6.R", package="VisualizationIntelligence"))
 # product_maturity_6("my-analysis")
 product_maturity_6 <- function(directory) {
+ vi_config(trust = TRUE)
  helper<-new.env(parent=environment())
  sys.source(system.file("examples","product-completion-5.R",package="VisualizationIntelligence"),envir=helper)
  advanced<-helper$product_completion_5(file.path(directory,"advanced"))

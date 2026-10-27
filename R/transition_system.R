@@ -51,7 +51,7 @@ vi_transition_views <- function(states,transitions,holding=NULL,populations=NULL
     visualMap=list(min=value_limits[1],max=value_limits[2],calculable=bar_precision<=2L,precision=bar_precision,orient="horizontal",left="center",bottom=0,text=.vi_endpoint_text(value_limits[1],value_limits[2])),
     media=.vi_responsive_media(),
     series=list(list(id="transitions",type="heatmap",data=cells,label=list(show=TRUE,
-      formatter=htmlwidgets::JS("function(p){return p.value[2]===null?'missing':String(p.value[2]);}"))))),
+      formatter=.vi_js("function(p){return p.value[2]===null?'missing':String(p.value[2]);}"))))),
     controls,metadata=meta("matrix",seq_len(nrow(t))))
   edge_rows <- which(fi!=ti)
   nodes <- lapply(seq_len(nrow(s)),function(i)list(id=paste0("state-",i),name=labels[i],

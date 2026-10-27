@@ -44,7 +44,7 @@ vi_event_time_views <- function(data,time,value,at_risk=NULL,interval=NULL,
       tooltip=list(trigger="item"),grid=list(left=75,right=35,top=75,bottom=65,containLabel=FALSE),
       xAxis=curve$option$xAxis,yAxis=list(type="value",name=at_risk),
       series=list(list(id="event-risk",name=at_risk,type="scatter",symbolSize=9,data=points(at_risk),
-        itemStyle=list(color=color),label=list(show=TRUE,position="top",formatter=htmlwidgets::JS("function(p){return String(p.value[1]);}")))))
+        itemStyle=list(color=color),label=list(show=TRUE,position="top",formatter=.vi_js("function(p){return String(p.value[1]);}")))))
     risk_option$grid$left<-curve$option$grid$left;risk_option$grid$right<-curve$option$grid$right
     risk_option$grid$containLabel<-curve$option$grid$containLabel
     out$risk<-.vi_scientific_finish(risk_option,list(),controls,meta)

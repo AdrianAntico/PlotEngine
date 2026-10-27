@@ -188,7 +188,7 @@
   }
   ordinary$tooltip<-list(show=config$tooltip$show)
   if(config$tooltip$trigger!="auto")ordinary$tooltip$trigger<-config$tooltip$trigger
-  if(!is.null(config$tooltip$digits))ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(sprintf("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",config$tooltip$digits)))
+  if(!is.null(config$tooltip$digits))ordinary$tooltip$valueFormatter<-.vi_columns_safe(.vi_js(sprintf("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",config$tooltip$digits)))
   if(isTRUE(config$zoom)) {
     if(!length(base$xAxis)).vi_parameter_error("zoom","requires a Cartesian chart","Use the specialized family's native interactions")
     ordinary$dataZoom<-vi_zoom_options()$dataZoom
@@ -257,7 +257,7 @@
     pols<-c(list(reading$default),reading$series,unname(reading$axes))
     digs<-vapply(pols,function(p)if(is.list(p)&&is.numeric(p$digits)&&length(p$digits)==1L)p$digits else 4,numeric(1))
     fuller<-as.integer(min(15,max(max(digs)+2,6)))
-    ordinary$tooltip$valueFormatter<-.vi_columns_safe(htmlwidgets::JS(paste0(
+    ordinary$tooltip$valueFormatter<-.vi_columns_safe(.vi_js(paste0(
       "function(v){if(typeof v!=='number'||!isFinite(v))return v;if(v===0)return Object.is(v,-0)?'-0':'0';",
       "var digits=", fuller, ";var a=Math.abs(v);if(a<1e-3||a>=1e6)return v.toExponential(Math.max(0,digits-1));",
       "var t=v.toPrecision(digits);", .vi_reading_trim_js(), "return t;}/*viHover*/"

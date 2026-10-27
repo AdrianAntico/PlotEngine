@@ -24,9 +24,11 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  stop("SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor",call.=FALSE)
 }
 .vi_spec_refs <- function(x,data) {
- # Imported JSON cannot authorize code. A trust field in the object is ignored.
- if(is.list(x)&&!inherits(x,"JS_EVAL")&&!is.null(names(x))&&"javascript"%in%names(x)&&is.character(x$javascript)&&length(x$javascript)==1L&&!anyNA(x$javascript)&&all(names(x)%in%c("javascript","trust")))
-  stop("SPEC_CALLBACK: imported specifications cannot carry executable JavaScript",call.=FALSE)
+ # Imported JSON cannot authorize itself. A trust field in the object is ignored.
+ if(is.list(x)&&!inherits(x,"JS_EVAL")&&!is.null(names(x))&&"javascript"%in%names(x)&&is.character(x$javascript)&&length(x$javascript)==1L&&!anyNA(x$javascript)&&all(names(x)%in%c("javascript","trust"))) {
+  if(!isTRUE(.vi_trust_enabled()))stop("SPEC_CALLBACK: imported specifications cannot carry executable JavaScript",call.=FALSE)
+  js<-htmlwidgets::JS(x$javascript);attr(js,"vi_authorized")<-TRUE;return(js)
+ }
  if(is.list(x)&&identical(names(x),"data_ref")) {
   .vi_hl_text(x$data_ref,"data_ref",FALSE)
   if(!x$data_ref%in%names(data))stop("SPEC_DATA: missing external reference ",x$data_ref,call.=FALSE)
@@ -39,7 +41,10 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  for(n in intersect(c("on_click","on_hover","tooltip_formatter"),names(arguments))) {
   v<-arguments[[n]]
   if(is.null(v)||inherits(v,"JS_EVAL"))next
-  if(is.character(v))stop("SPEC_CALLBACK: imported specifications cannot carry executable JavaScript",call.=FALSE)
+  if(is.character(v)) {
+   if(!isTRUE(.vi_trust_enabled()))stop("SPEC_CALLBACK: imported specifications cannot carry executable JavaScript",call.=FALSE)
+   arguments[[n]]<-vi_as_handler(v)
+  }
  }
  arguments
 }

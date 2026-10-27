@@ -3,6 +3,7 @@ import polars as pl
 import visualization_intelligence as vi
 
 def build(directory: str | Path) -> dict[str, vi.Chart]:
+    vi.configure(trust=True)
     out=Path(directory);out.mkdir(parents=True,exist_ok=True)
     data=pl.DataFrame({'quarter':['Q1','Q2','Q3'],'actual':[42.,53.,68.],'planned':[40.,55.,65.],'id':['a','b','c']})
     registry=vi.DesignRegistry().register('research',mode='dark',colors=['#38bdf8','#f59e0b'],font_family='Georgia')

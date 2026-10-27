@@ -125,12 +125,56 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
   })
 }
 
+# Session authorization. It is not a field of a saved vi_config or specification.
+.vi_trust_state <- new.env(parent = emptyenv())
+.vi_trust_state$script <- FALSE
+
+.vi_trust_active <- function() {
+  if (exists("bound", envir = .vi_trust_state, inherits = FALSE)) return(.vi_trust_state$bound)
+  if ("shiny" %in% loadedNamespaces()) {
+    domain <- getExportedValue("shiny", "getDefaultReactiveDomain")()
+    if (!is.null(domain)) return(domain)
+  }
+  NULL
+}
+.vi_trust_enabled <- function() {
+  session <- .vi_trust_active()
+  if (!is.null(session)) {
+    return(is.environment(session$userData) && isTRUE(session$userData$visualizationintelligence_trust))
+  }
+  isTRUE(.vi_trust_state$script)
+}
+.vi_trust_set <- function(value, session) {
+  .vi_parameter_flag(value, "trust")
+  if (missing(session)) session <- .vi_trust_active()
+  if (!is.null(session)) {
+    if (!is.environment(session)) .vi_parameter_error("session", "requires a session environment", "Pass the application session or omit it")
+    if (!is.environment(session$userData)) session$userData <- new.env(parent = emptyenv())
+    session$userData$visualizationintelligence_trust <- isTRUE(value)
+    return(invisible(value))
+  }
+  .vi_trust_state$script <- isTRUE(value)
+  invisible(value)
+}
+.vi_with_session <- function(session, expr) {
+  if (!is.environment(session)) stop("`session` must be an environment.", call. = FALSE)
+  had <- exists("bound", envir = .vi_trust_state, inherits = FALSE)
+  old <- if (had) .vi_trust_state$bound else NULL
+  .vi_trust_state$bound <- session
+  on.exit({
+    if (had) .vi_trust_state$bound <- old else if (exists("bound", envir = .vi_trust_state, inherits = FALSE)) rm("bound", envir = .vi_trust_state)
+  }, add = TRUE)
+  force(expr)
+}
+
 #' Reusable ordinary chart configuration
 #'
 #' All settings have discoverable named arguments. NULL component fields inherit
 #' family/theme defaults. Configuration updates replace named top-level settings;
 #' they do not mutate earlier objects. Native fields are an advanced escape hatch,
 #' subject to the existing chart-family mapping and metadata protection.
+#' `trust` authorizes executable JavaScript for the active session. Omit it to
+#' leave that session unchanged. Saved configuration keeps the visual fields.
 #' @param title TRUE for a generated descriptive title, FALSE or NULL to hide it,
 #'   or one explicit string. Required source/currentness context remains visible.
 #' @param theme A preset string (report, midnight, paper or presentation),
@@ -146,12 +190,21 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
 #' @param series Named list of vi_series_style() settings. Unknown rendered series
 #'   names refuse when applied to a chart rather than silently losing styling.
 #' @param native,native_series Advanced named native root/series presentation fields.
+#' @param trust Optional TRUE or FALSE. TRUE permits executable JavaScript callbacks
+#'   and custom executable renderers in this session, including imported
+#'   specifications. FALSE refuses them. Use TRUE only when the developer trusts
+#'   the code source. A JSON field named trust does not authorize execution.
+#' @param session Optional application session. Trust is stored on that session
+#'   and stays there. Inside Shiny, an omitted session uses the active request.
+#'   A script with no session uses one script value. One session does not change another.
 #' @return A vi_config object. Saved nested fields are revalidated when consumed.
+#'   Trust is a session authorization and is not one of the saved fields.
 #' @export
 vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
                       background=NULL,foreground=NULL,x_axis=vi_axis(),y_axis=vi_axis(),
                       secondary_axis=vi_axis(),legend=vi_legend(),tooltip=vi_tooltip(),
-                      labels=vi_labels(),zoom=NULL,series=list(),native=list(),native_series=list()) {
+                      labels=vi_labels(),zoom=NULL,series=list(),native=list(),native_series=list(),
+                      trust,session=NULL) {
   if(is.logical(title)) .vi_parameter_flag(title,"title") else .vi_parameter_text(title,"title")
   theme<-.vi_config_theme_validate(theme)
   if(!is.null(palette)&&(!is.character(palette)||!is.null(dim(palette))||!is.null(names(palette))||!is.null(attr(palette,"class"))||!length(palette)||anyNA(palette)||any(!nzchar(palette))))
@@ -169,12 +222,20 @@ vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
   series<-lapply(series,function(s).vi_parameter_component(s,vi_series_style,"vi_series_style","series style"))
   .vi_parameter_fields(native,names(native),"native")
   .vi_parameter_fields(native_series,names(native_series),"native_series")
+  if (!missing(trust)) {
+    if (!missing(session)) .vi_trust_set(trust, session) else .vi_trust_set(trust)
+  }
   structure(list(title=title,theme=theme,palette=palette,font_size=font_size,
     background=background,foreground=foreground,x_axis=x_axis,y_axis=y_axis,
     secondary_axis=secondary_axis,legend=legend,tooltip=tooltip,labels=labels,
     zoom=zoom,series=series,native=native,native_series=native_series),class="vi_config")
 }
-.vi_config_validate <- function(config) .vi_parameter_component(config,vi_config,"vi_config","config")
+.vi_config_validate <- function(config) {
+  if (!inherits(config, "vi_config")) .vi_parameter_error("config", "requires vi_config settings", "Use vi_config()")
+  .vi_parameter_fields(config, setdiff(names(formals(vi_config)), c("trust", "session")), "config", complete = TRUE)
+  # Reconstruct visual fields only. Omitted trust leaves the session unchanged.
+  do.call(vi_config, unclass(config))
+}
 #' Derive configuration without modifying the original
 #' @param config A vi_config() object.
 #' @param ... Distinct named top-level replacements. Nested settings are complete
@@ -184,6 +245,12 @@ vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
 vi_config_update <- function(config,...) {
   config<-.vi_config_validate(config);changes<-list(...)
   .vi_parameter_fields(changes,names(formals(vi_config)),"configuration update")
+  if ("trust" %in% names(changes)) {
+    if ("session" %in% names(changes)) .vi_trust_set(changes$trust, changes$session) else .vi_trust_set(changes$trust)
+  } else if ("session" %in% names(changes)) {
+    .vi_parameter_error("session", "requires trust when a session is supplied", "Pass trust = TRUE or trust = FALSE")
+  }
+  changes$trust<-NULL;changes$session<-NULL
   for(n in names(changes))config[n]<-changes[n]
   .vi_config_validate(config)
 }

@@ -1,6 +1,7 @@
 # Rscript commercial-evaluation-demo.R reference/results.json defaulting/results.json mutation/results.json NEW_EXPORT_DIRECTORY
 # Receipts must be authorized public-demo results. No task inputs or answer keys are read.
 library(VisualizationIntelligence)
+invisible(vi_config(trust = TRUE))
 library(data.table)
 a<-commandArgs(trailingOnly=TRUE)
 if(length(a)!=4L)stop("Supply three public-demo result JSON files and a new export directory")

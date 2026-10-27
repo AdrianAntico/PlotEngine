@@ -110,6 +110,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   invisible(proxy)
 }
 .vi_live_wire <- function(x) {
+  x <- .vi_publish_javascript(.vi_admit_javascript(x))
   vi_reject_nonfinite(x)
   attr(x,"TOJSON_ARGS")<-vi_json_args()
   # Same serializer and explicit JS path mechanism as the owned htmlwidget.

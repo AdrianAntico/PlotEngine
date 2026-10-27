@@ -36,9 +36,21 @@ vi_spec_render(s,data=list(quarters=quarters))
 
 Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
 
-`children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
+`children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Declarative native ECharts options stay available, including extension settings. Installed extension availability is unchanged.
 
-Imported specifications are data. A `{javascript:}` node is refused with `SPEC_CALLBACK`, and a `trust` field inside that JSON does not authorize it. Trusted JavaScript stays in host code through `htmlwidgets::JS()`, `vi_on()`, and `vi_customize(on_click=)`. Option strings are not walked. There is no R expression evaluator. Python uses the same refusal; `vi.JS()` and `from_spec(..., trust_javascript=True)` are its authorized paths.
+## Trust
+
+`vi_config(trust = TRUE)` permits executable JavaScript callbacks and custom executable renderers for the active session. Use it only when the developer trusts the code source. The default is refusal. A `{javascript:}` node, including one that carries `"trust": true` or `"trust": "host"`, raises `SPEC_CALLBACK` until that session opts in. `htmlwidgets::JS()`, `vi_on()`, and `vi_customize(on_click=)` are the same gate. One session does not change another. Inside Shiny, call `vi_config(trust = TRUE)` in the server function so the setting stays on that request. A script with no session uses one script value. Saved configuration and saved specifications do not store the setting. A chart admitted while the session is trusted still renders after the session returns to `FALSE`.
+
+```r
+VisualizationIntelligence::vi_config(trust = TRUE)
+native <- vi_chart(
+  list(tooltip = list(formatter = htmlwidgets::JS("function(p){return p.value;}"))),
+  vi_controls(on = list(vi_on("click", "function(p){window.viHit = p.name;}")))
+)
+```
+
+Option strings are not walked. There is no R expression evaluator. Python uses `vi.configure(trust=True)` for the same boolean. `"trust":"host"` in saved HTML records that the host already admitted the function. It is not a sandbox.
 
 `vi_spec_inspect`, `vi_spec_modify`, `vi_spec_validate` and `vi_spec_render(render=FALSE)` inspect/modify/compile R objects. These alone do not update a browser. `interactions=list(selection=list(keys="id",scope="entity"))` uses the same supplied-identity selection lifecycle. Event records accept explicit JavaScript nodes through existing vi_controls. Semantic style updates preserve the chart initialization controls; explicitly changing initialization-only native themes still requires a remount.
 

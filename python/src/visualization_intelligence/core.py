@@ -1,6 +1,7 @@
 """Retained Python chart lifecycle. Rendering and live application are explicit."""
 from __future__ import annotations
 from copy import deepcopy
+import contextvars
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -10,13 +11,94 @@ import polars as pl
 from ._data import VIError, encode_frame, decode_frame
 from .design import merge, design_option, DesignRegistry, theme_name
 
+# Session authorization. A copied context or a closed scope keeps its own value.
+_trust: contextvars.ContextVar[bool] = contextvars.ContextVar('visualizationintelligence_trust', default=False)
+_library_js: contextvars.ContextVar[int] = contextvars.ContextVar('visualizationintelligence_library_js', default=0)
+
+
+def trust_enabled() -> bool:
+    return bool(_trust.get())
+
+
+class _TrustScope:
+    """Restores the previous session value when closed or when the with-block ends."""
+    def __init__(self, token: contextvars.Token):
+        self._token = token
+        self._closed = False
+    def close(self) -> None:
+        if not self._closed:
+            _trust.reset(self._token)
+            self._closed = True
+    def __enter__(self) -> '_TrustScope':
+        return self
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        self.close()
+        return False
+
+
+def configure(*, trust: bool) -> _TrustScope:
+    """Authorize executable JavaScript for this context. The default is False.
+
+    True permits vi.JS(), imported ``{javascript:}`` callbacks, and custom
+    executable renderers in this context only. Use it when the developer trusts
+    the code source. A copied context does not see this value. Hosted
+    applications should enter and close the returned scope for each request.
+    Saved specifications do not store the setting, and a JSON ``trust`` field
+    does not enable execution.
+    """
+    if type(trust) is not bool:
+        raise VIError('VI_TRUST: trust requires True or False')
+    return _TrustScope(_trust.set(trust))
+
+
+def library_js(code: str) -> 'JS':
+    """Package-authored painter. It does not authorize imported specifications."""
+    token = _library_js.set(_library_js.get() + 1)
+    try:
+        return JS(code)
+    finally:
+        _library_js.reset(token)
+
+
+def authorized_js(code: str) -> 'JS':
+    """Build a callback the current call has already admitted."""
+    js = library_js(code)
+    object.__setattr__(js, '_origin', 'authorized')
+    return js
+
+
 @dataclass(frozen=True)
 class JS:
-    """Explicit trusted JavaScript expression. Ordinary strings are never executed."""
+    """Explicit JavaScript expression. Ordinary strings are never executed."""
     javascript: str
+    def __post_init__(self) -> None:
+        if _library_js.get() > 0:
+            object.__setattr__(self, '_origin', 'library')
+            return
+        if _trust.get():
+            object.__setattr__(self, '_origin', 'authorized')
+            return
+        raise VIError('VI_CALLBACK: executable JavaScript requires configure(trust=True)')
+
+
+def _without_forged_trust(value: Any) -> Any:
+    """A raw envelope cannot carry ``trust`` onto the browser wire."""
+    if isinstance(value, JS):
+        return value
+    if isinstance(value, dict):
+        if isinstance(value.get('javascript'), str) and set(value) <= {'javascript', 'trust'}:
+            return {'javascript': value['javascript']}
+        return {k: _without_forged_trust(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_without_forged_trust(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(_without_forged_trust(v) for v in value)
+    return value
 
 
 def dumps(value: Any, *, host_trust: bool = False) -> str:
+    if host_trust:
+        value = _without_forged_trust(value)
     def default(v):
         if isinstance(v, JS):
             payload={'javascript':v.javascript}
@@ -142,7 +224,7 @@ class Chart:
         if tooltip_formatter is not _UNSET:patch.setdefault('tooltip',{})['formatter']=tooltip_formatter
         if tooltip_digits is not _UNSET:
             if tooltip_digits is not None and (not isinstance(tooltip_digits,int) or not 0<=tooltip_digits<=17):raise VIError('VI_TOOLTIP: digits must be 0..17 or None')
-            patch.setdefault('tooltip',{})['valueFormatter']=JS("function(v){return typeof v==='number'&&isFinite(v)?v.toFixed("+str(tooltip_digits)+"):v;}") if tooltip_digits is not None else None
+            patch.setdefault('tooltip',{})['valueFormatter']=library_js("function(v){return typeof v==='number'&&isFinite(v)?v.toFixed("+str(tooltip_digits)+"):v;}") if tooltip_digits is not None else None
         if description is not _UNSET: patch['aria']=dict(enabled=True,label=dict(description=description or ''))
         if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside'),dict(type='slider')] if zoom else []
         out=_axes(self._option,patch)

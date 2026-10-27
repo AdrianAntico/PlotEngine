@@ -1,5 +1,6 @@
 # Only literal supplied validation results; no metric or threshold computation.
 library(VisualizationIntelligence)
+invisible(vi_config(trust = TRUE))
 library(data.table)
 operating_fixture<-function(){
  d<-fread(system.file("examples","operating-points","states.csv",package="VisualizationIntelligence"))

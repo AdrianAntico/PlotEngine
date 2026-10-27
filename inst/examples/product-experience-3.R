@@ -1,5 +1,6 @@
 # Rscript <installed-package>/examples/product-experience-3.R NEW_DIRECTORY
 library(VisualizationIntelligence)
+invisible(vi_config(trust = TRUE))
 library(data.table)
 regions<-data.table(id=c("A","B","C"),region=c("North","Central","South"),actual=c(42,53,68),rate=c(.12,.17,.23))
 r<-vi_design_register(vi_design_registry(),"team",list(mode="dark",colors=c("#38bdf8","#fbbf24"),spacing="roomy"),kind="project")

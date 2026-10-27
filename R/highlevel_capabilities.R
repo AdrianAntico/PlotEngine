@@ -147,7 +147,7 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
   n <- nrow(d$data)
   if(length(d$metadata$uncertainty)) .vi_chart_stop("UNSUPPORTED_UNCERTAINTY","histogram","interval annotations require a qualified adapter")
   rows <- lapply(seq_len(n),function(i)list(d$data$lower[[i]],d$data$upper[[i]],d$data$count[[i]],d$data$closure[[i]]))
-  draw <- htmlwidgets::JS("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);return q?{type:'rect',shape:{x:q.x,y:q.y,width:q.width,height:q.height,r:Math.min(4,Math.abs(q.width)/3,Math.abs(q.height)/3)},style:{fill:api.visual('color'),stroke:'rgba(255,255,255,0.92)',lineWidth:1}}:null;}")
+  draw <- .vi_js("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);return q?{type:'rect',shape:{x:q.x,y:q.y,width:q.width,height:q.height,r:Math.min(4,Math.abs(q.width)/3,Math.abs(q.height)/3)},style:{fill:api.visual('color'),stroke:'rgba(255,255,255,0.92)',lineWidth:1}}:null;}")
   series <- vi_series_spec("custom",rows,"Supplied bin counts",encode=list(x=list(0L,1L),y=2L,tooltip=list(0L,1L,2L,3L)),
     options=list(renderItem=draw,dimensions=list("lower","upper","count","closure")))
   o <- vi_cartesian_option(series,vi_axis_spec("value",.vi_label_unit(d,"lower")),
@@ -192,7 +192,7 @@ vi_uncertainty <- function(data,x,y,interval,x_type=c("value","time"),connect=FA
   xv <- d$data[[s$x]] # Supplied order is upstream intent; do not sort or rescan it.
   lo <- d$data[[u$lower$column]];hi <- d$data[[u$upper$column]];n <- length(xv)
   endpoint <- lapply(seq_len(n),function(i)list(xv[[i]],lo[[i]],hi[[i]],d$data[[s$y]][[i]]))
-  whisker <- htmlwidgets::JS("function(p,api){var x=api.value(0),l=api.value(1),h=api.value(2);if(x==null||(typeof x==='number'&&!isFinite(x))||l==null||h==null||!isFinite(l)||!isFinite(h))return null;var a=api.coord([x,l]),b=api.coord([x,h]);if(!a.concat(b).every(isFinite))return null;return{type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:a[0]-4,y1:a[1],x2:a[0]+4,y2:a[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:b[0]-4,y1:b[1],x2:b[0]+4,y2:b[1]},style:{stroke:api.visual('color')}}]};}")
+  whisker <- .vi_js("function(p,api){var x=api.value(0),l=api.value(1),h=api.value(2);if(x==null||(typeof x==='number'&&!isFinite(x))||l==null||h==null||!isFinite(l)||!isFinite(h))return null;var a=api.coord([x,l]),b=api.coord([x,h]);if(!a.concat(b).every(isFinite))return null;return{type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:a[0]-4,y1:a[1],x2:a[0]+4,y2:a[1]},style:{stroke:api.visual('color')}},{type:'line',shape:{x1:b[0]-4,y1:b[1],x2:b[0]+4,y2:b[1]},style:{stroke:api.visual('color')}}]};}")
   # Values are admitted by Dots; retain native typed x in glyph records for Grok.
   interval_label<-paste0("lower [",u$id,"; ",if(is.null(u$kind))"kind unspecified" else u$kind,"; level ",if(is.null(u$level))"unspecified" else format(u$level,digits=8),"]")
   ends <- vi_series_spec("custom",name=paste(u$id,"endpoints"),encode=list(x=0L,y=list(1L,2L),tooltip=list(1L,2L,3L)),options=list(renderItem=whisker,clip=TRUE,dimensions=list("coordinate",interval_label,"upper","estimate")))
@@ -200,7 +200,7 @@ vi_uncertainty <- function(data,x,y,interval,x_type=c("value","time"),connect=FA
   series <- list(ends)
   if(s$connect&&n>1L) {
     segments <- lapply(seq_len(n-1L),function(i)list(xv[[i]],xv[[i+1L]],lo[[i]],hi[[i]],lo[[i+1L]],hi[[i+1L]],d$data[[s$y]][[i]],d$data[[s$y]][[i+1L]]))
-    polygon <- htmlwidgets::JS("function(p,api){var v=[];for(var i=0;i<8;i++){var z=api.value(i);if(z==null||(typeof z==='number'&&!isFinite(z)))return null;v.push(z);}var pts=[api.coord([v[0],v[2]]),api.coord([v[0],v[3]]),api.coord([v[1],v[5]]),api.coord([v[1],v[4]])];if(!pts.every(function(a){return a.every(isFinite);}))return null;return{type:'polygon',shape:{points:pts},style:{fill:api.visual('color'),opacity:0.18}};}")
+    polygon <- .vi_js("function(p,api){var v=[];for(var i=0;i<8;i++){var z=api.value(i);if(z==null||(typeof z==='number'&&!isFinite(z)))return null;v.push(z);}var pts=[api.coord([v[0],v[2]]),api.coord([v[0],v[3]]),api.coord([v[1],v[5]]),api.coord([v[1],v[4]])];if(!pts.every(function(a){return a.every(isFinite);}))return null;return{type:'polygon',shape:{points:pts},style:{fill:api.visual('color'),opacity:0.18}};}")
     band <- vi_series_spec("custom",name=paste(u$id,"straight band"),encode=list(x=list(0L,1L),y=list(2L,3L,4L,5L)),options=list(renderItem=polygon,clip=TRUE,silent=TRUE,tooltip=list(show=FALSE,trigger="none")))
     band$data <- segments;series <- c(list(band),series)
   }

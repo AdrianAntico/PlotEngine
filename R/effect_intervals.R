@@ -43,7 +43,7 @@ vi_forest <- function(data,label,estimate,lower,upper,id=NULL,
    k<-k+1L;segments[[k]]<-c(items[[i]][setdiff(names(items[[i]]),c("id","value"))],list(id=paste0("interval-",i-1L,"-",k),coords=coords))
   }
  }
- formatter<-htmlwidgets::JS("function(p){var d=p.data;function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function v(x){return x===null||x===undefined?'not supplied':Object.is(x,-0)?'-0':e(x);}return e(d.name)+(Object.prototype.hasOwnProperty.call(d,'viIdentity')?'<br/>Supplied ID: '+v(d.viIdentity):'')+'<br/>'+e(d.viMeaning)+'<br/>Estimate: '+v(d.viEstimate)+'<br/>Lower: '+v(d.viLower)+'<br/>Upper: '+v(d.viUpper);}")
+ formatter<-.vi_js("function(p){var d=p.data;function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function v(x){return x===null||x===undefined?'not supplied':Object.is(x,-0)?'-0':e(x);}return e(d.name)+(Object.prototype.hasOwnProperty.call(d,'viIdentity')?'<br/>Supplied ID: '+v(d.viIdentity):'')+'<br/>'+e(d.viMeaning)+'<br/>Estimate: '+v(d.viEstimate)+'<br/>Lower: '+v(d.viLower)+'<br/>Upper: '+v(d.viUpper);}")
  series<-list(list(id="supplied-effect-intervals",name=kind,type="lines",coordinateSystem="cartesian2d",polyline=FALSE,large=FALSE,
   lineStyle=list(color=color,width=line_width,curveness=0,opacity=1),data=segments,tooltip=list(formatter=formatter)),
   list(id="supplied-effect-estimates",name="Supplied estimates",type="scatter",symbolSize=point_size,itemStyle=list(color=color),data=items,tooltip=list(formatter=formatter)))
@@ -51,7 +51,7 @@ vi_forest <- function(data,label,estimate,lower,upper,id=NULL,
  values<-c(data[[estimate]],data[[lower]],data[[upper]],reference);values<-values[!is.na(values)]
  if(is.null(xlim))xlim<-if(length(values))range(values) else c(0,1)
  label_json<-as.character(jsonlite::toJSON(as.list(labels),auto_unbox=FALSE))
- axis_label<-htmlwidgets::JS(paste0("function(v){var a=",label_json,";return Number.isInteger(v)&&v>=0&&v<a.length?a[v]:'';}"))
+ axis_label<-.vi_js(paste0("function(v){var a=",label_json,";return Number.isInteger(v)&&v>=0&&v<a.length?a[v]:'';}"))
  m<-metadata;m$effect_intervals<-list(mapping=list(label=label,estimate=estimate,lower=lower,upper=upper,id=id),
   identities=data.table::copy(keys),input_rows=seq_len(n),kind=kind,level=level,reference=reference,
   meaning="Supplied row order and endpoints; missing interval is not zero uncertainty. No pooling, ranking, significance test or interval estimation.")

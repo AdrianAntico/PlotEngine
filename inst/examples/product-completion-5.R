@@ -1,6 +1,7 @@
 # Clean installed session: source(system.file("examples", "product-completion-5.R",
 # package="VisualizationIntelligence")); product_completion_5("my-analysis")
 product_completion_5 <- function(directory) {
+ vi_config(trust = TRUE)
  helper<-new.env(parent=environment())
  sys.source(system.file("examples","product-completion-4.R",package="VisualizationIntelligence"),envir=helper)
  views<-helper$product_completion_4(file.path(directory,"foundation"))

@@ -10,6 +10,7 @@ forest_data<-data.table(label=c("A","B"),estimate=c(1,2),lower=c(.5,1.5),upper=c
 field<-data.table(x=c(0,1,0,1),y=c(0,0,1,1),value=c(0,.25,.5,1))
 ui<-fluidPage(actionButton("update","Update all"),actionButton("reject","Try invalid transport"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars")),column(6,visualizationintelligenceOutput("scene"))),fluidRow(column(6,visualizationintelligenceOutput("forest")),column(6,visualizationintelligenceOutput("surface"))))
 server<-function(input,output,session){
+ vi_config(trust = TRUE)
  b<-vi_selection(Bars(quarters,"id","value",orientation="horizontal",title="Supplied values"),"id")
  s<-Scene(process,title="Supplied process")
  f<-Forest(forest_data,"label","estimate","lower","upper")

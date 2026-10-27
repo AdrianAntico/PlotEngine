@@ -196,7 +196,7 @@
   if (is.null(policy)) policy <- .vi_reading_policy(NULL)
   trim <- .vi_reading_trim_js()
   field <- as.character(jsonlite::toJSON(value_dimension, auto_unbox = TRUE, null = "null"))
-  .vi_columns_safe(htmlwidgets::JS(paste0(
+  .vi_columns_safe(.vi_js(paste0(
     "function(p){var v=p,key=", field, ";if(p&&typeof p==='object'){v=p.value;if(Array.isArray(v)){var at=typeof key==='number'?key:(p.dimensionNames?p.dimensionNames.indexOf(key):-1);v=at>=0?v[at]:v[v.length-1];}else if(v&&typeof v==='object'){if(key==null&&p.encode&&p.encode.y&&p.encode.y.length&&p.dimensionNames)key=p.dimensionNames[p.encode.y[0]];v=key!=null?v[key]:(v.value==null?NaN:v.value);}}",
     "if(typeof v!=='number'||!isFinite(v))return '';",
     "var digits=", as.integer(policy$digits), ",fraction=", as.integer(policy$fraction),
@@ -251,7 +251,7 @@
   # A short series keeps every reading and lets shift separate them.
   # A long series may still hide a reading that has no free cell.
   hide <- if (is.numeric(n) && length(n) == 1L && is.finite(n) && n <= 10) "false" else "true"
-  .vi_columns_safe(htmlwidgets::JS(paste0(
+  .vi_columns_safe(.vi_js(paste0(
     "function(params){var out={moveOverlap:'shiftY',hideOverlap:", hide, "};",
     "var lab=params&&params.labelRect,box=params&&params.rect;",
     "if(box&&box.width>box.height)out.moveOverlap='shiftX';",
@@ -262,7 +262,7 @@
   )))
 }
 .vi_category_wrap_formatter <- function() {
-  .vi_columns_safe(htmlwidgets::JS(paste0(
+  .vi_columns_safe(.vi_js(paste0(
     "function(v){var s=v==null?'':String(v);if(s.length<=16)return s;",
     "var lines=[],rest=s,n=0;while(rest.length>16&&n<2){var cut=rest.lastIndexOf(' ',16);",
     "if(cut<8)cut=16;lines.push(rest.slice(0,cut));rest=rest.slice(cut).replace(/^ /,'');n++;}",
@@ -270,7 +270,7 @@
   )))
 }
 .vi_category_plain_formatter <- function() {
-  .vi_columns_safe(htmlwidgets::JS(
+  .vi_columns_safe(.vi_js(
     "function(v){return v==null?'':String(v);}/*viPlain*/"
   ))
 }

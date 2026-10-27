@@ -85,6 +85,7 @@ def spatial_frame():
 
 
 def build_charts():
+    vi.configure(trust=True)
     stages = vi.from_spec(
         vi.spec(
             "Bars",

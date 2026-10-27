@@ -1,4 +1,5 @@
 library(VisualizationIntelligence)
+invisible(vi_config(trust = TRUE))
 library(data.table)
 hierarchy_fixture<-function(name)fread(system.file("examples","hierarchy-intervals",paste0(name,".csv"),package="VisualizationIntelligence"),na.strings="")
 hierarchy_interval_views<-function(scenario="Reference",branch="Operations") {

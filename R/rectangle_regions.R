@@ -33,7 +33,7 @@ vi_rectangle_regions <- function(data,x_lower,x_upper,y_lower,y_upper,region,
     grid=list(left=80,right=35,top=85,bottom=65,containLabel=FALSE),
     xAxis=list(type="value",name=x_label,nameLocation="middle",nameGap=35,min=xb[1],max=xb[2]),
     yAxis=list(type="value",name=y_label,min=yb[1],max=yb[2]),
-    tooltip=list(trigger="item",formatter=htmlwidgets::JS("function(p){function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}if(p.componentType==='markArea'){var v=p.data.viBounds;return e(p.name)+'<br/>x: ['+v[0]+', '+v[1]+']<br/>y: ['+v[2]+', '+v[3]+']';}return e(p.name)+': ('+p.value[0]+', '+p.value[1]+')';}")),
+    tooltip=list(trigger="item",formatter=.vi_js("function(p){function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}if(p.componentType==='markArea'){var v=p.data.viBounds;return e(p.name)+'<br/>x: ['+v[0]+', '+v[1]+']<br/>y: ['+v[2]+', '+v[3]+']';}return e(p.name)+': ('+p.value[0]+', '+p.value[1]+')';}")),
     series=list(list(id="supplied-region-draws",name="Supplied draws",type="scatter",symbolSize=8,data=draws,
       itemStyle=list(color="#172554",opacity=.8),markArea=list(silent=FALSE,label=list(show=TRUE,position="insideTop",color="#334155",textBorderWidth=0),data=areas))))
   .vi_scientific_finish(option,native,controls,m)

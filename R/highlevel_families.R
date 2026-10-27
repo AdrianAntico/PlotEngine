@@ -148,7 +148,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     nodes<-lapply(seq_len(nrow(n)),function(i){z<-list(id=n$id[[i]],name=labels[[i]]);if(f=="graph"){z$symbolSize<-p$node_size;if(p$layout=="none"){z$x<-n[[m$x]][[i]];z$y<-n[[m$y]][[i]]}};z})
     links<-lapply(seq_len(nrow(l)),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
     if(f=="graph") links <- .vi_shared_target_curve(links)
-    base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=htmlwidgets::JS("function(p) { return p.data.name; }")),top=78,bottom=28,left="4%",right="8%")
+    base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=.vi_js("function(p) { return p.data.name; }")),top=78,bottom=28,left="4%",right="8%")
     if(f=="graph"){base$layout<-p$layout;base$roam<-TRUE;base$label$position<-"right";base$edgeSymbol<-vi_array(c("none","arrow"));base$force<-list(repulsion=280,edgeLength=110);base$lineStyle<-list(curveness=.1,width=1.5,opacity=.75)}
     else base$emphasis<-list(focus="adjacency")
     series<-.vi_family_series(f,p$series_options,base)

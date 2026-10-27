@@ -4,6 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import polars as pl
 import visualization_intelligence as vi
+vi.configure(trust=True)
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 d=pl.DataFrame({'x':['a','b'],'id':['a','b'],'y':[1.,1.+2**-52],'z':[3.,4.]})
 def bars(data=d,**kw):return vi.Bars(data,'x','y',keys='id',selection_group='linked',native={'animation':False},on_click=vi.JS('function(){window.pythonClicks=(window.pythonClicks||0)+1;}'),**kw)

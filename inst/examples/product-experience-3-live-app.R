@@ -10,6 +10,7 @@ links<-d[,.(id=c("ab","bc","ca"),from=c("A","B","C"),to=c("B","C","A")),by=.(sce
 process<-vi_process_structure(vi_prepare_relationship_frames(f,vi_prepare_frames(links,"time","id",scenario="scenario"),"from","to"),node_label="label")
 ui<-fluidPage(actionButton("restyle","Restyle all frames"),actionButton("nextstate","Seek Stress at 9"),actionButton("reject","Try invalid style"),actionButton("shared","Apply shared spec"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars",height="500px")),column(6,visualizationintelligenceOutput("scene",height="500px"))))
 server<-function(input,output,session) {
+ vi_config(trust = TRUE)
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",title="Supplied scenarios"),"id")
  s<-Scene(process,title="Supplied process",node_width=55,node_height=10)
  output$bars<-renderVisualizationintelligence(vi_render(b));output$scene<-renderVisualizationintelligence(vi_render(s))

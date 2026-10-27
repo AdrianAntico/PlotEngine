@@ -1,4 +1,5 @@
 library(VisualizationIntelligence)
+invisible(vi_config(trust = TRUE))
 library(data.table)
 flow_fixture<-function(name)fread(system.file("examples","staged-flows",paste0(name,".csv"),package="VisualizationIntelligence"))
 staged_flow_views<-function(scenario="Reference",stage="Outcome") {

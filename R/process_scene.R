@@ -214,7 +214,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
       if(v%in%c("left","right")){patch$legend$orient<-"vertical";patch$legend$top<-"middle";patch$legend[[v]]<-12}
     }
     if(n=="padding"&&!is.null(v))patch$grid<-.vi_display_grid(v,identical(values$legend,"bottom"))
-    if(n=="tooltip_digits"){if(is.null(v))patch$tooltip$valueFormatter<-vi_clear() else {.vi_parameter_number(v,"tooltip_digits",0,20,integer=TRUE);patch$tooltip$valueFormatter<-htmlwidgets::JS(sprintf("function(v){return typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",v))}}
+    if(n=="tooltip_digits"){if(is.null(v))patch$tooltip$valueFormatter<-vi_clear() else {.vi_parameter_number(v,"tooltip_digits",0,20,integer=TRUE);patch$tooltip$valueFormatter<-.vi_js(sprintf("function(v){return typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",v))}}
     if(n=="zoom") {
       .vi_parameter_flag(v,"zoom",TRUE)
       if(isTRUE(v)&&is.null(option$xAxis))stop("VI_CUSTOMIZE: zoom needs Cartesian 2D axes",call.=FALSE)

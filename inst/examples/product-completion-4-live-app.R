@@ -7,6 +7,7 @@ d[,value:=seq_len(.N)];d$value[1]<-1+.Machine$double.eps
 f<-vi_prepare_frames(d,"time","id",scenario="scenario")
 ui<-fluidPage(h2("Supplied states, reusable presentation"),actionButton("style","Restyle without replacing frames"),actionButton("design","Apply reusable dark design"),actionButton("seek","Seek Stress at11"),actionButton("reject","Try invalid label width"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars",height="520px")),column(6,visualizationintelligenceOutput("lines",height="520px"))))
 server<-function(input,output,session){
+ vi_config(trust = TRUE)
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",description="Supplied regional values",controls=vi_controls(group="completion4-linked"),on_click=htmlwidgets::JS("function(p){window.viCompletionClicks=(window.viCompletionClicks||0)+1;}")),"id",scope="entity")
  l<-vi_selection(Lines(vi_frame_data(f,1),"id","value",controls=vi_controls(group="completion4-linked")),"id",scope="entity")
  output$bars<-renderVisualizationintelligence(vi_render(b));output$lines<-renderVisualizationintelligence(vi_render(l))

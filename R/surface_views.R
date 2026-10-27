@@ -56,7 +56,7 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
     value=list(xi[i]-1L,yi[i]-1L,d[[value]][i]),
     itemStyle=list(borderWidth=if(xi[i]==fx||yi[i]==fy)2 else 0,borderColor="#334155")))
   surface <- vi_chart(list(animation=FALSE,title=list(text=value_label,subtext="Supplied grid; outlined row/column are selected cross-sections"),
-    grid=list(left=80,right=35,top=85,bottom=105),tooltip=list(trigger="item",formatter=htmlwidgets::JS("function(p){return p.name+': '+(p.value[2]===null?'missing':String(p.value[2]));}")),
+    grid=list(left=80,right=35,top=85,bottom=105),tooltip=list(trigger="item",formatter=.vi_js("function(p){return p.name+': '+(p.value[2]===null?'missing':String(p.value[2]));}")),
     xAxis=list(type="category",data=as.list(as.character(xs)),name=x_label,nameLocation="middle",nameGap=30),
     yAxis=list(type="category",data=as.list(as.character(ys)),name=y_label,nameLocation="middle",nameGap=55),
     visualMap=list(min=domain[1],max=domain[2],dimension=2L,text=.vi_endpoint_text(domain[1],domain[2]),precision=bar_precision,calculable=bar_precision<=2L,orient="horizontal",left="center",bottom=0,inRange=list(color=as.list(palette))),

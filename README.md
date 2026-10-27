@@ -53,6 +53,8 @@ The named constructors render automatically when printed and remain retained cha
 
 `vi_controls(theme = "vi-dark")` is the dark pair. Native ECharts options go through `vi_chart()`. The [gallery](GALLERY.md) has the rest of the constructors, including scenes, boards, vector fields, contours, transition views, and cartesian 3D.
 
+Executable JavaScript is off until the developer opts in. `vi_config(trust = TRUE)` in R and `vi.configure(trust=True)` in Python permit callbacks and custom executable renderers for that session or context. Use either one only when the developer trusts the code source. A `trust` field inside a specification does not grant that permission. Declarative ECharts options stay available with the default.
+
 ## Supplied 3D
 
 <img src="man/figures/vi-surface-3d.png" width="640" alt="Supplied response surface with two modes, navy in the low values and amber at the peaks">

@@ -4,7 +4,7 @@ from copy import deepcopy
 from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
-from .core import Chart, JS
+from .core import Chart, library_js
 from .design import design_option, merge, DesignRegistry, tokens, theme_name
 from .charts import Bars, Lines, layer
 
@@ -62,7 +62,7 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
     c._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),interpolation='visual segments; no analytical intermediate states')
     return c
 
-_INTERVAL=JS("""function(p,api){var ink=api.visual('color')||'#2563eb',c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:ink}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:ink}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:ink}}]};}""")
+_INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb',c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:ink}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:ink}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:ink}}]};}""")
 
 def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,**settings) -> Chart:
     d=frame(dt);s,_=transport(d,[label,estimate,lower,upper]);rows=[list(v) for v in zip(s[estimate],s[label],s[lower],s[upper])]

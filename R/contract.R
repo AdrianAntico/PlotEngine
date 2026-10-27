@@ -10,17 +10,61 @@ vi_reject_foreign <- function(x) {
   invisible(x)
 }
 
+.vi_js <- function(...) {
+  js <- htmlwidgets::JS(...)
+  attr(js, "vi_library") <- TRUE
+  js
+}
+.vi_authorize_handler <- function(handler) {
+  if (isTRUE(attr(handler, "vi_library")) || isTRUE(attr(handler, "vi_authorized"))) return(handler)
+  if (!isTRUE(.vi_trust_enabled())) {
+    stop("VI_CALLBACK: executable JavaScript requires vi_config(trust = TRUE)", call. = FALSE)
+  }
+  attr(handler, "vi_authorized") <- TRUE
+  handler
+}
 vi_as_handler <- function(handler) {
   if (inherits(handler, "JS_EVAL")) {
-    return(handler)
+    return(.vi_authorize_handler(handler))
   }
   if (is.character(handler) && length(handler) == 1L && !is.na(handler) && nzchar(handler)) {
-    return(htmlwidgets::JS(handler))
+    if (!isTRUE(.vi_trust_enabled())) {
+      stop("VI_CALLBACK: executable JavaScript requires vi_config(trust = TRUE)", call. = FALSE)
+    }
+    handler <- htmlwidgets::JS(handler)
+    attr(handler, "vi_authorized") <- TRUE
+    return(handler)
   }
   stop(
     "`handler` must be a JavaScript function string or htmlwidgets::JS().",
     call. = FALSE
   )
+}
+.vi_admit_javascript <- function(x) {
+  if (inherits(x, "JS_EVAL")) return(.vi_authorize_handler(x))
+  if (is.list(x) && !is.data.frame(x) && !inherits(x, "POSIXlt")) {
+    mapped <- lapply(x, .vi_admit_javascript)
+    mostattributes(mapped) <- attributes(x)
+    return(mapped)
+  }
+  x
+}
+.vi_publish_javascript <- function(x) {
+  if (inherits(x, "JS_EVAL")) {
+    published <- htmlwidgets::JS(as.character(x))
+    extra <- attributes(x)
+    extra$vi_library <- NULL
+    extra$vi_authorized <- NULL
+    extra$class <- NULL
+    for (n in names(extra)) attr(published, n) <- extra[[n]]
+    return(published)
+  }
+  if (is.list(x) && !is.data.frame(x) && !inherits(x, "POSIXlt")) {
+    mapped <- lapply(x, .vi_publish_javascript)
+    mostattributes(mapped) <- attributes(x)
+    return(mapped)
+  }
+  x
 }
 
 #' Mark a value so a length-one vector stays a JSON array.
@@ -311,6 +355,10 @@ vi_register_series <- function(register_series) {
     if (!inherits(render, "JS_EVAL")) {
       stop("`register_series` render must be an htmlwidgets JavaScript function.", call. = FALSE)
     }
+    if (!isTRUE(attr(render, "vi_library")) && !isTRUE(attr(render, "vi_authorized")) && !isTRUE(.vi_trust_enabled())) {
+      stop("VI_CALLBACK: custom executable renderers require vi_config(trust = TRUE)", call. = FALSE)
+    }
+    if (!isTRUE(attr(render, "vi_library"))) attr(render, "vi_authorized") <- TRUE
     series_names[[i]] <- series_name
     register_series[[i]] <- list(name = series_name, render = render)
   }
@@ -361,8 +409,8 @@ vi_chart <- function(option, controls = NULL, metadata = NULL) {
     list(
       contract = "visualizationintelligence.chart",
       version = .vi_contract_version,
-      option = vi_as_option(option),
-      controls = vi_as_controls(controls)
+      option = .vi_admit_javascript(vi_as_option(option)),
+      controls = .vi_admit_javascript(vi_as_controls(controls))
     ),
     class = c("vi_chart", "list")
   )

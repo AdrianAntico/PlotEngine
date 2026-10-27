@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 import polars as pl
 from ._data import VIError, frame, transport
-from .core import Chart, JS
+from .core import Chart, JS, authorized_js, trust_enabled
 from .design import DesignRegistry, merge
 
 _FIELDS={'contract','version','family','data','mapping','args','layers','style','native','children','interactions','frames','design'}
@@ -37,13 +37,13 @@ def modify_spec(s: dict, **patch: Any) -> dict:
 
 
 def _refs(value, data, *, trust_javascript=False):
-    # Host JS() objects are already authorized. Imported JSON is not.
+    # Host JS() objects are already authorized. A trust field in JSON is ignored.
     if isinstance(value, JS): return value
     if isinstance(value,dict):
         keys=set(value)
         if isinstance(value.get('javascript'),str) and keys<= {'javascript','trust'}:
             if not trust_javascript:raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
-            return JS(value['javascript'])
+            return authorized_js(value['javascript'])
         if keys=={'data_ref'} and isinstance(value.get('data_ref'),str):
             if value['data_ref'] not in data:raise VIError(f"SPEC_DATA: missing external reference {value['data_ref']}")
             return data[value['data_ref']]
@@ -52,14 +52,21 @@ def _refs(value, data, *, trust_javascript=False):
     return value
 
 
-def _refuse_imported_handlers(value):
+def _refuse_imported_handlers(value, admitted=False):
     if isinstance(value,dict):
         for name in ('on_click','on_hover'):
-            if isinstance(value.get(name),str):raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
+            if isinstance(value.get(name),str):
+                if not admitted:raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
+                value[name]=authorized_js(value[name])
         on=value.get('on')
         if isinstance(on,list):
+            replaced=[]
             for item in on:
-                if isinstance(item,dict) and isinstance(item.get('handler'),str):raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
+                if isinstance(item,dict) and isinstance(item.get('handler'),str):
+                    if not admitted:raise VIError('SPEC_CALLBACK: imported specifications cannot carry executable JavaScript')
+                    item=dict(item);item['handler']=authorized_js(item['handler'])
+                replaced.append(item)
+            value['on']=replaced
 
 
 def _constructors():
@@ -80,6 +87,9 @@ def _native_refs(value,data,*,trust_javascript=False):
 
 
 def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegistry | None = None, trust_javascript: bool = False) -> Chart:
+    if type(trust_javascript) is not bool:raise VIError('VI_TRUST: trust_javascript requires True or False')
+    # The keyword is the same boolean as configure(), for one call.
+    trust_javascript=trust_javascript or trust_enabled()
     validate_spec(s);data=data or {};designs=designs or DesignRegistry();family=s['family']
     if s.get('frames'):
         from .experience import _evolve
@@ -104,7 +114,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             names={n['name'] for row in capabilities() if row['id']==family for n in row.get('discovery',{}).get('constructors',[]) if n['name'] in constructors}
             if len(names)!=1:raise VIError(f'SPEC_FAMILY: {family!r} is unavailable or ambiguous in Python; inspect capabilities()')
             family=next(iter(names))
-        fun=constructors[family];args=_refs(s.get('args') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(args);mapping=deepcopy(s.get('mapping') or {})
+        fun=constructors[family];args=_refs(s.get('args') or {},data,trust_javascript=trust_javascript);mapping=deepcopy(s.get('mapping') or {})
         if family in ('vi_bar','vi_line','vi_area','vi_scatter'):
             mapping={dict(x='XVar',y='YVar').get(k,k):v for k,v in mapping.items()}
         if s.get('data'):
@@ -126,6 +136,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         args['registry']=designs
         if s.get('style') or s.get('design'):
             args['design']=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
+        _refuse_imported_handlers(args,admitted=trust_javascript)
         try:
             c=fun(**args)
             # Constructor None defaults mean unspecified; shared specs record
@@ -135,7 +146,17 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             clears={k:None for k,v in args.items() if v is None and k in fields}
             if clears:c=c.customize(**clears)
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
-    interactions=_refs(s.get('interactions') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(interactions)
+    interactions=_refs(s.get('interactions') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(interactions,admitted=trust_javascript)
+    series=interactions.get('register_series')
+    if series:
+        items=series if isinstance(series,list) else [series]
+        changed=[]
+        for item in items:
+            if isinstance(item,dict) and isinstance(item.get('render'),str):
+                if not trust_javascript:raise VIError('VI_CALLBACK: custom executable renderers require configure(trust=True)')
+                item=dict(item);item['render']=authorized_js(item['render'])
+            changed.append(item)
+        interactions['register_series']=changed if isinstance(series,list) else changed[0]
     for key in ('renderer','group','connect','on','theme','init','register_theme','register_series'):
         if key in interactions:c._controls[{'register_theme':'registerTheme','register_series':'registerSeries'}.get(key,key)]=interactions[key]
     if set(interactions)-{'renderer','group','connect','on','selection','theme','init','register_theme','register_series'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')

@@ -8,7 +8,7 @@
 .vi_wire_read <- function(wire) {
  envelope<-jsonlite::fromJSON(wire,simplifyVector=FALSE)
  restore<-function(x,parts) {
-  if(!length(parts))return(htmlwidgets::JS(x))
+  if(!length(parts)){js<-htmlwidgets::JS(x);attr(js,"vi_authorized")<-TRUE;return(js)}
   key<-gsub("\\.",".",parts[[1L]],fixed=TRUE)
   at<-if(key%in%names(x))key else if(grepl("^[0-9]+$",key))as.integer(key)+1L else key
   x[at]<-list(restore(x[[at]],parts[-1L]));x

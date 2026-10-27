@@ -20,7 +20,9 @@ vi_config(
   zoom = NULL,
   series = list(),
   native = list(),
-  native_series = list()
+  native_series = list(),
+  trust,
+  session = NULL
 )
 }
 \arguments{
@@ -50,13 +52,25 @@ reusable vi_theme()/vi_config_theme() object, or NULL for renderer defaults.}
 names refuse when applied to a chart rather than silently losing styling.}
 
 \item{native, native_series}{Advanced named native root/series presentation fields.}
+
+\item{trust}{Optional TRUE or FALSE. TRUE permits executable JavaScript callbacks
+and custom executable renderers in this session, including imported
+specifications. FALSE refuses them. Use TRUE only when the developer trusts
+the code source. A JSON field named trust does not authorize execution.}
+
+\item{session}{Optional application session. Trust is stored on that session
+and stays there. Inside Shiny, an omitted session uses the active request.
+A script with no session uses one script value. One session does not change another.}
 }
 \value{
 A vi_config object. Saved nested fields are revalidated when consumed.
+Trust is a session authorization and is not one of the saved fields.
 }
 \description{
 All settings have discoverable named arguments. NULL component fields inherit
 family/theme defaults. Configuration updates replace named top-level settings;
 they do not mutate earlier objects. Native fields are an advanced escape hatch,
 subject to the existing chart-family mapping and metadata protection.
+\code{trust} authorizes executable JavaScript for the active session. Omit it to
+leave that session unchanged. Saved configuration keeps the visual fields.
 }

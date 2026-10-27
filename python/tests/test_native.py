@@ -86,7 +86,8 @@ def test_shared_spec_refs_callbacks_and_modify(df,tmp_path):
     with pytest.raises(vi.VIError,match='SPEC_CALLBACK'):vi.from_spec(forged,{})
     raw=vi.spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},args={'on_click':evil})
     with pytest.raises(vi.VIError,match='SPEC_CALLBACK'):vi.from_spec(raw,{'results':df})
-    host=vi.Bars(df,'quarter','actual',on_click=vi.JS(evil))
+    with vi.configure(trust=True):
+        host=vi.Bars(df,'quarter','actual',on_click=vi.JS(evil))
     page=host.to_html();assert '"trust":"host"' in page and evil in page and 'eval(' not in page
     assert host.to_spec()['args']['on_click']=={'javascript':evil}
     restored=vi.from_spec(host.to_spec(),host._datasets,trust_javascript=True)
@@ -219,7 +220,8 @@ def test_callback_paths_are_explicit_and_dataset_names_are_unrestricted():
     from visualization_intelligence.display import chart_payload
     raw={'dataset':{'source':[{'javascript':'window.shouldNotExecute=true'}]},'series':[]}
     assert chart_payload(vi.Chart(raw))['evals']==[]
-    c=vi.Chart({'tooltip':{'formatter':vi.JS('function(){return "ok";}')}})
+    with vi.configure(trust=True):
+        c=vi.Chart({'tooltip':{'formatter':vi.JS('function(){return "ok";}')}})
     assert chart_payload(c)['evals']==[['option','tooltip','formatter']]
     d=pl.DataFrame({'constructor':['a','b'],'value':[1,2]})
     assert vi.Bars(d,'constructor','value').option['dataset'][0]['source']['constructor']==['a','b']
@@ -343,3 +345,51 @@ def test_python_host_uses_direct_shared_mount_without_htmlwidgets():
 def test_native_escape_hatch_refuses_unsafe_browser_numbers():
     c=vi.Chart({'xAxis':{'max':2**53+1},'series':[]})
     with pytest.raises(vi.VIError,match='VI_INTEGER'):c.to_html()
+
+
+def test_developer_trust_is_one_context_boolean(df, tmp_path):
+    import contextvars
+    evil = 'function(p){window.forged=true;}'
+    with pytest.raises(vi.VIError, match='VI_CALLBACK'):
+        vi.JS(evil)
+    with pytest.raises(vi.VIError, match='VI_TRUST'):
+        vi.configure(trust=1)
+    forest = vi.Forest(pl.DataFrame({'term':['A'], 'estimate':[1.0], 'lower':[0.5], 'upper':[1.5]}), 'term', 'estimate', 'lower', 'upper')
+    assert 'eval(' not in forest.to_html()
+    digits = vi.Bars(df, 'quarter', 'actual').customize(tooltip_digits=2)
+    assert isinstance(digits.option['tooltip']['valueFormatter'], vi.JS)
+    forged = {'javascript': evil, 'trust': True}
+    bare = vi.Chart({'series':[{'type':'bar', 'data':[1]}], 'tooltip':{'formatter': forged}}).to_html()
+    assert '"trust":"host"' not in bare and '"trust":true' not in bare and 'eval(' not in bare
+    spec = vi.spec('native', native={'series':[{'type':'bar', 'data':[1]}], 'tooltip':{'formatter':{'javascript': evil, 'trust': True}}})
+    with pytest.raises(vi.VIError, match='SPEC_CALLBACK'):
+        vi.from_spec(spec)
+    def other():
+        with vi.configure(trust=True):
+            return vi.JS('function(){return 1;}')
+    assert isinstance(contextvars.copy_context().run(other), vi.JS)
+    with pytest.raises(vi.VIError, match='VI_CALLBACK'):
+        vi.JS(evil)
+    with vi.configure(trust=True):
+        host = vi.Bars(df, 'quarter', 'actual', on_click=vi.JS('function(p){return p.name;}'))
+    page = host.to_html()
+    assert '"trust":"host"' in page and 'eval(' not in page
+    assert isinstance(host.update(df)._controls['on'][0]['handler'], vi.JS)
+    attacked = host.to_spec()
+    attacked['args']['on_click'] = {'javascript': evil, 'trust': True}
+    with pytest.raises(vi.VIError, match='SPEC_CALLBACK'):
+        vi.from_spec(attacked, host._datasets)
+    assert host._controls['on'][0]['handler'].javascript != evil
+    host.save(tmp_path / 'cb.vi')
+    with pytest.raises(vi.VIError, match='SPEC_CALLBACK'):
+        vi.open_chart(tmp_path / 'cb.vi')
+    with vi.configure(trust=True):
+        reopened = vi.open_chart(tmp_path / 'cb.vi')
+    assert isinstance(reopened._controls['on'][0]['handler'], vi.JS)
+    scope = vi.configure(trust=True)
+    try:
+        assert isinstance(vi.JS('function(){return 2;}'), vi.JS)
+    finally:
+        scope.close()
+    with pytest.raises(vi.VIError, match='VI_CALLBACK'):
+        vi.JS('function(){return 3;}')

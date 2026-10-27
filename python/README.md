@@ -51,9 +51,11 @@ mixed = vi.Bars(df, "quarter", "actual",
     tooltip_digits=2, padding=45)
 edited = mixed.customize(title="Comparison", font_family="Georgia",
                          font_size=16, palette=["#2563eb", "#f59e0b"])
-# Complete native ECharts options and explicitly marked JavaScript remain available.
-edited = edited.customize(native={"tooltip": {"formatter": vi.JS(
-    "function(p){return 'Prepared comparison';}")}})
+# Complete native ECharts options remain available.
+# Executable JavaScript is allowed only after the developer opts in.
+with vi.configure(trust=True):
+    edited = edited.customize(native={"tooltip": {"formatter": vi.JS(
+        "function(p){return 'Prepared comparison';}")}})
 ```
 
 `Bars`, `Lines`, `Areas`, `Points` expose named signatures for autocomplete.
@@ -86,7 +88,19 @@ the shared canvas, type, and axis ink: dark paper `#0f172a`, dark ink `#f1f5f9`,
 scientific Georgia at 13px, and presentation type at 18px. Compact and roomy
 spacing use the shared 24 and 64 gaps. A field you set still wins. Color harmony
 stays on `design()`. Family-specific series decoration stays with each language's
-chart builder. Registry definitions are portable JSON. Imported specifications refuse `{javascript:}` nodes, including a forged `trust` field. Executable callbacks belong in `vi.JS()` or `from_spec(..., trust_javascript=True)` for a chart this process already authorized. Saved HTML marks those host functions with `"trust":"host"`.
+chart builder. Registry definitions are portable JSON.
+
+## Trust
+
+`vi.configure(trust=True)` permits `vi.JS()`, imported `{javascript:}` callbacks, and custom executable renderers in the current context. Use it only when the developer trusts the code source. The default is `False`: specifications stay data, and a JSON field named `trust` does not enable execution. One context does not change another. Hosted applications should enter and close the scope for each request:
+
+```python
+with vi.configure(trust=True):
+    chart = vi.Bars(df, "quarter", "actual", on_click=vi.JS(
+        "function(p){return p.name;}"))
+```
+
+A chart this context already admitted still updates and exports after the scope closes. `from_spec(..., trust_javascript=True)` and `open_chart(..., trust_javascript=True)` are the same boolean for one call. Saved specifications do not store the setting. Saved HTML marks admitted host functions with `"trust":"host"`. That marker is an authorization record, not a sandbox.
 
 ## Supplied scientific and analytical views
 
