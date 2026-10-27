@@ -362,3 +362,26 @@ handlers at delivery time; one handler uses the original payload. The existing
 two workers, 64-event queue, 1 MiB event limit and bounded error history remain.
 Handlers for one admitted event run in registration order; separate events can
 execute concurrently. Callback acceptance remains distinct from completion.
+
+
+Detach Python handlers without closing the live visualization:
+
+```python
+live.on("click", on_click)
+live.off("click", on_click)  # Remove all matching registrations.
+live.off("click")            # Remove all click handlers; keep other event kinds.
+```
+
+`off()` returns the session for chaining and is idempotent. Matching uses callable
+identity, including fresh access to the same Python or built-in bound method;
+it does not invoke a user callable's equality operator. Registration and removal
+share the existing admission lock. Events admitted before removal retain their
+handler snapshots, including queued work; running callbacks finish cooperatively.
+Later admissions omit removed handlers. A handler may detach itself. Reuse the
+same session and chart when rebinding handlers for a new consumer or view.
+
+Completed event deliveries release the worker's callback and payload references
+before it waits for another event. Detaching an unqueued, otherwise unreferenced
+consumer does not require another click or closing the visualization to release
+its closure. Accepted queued work and references retained by user code still
+have their ordinary ownership.

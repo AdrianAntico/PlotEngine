@@ -11,6 +11,7 @@ from secrets import token_urlsafe
 import json,time
 from copy import deepcopy
 from typing import Any,Callable
+from types import MethodType,BuiltinMethodType
 from .core import Chart,dumps,eval_paths,presentation_patch,_UNSET
 from .display import _document,chart_payload
 from ._data import VIError
@@ -136,6 +137,8 @@ class LiveSession:
                 # Earlier handlers receive snapshots; the last owns the original.
                 # One-handler events keep their existing zero-copy path.
                 self._event(callback,data,isolate=index<len(callbacks)-1)
+            # Do not retain a completed consumer closure/payload while idle.
+            callback=callbacks=data=None
     def on(self,event: str,callback: Callable) -> 'LiveSession':
         if event not in ('click','viSelection'):raise VIError('VI_EVENT: Python forwarding currently supports click and viSelection; use vi.JS for other events')
         with self._cv:
@@ -144,6 +147,22 @@ class LiveSession:
             if not self._event_threads:
                 self._event_threads=[Thread(target=self._event_worker,daemon=True) for _ in range(2)]
                 for worker in self._event_threads:worker.start()
+        return self
+    def off(self,event: str,callback: Callable | None=None) -> 'LiveSession':
+        """Detach matching handlers from future admissions, preserving accepted work."""
+        if event not in ('click','viSelection'):raise VIError('VI_EVENT: Python forwarding currently supports click and viSelection; use vi.JS for other events')
+        def same(handler):
+            if handler is callback:return True
+            if isinstance(handler,MethodType) and isinstance(callback,MethodType):
+                return handler.__self__ is callback.__self__ and handler.__func__ is callback.__func__
+            if isinstance(handler,BuiltinMethodType) and isinstance(callback,BuiltinMethodType):
+                return handler.__self__ is callback.__self__ and handler.__name__==callback.__name__
+            return False
+        with self._cv:
+            if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            handlers=[] if callback is None else [h for h in self._callbacks.get(event,()) if not same(h)]
+            if handlers:self._callbacks[event]=handlers
+            else:self._callbacks.pop(event,None)
         return self
     def wait_ready(self,timeout: float=10,index: int=0) -> dict:
         end=time.monotonic()+timeout
