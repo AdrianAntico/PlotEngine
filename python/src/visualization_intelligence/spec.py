@@ -72,7 +72,7 @@ def _refuse_imported_handlers(value, admitted=False):
 def _constructors():
     from .charts import Bars,Lines,Areas,Points
     from .advanced import Forest,Boxes,Diagnostics,Surface3D,Points3D,Path3D,Vectors3D,Heatmap,Candles,Pie,Scene,Sankey
-    return dict(Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,Boxes=Boxes,Diagnostics=Diagnostics,Surface3D=Surface3D,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,
+    return dict(Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,Boxes=Boxes,Diagnostics=Diagnostics,Surface3D=Surface3D,Points3D=Points3D,Path3D=Path3D,Vectors3D=Vectors3D,Sankey=Sankey,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,
                 vi_bar=Bars,vi_line=Lines,vi_area=Areas,vi_scatter=Points,vi_points_3d=Points3D,vi_path_3d=Path3D,vi_vectors_3d=Vectors3D,vi_sankey=Sankey)
 
 

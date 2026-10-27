@@ -32,14 +32,15 @@ def _geometry(dt,x,y,z,kind,*,name,symbol_size: int = 7,**settings):
     axes={k:dict(type='value',name=n) for k,n in [('xAxis3D',x),('yAxis3D',y),('zAxis3D',z)]}
     option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,
                 series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=symbol_size)])
-    c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),**settings);c._metadata['schema']=sch;return c
+    args=dict(symbol_size=symbol_size) if kind=='scatter3D' else None
+    c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),args=args,**settings);c._metadata['schema']=sch;return c
 
 def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: dict | str | None = None,
               registry: DesignRegistry | None = None,native: dict | None = None,**settings) -> Chart:
     return _geometry(dt,x,y,z,'surface',name='Surface3D',title=title,design=design,registry=registry,native=native,**settings)
 
-def Points3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
-    return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,symbol_size=settings.pop('symbol_size',18),**settings)
+def Points3D(dt: Any,x: str,y: str,z: str,*,symbol_size: float = 18,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+    return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,symbol_size=symbol_size,**settings)
 
 def Path3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
     return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)
