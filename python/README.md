@@ -278,3 +278,14 @@ close. A presentation edit constructed against replaced data invalidates its
 uncertain retained recipe; use a known `update` before further high-level edits.
 It does not silently restore the earlier dataset. Completion and completed paint
 remain distinct; use `wait_painted` when the latter is required.
+
+## Signed zero in live readback
+
+The Python host reuses the shared live API's `serializeState` serializer, the
+same signed-zero-preserving implementation already used by the R/Shiny bridge.
+`state(include_option=True)` and forwarded event values retain negative zero as
+`-0.0`, including nested arrays. Positive zero, nulls, strings and other binary64
+values are unchanged. No value is inferred from a retained Python template.
+The rendering engine, serializer algorithm, saved specifications and existing
+request-size limits are unchanged. Language hosts can use `serializeState` for
+plain live-state values; ordinary chart callers need no additional arguments.

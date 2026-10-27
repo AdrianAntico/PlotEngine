@@ -398,6 +398,7 @@
     }
   }
   var viLiveApi={
+    serializeState:stringify,
     compileAuthorized:compileAuthorized,
     _disposed:function(el,chart,error){
       var s=states.get(el);if(!s||!chart)return;
