@@ -1,0 +1,45 @@
+"""Public discovery must expose complete implemented routes of an existing capability."""
+import math
+import polars as pl
+import visualization_intelligence as vi
+
+
+def test_vectors_are_found_by_public_name_and_existing_family(tmp_path):
+    by_name=vi.capabilities('Vectors3D')
+    row=next(r for r in by_name if r['id']=='echarts.line3D')
+    same=next(r for r in vi.capabilities('line3D') if r['id']=='echarts.line3D')
+    assert row==same
+    assert row['python_constructors']==['Path3D','Vectors3D']
+    binding=next(b for b in row['python_bindings'] if b['python']=='Vectors3D')
+    assert binding['shared_constructor']=='vi_vectors_3d'
+    assert 'xend:' in binding['signature'] and 'zend:' in binding['signature']
+    data=pl.DataFrame({'id':['left','right'],'x':[-0.,1.+2**-52], 'y':[1e-9,2.], 'z':[3.,4.],
+                       'xe':[1.,2.], 'ye':[2.,3.], 'ze':[4.,5.]})
+    before=data.clone()
+    chart=getattr(vi,binding['python'])(data,'x','y','z','xe','ye','ze',id='id')
+    chart.save(tmp_path/'vectors.vi')
+    opened=vi.open_chart(tmp_path/'vectors.vi')
+    compiled=vi.from_spec(opened.to_spec(),{'data':data})
+    modified=opened.update(data.with_columns((pl.col('ze')+1).alias('ze')))
+    assert [s['id'] for s in chart.option['series']]==['vector:left','vector:right','supplied-vector-ends']
+    assert opened.option==compiled.option==chart.option
+    assert modified.option['series'][0]['data'][1][2]==5.
+    assert opened.option['series'][0]['data'][1][2]==4.
+    assert math.copysign(1,opened.option['series'][0]['data'][0][0])==-1
+    assert opened.option['series'][1]['data'][0][0]==1.+2**-52
+    assert data.equals(before)
+
+
+def test_discovery_is_read_only_and_does_not_advertise_missing_exports():
+    first=vi.capabilities('line3D')
+    next(r for r in first if r['id']=='echarts.line3D')['python_bindings'].clear()
+    again=next(r for r in vi.capabilities('line3D') if r['id']=='echarts.line3D')
+    assert 'Vectors3D' in again['python_constructors']
+    all_rows=vi.capabilities()
+    for row in all_rows:
+        for binding in row['python_bindings']:
+            assert callable(getattr(vi,binding['python']))
+        assert len({b['shared_constructor'] for b in row['python_bindings']})==len(row['python_bindings'])
+    assert not any(b['shared_constructor']=='vi_contour_geometry' for r in all_rows for b in r['python_bindings'])
+    playback=next(r for r in all_rows if r['id']=='interaction.frame_controls')
+    assert playback['python_bindings'][0]['route']=='direct_call'

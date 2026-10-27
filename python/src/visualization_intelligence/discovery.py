@@ -14,15 +14,22 @@ def capabilities(query: str | None = None) -> list[dict]:
     catalog=json.loads(files(__package__).joinpath('assets/capabilities.json').read_text(encoding='utf-8'))
     out=[];constructors=_constructors();direct=_direct_exports()
     for item in catalog['capabilities']:
-        if query and query.lower() not in json.dumps(item).lower():continue
-        row=deepcopy(item);names=[n['name'] for n in row.get('discovery',{}).get('constructors',[])]
-        bindings=[dict(shared_constructor=n,python=constructors[n].__name__,signature=str(inspect.signature(constructors[n])),route='discovery_constructor') for n in names if n in constructors]
-        if not bindings:
-            for export in (row.get('api') or {}).get('candidate_exports') or []:
-                if export in direct:
-                    fn=direct[export]
-                    bindings.append(dict(shared_constructor=export,python=fn.__name__,signature=str(inspect.signature(fn)),route='direct_call'))
-        row['python_bindings']=bindings
+        names=[n['name'] for n in item.get('discovery',{}).get('constructors',[])]
+        routes=[(n,constructors[n],'discovery_constructor') for n in dict.fromkeys(names) if n in constructors]
+        bound={name for name,_,_ in routes}
+        # One capability may have several public routes. An existing discovery
+        # constructor must not hide another implemented catalog export.
+        for export in (item.get('api') or {}).get('candidate_exports') or []:
+            fn=constructors.get(export) or direct.get(export)
+            if fn is not None and export not in bound:
+                routes.append((export,fn,'candidate_export' if export in constructors else 'direct_call'))
+                bound.add(export)
+        # Search Python callable names as well as the original catalog, but
+        # inspect signatures only for matching rows.
+        if query and query.lower() not in json.dumps(dict(catalog=item,python_names=[fn.__name__ for _,fn,_ in routes])).lower():
+            continue
+        row=deepcopy(item)
+        row['python_bindings']=[dict(shared_constructor=name,python=fn.__name__,signature=str(inspect.signature(fn)),route=route) for name,fn,route in routes]
         row['python_constructors']=sorted({b['python'] for b in row['python_bindings']})
         row['python_available']=bool(row['python_constructors']);row['python_scope']='Constructor availability, not independent acceptance or full R capability parity';out.append(row)
     return out
