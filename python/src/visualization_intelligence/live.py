@@ -188,9 +188,14 @@ class LiveSession:
         return current
     def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,**values) -> dict:
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        end=time.monotonic()+max(0,timeout)
         # Serialize admissions, not ACKs/events/closure. The lifecycle condition
         # must remain available while large native payloads are encoded.
-        with self._admission:
+        if not self._admission.acquire(timeout=max(0,end-time.monotonic())):
+            with self._cv:
+                if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            raise TimeoutError('VI_ADMISSION_TIMEOUT: command not queued; retry when admission is available or use a longer timeout')
+        try:
             with self._cv:
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
                 if _retain is not None and len(self._template_pending)>=256:
@@ -204,6 +209,11 @@ class LiveSession:
                 # close() may finish during encoding. No other admission can
                 # overtake us; ACKs can only release existing capacity.
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                # Encoding cannot be interrupted. Refuse an expired positive
+                # budget before assigning identity or committing any ownership.
+                # timeout=0 still permits immediate admission without ACK wait.
+                if timeout>0 and time.monotonic()>=end:
+                    raise TimeoutError('VI_ADMISSION_TIMEOUT: command not queued; retry with a longer timeout for encoding and acknowledgement')
                 self._sequence=seq
                 if _retain is not None:self._template_pending[seq]=(_retain,_expected)
                 completion=[];self._waiters[seq]=completion
@@ -213,7 +223,7 @@ class LiveSession:
                     self._template_pending.pop(seq,None)
                     self._inflight.discard(seq);self._waiters.pop(seq,None)
                     raise RuntimeError('VI_QUEUE: pending command limit reached') from e
-                end=time.monotonic()+timeout
+        finally:self._admission.release()
         with self._cv:
             try:
                 # The bounded public history can roll over while this caller is

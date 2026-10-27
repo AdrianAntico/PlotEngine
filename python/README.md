@@ -205,8 +205,10 @@ not supported; update its chart indices instead.
 
 The transport targets one active browser per session, not multi-user hosting or
 an authenticated deployment service. Remote notebooks need explicit port
-forwarding; static notebook display needs no server. Timeout means unacknowledged,
-not canceled: the browser may apply a queued request later. `receipt(sequence)`
+forwarding; static notebook display needs no server. `VI_ADMISSION_TIMEOUT` means
+the command was not queued and cannot apply later. Retry when admission is
+available or with a longer timeout. After admission, `VI_TIMEOUT` means
+unacknowledged, not canceled: the browser may apply the queued request later. `receipt(sequence)`
 marks late ACKs. The queue and receipt history are bounded; engine rollback across
 multiple outputs is not transactional. Exceptions from Python event handlers are
 retained in a bounded error list. Close sessions/context managers to release servers.
@@ -270,7 +272,7 @@ data `patch` or `append_data` cannot overwrite a newer acknowledged context.
 Bookkeeping stays in Python; it is not serialized into chart commands and does
 not copy the supplied datasets or reinitialize chart instances.
 
-A timed-out call still raises `VI_TIMEOUT`: its later browser ACK is recorded as
+A call that times out after admission raises `VI_TIMEOUT`: its later browser ACK is recorded as
 `late` and synchronizes retained context if no newer command superseded it.
 That late ACK does not retroactively complete the timed-out Python call.
 Unacknowledged retained contexts are bounded to 256 commands and released on
@@ -329,7 +331,7 @@ A failed batch still raises `VI_BROWSER`; inspect each output with `state()`
 to see partial application and recovery requirements.
 
 
-A timed-out command retains its `late` marker until its first ACK or session
+A command that times out after admission retains its `late` marker until its first ACK or session
 closure. Other completed commands cannot age that marker out. Completion releases
 it; the stored receipt retains the classification. Marker storage is bounded by
 the existing outstanding-command capacity, not by a separate rolling history.
@@ -441,3 +443,14 @@ encoding command; the queue and outstanding-command bounds are unchanged.
 Closing during encoding refuses that command before enqueue. Python scheduling
 and encoder/GIL time can still delay other threads; this does not promise
 real-time ACK latency or parallel serialization.
+
+Live command timeouts share one budget across admission-lock waiting, encoding
+and browser acknowledgement. A positive budget exhausted before enqueue refuses
+with `VI_ADMISSION_TIMEOUT`, without allocating a sequence, receipt or retained
+context. Encoding is synchronous and cannot be interrupted; an over-budget
+encoding is refused when it finishes. Payload construction before `_send` and
+Python scheduling are not hard real-time bounded. `timeout=0` still enqueues
+immediately when admission is available, then reports an unacknowledged command;
+if another admission holds the mutex it refuses immediately without enqueueing.
+Refusal does not cancel or change any other command. Retrying an already admitted
+`VI_TIMEOUT` request can duplicate an operation; inspect its receipt instead.

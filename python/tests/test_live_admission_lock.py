@@ -35,7 +35,7 @@ def test_following_admission_cannot_overtake_encoding_command(monkeypatch):
         entered,release=gate_serializer(monkeypatch)
         first=pool.submit(live.patch,{'title':{'text':'gated admission'}},timeout=0)
         assert entered.wait(2)
-        second=pool.submit(live.patch,{'title':{'text':'second'}},timeout=0)
+        second=pool.submit(live.patch,{'title':{'text':'second'}},timeout=1)
         try:assert not second.done()
         finally:release.set()
         for f in (first,second):
