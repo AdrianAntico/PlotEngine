@@ -289,3 +289,23 @@ values are unchanged. No value is inferred from a retained Python template.
 The rendering engine, serializer algorithm, saved specifications and existing
 request-size limits are unchanged. Language hosts can use `serializeState` for
 plain live-state values; ordinary chart callers need no additional arguments.
+
+
+## Completion receipt ownership and failed updates
+
+Live calls return independent state snapshots. Editing a returned dictionary or a
+`receipt()` snapshot does not edit the stored completion. The first valid ACK for
+an issued command is authoritative; retries are acknowledged without replacing
+that result. Malformed or unknown completions are refused. At most 256 issued
+commands can await completion, including timed-out commands that may still apply;
+a later valid completion releases capacity. Receipts retain the latest 256
+completions. Closing the session is the recovery for a permanently lost consumer.
+
+A failed mutating command conservatively invalidates its affected retained Python
+recipes. A multi-chart operation may apply some outputs before another fails; it
+is not a transaction. Inspect `state(index=...)` and the existing browser batch
+status, then supply complete known charts with `update()` or `update_many()` before
+further high-level customization. Newer successful contexts are never erased by
+older failures. Read-only failures do not invalidate retained charts. A failed
+preflight can also require a complete update because the Python host does not
+infer which earlier recipe remains safe.

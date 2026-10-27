@@ -9,6 +9,7 @@ from threading import Thread,Condition
 from queue import Queue,Empty
 from secrets import token_urlsafe
 import json,time
+from copy import deepcopy
 from typing import Any,Callable
 from .core import Chart,dumps,eval_paths,presentation_patch,_UNSET
 from .display import _document,chart_payload
@@ -18,7 +19,7 @@ class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
         self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._commands=Queue(maxsize=256)
         self._event_queue=Queue(maxsize=64);self._event_threads=[]
-        self._sequence=0;self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
+        self._sequence=0;self._inflight=set();self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         from .experience import Composition
         def flatten(c):return [x for child in c.charts for x in flatten(child)] if isinstance(c,Composition) else [c]
         self._templates=dict(enumerate(flatten(chart)))
@@ -60,7 +61,12 @@ class LiveSession:
                     if kind=='ready':owner._ready[data['index']]=data['state']
                     elif kind=='ack':
                         seq=data.get('sequence')
-                        if not isinstance(seq,int) or seq<1 or seq>owner._sequence:return self.reply(400,{})
+                        if type(seq) is not int or type(data.get('ok')) is not bool:return self.reply(400,{})
+                        if ('state' in data or data['ok']) and not isinstance(data.get('state'),dict):return self.reply(400,{})
+                        # A retried delivery cannot rewrite the first completion.
+                        if seq in owner._acks:return self.reply(200,{'ok':True})
+                        if seq not in owner._inflight:return self.reply(400,{})
+                        owner._inflight.remove(seq)
                         data['late']=seq in owner._expired;owner._acks[seq]=data
                         owner._retain_ack(seq,data.get('ok') is True)
                         # Retain bounded receipts; timed-out callers may still inspect
@@ -82,13 +88,13 @@ class LiveSession:
         self._thread=Thread(target=self._server.serve_forever,daemon=True);self._thread.start()
     def _retain_ack(self,sequence,ok):
         pending=self._template_pending.pop(sequence,None)
-        if not pending or not ok:return
+        if not pending:return
         updates,expected=pending
         for index,chart in updates.items():
             if sequence<=self._template_versions.get(index,0):continue
             # Presentation was built against this retained context. A concurrent
             # data replacement makes that recipe uncertain, never silently old.
-            if expected is not None and self._templates.get(index) is not expected.get(index):
+            if not ok or (expected is not None and self._templates.get(index) is not expected.get(index)):
                 chart=None
             self._templates[index]=chart
             self._template_versions[index]=sequence
@@ -133,13 +139,16 @@ class LiveSession:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
             if _retain is not None and len(self._template_pending)>=256:
                 raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
+            if len(self._inflight)>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
             self._sequence+=1;seq=self._sequence
             command=dict(op=op,index=index,sequence=seq,**values)
             command['evals']=eval_paths(command)
             if _retain is not None:self._template_pending[seq]=(_retain,_expected)
+            self._inflight.add(seq)
             try:self._commands.put_nowait(command)
             except Exception as e:
                 self._template_pending.pop(seq,None)
+                self._inflight.discard(seq)
                 raise RuntimeError('VI_QUEUE: pending command limit reached') from e
             end=time.monotonic()+timeout
             while seq not in self._acks:
@@ -152,9 +161,8 @@ class LiveSession:
                 self._cv.wait(remaining)
             ack=self._acks[seq]
             if not ack['ok']:raise VIError('VI_BROWSER: '+str(ack.get('error') or ack.get('state',{}).get('error')))
-            return ack['state']
+            return deepcopy(ack['state'])
     def receipt(self,sequence: int) -> dict | None:
-        from copy import deepcopy
         with self._cv:return deepcopy(self._acks.get(sequence))
     def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
         return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart),_retain={index:chart})
