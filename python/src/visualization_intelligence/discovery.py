@@ -3,20 +3,34 @@ from importlib.resources import files
 import json
 import inspect
 from copy import deepcopy
+from functools import lru_cache
+import re
+from ._data import VIError
 
 def _direct_exports():
     """Public Python callables named by the catalog but absent from discovery constructors."""
     from .data_only import data_only_option
     from .experience import Display, Tabs, Sections, Evolution
+    from .advanced import Network, Transitions
     from .core import Chart, open_chart
+    from .live import LiveSession
     return {
-        'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution,
+        'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution, 'vi_network':Network, 'vi_transition_system':Transitions,
         'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
+        'vi_proxy': Chart.serve, 'vi_update': LiveSession.update,
+        'vi_update_many': LiveSession.update_many, 'vi_state': LiveSession.state,
+        'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
+        'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
     }
+
+@lru_cache(maxsize=1)
+def _catalog():
+    # Installed immutable catalog only; never user observations or chart state.
+    return json.loads(files(__package__).joinpath("assets/capabilities.json").read_text(encoding="utf-8"))
 
 def capabilities(query: str | None = None) -> list[dict]:
     from .spec import _constructors
-    catalog=json.loads(files(__package__).joinpath('assets/capabilities.json').read_text(encoding='utf-8'))
+    catalog=_catalog()
     out=[];constructors=_constructors();direct=_direct_exports()
     for item in catalog['capabilities']:
         names=[n['name'] for n in item.get('discovery',{}).get('constructors',[])]
@@ -41,3 +55,108 @@ def capabilities(query: str | None = None) -> list[dict]:
 
 def shared_assets() -> dict:
     return json.loads(files(__package__).joinpath('assets/shared-assets.json').read_text(encoding='utf-8'))
+
+_STOP=set("a an the i how do can to of and or with what which is are my show visualize represent should could would create use using me it resulting across supplied".split())
+
+def _tokens(text):
+    return {word for word in re.findall(r"[a-z0-9]+",text.lower()) if word not in _STOP}
+
+def _call_signature(fn, compact):
+    sig=inspect.signature(fn)
+    if not compact:return str(sig)
+    required=[n for n,p in sig.parameters.items() if p.default is inspect.Parameter.empty and p.kind not in (p.VAR_POSITIONAL,p.VAR_KEYWORD)]
+    common=[n for n in ('title','keys','time','scenario','layers','design','native') if n in sig.parameters and n not in required]
+    return "("+", ".join(required+common)+", ...)"
+
+def _spec_arguments_fit(route, fn):
+    s=route.get('minimal_spec') or {}
+    if s.get('children'):
+        if s.get('family') not in ('board','tabs','sections'):return False
+        from .experience import Composition
+        try:inspect.signature(Composition).bind([],**(s.get('args') or {}))
+        except TypeError:return False
+        from .spec import _constructors
+        constructors=_constructors()
+        for child in s['children']:
+            family=child.get('family')
+            if family=='native':continue
+            child_fn=constructors.get(family)
+            if child.get('children'):child_fn=Composition
+            if child_fn is None:return False
+            if not _spec_arguments_fit(dict(name=family,minimal_spec=child),child_fn):return False
+        return True
+    args={**(s.get('mapping') or {}),**(s.get('args') or {})}
+    if route['name'] in ('vi_bar','vi_line','vi_area','vi_scatter'):args={dict(x='XVar',y='YVar').get(k,k):v for k,v in args.items()}
+    if s.get('data'):args['dt']=object()
+    try:
+        signature=inspect.signature(fn);signature.bind(**args)
+        if any(p.kind==p.VAR_KEYWORD for p in signature.parameters.values()):
+            from .core import Chart
+            allowed=set(inspect.signature(Chart.customize).parameters)|{'registry'}
+            if set(args)-set(signature.parameters)-allowed:return False
+        return True
+    except TypeError:return False
+
+def _names(value, label):
+    if value is None:return None
+    if not isinstance(value,(list,tuple)) or any(not isinstance(x,str) or not x for x in value):
+        raise VIError("VI_DISCOVERY: "+label+" requires explicit names")
+    return set(value)
+
+def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | None = None,
+             interactions: list[str] | None = None, data_refs: list[str] | None = None,
+             executable: bool = True, compact: bool = True) -> list[dict]:
+    """Rank catalog guidance by analytical intent, without reading observations.
+
+    Compact cards give actual Python call signatures and existing shared specs.
+    A direct callable is distinguished from an executable shared-spec route.
+    No mapping is inferred from column names, and no scientific method is chosen.
+    Use capabilities() for the full versioned catalog and R counterpart details.
+    """
+    if type(limit) is not int or limit<1:raise VIError("VI_DISCOVERY: limit must be a positive integer")
+    if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
+    if intent is None:
+        return [dict(start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
+    if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
+    roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
+    catalog=_catalog();query=_tokens(intent)
+    from .spec import _constructors
+    constructors=_constructors();direct=_direct_exports();ranked=[]
+    known={x for row in catalog['capabilities'] for route in row.get('discovery',{}).get('constructors',[]) for x in route.get('supported_interactions',[])}
+    if required_interactions and not required_interactions<=known:raise VIError("VI_DISCOVERY: unknown interaction "+", ".join(sorted(required_interactions-known)))
+    for order,row in enumerate(catalog['capabilities']):
+        discovery=row.get('discovery') or {};phrases=[row['label'],row['id']]
+        phrases.extend(p for entry in discovery.get('intents',[]) for p in entry.get('phrases',[]))
+        scores=[]
+        for phrase in phrases:
+            words=_tokens(phrase);hits=query&words
+            if hits:scores.append(len(hits)/max(1,len(query))+len(hits)/max(1,len(words))+(2 if query==words else 0))
+        if not scores:continue
+        routes=[]
+        for route in discovery.get('constructors',[]):
+            name=route['name'];fn=constructors.get(name)
+            if fn is None and (route.get('minimal_spec') or {}).get('children'):fn=direct.get(name)
+            if fn is None or not _spec_arguments_fit(route,fn):continue
+            declared=set(route.get('required_roles',[]));aliases=route.get('role_aliases') or {}
+            if roles is not None and any(x not in roles and not roles.intersection(aliases.get(x,[])) for x in declared):continue
+            if required_interactions and not required_interactions<=set(route.get('supported_interactions',[])):continue
+            refs=[x['reference'] for x in route.get('external_inputs',[]) if x.get('reference')]
+            if references is not None and not set(refs)<=references:continue
+            routes.append(dict(kind="shared_spec",callable=fn.__name__,signature=_call_signature(fn,compact),roles=list(route.get('required_roles',[])),data_refs=refs,spec=deepcopy(route.get('minimal_spec')),interactions=deepcopy(route.get('supported_interactions',[]))))
+        bound={x['callable'] for x in routes}
+        if roles is None and required_interactions is None and references is None:
+            for export in list((row.get('api') or {}).get('candidate_exports') or [])+list((discovery.get('public_api') or {}).get('python') or []):
+                import sys
+                fn=direct.get(export) or constructors.get(export) or getattr(sys.modules[__package__],export,None)
+                if fn is not None and fn.__name__ not in bound:
+                    routes.append(dict(kind="direct_call",callable=fn.__qualname__,signature=_call_signature(fn,compact)))
+                    bound.add(fn.__name__)
+        available=bool(routes) and row.get('implementation',{}).get('status','').startswith('IMPLEMENTED')
+        if executable and not available:continue
+        card=dict(id=row['id'],label=row['label'],available=available,routes=routes,
+                  workflow=dict(modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
+                  limits=deepcopy(row.get('implementation',{}).get('remaining_gaps',[])))
+        if not compact:card['catalog']=deepcopy(row)
+        ranked.append((max(scores),order,card))
+    ranked.sort(key=lambda x:(-x[0],x[1]))
+    return [x[2] for x in ranked[:limit]]

@@ -170,3 +170,17 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 ## Maintenance
 
 Edit the versioned JSON, run `python tools/codex-refresh-catalog.py`, then `Rscript tools/codex-cache-catalog.R`. Run package tests. The installed reader verifies the JSON/cache checksum. Source snapshots and crosswalks preserve historical evidence; qualified subset evidence does not qualify the entire gallery. No Workstation integration is included.
+
+
+Python `discover(intent, limit=3)` returns compact intent-ranked cards from this
+same catalog. Actual direct callables and argument-compatible shared-spec routes
+are distinct. `capabilities()` retains full catalog access. Discovery never reads
+observations, guesses mappings or selects a scientific method. R uses existing
+`vi_discover(..., compact=TRUE)` against the same authored intents.
+
+Python retained charts now expose `Chart.evolve()` through the existing supplied
+frame/spec lifecycle, including interval views and explicitly referenced network
+tables. Common named customization includes legend placement, scatter size and
+tooltip column fields. Boards/tabs/sections support retained `update()` with one
+common table or explicit existing external references. These operations are not
+live-update receipts or independent readiness acceptance.

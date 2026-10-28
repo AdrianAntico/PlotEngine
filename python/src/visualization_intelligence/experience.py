@@ -21,8 +21,20 @@ class Composition(Chart):
         self.titles=list(titles or [f'View {i+1}' for i in range(len(charts))]);self.label=label
         if len(self.titles)!=len(charts):raise VIError('VI_DISPLAY: one title per chart required')
         children=[];datasets={};entries={}
+        # Namespace only collisions. Reopening an already-disjoint shared spec
+        # must preserve its external references instead of growing prefixes.
+        from collections import Counter
+        counts=Counter(k for c in charts for k in c._datasets);reserved=set(counts)
         for i,c in enumerate(charts):
-            names={k:f'view_{i}_{k}' for k in c._datasets};children.append(_rename(c.to_spec(),names));datasets.update({names[k]:v for k,v in c._datasets.items()})
+            names={}
+            for k in c._datasets:
+                name=k
+                if counts[k]>1:
+                    name=f'view_{i}_{k}'
+                    while name in reserved:name=f'view_{i}_{name}'
+                    reserved.add(name)
+                names[k]=name
+            children.append(_rename(c.to_spec(),names));datasets.update({names[k]:v for k,v in c._datasets.items()})
             for name,value in c._designs._records.items():
                 if name in entries and entries[name]!=value:raise VIError('VI_DESIGN: conflicting registered designs in composition')
                 entries[name]=value
@@ -30,6 +42,25 @@ class Composition(Chart):
         self._recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label),children=children)
     def customize(self,**settings):
         return Composition([c.customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label)
+    def update(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, **settings) -> 'Composition':
+        """Return an edited retained display; no browser update is implied.
+
+        One prepared table can replace every child's primary table. For a
+        heterogeneous display, data_refs replaces explicitly named external
+        references from to_spec(); all other supplied tables remain retained.
+        """
+        if data is not None and data_refs is not None:raise VIError('VI_UPDATE: supply data or explicit data_refs, not both')
+        if data_refs is not None:
+            if not isinstance(data_refs,dict) or any(k not in self._datasets for k in data_refs):
+                raise VIError('VI_UPDATE: data_refs must name existing retained external references')
+            from .spec import from_spec
+            datasets=dict(self._datasets);datasets.update({k:frame(v) for k,v in data_refs.items()})
+            result=from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True)
+            return result.customize(**settings) if settings else result
+        if data is None:return self.customize(**settings)
+        supplied=frame(data)
+        return Composition([c.update(supplied,**settings) for c in self.charts],kind=self.kind,columns=self.columns,
+                           titles=self.titles,height=self.height,width=self.width,label=self.label)
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])
 
 def Display(*charts: Chart, columns: int=2, titles: list[str] | None=None,height=460,width='100%') -> Composition:
@@ -55,7 +86,8 @@ def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | li
 def _evolve(s,data,designs,trust_javascript=False):
     from .spec import from_spec
     fr=s['frames'];ref=fr.get('data_ref')
-    if ref not in data or not s.get('data'):raise VIError('SPEC_FRAMES: external frame reference and constructor data reference required')
+    if ref not in data:raise VIError('SPEC_FRAMES: external frame reference required')
+    target=s.get('data') or ref
     d=frame(data[ref]);time=fr.get('time');keys=fr.get('keys');scenario=fr.get('scenario') or []
     keys=[keys] if isinstance(keys,str) else keys;scenario=[scenario] if isinstance(scenario,str) else scenario
     if not time or not keys:raise VIError('SPEC_FRAMES: supplied time and keys required')
@@ -83,7 +115,7 @@ def _evolve(s,data,designs,trust_javascript=False):
     recipe=deepcopy(s);recipe['frames']=None
     original=None
     for i,g in enumerate(groups):
-        dataset=dict(data);dataset[s['data']]=g
+        dataset=dict(data);dataset[target]=g
         chart=from_spec(recipe,dataset,designs=designs,trust_javascript=trust_javascript)
         if original is None:original=chart
         sk=str(tuple((str(g[n].dtype),g[n].cast(pl.String)[0]) for n in scenario)) if scenario else 'all'
@@ -102,4 +134,4 @@ def _evolve(s,data,designs,trust_javascript=False):
     selected=options[index-1]
     original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
               navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=True)
-    original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s['data']};original._datasets={k:frame(data[k]) for k in used if k in data};return original
+    original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s.get('data')};original._datasets={k:frame(data[k]) for k in used if k in data};return original

@@ -167,7 +167,10 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   option <- .vi_selection_option(option,x)
   payload <- .vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
-  widget<-vi_render(vi_chart(option, x$specification$controls), payload,width=width,height=height,elementId=elementId)
+  admitted<-vi_chart(option,x$specification$controls)
+  callbacks<-.vi_message_callbacks(list(option=admitted$option,controls=vi_controls_for_widget(admitted$controls)))
+  widget<-vi_render(admitted, payload,width=width,height=height,elementId=elementId)
+  attr(widget,"vi_message_callbacks")<-callbacks
   widget$x$option<-.vi_selection_dataset(widget$x$option,selection)
   widget$x$option<-.vi_aesthetic_dataset(widget$x$option,x)
   attr(widget$x,"vi_presentation_native")<-.vi_chart_presentation_intent(x)

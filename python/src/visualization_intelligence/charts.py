@@ -1,6 +1,7 @@
 """Autocompletable prepared-data constructors and reusable mixed layers."""
 from __future__ import annotations
 from copy import deepcopy
+import math
 from typing import Any, Sequence
 import polars as pl
 from ._data import frame, transport, identity, columns, VIError
@@ -21,10 +22,15 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                selection_group: str | None = None, selection: str = 'multiple', selection_scope: str = 'row', design: dict | str | None = None,
                registry: DesignRegistry | None = None, native: dict | None = None,
                width: str | int = '100%', height: str | int = 460, **settings: Any) -> Chart:
+    tooltip_fields=settings.pop('tooltip_fields',None)
+    if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
+        raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')
+    symbol_size=settings.pop('symbol_size',None)
+    if symbol_size is not None and (isinstance(symbol_size,bool) or not isinstance(symbol_size,(int,float)) or not math.isfinite(symbol_size) or symbol_size<0):raise VIError('VI_STYLE: symbol_size must be a finite nonnegative number')
     d=frame(dt); ys=[YVar] if isinstance(YVar,str) else list(YVar)
     if not ys: raise VIError('VI_MAPPING: nonempty YVar required')
     ls=[layer(y,kind,stack='total' if stacked else None) for y in ys]+deepcopy(layers or [])
-    cols=[XVar]+[l['y'] for l in ls]+([group] if group else [])
+    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+([group] if group else [])+list(tooltip_fields or [])))
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     columns(d,cols+key_cols)
     original=d;key_dimension='.vi_selection_key'
@@ -52,6 +58,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             s=dict(id=f'vi:{gi}:{j}:{l["y"]}',name=l.get('name') or (str(g)+' / ' if group else '')+l['y'],type='line' if l['type']=='area' else l['type'],
                    datasetIndex=gi,encode=dict(x=l['y'] if horizontal else XVar,y=XVar if horizontal else l['y']),
                    yAxisIndex=l.get('axis',0),showSymbol=l['type']=='scatter')
+            if tooltip_fields is not None:s['encode']['tooltip']=list(tooltip_fields)
             if horizontal: s.pop('yAxisIndex');s['xAxisIndex']=l.get('axis',0)
             if l.get('stack'):s['stack']=l['stack']
             for key in ('smooth','symbol'):
@@ -59,6 +66,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             if 'show_symbol' in l:s['showSymbol']=l['show_symbol']
             if 'line_width' in l:s['lineStyle']=dict(width=l['line_width'])
             if 'opacity' in l:s.setdefault('itemStyle',{})['opacity']=l['opacity']
+            if symbol_size is not None:s['symbolSize']=symbol_size
             if 'symbol_size' in l:s['symbolSize']=l['symbol_size']
             if 'labels' in l:s['label']=dict(show=l['labels'])
             if l['type']=='area':s['areaStyle']={}
@@ -73,7 +81,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if any(l.get('axis')==1 for l in ls):
         a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',
-                mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {})),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
+                mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {}),**({'symbol_size':symbol_size} if symbol_size is not None else {}),**({'tooltip_fields':list(tooltip_fields)} if tooltip_fields is not None else {})),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
     # Null optional constructor arguments remain explicit and portable.
     controls=dict(renderer='canvas',theme=theme_name(selected.get('mode') if isinstance(selected,dict) else None),update='replace',connect=False)
     if selection_group:controls['group']=selection_group
@@ -88,7 +96,7 @@ def Bars(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = N
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | None = None, tooltip: bool | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -109,7 +117,7 @@ def Lines(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = 
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | None = None, tooltip: bool | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -130,7 +138,7 @@ def Areas(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = 
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | None = None, tooltip: bool | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -148,10 +156,10 @@ def Areas(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = 
 
 def Points(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
-    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False, symbol_size: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | None = None, tooltip: bool | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,

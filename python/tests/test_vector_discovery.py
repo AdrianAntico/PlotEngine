@@ -38,7 +38,12 @@ def test_discovery_is_read_only_and_does_not_advertise_missing_exports():
     all_rows=vi.capabilities()
     for row in all_rows:
         for binding in row['python_bindings']:
-            assert callable(getattr(vi,binding['python']))
+            target=vi
+            # Existing catalog routes include Chart.save, an instance method,
+            # as well as root exports. Resolve the advertised qualified path.
+            for component in binding['python_qualified'].split('.'):
+                target=getattr(target,component)
+            assert callable(target)
         assert len({b['shared_constructor'] for b in row['python_bindings']})==len(row['python_bindings'])
     assert not any(b['shared_constructor']=='vi_contour_geometry' for r in all_rows for b in r['python_bindings'])
     playback=next(r for r in all_rows if r['id']=='interaction.frame_controls')

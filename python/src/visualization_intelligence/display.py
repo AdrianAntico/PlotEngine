@@ -32,7 +32,7 @@ def _page_ink(chart: Chart) -> tuple[str,str]:
     if papers and all(item=='#0f172a' for item in papers): return '#0f172a','#f1f5f9'
     return '#ffffff','#14253d'
 
-def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple[str,list[str]]:
+def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None) -> tuple[str,list[str]]:
     records=[];count=0
     def node(c):
         nonlocal count
@@ -49,11 +49,16 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None) -> tuple
                 panels=''.join('<section role="tabpanel" aria-labelledby="'+tabid+'-'+str(i)+'" id="'+pid+'"'+(' hidden' if i else '')+'>'+body+'</section>' for i,(pid,_,body) in enumerate(children))
                 return '<div data-vi-tabs><div role="tablist" aria-label="'+escape(c.label,quote=True)+'">'+buttons+'</div>'+panels+'</div>'
             return '<div class="vi-board" style="--vi-columns:'+str(c.columns)+'">'+''.join(children)+'</div>' if c.kind=='board' else ''.join(children)
+        if leaf_overrides is not None:
+            if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
+            c=leaf_overrides[count]
         ident='vi-python-'+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
         h=str(c.height)+'px' if isinstance(c.height,(int,float)) else str(c.height)
         w=str(c.width)+'px' if isinstance(c.width,(int,float)) else str(c.width)
         return '<div class="visualizationintelligence" id="'+ident+'" style="width:'+escape(w,quote=True)+';height:'+escape(h,quote=True)+';min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
-    body=node(chart);scripts=list(_BASE)
+    body=node(chart)
+    if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
+    scripts=list(_BASE)
     if any(any(str(s.get('type','')).endswith('3D') or s.get('type')=='surface' for s in r['value']['option'].get('series',[])) for r in records):scripts.insert(2,'echarts-gl.min.js')
     tags=[]
     for name in scripts:

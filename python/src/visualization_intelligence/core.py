@@ -199,6 +199,9 @@ class Chart:
         for n,k in [('x_label','xAxis'),('y_label','yAxis'),('x_formatter','xAxis'),('y_formatter','yAxis'),('z_label','zAxis3D'),('z_formatter','zAxis3D')]:
             if n in values:
                 p={'name':values[n] or ''} if n.endswith('label') else {'axisLabel':{'formatter':values[n]}}
+                # ECharts' end-position default clips an ordinary horizontal
+                # axis name at the edge of a responsive panel.
+                if n=='x_label':p.update(nameLocation='middle',nameGap=32)
                 patch=merge(patch,{k:p})
                 if k+'3D' in self._option: patch[k+'3D']=merge(patch.get(k+'3D',{}),p)
         for n,key in [('font_size','fontSize'),('font_family','fontFamily'),('foreground','color')]:
@@ -206,9 +209,21 @@ class Chart:
         if foreground is not _UNSET:
             for axis in ('xAxis','yAxis','xAxis3D','yAxis3D','zAxis3D'):
                 if axis in self._option: patch[axis]=merge(patch.get(axis,{}),dict(axisLabel=dict(color=foreground),nameTextStyle=dict(color=foreground)))
-        for n,key in [('legend','legend'),('tooltip','tooltip'),('background','backgroundColor'),('palette','color')]:
+        if legend is not _UNSET:
+            if isinstance(legend,str):
+                if legend not in ('auto','none','top','bottom','left','right'):
+                    raise VIError('VI_LEGEND: use a boolean, None, auto, none, top, bottom, left or right')
+                if legend=='none':patch['legend']={'show':False}
+                elif legend!='auto':
+                    vertical=legend in ('left','right')
+                    patch['legend']=dict(show=True,orient='vertical' if vertical else 'horizontal',
+                        left=None if vertical else 'center',right=None,top='middle' if vertical else None,bottom=None)
+                    patch['legend'][legend]=0
+            elif legend is None or isinstance(legend,bool):patch['legend']={'show':bool(legend)}
+            else:raise VIError('VI_LEGEND: use a boolean, None or a named position')
+        for n,key in [('tooltip','tooltip'),('background','backgroundColor'),('palette','color')]:
             if n in values:
-                patch[key]=merge(patch.get(key,{}),{'show':bool(values[n])}) if n in ('legend','tooltip') else values[n]
+                patch[key]=merge(patch.get(key,{}),{'show':bool(values[n])}) if n=='tooltip' else values[n]
         if padding is not _UNSET:
             grid='grid3D' if 'grid3D' in self._option else 'grid'
             if isinstance(padding,(int,float)): patch[grid]={k:padding for k in ('top','right','bottom','left')}
@@ -295,6 +310,35 @@ class Chart:
         from ._data import frame
         datasets=dict(self._datasets);datasets[self._recipe['data']]=frame(data)
         return from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True).customize(**settings)
+    def evolve(self, data: Any = None, *, time: str, keys: str | list[str],
+               scenario: str | list[str] | None = None, data_ref: str | None = None,
+               interval: int = 1000, loop: bool = False, autoplay: bool = False,
+               playback_group: str | None = None, frame_order: str = "time") -> 'Chart':
+        """Return a supplied-frame experience through the existing shared spec.
+
+        Does not update an existing browser. Send the result to LiveSession.update
+        to bind it live. Only the explicitly named primary table is framed; other
+        external tables (such as a network's static relationships) remain supplied.
+        No intermediate analytical states or estimates are generated.
+        """
+        from .spec import from_spec
+        from ._data import frame
+        s=self.to_spec();datasets=dict(self._datasets)
+        if data_ref is None:
+            data_ref=s.get('data')
+            # Scene already declares its node table as an external argument.
+            nodes=(s.get('args') or {}).get('nodes')
+            if data_ref is None and isinstance(nodes,dict):data_ref=nodes.get('data_ref')
+            if data_ref is None and len(datasets)==1:data_ref=next(iter(datasets))
+        if not isinstance(data_ref,str) or data_ref not in datasets:
+            raise VIError('VI_EVOLUTION: select an existing retained data_ref; native charts without retained data cannot infer a mapping')
+        if data is not None:datasets[data_ref]=frame(data)
+        s['frames']=dict(data_ref=data_ref,time=time,keys=[keys] if isinstance(keys,str) else keys,
+                         scenario=[scenario] if isinstance(scenario,str) else scenario or [],
+                         interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group,
+                         frame_order=frame_order)
+        return from_spec(s,datasets,designs=self._designs,trust_javascript=True)
+
     def save(self, path: str | Path, *, overwrite: bool = False) -> Path:
         path=Path(path)
         if path.exists() and not overwrite: raise FileExistsError(path)

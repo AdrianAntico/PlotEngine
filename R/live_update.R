@@ -1,3 +1,36 @@
+# Keep only already-admitted callbacks across a second in-process wire boundary.
+# Widget publication removes private R authorization attributes. This sparse
+# inventory contains no observations and never authorizes a changed script.
+.vi_message_callbacks <- function(x) {
+ out<-list()
+ visit<-function(value,path=list()) {
+  if(inherits(value,"JS_EVAL")) {
+   if(isTRUE(attr(value,"vi_library"))||isTRUE(attr(value,"vi_authorized")))out[[length(out)+1L]]<<-list(path=path,handler=value)
+  } else if(is.list(value)&&!is.data.frame(value)&&!inherits(value,"POSIXlt"))for(i in seq_along(value)) {
+   key<-if(length(names(value))&&!is.na(names(value)[i])&&nzchar(names(value)[i]))names(value)[i] else i
+   visit(value[[i]],c(path,list(key)))
+  }
+ }
+ visit(x);out
+}
+.vi_message_widget <- function(widget,chart) {
+ callbacks<-attr(widget,"vi_message_callbacks")
+ if(is.null(callbacks)&&inherits(chart,"vi_chart"))callbacks<-.vi_message_callbacks(list(option=chart$option,controls=vi_controls_for_widget(chart$controls)))
+ restore<-function(value,path,handler) {
+  if(!length(path)) {
+   if(inherits(value,"JS_EVAL")&&identical(as.character(value),as.character(handler))) {
+    for(n in c("vi_library","vi_authorized"))attr(value,n)<-attr(handler,n)
+   }
+   return(value)
+  }
+  key<-path[[1L]]
+  if(!is.list(value)||(is.character(key)&&!key%in%names(value))||(is.numeric(key)&&key>length(value)))return(value)
+  value[[key]]<-restore(value[[key]],path[-1L],handler);value
+ }
+ value<-widget$x
+ for(callback in callbacks)value<-restore(value,callback$path,callback$handler)
+ value
+}
 .vi_chart_message <- function(chart,reset,preserve,transport,widget=NULL,option=NULL) {
   if(inherits(chart,"vi_visualization")) {
     w<-if(!is.null(widget))widget else if(!is.null(option)).vi_widget_option(chart,option,transport=transport) else vi_widget(chart,transport=transport);metadata<-chart$prepared$metadata;known<-TRUE
@@ -6,7 +39,7 @@
     if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
     metadata<-chart$metadata;known<-!is.null(metadata)
   }
-  list(widget=w$x,metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
+  list(widget=.vi_message_widget(w,chart),metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
 }
 # Public consumer transport; renderer/data-owner mechanisms stay unchanged.
 # Reuse only a data-independent numeric Cartesian presentation. The full chart

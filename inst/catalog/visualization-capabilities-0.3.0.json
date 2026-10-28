@@ -1011,6 +1011,15 @@
               "paired observations"
             ],
             "purpose": "Scatter"
+          },
+          {
+            "id": "echarts.scatter.experience10",
+            "phrases": [
+              "supplied optimization frontier",
+              "nonlinear tradeoffs",
+              "multiple objectives"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "required_inputs": [
@@ -2063,6 +2072,16 @@
               "dependency network"
             ],
             "purpose": "Graph"
+          },
+          {
+            "id": "echarts.graph.experience10",
+            "phrases": [
+              "relationship network over time",
+              "evolving network topology",
+              "changes in relationships",
+              "state transition graphs"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "required_inputs": [
@@ -2141,7 +2160,17 @@
           }
         },
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "public_api": {
+          "r": [
+            "vi_network",
+            "vi_process_scene"
+          ],
+          "python": [
+            "Scene",
+            "Transitions"
+          ]
+        }
       }
     },
     {
@@ -9250,6 +9279,14 @@
               "play pause frame timeline"
             ],
             "purpose": "Navigate already supplied analytical states"
+          },
+          {
+            "id": "compose.timeline.experience10",
+            "phrases": [
+              "evolving analytical system",
+              "irregular time navigation"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "required_inputs": [
@@ -9468,14 +9505,17 @@
           ],
           "python": [
             "Evolution",
-            "Chart.bind_frames",
-            "Chart.frame"
+            "Chart.evolve",
+            "LiveSession.update",
+            "LiveSession.seek",
+            "LiveSession.play",
+            "LiveSession.pause"
           ]
         },
         "lifecycle": {
           "status": "public_lifecycle",
           "r": "vi_evolution(chart, frames, time=\"time\", keys=\"id\")",
-          "python": "Evolution(data, \"x\", \"y\", time=\"time\", keys=\"id\")",
+          "python": "chart.evolve(data, time=\"time\", keys=\"id\", scenario=\"scenario\")",
           "limits": "Caller supplies states and identities; no analytical interpolation or model estimation. R and Python use their existing public signatures."
         }
       }
@@ -18860,6 +18900,14 @@
               "uncertainty"
             ],
             "purpose": "Supplied categorical effect intervals"
+          },
+          {
+            "id": "analytical.effect_intervals.experience10",
+            "phrases": [
+              "supplied uncertainty across scenarios",
+              "compare scenario intervals"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "required_inputs": [
@@ -19096,6 +19144,14 @@
               "holding time distribution"
             ],
             "purpose": "Supplied event-time curves and risk views"
+          },
+          {
+            "id": "analytical.event_time.experience10",
+            "phrases": [
+              "state holding times",
+              "holding time curves"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "required_inputs": [
@@ -23314,6 +23370,13 @@
               "selected frontier state"
             ],
             "purpose": "Draw a returned frontier"
+          },
+          {
+            "id": "experience.decision.experience10",
+            "phrases": [
+              "returned optimization frontier and linked scientific views"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "required_inputs": [
@@ -24997,6 +25060,13 @@
               "reopen and modify visualization"
             ],
             "purpose": "Existing archive lifecycle"
+          },
+          {
+            "id": "workflow.editable_archive.experience10",
+            "phrases": [
+              "save reopen and modify the resulting experience"
+            ],
+            "purpose": "Discover existing supplied-result representation; no analytical inference."
           }
         ],
         "constructors": [],

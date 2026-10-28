@@ -16,23 +16,42 @@ from .core import Chart,dumps,eval_paths,presentation_patch,_UNSET
 from .display import _document,chart_payload
 from ._data import VIError
 
+def _flatten_charts(chart):
+    from .experience import Composition
+    return [leaf for child in chart.charts for leaf in _flatten_charts(child)] if isinstance(chart,Composition) else [chart]
+
+def _layout_signature(chart):
+    from .experience import Composition
+    if isinstance(chart,Composition):
+        return (chart.kind,chart.columns,tuple(chart.titles),chart.width,chart.height,chart.label,tuple(_layout_signature(c) for c in chart.charts))
+    return ('chart',chart.width,chart.height)
+
+def _retained_display(layout,leaves):
+    from .experience import Composition
+    iterator=iter(leaves)
+    def replace(node):
+        if not isinstance(node,Composition):return next(iterator)
+        return Composition([replace(c) for c in node.charts],kind=node.kind,columns=node.columns,titles=node.titles,
+                           width=node.width,height=node.height,label=node.label)
+    return replace(layout)
+
 class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
         self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._admission=Lock();self._commands=Queue(maxsize=256)
         self._event_queue=Queue(maxsize=64);self._event_threads=[]
         self._sequence=0;self._inflight=set();self._waiters={};self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
-        from .experience import Composition
-        def flatten(c):return [x for child in c.charts for x in flatten(child)] if isinstance(c,Composition) else [c]
-        self._templates=dict(enumerate(flatten(chart)));self._chart_count=len(self._templates)
+        self._templates=dict(enumerate(_flatten_charts(chart)));self._chart_count=len(self._templates)
+        self._layout=_layout_signature(chart);self._page_generation=0;self._delivery=Lock()
         self._template_pending={};self._template_versions={}
         owner=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
             def reply(self,status,data,kind='application/json'):
                 body=data.encode('utf-8') if isinstance(data,str) else dumps(data,host_trust=True).encode('utf-8')
-                self.send_response(status);self.send_header('Content-Type',kind+'; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.end_headers()
-                try:self.wfile.write(body)
-                except (BrokenPipeError,ConnectionResetError):pass
+                try:
+                    self.send_response(status);self.send_header('Content-Type',kind+'; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.end_headers()
+                    self.wfile.write(body);return True
+                except OSError:return False
             def refuse_size(self,length):
                 self.reply(413,{})
                 # Closing with an unread ordinary upload races 413 delivery on
@@ -49,16 +68,47 @@ class LiveSession:
                         remaining-=len(chunk)
                 except OSError:pass
             def valid(self):return self.path.startswith('/'+owner._token+'/')
+            def generation(self):
+                parts=self.path.strip('/').split('/')
+                if len(parts)==2:return owner._page_generation  # Existing private HTTP clients.
+                if len(parts)==3 and parts[1].isdigit():return int(parts[1])
+                return None
             def do_GET(self):
                 if owner._closed:return self.reply(410,{})
-                if self.path=='/'+owner._token+'/':return self.reply(200,_document(owner.chart,live='/'+owner._token)[0],'text/html')
+                if self.path=='/'+owner._token+'/':
+                    # One active page consumes this session's existing queue.
+                    # Refresh must not revive stale authored data or let an old
+                    # abandoned long-poll take a new page's next command.
+                    with owner._delivery:
+                        with owner._cv:
+                            if owner._page_generation and owner._inflight:
+                                return self.reply(409,{'error':'VI_RELOAD_PENDING: wait for admitted operations to complete; timed-out operations may still apply'})
+                            leaves=[owner._templates.get(i) for i in range(owner._chart_count)]
+                            if any(c is None for c in leaves):return self.reply(409,{'error':'VI_RELOAD_CONTEXT: retained context unknown; supply a known update in the current page or start a new session'})
+                            owner._page_generation+=1;generation=owner._page_generation;owner._ready.clear();owner._cv.notify_all()
+                    html=_document(owner.chart,live='/'+owner._token+'/'+str(generation),leaf_overrides=leaves)[0]
+                    return self.reply(200,html,'text/html')
                 if not self.valid():return self.reply(404,{})
                 if self.path.endswith('/events'):
-                    if owner._closed:return self.reply(410,{})
-                    try:command=owner._commands.get(timeout=10)
-                    except Empty:return self.reply(200,[])
-                    if command is None:return self.reply(410,{})
-                    return self.reply(200,command)
+                    generation=self.generation();end=time.monotonic()+10
+                    while not owner._closed:
+                        # Serialize only taking/delivering a ready command.
+                        # Wait on the existing lifecycle condition outside the
+                        # delivery lock so idle polls cannot starve refresh.
+                        with owner._delivery:
+                            if generation!=owner._page_generation:return self.reply(410,{'error':'VI_PAGE_SUPERSEDED'})
+                            try:command=owner._commands.get_nowait()
+                            except Empty:command=_UNSET
+                            if command is not _UNSET:
+                                if command is None:return self.reply(410,{})
+                                self.connection.settimeout(5)
+                                return self.reply(200,command)
+                        with owner._cv:
+                            remaining=end-time.monotonic()
+                            if remaining<=0:return self.reply(200,[])
+                            if generation==owner._page_generation and owner._commands.empty() and not owner._closed:
+                                owner._cv.wait(remaining)
+                    return self.reply(410,{})
                 return self.reply(404,{})
             def do_POST(self):
                 if owner._closed:return self.reply(410,{})
@@ -74,6 +124,7 @@ class LiveSession:
                 except (ValueError,TypeError):return self.reply(400,{})
                 kind=self.path.rsplit('/',1)[-1]
                 with owner._cv:
+                    if self.generation()!=owner._page_generation:return self.reply(410,{'error':'VI_PAGE_SUPERSEDED'})
                     if kind=='ready':
                         index=data.get('index')
                         if not owner._valid_index(index) or not isinstance(data.get('state'),dict):
@@ -223,6 +274,7 @@ class LiveSession:
                     self._template_pending.pop(seq,None)
                     self._inflight.discard(seq);self._waiters.pop(seq,None)
                     raise RuntimeError('VI_QUEUE: pending command limit reached') from e
+                self._cv.notify_all()
         finally:self._admission.release()
         with self._cv:
             try:
@@ -244,8 +296,31 @@ class LiveSession:
     def receipt(self,sequence: int) -> dict | None:
         with self._cv:return deepcopy(self._acks.get(sequence))
     def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
+        """Update one chart, or all leaves of the same mounted display layout.
+
+        Displays delegate to update_many: receipts remain per output and are
+        not transactional. DOM layout changes require a new display session.
+        """
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        from .experience import Composition
+        if isinstance(chart,Composition):
+            if index!=0 or _layout_signature(chart)!=self._layout:
+                raise VIError('VI_DISPLAY_LAYOUT: update the same mounted layout at index 0; use a new session for layout or panel-title changes')
+            return self.update_many(dict(enumerate(_flatten_charts(chart))),timeout=timeout)
         return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart),_retain={index:chart})
+    def snapshot(self) -> Chart:
+        """Return model-acknowledged retained recipes using the mounted layout.
+
+        No browser paint or interactive selection/frame-position capture is
+        implied. Wait for genuine paint separately when required. Pending or
+        unknown retained contexts refuse rather than reconstruct observations.
+        """
+        with self._cv:
+            if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            if self._inflight:raise VIError('VI_SNAPSHOT_PENDING: wait for admitted operations to complete')
+            leaves=[self._templates.get(i) for i in range(self._chart_count)]
+            if any(c is None for c in leaves):raise VIError('VI_SNAPSHOT_CONTEXT: retained context unknown; supply a known update')
+        return _retained_display(self.chart,leaves)
     def update_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
         charts=dict(charts)
         if not charts or not all(self._valid_index(i) for i in charts):raise VIError('VI_INDEX: nonempty mapping of mounted integer chart indices required')

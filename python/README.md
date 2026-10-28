@@ -483,3 +483,74 @@ immediately when admission is available, then reports an unacknowledged command;
 if another admission holds the mutex it refuses immediately without enqueueing.
 Refusal does not cancel or change any other command. Retrying an already admitted
 `VI_TIMEOUT` request can duplicate an operation; inspect its receipt instead.
+
+
+## Discover, evolve and modify supplied experiences
+
+```python
+cards = vi.discover("How can I represent supplied uncertainty across scenarios?")
+# Compact cards distinguish actual named callables from executable shared specs.
+# External tables stay external; discovery never reads observations or infers roles.
+print(cards)
+points = vi.Points(df, "planned", "actual", symbol_size=16, legend="bottom",
+                   tooltip_fields=["quarter", "planned", "actual"])
+# legend accepts booleans, auto, none, top, bottom, left or right.
+# Native options keep final precedence. Native series lists replace whole lists;
+# a partial native series is not an indexed style patch.
+```
+
+Any retained mapped chart can use `chart.evolve(supplied, time="time", keys="id", scenario="scenario")`.
+For network nodes use the existing declared node reference; relationships remain static.
+No analytical intermediate states are generated. `display.update(table)` applies one
+prepared table to each child's primary mapping; for heterogeneous inputs use
+`display.update(data_refs={existing_reference: table})`, with reference names from
+`display.to_spec()`. Untouched external tables remain retained. Both operations
+return objects and do not imply live browser updates. Send them through the
+existing `LiveSession.update()` and `wait_painted(receipt)` lifecycle when live.
+
+Run the installed `inst/examples/supplied-system/experience.py` for an offline,
+editable multi-view experience. The fixture is illustrative supplied data, not
+optimizer output. Imported JavaScript still requires explicit host authorization;
+named `tooltip_fields` uses native dimension encoding and needs no script trust.
+
+Full `capabilities()` bindings include `python_qualified`: resolve that public
+attribute path (for example `Chart.save`) for method routes. The short `python`
+field is the callable name, not a promise of a same-named top-level export.
+Compact `discover()` cards already show the qualified direct-call path.
+
+
+### Update and preserve a mounted display
+
+```python
+with board.serve() as live:
+    live.show()
+    live.wait_ready()
+    receipt = live.update(board.update(changed_prepared_table))
+    live.wait_painted(receipt)  # All requested output receipts, shared deadline.
+    live.snapshot().save("acknowledged.vi")
+```
+
+Same-layout display updates delegate to the existing batch protocol. They are
+not transactional; one output's failure does not certify another. Changes to
+DOM layout or panel titles need a new display session. `snapshot()` returns
+model-acknowledged recipes, not an automatic capture of browser selection or
+the player's interactive position, and refuses pending/unknown contexts.
+
+A refreshed live page uses acknowledged retained leaves, rather than reviving
+the original data. One active page consumes a session; refreshing supersedes
+the earlier page's poll/event URLs. Refresh while admitted work is unresolved
+returns `VI_RELOAD_PENDING`; unknown native data context returns
+`VI_RELOAD_CONTEXT`. Complete a known update in the existing page, or close it
+and create a new session from a known chart. Timed-out operations can still
+apply; refresh does not manufacture completion. A new page creates new browser
+instances. Supported live updates within a page preserve existing instances.
+
+
+`LiveSession` is discoverable at the package root for autocomplete and method
+inspection; ordinary chart construction does not import the HTTP server. The
+catalog's update/patch/action routes point to these actual public methods.
+`wait_painted()` requires a genuine renderer completion acknowledgment; a model
+ACK or visible values alone do not certify that acknowledgment. Supplied-frame
+display updates currently have a reproduced completion timeout under independent
+consumer use; preserve the receipt and inspect `state()` rather than treating a
+timeout as success. This limitation is handed to the rendering owner.
