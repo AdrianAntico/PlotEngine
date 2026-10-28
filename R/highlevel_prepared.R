@@ -90,14 +90,14 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   out
 })
 # Existing admitted option construction; no configuration engine is duplicated here.
-.vi_plot_option_base <- function(x) .vi_chart_try({
+.vi_plot_option_base <- function(x,palette=NULL) .vi_chart_try({
   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
   d <- x$prepared; s <- x$specification
   .vi_chart_structure(d)
-  if(identical(s$kind,"grouped")) return(.vi_present_option(.vi_grouped_option(d,s),s,d))
-  if(identical(s$kind,"family")) return(.vi_present_option(.vi_family_option(d,s),s,d))
-  if(identical(s$kind,"histogram")) return(.vi_present_option(.vi_histogram_option(d,s),s,d))
-  if(identical(s$kind,"uncertainty")) return(.vi_present_option(.vi_uncertainty_option(d,s),s,d))
+  if(identical(s$kind,"grouped")) return(.vi_present_option(.vi_grouped_option(d,s),s,d,palette))
+  if(identical(s$kind,"family")) return(.vi_present_option(.vi_family_option(d,s),s,d,palette))
+  if(identical(s$kind,"histogram")) return(.vi_present_option(.vi_histogram_option(d,s),s,d,palette))
+  if(identical(s$kind,"uncertainty")) return(.vi_present_option(.vi_uncertainty_option(d,s),s,d,palette))
   if(!is.null(s$kind)&&!s$kind%in%c("cartesian","bars")) .vi_chart_stop("INVALID_CHART_KIND","kind","unsupported chart kind")
   .vi_single_series(d)
   .vi_plot_validate_spec(d,s)
@@ -144,7 +144,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   }
   option <- .vi_composition_option(option,d,s)
   option <- .vi_aesthetic_option(option,x)
-  .vi_present_option(option,s,d)
+  .vi_present_option(option,s,d,palette)
 })
 #' Render a retained prepared chart through the owned renderer
 #' @param x A vi_visualization or vi_chart (including a process scene).

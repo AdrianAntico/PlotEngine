@@ -104,6 +104,8 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
         example=if(length(d$workflows))d$workflows[[1L]]$entry else NULL,
         limits=r$implementation$remaining_gaps)
     }
+    if(!is.null(d$public_api))record$public_api<-d$public_api
+    if(!is.null(d$lifecycle))record$workflow<-d$lifecycle
     results[[length(results)+1L]] <- record
     scores <- c(scores,score)
   }

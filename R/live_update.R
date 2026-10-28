@@ -9,6 +9,35 @@
   list(widget=w$x,metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
 }
 # Public consumer transport; renderer/data-owner mechanisms stay unchanged.
+# Reuse only a data-independent numeric Cartesian presentation. The full chart
+# message, current metadata, column serializer and ACK lifecycle remain unchanged.
+# This key contains schema/presentation facts, never observation values.
+.vi_update_presentation_key <- function(chart) {
+  if(!inherits(chart,"vi_visualization"))return(NULL)
+  s<-chart$specification;d<-chart$prepared$data
+  if(!identical(s$kind,"cartesian")||!is.null(s$group)||!is.null(s$diagnostic)||!is.null(s$distribution)||!is.null(s$required_shape))return(NULL)
+  if(length(s$composition$intervals)||any(vapply(s$composition[setdiff(names(s$composition),c("series","intervals"))],length,integer(1))>0L))return(NULL)
+  if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(NULL)
+  if(!identical(s$x_type,"value"))return(NULL)
+  columns<-unique(c(s$x,s$y));if(!length(columns)||!all(columns%in%names(d)))return(NULL)
+  if(!all(vapply(columns,function(n)is.numeric(d[[n]])&&is.null(attr(d[[n]],"class"))&&is.null(dim(d[[n]])),logical(1))))return(NULL)
+  # Existing range-aware display policy still runs on each new supplied table.
+  # A scale/precision/unit change recompiles; no observations enter the key.
+  reading<-.vi_chart_reading(chart);reading$categories<-NULL
+  list(specification=s,metadata=chart$prepared$metadata,reading=reading,rows=nrow(d),names=names(d),
+       columns=lapply(columns,function(n)list(type=typeof(d[[n]]),attributes=attributes(d[[n]]))))
+}
+.vi_update_presentation <- function(proxy,chart) {
+  key<-.vi_update_presentation_key(chart)
+  if(is.null(key)){proxy$presentation<-NULL;return(NULL)}
+  cached<-proxy$presentation
+  if(!is.null(cached)&&identical(cached$key,key))return(cached$option)
+  option<-vi_plot_option(chart);series<-.vi_config_components(option$series)
+  if(!is.null(option$dataset)||!length(series)||!all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1)))) {
+    proxy$presentation<-NULL;return(option)
+  }
+  proxy$presentation<-list(key=key,option=option);option
+}
 .vi_proxy_check <- function(proxy) {
   if(!inherits(proxy,"vi_proxy")||!is.environment(proxy)||!is.function(proxy$session$sendCustomMessage))
     stop("VI_PROXY: use vi_proxy() with a live Shiny session",call.=FALSE)
@@ -154,10 +183,10 @@ vi_live <- function(widget,metadata=NULL) {
   if(length(widget$jsHooks$render))widget$jsHooks$render<-Filter(function(h)!identical(h$code,hook),widget$jsHooks$render)
   htmlwidgets::onRender(widget,hook,data=metadata)
 }
-.vi_update_chart <- function(proxy,chart,reset,preserve,transport) {
+.vi_update_chart <- function(proxy,chart,reset,preserve,transport,option=NULL) {
   .vi_proxy_check(proxy)
   .vi_parameter_flag(reset,"reset");.vi_parameter_flag(preserve,"preserve")
-  message<-.vi_chart_message(chart,reset,preserve,transport)
+  message<-.vi_chart_message(chart,reset,preserve,transport,option=option)
   do.call(.vi_send,c(list(proxy=proxy,op="chart"),message))
   # This is the queued R template, not a claim of browser application.
   proxy$chart<-if(inherits(chart,c("vi_visualization","vi_chart")))chart else NULL
@@ -226,7 +255,8 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
   }
   fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
   if(length(fields))chart<-do.call(vi_customize,c(list(chart=chart),mget(fields,envir=environment(),inherits=FALSE)))
-  .vi_update_chart(proxy,chart,reset,preserve,transport)
+  option<-if("data"%in%provided&&is.null(data)==FALSE&&!length(fields)) .vi_update_presentation(proxy,chart) else {proxy$presentation<-NULL;NULL}
+  .vi_update_chart(proxy,chart,reset,preserve,transport,option=option)
 }
 #' Apply an advanced native option patch to a live chart
 #' @param proxy A vi_proxy.

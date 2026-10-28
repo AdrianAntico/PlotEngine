@@ -9241,6 +9241,15 @@
               "evolving supplied states"
             ],
             "purpose": "Frames and timeline"
+          },
+          {
+            "id": "evolution-lifecycle",
+            "phrases": [
+              "evolution visualization",
+              "animate supplied frames",
+              "play pause frame timeline"
+            ],
+            "purpose": "Navigate already supplied analytical states"
           }
         ],
         "required_inputs": [
@@ -9448,7 +9457,27 @@
             "id": "analytical.ternary",
             "relationship": "view_supplied_compositions"
           }
-        ]
+        ],
+        "public_api": {
+          "r": [
+            "vi_evolution",
+            "vi_bind_frames",
+            "vi_seek",
+            "vi_play",
+            "vi_pause"
+          ],
+          "python": [
+            "Evolution",
+            "Chart.bind_frames",
+            "Chart.frame"
+          ]
+        },
+        "lifecycle": {
+          "status": "public_lifecycle",
+          "r": "vi_evolution(chart, frames, time=\"time\", keys=\"id\")",
+          "python": "Evolution(data, \"x\", \"y\", time=\"time\", keys=\"id\")",
+          "limits": "Caller supplies states and identities; no analytical interpolation or model estimation. R and Python use their existing public signatures."
+        }
       }
     },
     {
@@ -24800,6 +24829,195 @@
           }
         ],
         "related": []
+      }
+    },
+    {
+      "id": "scientific.data_only_option",
+      "label": "Data-only scientific option",
+      "kind": "scientific_option",
+      "family": "data_only_option",
+      "echarts": {
+        "support": "native_option",
+        "option_paths": [
+          "series.type=lines",
+          "series.type=scatter"
+        ],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "This row names an existing option builder. It is not a gallery example and not a second chart engine."
+      },
+      "renderer": {
+        "expressibility": "IMPLEMENTED_SCOPED_RENDERING",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "SCOPED_INSTALLED_AND_ACTUAL_BROWSER_OBSERVED"
+      },
+      "api": {
+        "route": "direct_call",
+        "candidate_exports": [
+          "data_only_option"
+        ],
+        "native_access": "Returns one native option. Forest remains the custom-painter route.",
+        "prepared_data_bridge": "Supplied columns only. No estimator and no executable painter."
+      },
+      "data": {
+        "roles": [
+          "Supplied label, estimate, lower, and upper, or supplied diagnostic coordinates."
+        ],
+        "transformations": [
+          "A null endpoint is omitted. Coordinates are not sorted and widths are not derived."
+        ],
+        "preparation_owner": "The caller supplies the numbers. This package does not estimate them.",
+        "scientific_rule": "Preserve supplied numbers, missing values, and order. No implicit refit or scientific authority."
+      },
+      "presentation": {
+        "themes": [
+          "series colors on the option"
+        ],
+        "interactions": [
+          "legend",
+          "tooltip"
+        ],
+        "configuration": [
+          "kind",
+          "reference",
+          "title"
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Python and R data_only_option emit series data for a supplied range or diagnostic coordinates. The option has no formatter and no renderItem.",
+        "evidence": [
+          {
+            "kind": "data-only-option",
+            "source_sha": "6b088125229a472cace1effbc2996d34622d786e",
+            "scope": "Option commit 741a204 plus the legend commit. Catalog discoverability is this row.",
+            "independent_acceptance": "Not an acceptance transfer."
+          }
+        ],
+        "remaining_gaps": [
+          "Forest still uses renderItem. This function does not replace that painter."
+        ],
+        "prepared_constructor_status": "DIRECT_CALL"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "A consumer that refuses executable JavaScript can read this option."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "data_only_option"
+        ],
+        "intents": [],
+        "constructors": [],
+        "construction_status": "DIRECT_CALL",
+        "workflows": [],
+        "ecosystem": [],
+        "related": []
+      }
+    },
+    {
+      "id": "workflow.editable_archive",
+      "label": "Save, reopen and modify an editable visualization",
+      "kind": "public_workflow",
+      "family": "persistence",
+      "echarts": {
+        "support": "retained_archive_lifecycle",
+        "option_paths": [],
+        "gallery_examples": [],
+        "gallery_reference_modes": [],
+        "reference": "https://echarts.apache.org/examples/en/",
+        "version_note": "Uses existing runtime-specific save/open public APIs; not an ECharts series or a shared-spec constructor."
+      },
+      "renderer": {
+        "expressibility": "EXISTING_RETAINED_LIFECYCLE",
+        "observed_pin": "6.1.0",
+        "requirements": [],
+        "qualification": "Existing archive lifecycle; discovery exposure only. Independent qualification remains source-specific."
+      },
+      "api": {
+        "route": "direct_call",
+        "candidate_exports": [
+          "vi_save",
+          "vi_open"
+        ],
+        "native_access": "Existing retained archive lifecycle; not a shared-spec constructor.",
+        "prepared_data_bridge": "Retained chart and external paths; no estimator."
+      },
+      "data": {
+        "roles": [
+          "Existing retained visualization; new archive path for save or existing archive path for open."
+        ],
+        "transformations": [
+          "Existing serialization/readback only."
+        ],
+        "preparation_owner": "The caller supplies the numbers. This package does not estimate them.",
+        "scientific_rule": "Preserve supplied numbers, missing values, and order. No implicit refit or scientific authority."
+      },
+      "presentation": {
+        "themes": [
+          "Retains existing chart design."
+        ],
+        "interactions": [
+          "Retains supported chart controls under existing archive/trust contract."
+        ],
+        "configuration": [
+          "R: format=\"rds\" for editable archives; HTML is a browser snapshot.",
+          "Python: Chart.save creates an editable VI archive."
+        ]
+      },
+      "implementation": {
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Existing vi_save/vi_open and Python Chart.save/open_chart; no new persistence implementation.",
+        "evidence": [],
+        "remaining_gaps": [
+          "Archive formats and callable JavaScript trust remain documented per runtime; not a cross-runtime archive-format claim."
+        ],
+        "prepared_constructor_status": "DIRECT_CALL"
+      },
+      "priority": {
+        "band": "P0",
+        "reason": "Make the existing editable lifecycle discoverable without reconstructing a chart."
+      },
+      "autoplots_sources": [],
+      "discovery": {
+        "schema_version": "1.0.0",
+        "groups": [
+          "portable_workflows"
+        ],
+        "intents": [
+          {
+            "id": "editable-archive",
+            "phrases": [
+              "save chart as editable file and reopen",
+              "save editable chart",
+              "reopen and modify visualization"
+            ],
+            "purpose": "Existing archive lifecycle"
+          }
+        ],
+        "constructors": [],
+        "construction_status": "DIRECT_CALL",
+        "required_inputs": [],
+        "public_api": {
+          "r": [
+            "vi_save",
+            "vi_open"
+          ],
+          "python": [
+            "Chart.save",
+            "open_chart"
+          ]
+        },
+        "lifecycle": {
+          "status": "public_lifecycle",
+          "r": "vi_save(chart, path, format=\"rds\"); restored <- vi_open(path)",
+          "python": "chart.save(path); restored = open_chart(path)",
+          "limits": "No shared-spec constructor is advertised; data/callback trust follow existing archive contract."
+        }
       }
     }
   ],

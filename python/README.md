@@ -108,6 +108,24 @@ Use `Forest` for supplied estimates and bounds, `Boxes` for five supplied box
 summaries, `Distribution` for supplied density/histogram/QQ coordinates, and
 `Diagnostics` for supplied residual/calibration/ROC coordinates. These APIs do
 not calculate quantiles, intervals, residuals, ROC/AUC or distributions.
+`Forest` still paints that interval with a custom `renderItem` painter.
+`data_only_option` returns a native option for the same supplied endpoints, or
+for supplied diagnostic coordinates, with those numbers on series `data`. It
+does not add `formatter` or `renderItem`, and it does not estimate an interval,
+a residual, or a reference line. Pass `reference` only when that number was
+supplied. A null interval endpoint is omitted rather than drawn as zero.
+Calibration and ROC coordinates must lie on the closed interval from 0 to 1.
+`capabilities("data_only_option")` lists catalog id `scientific.data_only_option`
+with Python route `direct_call`. That row names the existing function. It is
+not a second chart constructor, and `from_spec` does not call it.
+
+```python
+interval = pl.DataFrame({"term": ["Yield index"], "estimate": [1.25],
+                         "lower": [1.21], "upper": [1.29]})
+option = vi.data_only_option(interval, kind="interval", label="term",
+    estimate="estimate", lower="lower", upper="upper")
+chart = vi.Chart(option)
+```
 
 `Surface3D`, `Points3D`, `Path3D`, `Vectors3D` represent supplied geometry.
 The Python specification compiler accepts public constructor names `Points3D`, `Path3D`,

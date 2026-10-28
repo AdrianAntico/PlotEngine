@@ -9,10 +9,11 @@ test_that("eleven experiences are appended and historical identities stay first"
     "analytical.phase_space", "analytical.joint_geometry", "analytical.surface_sections",
     "experience.inquiry", "experience.network", "experience.probability", "experience.forecast",
     "experience.mathematical", "experience.decision", "experience.ranking",
-    "experience.measurement", "experience.structural", "experience.survey", "experience.financial"
+    "experience.measurement", "experience.structural", "experience.survey", "experience.financial",
+    "scientific.data_only_option"
   )
   expect_setequal(setdiff(current_ids, historical_ids), added)
-  expect_identical(length(current$capabilities), 163L)
+  expect_identical(length(current$capabilities), 164L)
 })
 
 test_that("declared analytical requests lead with the package experience", {

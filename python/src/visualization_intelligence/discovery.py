@@ -6,8 +6,13 @@ from copy import deepcopy
 
 def _direct_exports():
     """Public Python callables named by the catalog but absent from discovery constructors."""
+    from .data_only import data_only_option
     from .experience import Display, Tabs, Sections, Evolution
-    return {'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution}
+    from .core import Chart, open_chart
+    return {
+        'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution,
+        'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
+    }
 
 def capabilities(query: str | None = None) -> list[dict]:
     from .spec import _constructors
@@ -29,9 +34,9 @@ def capabilities(query: str | None = None) -> list[dict]:
         if query and query.lower() not in json.dumps(dict(catalog=item,python_names=[fn.__name__ for _,fn,_ in routes])).lower():
             continue
         row=deepcopy(item)
-        row['python_bindings']=[dict(shared_constructor=name,python=fn.__name__,signature=str(inspect.signature(fn)),route=route) for name,fn,route in routes]
+        row['python_bindings']=[dict(shared_constructor=name,python=fn.__name__,python_qualified=fn.__qualname__,signature=str(inspect.signature(fn)),route=route) for name,fn,route in routes]
         row['python_constructors']=sorted({b['python'] for b in row['python_bindings']})
-        row['python_available']=bool(row['python_constructors']);row['python_scope']='Constructor availability, not independent acceptance or full R capability parity';out.append(row)
+        row['python_available']=bool(row['python_constructors']);row['python_scope']='Public callable availability, not shared-spec construction, independent acceptance or full R capability parity';out.append(row)
     return out
 
 def shared_assets() -> dict:

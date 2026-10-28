@@ -115,6 +115,9 @@
 # Same reusable fragment or series override, at this path or under it.
 # A defaults seed key must not hide the peer that owns another child.
 .vi_cfg_peer_under <- function(winners, path, layer) {
+  # Only these two layer families can ever be peers by .vi_cfg_same_peer.
+  # Avoid a descendant scan whose answer is necessarily NULL for other layers.
+  if (!.vi_cfg_layer_family(layer) %in% c("reusable", "series")) return(NULL)
   exact <- .vi_cfg_winner_at(winners, path)
   if (.vi_cfg_same_peer(exact, layer)) return(exact)
   keys <- ls(winners, sorted = FALSE)

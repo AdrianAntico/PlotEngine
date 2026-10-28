@@ -210,11 +210,11 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
   })
   option
 }
-.vi_present_option <- function(option,s,d=NULL) {
+.vi_present_option <- function(option,s,d=NULL,palette=NULL) {
   option <- .vi_notes_option(option,s,d)
   p <- s$presentation
   if(is.null(p)){
-    pal <- c("#1d4e89","#e07a2f","#0e8f7a","#c43b52","#6b46c1","#3c7ea6","#c4962c","#4a6741")
+    pal <- if(is.null(palette)) c("#1d4e89","#e07a2f","#0e8f7a","#c43b52","#6b46c1","#3c7ea6","#c4962c","#4a6741") else palette
     if(!is.null(option$series)) option$series <- lapply(seq_along(option$series), function(i) .vi_polish_series(option$series[[i]], "#ffffff", pal, i))
     return(option)
   }
