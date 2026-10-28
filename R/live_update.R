@@ -42,21 +42,28 @@
   list(widget=.vi_message_widget(w,chart),metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
 }
 # Public consumer transport; renderer/data-owner mechanisms stay unchanged.
-# Reuse only a data-independent numeric Cartesian presentation. The full chart
+# Reuse guarded Cartesian presentation. Unchanged character category labels
+# are presentation state; numerical observations never enter this key. The full chart
 # message, current metadata, column serializer and ACK lifecycle remain unchanged.
-# This key contains schema/presentation facts, never observation values.
+# This key contains schema/presentation facts and required category labels only.
 .vi_update_presentation_key <- function(chart) {
   if(!inherits(chart,"vi_visualization"))return(NULL)
   s<-chart$specification;d<-chart$prepared$data
   if(!identical(s$kind,"cartesian")||!is.null(s$group)||!is.null(s$diagnostic)||!is.null(s$distribution)||!is.null(s$required_shape))return(NULL)
   if(length(s$composition$intervals)||any(vapply(s$composition[setdiff(names(s$composition),c("series","intervals"))],length,integer(1))>0L))return(NULL)
   if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(NULL)
-  if(!identical(s$x_type,"value"))return(NULL)
   columns<-unique(c(s$x,s$y));if(!length(columns)||!all(columns%in%names(d)))return(NULL)
-  if(!all(vapply(columns,function(n)is.numeric(d[[n]])&&is.null(attr(d[[n]],"class"))&&is.null(dim(d[[n]])),logical(1))))return(NULL)
+  numeric_columns<-columns
+  category<-identical(s$x_type,"category")
+  if(category) {
+    x<-d[[s$x]]
+    if(!is.character(x)||!is.null(attr(x,"class"))||!is.null(dim(x)))return(NULL)
+    numeric_columns<-s$y
+  } else if(!identical(s$x_type,"value"))return(NULL)
+  if(!all(vapply(numeric_columns,function(n)is.numeric(d[[n]])&&is.null(attr(d[[n]],"class"))&&is.null(dim(d[[n]])),logical(1))))return(NULL)
   # Existing range-aware display policy still runs on each new supplied table.
   # A scale/precision/unit change recompiles; no observations enter the key.
-  reading<-.vi_chart_reading(chart);reading$categories<-NULL
+  reading<-.vi_chart_reading(chart);if(!category)reading$categories<-NULL
   list(specification=s,metadata=chart$prepared$metadata,reading=reading,rows=nrow(d),names=names(d),
        columns=lapply(columns,function(n)list(type=typeof(d[[n]]),attributes=attributes(d[[n]]))))
 }

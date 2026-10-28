@@ -23,7 +23,8 @@ test_that("data-dependent colors keep the existing full compile path", {
  f<-getFromNamespace(".vi_update_presentation_key","VisualizationIntelligence")
  d<-data.frame(x=1:4,y=1:4,v=4:1)
  expect_null(f(Points(d,"x","y",color_by="v")))
- expect_null(f(Lines(data.frame(x=letters[1:4],y=1:4),"x","y")))
+ expect_true(!is.null(f(Lines(data.frame(x=letters[1:4],y=1:4),"x","y"))))
+ expect_null(f(Lines(data.frame(x=factor(letters[1:4]),y=1:4),"x","y")))
 })
 
 test_that("scale, sign, missingness and precision changes equal a fresh widget", {
@@ -35,4 +36,26 @@ test_that("scale, sign, missingness and precision changes equal a fresh widget",
    b<-getFromNamespace(".vi_chart_message","VisualizationIntelligence")(p$chart,FALSE,TRUE,"auto")
    expect_identical(a,b)
  }
+})
+
+
+test_that("character category reuse equals fresh full messages across semantic changes", {
+ sent<-list();session<-list(ns=identity,input=list(),sendCustomMessage=function(type,x){sent[[length(sent)+1L]]<<-x})
+ d<-data.frame(label=c('North','South','West'),y=c(-0,1.0000000000000002,2))
+ p<-vi_proxy('chart',session=session,chart=Bars(d,'label','y',palette=c('#123456','#abcdef')))
+ message<-getFromNamespace('.vi_chart_message','VisualizationIntelligence')
+ for(z in list(d,transform(d,y=c(-1,NA,1e300)),transform(d,label=c('East','South','West')),d[3:1,],transform(d,label=c('North','North','West')))) {
+   vi_update(p,data=z)
+   expect_true(!is.null(p$presentation))
+   a<-message(p$chart,FALSE,TRUE,'auto',option=p$presentation$option)
+   b<-message(p$chart,FALSE,TRUE,'auto')
+   expect_identical(a,b)
+   expect_identical(p$chart$prepared$data$label,z$label)
+   expect_identical(p$chart$prepared$data$y,z$y)
+ }
+ expect_length(sent,5)
+ expect_identical(d$label,c('North','South','West'))
+ vi_update(p,title='Changed');expect_null(p$presentation)
+ vi_update(p,data=d);expect_identical(p$presentation$option$title$text,'Changed')
+ vi_update(p,data=d[1:2,]);expect_identical(p$presentation$key$rows,2L)
 })

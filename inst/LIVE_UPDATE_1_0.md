@@ -49,3 +49,11 @@ The bridge queues requests briefly if the output has not mounted, refuses duplic
 ## Qualification scope
 
 Installed and actual Shiny/Edge controls, source identities and performance evidence accompany this increment. Existing independent acceptance documents are preserved unchanged in requirements/incremental-update-1.0; their NOT_RUN fields remain independent-owner statements. Builder implementation/browser evidence does not rewrite Dots' independent disposition. General Product-Ready8+, first-use/accessibility, production performance and independent acceptance remain separate. AnalyticsWorkstation and AutoPlots are unchanged.
+
+
+Full R data-only updates reuse guarded presentation for plain numeric x and
+plain-character category x. Required ordered category labels remain part of
+presentation identity; changed labels, schema, precision, units or configuration
+recompile. Grouped, data-colored, interval, factor and temporal cases retain the
+existing full compilation path. Current data, metadata, numerical serialization
+and the existing ACK lifecycle are still sent; reuse is not an applied/paint claim.
