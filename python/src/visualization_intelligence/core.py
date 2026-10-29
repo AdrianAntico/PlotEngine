@@ -185,13 +185,14 @@ def _compile_data_update(chart, specification, datasets):
     def reconcile(before,after):
         if isinstance(before,Composition):
             return Composition([reconcile(a,b) for a,b in zip(before.charts,after.charts)],kind=after.kind,
-                columns=after.columns,titles=after.titles,height=after.height,width=after.width,label=after.label)
+                columns=after.columns,titles=after.titles,height=before.height,width=before.width,label=after.label)
         if before._frames:
             key=before._frames['keys'][before._frames['index']-1]
             try:position=after._frames['keys'].index(key)+1
             except (ValueError,KeyError,TypeError):
                 raise VIError('VI_UPDATE_POSITION: retained typed supplied state is absent; use chart.evolve(data=..., index=...) to choose an explicit supplied position') from None
             after=after.evolve(index=position)
+        after.width=before.width;after.height=before.height
         return after
     return reconcile(chart,result)
 
@@ -411,6 +412,7 @@ class Chart:
             admitted=_refs(deepcopy(layers),datasets,trust_javascript=trust_enabled())
             specification['layers']=[{('options' if k=='native' else k):v for k,v in l.items()} for l in admitted]
         result=(_compile_data_update(self,specification,datasets) if data is not None and self._frames else from_spec(specification,datasets,designs=self._designs,trust_javascript=True)).customize(**settings)
+        result.width=self.width;result.height=self.height
         result._selection_keys=self._selection_keys
         return result
     def evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,

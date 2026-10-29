@@ -250,5 +250,6 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
             interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,
             index=index,frame_order=frame_order,playback_group=group,guide=guide)
         player.height=height
+        player._recipe.setdefault("args",{})["height"]=height
         result.append(player)
     return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)

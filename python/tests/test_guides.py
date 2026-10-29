@@ -38,3 +38,14 @@ def test_world_evolve_data_reuses_existing_update_and_preserves_position(tmp_pat
   assert 'Edited explanation only' in c._option['title']['subtext']
   assert c.data().select('t','id','x','y').equals(d.select('t','id','x','y'))
  assert o.charts[0].data().equals(d)
+
+
+def test_world_dimensions_survive_archive_data_refs_and_live_layout(tmp_path):
+ from visualization_intelligence.live import _layout_signature
+ d=supplied();w=vi.World(d,vi.Points(d,'x','y'),vi.Lines(d,'x','y'),time='t',keys='id',guide={'text':'text'},height=700)
+ p=tmp_path/'sized.vi';w.save(p);o=vi.open_chart(p)
+ assert [c.height for c in o.charts]==[700,700]
+ assert _layout_signature(o)==_layout_signature(w)
+ v=o.update(data_refs={r:o.data(r).with_columns(pl.lit('Revised').alias('text'))for r in o.data_refs})
+ assert _layout_signature(v)==_layout_signature(w)
+ assert all(c.height==700 for c in v.charts)
