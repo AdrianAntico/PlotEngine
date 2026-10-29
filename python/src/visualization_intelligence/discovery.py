@@ -121,7 +121,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
     if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
     if intent is None:
         guide=_catalog()["discovery_contract"]
-        return [dict(experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
+        return [dict(data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
     if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
     roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
     catalog=_catalog();query=_tokens(intent)
@@ -159,7 +159,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
         available=bool(routes) and row.get('implementation',{}).get('status','').startswith('IMPLEMENTED')
         if executable and not available:continue
         card=dict(id=row['id'],label=row['label'],available=available,routes=routes,
-                  workflow=dict(modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
+                  workflow=dict(data="chart.data() or chart.data(name); chart.data_refs",modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
                   limits=deepcopy(row.get('implementation',{}).get('remaining_gaps',[])))
         if not compact:card['catalog']=deepcopy(row)
         ranked.append((max(scores),order,card))

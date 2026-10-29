@@ -303,6 +303,26 @@ class Chart:
             if name in args and value['family'] in ('Bars','Lines','Areas','Points','Diagnostics','vi_bar','vi_line','vi_area','vi_scatter'):
                 limits=args.pop(name);args[prefix+'_min']=limits[0] if limits else None;args[prefix+'_max']=limits[1] if limits else None
         return json.loads(dumps(value))
+    @property
+    def data_refs(self) -> tuple[str, ...]:
+        """Named retained external tables, in existing specification order."""
+        return tuple(self._datasets)
+
+    def data(self, data_ref: str | None = None) -> pl.DataFrame:
+        """Read a retained table through native Polars without archive inspection.
+
+        Returns a caller-owned DataFrame sharing immutable native buffers. No
+        observations are scanned or revalidated. Multiple-table displays require
+        an explicit name from data_refs. This is retained data, not live capture.
+        """
+        if data_ref is None:
+            recipe=self._recipe or {}
+            data_ref=(recipe.get('frames') or {}).get('data_ref') or recipe.get('data')
+            if data_ref is None and len(self._datasets)==1:data_ref=next(iter(self._datasets))
+        if not isinstance(data_ref,str) or data_ref not in self._datasets:
+            raise VIError('VI_DATA_REF: choose an existing retained table from chart.data_refs; no live browser capture is implied')
+        return self._datasets[data_ref].clone()
+
     def update(self, data: Any = None, **settings: Any) -> 'Chart':
         if data is None: return self.customize(**settings)
         if not self._recipe or not self._recipe.get('data'): raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
