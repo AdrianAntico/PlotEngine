@@ -6,7 +6,7 @@ p[,explanation:="Compare complex rotation with the same supplied real and imagin
 motion<-list(animation=TRUE,animationDurationUpdate=420,animationEasingUpdate="cubicInOut")
 guide<-list(heading="chapter",text="explanation")
 fft<-vi_world(p,
- vi_scatter(p[1:3],"real","imag",group="frequency",title="A shift becomes phase",x_min=-1.2,x_max=1.2,y_min=-1.2,y_max=1.2,native=c(motion,list(grid=list(containLabel=FALSE,outerBoundsMode="none",left=65,top=150,width=260,height=260),media=list(list(query=list(maxWidth=440),option=list(grid=list(width=210,height=210,containLabel=FALSE,outerBoundsMode="none"))))))),
+ vi_scatter(p[1:3],"real","imag",group="frequency",title="A shift becomes phase",legend="bottom",x_min=-1.2,x_max=1.2,y_min=-1.2,y_max=1.2,native=c(motion,list(grid=list(containLabel=FALSE,outerBoundsMode="none",left=65,top=150,width=260,height=260),media=list(list(query=list(maxWidth=440),option=list(grid=list(width=210,height=210,containLabel=FALSE,outerBoundsMode="none"))))))),
  vi_bar(p[1:3],"frequency",c("real","imag"),title="The same supplied coefficients",legend="bottom",native=motion),
  time="shift",scenario="direction",keys="frequency",guide=guide,interval=850,height=560,caption="MathI FFT; shift is NOT time; confidence not established.")
 d<-fread(file.path(source,"probability.csv"))

@@ -244,7 +244,9 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
         # before frame partitioning.
         from copy import copy
         template=copy(view);template._recipe=s;template._datasets=datasets
-        result.append(template.evolve(supplied,time=time,keys=keys,scenario=scenario,
+        player=template.evolve(supplied,time=time,keys=keys,scenario=scenario,
             interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,
-            index=index,frame_order=frame_order,playback_group=group,guide=guide))
+            index=index,frame_order=frame_order,playback_group=group,guide=guide)
+        player.height=height
+        result.append(player)
     return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)

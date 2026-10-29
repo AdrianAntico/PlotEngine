@@ -17,7 +17,8 @@ def test_supplied_guide_rewinds_and_persists(tmp_path):
  assert o.data().equals(d)
 
 def test_world_and_changed_guide_recompile():
- d=supplied();w=vi.World(d,vi.Points(d,'x','y'),time='t',keys='id',guide={'text':'text'})
+ d=supplied();w=vi.World(d,vi.Points(d,'x','y'),time='t',keys='id',guide={'text':'text'},height=560)
+ assert w.charts[0].height==560
  assert 'Observe' in w.charts[0]._option['title']['subtext']
  c=w.charts[0].evolve(guide={'heading':'heading'})
  assert 'First' in c._option['title']['subtext'] and 'Observe' not in c._option['title']['subtext']

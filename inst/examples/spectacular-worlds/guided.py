@@ -12,7 +12,7 @@ def build(source, frontiers=None):
         pl.when(pl.col('shift')==0).then(pl.lit('1 / Start with the supplied signal')).when(pl.col('shift')<16).then(pl.lit('2 / Follow a frequency identity')).otherwise(pl.lit('3 / Reverse and compare')).alias('chapter'),
         pl.lit('Compare rotation in the complex plane with the same real and imaginary components. Select a frequency to follow it.').alias('explanation'))
     fft=vi.World(phase,
-        vi.Points(phase.head(3),'real','imag',group='frequency',title='A shift becomes phase',x_label='Real',y_label='Imaginary',symbol_size=18,xlim=[-1.2,1.2],ylim=[-1.2,1.2],native={**MOTION,'grid':{'containLabel':False,'outerBoundsMode':'none','left':65,'top':150,'width':260,'height':260},'media':[{'query':{'maxWidth':440},'option':{'grid':{'width':210,'height':210}}}]}),
+        vi.Points(phase.head(3),'real','imag',group='frequency',title='A shift becomes phase',x_label='Real',y_label='Imaginary',symbol_size=18,legend='bottom',xlim=[-1.2,1.2],ylim=[-1.2,1.2],native={**MOTION,'grid':{'containLabel':False,'outerBoundsMode':'none','left':65,'top':150,'width':260,'height':260},'media':[{'query':{'maxWidth':440},'option':{'grid':{'width':210,'height':210}}}]}),
         vi.Bars(phase.head(3),'frequency',['real','imag'],title='The same supplied coefficients',legend='bottom',native=MOTION),
         time='shift',scenario='direction',keys='frequency',guide=GUIDE,interval=850,height=560,
         caption='MathI FFT; shift is NOT elapsed time; confidence not established.')
@@ -29,7 +29,8 @@ def build(source, frontiers=None):
     if frontiers is not None:
         supplied=json.loads(Path(frontiers).read_text());parts=[]
         for branch in supplied['branches']:
-            states=pl.DataFrame(branch['states']);units=pl.DataFrame(branch['units'])
+            numeric={'resource':pl.Float64,'outcome':pl.Float64,'marginal':pl.Float64}
+            states=pl.DataFrame(branch['states'],schema_overrides=numeric);units=pl.DataFrame(branch['units'],schema_overrides={**numeric,'control':pl.Float64})
             units=units.join(states.select('state_id','step'),on='state_id',how='left',validate='m:1')
             parts.append(units.with_columns(pl.lit(branch['scenario']).alias('scenario'),pl.lit('Explore a returned allocation').alias('chapter'),pl.lit('Select a persistent unit. Compare its resource, outcome and owner-returned marginal across supplied constraint branches.').alias('explanation')))
         units=pl.concat(parts,how='diagonal_relaxed')
