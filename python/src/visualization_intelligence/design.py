@@ -169,15 +169,23 @@ def designs() -> DesignRegistry:
 
 
 def options(**fields: Any) -> dict:
-    """Build literal native ECharts paths; merge/admission remains the normal lifecycle."""
+    """Build literal native paths; conflicting object/index paths refuse as VI_OPTIONS."""
     import re
-    names=list(fields)
-    for a in names:
-        if any(b.startswith(a+'.') or b.startswith(a+'[') for b in names if b!=a):raise VIError('VI_OPTIONS: overlapping native paths')
-    out={}
+    import itertools
+    parsed=[];containers={};leaves=set()
     for path,value in fields.items():
         if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*(?:\[[0-9]+\])?(?:\.[A-Za-z_][A-Za-z0-9_]*(?:\[[0-9]+\])?)*',path):raise VIError('VI_OPTIONS: invalid native path '+path)
         parts=[re.fullmatch(r'([A-Za-z_][A-Za-z0-9_]*)(?:\[([0-9]+)\])?',p).groups() for p in path.split('.')]
+        tokens=tuple(itertools.chain.from_iterable((key,) if index is None else (key,int(index)) for key,index in parts))
+        for i,token in enumerate(tokens):
+            prefix=tokens[:i];kind=list if isinstance(token,int) else dict
+            if prefix in leaves:raise VIError('VI_OPTIONS: overlapping native paths')
+            if prefix in containers and containers[prefix] is not kind:raise VIError('VI_OPTIONS: conflicting object/index native paths')
+            containers[prefix]=kind
+        if tokens in leaves or tokens in containers:raise VIError('VI_OPTIONS: overlapping native paths')
+        leaves.add(tokens);parsed.append((parts,value))
+    out={}
+    for parts,value in parsed:
         node=out
         for i,(key,index) in enumerate(parts):
             if key in ('__proto__','constructor','prototype'):raise VIError('VI_OPTIONS: unsafe key')
