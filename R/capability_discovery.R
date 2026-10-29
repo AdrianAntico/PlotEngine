@@ -40,6 +40,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
       stop("Supply an explicit intent when filtering roles, interactions, input_kind or data_refs",call.=FALSE)
     out<-catalog$discovery_contract$agent_start
     out$world<-"vi_world(data, ..., time=, keys=, scenario=) returns an ordinary editable board"
+    out$guide<-"vi_world(..., guide=list(heading=column,text=column,xlim=c(min_column,max_column),ylim=c(min_column,max_column))); first supplied observation per state provides reversible presentation only"
     out$experience_choices<-catalog$discovery_contract$experience_choices
     out$experience_limits<-catalog$discovery_contract$experience_limits
     return(out)

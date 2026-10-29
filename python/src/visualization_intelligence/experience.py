@@ -180,6 +180,8 @@ def _evolve(s,data,designs,trust_javascript=False):
         from ._data import transport
         coordinates,types=transport(g.head(1),scenario+[time])
         chart._metadata['frame']=dict(key={n:v[0] for n,v in coordinates.items()},key_types=types,index=i+1)
+        from .guide import guide_option
+        chart._option=guide_option(chart._option,g,fr.get('guide'))
         options.append(dict(widget=dict(option=chart._option,controls=chart._controls),metadata=chart._metadata))
     scenarios=list(scenario_labels)
     nav=dict(scenarios=scenarios,scenario_keys=scenario_keys,scenario_labels=list(scenario_labels.values()),scenario_names=scenario,time_name=time,time_labels=labels,time_keys=time_keys,
@@ -197,7 +199,7 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
           loop: bool = False, autoplay: bool = False, show_controls: bool = True,
           index: int = 1, frame_order: str = 'time',
           playback_group: str | None = None, selection_group: str | None = None,
-          linked_selection: bool = True, description: str | None = None, caption: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
+          linked_selection: bool = True, guide: dict | None = None, description: str | None = None, caption: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
     """Bind supplied states to ordinary chart templates in one linked display.
 
     Returns the existing Composition/shared spec, not another world model.
@@ -244,5 +246,5 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
         template=copy(view);template._recipe=s;template._datasets=datasets
         result.append(template.evolve(supplied,time=time,keys=keys,scenario=scenario,
             interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,
-            index=index,frame_order=frame_order,playback_group=group))
+            index=index,frame_order=frame_order,playback_group=group,guide=guide))
     return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)

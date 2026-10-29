@@ -8,7 +8,7 @@
  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
  widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_uniform_shape")<-all(vapply(spec$frames,function(m)identical(.vi_style_shape(m$widget$option),.vi_style_shape(payload$option)),logical(1)))
- settings<-spec[c("index","labels","interval","loop","autoplay","show_controls")];settings$playback_group<-spec$group
+ settings<-spec[c("index","labels","interval","loop","autoplay","show_controls")];settings$playback_group<-spec$group;settings$guide<-spec$guide
  attr(widget,"vi_evolution_recipe")<-.vi_evolution_recipe(.vi_frame_chart(chart,frames,at),chart,frames,settings)
  attr(widget,"vi_message_callbacks")<-.vi_message_callbacks(payload)
  widget

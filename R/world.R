@@ -10,11 +10,12 @@
 #' @param height Panel height in pixels.
 #' @param metadata Supplied scientific provenance/meaning, passed unchanged to frames.
 #' @param caption Optional visible scope text in existing chart subtitles; explicit native options win.
+#' @param guide Supplied presentation-column mappings passed to vi_evolution; no calculations.
 #' @return Existing vi_board of ordinary editable supplied-frame players.
 #' @export
 vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
  loop=FALSE,autoplay=FALSE,show_controls=TRUE,index=1L,frame_order="time",
- playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL) {
+ playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL,guide=NULL) {
  views<-list(...)
  if(!length(views)||any(!vapply(views,inherits,logical(1),"vi_visualization")))
   stop("VI_WORLD: supply retained mapped chart templates; process/native views use existing vi_evolution",call.=FALSE)
@@ -35,7 +36,7 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
   }
   if(linked_selection)view<-vi_selection(view,keys=keys,scope="entity")
   player<-vi_evolution(view,frames,index=index,interval=interval,loop=loop,autoplay=autoplay,
-    show_controls=show_controls,playback_group=group,frame_order=frame_order,height=height)
+    show_controls=show_controls,playback_group=group,frame_order=frame_order,height=height,guide=guide)
   player$sizingPolicy$defaultHeight<-height
   player
  })

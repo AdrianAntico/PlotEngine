@@ -6,17 +6,19 @@ vi_evolution(chart, frames = NULL, index = 1L, labels = NULL, interval = 1000,
   loop = FALSE, autoplay = FALSE, show_controls = TRUE, playback_group = NULL,
   transport = "auto", width = NULL, height = NULL, elementId = NULL,
   navigation = "auto", frame_order = "time",
-  time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
+  time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list(), guide = NULL)
 vi_bind_frames(proxy, frames, chart = NULL, index = 1L, labels = NULL,
   interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
   playback_group = NULL, transport = "auto",
   navigation = "auto", frame_order = "time",
-  time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list())
+  time = NULL, keys = NULL, scenario = NULL, frame_registry = NULL, metadata = list(), guide = NULL)
 vi_seek(proxy, index = NULL, frame_key = NULL, time = NULL, scenario = NULL)
 vi_play(proxy, interval = NULL, loop = NULL)
 vi_pause(proxy)
 }
 \arguments{
+\item{guide}{Optional named list mapping heading/text to prepared character columns and xlim/ylim to two prepared numeric columns. Only the first supplied observation in each state provides presentation cues. Cues rewind with supplied states; no scientific results or temporal interpolation are calculated. Explicit native customization remains available.}
+
 \item{keys}{Identity column names for a raw table.}
 \item{frame_registry}{Optional explicit raw-table registry, including empty supplied states.}
 \item{metadata}{Optional supplied raw-table metadata. Role arguments must be omitted for existing frame containers.}

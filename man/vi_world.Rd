@@ -4,8 +4,10 @@
 \usage{vi_world(data, ..., time, keys, scenario = NULL, columns = 2L,
  interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
  index = 1L, frame_order = "time", playback_group = NULL,
- selection_group = NULL, linked_selection = TRUE, height = 640, metadata = list(), caption = NULL)}
+ selection_group = NULL, linked_selection = TRUE, height = 640, metadata = list(), caption = NULL, guide = NULL)}
 \arguments{
+\item{guide}{Optional named list mapping heading/text to prepared character columns and xlim/ylim to two prepared numeric columns. Only the first supplied observation in each state provides presentation cues. Cues rewind with supplied states; no scientific results or temporal interpolation are calculated. Explicit native customization remains available.}
+
 \item{data}{Supplied prepared state table.}
 \item{...}{Retained mapped chart templates.}
 \item{time, keys, scenario}{Supplied coordinate, persistent identities and branch columns.}

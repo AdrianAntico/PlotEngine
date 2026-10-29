@@ -417,7 +417,7 @@ class Chart:
                scenario: Any = _UNSET, data_ref: str | None = None,
                interval: Any = _UNSET, loop: Any = _UNSET, autoplay: Any = _UNSET,
                playback_group: Any = _UNSET, frame_order: Any = _UNSET,
-               show_controls: Any = _UNSET, index: Any = _UNSET) -> 'Chart':
+               show_controls: Any = _UNSET, index: Any = _UNSET, guide: Any = _UNSET) -> 'Chart':
         """Create or revise a retained supplied-frame experience.
 
         Reopened players inherit roles and unchanged settings. Timing-only edits
@@ -456,8 +456,9 @@ class Chart:
         if fr['playback_group'] is not None and (not isinstance(fr['playback_group'],str) or not fr['playback_group']):
             raise VIError('VI_FRAMES: playback_group requires a nonempty name or None')
         if type(fr['index']) is not int or fr['index']<1:raise VIError('VI_FRAME_INDEX: one-based supplied index required')
+        if guide is not _UNSET:fr['guide']=deepcopy(guide)
         s['frames']=fr
-        unchanged_roles=all(fr.get(n)==old.get(n,'time' if n=='frame_order' else None) for n in ('data_ref','time','keys','scenario','frame_order'))
+        unchanged_roles=all(fr.get(n)==old.get(n,'time' if n=='frame_order' else None) for n in ('data_ref','time','keys','scenario','frame_order','guide'))
         selected=None
         if self._frames and data is None and unchanged_roles:
             if fr['index']>len(self._frames['frames']):raise VIError('VI_FRAME_INDEX: supplied index exceeds registered frames')
