@@ -1,12 +1,12 @@
 # Presentation roles use only the first supplied observation of each state.
 .vi_guide_option <- function(option,data,guide) {
  if(is.null(guide))return(option)
- if(!is.list(guide)||is.null(names(guide))||!length(guide)||anyDuplicated(names(guide))||any(!names(guide)%in%c("heading","text","xlim","ylim")))
-  stop("VI_GUIDE: heading/text/xlim/ylim column mappings required",call.=FALSE)
+ if(!is.list(guide)||is.null(names(guide))||!length(guide)||anyDuplicated(names(guide))||any(!names(guide)%in%c("heading","text","xlim","ylim","point")))
+  stop("VI_GUIDE: heading/text/xlim/ylim/point column mappings required",call.=FALSE)
  for(role in names(guide)) {
-  names<-guide[[role]];count<-if(role%in%c("xlim","ylim"))2L else 1L
+  names<-guide[[role]];count<-if(role=="point")3L else if(role%in%c("xlim","ylim"))2L else 1L
   if(!is.character(names)||length(names)!=count||anyNA(names)||any(!nzchar(names))||any(!names%in%colnames(data)))
-   stop("VI_GUIDE: text roles name one existing column; limits name two",call.=FALSE)
+   stop("VI_GUIDE: text roles name one existing column; limits two; point [x,y,text]",call.=FALSE)
  }
  if(!nrow(data))return(option)
  cue<-character()
@@ -17,6 +17,27 @@
    if(is.na(value))next
    if(!is.character(value))stop("VI_GUIDE: heading/text values require text or missing",call.=FALSE)
    if(nzchar(value))cue[role]<-value
+  } else if(role=="point") {
+   raw<-lapply(cols,function(n)data[[n]][1L])
+   if(all(vapply(raw,function(z)length(z)==1L&&is.na(z),logical(1))))next
+   if(any(!vapply(raw[1:2],function(z)is.numeric(z)&&is.null(attr(z,"class"))&&length(z)==1L&&!is.na(z)&&is.finite(z),logical(1)))||!is.character(raw[[3]])||is.na(raw[[3]]))
+    stop("VI_GUIDE: point requires finite numeric x/y and literal text, or all missing",call.=FALSE)
+   for(axis in c("xAxis","yAxis")) {
+    a<-option[[axis]]
+    if(length(a)!=1L||is.null(a[[1]])||(!is.null(a[[1]]$type)&&a[[1]]$type!="value"))stop("VI_GUIDE: point requires one numeric Cartesian x/y axis",call.=FALSE)
+   }
+   if(!length(option$series))stop("VI_GUIDE: point requires an existing drawing series",call.=FALSE)
+   point<-list(name=raw[[3]],coord=vi_array(raw[1:2]),symbol="circle",symbolSize=9,
+    itemStyle=list(color="#d97706"),label=list(show=TRUE,formatter="{b}",position="top",distance=10,
+    color="#172b4d",backgroundColor="rgba(255,255,255,0.96)",borderColor="#c5d4e4",borderWidth=1,
+    borderRadius=4,padding=vi_array(c(5,8)),fontSize=12,lineHeight=18,width=200,overflow="break"))
+   marks<-option$series[[1]]$markPoint
+   if(!is.null(marks$symbolSize))point$symbolSize<-marks$symbolSize
+   if(!is.null(marks$symbol))point$symbol<-marks$symbol
+   if(!is.null(marks$label))point$label<-.vi_object_merge(point$label,marks$label)
+   point$label$formatter<-"{b}"
+   if(!is.null(marks$itemStyle))point$itemStyle<-.vi_object_merge(point$itemStyle,marks$itemStyle)
+   option$series[[1]]$markPoint$data<-c(marks$data,list(point))
   } else {
    raw<-lapply(cols,function(n)data[[n]][1L])
    if(any(!vapply(raw,is.numeric,logical(1))))stop("VI_GUIDE: viewport values must be numeric",call.=FALSE)

@@ -26,3 +26,40 @@ test_that("guided shared-presentation caching equals uncached supplied options",
  a<-do.call(build,c(args,list(reuse=TRUE)));b<-do.call(build,c(args,list(reuse=FALSE)))
  expect_identical(a$frames,b$frames);expect_equal(a$compilation,"shared-presentation")
 })
+
+
+test_that("supplied point annotations rewind, save and retain native notes",{
+ d<-guide_fixture();d$note<-c("Supplied {c} state","Another exact state")
+ chart<-vi_annotation(vi_scatter(d,"x","y"),0,0,"Existing")
+ w<-vi_evolution(chart,d,time="t",keys="id",guide=list(point=c("x","y","note")))
+ points<-function(w)w$x$option$series[[1]]$markPoint$data
+ expect_equal(points(w)[[1]]$name,"Existing");expect_equal(unlist(points(w)[[2]]$coord),c(.1,1))
+ expect_equal(points(w)[[2]]$name,"Supplied {c} state");expect_equal(points(w)[[2]]$label$formatter,"{b}")
+ v<-vi_evolution(w,index=2);expect_equal(unlist(points(v)[[2]]$coord),c(.2,2));expect_length(points(v),2)
+ p<-tempfile(fileext=".rds");vi_save(v,p);o<-vi_open(p)
+ expect_equal(points(vi_evolution(o,index=1)),points(w),tolerance=0)
+ f<-vi_prepare_frames(d,"t","id");attr(f,"vi_guide")<-list(point=c("x","y","note"))
+ build<-VisualizationIntelligence:::.vi_evolution_spec;args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
+ expect_identical(do.call(build,c(args,list(reuse=TRUE)))$frames,do.call(build,c(args,list(reuse=FALSE)))$frames)
+})
+test_that("missing point cue leaves scientific observations unchanged",{
+ d<-guide_fixture();d$ax<-d$ay<-NA_real_;d$note<-NA_character_
+ w<-vi_evolution(vi_scatter(d,"x","y"),d,time="t",keys="id",guide=list(point=c("ax","ay","note")))
+ expect_null(w$x$option$series[[1]]$markPoint)
+ for(kind in c("partial","infinite","text")) {
+  z<-d;z$ax<-z$x;z$ay<-z$y;z$note<-"Exact"
+  if(kind=="partial")z$ax[1]<-NA_real_
+  if(kind=="infinite")z$ax[1]<-Inf
+  if(kind=="text")z$note<-1
+  expect_error(vi_evolution(vi_scatter(z,"x","y"),z,time="t",keys="id",guide=list(point=c("ax","ay","note"))),"VI_GUIDE")
+ }
+})
+
+test_that("point cue native styles and scientific signs are retained",{
+ d<-data.frame(t=0,id="A",x=-0,y=1+.Machine$double.eps,note="Literal {c}")
+ chart<-vi_customize(vi_scatter(d,"x","y"),native=list(series=list(list(markPoint=list(label=list(color="#001122",fontSize=15),symbolSize=13)))))
+ w<-vi_evolution(chart,d,time="t",keys="id",guide=list(point=c("x","y","note")))
+ p<-w$x$option$series[[1]]$markPoint$data[[1]]
+ expect_equal(p$label$color,"#001122");expect_equal(p$label$fontSize,15);expect_equal(p$symbolSize,13)
+ expect_identical(1/p$coord[[1]],-Inf);expect_identical(p$coord[[2]],d$y[1])
+})

@@ -49,3 +49,38 @@ def test_world_dimensions_survive_archive_data_refs_and_live_layout(tmp_path):
  v=o.update(data_refs={r:o.data(r).with_columns(pl.lit('Revised').alias('text'))for r in o.data_refs})
  assert _layout_signature(v)==_layout_signature(w)
  assert all(c.height==700 for c in v.charts)
+
+
+def test_supplied_point_annotation_reverses_and_keeps_native_marks(tmp_path):
+ d=supplied().with_columns(pl.Series('note',['Supplied {c} state','Another exact state']))
+ w=vi.Points(d,'x','y',native={'series':[{'markPoint':{'data':[{'name':'Existing','coord':[0,0]}]}}]}).evolve(time='t',keys='id',guide={'point':['x','y','note']})
+ def marks(c):return c._option['series'][0]['markPoint']['data']
+ assert marks(w)[0]['name']=='Existing' and marks(w)[1]['coord']==[.1,1.]
+ assert marks(w)[1]['name']=='Supplied {c} state' and marks(w)[1]['label']['formatter']=='{b}'
+ v=w.evolve(index=2);assert marks(v)[1]['coord']==[.2,2.] and len(marks(v))==2
+ p=tmp_path/'point.vi';v.save(p);o=vi.open_chart(p)
+ assert marks(o.evolve(index=1))==marks(w) and o.data().equals(d)
+ assert marks(w)[1]['name']=='Supplied {c} state'
+
+@pytest.mark.parametrize('point', [['x'],['x','y'],['x','y','missing']])
+def test_point_role_shape_refuses(point):
+ with pytest.raises(ValueError,match='VI_GUIDE|VI_MAPPING'):vi.Points(supplied(),'x','y').evolve(time='t',keys='id',guide={'point':point})
+
+@pytest.mark.parametrize('x,y,note', [(None,1.,'partial'),(float('inf'),1.,'infinite'),(.1,1.,2)])
+def test_point_transport_structure_refuses(x,y,note):
+ d=pl.DataFrame(dict(t=[0],id=['A'],x=[.1],y=[1.],ax=[x],ay=[y],note=[note]))
+ with pytest.raises(ValueError,match='VI_GUIDE'):vi.Points(d,'x','y').evolve(time='t',keys='id',guide={'point':['ax','ay','note']})
+
+def test_missing_point_cue_preserves_scientific_dataset():
+ d=supplied().with_columns(pl.lit(None,dtype=pl.Float64).alias('ax'),pl.lit(None,dtype=pl.Float64).alias('ay'),pl.lit(None,dtype=pl.String).alias('note'))
+ w=vi.Points(d,'x','y').evolve(time='t',keys='id',guide={'point':['ax','ay','note']})
+ assert 'markPoint' not in w._option['series'][0] and w.data().equals(d)
+
+
+def test_point_style_keeps_explicit_native_presentation_and_scientific_signed_zero():
+ import math
+ d=pl.DataFrame(dict(t=[0],id=['A'],x=[-0.0],y=[1.0000000000000002],note=['Literal {c}']))
+ w=vi.Points(d,'x','y',native={'series':[{'markPoint':{'label':{'color':'#001122','fontSize':15},'symbolSize':13}}]}).evolve(time='t',keys='id',guide={'point':['x','y','note']})
+ point=w._option['series'][0]['markPoint']['data'][0]
+ assert point['label']['color']=='#001122' and point['label']['fontSize']==15 and point['symbolSize']==13
+ assert math.copysign(1,point['coord'][0])==-1 and point['coord'][1].hex()==d['y'][0].hex()

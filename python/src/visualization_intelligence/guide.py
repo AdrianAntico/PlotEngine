@@ -5,13 +5,13 @@ from ._data import VIError, columns
 
 def guide_option(option, data, guide):
     if guide is None:return option
-    if not isinstance(guide,dict) or not guide or set(guide)-{'heading','text','xlim','ylim'}:
-        raise VIError('VI_GUIDE: heading/text/xlim/ylim column mappings required')
+    if not isinstance(guide,dict) or not guide or set(guide)-{'heading','text','xlim','ylim','point'}:
+        raise VIError('VI_GUIDE: heading/text/xlim/ylim/point column mappings required')
     names=[]
     for role,value in guide.items():
-        parts=value if role in ('xlim','ylim') else [value]
-        if not isinstance(parts,list) or len(parts)!=(2 if role in ('xlim','ylim') else 1) or any(not isinstance(n,str) or not n for n in parts):
-            raise VIError('VI_GUIDE: text roles name one column; limits name two columns')
+        parts=value if role in ('xlim','ylim','point') else [value]
+        if not isinstance(parts,list) or len(parts)!=(3 if role=='point' else 2 if role in ('xlim','ylim') else 1) or any(not isinstance(n,str) or not n for n in parts):
+            raise VIError('VI_GUIDE: text roles name one column; limits two; point [x,y,text]')
         names.extend(parts)
     columns(data,names)
     if not data.height:return option
@@ -21,6 +21,28 @@ def guide_option(option, data, guide):
             v=data[names][0]
             if v is not None and not isinstance(v,str):raise VIError('VI_GUIDE: heading/text values require text or null')
             if v:cue[role]=v
+        elif role=='point':
+            values=[data[n][0] for n in names]
+            if all(v is None for v in values):continue
+            x,y,text=values
+            if any(type(v) not in (int,float) or not math.isfinite(v) for v in (x,y)) or not isinstance(text,str):
+                raise VIError('VI_GUIDE: point requires finite numeric x/y and literal text, or all null')
+            for axis in ('xAxis','yAxis'):
+                a=out.get(axis);a=a if isinstance(a,list) else [a]
+                if len(a)!=1 or not isinstance(a[0],dict) or a[0].get('type','value')!='value':
+                    raise VIError('VI_GUIDE: point requires one numeric Cartesian x/y axis')
+            series=out.get('series')
+            if not isinstance(series,list) or not series:raise VIError('VI_GUIDE: point requires an existing drawing series')
+            marks=series[0].setdefault('markPoint',{})
+            point=dict(name=text,coord=[x,y],symbol='circle',symbolSize=9,
+                itemStyle=dict(color='#d97706'),label=dict(show=True,formatter='{b}',position='top',distance=10,
+                color='#172b4d',backgroundColor='rgba(255,255,255,0.96)',borderColor='#c5d4e4',borderWidth=1,
+                borderRadius=4,padding=[5,8],fontSize=12,lineHeight=18,width=200,overflow='break'))
+            point['symbolSize']=marks.get('symbolSize',point['symbolSize'])
+            point['symbol']=marks.get('symbol',point['symbol'])
+            point['label'].update(marks.get('label',{}));point['label']['formatter']='{b}'
+            point['itemStyle'].update(marks.get('itemStyle',{}))
+            marks.setdefault('data',[]).append(point)
         else:
             values=[data[n][0] for n in names]
             if all(v is None for v in values):continue

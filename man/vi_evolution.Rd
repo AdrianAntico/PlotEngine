@@ -17,7 +17,7 @@ vi_play(proxy, interval = NULL, loop = NULL)
 vi_pause(proxy)
 }
 \arguments{
-\item{guide}{Optional named list mapping heading/text to prepared character columns and xlim/ylim to two prepared numeric columns. Only the first supplied observation in each state provides presentation cues. Cues rewind with supplied states; no scientific results or temporal interpolation are calculated. Explicit native customization remains available.}
+\item{guide}{Optional named list mapping heading/text to prepared character columns and xlim/ylim to two prepared numeric columns. Optional point names three prepared columns: numeric x, numeric y, and literal text, for a reversible Cartesian annotation. A fully missing triple omits the cue; partial or nonfinite coordinates refuse. Only the first supplied observation in each state provides presentation cues. Cues rewind with supplied states; no scientific results or temporal interpolation are calculated. Explicit native customization remains available.}
 
 \item{keys}{Identity column names for a raw table.}
 \item{frame_registry}{Optional explicit raw-table registry, including empty supplied states.}
