@@ -11,6 +11,7 @@ from .charts import Bars, Lines, layer
 
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
+    placement={n:settings.pop(n) for n in ('width','height') if n in settings}
     selected=registry.get(d) if isinstance(d,str) and registry else d if isinstance(d,dict) else None
     base=design_option(selected);face=tokens(selected)
     if any(k in option for k in ('xAxis3D','grid3D')):
@@ -21,8 +22,8 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     elif not any(k in option for k in ('xAxis','yAxis')):base.pop('xAxis',None);base.pop('yAxis',None)
     out=merge(base,option)
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
-                mapping=mapping or {},args=args or {},style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
-    c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True))
+                mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
+    c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True),**placement)
     return c.customize(native=native,**settings)
 
 
@@ -65,12 +66,47 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
 
 _INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb',c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:ink}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:ink}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:ink}}]};}""")
 
-def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,**settings) -> Chart:
-    d=frame(dt);s,_=transport(d,[label,estimate,lower,upper]);rows=[list(v) for v in zip(s[estimate],s[label],s[lower],s[upper])]
-    option=dict(xAxis=dict(type='value'),yAxis=dict(type='category',data=s[label]),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),
-                series=[dict(id='vi:interval',type='custom',renderItem=_INTERVAL,data=rows,encode=dict(x=[0,2,3],y=1))])
+def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,
+           keys: str | list[str] | None = None, selection_group: str | None = None,
+           selection: str = 'multiple', selection_scope: str = 'row',
+           tooltip_fields: list[str] | None = None, width: str | int = '100%', height: str | int = 460, **settings) -> Chart:
+    """Represent supplied intervals with the common identity/tooltip lifecycle.
+
+    Estimates and bounds are supplied; no interval or confidence level is inferred.
+    Named identity arguments match ordinary charts and survive save/open/evolve.
+    """
+    if keys is not None and (not isinstance(keys,(str,list,tuple)) or isinstance(keys,str) and not keys or isinstance(keys,(list,tuple)) and any(not isinstance(n,str) or not n for n in keys)):
+        raise VIError('VI_SELECTION: keys requires explicit column names')
+    if selection not in ('multiple','single','none') or selection_scope not in ('row','entity'):
+        raise VIError('VI_SELECTION: unsupported mode/scope')
+    if selection_group is not None and (not isinstance(selection_group,str) or not selection_group):
+        raise VIError('VI_SELECTION: selection_group requires a nonempty name')
+    if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
+        raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')
+    d=frame(dt);key_cols=[keys] if isinstance(keys,str) else list(keys or [])
+    mapped=[estimate,label,lower,upper];extras=[n for n in dict.fromkeys(tooltip_fields or []) if n not in mapped]
+    columns(d,key_cols);source,schema=transport(d,mapped+extras)
+    rows=[list(v) for v in zip(*(source[n] for n in mapped+extras))]
+    encoded=identity(d,key_cols) if key_cols else []
+    if key_cols and selection_scope=='row' and len(set(encoded))!=len(encoded):
+        raise VIError("VI_SELECTION: duplicate row identities; use selection_scope='entity' for repeated entities")
+    series=dict(id='vi:interval',type='custom',renderItem=_INTERVAL,data=rows,encode=dict(x=[0,2,3],y=1))
+    if tooltip_fields is not None:
+        # Explicit indices avoid ambiguity when the same column fills two roles.
+        series['encode']['tooltip']=[(mapped+extras).index(n) for n in tooltip_fields]
+        series['dimensions']=[dict(name='vi:interval:'+str(i),displayName=n) for i,n in enumerate(mapped+extras)]
+    if key_cols:
+        series['data']=[dict(value=row,name=encoded[i],viKey=encoded[i]) for i,row in enumerate(rows)]
+        series['selectedMode']=False if selection=='none' else selection
+    option=dict(xAxis=dict(type='value'),yAxis=dict(type='category',data=source[label]),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),series=[series])
     if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,data=[dict(xAxis=reference)])))
-    return _chart(option,'Forest',{'data':d},dict(label=label,estimate=estimate,lower=lower,upper=upper),args=dict(reference=reference),title=title,**settings)
+    args=dict(reference=reference)
+    if tooltip_fields is not None:args['tooltip_fields']=list(tooltip_fields)
+    c=_chart(option,'Forest',{'data':d},dict(label=label,estimate=estimate,lower=lower,upper=upper),args=args,title=title,width=width,height=height,**settings)
+    c._recipe['interactions']=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {}))
+    if selection_group:c._controls['group']=selection_group
+    c._metadata['schema']=schema
+    return c
 
 
 def Distribution(dt: Any,x: str,y: str,*,kind: str = 'density',title=None,**settings) -> Chart:
