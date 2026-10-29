@@ -125,3 +125,13 @@ explicitly chooses a declared replacement. Raw-table edits inherit the retained
 `frame_registry`, so an explicitly declared empty state can remain a valid
 position. This distinction preserves caller declarations rather than inventing
 observations or imposing an implicit nearest-state policy.
+
+### Replace a live R supplied registry without manual ordinal remapping
+
+After pausing and observing genuine paint with `vi_state(proxy)`, call
+`vi_bind_frames(proxy, replacement_frames, index=NULL)`. VI matches the observed
+typed supplied state in the new registry; removing earlier frames does not
+change its scientific coordinate. Missing current states refuse before sending;
+choose `index=...` explicitly to select another supplied state. The default
+`index=1` remains first-state binding. This is last observed state, not atomic
+browser capture. Use `vi_snapshot(proxy)` after the new paint to save the result.

@@ -169,11 +169,24 @@ vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,lo
 #' Bind supplied frame navigation to an already rendered Shiny chart
 #' @param proxy A vi_proxy; optional frames in vi_proxy links standalone player readback.
 #' @param frames,chart,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation,frame_order,time,keys,scenario,frame_registry,metadata Same as vi_evolution.
+#' @details The default index=1 starts at the first supplied state. Set index=NULL
+#' to preserve the last acknowledged paused, genuinely painted typed state in a
+#' replacement registry. Await all pending sends; an absent state refuses before
+#' admission. This uses observed readback, not an atomic browser capture.
 #' @return Proxy invisibly; vi_state reports actual browser application and playback state.
 #' @export
 vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-if(is.function(proxy$frame_template))proxy$frame_template else proxy$chart
+ if(is.null(index)) {
+  # Explicit opt-in: last observed paused paint, not an atomic browser capture.
+  at<-.vi_navigation_sequence(proxy)$position
+  ack<-vi_state(proxy);if(is.null(ack))ack<-proxy$ack
+  if(!identical(ack$stage,"render_finished")||!is.null(proxy$frame_style_pending_sequence))
+   stop("VI_UPDATE_POSITION: await genuine paused paint and pending presentation acknowledgements",call.=FALSE)
+  index<-match(proxy$frame_keys[[at]],.vi_frame_keys(frames))
+  if(is.na(index))stop("VI_UPDATE_POSITION: acknowledged typed supplied state is absent; supply index explicitly",call.=FALSE)
+ }
  if(is.null(playback_group))playback_group<-proxy$frame_settings$playback_group
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation=navigation,frame_order=frame_order)
  if(is.null(proxy$frame_pending_sequence))proxy$frame_applied_binding<-.vi_frame_binding(proxy)
