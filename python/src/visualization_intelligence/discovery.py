@@ -10,7 +10,7 @@ from ._data import VIError
 def _direct_exports():
     """Public Python callables named by the catalog but absent from discovery constructors."""
     from .data_only import data_only_option
-    from .experience import Display, Tabs, Sections, Evolution, World
+    from .experience import Display, Tabs, Sections, Evolution, World, Composition
     from .advanced import Network, Transitions
     from .core import Chart, open_chart
     from .live import LiveSession
@@ -23,7 +23,7 @@ def _direct_exports():
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
         'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
         'vi_world': World, 'World': World,
-        'Composition.edit_view': __import__(__package__+'.experience',fromlist=['Composition']).Composition.edit_view,
+        'Composition.edit_view': Composition.edit_view,
         'Chart.evolve': Chart.evolve,
         'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
         'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,

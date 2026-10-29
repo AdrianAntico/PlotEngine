@@ -181,7 +181,7 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
           loop: bool = False, autoplay: bool = False, show_controls: bool = True,
           index: int = 1, frame_order: str = 'time',
           playback_group: str | None = None, selection_group: str | None = None,
-          linked_selection: bool = True, description: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
+          linked_selection: bool = True, description: str | None = None, caption: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
     """Bind supplied states to ordinary chart templates in one linked display.
 
     Returns the existing Composition/shared spec, not another world model.
@@ -201,6 +201,7 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
     for name,value in [('playback_group',playback_group),('selection_group',selection_group)]:
         if value is not None and (not isinstance(value,str) or not value):
             raise VIError('VI_WORLD: '+name+' requires a nonempty name or None')
+    if caption is not None and not isinstance(caption,str):raise VIError('VI_WORLD: caption requires text or None')
     supplied=frame(dt)
     # One wrapper snapshot; underlying Polars buffers stay immutable/shared.
     group=playback_group or 'vi-world-'+uuid4().hex
@@ -209,6 +210,9 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
     for view in views:
         s=view.to_spec();ref=s.get('data')
         if description is not None:s.setdefault('args',{})['description']=description
+        if caption is not None:
+            from .design import merge
+            s['native']=merge(dict(title=dict(subtext=caption),grid=dict(top=100)),s.get('native') or {})
         if not isinstance(ref,str) or ref not in view._datasets:
             raise VIError('VI_WORLD: each view needs a primary retained table; use existing evolve for process structures')
         datasets=dict(view._datasets);datasets[ref]=supplied

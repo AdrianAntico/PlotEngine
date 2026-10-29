@@ -5,8 +5,8 @@ first<-d[1:5]
 w<-vi_world(d,vi_line(first,"resource","outcome",title="Illustrative nonlinear frontier",native=list(animation=FALSE)),
  vi_bar(first,"candidate_id",c("unit_a","unit_b","unit_c"),stack=TRUE,title="Supplied allocations",native=list(animation=FALSE)),
  vi_scatter(first,"resource",c("lower","outcome","upper"),title="Supplied illustrative bounds; no coverage claim",native=list(animation=FALSE)),
- time="date",keys="candidate_id",scenario=c("cadence","policy"),interval=700,height=440,
- metadata=list(fixture="ILLUSTRATIVE_NOT_OPTIMIZER_OUTPUT",uncertainty="authored illustrative bounds; no coverage probability"))
+ caption="Illustrative fixture: NOT optimizer output\nBounds have no probability or coverage claim",time="date",keys="candidate_id",scenario=c("cadence","policy"),interval=700,height=440,
+ metadata=list(fixture="ILLUSTRATIVE_NOT_OPTIMIZER_OUTPUT",interval_description="authored illustrative bounds; no coverage probability"))
 vi_save(w,file.path(out,"world.rds"));vi_save(w,file.path(out,"world.html"))
 reopened<-vi_open(file.path(out,"world.rds"));changed<-data.table::copy(d)
 changed[cadence=="monthly"&policy=="restricted"&date==as.Date("2028-04-01")&candidate_id=="choice-3",outcome:=8.25]

@@ -308,19 +308,58 @@ class LiveSession:
                 raise VIError('VI_DISPLAY_LAYOUT: update the same mounted layout at index 0; use a new session for layout or panel-title changes')
             return self.update_many(dict(enumerate(_flatten_charts(chart))),timeout=timeout)
         return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart),_retain={index:chart})
-    def snapshot(self) -> Chart:
-        """Return model-acknowledged retained recipes using the mounted layout.
+    def snapshot(self, *, capture_position: bool = False, timeout: float = 10) -> Chart:
+        """Return retained recipes; optionally capture a proved paused position.
 
-        No browser paint or interactive selection/frame-position capture is
-        implied. Wait for genuine paint separately when required. Pending or
-        unknown retained contexts refuse rather than reconstruct observations.
+        The default remains a local model-acknowledged snapshot without browser
+        I/O. Opt-in position capture uses two stable readbacks, requires genuine
+        paint, paused/in-sync supplied frames and known matching metadata. It
+        stores only the existing frames.index. Selection, native browser edits
+        and playing state are not captured. Multi-output readbacks are observed
+        sequentially, not atomic or transactional.
         """
+        if type(capture_position) is not bool:raise VIError('VI_SNAPSHOT: capture_position requires a boolean')
         with self._cv:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
             if self._inflight:raise VIError('VI_SNAPSHOT_PENDING: wait for admitted operations to complete')
             leaves=[self._templates.get(i) for i in range(self._chart_count)]
+            versions=dict(self._template_versions)
             if any(c is None for c in leaves):raise VIError('VI_SNAPSHOT_CONTEXT: retained context unknown; supply a known update')
-        return _retained_display(self.chart,leaves)
+        if not capture_position:return _retained_display(self.chart,leaves)
+        import math
+        if type(timeout) not in (int,float) or not math.isfinite(timeout) or timeout<0:
+            raise VIError('VI_SNAPSHOT: timeout requires a finite nonnegative number')
+        end=time.monotonic()+timeout
+        def read(index):
+            remaining=end-time.monotonic()
+            if remaining<=0:raise TimeoutError('VI_TIMEOUT: paused snapshot readback deadline expired')
+            return self.state(index=index,timeout=remaining)
+        first=[read(i) for i in range(self._chart_count)];captured=[]
+        for chart,state in zip(leaves,first):
+            if state.get('stage')!='render_finished' or state.get('error') or state.get('recovery_required') or state.get('status')!='applied':
+                raise VIError('VI_SNAPSHOT_UNSETTLED: require a genuinely painted current chart')
+            if chart._frames:
+                playback=state.get('playback') or {}
+                if playback.get('playing') is not False:raise VIError('VI_SNAPSHOT_PLAYING: pause the supplied timeline before capture')
+                if playback.get('in_sync') is not True or playback.get('error'):
+                    raise VIError('VI_SNAPSHOT_UNSETTLED: supplied timeline is not in sync')
+                position=playback.get('index')
+                if type(position) is not int or not 1<=position<=len(chart._frames['frames']):
+                    raise VIError('VI_SNAPSHOT_CONTEXT: unknown supplied frame position')
+                expected=chart._frames['frames'][position-1]['metadata'].get('frame')
+                actual=(state.get('metadata') or {}).get('frame')
+                if state.get('metadata_status')!='current' or actual!=expected or playback.get('key')!=chart._frames['keys'][position-1]:
+                    raise VIError('VI_SNAPSHOT_CONTEXT: browser frame does not match the retained supplied recipe')
+                captured.append(chart.evolve(index=position,autoplay=False))
+            else:captured.append(chart)
+        second=[read(i) for i in range(self._chart_count)]
+        fields=('chart_id','revision','status','stage','metadata_status','metadata','playback','error','recovery_required')
+        if any(any(a.get(k)!=b.get(k) for k in fields) for a,b in zip(first,second)):
+            raise VIError('VI_SNAPSHOT_CHANGED: browser state changed during capture; pause and retry')
+        with self._cv:
+            if self._inflight or self._template_versions!=versions or any(self._templates.get(i) is not c for i,c in enumerate(leaves)):
+                raise VIError('VI_SNAPSHOT_CHANGED: retained recipe changed during capture; retry after completion')
+        return _retained_display(self.chart,captured)
     def update_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
         charts=dict(charts)
         if not charts or not all(self._valid_index(i) for i in charts):raise VIError('VI_INDEX: nonempty mapping of mounted integer chart indices required')

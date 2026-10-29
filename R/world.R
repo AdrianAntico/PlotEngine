@@ -9,15 +9,17 @@
 #' @param linked_selection Link persistent supplied identities across views.
 #' @param height Panel height in pixels.
 #' @param metadata Supplied scientific provenance/meaning, passed unchanged to frames.
+#' @param caption Optional visible scope text in existing chart subtitles; explicit native options win.
 #' @return Existing vi_board of ordinary editable supplied-frame players.
 #' @export
 vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
  loop=FALSE,autoplay=FALSE,show_controls=TRUE,index=1L,frame_order="time",
- playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=460,metadata=list()) {
+ playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=460,metadata=list(),caption=NULL) {
  views<-list(...)
  if(!length(views)||any(!vapply(views,inherits,logical(1),"vi_visualization")))
   stop("VI_WORLD: supply retained mapped chart templates; process/native views use existing vi_evolution",call.=FALSE)
  .vi_parameter_flag(linked_selection,"linked_selection")
+ .vi_parameter_text(caption,"caption")
  .vi_parameter_number(columns,"columns",1,integer=TRUE)
  .vi_parameter_number(height,"height",1)
  .vi_parameter_text(playback_group,"playback_group");.vi_parameter_text(selection_group,"selection_group")
@@ -25,6 +27,12 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
  group<-if(is.null(playback_group))basename(tempfile("vi-world-")) else playback_group
  selected<-if(is.null(selection_group))group else selection_group
  players<-lapply(views,function(view) {
+  if(!is.null(caption)&&is.null(view$specification$configuration$native$title$subtext)&&is.null(view$specification$options$title$subtext)) {
+   # Preserve the ordinary retained source/currentness/qualification caption.
+   context<-vi_plot_option(view)$title$subtext
+   text<-paste(c(caption,context),collapse="\n")
+   view<-vi_customize(view,native=.vi_object_merge(list(title=list(subtext=text),grid=list(top=100)),view$specification$options))
+  }
   if(linked_selection)view<-vi_selection(view,keys=keys,scope="entity")
   vi_evolution(view,frames,index=index,interval=interval,loop=loop,autoplay=autoplay,
     show_controls=show_controls,playback_group=group,frame_order=frame_order)

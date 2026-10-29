@@ -375,11 +375,20 @@ class Chart:
         if type(fr['index']) is not int or fr['index']<1:raise VIError('VI_FRAME_INDEX: one-based supplied index required')
         s['frames']=fr
         unchanged_roles=all(fr.get(n)==old.get(n,'time' if n=='frame_order' else None) for n in ('data_ref','time','keys','scenario','frame_order'))
-        if self._frames and data is None and unchanged_roles and fr['index']==old.get('index',1):
+        selected=None
+        if self._frames and data is None and unchanged_roles:
+            if fr['index']>len(self._frames['frames']):raise VIError('VI_FRAME_INDEX: supplied index exceeds registered frames')
+            candidate=self._frames['frames'][fr['index']-1]
+            # Reuse a supplied target only when no presentation overlay needs
+            # replay and controls match. Other cases keep the existing compiler.
+            if not self._frame_ops and candidate['widget'].get('controls')==self._controls:selected=candidate
+        if self._frames and data is None and unchanged_roles and (fr['index']==old.get('index',1) or selected is not None):
             frames=dict(self._frames)
-            for name in ('interval','loop','autoplay','show_controls'):frames[name]=fr[name]
+            for name in ('interval','loop','autoplay','show_controls','index'):frames[name]=fr[name]
             frames['group']=fr['playback_group']
-            result=Chart(self._option,controls=self._controls,metadata=self._metadata,recipe=s,
+            option=self._option if selected is None else selected['widget']['option']
+            metadata=self._metadata if selected is None else selected['metadata']
+            result=Chart(option,controls=self._controls,metadata=metadata,recipe=s,
                          datasets=datasets,frames=frames,width=self.width,height=self.height,designs=self._designs)
             result._frame_ops=list(self._frame_ops)
             return result

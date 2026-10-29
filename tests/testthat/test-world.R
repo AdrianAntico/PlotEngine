@@ -21,3 +21,14 @@ test_that("targeted display edits preserve every untouched widget",{
  expect_error(vi_edit_view(w,3L,title="outside"),"VI_VIEW")
  path<-tempfile(fileext=".rds");vi_save(edited,path);expect_equal(vi_open(path),edited,tolerance=0)
 })
+
+test_that("world captions use existing native subtitles with explicit precedence",{
+ d<-data.table::data.table(t=c(0,1),id=c("A","A"),x=c(1,2),y=c(2,3))
+ w<-vi_world(d,vi_line(d[1],"x","y"),time="t",keys="id",caption="Fixture only")
+ expect_true(startsWith(w$panels[[1]]$widget$x$option$title$subtext,"Fixture only"))
+ expect_true(grepl("Source",w$panels[[1]]$widget$x$option$title$subtext,fixed=TRUE))
+ context<-vi_plot_option(vi_line(d[1],"x","y"))$title$subtext
+ explicit_text<-paste("Explicit",context,sep="\n")
+ explicit<-vi_world(d,vi_line(d[1],"x","y",native=list(title=list(subtext=explicit_text))),time="t",keys="id",caption="Default")
+ expect_identical(explicit$panels[[1]]$widget$x$option$title$subtext,explicit_text)
+})

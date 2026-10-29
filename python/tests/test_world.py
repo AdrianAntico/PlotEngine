@@ -46,3 +46,21 @@ def test_targeted_edit_keeps_untouched_players_and_reopens(tmp_path):
  assert vi.open_chart(revised.save(tmp_path/'one-view.vi')).charts[0]._option['title']['text']=='Changed outcome view'
  for index in (-1,True,'absent',2):
   with pytest.raises(vi.VIError,match='VI_VIEW:'):w.edit_view(index,title='bad')
+
+@pytest.mark.parametrize('constructor',[vi.Lines,vi.Areas])
+def test_named_line_markers_are_retained_through_world_edit_and_reopen(constructor,tmp_path):
+ d=supplied();template=constructor(d.head(2),'x','y',show_symbol=True,symbol_size=10,smooth=False,line_width=3)
+ w=vi.World(d,template,time='t',keys='id')
+ reopened=vi.open_chart(w.save(tmp_path/'markers.vi'))
+ for frame in reopened.charts[0]._frames['frames']:
+  series=frame['widget']['option']['series'][0]
+  assert series['showSymbol'] is True and series['symbolSize']==10 and series['smooth'] is False and series['lineStyle']['width']==3
+ with pytest.raises(vi.VIError,match='VI_STYLE:'):constructor(d,'x','y',show_symbol='yes')
+
+def test_visible_caption_uses_existing_native_subtitle_and_explicit_overrides_win(tmp_path):
+ d=supplied();w=vi.World(d,vi.Lines(d.head(2),'x','y',show_symbol=True),time='t',keys='id',caption='Fixture only\nNo scientific authority')
+ opened=vi.open_chart(w.save(tmp_path/'caption.vi'))
+ assert all(f['widget']['option']['title']['subtext']=='Fixture only\nNo scientific authority' for f in opened.charts[0]._frames['frames'])
+ overridden=vi.World(d,vi.Points(d.head(2),'x','y',native={'title':{'subtext':'Explicit owner scope'}}),time='t',keys='id',caption='Default scope')
+ assert overridden.charts[0]._option['title']['subtext']=='Explicit owner scope'
+ assert 'Fixture only' in opened.to_html()
