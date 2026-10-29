@@ -21,7 +21,7 @@
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
-      "sha256": "ed5f29711ff1d0b6391994127fe8bce23da9fcc7fb9d28fb33353af325514dbb"
+      "sha256": "7c00e04baf5b4bba8634f7ada7bc272471811af82578f4cb6f5b97666d90b524"
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
