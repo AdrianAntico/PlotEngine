@@ -127,7 +127,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         if s['type']=='line':
             if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=not dense
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
-        if s['type']=='bar':s.setdefault('label',dict(show=d.height<=24));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
+        if s['type']=='bar':s.setdefault('label',dict(show=d.height<=24,position='top',color=base.get('textStyle',{}).get('color','#14253d')));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
     option.update(dataset=sources,series=series)
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
     if any(l.get('axis')==1 for l in ls):
