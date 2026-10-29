@@ -259,3 +259,7 @@ export(vi_spec_import)
 
 export(vi_ready)
 export(data_only_option)
+
+export(vi_world)
+
+export(vi_edit_view)

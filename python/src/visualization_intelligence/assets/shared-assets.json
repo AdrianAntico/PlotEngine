@@ -29,7 +29,7 @@
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "7795edae14d2b719626ae5abca955be3a78403e4f07d944a5800408f99769d5e"
+      "sha256": "fbab393dd1f7e0d2bc47d18ffdf1eaed2f15a2e6c48df03f9e905dee7808ea37"
     },
     "spec.schema.json": {
       "source": "inst/schema/visualization-spec-1.0.json",

@@ -9145,7 +9145,7 @@
           "vi_seek",
           "vi_play",
           "vi_pause"
-        ],
+        , "vi_world", "World"],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation."
       },

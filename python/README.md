@@ -556,3 +556,6 @@ ACK or visible values alone do not certify that acknowledgment. Supplied-frame
 display updates currently have a reproduced completion timeout under independent
 consumer use; preserve the receipt and inspect `state()` rather than treating a
 timeout as success. This limitation is handed to the rendering owner.
+
+
+[Living scientific worlds: named World/vi_world construction, targeted editing, and supplied calendar fixtures](../inst/examples/scientific-world/README.md).

@@ -72,3 +72,6 @@ Analytical boards draw returned outputs from ScopingIntelligence, NetworkIntelli
 ## Not in this gallery
 
 Geographic maps are not registered. Globe, bar3D, graphGL, and ray-marched volume are not in this build. Pictorial bar, theme river, and the Apache data-transform pages are not demonstrated. The coverage list is at the top of the [gallery](GALLERY.md).
+
+
+[Living scientific worlds: named World/vi_world construction, targeted editing, and supplied calendar fixtures](inst/examples/scientific-world/README.md).

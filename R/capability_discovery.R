@@ -39,6 +39,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     if(!is.null(roles)||!is.null(interactions)||!is.null(input_kind)||!is.null(data_refs))
       stop("Supply an explicit intent when filtering roles, interactions, input_kind or data_refs",call.=FALSE)
     out<-catalog$discovery_contract$agent_start
+    out$world<-"vi_world(data, ..., time=, keys=, scenario=) returns an ordinary editable board"
     out$experience_choices<-catalog$discovery_contract$experience_choices
     out$experience_limits<-catalog$discovery_contract$experience_limits
     return(out)

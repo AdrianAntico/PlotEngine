@@ -1,0 +1,48 @@
+import math
+from pathlib import Path
+import polars as pl
+import pytest
+import visualization_intelligence as vi
+
+def supplied():
+ return pl.DataFrame(dict(t=[0,0,7,7],id=['A','B']*2,x=[-0.,1.+2**-52]*2,y=[1.,2.,3.,4.],lower=[0.,1.,2.,3.],upper=[2.,3.,4.,5.]))
+
+def test_world_common_lifecycle_exact_values_and_isolated_groups(tmp_path):
+ d=supplied();a=vi.Points(d.head(2),'x','y');b=vi.Bars(d.head(2),'id','y');original=a.to_spec()
+ w=vi.World(d,a,b,time='t',keys='id',interval=250)
+ assert w.to_spec()['family']=='board' and w.charts[0]._frames['group']==w.charts[1]._frames['group']
+ assert w.charts[0]._controls['group']==w.charts[1]._controls['group']
+ assert w.charts[0]._frames['group']!=vi.World(d,a,time='t',keys='id').charts[0]._frames['group']
+ assert a.to_spec()==original and not a._frames and d.equals(supplied())
+ opened=vi.open_chart(w.save(tmp_path/'world.vi'))
+ assert opened.to_spec()==w.to_spec()
+ for name in opened.data_refs:assert opened.data(name).equals(d)
+ changed=d.with_columns(pl.when((pl.col('t')==7)&(pl.col('id')=='B')).then(pl.lit(4.25)).otherwise(pl.col('y')).alias('y'))
+ updated=opened.update(changed).evolve(index=2,interval=400)
+ assert all(c._frames['index']==2 and c._frames['interval']==400 for c in updated.charts)
+ assert all(c.data().equals(changed) for c in updated.charts)
+ assert all(c.data().equals(d) for c in opened.charts)
+ assert math.copysign(1.,opened.charts[0].data()['x'][0])==-1.
+ assert opened.charts[0].data()['x'][1]==1.+2**-52
+
+def test_world_supplied_intervals_and_scenarios(tmp_path):
+ d=supplied().with_columns(pl.Series('scenario',['base','base','other','other']))
+ w=vi.World(d,vi.Forest(d.head(2),'id','y','lower','upper'),time='t',keys='id',scenario='scenario',playback_group='g',selection_group='s')
+ c=w.charts[0];assert c._controls['group']=='s' and c._frames['group']=='g'
+ assert len(c._frames['navigation']['scenarios'])==2
+ assert c._frames['frames'][1]['widget']['option']['series'][0]['data'][1]['value'][0::2]==[4.,3.] and c._frames['frames'][1]['widget']['option']['series'][0]['data'][1]['value'][3]==5.
+ assert vi.open_chart(w.save(tmp_path/'bounds.vi')).to_spec()==w.to_spec()
+
+@pytest.mark.parametrize('call',[lambda d:vi.World(d,time='t',keys='id'),lambda d:vi.World(d,vi.Chart({}),time='t',keys='id'),lambda d:vi.World(d,vi.Points(d,'x','y'),time='t',keys='id',columns=True),lambda d:vi.World(d,vi.Points(d,'x','y'),time='t',keys='id',linked_selection=1)])
+def test_world_structural_refusals(call):
+ with pytest.raises(vi.VIError,match='VI_WORLD:'):call(supplied())
+
+def test_targeted_edit_keeps_untouched_players_and_reopens(tmp_path):
+ d=supplied();w=vi.World(d,vi.Points(d.head(2),'x','y',title='Outcomes'),vi.Bars(d.head(2),'id','y',title='Allocations'),time='t',keys='id')
+ revised=w.edit_view('Outcomes',title='Changed outcome view')
+ assert revised.charts[1] is w.charts[1]
+ assert revised.charts[0]._frames['frames'] is w.charts[0]._frames['frames'] or revised.charts[0]._frames['frames']==w.charts[0]._frames['frames']
+ assert w.charts[0]._option['title']['text']=='Outcomes'
+ assert vi.open_chart(revised.save(tmp_path/'one-view.vi')).charts[0]._option['title']['text']=='Changed outcome view'
+ for index in (-1,True,'absent',2):
+  with pytest.raises(vi.VIError,match='VI_VIEW:'):w.edit_view(index,title='bad')

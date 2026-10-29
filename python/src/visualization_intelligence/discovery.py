@@ -10,7 +10,7 @@ from ._data import VIError
 def _direct_exports():
     """Public Python callables named by the catalog but absent from discovery constructors."""
     from .data_only import data_only_option
-    from .experience import Display, Tabs, Sections, Evolution
+    from .experience import Display, Tabs, Sections, Evolution, World
     from .advanced import Network, Transitions
     from .core import Chart, open_chart
     from .live import LiveSession
@@ -22,6 +22,8 @@ def _direct_exports():
         'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
         'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
+        'vi_world': World, 'World': World,
+        'Composition.edit_view': __import__(__package__+'.experience',fromlist=['Composition']).Composition.edit_view,
         'Chart.evolve': Chart.evolve,
         'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
         'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,
@@ -121,7 +123,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
     if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
     if intent is None:
         guide=_catalog()["discovery_contract"]
-        return [dict(data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
+        return [dict(data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),world="World(data, *chart_templates, time=..., keys=..., scenario=...) returns ordinary editable Display",start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
     if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
     roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
     catalog=_catalog();query=_tokens(intent)
