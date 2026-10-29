@@ -1,6 +1,6 @@
 """Retained Python chart lifecycle. Rendering and live application are explicit."""
 from __future__ import annotations
-from copy import deepcopy
+from copy import deepcopy, copy
 import contextvars
 from dataclasses import dataclass
 import json
@@ -150,6 +150,29 @@ def presentation_patch(before: dict,after: dict) -> dict:
         elif before.get(k) is not v and before.get(k)!=v:patch[k]=v
     return patch
 
+def _archive_view_state(chart):
+    """Existing archive envelope UI state; never scientific metadata/spec data."""
+    from .experience import Composition
+    if isinstance(chart,Composition):
+        children=[_archive_view_state(c) for c in chart.charts]
+        return dict(version=1,children=children) if any(c is not None for c in children) else None
+    keys=getattr(chart,'_selection_keys',None)
+    return dict(version=1,selection=list(keys)) if keys is not None else None
+
+def _restore_archive_view_state(chart,state):
+    from .experience import Composition
+    if state is None:return chart
+    if not isinstance(state,dict) or type(state.get('version')) is not int or state['version']!=1:
+        raise VIError('VI_VIEW_STATE: unsupported saved UI state')
+    if isinstance(chart,Composition):
+        if set(state)!={'version','children'} or not isinstance(state['children'],list) or len(state['children'])!=len(chart.charts):
+            raise VIError('VI_VIEW_STATE: saved view layout does not match the retained display')
+        return Composition([_restore_archive_view_state(c,v) for c,v in zip(chart.charts,state['children'])],kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label)
+    keys=state.get('selection')
+    if set(state)!={'version','selection'} or not isinstance(keys,list) or any(not isinstance(k,str) for k in keys):
+        raise VIError('VI_VIEW_STATE: selected identity keys must be strings')
+    out=copy(chart);out._selection_keys=tuple(keys);return out
+
 class Chart:
     """Immutable edits produce retained charts; they do not update a live browser."""
     def __init__(self, option: dict, *, controls: dict | None = None, metadata: dict | None = None,
@@ -159,7 +182,7 @@ class Chart:
         if not isinstance(option,dict): raise VIError('VI_OPTION: native option object required')
         self._option=option; self._controls=controls or {}; self._metadata=metadata
         self._recipe=recipe; self._datasets=datasets or {};self._frames=frames
-        self._frame_ops=[]
+        self._frame_ops=[];self._selection_keys=None
         self.width=width;self.height=height;self._designs=designs or DesignRegistry()
     @property
     def option(self) -> dict: return deepcopy(self._option)
@@ -289,6 +312,7 @@ class Chart:
             signatures={tuple((x.get('id'),x.get('type')) for x in f['widget']['option'].get('series',[])) for f in self._frames['frames']}
             if len(signatures)>1 and any(op['path'][0]=='series' for op in prior):raise VIError('VI_FRAME_STYLE: nonuniform series require styling in the Evolution constructor')
             result._frame_ops=prior
+        result._selection_keys=self._selection_keys
         return result
     def to_spec(self) -> dict:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='visualizationintelligence.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))
@@ -329,7 +353,9 @@ class Chart:
         from .spec import from_spec
         from ._data import frame
         datasets=dict(self._datasets);datasets[self._recipe['data']]=frame(data)
-        return from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True).customize(**settings)
+        result=from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True).customize(**settings)
+        result._selection_keys=self._selection_keys
+        return result
     def evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,
                scenario: Any = _UNSET, data_ref: str | None = None,
                interval: Any = _UNSET, loop: Any = _UNSET, autoplay: Any = _UNSET,
@@ -390,11 +416,11 @@ class Chart:
             metadata=self._metadata if selected is None else selected['metadata']
             result=Chart(option,controls=self._controls,metadata=metadata,recipe=s,
                          datasets=datasets,frames=frames,width=self.width,height=self.height,designs=self._designs)
-            result._frame_ops=list(self._frame_ops)
+            result._frame_ops=list(self._frame_ops);result._selection_keys=self._selection_keys
             return result
         if data is not None:datasets[data_ref]=frame(data)
         result=from_spec(s,datasets,designs=self._designs,trust_javascript=True)
-        result.width=self.width;result.height=self.height
+        result.width=self.width;result.height=self.height;result._selection_keys=self._selection_keys
         return result
 
     def save(self, path: str | Path, *, overwrite: bool = False) -> Path:
@@ -404,6 +430,8 @@ class Chart:
         # Storage envelope only: authoritative spec remains the shared 1.0 contract.
         payload={'spec':self.to_spec(),'designs':self._designs.to_dict(),'width':self.width,'height':self.height,
                  'datasets':{k:encode_frame(v) for k,v in self._datasets.items()}}
+        view_state=_archive_view_state(self)
+        if view_state is not None:payload['view_state']=view_state
         import os,tempfile
         fd,tmp=tempfile.mkstemp(dir=path.parent,suffix='.vi.tmp');os.close(fd)
         try:
@@ -438,4 +466,5 @@ def open_chart(path: str | Path, *, trust_javascript: bool = False) -> Chart:
         with ZipFile(path) as z: p=json.loads(z.read('visualization.json'))
     except (ValueError,KeyError,OSError,BadZipFile) as e: raise VIError('VI_OPEN: expected an editable VI archive, not an exported HTML snapshot') from e
     chart=from_spec(p['spec'],{k:decode_frame(v) for k,v in p['datasets'].items()},designs=DesignRegistry(p['designs']),trust_javascript=trust_javascript)
-    chart.width=p.get('width','100%');chart.height=p.get('height',460);return chart
+    chart.width=p.get('width','100%');chart.height=p.get('height',460)
+    return _restore_archive_view_state(chart,p.get('view_state'))

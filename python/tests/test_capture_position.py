@@ -8,7 +8,7 @@ def make():
  return vi.World(d,vi.Points(d.head(2),'x','y'),vi.Bars(d.head(2),'id','y'),time='t',keys='id')
 
 def receipt(chart,index=2):
- return dict(chart_id='chart',revision=7,status='applied',stage='render_finished',metadata_status='current',metadata=deepcopy(chart._frames['frames'][index-1]['metadata']),playback=dict(index=index,key=chart._frames['keys'][index-1],playing=False,in_sync=True,error=None),error=None,recovery_required=False)
+ return dict(chart_id='chart',revision=7,status='applied',stage='render_finished',metadata_status='current',metadata=deepcopy(chart._frames['frames'][index-1]['metadata']),playback=dict(index=index,key=chart._frames['keys'][index-1],playing=False,in_sync=True,error=None),selection=dict(keys=[],active=[],latent=[]),error=None,recovery_required=False)
 
 def test_capture_uses_proved_paused_indices_without_changing_live_recipe(monkeypatch,tmp_path):
  world=make()

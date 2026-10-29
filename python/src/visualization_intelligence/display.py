@@ -16,6 +16,7 @@ def chart_payload(chart: Chart) -> dict:
     if isinstance(chart,Composition):raise VIError('VI_LIVE: update individual chart indices with update_many; replacing the DOM composition is not supported')
     out=dict(option=chart._option,controls=chart._controls,metadata=chart._metadata)
     if chart._frames:out['frames']=chart._frames
+    if getattr(chart,'_selection_keys',None) is not None:out['view_state']=dict(version=1,selection=list(chart._selection_keys))
     if getattr(chart,'_frame_ops',None):out['frame_ops']=chart._frame_ops
     out['evals']=eval_paths(out)
     return out

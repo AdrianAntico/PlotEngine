@@ -9,7 +9,7 @@ from threading import Thread,Condition,Lock
 from queue import Queue,Empty
 from secrets import token_urlsafe
 import json,time
-from copy import deepcopy
+from copy import deepcopy, copy
 from typing import Any,Callable
 from types import MethodType,BuiltinMethodType
 from .core import Chart,dumps,eval_paths,presentation_patch,_UNSET
@@ -317,8 +317,8 @@ class LiveSession:
         The default remains a local model-acknowledged snapshot without browser
         I/O. Opt-in position capture uses two stable readbacks, requires genuine
         paint, paused/in-sync supplied frames and known matching metadata. It
-        stores only the existing frames.index. Selection, native browser edits
-        and playing state are not captured. Multi-output readbacks are observed
+        stores existing frames.index and selected identity keys in the archive
+        UI envelope. Native browser option edits and playing state are not captured. Multi-output readbacks are observed
         sequentially, not atomic or transactional.
         """
         if type(capture_position) is not bool:raise VIError('VI_SNAPSHOT: capture_position requires a boolean')
@@ -354,9 +354,14 @@ class LiveSession:
                 if state.get('metadata_status')!='current' or actual!=expected or playback.get('key')!=chart._frames['keys'][position-1]:
                     raise VIError('VI_SNAPSHOT_CONTEXT: browser frame does not match the retained supplied recipe')
                 captured.append(chart.evolve(index=position,autoplay=False))
-            else:captured.append(chart)
+            else:captured.append(copy(chart))
+        for chart,state in zip(captured,first):
+            selection=state.get('selection')
+            if state.get('selection_error') or not isinstance(selection,dict) or not isinstance(selection.get('keys'),list) or any(not isinstance(k,str) for k in selection['keys']):
+                raise VIError('VI_SNAPSHOT_SELECTION: selected identities are not available as supported keys')
+            chart._selection_keys=tuple(selection['keys'])
         second=[read(i) for i in range(self._chart_count)]
-        fields=('chart_id','revision','status','stage','metadata_status','metadata','playback','error','recovery_required')
+        fields=('chart_id','revision','status','stage','metadata_status','metadata','playback','selection','selection_error','error','recovery_required')
         if any(any(a.get(k)!=b.get(k) for k in fields) for a,b in zip(first,second)):
             raise VIError('VI_SNAPSHOT_CHANGED: browser state changed during capture; pause and retry')
         with self._cv:

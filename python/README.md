@@ -566,3 +566,16 @@ Step/rewind pause first; partial coordinates require a paused acknowledged
 current frame. `live.play()` now preserves registered cadence and loop; pass
 `interval=`/`loop=` only to change them. See the scientific-world example for
 nanosecond coordinates, explicit refusals, deadlines and paint limitations.
+
+Paused interactive captures now preserve selected scientific identity keys in
+VI's existing editable archive storage envelope. The shared scientific
+construction specification and supplied tables are unchanged. Opening/exporting
+the archive restores those keys through the existing native selection API;
+subsequent frame changes retain the same identities, including latent keys.
+Presentation and supplied-data edits preserve this captured UI state. It is not
+scientific metadata or a second chart model. The capture still refuses unproved
+paint, changed selection/context, native selection errors or playing state.
+The known renderer control/selection paint-attribution defect remains a blocker
+to some otherwise visible full playback/capture sequences; no timer is treated
+as paint. Authored/native browser option edits and actively playing state are
+not automatically captured. These additions do not claim full R snapshot parity.

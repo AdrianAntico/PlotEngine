@@ -3,7 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 import polars as pl
-from .core import Chart, _UNSET
+from .core import Chart, _UNSET, _archive_view_state, _restore_archive_view_state
 from ._data import frame, columns, identity, scalar, VIError
 from .design import DesignRegistry
 
@@ -56,6 +56,7 @@ class Composition(Chart):
             from .spec import from_spec
             datasets=dict(self._datasets);datasets.update({k:frame(v) for k,v in data_refs.items()})
             result=from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True)
+            result=_restore_archive_view_state(result,_archive_view_state(self))
             return result.customize(**settings) if settings else result
         if data is None:return self.customize(**settings)
         supplied=frame(data)
