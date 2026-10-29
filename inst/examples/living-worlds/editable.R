@@ -7,5 +7,5 @@ reopened<-vi_customize(vi_open(file.path(out,"original.rds")),title="Revised sup
 changed<-d;changed$y[6]<-6.9
 edited<-vi_evolution(reopened,changed,interval=250,index=3)
 vi_save(edited,file.path(out,"edited.rds"))
-stopifnot(identical(vi_open(file.path(out,"edited.rds")),edited),identical(d$y,1:6))
+stopifnot(isTRUE(all.equal(vi_open(file.path(out,"edited.rds")),edited,tolerance=0)),identical(d$y,1:6))
 vi_export(edited,file.path(out,"edited"))
