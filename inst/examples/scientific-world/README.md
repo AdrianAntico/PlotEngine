@@ -113,3 +113,7 @@ and supplied position in the existing editable archive. `open_chart()` restores
 them, and playback can resume from that supplied state. R retains its existing
 archive/proxy interfaces; this Python capture convenience does not establish
 full cross-language browser-state capture parity.
+
+Rebinding a mounted collection without a new playback group preserves its current
+linked group. An explicit different group still moves the view. This keeps a
+retained R presentation edit from silently disconnecting companion views.
