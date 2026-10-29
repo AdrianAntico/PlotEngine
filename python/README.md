@@ -559,3 +559,10 @@ timeout as success. This limitation is handed to the rendering owner.
 
 
 [Living scientific worlds: named World/vi_world construction, targeted editing, and supplied calendar fixtures](../inst/examples/scientific-world/README.md).
+
+Exact supplied live navigation: `live.seek(time=value, scenario=...)`,
+`live.step(delta=1)` and `live.rewind()` reuse the existing frame registry.
+Step/rewind pause first; partial coordinates require a paused acknowledged
+current frame. `live.play()` now preserves registered cadence and loop; pass
+`interval=`/`loop=` only to change them. See the scientific-world example for
+nanosecond coordinates, explicit refusals, deadlines and paint limitations.

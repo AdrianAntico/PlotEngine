@@ -237,7 +237,7 @@ class LiveSession:
         current=self.state(index=index,timeout=max(.001,end-time.monotonic()))
         if current.get('status') not in ('mounted','applied') or current.get('recovery_required') or not current.get('chart_id'):raise VIError('VI_NOT_READY: browser did not acknowledge a healthy current instance')
         return current
-    def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,**values) -> dict:
+    def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,_context=None,**values) -> dict:
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         end=time.monotonic()+max(0,timeout)
         # Serialize admissions, not ACKs/events/closure. The lifecycle condition
@@ -245,10 +245,12 @@ class LiveSession:
         if not self._admission.acquire(timeout=max(0,end-time.monotonic())):
             with self._cv:
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                if _context is not None:self._navigation_guard(_context)
             raise TimeoutError('VI_ADMISSION_TIMEOUT: command not queued; retry when admission is available or use a longer timeout')
         try:
             with self._cv:
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                if _context is not None:self._navigation_guard(_context)
                 if _retain is not None and len(self._template_pending)>=256:
                     raise RuntimeError('VI_QUEUE: unacknowledged template limit reached')
                 if len(self._inflight | self._waiters.keys())>=256:raise RuntimeError('VI_QUEUE: unacknowledged command limit reached')
@@ -260,6 +262,7 @@ class LiveSession:
                 # close() may finish during encoding. No other admission can
                 # overtake us; ACKs can only release existing capacity.
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+                if _context is not None:self._navigation_guard(_context)
                 # Encoding cannot be interrupted. Refuse an expired positive
                 # budget before assigning identity or committing any ownership.
                 # timeout=0 still permits immediate admission without ACK wait.
@@ -444,10 +447,113 @@ class LiveSession:
         return self._send('append',index=index,params=params,timeout=timeout,_retain={index:None})
     def dispatch_action(self,action: dict,*,index: int=0,timeout: float=10) -> dict:
         return self._send('action',index=index,action=action,timeout=timeout)
-    def seek(self,frame: int,*,index: int=0,timeout: float=10) -> dict:
-        return self._send('seek',index=index,frame=frame,timeout=timeout)
-    def play(self,*,index: int=0,interval: int=1000,loop: bool=False,timeout: float=10) -> dict:
-        return self._send('play',index=index,settings=dict(interval=interval,loop=loop),timeout=timeout)
+    def _navigation_guard(self,context):
+        index,chart,versions=context
+        if self._inflight or self._templates.get(index) is not chart or self._template_versions!=versions:
+            raise VIError('VI_NAV_CHANGED: retained context changed or another command is pending; command not queued')
+    def _navigation_context(self,index):
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        with self._cv:
+            if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            chart=self._templates.get(index)
+            if chart is None or not chart._frames or not chart._frames.get('navigation'):
+                raise VIError('VI_NAV_CONTEXT: known supplied-frame context required')
+            context=(index,chart,dict(self._template_versions));self._navigation_guard(context)
+            return context
+    @staticmethod
+    def _navigation_remaining(end):
+        remaining=end-time.monotonic()
+        if remaining<=0:raise TimeoutError('VI_TIMEOUT: navigation deadline expired before the next command')
+        return remaining
+    @staticmethod
+    def _navigation_deadline(timeout):
+        import math
+        if type(timeout) not in (int,float) or not math.isfinite(timeout) or timeout<0:
+            raise VIError('VI_NAV_TIMEOUT: finite nonnegative timeout required')
+        return time.monotonic()+timeout
+    @staticmethod
+    def _navigation_position(chart,state):
+        p=state.get('playback') or {};position=p.get('index');frames=chart._frames
+        if state.get('status')!='applied' or state.get('error') or state.get('recovery_required') or p.get('playing') is not False or p.get('in_sync') is not True or p.get('error'):
+            raise VIError('VI_NAV_STATE: require a paused, in-sync acknowledged supplied frame')
+        if type(position) is not int or not 1<=position<=len(frames['frames']):
+            raise VIError('VI_NAV_STATE: unknown supplied position')
+        if state.get('metadata_status')!='current' or p.get('key')!=frames['keys'][position-1] or (state.get('metadata') or {}).get('frame')!=frames['frames'][position-1]['metadata'].get('frame'):
+            raise VIError('VI_NAV_STATE: browser key/metadata do not match the retained supplied frame')
+        return position
+    def seek(self,frame: int | None=None,*,time: Any=_UNSET,scenario: Any=_UNSET,index: int=0,timeout: float=10) -> dict:
+        """Seek a one-based frame or exact supplied time/scenario coordinates.
+
+        Partial coordinates retain roles from a paused acknowledged browser
+        frame. No nearest-time interpolation or scientific state is calculated.
+        Returns the existing model receipt; use wait_painted for genuine paint.
+        """
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        if frame is not None:
+            if time is not _UNSET or scenario is not _UNSET or type(frame) is not int or frame<1:
+                raise VIError('VI_SEEK: choose a positive one-based frame or supplied time/scenario')
+            return self._send('seek',index=index,frame=frame,timeout=timeout)
+        if time is _UNSET and scenario is _UNSET:raise VIError('VI_SEEK: supply frame, time or scenario')
+        end=self._navigation_deadline(timeout);context=self._navigation_context(index);chart=context[1];nav=chart._frames['navigation']
+        roles=list(nav['scenario_names'])+[nav['time_name']];values={}
+        if time is not _UNSET:values[nav['time_name']]=time
+        if scenario is not _UNSET:
+            if isinstance(scenario,dict):values.update(scenario)
+            elif len(nav['scenario_names'])==1:values[nav['scenario_names'][0]]=scenario
+            else:raise VIError('VI_SEEK: name supplied scenario roles')
+            if not nav['scenario_names'] or any(n not in nav['scenario_names'] for n in (scenario if isinstance(scenario,dict) else nav['scenario_names'])):
+                raise VIError('VI_SEEK: unknown supplied scenario role')
+        from ._data import transport
+        import polars as pl
+        encoded={}
+        for name,value in values.items():
+            try:
+                column=value.rename(name) if isinstance(value,pl.Series) else pl.Series(name,[value])
+                if len(column)!=1:raise VIError('VI_SEEK: one supplied value per coordinate required')
+                data,types=transport(pl.DataFrame(column),[name]);encoded[name]=(data[name][0],types[name])
+            except (TypeError,ValueError) as error:raise VIError('VI_SEEK: unsupported supplied coordinate: '+str(error)) from error
+        if len(values)<len(roles):
+            state=self.state(index=index,timeout=self._navigation_remaining(end));position=self._navigation_position(chart,state)
+            prior=chart._frames['frames'][position-1]['metadata']['frame']
+            for name in roles:
+                if name not in encoded:encoded[name]=(prior['key'][name],prior['key_types'][name])
+        def compatible(value,kind,actual,actual_kind):
+            if value is None:return actual is None
+            # Category widths are representation details; dates/time zones are not.
+            family=lambda k:'integer' if k.startswith(('Int','UInt')) else 'float' if k.startswith('Float') else 'String' if k.startswith(('Categorical','Enum')) else k
+            return family(kind)==family(actual_kind) and dumps(value)==dumps(actual)
+        matches=[]
+        for at,f in enumerate(chart._frames['frames'],1):
+            key=f['metadata']['frame']
+            if all(compatible(v,k,key['key'][n],key['key_types'][n]) for n,(v,k) in encoded.items()):matches.append(at)
+        if len(matches)!=1:raise VIError('VI_SEEK: coordinates must identify exactly one supplied frame')
+        return self._send('seek',index=index,frame=matches[0],timeout=self._navigation_remaining(end),_context=context)
+    def step(self,delta: int=1,*,index: int=0,timeout: float=10) -> dict:
+        """Pause, then move within the current supplied scenario; never wrap."""
+        if type(delta) is not int or delta==0:raise VIError('VI_STEP: nonzero integer delta required')
+        return self._navigate_relative(delta,index,timeout)
+    def rewind(self,*,index: int=0,timeout: float=10) -> dict:
+        """Pause and return to the first supplied frame of the current scenario."""
+        return self._navigate_relative(None,index,timeout)
+    def _navigate_relative(self,delta,index,timeout):
+        end=self._navigation_deadline(timeout);context=self._navigation_context(index);chart=context[1]
+        state=self.pause(index=index,timeout=self._navigation_remaining(end));position=self._navigation_position(chart,state)
+        nav=chart._frames['navigation'];group=nav['scenario_keys'][position-1];sequence=nav['positions'][nav['scenarios'].index(group)]
+        at=0 if delta is None else sequence.index(position)+delta
+        if not 0<=at<len(sequence):raise VIError('VI_STEP_BOUNDARY: no supplied frame in that direction; paused current frame preserved')
+        return self._send('seek',index=index,frame=sequence[at],timeout=self._navigation_remaining(end),_context=context)
+    def play(self,*,index: int=0,interval: float | None=None,loop: bool | None=None,timeout: float=10) -> dict:
+        """Play supplied states; omitted cadence/loop retain registered settings."""
+        import math
+        settings={}
+        if interval is not None:
+            if type(interval) not in (int,float) or not math.isfinite(interval) or interval<16:
+                raise VIError('VI_PLAY: interval requires at least16 finite milliseconds')
+            settings['interval']=interval
+        if loop is not None:
+            if type(loop) is not bool:raise VIError('VI_PLAY: loop requires a boolean')
+            settings['loop']=loop
+        return self._send('play',index=index,settings=settings,timeout=timeout)
     def pause(self,*,index: int=0,timeout: float=10) -> dict:return self._send('pause',index=index,timeout=timeout)
     def select(self,keys: list[str],*,index: int=0,replace: bool=True,timeout: float=10) -> dict:
         return self._send('select',index=index,keys=keys,settings=dict(replace=replace),timeout=timeout)

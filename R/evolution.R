@@ -88,6 +88,7 @@
   }
  }
  if(is.null(proxy$frame_source)||is.null(p)||is.null(p$id)||is.null(p$key))return(invisible(NULL))
+ if(!is.character(p$key)||length(p$key)!=1L||is.na(p$key)||!is.character(p$id)||length(p$id)!=1L||is.na(p$id))stop("VI_NAV_STATE: one supplied collection/key required",call.=FALSE)
  at<-match(p$key,proxy$frame_keys)
  if(is.na(at))return(invisible(NULL))
  if(is.null(proxy$frame_collection))proxy$frame_collection<-p$id
@@ -283,4 +284,40 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
  p<-proxy$ack$playback
  if(!is.null(p)){settings$autoplay<-isTRUE(p$playing);if(!is.null(p$interval))settings$interval<-p$interval;if(!is.null(p$loop))settings$loop<-p$loop}
  do.call(vi_bind_frames,c(list(proxy=proxy,frames=proxy$frame_source,chart=template,index=if(is.null(proxy$frame_position))1L else proxy$frame_position),settings))
+}
+
+# Resolve only the small existing supplied registry; no observation scans.
+.vi_navigation_sequence <- function(proxy) {
+ .vi_proxy_check(proxy)
+ ack<-vi_state(proxy);if(is.null(ack))ack<-proxy$ack
+ p<-ack$playback
+ if(is.null(proxy$frame_source)||is.null(p)||!identical(ack$status,"applied")||!identical(p$playing,FALSE)||!isTRUE(p$in_sync)||!is.null(p$error)||!is.null(ack$error)||isTRUE(ack$recovery_required)||proxy$sequence>proxy$ack_sequence||!is.null(proxy$frame_pending_sequence))
+  stop("VI_NAV_STATE: await a paused, in-sync supplied-frame acknowledgement before navigation",call.=FALSE)
+ if(!is.character(p$key)||length(p$key)!=1L||is.na(p$key)||!is.character(p$id)||length(p$id)!=1L||is.na(p$id))stop("VI_NAV_STATE: one supplied collection/key required",call.=FALSE)
+ at<-match(p$key,proxy$frame_keys)
+ if(is.na(at)||!identical(p$id,proxy$frame_collection))stop("VI_NAV_STATE: unknown supplied collection/key",call.=FALSE)
+ order<-proxy$frame_settings$frame_order;if(is.null(order))order<-"time"
+ nav<-.vi_frame_navigation(proxy$frame_source,frame_order=order)
+ group<-match(nav$scenario_keys[[at]],nav$scenarios)
+ list(position=at,positions=unlist(nav$positions[[group]],use.names=FALSE))
+}
+#' Step through supplied frames in the current scenario
+#' @param proxy A vi_proxy with a paused browser acknowledgement.
+#' @param delta Nonzero integer number of supplied states. No wrapping or interpolation.
+#' @return Proxy invisibly; observe vi_state for actual application. Pause and await its acknowledgement first when playing.
+#' @export
+vi_step <- function(proxy,delta=1L) {
+ .vi_parameter_number(delta,"delta",integer=TRUE)
+ if(is.null(delta)||delta==0)stop("VI_STEP: nonzero integer delta required",call.=FALSE)
+ current<-.vi_navigation_sequence(proxy);at<-match(current$position,current$positions)+delta
+ if(at<1L||at>length(current$positions))stop("VI_STEP_BOUNDARY: no supplied frame in that direction; current frame preserved",call.=FALSE)
+ vi_seek(proxy,index=current$positions[[at]])
+}
+#' Rewind to the first supplied frame in the current scenario
+#' @param proxy A vi_proxy with a paused browser acknowledgement.
+#' @return Proxy invisibly; no renderer reinitialization. Observe vi_state for actual application.
+#' @export
+vi_rewind <- function(proxy) {
+ current<-.vi_navigation_sequence(proxy)
+ vi_seek(proxy,index=current$positions[[1L]])
 }

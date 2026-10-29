@@ -263,3 +263,5 @@ export(data_only_option)
 export(vi_world)
 
 export(vi_edit_view)
+export(vi_step)
+export(vi_rewind)

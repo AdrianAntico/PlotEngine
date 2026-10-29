@@ -55,3 +55,43 @@ Native ECharts interpolation is visual presentation, not additional calculated s
 Retained edits are separate from live updates: `live=world.serve(); live.show(); live.wait_ready(); receipt=live.update(edited)` explicitly applies a new object. `wait_painted` must observe genuine completion; model_applied is not proof of paint. Existing R/Shiny proxy update APIs stay authoritative. No transactional, sustained-memory or browser-state capture guarantee is added. `paused = live.snapshot(capture_position=True)` captures a paused supplied-frame index only after two stable, genuinely painted readbacks match the retained recipe. It saves existing frame indices without copying observations or capturing selection/playing state. Playing, pending, unpainted, inconsistent or changing outputs refuse. Multi-output observation is sequential, not atomic; arbitrary native browser edits and selection are not captured. Default `live.snapshot()` keeps its local acknowledged-recipe behavior. R saved indices remain authored positions; no R/Shiny position-capture parity is claimed.
 
 Optional Report integration uses the existing public Report adapter in `../living-worlds/report.py`; source values/provenance/fixture limits must accompany reports. No Report runtime dependency or competing reporting system is added. See private evidence for exact installed/browser qualification and preserved failures. No readiness score or competitive superiority is self-awarded.
+
+## Navigate supplied mathematics through the live APIs
+
+Python can select a supplied coordinate without calculating a frame position:
+
+```python
+receipt = live.seek(time=21, scenario="wide")  # These exact roles must be supplied.
+live.step(-1)                               # Pause, then previous supplied state.
+live.rewind()                               # Pause, then first state in this branch.
+live.play()                                 # Preserve registered interval and loop.
+live.play(interval=125, loop=False)          # Explicit presentation cadence.
+live.pause()
+```
+
+These numeric coordinates are an API example, not additional calendar or
+optimization results. For the existing Decision fixture the time role is
+`step`, not calendar time. For the calendar fixture use an actual supplied
+Date value/typed one-element Polars Series and name both cadence and policy
+roles. Nanosecond coordinates may be a one-element native Polars Series;
+Python datetime scalars can truncate precision and will not match a missing
+coordinate. Unsupplied, ambiguous and out-of-scenario boundary moves refuse;
+no nearest-value interpolation is performed. Partial coordinates preserve
+omitted roles from a paused acknowledged current frame. Context changes or
+pending commands refuse before admission. One deadline covers all calls.
+Browser users can still act between commands: this is not a transaction.
+
+A returned model receipt is not a paint receipt. `live.wait_painted(receipt)`
+continues to require the genuine renderer signal and can time out on the
+known renderer-owned multi-view frame-paint issue. Do not catch that timeout
+and call it successful paint. Explicit stable paused capture remains
+`live.snapshot(capture_position=True)`, which refuses unproved paint/context.
+
+In R/Shiny, commands are asynchronous. First pause and observe its actual
+`vi_state(proxy)` acknowledgement; then `vi_step(proxy, -1L)` or
+`vi_rewind(proxy)`. These methods require a paused in-sync acknowledged
+collection, with no outstanding command. They preserve its supplied scenario
+and order, and reuse `vi_seek`. `vi_play(proxy)` already retains registered
+settings when interval/loop are omitted. Neither language reconstructs charts
+or estimates missing scientific states to navigate. Full scientific
+qualification and renderer playback/paint corrections remain separate.
