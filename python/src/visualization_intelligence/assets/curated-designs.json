@@ -1,0 +1,1042 @@
+{
+  "contract": "visualizationintelligence.designs",
+  "version": "1.0",
+  "entries": {
+    "studio": {
+      "name": "studio",
+      "kind": "theme",
+      "version": "1.0",
+      "settings": {
+        "mode": "light",
+        "colors": [
+          "#2458A6",
+          "#E58B42",
+          "#128C83",
+          "#805AD5"
+        ],
+        "font_family": "system-ui, sans-serif",
+        "style": "professional",
+        "fill": "gradient",
+        "native": {
+          "backgroundColor": "#F5F8FC",
+          "tooltip": {
+            "backgroundColor": "#F5F8FC",
+            "borderColor": "#2458A6",
+            "borderWidth": 1,
+            "padding": [
+              12,
+              16
+            ],
+            "textStyle": {
+              "color": "#172D4A"
+            },
+            "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+          },
+          "title": {
+            "textStyle": {
+              "color": "#172D4A",
+              "fontSize": 23,
+              "fontWeight": 700,
+              "fontFamily": "system-ui, sans-serif"
+            },
+            "left": 24,
+            "top": 14
+          },
+          "legend": {
+            "itemGap": 20
+          }
+        }
+      },
+      "native": {
+        "backgroundColor": "#F5F8FC",
+        "color": [
+          "#2458A6",
+          "#E58B42",
+          "#128C83",
+          "#805AD5"
+        ],
+        "textStyle": {
+          "color": "#172D4A",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 13
+        },
+        "title": {
+          "textStyle": {
+            "color": "#172D4A",
+            "fontSize": 23,
+            "fontWeight": 700,
+            "fontFamily": "system-ui, sans-serif"
+          },
+          "subtextStyle": {
+            "color": "#172D4A",
+            "opacity": 0.72,
+            "fontSize": 12
+          },
+          "left": 24,
+          "top": 14
+        },
+        "legend": {
+          "textStyle": {
+            "color": "#172D4A"
+          },
+          "itemGap": 20
+        },
+        "tooltip": {
+          "backgroundColor": "#F5F8FC",
+          "borderColor": "#2458A6",
+          "borderWidth": 1,
+          "padding": [
+            12,
+            16
+          ],
+          "textStyle": {
+            "color": "#172D4A"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#172D4A"
+          },
+          "splitLine": {
+            "show": false
+          }
+        },
+        "valueAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#172D4A"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "rgba(70,95,125,0.13)",
+              "type": "dashed"
+            }
+          }
+        },
+        "line": {
+          "lineStyle": {
+            "width": 3
+          },
+          "symbolSize": 7,
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "bar": {
+          "itemStyle": {
+            "borderRadius": [
+              5,
+              5,
+              0,
+              0
+            ]
+          },
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "scatter": {
+          "symbolSize": 10,
+          "emphasis": {
+            "scale": 1.3
+          }
+        },
+        "pie": {
+          "itemStyle": {
+            "borderColor": "#F5F8FC",
+            "borderWidth": 3
+          },
+          "label": {
+            "color": "#172D4A"
+          }
+        },
+        "toolbox": {
+          "iconStyle": {
+            "borderColor": "#172D4A"
+          },
+          "emphasis": {
+            "iconStyle": {
+              "borderColor": "#2458A6"
+            }
+          }
+        }
+      }
+    },
+    "nocturne": {
+      "name": "nocturne",
+      "kind": "theme",
+      "version": "1.0",
+      "settings": {
+        "mode": "dark",
+        "colors": [
+          "#63D5FF",
+          "#BB9AFF",
+          "#FFBC70",
+          "#5DE4C7"
+        ],
+        "font_family": "system-ui, sans-serif",
+        "style": "professional",
+        "fill": "gradient",
+        "native": {
+          "backgroundColor": "#101A2E",
+          "tooltip": {
+            "backgroundColor": "#101A2E",
+            "borderColor": "#63D5FF",
+            "borderWidth": 1,
+            "padding": [
+              12,
+              16
+            ],
+            "textStyle": {
+              "color": "#EDF5FF"
+            },
+            "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+          },
+          "title": {
+            "textStyle": {
+              "color": "#EDF5FF",
+              "fontSize": 23,
+              "fontWeight": 700,
+              "fontFamily": "system-ui, sans-serif"
+            },
+            "left": 24,
+            "top": 14
+          },
+          "legend": {
+            "itemGap": 20
+          }
+        }
+      },
+      "native": {
+        "backgroundColor": "#101A2E",
+        "color": [
+          "#63D5FF",
+          "#BB9AFF",
+          "#FFBC70",
+          "#5DE4C7"
+        ],
+        "textStyle": {
+          "color": "#EDF5FF",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 13
+        },
+        "title": {
+          "textStyle": {
+            "color": "#EDF5FF",
+            "fontSize": 23,
+            "fontWeight": 700,
+            "fontFamily": "system-ui, sans-serif"
+          },
+          "subtextStyle": {
+            "color": "#EDF5FF",
+            "opacity": 0.72,
+            "fontSize": 12
+          },
+          "left": 24,
+          "top": 14
+        },
+        "legend": {
+          "textStyle": {
+            "color": "#EDF5FF"
+          },
+          "itemGap": 20
+        },
+        "tooltip": {
+          "backgroundColor": "#101A2E",
+          "borderColor": "#63D5FF",
+          "borderWidth": 1,
+          "padding": [
+            12,
+            16
+          ],
+          "textStyle": {
+            "color": "#EDF5FF"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#EDF5FF"
+          },
+          "splitLine": {
+            "show": false
+          }
+        },
+        "valueAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#EDF5FF"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "rgba(170,195,220,0.16)",
+              "type": "dashed"
+            }
+          }
+        },
+        "line": {
+          "lineStyle": {
+            "width": 3
+          },
+          "symbolSize": 7,
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "bar": {
+          "itemStyle": {
+            "borderRadius": [
+              5,
+              5,
+              0,
+              0
+            ]
+          },
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "scatter": {
+          "symbolSize": 10,
+          "emphasis": {
+            "scale": 1.3
+          }
+        },
+        "pie": {
+          "itemStyle": {
+            "borderColor": "#101A2E",
+            "borderWidth": 3
+          },
+          "label": {
+            "color": "#EDF5FF"
+          }
+        },
+        "toolbox": {
+          "iconStyle": {
+            "borderColor": "#EDF5FF"
+          },
+          "emphasis": {
+            "iconStyle": {
+              "borderColor": "#63D5FF"
+            }
+          }
+        }
+      }
+    },
+    "editorial": {
+      "name": "editorial",
+      "kind": "theme",
+      "version": "1.0",
+      "settings": {
+        "mode": "light",
+        "colors": [
+          "#773F66",
+          "#277A78",
+          "#C68142",
+          "#4B5E87"
+        ],
+        "font_family": "Georgia, serif",
+        "style": "scientific",
+        "fill": "flat",
+        "native": {
+          "backgroundColor": "#FCF8F0",
+          "tooltip": {
+            "backgroundColor": "#FCF8F0",
+            "borderColor": "#773F66",
+            "borderWidth": 1,
+            "padding": [
+              12,
+              16
+            ],
+            "textStyle": {
+              "color": "#302836"
+            },
+            "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+          },
+          "title": {
+            "textStyle": {
+              "color": "#302836",
+              "fontSize": 23,
+              "fontWeight": 700,
+              "fontFamily": "Georgia, serif"
+            },
+            "left": 24,
+            "top": 14
+          },
+          "legend": {
+            "itemGap": 20
+          }
+        }
+      },
+      "native": {
+        "backgroundColor": "#FCF8F0",
+        "color": [
+          "#773F66",
+          "#277A78",
+          "#C68142",
+          "#4B5E87"
+        ],
+        "textStyle": {
+          "color": "#302836",
+          "fontFamily": "Georgia, serif",
+          "fontSize": 13
+        },
+        "title": {
+          "textStyle": {
+            "color": "#302836",
+            "fontSize": 23,
+            "fontWeight": 700,
+            "fontFamily": "Georgia, serif"
+          },
+          "subtextStyle": {
+            "color": "#302836",
+            "opacity": 0.72,
+            "fontSize": 12
+          },
+          "left": 24,
+          "top": 14
+        },
+        "legend": {
+          "textStyle": {
+            "color": "#302836"
+          },
+          "itemGap": 20
+        },
+        "tooltip": {
+          "backgroundColor": "#FCF8F0",
+          "borderColor": "#773F66",
+          "borderWidth": 1,
+          "padding": [
+            12,
+            16
+          ],
+          "textStyle": {
+            "color": "#302836"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#302836"
+          },
+          "splitLine": {
+            "show": false
+          }
+        },
+        "valueAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#302836"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "rgba(70,95,125,0.13)",
+              "type": "dashed"
+            }
+          }
+        },
+        "line": {
+          "lineStyle": {
+            "width": 3
+          },
+          "symbolSize": 7,
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "bar": {
+          "itemStyle": {
+            "borderRadius": [
+              5,
+              5,
+              0,
+              0
+            ]
+          },
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "scatter": {
+          "symbolSize": 10,
+          "emphasis": {
+            "scale": 1.3
+          }
+        },
+        "pie": {
+          "itemStyle": {
+            "borderColor": "#FCF8F0",
+            "borderWidth": 3
+          },
+          "label": {
+            "color": "#302836"
+          }
+        },
+        "toolbox": {
+          "iconStyle": {
+            "borderColor": "#302836"
+          },
+          "emphasis": {
+            "iconStyle": {
+              "borderColor": "#773F66"
+            }
+          }
+        }
+      }
+    },
+    "aurora": {
+      "name": "aurora",
+      "kind": "theme",
+      "version": "1.0",
+      "settings": {
+        "mode": "dark",
+        "colors": [
+          "#57F2CF",
+          "#9AA8FF",
+          "#FFC77A",
+          "#F98DB8"
+        ],
+        "font_family": "system-ui, sans-serif",
+        "style": "presentation",
+        "fill": "gradient",
+        "native": {
+          "backgroundColor": "#08242C",
+          "tooltip": {
+            "backgroundColor": "#08242C",
+            "borderColor": "#57F2CF",
+            "borderWidth": 1,
+            "padding": [
+              12,
+              16
+            ],
+            "textStyle": {
+              "color": "#DEFFF6"
+            },
+            "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+          },
+          "title": {
+            "textStyle": {
+              "color": "#DEFFF6",
+              "fontSize": 23,
+              "fontWeight": 700,
+              "fontFamily": "system-ui, sans-serif",
+              "textShadowColor": "#57F2CF",
+              "textShadowBlur": 10
+            },
+            "left": 24,
+            "top": 14
+          },
+          "legend": {
+            "itemGap": 20
+          }
+        }
+      },
+      "native": {
+        "backgroundColor": "#08242C",
+        "color": [
+          "#57F2CF",
+          "#9AA8FF",
+          "#FFC77A",
+          "#F98DB8"
+        ],
+        "textStyle": {
+          "color": "#DEFFF6",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 13
+        },
+        "title": {
+          "textStyle": {
+            "color": "#DEFFF6",
+            "fontSize": 23,
+            "fontWeight": 700,
+            "fontFamily": "system-ui, sans-serif",
+            "textShadowColor": "#57F2CF",
+            "textShadowBlur": 10
+          },
+          "subtextStyle": {
+            "color": "#DEFFF6",
+            "opacity": 0.72,
+            "fontSize": 12
+          },
+          "left": 24,
+          "top": 14
+        },
+        "legend": {
+          "textStyle": {
+            "color": "#DEFFF6"
+          },
+          "itemGap": 20
+        },
+        "tooltip": {
+          "backgroundColor": "#08242C",
+          "borderColor": "#57F2CF",
+          "borderWidth": 1,
+          "padding": [
+            12,
+            16
+          ],
+          "textStyle": {
+            "color": "#DEFFF6"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#DEFFF6"
+          },
+          "splitLine": {
+            "show": false
+          }
+        },
+        "valueAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#DEFFF6"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "rgba(170,195,220,0.16)",
+              "type": "dashed"
+            }
+          }
+        },
+        "line": {
+          "lineStyle": {
+            "width": 3
+          },
+          "symbolSize": 7,
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "bar": {
+          "itemStyle": {
+            "borderRadius": [
+              5,
+              5,
+              0,
+              0
+            ]
+          },
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "scatter": {
+          "symbolSize": 10,
+          "emphasis": {
+            "scale": 1.3
+          }
+        },
+        "pie": {
+          "itemStyle": {
+            "borderColor": "#08242C",
+            "borderWidth": 3
+          },
+          "label": {
+            "color": "#DEFFF6"
+          }
+        },
+        "toolbox": {
+          "iconStyle": {
+            "borderColor": "#DEFFF6"
+          },
+          "emphasis": {
+            "iconStyle": {
+              "borderColor": "#57F2CF"
+            }
+          }
+        }
+      }
+    },
+    "copper": {
+      "name": "copper",
+      "kind": "theme",
+      "version": "1.0",
+      "settings": {
+        "mode": "dark",
+        "colors": [
+          "#EAA76C",
+          "#8FD3CD",
+          "#E9D4A4",
+          "#A4AEF0"
+        ],
+        "font_family": "Georgia, serif",
+        "style": "scientific",
+        "fill": "gradient",
+        "native": {
+          "backgroundColor": "#251E1A",
+          "tooltip": {
+            "backgroundColor": "#251E1A",
+            "borderColor": "#EAA76C",
+            "borderWidth": 1,
+            "padding": [
+              12,
+              16
+            ],
+            "textStyle": {
+              "color": "#FAEBDD"
+            },
+            "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+          },
+          "title": {
+            "textStyle": {
+              "color": "#FAEBDD",
+              "fontSize": 23,
+              "fontWeight": 700,
+              "fontFamily": "Georgia, serif"
+            },
+            "left": 24,
+            "top": 14
+          },
+          "legend": {
+            "itemGap": 20
+          }
+        }
+      },
+      "native": {
+        "backgroundColor": "#251E1A",
+        "color": [
+          "#EAA76C",
+          "#8FD3CD",
+          "#E9D4A4",
+          "#A4AEF0"
+        ],
+        "textStyle": {
+          "color": "#FAEBDD",
+          "fontFamily": "Georgia, serif",
+          "fontSize": 13
+        },
+        "title": {
+          "textStyle": {
+            "color": "#FAEBDD",
+            "fontSize": 23,
+            "fontWeight": 700,
+            "fontFamily": "Georgia, serif"
+          },
+          "subtextStyle": {
+            "color": "#FAEBDD",
+            "opacity": 0.72,
+            "fontSize": 12
+          },
+          "left": 24,
+          "top": 14
+        },
+        "legend": {
+          "textStyle": {
+            "color": "#FAEBDD"
+          },
+          "itemGap": 20
+        },
+        "tooltip": {
+          "backgroundColor": "#251E1A",
+          "borderColor": "#EAA76C",
+          "borderWidth": 1,
+          "padding": [
+            12,
+            16
+          ],
+          "textStyle": {
+            "color": "#FAEBDD"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#FAEBDD"
+          },
+          "splitLine": {
+            "show": false
+          }
+        },
+        "valueAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#FAEBDD"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "rgba(170,195,220,0.16)",
+              "type": "dashed"
+            }
+          }
+        },
+        "line": {
+          "lineStyle": {
+            "width": 3
+          },
+          "symbolSize": 7,
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "bar": {
+          "itemStyle": {
+            "borderRadius": [
+              5,
+              5,
+              0,
+              0
+            ]
+          },
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "scatter": {
+          "symbolSize": 10,
+          "emphasis": {
+            "scale": 1.3
+          }
+        },
+        "pie": {
+          "itemStyle": {
+            "borderColor": "#251E1A",
+            "borderWidth": 3
+          },
+          "label": {
+            "color": "#FAEBDD"
+          }
+        },
+        "toolbox": {
+          "iconStyle": {
+            "borderColor": "#FAEBDD"
+          },
+          "emphasis": {
+            "iconStyle": {
+              "borderColor": "#EAA76C"
+            }
+          }
+        }
+      }
+    },
+    "ink": {
+      "name": "ink",
+      "kind": "theme",
+      "version": "1.0",
+      "settings": {
+        "mode": "light",
+        "colors": [
+          "#223047",
+          "#64748B",
+          "#94A3B8",
+          "#475569"
+        ],
+        "font_family": "system-ui, sans-serif",
+        "style": "minimal",
+        "fill": "flat",
+        "native": {
+          "backgroundColor": "#FFFFFF",
+          "tooltip": {
+            "backgroundColor": "#FFFFFF",
+            "borderColor": "#223047",
+            "borderWidth": 1,
+            "padding": [
+              12,
+              16
+            ],
+            "textStyle": {
+              "color": "#172033"
+            },
+            "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+          },
+          "title": {
+            "textStyle": {
+              "color": "#172033",
+              "fontSize": 23,
+              "fontWeight": 700,
+              "fontFamily": "system-ui, sans-serif"
+            },
+            "left": 24,
+            "top": 14
+          },
+          "legend": {
+            "itemGap": 20
+          }
+        }
+      },
+      "native": {
+        "backgroundColor": "#FFFFFF",
+        "color": [
+          "#223047",
+          "#64748B",
+          "#94A3B8",
+          "#475569"
+        ],
+        "textStyle": {
+          "color": "#172033",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 13
+        },
+        "title": {
+          "textStyle": {
+            "color": "#172033",
+            "fontSize": 23,
+            "fontWeight": 700,
+            "fontFamily": "system-ui, sans-serif"
+          },
+          "subtextStyle": {
+            "color": "#172033",
+            "opacity": 0.72,
+            "fontSize": 12
+          },
+          "left": 24,
+          "top": 14
+        },
+        "legend": {
+          "textStyle": {
+            "color": "#172033"
+          },
+          "itemGap": 20
+        },
+        "tooltip": {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#223047",
+          "borderWidth": 1,
+          "padding": [
+            12,
+            16
+          ],
+          "textStyle": {
+            "color": "#172033"
+          },
+          "extraCssText": "border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.20);"
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#172033"
+          },
+          "splitLine": {
+            "show": false
+          }
+        },
+        "valueAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#172033"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "rgba(70,95,125,0.13)",
+              "type": "dashed"
+            }
+          }
+        },
+        "line": {
+          "lineStyle": {
+            "width": 3
+          },
+          "symbolSize": 7,
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "bar": {
+          "itemStyle": {
+            "borderRadius": [
+              5,
+              5,
+              0,
+              0
+            ]
+          },
+          "emphasis": {
+            "focus": "series"
+          }
+        },
+        "scatter": {
+          "symbolSize": 10,
+          "emphasis": {
+            "scale": 1.3
+          }
+        },
+        "pie": {
+          "itemStyle": {
+            "borderColor": "#FFFFFF",
+            "borderWidth": 3
+          },
+          "label": {
+            "color": "#172033"
+          }
+        },
+        "toolbox": {
+          "iconStyle": {
+            "borderColor": "#172033"
+          },
+          "emphasis": {
+            "iconStyle": {
+              "borderColor": "#223047"
+            }
+          }
+        }
+      }
+    }
+  }
+}

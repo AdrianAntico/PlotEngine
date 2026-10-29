@@ -22,8 +22,13 @@ vi_design_registry <- function() list(contract="visualizationintelligence.design
  invisible(registry)
 }
 vi_design_register <- function(registry,name,settings=list(),native=list(),
- kind=c("preset","theme","style","project","user"),version="1.0",replace=FALSE) {
+ kind=c("preset","theme","style","project","user"),version="1.0",replace=FALSE,extends=NULL) {
  .vi_registry_check(registry);.vi_hl_text(name,"name",FALSE);.vi_hl_text(version,"version",FALSE)
+ if(!is.null(extends)) {
+  parent<-vi_design_inspect(registry,extends)
+  if(missing(kind))kind<-parent$kind
+  settings<-.vi_object_merge(parent$settings,settings);native<-.vi_object_merge(parent$native,native)
+ }
  kind<-match.arg(kind);.vi_hl_named(settings,"settings");.vi_hl_named(native,"native")
  .vi_portable(settings);.vi_portable(native)
  if(name%in%names(registry$entries)&&!isTRUE(replace))stop("Design already registered; explicit replace=TRUE is required",call.=FALSE)
@@ -89,8 +94,15 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(inherits(chart,"vi_proxy"))return(.vi_proxy_restyle(chart,design=design,registry=registry,native=native))
  reference<-design
  if(is.character(design)) {
+  if(is.null(registry))registry<-vi_designs()
   entry<-vi_design_inspect(registry,design)
-  design<-do.call(vi_design,entry$settings)
+  authored<-entry$settings
+  if(entry$kind=="theme") {
+   if(is.null(authored$colors)&&!is.null(entry$native$color))authored$colors<-unlist(entry$native$color,use.names=FALSE)
+   if(is.null(authored$font_family))authored$font_family<-entry$native$textStyle$fontFamily
+   if(is.null(authored$font_size))authored$font_size<-entry$native$textStyle$fontSize
+  }
+  design<-do.call(vi_design,authored)
   if(entry$kind!="theme")design$native<-.vi_object_merge(entry$native,design$native)
  }
  design<-do.call(vi_design,design);.vi_hl_named(native,"native")
@@ -107,6 +119,9 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(config$palette))design$colors<-config$palette
  if(!is.null(config$palette))design$harmony<-"preferred"
  if(!is.null(config$font_size))design$font_size<-config$font_size
+ if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+  if(is.null(config$background)&&is.null(design$native$backgroundColor)&&!is.null(entry$native$backgroundColor))design$native$backgroundColor<-entry$native$backgroundColor
+ }
  dark<-design$mode=="dark"
  if(is.null(design$font_family))design$font_family<-if(design$style=="scientific")"Georgia, serif" else "system-ui, sans-serif"
  fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
@@ -129,6 +144,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  } else if(!is.null(palette))patch$color<-unname(palette)
  patch$animation<-design$interaction=="interactive"
  patch$tooltip$show<-design$interaction=="interactive"
+ if(design$interaction=="quiet"){patch$dataZoom<-vi_clear();patch$toolbox<-list(show=FALSE)}
  gap<-switch(design$spacing,compact=24,roomy=64,normal=44)
  if(!is.null(option$grid3D))patch$grid3D<-list(axisLabel=list(color=fg,fontSize=size),nameTextStyle=list(color=fg,fontSize=size))
  if(!is.null(option$grid)){
@@ -222,7 +238,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(is.null(controls))controls<-vi_controls()
   controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   patch<-.vi_object_merge(patch,entry$native)
+   patch<-.vi_object_merge(entry$native,patch)
    controls$theme<-paste0(entry$name,"@",entry$version)
    controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
@@ -280,4 +296,11 @@ vi_design_combine <- function(registry,names) {
  for(name in names){entry<-vi_design_inspect(registry,name);settings<-.vi_object_merge(settings,entry$settings);native<-.vi_object_merge(native,entry$native)}
  settings$native<-.vi_object_merge(native,if(is.null(settings$native))list() else settings$native)
  do.call(vi_design,settings)
+}
+
+# Built-in values use the existing portable design contract and native theme registration.
+vi_designs <- function() {
+ path<-system.file("designs","curated.json",package="VisualizationIntelligence")
+ if(!nzchar(path))stop("VI_DESIGN: curated designs are not installed",call.=FALSE)
+ vi_design_import(path=path)
 }

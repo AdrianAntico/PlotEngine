@@ -100,6 +100,8 @@
 .vi_evolution_reusable <- function(chart,frames) {
  if(!inherits(chart,"vi_visualization")||!inherits(frames,"vi_supplied_frames"))return(FALSE)
  s<-chart$specification
+ sizes<-lengths(.vi_frame_source(frames)$rows)
+ if(any(s$type=="line")&&length(unique(sizes>240L))>1L)return(FALSE)
  if(!identical(s$kind,"cartesian")||!is.null(s$group)||!is.null(s$diagnostic)||!is.null(s$distribution)||!is.null(s$required_shape))return(FALSE)
  if(length(s$composition$intervals)||any(vapply(s$composition[setdiff(names(s$composition),c("series","intervals"))],length,integer(1))>0L))return(FALSE)
  if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(FALSE)

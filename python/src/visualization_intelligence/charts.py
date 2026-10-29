@@ -6,7 +6,7 @@ from typing import Any, Sequence
 import polars as pl
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
-from .design import merge, design_option, DesignRegistry, theme_name
+from .design import merge, design_option, DesignRegistry, theme_name, designs
 
 
 def _validate_layers(layers: Any) -> None:
@@ -38,6 +38,11 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                selection_group: str | None = None, selection: str = 'multiple', selection_scope: str = 'row', design: dict | str | None = None,
                registry: DesignRegistry | None = None, native: dict | None = None,
                width: str | int = '100%', height: str | int = 460, **settings: Any) -> Chart:
+    if design is None:
+        design='studio'
+        if registry is not None and 'studio' not in registry.inspect():
+            payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries']);registry=DesignRegistry(payload)
+    if isinstance(design,str) and registry is None:registry=designs()
     if layers is not None:_validate_layers(layers)
     tooltip_fields=settings.pop('tooltip_fields',None)
     if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
@@ -93,12 +98,36 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             if 'symbol_size' in l:s['symbolSize']=l['symbol_size']
             if 'labels' in l:s['label']=dict(show=l['labels'])
             if l['type']=='area':s['areaStyle']={}
+            if l['type']=='bar' and selected and selected.get('fill')=='gradient':
+                colors=selected['colors'];color=colors[(gi*len(ls)+j)%len(colors)]
+                if isinstance(color,str) and len(color)==7 and color.startswith('#'):
+                    rgb=[int(color[k:k+2],16) for k in (1,3,5)]
+                    light='#'+''.join(f'{round(v+(255-v)*.28):02x}' for v in rgb)
+                    s.setdefault('itemStyle',{})['color']=dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=light),dict(offset=1,color=color)])
+            if l['type']=='bar' and selected and selected.get('fill')=='flat':
+                s.setdefault('itemStyle',{})['color']=selected['colors'][(gi*len(ls)+j)%len(selected['colors'])]
             if l.get('color'):s['itemStyle']=dict(color=l['color'])
             if key_cols:s.update(viKeyDimension=key_dimension,selectedMode=False if selection=='none' else selection)
             series.append(merge(s,l.get('native',{})))
     semantic=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else {}
     if semantic and semantic.get('labels','auto')!='auto':
         for entry in series:entry['label']=dict(show=semantic['labels']=='all')
+    dense=max((sub.height for sub in groups),default=0)>240 and any(s['type']=='line' for s in series)
+    defaults=dict(tooltip=dict(confine=True,borderWidth=0,padding=[12,16]),toolbox=dict(show=True,right=18,top=48,itemSize=15,feature=dict(saveAsImage=dict(title='Save image',pixelRatio=2))))
+    if dense and settings.get('zoom') is not False and not (selected and selected.get('interaction')=='quiet'):
+        defaults['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)]
+        defaults['grid']=dict(bottom=96)
+        defaults['toolbox']['feature']['dataZoom']=dict(title=dict(zoom='Select range',back='Previous range'),yAxisIndex='none')
+    option=merge(defaults,option)
+    if dense and 'bottom' not in (base.get('grid') or {}):option.setdefault('grid',{})['bottom']=96
+    if dense:option.setdefault('legend',{}).update(bottom=50,top='auto')
+    for si,s in enumerate(series):
+        declared=ls[si%len(ls)]
+        if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
+        if s['type']=='line':
+            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=not dense
+            s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
+        if s['type']=='bar':s.setdefault('label',dict(show=d.height<=24));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
     option.update(dataset=sources,series=series)
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
     if any(l.get('axis')==1 for l in ls):

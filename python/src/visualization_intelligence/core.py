@@ -10,7 +10,7 @@ from typing import Any
 from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 import polars as pl
 from ._data import VIError, encode_frame, decode_frame
-from .design import merge, design_option, DesignRegistry, theme_name
+from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay
 
 # Session authorization. A copied context or a closed scope keeps its own value.
 _trust: contextvars.ContextVar[bool] = contextvars.ContextVar('visualizationintelligence_trust', default=False)
@@ -249,12 +249,13 @@ class Chart:
         values={k:v for k,v in locals().items() if k not in ('self','native') and v is not _UNSET}
         patch={}; controls=dict(self._controls)
         if 'design' in values:
-            d=values['design'];d=self._designs.get(d) if isinstance(d,str) else d
+            registry=self._designs or (designs() if isinstance(values['design'],str) else None)
+            d=values['design'];d=registry.get(d) if isinstance(d,str) else d
             patch=design_option(d)
             for axis,base in [('xAxis3D','xAxis'),('yAxis3D','yAxis'),('zAxis3D','yAxis')]:
                 if axis in self._option and isinstance(patch.get(base),dict):patch[axis]=deepcopy(patch[base])
-            named=isinstance(values['design'],str) and self._designs is not None
-            record=self._designs.inspect(values['design']) if named else None
+            named=isinstance(values['design'],str)
+            record=registry.inspect(values['design']) if isinstance(values['design'],str) else None
             if record and record.get('kind')=='theme':
                 controls['theme']=values['design']
                 controls['registerTheme']=dict(name=values['design'],theme=record.get('native') or {})
@@ -308,6 +309,10 @@ class Chart:
         if description is not _UNSET: patch['aria']=dict(enabled=True,label=dict(description=description or ''))
         if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside'),dict(type='slider')] if zoom else []
         out=_axes(self._option,patch)
+        if palette is not _UNSET or 'design' in values:
+            active=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
+            colors=palette if palette is not _UNSET else (active or {}).get('colors')
+            if colors:out=palette_series(out,colors,fill=(active or {}).get('fill','flat'),recipe=self._recipe)
         if labels is not _UNSET:
             out['series']=[merge(s,dict(label=dict(show=bool(labels)))) for s in out.get('series',[])]
         for field,value in [('symbol_size',symbol_size),('show_symbol',show_symbol),('line_width',line_width)]:
@@ -336,7 +341,7 @@ class Chart:
                 if fn is not None and not isinstance(fn,JS): raise VIError('VI_CALLBACK: wrap trusted JavaScript with vi.JS')
                 controls['on']=[v for v in controls.get('on',[]) if v['event']!=event]
                 if fn is not None: controls['on'].append(dict(event=event,handler=fn,query=None))
-        out=merge(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
+        out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         recipe=deepcopy(self._recipe)
         if recipe:
             recipe['args']=merge(recipe.get('args',{}),{k:v for k,v in values.items() if k!='design'})
@@ -344,7 +349,7 @@ class Chart:
                 if isinstance(values['design'],str): recipe['design']=values['design'];recipe['style']={}
                 else: recipe['design']=None;recipe['style']=deepcopy(values['design'] or {})
             recipe['native']=merge(recipe.get('native',{}),native or {})
-        result=Chart(out,controls=controls,metadata=self._metadata,recipe=recipe,datasets=self._datasets,frames=self._frames,width=self.width,height=self.height,designs=self._designs)
+        result=Chart(out,controls=controls,metadata=self._metadata,recipe=recipe,datasets=self._datasets,frames=self._frames,width=self.width,height=self.height,designs=registry if 'design' in values else self._designs)
         if self._frames:
             if native and any(k in native for k in ('dataset','series')):raise VIError('VI_FRAME_STYLE: rebuild supplied frames for native data/series changes')
             ops=[]
@@ -367,6 +372,9 @@ class Chart:
             if len(signatures)>1 and any(op['path'][0]=='series' for op in prior):raise VIError('VI_FRAME_STYLE: nonuniform series require styling in the Evolution constructor')
             result._frame_ops=prior
         result._selection_keys=self._selection_keys
+        if 'design' in values and self._recipe:
+            persistent={k:v for k,v in self._recipe.get('args',{}).items() if k in ('palette','font_size','font_family','background','foreground','padding','legend','zoom','labels','tooltip','x_formatter','y_formatter','z_formatter','secondary_formatter','tooltip_formatter','tooltip_digits') and k not in values}
+            if persistent:result=result.customize(**persistent)
         return result
     def to_spec(self) -> dict:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='visualizationintelligence.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))

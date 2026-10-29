@@ -1,0 +1,136 @@
+# A finished first chart
+
+Ordinary `Bars`, `Lines`, `Areas` and `Points` start with **studio** unless an explicit legacy R `theme=` is supplied. Your supplied values remain unchanged. Six native-backed profiles share the existing portable design registry; no theme-specific rendering engine is involved.
+
+| Design | Character | Fill |
+|---|---|---|
+| studio | Clear blue/slate, light professional canvas | Gradient bars |
+| nocturne | Navy, cyan and lavender | Gradient bars |
+| editorial | Warm paper, Georgia and plum/teal | Solid |
+| aurora | Deep teal, mint and restrained luminous headings | Gradient bars |
+| copper | Warm dark canvas, copper and cream | Gradient bars |
+| ink | Minimal monochrome, white canvas | Solid |
+
+![Actual installed theme gallery](man/figures/first-five-minutes/themes.jpg)
+
+## Start, customize, keep editing
+
+```python
+"""Run from any working directory: python themes.py NEW_OUTPUT."""
+from pathlib import Path
+import sys
+import polars as pl
+import visualization_intelligence as vi
+
+output = Path(sys.argv[1])
+output.mkdir(parents=True, exist_ok=False)
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "revenue": [42., 58., 51., 72., 68., 84.],
+    "plan": [48., 54., 60., 66., 72., 78.],
+})
+
+for name in vi.designs().inspect():
+    chart = vi.Bars(
+        dt=sales,
+        XVar="month",
+        YVar="revenue",
+        layers=[vi.layer(y="plan", name="Plan")],
+        title="A clearer view of performance",
+        y_label="Revenue",
+        design=name,
+        height=480,
+    )
+    chart.export(output / (name + ".html"))
+    chart.save(output / (name + ".vi"))
+
+registry = vi.designs().register(
+    "research",
+    extends="nocturne",
+    colors=["#FFB454", "#67D4BF"],
+    font_size=15,
+)
+chart = vi.Bars(
+    dt=sales,
+    XVar="month",
+    YVar="revenue",
+    layers=[vi.layer(y="plan", axis=1)],
+    title="Research, your way",
+    design="research",
+    registry=registry,
+    native=vi.options(**{
+        "series[1].lineStyle.width": 4,
+        "yAxis[1].name": "Plan",
+    }),
+)
+registry.export(output / "designs.json")
+chart.save(output / "research.vi")
+reopened = vi.open_chart(output / "research.vi")
+reopened.customize(title="Research, reopened").export(output / "research.html")
+assert reopened.data().equals(sales)
+print(vi.option_keys("tooltip"))
+```
+
+```r
+# Rscript --vanilla themes.R NEW_OUTPUT
+library(data.table)
+library(VisualizationIntelligence)
+
+output <- commandArgs(TRUE)[[1]]
+if (dir.exists(output)) stop("Choose a new output directory")
+dir.create(output, recursive=TRUE)
+sales <- data.table(
+  month=c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  revenue=c(42, 58, 51, 72, 68, 84),
+  plan=c(48, 54, 60, 66, 72, 78)
+)
+registry <- vi_designs()
+for (name in names(vi_design_inspect(registry))) {
+  chart <- Bars(
+    dt=sales,
+    XVar="month",
+    YVar=c("revenue", "plan"),
+    title="A clearer view of performance",
+    y_label="Revenue",
+    design=name,
+    height=480
+  )
+  vi_save(chart, file.path(output, paste0(name, ".html")))
+  vi_save(chart, file.path(output, paste0(name, ".rds")))
+}
+registry <- vi_design_register(
+  registry=registry,
+  name="research",
+  extends="nocturne",
+  settings=list(colors=c("#FFB454", "#67D4BF"), font_size=15)
+)
+chart <- Bars(
+  dt=sales,
+  XVar="month",
+  YVar="revenue",
+  title="Research, your way",
+  design="research",
+  registry=registry,
+  native=vi_options(`series[0].itemStyle.borderRadius`=8)
+)
+vi_save(chart, file.path(output, "research.rds"))
+reopened <- vi_open(file.path(output, "research.rds"))
+vi_save(vi_customize(reopened, title="Research, reopened"), file.path(output, "research.html"))
+print(vi_config_keys("tooltip"))
+```
+
+The complete programs are [themes.py](inst/examples/first-five-minutes/themes.py) and [themes.R](inst/examples/first-five-minutes/themes.R). Run each with a new output directory. Tables are illustrative supplied monthly values, not forecasts or estimates.
+
+## Appropriate controls, without configuration work
+
+Cartesian lines with more than 240 supplied rows get an inside navigator and a slider. Their filter mode is `none`: navigation does not discard supplied observations. Small categorical charts omit the navigator. Dense lines omit ordinary point symbols; `show_symbol=True` / `TRUE` overrides that decision. `zoom=False` / `FALSE` disables the automatic navigator. Saved charts retain these decisions and can be restyled without rebuilding their scientific data.
+
+Small bar charts show values by default; larger categorical tables suppress the automatic labels. Explicit labels, native media/layout, series styling and interaction settings remain available. These are bounded defaults, not automated scientific analysis or a full label-collision/accessibility guarantee.
+
+## Predictable theme inheritance and native escape hatch
+
+`register(..., extends=...)` and `vi_design_register(..., extends=...)` create a new registry with a flattened snapshot of the parent settings. They do not mutate the parent or establish a dynamic inheritance service. Native ECharts theme values form the base; VI presentation and family defaults follow; authored named choices and explicit native options take precedence. Existing series/layer colors remain specific overrides.
+
+Use Python `vi.option_keys("tooltip")` or R `vi_config_keys("tooltip")` for compact property discovery. Python `vi.options(**{"series[1].lineStyle.width":4})` and R `vi_options(\`series[1].lineStyle.width\`=4)` produce ordinary native options, with zero-based component indices. Partial component customization preserves other series and mappings; explicit empty arrays clear, and full native construction/live replacement remain deliberate full-replacement operations. Inspect resolved options through Python `chart.option`, R `vi_plot_option(chart)` and the existing configuration report.
+
+Advanced supplied-state motion, linked selections, composition, native ECharts/GL access and saved editing continue through the same public chart lifecycle. A theme is presentation, never statistical authority.

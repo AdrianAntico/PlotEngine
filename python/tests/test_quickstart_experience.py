@@ -1,0 +1,84 @@
+import json
+from pathlib import Path
+import polars as pl
+import pytest
+import visualization_intelligence as vi
+
+def small():return pl.DataFrame({'month':['Jan','Feb','Mar'],'value':[4.,7.,6.],'other':[3.,5.,4.]})
+def dense():return pl.DataFrame({'x':list(range(300)),'value':list(range(300))})
+
+def test_curated_themes_are_native_registered_distinct_and_editable(tmp_path):
+ registry=vi.designs();assert set(registry.inspect())=={'studio','nocturne','editorial','aurora','copper','ink'}
+ backgrounds=set()
+ for name in registry.inspect():
+  c=vi.Bars(small(),'month','value',design=name);backgrounds.add(c.option['backgroundColor'])
+  assert c._controls['registerTheme']['name']==name and c.data().equals(small())
+  p=tmp_path/(name+'.vi');c.save(p);o=vi.open_chart(p);assert o.option==c.option
+ assert len(backgrounds)==6
+
+def test_snapshot_inheritance_and_native_named_precedence(tmp_path):
+ original=vi.designs();r=original.register('my-lab',extends='aurora',colors=['#FF5500','#223344'],native={'title':{'textStyle':{'fontSize':27}}})
+ c=vi.Bars(small(),'month','value',design='my-lab',registry=r,palette=['#112233'])
+ assert c.option['color']==['#112233']
+ assert c.option['series'][0]['itemStyle']['color']['colorStops'][-1]['color']=='#112233'
+ assert c.option['title']['textStyle']['fontSize']==27 and 'my-lab' not in original.inspect()
+ r.export(tmp_path/'styles.json');assert vi.DesignRegistry.open(tmp_path/'styles.json').get('my-lab')==r.get('my-lab')
+ c=vi.Bars(small(),'month','value',design='aurora',native=vi.options(**{'backgroundColor':'#FFFFFF','title.textStyle.color':'#000000'}))
+ assert c.option['backgroundColor']=='#FFFFFF' and c.option['title']['textStyle']['color']=='#000000'
+
+def test_automatic_density_controls_preserve_authored_choices():
+ c=vi.Lines(dense(),'x','value');assert len(c.option['dataZoom'])==2 and c.option['series'][0]['showSymbol'] is False
+ assert not vi.Bars(small(),'month','value').option.get('dataZoom')
+ explicit=vi.Lines(dense(),'x','value',zoom=False,show_symbol=True,native={'toolbox':{'show':False}})
+ assert explicit.option['dataZoom']==[] and explicit.option['series'][0]['showSymbol'] is True and explicit.option['toolbox']['show'] is False
+ assert c.data().equals(dense())
+
+def test_native_paths_and_discovery_use_pinned_schema():
+ patch=vi.options(**{'series[1].lineStyle.width':4,'tooltip.confine':True})
+ assert patch=={'series':[{}, {'lineStyle':{'width':4}}],'tooltip':{'confine':True}}
+ assert 'formatter' in vi.option_keys('tooltip') and 'smooth' in vi.option_keys(series_type='line')
+ for fields in [{'tooltip':{},'tooltip.show':True},{'__proto__.value':1},{'xAxis[-1].min':0}]:
+  with pytest.raises(ValueError):vi.options(**fields)
+
+def test_themed_frame_motion_keeps_supplied_states_and_edits(tmp_path):
+ d=pl.DataFrame({'t':[0,0,1,1],'id':['a','b','a','b'],'x':[0.,1.,0.,1.],'value':[1.,2.,3.,4.]})
+ c=vi.Points(d,'x','value',keys='id',selection_scope='entity',design='aurora').evolve(time='t',keys='id',index=2)
+ p=tmp_path/'world.vi';c.save(p);o=vi.open_chart(p).customize(design='editorial',symbol_size=17)
+ assert o.data().equals(d) and o.inspect()['position']==c.inspect()['position']
+ assert o.evolve(index=1).option['series'][0]['symbolSize']==17
+
+
+def test_partial_native_components_preserve_supplied_mixed_series_and_axes(tmp_path):
+ d=small();c=vi.Bars(d,'month','value',layers=[vi.layer('other',axis=1)])
+ out=c.customize(native=vi.options(**{'series[1].lineStyle.width':4,'yAxis[1].axisLabel.color':'#881122'}))
+ assert len(out.option['series'])==2 and out.option['series'][0]==c.option['series'][0]
+ assert out.option['series'][1]['id']==c.option['series'][1]['id'] and out.option['series'][1]['encode']==c.option['series'][1]['encode']
+ assert out.option['series'][1]['lineStyle']['width']==4 and len(out.option['yAxis'])==2
+ assert out.option['yAxis'][0]==c.option['yAxis'][0]
+ assert out.data().equals(d)
+ p=tmp_path/'native.vi';out.save(p);r=vi.open_chart(p);assert r.option==out.option
+ changed=d.with_columns(pl.col('other')+1);assert r.update(changed).data().equals(changed)
+ assert c.customize(native={'series':[]}).option['series']==[]
+
+
+def test_implicit_builtin_default_with_separate_registry_preserves_owner():
+ registry=vi.DesignRegistry().register('my-profile',colors=['#112233'])
+ before=registry.to_dict()
+ c=vi.Bars(small(),'month','value',registry=registry)
+ assert c.option['color'] and registry.to_dict()==before
+ assert 'studio' not in registry.inspect()
+
+
+def test_flat_profiles_author_explicit_solid_paint_and_small_labels():
+ for name in ('editorial','ink'):
+  c=vi.Bars(small(),'month','value',design=name)
+  assert c.option['series'][0]['itemStyle']['color']==vi.designs().get(name)['colors'][0]
+  assert c.option['series'][0]['label']['show'] is True
+ assert vi.Bars(small(),'month','value',labels=False).option['series'][0]['label']['show'] is False
+
+
+def test_many_short_groups_do_not_trigger_dense_navigator():
+ d=pl.DataFrame({'x':[0,1,2]*100,'group':[str(g) for g in range(100) for _ in range(3)],'y':[1.,2.,3.]*100})
+ c=vi.Lines(d,'x','y',group='group')
+ assert not c.option.get('dataZoom')
+ assert all(s['showSymbol'] for s in c.option['series'])

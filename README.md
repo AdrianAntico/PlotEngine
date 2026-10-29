@@ -6,7 +6,7 @@ VisualizationIntelligence brings a concise R/Python API, native ECharts and ECha
 
 ![Actual installed VI chart families](man/figures/product-gallery/overview.jpg)
 
-[Visual gallery](GALLERY.md) · [Runnable R/Python cookbook](inst/examples/product-gallery/README.md) · [Python API](python/README.md) · [Capability catalog](inst/catalog/README.md) · [Scientific-world guides](inst/examples/spectacular-worlds/GUIDES.md)
+[Themes and first chart](THEMES.md) � [Visual gallery](GALLERY.md) · [Runnable R/Python cookbook](inst/examples/product-gallery/README.md) · [Python API](python/README.md) · [Capability catalog](inst/catalog/README.md) · [Scientific-world guides](inst/examples/spectacular-worlds/GUIDES.md)
 
 ## A table, a chart, a finished result
 

@@ -84,7 +84,7 @@ def design_option(value: dict | None) -> dict:
                 nameTextStyle=dict(color=t['ink'],fontFamily=t['font_family'],fontSize=t['font_size']),
                 axisLine=dict(lineStyle=dict(color=t['axis_line'])),
                 splitLine=dict(show=t['show_split'],lineStyle=dict(color=t['split'],type=t['split_type'])))
-    legend = dict(textStyle=dict(color=t['ink'],fontFamily=t['font_family'],fontSize=t['font_size']))
+    legend = dict(type='scroll',left='center',top='auto',bottom=12,textStyle=dict(color=t['ink'],fontFamily=t['font_family'],fontSize=t['font_size']))
     if d['style'] == 'presentation': legend['itemGap'] = 22
     elif d['style'] == 'minimal': legend['itemGap'] = 8
     option = dict(color=d['colors'],backgroundColor=t['paper'],textStyle=face,
@@ -98,6 +98,7 @@ def design_option(value: dict | None) -> dict:
         option['tooltip']['show']=False
         option['animation']=False
         option['dataZoom']=[]
+        option['toolbox']=dict(show=False)
     if d['fill']=='gradient':
         option['color'] = [dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=c),dict(offset=1,color=t['paper'])]) for c in d['colors']]
     return merge(option,d['native'])
@@ -116,12 +117,31 @@ class DesignRegistry:
         self._records={};self._entries={}
         for name,record in records.items():
             if record.get('name')!=name or record.get('kind') not in ('theme','style','preset','project','user') or not isinstance(record.get('version'),str):raise VIError('VI_DESIGN: malformed registry entry')
-            value=dict(record.get('settings') or {});value['native']=merge(value.get('native') or {},record.get('native') or {})
+            value=deepcopy(record.get('settings') or {})
+            base=deepcopy(record.get('native') or {})
+            if record['kind']=='theme':
+                for setting,path in [('colors',('color',)),('font_family',('textStyle','fontFamily')),('font_size',('textStyle','fontSize'))]:
+                    inherited=base
+                    for part in path:inherited=inherited.get(part) if isinstance(inherited,dict) else None
+                    if setting not in value and inherited is not None:value[setting]=inherited
+                if value.get('colors'):base['color']=value['colors']
+                for setting,key in [('font_family','fontFamily'),('font_size','fontSize')]:
+                    if value.get(setting) is not None:base.setdefault('textStyle',{})[key]=value[setting]
+            value['native']=merge(base,value.get('native') or {})
             self._entries[name]=design(**value);self._records[name]=deepcopy(record)
-    def register(self,name: str,value: dict | None=None,*,kind: str='preset',version: str='1.0',replace: bool=False,native: dict | None=None,**settings: Any) -> 'DesignRegistry':
+    def register(self,name: str,value: dict | None=None,*,kind: str | None=None,version: str='1.0',replace: bool=False,native: dict | None=None,extends: str | None=None,**settings: Any) -> 'DesignRegistry':
+        if kind is None:kind=self.inspect(extends)['kind'] if extends is not None else 'preset'
         if not name or kind not in ('theme','style','preset','project','user') or not version:raise VIError('VI_DESIGN: valid name/kind/version required')
         if name in self._records and not replace:raise VIError('VI_DESIGN: name exists; use replace=True explicitly')
-        value=design(**(value or settings));extension=merge(value.pop('native'),native or {})
+        authored=deepcopy(value if value is not None else settings)
+        extension=deepcopy(native or {})
+        if extends is not None:
+            parent=self.inspect(extends)
+            authored=merge(parent.get('settings') or {},authored)
+            extension=merge(parent.get('native') or {},extension)
+        design(**authored)
+        extension=merge(authored.pop('native',{}),extension)
+        value=authored
         payload=self.to_dict();payload['entries'][name]=dict(name=name,kind=kind,version=version,settings=value,native=extension)
         return DesignRegistry(payload)
     def get(self,name: str) -> dict:
@@ -137,3 +157,115 @@ class DesignRegistry:
     @classmethod
     def open(cls,path: str | Path) -> 'DesignRegistry':
         return cls(json.loads(Path(path).read_text(encoding='utf-8')))
+
+
+def designs() -> DesignRegistry:
+    """Curated native ECharts themes in the existing portable design registry."""
+    return DesignRegistry.open(Path(__file__).parent/'assets'/'curated-designs.json')
+
+
+def options(**fields: Any) -> dict:
+    """Build literal native ECharts paths; merge/admission remains the normal lifecycle."""
+    import re
+    names=list(fields)
+    for a in names:
+        if any(b.startswith(a+'.') or b.startswith(a+'[') for b in names if b!=a):raise VIError('VI_OPTIONS: overlapping native paths')
+    out={}
+    for path,value in fields.items():
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*(?:\[[0-9]+\])?(?:\.[A-Za-z_][A-Za-z0-9_]*(?:\[[0-9]+\])?)*',path):raise VIError('VI_OPTIONS: invalid native path '+path)
+        parts=[re.fullmatch(r'([A-Za-z_][A-Za-z0-9_]*)(?:\[([0-9]+)\])?',p).groups() for p in path.split('.')]
+        node=out
+        for i,(key,index) in enumerate(parts):
+            if key in ('__proto__','constructor','prototype'):raise VIError('VI_OPTIONS: unsafe key')
+            final=i==len(parts)-1
+            if index is None:
+                if final:node[key]=deepcopy(value)
+                else:node=node.setdefault(key,{})
+            else:
+                array=node.setdefault(key,[]);at=int(index)
+                while len(array)<=at:array.append({})
+                if final:array[at]=deepcopy(value)
+                else:node=array[at]
+    return out
+
+
+def option_keys(component: str | None=None, *, series_type: str | None=None) -> list[str]:
+    """Compact keys from the same pinned ECharts schema used by R vi_config_keys."""
+    from functools import lru_cache
+    schema=_option_schema()
+    if series_type is not None:
+        name=schema['series_types'].get(series_type)
+        if name is None:raise VIError('VI_OPTIONS: unknown series type')
+        return sorted(schema['nodes'][name].get('keys',{}))
+    root=schema['nodes'][schema['root']]['keys']
+    if component is None:return sorted(root)
+    if component not in root:raise VIError('VI_OPTIONS: unknown root component')
+    spec=root[component];names=spec.get('refs',[])+([spec['node']] if spec.get('node') else [])
+    return sorted({k for n in names if n in schema['nodes'] for k in schema['nodes'][n].get('keys',{})})
+
+
+from functools import lru_cache
+@lru_cache(maxsize=1)
+def _option_schema():
+    return json.loads((Path(__file__).parent/'assets'/'echarts-option-6.1.0.json').read_text(encoding='utf-8'))
+
+
+def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None) -> dict:
+    """Repaint generated presentation only; authored native overrides merge later."""
+    if not isinstance(colors,(list,tuple)) or not colors:return option
+    out=dict(option);out['series']=list(option.get('series',[]));recipe=recipe or {}
+    mapped=recipe.get('mapping',{}).get('YVar',[]);base_count=1 if isinstance(mapped,str) else len(mapped)
+    for i,old in enumerate(out['series']):
+        kind=old.get('type')
+        if kind not in ('bar','line','scatter','scatter3D','line3D','boxplot'):continue
+        # Explicit layer colors remain above a general palette preference.
+        authored=False
+        sid=old.get('id','').split(':')
+        if len(sid)>2 and sid[0]=='vi' and sid[2].isdigit():
+            j=int(sid[2])-base_count
+            layers=recipe.get('layers') or []
+            if 0<=j<len(layers):
+                layer=layers[j];native=layer.get('options',layer.get('native',{})) or {}
+                authored=bool(layer.get('color')) or bool((native.get('itemStyle') or {}).get('color')) or bool((native.get('lineStyle') or {}).get('color'))
+        if authored:continue
+        color=colors[i%len(colors)];paint=color
+        if fill=='gradient' and kind=='bar' and isinstance(color,str) and len(color)==7 and color.startswith('#'):
+            rgb=[int(color[k:k+2],16) for k in (1,3,5)]
+            light='#'+''.join(f'{round(v+(255-v)*.28):02x}' for v in rgb)
+            paint=dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=light),dict(offset=1,color=color)])
+        patch=dict(itemStyle=dict(color=paint))
+        if kind in ('line','line3D'):patch['lineStyle']=dict(color=color)
+        out['series'][i]=merge(old,patch)
+    return out
+
+
+def native_overlay(option: dict, patch: dict) -> dict:
+    """Existing native component intent: partial objects preserve untouched components.
+
+    Explicit empty arrays clear; ordinary leaf/data arrays remain exact replacements.
+    Complete native Chart(option) construction and live replaceMerge are unchanged.
+    """
+    if not patch:return option
+    schema=_option_schema();root=schema['nodes'][schema['root']]['keys']
+    components={k for k,v in root.items() if v.get('component_array')}
+    components.update(('series','xAxis3D','yAxis3D','zAxis3D','grid3D'))
+    out=dict(option)
+    for key,value in patch.items():
+        if key not in components or not isinstance(value,(dict,list)):
+            out=merge(out,{key:value});continue
+        if isinstance(value,list) and not value:out[key]=[];continue
+        old=out.get(key);was_list=isinstance(old,list)
+        existing=list(old) if was_list else [old] if isinstance(old,dict) else []
+        incoming=value if isinstance(value,list) else [value]
+        for i,part in enumerate(incoming):
+            at=None
+            if isinstance(part,dict):
+                for identity in ('id','name'):
+                    if identity in part:
+                        hits=[j for j,x in enumerate(existing) if isinstance(x,dict) and x.get(identity)==part[identity]]
+                        if len(hits)==1:at=hits[0];break
+            if at is None:at=i
+            while len(existing)<=at:existing.append({})
+            existing[at]=merge(existing[at],part) if isinstance(existing[at],dict) and isinstance(part,dict) else deepcopy(part)
+        out[key]=existing if was_list or isinstance(value,list) else existing[0]
+    return out

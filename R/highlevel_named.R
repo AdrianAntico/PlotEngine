@@ -80,9 +80,9 @@ vi_bar <- function(data,x,y,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,tit
 
 #' @rdname vi_named
 #' @export
-vi_line <- function(data,x,y,smooth=FALSE,show_symbol=TRUE,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL) .vi_chart_try({
-  .vi_parameter_flag(smooth,"smooth");.vi_parameter_flag(show_symbol,"show_symbol");.vi_parameter_number(line_width,"line_width",0)
-  .vi_named_create(data,x,y,"line",list(smooth=smooth,showSymbol=show_symbol,lineStyle=list(width=line_width)),NULL,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
+vi_line <- function(data,x,y,smooth=FALSE,show_symbol=NULL,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL) .vi_chart_try({
+  .vi_parameter_flag(smooth,"smooth");.vi_parameter_flag(show_symbol,"show_symbol",nullable=TRUE);.vi_parameter_number(line_width,"line_width",0)
+  .vi_named_create(data,x,y,"line",Filter(Negate(is.null),list(smooth=smooth,showSymbol=show_symbol,lineStyle=list(width=line_width))),NULL,group,y_axis,title,theme,palette,x_label,y_label,x_min,x_max,y_min,y_max,legend,zoom,labels,font_size,background,foreground,native,series_options,metadata,controls,layers,secondary_label,x_rotate,tooltip_digits,tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
 })
 
 #' @rdname vi_named

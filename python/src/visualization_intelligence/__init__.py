@@ -4,12 +4,12 @@ from .core import Chart,JS,open_chart,configure
 from .charts import Bars,Lines,Areas,Points,layer
 from .advanced import Surface3D,Points3D,Path3D,Vectors3D,Forest,Distribution,Boxes,Diagnostics,Heatmap,Candles,Pie,Scene,Network,Transitions,Sankey
 from .experience import Display,Tabs,Sections,Evolution,World
-from .design import design,DesignRegistry
+from .design import design,DesignRegistry,designs,options,option_keys
 from .spec import spec,from_spec,validate_spec,modify_spec,write_spec,read_spec
 from .discovery import capabilities,shared_assets,discover
 from .data_only import data_only_option
 __version__='0.1.0'
-__all__=['VIError','materialize','Chart','JS','open_chart','configure','Bars','Lines','Areas','Points','layer','Surface3D','Points3D','Path3D','Vectors3D','Forest','Distribution','Boxes','Diagnostics','Heatmap','Candles','Pie','Scene','Network','Transitions','Sankey','Display','Tabs','Sections','Evolution','World','design','DesignRegistry','spec','from_spec','validate_spec','modify_spec','write_spec','read_spec','capabilities','shared_assets','discover','data_only_option','LiveSession']
+__all__=['VIError','materialize','Chart','JS','open_chart','configure','Bars','Lines','Areas','Points','layer','Surface3D','Points3D','Path3D','Vectors3D','Forest','Distribution','Boxes','Diagnostics','Heatmap','Candles','Pie','Scene','Network','Transitions','Sankey','Display','Tabs','Sections','Evolution','World','design','DesignRegistry','designs','options','option_keys','spec','from_spec','validate_spec','modify_spec','write_spec','read_spec','capabilities','shared_assets','discover','data_only_option','LiveSession']
 
 
 def __getattr__(name):

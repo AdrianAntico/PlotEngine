@@ -8,7 +8,7 @@ from typing import Any
 import polars as pl
 from ._data import VIError, frame, transport
 from .core import Chart, JS, authorized_js, trust_enabled
-from .design import DesignRegistry, merge
+from .design import DesignRegistry, merge, designs as curated_designs
 
 _FIELDS={'contract','version','family','data','mapping','args','layers','style','native','children','interactions','frames','design'}
 
@@ -93,7 +93,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
     if type(trust_javascript) is not bool:raise VIError('VI_TRUST: trust_javascript requires True or False')
     # The keyword is the same boolean as configure(), for one call.
     trust_javascript=trust_javascript or trust_enabled()
-    validate_spec(s);data=data or {};designs=designs or DesignRegistry();family=s['family']
+    validate_spec(s);data=data or {};designs=designs if designs is not None else curated_designs();family=s['family']
     if s.get('frames'):
         from .experience import _evolve
         return _evolve(s,data,designs,trust_javascript=trust_javascript)

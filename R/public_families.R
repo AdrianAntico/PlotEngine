@@ -7,6 +7,7 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
 .vi_public_finish <- function(chart,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,
  labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,z_formatter=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ if(is.null(design))design<-"studio"
  if(!is.null(design))chart<-vi_design_apply(chart,design,registry)
  fields<-setdiff(names(formals(.vi_public_finish)),c("chart","design","registry","width","height"))
  values<-mget(fields,envir=environment(),inherits=FALSE)

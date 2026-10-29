@@ -5,12 +5,17 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs
 from .charts import Bars, Lines, layer
 
 
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
+    if d is None:
+        d='studio'
+        if registry is not None and 'studio' not in registry.inspect():
+            payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries']);registry=DesignRegistry(payload)
+    if isinstance(d,str) and registry is None:registry=designs()
     placement={n:settings.pop(n) for n in ('width','height') if n in settings}
     selected=registry.get(d) if isinstance(d,str) and registry else d if isinstance(d,dict) else None
     base=design_option(selected);face=tokens(selected)
@@ -24,6 +29,7 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True),**placement)
+    if isinstance(d,str) and registry and registry.inspect(d)['kind']=='theme':c._controls.update(theme=d,registerTheme=dict(name=d,theme=registry.inspect(d).get('native') or {}))
     return c.customize(native=native,**settings)
 
 

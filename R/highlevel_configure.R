@@ -217,8 +217,16 @@
   for(i in seq_along(series)) {
     item<-series[[i]];prior<-preview_series[[i]];patch<-list(type=item$type)
     if(!is.null(item$name))patch$name<-item$name
+    # Explicit palette must reach native line/scatter paint, not just root color.
+    # Component and native overrides still resolve above this family patch.
+    if(!is.null(config$palette)&&length(config$palette)&&item$type%in%c("line","scatter")&&is.null(core$specification$aesthetics$color_by)) {
+      color<-config$palette[[((i-1L)%%length(config$palette))+1L]]
+      component<-if(length(core$specification$components)>=i)core$specification$components[[i]] else NULL
+      if(is.null(component$options$itemStyle$color))patch$itemStyle$color<-color
+      if(item$type=="line"&&is.null(component$options$lineStyle$color))patch$lineStyle$color<-color
+    }
     patch$label<-.vi_config_labels(config$labels)
-    if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-TRUE
+    if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-nrow(chart$prepared$data)<=24L
     if(item$type=="bar"&&is.null(config$labels$position)&&is.null(item$label$position))patch$label$position<-"outside"
     # Outside marks use a range-aware reading. Supplied values stay exact.
     explicit_read<-!is.null(item$label$formatter)||!is.null(config$native_series$label$formatter)||!is.null(item$encode$label)
@@ -319,6 +327,7 @@
     ordinary$grid<-if(length(patches)==1L&&!is.null(names(base$grid)))patches[[1L]] else patches
   }
   ordinary$series<-shared
+  ordinary<-.vi_presentation_merge(.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom),ordinary)
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
   resolved<-vi_resolve_config(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),

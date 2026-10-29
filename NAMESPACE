@@ -270,3 +270,7 @@ export(vi_snapshot)
 
 export(Sankey)
 export(Network)
+
+export(vi_designs)
+
+export(vi_options)
