@@ -68,11 +68,13 @@ class Composition(Chart):
                index: Any = _UNSET) -> 'Composition':
         """Revise existing players; static panels remain unchanged.
 
-        Replace supplied tables with update(data/data_refs) first. This is a
-        retained edit, not live application or a capture of browser position.
+        Supplying data explicitly replaces every primary table through update,
+        then revises existing players. Use update(data_refs=...) for heterogeneous
+        tables. With data omitted, static panels remain the same objects. This
+        is a retained edit, not live application or browser-position capture.
         """
-        if data is not None:raise VIError('VI_EVOLUTION: use display.update(data or data_refs) before editing player controls')
         settings={k:v for k,v in locals().items() if k not in ('self','data') and v is not _UNSET}
+        if data is not None:return self.update(data).evolve(**settings)
         found=0
         def visit(node):
             nonlocal found

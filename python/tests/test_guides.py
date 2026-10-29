@@ -26,3 +26,15 @@ def test_world_and_changed_guide_recompile():
 @pytest.mark.parametrize('guide',[{'bad':'text'},{'text':['text']},{'xlim':['lo']},{'text':'missing'}])
 def test_bad_guide_refuses(guide):
  with pytest.raises(ValueError):vi.Points(supplied(),'x','y').evolve(time='t',keys='id',guide=guide)
+
+
+def test_world_evolve_data_reuses_existing_update_and_preserves_position(tmp_path):
+ d=supplied();w=vi.World(d,vi.Points(d,'x','y'),vi.Lines(d,'x','y'),time='t',keys='id',guide={'text':'text'},index=2)
+ path=tmp_path/'world.vi';w.save(path);o=vi.open_chart(path)
+ modified=d.with_columns(pl.lit('Edited explanation only').alias('text'))
+ v=o.evolve(modified,interval=750)
+ for c in v.charts:
+  assert c._frames['index']==2 and c._frames['interval']==750
+  assert 'Edited explanation only' in c._option['title']['subtext']
+  assert c.data().select('t','id','x','y').equals(d.select('t','id','x','y'))
+ assert o.charts[0].data().equals(d)

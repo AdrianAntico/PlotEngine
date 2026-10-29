@@ -45,3 +45,9 @@ alone is never described as a live update. Report consumers can embed ordinary
 exported HTML, preserve the existing editable archive and shared specification,
 and render the authored paused state as their static fallback. VI does not
 publish a report or transfer a chart's scientific authority to ReportIntelligence.
+
+An ordinary Python World can replace its supplied table and timing in one call:
+`reopened.evolve(revised_prepared, interval=850)`. This delegates to the existing
+all-view `update(data)` operation, retaining exact supplied positions. For a
+heterogeneous display use `update(data_refs=...)` so unrelated tables are not
+replaced. No live update or current-position capture is implied.
