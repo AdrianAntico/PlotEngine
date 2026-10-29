@@ -38,6 +38,8 @@ vi_save(edited, "revised.rds")
 vi_save(edited, "revised.html")
 ```
 
+R worlds propagate the requested height into the existing htmlwidgets sizing policy as well as board cells, and default to640px panels to accommodate the existing native source/currentness captions and frame controls. The example uses named short axes, bottom legends and660px panels; this keeps the plot readable without suppressing scientific context.
+
 R `vi_edit_view` uses a one-based leaf index across existing boards/tabs/sections/layouts. Optional `frames=` replaces only the selected player's supplied states. It delegates to ordinary evolution/customization; no browser application occurs. R world construction snapshots the supplied frame structure once through the existing semantic owner. Native/process structures keep their existing constructors and explicit roles. Saved R equality uses `all.equal(tolerance=0)` because restored data.table internal pointers are not identical objects.
 
 ## Calendar flagship fixture and runnable files

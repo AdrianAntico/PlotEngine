@@ -14,7 +14,7 @@
 #' @export
 vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
  loop=FALSE,autoplay=FALSE,show_controls=TRUE,index=1L,frame_order="time",
- playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=460,metadata=list(),caption=NULL) {
+ playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL) {
  views<-list(...)
  if(!length(views)||any(!vapply(views,inherits,logical(1),"vi_visualization")))
   stop("VI_WORLD: supply retained mapped chart templates; process/native views use existing vi_evolution",call.=FALSE)
@@ -34,8 +34,10 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
    view<-vi_customize(view,native=.vi_object_merge(list(title=list(subtext=text),grid=list(top=100)),view$specification$options))
   }
   if(linked_selection)view<-vi_selection(view,keys=keys,scope="entity")
-  vi_evolution(view,frames,index=index,interval=interval,loop=loop,autoplay=autoplay,
-    show_controls=show_controls,playback_group=group,frame_order=frame_order)
+  player<-vi_evolution(view,frames,index=index,interval=interval,loop=loop,autoplay=autoplay,
+    show_controls=show_controls,playback_group=group,frame_order=frame_order,height=height)
+  player$sizingPolicy$defaultHeight<-height
+  player
  })
  vi_board(lapply(players,function(p)vi_panel(p,height=paste0(height,"px"))),columns=columns,
    link=if(linked_selection)selected else NULL,link_mode="selection")

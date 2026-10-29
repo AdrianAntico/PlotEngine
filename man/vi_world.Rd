@@ -4,7 +4,7 @@
 \usage{vi_world(data, ..., time, keys, scenario = NULL, columns = 2L,
  interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
  index = 1L, frame_order = "time", playback_group = NULL,
- selection_group = NULL, linked_selection = TRUE, height = 460, metadata = list(), caption = NULL)}
+ selection_group = NULL, linked_selection = TRUE, height = 640, metadata = list(), caption = NULL)}
 \arguments{
 \item{data}{Supplied prepared state table.}
 \item{...}{Retained mapped chart templates.}

@@ -32,3 +32,25 @@ test_that("world captions use existing native subtitles with explicit precedence
  explicit<-vi_world(d,vi_line(d[1],"x","y",native=list(title=list(subtext=explicit_text))),time="t",keys="id",caption="Default")
  expect_identical(explicit$panels[[1]]$widget$x$option$title$subtext,explicit_text)
 })
+
+test_that("world panel height propagates to native htmlwidgets sizing policy",{
+ d<-data.table::data.table(t=c(0,1),id=c("A","A"),x=c(1,2),y=c(2,3))
+ w<-vi_world(d,vi_line(d[1],"x","y"),time="t",keys="id")
+ expect_identical(w$panels[[1]]$widget$sizingPolicy$defaultHeight,640)
+ custom<-vi_world(d,vi_line(d[1],"x","y"),time="t",keys="id",height=660)
+ expect_identical(custom$panels[[1]]$widget$sizingPolicy$defaultHeight,660)
+ expect_identical(custom$panels[[1]]$widget$height,"100%")
+})
+
+test_that("world height survives saved data replacement and targeted edits",{
+ d<-data.table::data.table(t=c(0,1),id=c("A","A"),x=c(1,2),y=c(2,3))
+ w<-vi_world(d,vi_line(d[1],"x","y"),time="t",keys="id",height=660)
+ path<-tempfile(fileext=".rds");vi_save(w,path)
+ changed<-data.table::copy(d);changed$y[2]<-3.25
+ rebuilt<-vi_evolution(vi_open(path),changed,interval=400)
+ edited<-vi_edit_view(rebuilt,1L,title="Retained height")
+ vi_save(edited,path,overwrite=TRUE);restored<-vi_open(path)
+ expect_identical(restored$panels[[1]]$widget$sizingPolicy$defaultHeight,660)
+ expect_identical(attr(restored$panels[[1]]$widget,"vi_evolution_recipe")$settings$height,660)
+ expect_identical(restored$panels[[1]]$widget$height,660)
+})
