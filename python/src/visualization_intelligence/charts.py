@@ -9,11 +9,27 @@ from .core import Chart, JS
 from .design import merge, design_option, DesignRegistry, theme_name
 
 
+def _validate_layers(layers: Any) -> None:
+    """Check only the reusable layer envelope, never supplied observations."""
+    if not isinstance(layers,list):raise VIError('VI_LAYER: supply a list of vi.layer objects; [] removes added layers')
+    for i,l in enumerate(layers):
+        prefix=f'VI_LAYER: layer {i}: '
+        if not isinstance(l,dict):raise VIError(prefix+'requires an object; use vi.layer(y)')
+        if not isinstance(l.get('y'),str) or not l['y']:raise VIError(prefix+'requires a nonempty y column name')
+        if l.get('type') not in ('bar','line','area','scatter'):raise VIError(prefix+'type is bar, line, area or scatter; use vi.layer(y) for defaults')
+        if type(l.get('axis',0)) is not int or l.get('axis',0) not in (0,1):raise VIError(prefix+'axis is integer 0 or 1')
+        if 'native' in l and 'options' in l:raise VIError(prefix+'supply native or shared options once')
+        for key in ('native','options'):
+            if key in l and not isinstance(l[key],dict):raise VIError(prefix+key+' requires an ECharts option object')
+
+
 def layer(y: str, type: str = 'line', *, axis: int = 0, name: str | None = None,
           stack: str | None = None, color: str | None = None, native: dict | None = None) -> dict:
     if type not in ('bar','line','area','scatter'): raise VIError('VI_LAYER: use bar, line, area or scatter')
-    if axis not in (0,1): raise VIError('VI_AXIS: axis is 0 or 1')
-    return dict(y=y,type=type,axis=axis,name=name,stack=stack,color=color,native=native or {})
+    if axis not in (0,1):raise VIError('VI_AXIS: axis is 0 or 1')
+    value=dict(y=y,type=type,axis=axis,name=name,stack=stack,color=color,native={} if native is None else native)
+    _validate_layers([value])
+    return value
 
 
 def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
@@ -22,6 +38,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                selection_group: str | None = None, selection: str = 'multiple', selection_scope: str = 'row', design: dict | str | None = None,
                registry: DesignRegistry | None = None, native: dict | None = None,
                width: str | int = '100%', height: str | int = 460, **settings: Any) -> Chart:
+    if layers is not None:_validate_layers(layers)
     tooltip_fields=settings.pop('tooltip_fields',None)
     if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
         raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')

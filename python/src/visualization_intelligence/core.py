@@ -358,6 +358,8 @@ class Chart:
         if not self._recipe or not self._recipe.get('data'):raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
         from .spec import from_spec, _refs
         from ._data import frame
+        from .charts import _validate_layers
+        if layers is not _UNSET:_validate_layers(layers)
         datasets=dict(self._datasets)
         if data is not None:datasets[self._recipe['data']]=frame(data)
         specification=self.to_spec()

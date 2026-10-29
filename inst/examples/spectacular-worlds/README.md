@@ -85,3 +85,5 @@ The renderer-owner handoff remains open. Never treat target paint as peer paint.
 Saving `edited` records the explicitly captured-before-edit retained recipe and
 its requested edit, not a new browser observation. A fresh browser-state capture
 still requires every relevant output to be genuinely settled.
+
+Malformed reusable layer envelopes refuse with `VI_LAYER` and the zero-based layer index before new table materialization. Use `vi.layer("column")` for defaults; shared-spec objects explicitly name `y` and `type`, with integer axis 0 or 1 and an object for `options`. This checks mapping/transport structure, not supplied analytical observations. Full native series properties remain available inside the option object.

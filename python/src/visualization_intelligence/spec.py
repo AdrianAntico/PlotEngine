@@ -29,6 +29,9 @@ def validate_spec(s: dict) -> None:
     if set(s.get('mapping') or {})&set(s.get('args') or {}):raise VIError('SPEC_ARGUMENT: duplicated mapping/argument')
     if set(s.get('args') or {})&{'data','dt','native','options','layers','controls'}:raise VIError('SPEC_ARGUMENT: reserved argument')
     if not isinstance(s.get('layers',[]),list) or not isinstance(s.get('children',[]),list):raise VIError('SPEC_STRUCTURE: children/layers are arrays')
+    if s.get('layers'):
+        from .charts import _validate_layers
+        _validate_layers(s['layers'])
     for child in s.get('children',[]):validate_spec(child)
 
 
