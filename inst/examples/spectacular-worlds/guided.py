@@ -14,7 +14,7 @@ def build(source, frontiers=None):
     fft=vi.World(phase,
         vi.Points(phase.head(3),'real','imag',group='frequency',title='A shift becomes phase',x_label='Real',y_label='Imaginary',symbol_size=18,legend='bottom',xlim=[-1.2,1.2],ylim=[-1.2,1.2],native={**MOTION,'grid':{'containLabel':False,'outerBoundsMode':'none','left':65,'top':150,'width':260,'height':260},'media':[{'query':{'maxWidth':440},'option':{'grid':{'width':210,'height':210}}}]}),
         vi.Bars(phase.head(3),'frequency',['real','imag'],title='The same supplied coefficients',legend='bottom',native=MOTION),
-        time='shift',scenario='direction',keys='frequency',guide=GUIDE,interval=850,height=560,
+        time='shift',scenario='direction',keys='frequency',guide=GUIDE,interval=850,height=700,
         caption='MathI FFT; shift is NOT elapsed time; confidence not established.')
     d=pl.read_csv(source/'probability.csv').with_columns(
         pl.when(pl.col('location')<0).then(pl.lit('1 / Locate the mass')).when(pl.col('location')==0).then(pl.lit('2 / Read density and cumulative mass together')).otherwise(pl.lit('3 / Change perspective, then rewind')).alias('chapter'),
@@ -23,7 +23,7 @@ def build(source, frontiers=None):
     laws=vi.World(d,
         vi.Lines(d.head(99),'quantile','density',title='Where probability lives',x_label='Value',y_label='Density',native=MOTION),
         vi.Lines(d.head(99),'quantile','cumulative',title='How mass accumulates',x_label='Value',y_label='Cumulative probability',ylim=[0,1],native=MOTION),
-        time='location',scenario='spread',keys='level',guide={**GUIDE,'xlim':['view_min','view_max']},interval=850,height=560,
+        time='location',scenario='spread',keys='level',guide={**GUIDE,'xlim':['view_min','view_max']},interval=850,height=700,
         caption='PE assumed normal laws. Distribution mass is NOT a confidence interval.')
     views=[fft,laws];titles=['Fourier motion','Probability evolution']
     if frontiers is not None:
@@ -38,7 +38,7 @@ def build(source, frontiers=None):
             vi.Points(units.head(3),'resource','outcome',title='Returned allocations and outcomes',symbol_size=18,native=MOTION),
             vi.Bars(units.head(3),'unit_id','resource',title='Allocation by persistent unit',native=MOTION),
             vi.Points(units.head(3),'resource','marginal',title='Owner-returned marginal',native=MOTION),
-            time='step',scenario='scenario',keys='unit_id',guide=GUIDE,interval=850,height=560,
+            time='step',scenario='scenario',keys='unit_id',guide=GUIDE,interval=850,height=700,
             caption='Qualified deterministic DI fixture. Traversal is NOT calendar time. Uncertainty UNAVAILABLE.')
         views.append(decision);titles.append('Decision branches')
     return vi.Tabs(*views,titles=titles,height=620,label='Explore the supplied mathematics')

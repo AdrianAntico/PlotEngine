@@ -31,6 +31,7 @@ def guide_option(option, data, guide):
             targets=a if isinstance(a,list) else [a]
             if len(targets)!=1:raise VIError('VI_GUIDE: choose one Cartesian axis for supplied viewport')
             targets[0].update(min=values[0],max=values[1])
+            targets[0].setdefault('axisLabel',{}).update(showMinLabel=False,showMaxLabel=False)
     if cue:
         title=out.setdefault('title',{})
         if isinstance(title,list):

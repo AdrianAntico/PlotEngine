@@ -26,7 +26,7 @@
    if(anyNA(values)||any(!is.finite(values))||values[1]>=values[2])stop("VI_GUIDE: supplied viewport limits must be finite and increasing",call.=FALSE)
    axis<-paste0(substr(role,1,1),"Axis");axes<-option[[axis]]
    if(is.null(axes)||length(axes)!=1L)stop("VI_GUIDE: choose one existing Cartesian axis for supplied viewport",call.=FALSE)
-   axes[[1]]$min<-values[1];axes[[1]]$max<-values[2];option[[axis]]<-axes;patch[[axis]]<-axes
+   axes[[1]]$min<-values[1];axes[[1]]$max<-values[2];axes[[1]]$axisLabel$showMinLabel<-FALSE;axes[[1]]$axisLabel$showMaxLabel<-FALSE;option[[axis]]<-axes;patch[[axis]]<-axes
   }
  }
  if(length(cue)) {
