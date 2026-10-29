@@ -116,7 +116,7 @@ class Composition(Chart):
             else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
         return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
                            height=self.height,width=self.width,label=self.label)
-    def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])
+    def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',titles=list(self.titles),children=[c.inspect() for c in self.charts])
 
 def Display(*charts: Chart, columns: int=2, titles: list[str] | None=None,height=460,width='100%') -> Composition:
     return Composition(list(charts),columns=columns,titles=titles,height=height,width=width)

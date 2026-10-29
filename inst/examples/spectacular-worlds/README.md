@@ -91,3 +91,19 @@ engine failure/recovery and offscreen/compositor guarantees remain separately
 qualified; this bounded witness is not general production acceptance.
 
 Malformed reusable layer envelopes refuse with `VI_LAYER` and the zero-based layer index before new table materialization. Use `vi.layer("column")` for defaults; shared-spec objects explicitly name `y` and `type`, with integer axis 0 or 1 and an object for `options`. This checks mapping/transport structure, not supplied analytical observations. Full native series properties remain available inside the option object.
+
+## Inspect retained scientific position and selected identities
+
+`opened.inspect()` now includes stable `titles` alongside composition children.
+At each leaf, `position` describes the retained one-based index, frame key, label
+and exact typed supplied coordinates. `view_state` is the existing saved selection
+envelope: `None` means no selection was retained; `selection=[]` is an explicitly
+retained empty selection. These are detached readbacks; changing them cannot edit
+the chart. Encoded identity keys are stable identities, not display labels.
+
+This method performs no live browser read. For a current observation, explicitly
+pause and genuinely settle the display, call `live.snapshot(capture_position=True)`,
+then inspect that returned retained chart. Ordinary `live.snapshot()` returns the
+retained recipes and does not assert their positions match a moving browser.
+Save/open preserves the same existing state envelope; no new persistence format
+or scientific metadata is introduced.

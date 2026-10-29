@@ -189,10 +189,27 @@ class Chart:
     @property
     def metadata(self) -> dict | None: return deepcopy(self._metadata)
     def inspect(self) -> dict:
+        """Describe the retained recipe; this never reads a live browser.
+
+        view_state is the existing saved selection envelope, or None when no
+        selection was retained. position is the authored/captured supplied frame,
+        not a playback observation. Returned values may be edited independently.
+        """
+        position=None
+        if self._frames:
+            fr=self._frames;index=fr.get('index',1)
+            if type(index) is int and 1<=index<=len(fr.get('frames',[])):
+                at=index-1;keys=fr.get('keys',());labels=fr.get('labels',())
+                metadata=fr['frames'][at].get('metadata') or {}
+                position=dict(index=index,count=len(fr['frames']),
+                    key=deepcopy(keys[at]) if at<len(keys) else None,
+                    label=deepcopy(labels[at]) if at<len(labels) else None,
+                    coordinate=deepcopy((metadata.get('frame') or {}).get('key')))
         return dict(family=self._recipe.get('family','native') if self._recipe else 'native',binding='retained; no live browser update',
                     series=[dict(id=s.get('id'),type=s.get('type')) for s in self._option.get('series',[])],
                     datasets={k:{'rows':v.height,'schema':{n:str(t) for n,t in v.schema.items()}} for k,v in self._datasets.items()},
                     metadata=self.metadata,frames=len(self._frames['frames']) if self._frames else 0,
+                    view_state=_archive_view_state(self),position=position,
                     mapping=deepcopy(self._recipe.get('mapping',{})) if self._recipe else {},
                     native_keys=list(self._option),design=self._recipe.get('design') if self._recipe else None,
                     handlers=[v['event'] for v in self._controls.get('on',[])])
