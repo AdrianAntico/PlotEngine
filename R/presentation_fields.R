@@ -1,6 +1,6 @@
 # Named presentation conveniences compile to the existing option resolver.
 .vi_presentation_patch <- function(option,values,provided,complete=TRUE) {
- if(!any(c("x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width")%in%provided))return(list())
+ if(!any(c("x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width","symbol_size","show_symbol","line_width")%in%provided))return(list())
  out<-list()
  component<-function(key,patch,at=NULL) {
   old<-out[[key]]
@@ -46,6 +46,20 @@
   if("label_overlap"%in%provided)for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
    component(key,list(axisLabel=list(hideOverlap=if(is.null(values$label_overlap))vi_clear() else values$label_overlap)))
   }
+ }
+ for(field in intersect(provided,c("symbol_size","show_symbol","line_width"))) {
+  value<-values[[field]]
+  if(field=="show_symbol") {
+   if(!is.logical(value)||length(value)!=1L||is.na(value))stop("VI_STYLE: show_symbol requires TRUE or FALSE",call.=FALSE)
+  } else if(!is.numeric(value)||length(value)!=1L||is.na(value)||!is.finite(value)||value<0)stop("VI_STYLE: ",field," requires a finite nonnegative number",call.=FALSE)
+  series<-.vi_config_components(option$series)
+  eligible<-vapply(series,function(s)if(field=="symbol_size")s$type%in%c("line","scatter") else identical(s$type,"line"),logical(1))
+  if(!any(eligible))stop("VI_STYLE: ",field," requires an existing Cartesian ",if(field=="symbol_size")"line/scatter" else "line"," series",call.=FALSE)
+  patches<-if(is.null(out$series))lapply(series,function(s)list(type=s$type)) else out$series
+  for(i in which(eligible)) {
+   if(field=="line_width")patches[[i]]$lineStyle$width<-value else patches[[i]][[if(field=="show_symbol")"showSymbol" else "symbolSize"]]<-value
+  }
+  out$series<-patches
  }
  out
 }

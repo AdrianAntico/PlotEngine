@@ -34,3 +34,21 @@ Actual browser previews select supplied states and reverse navigation, then reco
 Public R `Sankey()` now accepts a prepared edge table directly; `Network()` accepts supplied nodes and relationships. Both delegate existing owned preparation/rendering interfaces. Dangling relationships retain the existing explicit refusal contract. Neither estimates flows or network mathematics.
 
 The root gallery intentionally distinguishes native access from named convenience. First failures and recoveries, current source identities, installed bindings and source-specific browser witnesses are retained outside the source repository in the campaign evidence. Independent competitive acceptance remains separate.
+
+## Edit marker and stroke presentation without native lists
+
+The ordinary R constructors already support `Points(..., symbol_size=16)` and `Lines(..., show_symbol=TRUE, line_width=3)`; the gallery uses those real named arguments.
+
+```python
+edited = chart.customize(symbol_size=18, show_symbol=False, line_width=4)
+# For an existing live line view, use the same supported settings:
+# receipt = live.customize(view="Trajectory", symbol_size=18, line_width=4)
+# live.wait_painted(receipt)
+```
+
+```r
+edited <- vi_customize(chart, symbol_size=18, show_symbol=FALSE, line_width=4)
+# vi_customize(proxy, symbol_size=18, line_width=4) uses the existing Shiny bridge.
+```
+
+Marker size applies to existing Cartesian scatter/line series; visibility and stroke width apply to Cartesian line series, including area fills and mixed overlays. Unrelated bar series stay untouched. Values must be finite nonnegative scalar numbers or a logical visibility flag; unsupported families and invalid values (including explicit NULL/None) refuse `VI_STYLE`. Omission preserves prior settings. Explicit native overrides retain precedence. Saved recipes and supplied-frame presentation overlays preserve the edit through existing replay/navigation; no scientific rows or endpoints change. An R/Python retained edit alone does not update a mounted browser.

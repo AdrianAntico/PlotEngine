@@ -56,6 +56,8 @@ vi_update(
 )
 }
 \arguments{
+\item{symbol_size, show_symbol, line_width}{Named presentation for existing Cartesian line/scatter series: finite nonnegative marker size, logical line-marker visibility, and finite nonnegative line stroke width. Unsupported families or invalid scalar settings refuse VI_STYLE. Omission preserves prior intent; explicit native settings retain precedence. These edits do not change supplied observations.}
+
 \item{x_formatter, y_formatter, z_formatter}{Native axis label template or JavaScript; see the product experience examples. NULL clears the formatter.}
 \item{secondary_formatter}{Separate formatter for the second value axis in a mixed chart.}
 \item{z_label, z_min, z_max}{Named 3D vertical axis title and display bounds.}

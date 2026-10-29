@@ -1,5 +1,6 @@
 """Retained Python chart lifecycle. Rendering and live application are explicit."""
 from __future__ import annotations
+import math
 from copy import deepcopy, copy
 import contextvars
 from dataclasses import dataclass
@@ -241,7 +242,7 @@ class Chart:
                   secondary_label: Any = _UNSET, z_label: Any = _UNSET, legend: Any = _UNSET, tooltip: Any = _UNSET,
                   palette: Any = _UNSET, font_size: Any = _UNSET, font_family: Any = _UNSET,
                   background: Any = _UNSET, foreground: Any = _UNSET, padding: Any = _UNSET,
-                  labels: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET, zlim: Any = _UNSET,
+                  labels: Any = _UNSET, symbol_size: Any = _UNSET, show_symbol: Any = _UNSET, line_width: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET, zlim: Any = _UNSET,
                   x_formatter: Any = _UNSET, y_formatter: Any = _UNSET, z_formatter: Any = _UNSET, secondary_formatter: Any = _UNSET, tooltip_formatter: Any = _UNSET, tooltip_digits: Any = _UNSET, description: Any = _UNSET,
                   design: Any = _UNSET, on_click: Any = _UNSET, on_hover: Any = _UNSET,
                   native: dict | None = None) -> 'Chart':
@@ -309,6 +310,18 @@ class Chart:
         out=_axes(self._option,patch)
         if labels is not _UNSET:
             out['series']=[merge(s,dict(label=dict(show=bool(labels)))) for s in out.get('series',[])]
+        for field,value in [('symbol_size',symbol_size),('show_symbol',show_symbol),('line_width',line_width)]:
+            if value is _UNSET:continue
+            if field=='show_symbol':
+                if type(value) is not bool:raise VIError('VI_STYLE: show_symbol requires a boolean')
+            elif type(value) not in (int,float) or not math.isfinite(value) or value<0:
+                raise VIError('VI_STYLE: '+field+' requires a finite nonnegative number')
+            eligible=[i for i,s in enumerate(out.get('series',[])) if s.get('type') in (('line','scatter') if field=='symbol_size' else ('line',))]
+            if not eligible:raise VIError('VI_STYLE: '+field+' requires an existing Cartesian '+('line/scatter' if field=='symbol_size' else 'line')+' series')
+            out['series']=list(out['series'])
+            for i in eligible:
+                style={'lineStyle':{'width':value}} if field=='line_width' else {('showSymbol' if field=='show_symbol' else 'symbolSize'):value}
+                out['series'][i]=merge(out['series'][i],style)
         if secondary_label is not _UNSET:
             axes=out.get('yAxis',{});axes=axes if isinstance(axes,list) else [axes]
             if len(axes)<2: axes=[*axes,dict(type='value')]

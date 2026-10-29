@@ -34,12 +34,15 @@
 #' @param x_formatter,y_formatter,z_formatter Axis label template or JavaScript; NULL clears it.
 #' @param z_label,z_min,z_max 3D vertical axis display title and bounds.
 #' @param label_overlap Hide overlapping native labels where supported.
+#' @param symbol_size Finite nonnegative marker size for existing Cartesian line/scatter series.
+#' @param show_symbol Logical marker visibility for existing Cartesian line series.
+#' @param line_width Finite nonnegative stroke width for existing Cartesian line series.
 #' @param label_width Maximum mark label width in pixels; supplied labels stay intact.
 vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y_label=NULL,
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
- color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL) {
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL) {
   provided<-names(match.call())
   if(inherits(chart,"vi_proxy")) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
@@ -131,7 +134,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("description"%in%provided)patch<-.vi_object_merge(patch,.vi_description_option(description))
   if("tooltip_formatter"%in%provided)patch<-.vi_object_merge(patch,list(tooltip=list(formatter=if(is.null(tooltip_formatter))vi_null() else vi_as_handler(tooltip_formatter))))
   if("native"%in%provided){.vi_hl_named(native,"native");patch<-.vi_presentation_merge(patch,native)}
-  if(any(c("tooltip_formatter","description","native","padding","font_family","x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width")%in%provided))changes$native<-patch
+  if(any(c("tooltip_formatter","description","native","padding","font_family","x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width","symbol_size","show_symbol","line_width")%in%provided))changes$native<-patch
   if(length(changes))config<-do.call(vi_config_update,c(list(config=config),changes))
   config
 }

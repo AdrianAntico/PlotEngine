@@ -15,7 +15,7 @@
       "id": "lines",
       "title": "Lines with supplied gaps",
       "python": "vi.Lines(xy,'x','y',title='A supplied relationship',show_symbol=True)",
-      "r": "Lines(xy,'x','y',title='A supplied relationship',native=list(series=list(list(showSymbol=TRUE))))",
+      "r": "Lines(xy,'x','y',title='A supplied relationship',show_symbol=TRUE)",
       "semantics": "Connects supplied points; does not fit a model.",
       "layer": "constructor"
     },
@@ -31,7 +31,7 @@
       "id": "points",
       "title": "Scatter and identities",
       "python": "vi.Points(xy,'x','y',title='Supplied coordinates',symbol_size=16)",
-      "r": "Points(xy,'x','y',title='Supplied coordinates',native=list(series=list(list(symbolSize=16))))",
+      "r": "Points(xy,'x','y',title='Supplied coordinates',symbol_size=16)",
       "semantics": "Shows supplied coordinates; no fitted trend is added.",
       "layer": "constructor"
     },

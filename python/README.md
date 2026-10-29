@@ -581,3 +581,7 @@ each linked view; partial native failures remain explicit. Initial and recovered
 engines consume a matching native finished receipt or await the next real event.
 No timer is treated as paint. A newer frame supersedes an older paint target. Authored/native browser option edits and actively playing state are
 not automatically captured. These additions do not claim full R snapshot parity.
+
+### Named marker and line edits
+
+`chart.customize(symbol_size=18, show_symbol=False, line_width=4)` updates existing Cartesian line/scatter presentation without rebuilding the supplied table. Marker size supports line/scatter; visibility and stroke width support line series. Unsupported families/invalid scalars refuse `VI_STYLE`; explicit native overrides win. The same settings pass through `LiveSession.customize()` and nested `edit_view()`, using existing genuine-paint receipt semantics. Saved charts and frame overlays retain these settings. Explicit `None` is not a reset command for these three fields.

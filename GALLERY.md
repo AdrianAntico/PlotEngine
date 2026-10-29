@@ -39,7 +39,7 @@ vi.Lines(xy,'x','y',title='A supplied relationship',show_symbol=True)
 **R**
 
 ```r
-Lines(xy,'x','y',title='A supplied relationship',native=list(series=list(list(showSymbol=TRUE))))
+Lines(xy,'x','y',title='A supplied relationship',show_symbol=TRUE)
 ```
 
 ## Area and accumulation
@@ -79,7 +79,7 @@ vi.Points(xy,'x','y',title='Supplied coordinates',symbol_size=16)
 **R**
 
 ```r
-Points(xy,'x','y',title='Supplied coordinates',native=list(series=list(list(symbolSize=16))))
+Points(xy,'x','y',title='Supplied coordinates',symbol_size=16)
 ```
 
 ## Bars + line + two axes
