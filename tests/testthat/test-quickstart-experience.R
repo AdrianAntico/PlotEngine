@@ -43,3 +43,11 @@ test_that("many short supplied groups do not imply a dense navigator", {
  c<-Lines(d,"x","y",group="group")
  expect_true(is.null(vi_plot_option(c)$dataZoom))
 })
+
+
+test_that("registered theme family definitions stay out of ordinary options", {
+ c<-Lines(data.frame(x=1:3,y=c(1,3,2)),"x","y",design="copper")
+ option<-vi_plot_option(c)
+ expect_null(option$categoryAxis);expect_null(option$valueAxis);expect_null(option$line)
+ expect_true(length(c$specification$controls$register_theme$theme$line)>0L)
+})

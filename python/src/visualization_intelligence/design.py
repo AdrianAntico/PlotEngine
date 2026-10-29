@@ -127,6 +127,10 @@ class DesignRegistry:
                 if value.get('colors'):base['color']=value['colors']
                 for setting,key in [('font_family','fontFamily'),('font_size','fontSize')]:
                     if value.get(setting) is not None:base.setdefault('textStyle',{})[key]=value[setting]
+            if record['kind']=='theme':
+                # ECharts theme-definition nodes belong to registerTheme, never
+                # to an ordinary option or supplied-frame presentation patch.
+                base={k:v for k,v in base.items() if k not in ('categoryAxis','valueAxis','timeAxis','logAxis','line','bar','scatter','pie','candlestick','graph','map','gauge','boxplot','radar','funnel','sankey','treemap','sunburst','heatmap','parallel','tree','themeName')}
             value['native']=merge(base,value.get('native') or {})
             self._entries[name]=design(**value);self._records[name]=deepcopy(record)
     def register(self,name: str,value: dict | None=None,*,kind: str | None=None,version: str='1.0',replace: bool=False,native: dict | None=None,extends: str | None=None,**settings: Any) -> 'DesignRegistry':

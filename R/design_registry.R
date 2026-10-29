@@ -238,7 +238,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(is.null(controls))controls<-vi_controls()
   controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   patch<-.vi_object_merge(entry$native,patch)
+   patch<-.vi_object_merge(.vi_design_theme_options(entry$native),patch)
    controls$theme<-paste0(entry$name,"@",entry$version)
    controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
@@ -253,7 +253,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   explicit<-.vi_object_merge(entry$native,explicit)
+   explicit<-.vi_object_merge(.vi_design_theme_options(entry$native),explicit)
    chart$controls$theme<-paste0(entry$name,"@",entry$version)
    chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
   }
@@ -303,4 +303,9 @@ vi_designs <- function() {
  path<-system.file("designs","curated.json",package="VisualizationIntelligence")
  if(!nzchar(path))stop("VI_DESIGN: curated designs are not installed",call.=FALSE)
  vi_design_import(path=path)
+}
+
+# Theme family definitions register with ECharts; they are not root option keys.
+.vi_design_theme_options <- function(native) {
+ native[setdiff(names(native),c("categoryAxis","valueAxis","timeAxis","logAxis","line","bar","scatter","pie","candlestick","graph","map","gauge","boxplot","radar","funnel","sankey","treemap","sunburst","heatmap","parallel","tree","themeName"))]
 }

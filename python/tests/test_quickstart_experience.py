@@ -83,3 +83,14 @@ def test_many_short_groups_do_not_trigger_dense_navigator():
  c=vi.Lines(d,'x','y',group='group')
  assert not c.option.get('dataZoom')
  assert all(s['showSymbol'] for s in c.option['series'])
+
+
+def test_registered_theme_definitions_are_not_frame_option_paths():
+ d=pl.DataFrame({'t':[0,0,1,1],'id':['a','b','a','b'],'x':[0.,1.,0.,1.],'value':[1.,2.,3.,4.]})
+ c=vi.Lines(d,'x','value').evolve(time='t',keys='id')
+ out=c.customize(design='copper')
+ assert out._frames is c._frames
+ assert 'categoryAxis' not in out.option and 'line' not in out.option
+ assert all(op['path'][0] not in ('categoryAxis','valueAxis','line','bar','scatter','pie') for op in out._frame_ops)
+ assert out._controls['registerTheme']['theme']['line']
+ assert out.data().equals(d)
