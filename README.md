@@ -269,7 +269,7 @@ vi_save(
 
 ![Actual deterministic allocation traversal](man/figures/product-gallery/decision.gif)
 
-These preserved, source-specific previews record actual native browser renders at selected supplied states, including reverse navigation. They are not fabricated interpolation or a playback-rate benchmark. Fourier coefficients come from MathematicsIntelligence; probability states come from ProbabilityEngine; deterministic frontiers come from DecisionIntelligence. **Shift/location/traversal are not calendar time. Central distribution mass is not a confidence interval. Decision uncertainty is unavailable.** A dated allocation-with-uncertainty flagship requires qualified producer outputs and is not claimed here.
+These previews were refreshed through the current installed package from the same qualified supplied states. They record selected supplied states and reverse navigation. They are not fabricated interpolation or a playback-rate benchmark. Fourier coefficients come from MathematicsIntelligence; probability states come from ProbabilityEngine; deterministic frontiers come from DecisionIntelligence. **Shift/location/traversal are not calendar time. Central distribution mass is not a confidence interval. Decision uncertainty is unavailable.** A dated allocation-with-uncertainty flagship requires qualified producer outputs and is not claimed here.
 
 ## Design once, reuse deliberately
 
