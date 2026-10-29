@@ -173,6 +173,29 @@ def _restore_archive_view_state(chart,state):
         raise VIError('VI_VIEW_STATE: selected identity keys must be strings')
     out=copy(chart);out._selection_keys=tuple(keys);return out
 
+def _compile_data_update(chart, specification, datasets):
+    """Rebind supplied registries by existing typed frame key, never ordinal."""
+    from .spec import from_spec
+    from .experience import Composition
+    def seed(node):
+        if node.get('frames'):node['frames']['index']=1
+        for child in node.get('children',[]):seed(child)
+    seed(specification)
+    result=from_spec(specification,datasets,designs=chart._designs,trust_javascript=True)
+    def reconcile(before,after):
+        if isinstance(before,Composition):
+            return Composition([reconcile(a,b) for a,b in zip(before.charts,after.charts)],kind=after.kind,
+                columns=after.columns,titles=after.titles,height=after.height,width=after.width,label=after.label)
+        if before._frames:
+            key=before._frames['keys'][before._frames['index']-1]
+            try:position=after._frames['keys'].index(key)+1
+            except (ValueError,KeyError,TypeError):
+                raise VIError('VI_UPDATE_POSITION: retained typed supplied state is absent; use chart.evolve(data=..., index=...) to choose an explicit supplied position') from None
+            after=after.evolve(index=position)
+        return after
+    return reconcile(chart,result)
+
+
 class Chart:
     """Immutable edits produce retained charts; they do not update a live browser."""
     def __init__(self, option: dict, *, controls: dict | None = None, metadata: dict | None = None,
@@ -387,7 +410,7 @@ class Chart:
             # admission. Only existing JS objects or current explicit trust pass.
             admitted=_refs(deepcopy(layers),datasets,trust_javascript=trust_enabled())
             specification['layers']=[{('options' if k=='native' else k):v for k,v in l.items()} for l in admitted]
-        result=from_spec(specification,datasets,designs=self._designs,trust_javascript=True).customize(**settings)
+        result=(_compile_data_update(self,specification,datasets) if data is not None and self._frames else from_spec(specification,datasets,designs=self._designs,trust_javascript=True)).customize(**settings)
         result._selection_keys=self._selection_keys
         return result
     def evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,
@@ -453,7 +476,8 @@ class Chart:
             result._frame_ops=list(self._frame_ops);result._selection_keys=self._selection_keys
             return result
         if data is not None:datasets[data_ref]=frame(data)
-        result=from_spec(s,datasets,designs=self._designs,trust_javascript=True)
+        preserve_position=self._frames and index is _UNSET and all(fr.get(n)==old.get(n) for n in ('data_ref','time','keys','scenario'))
+        result=_compile_data_update(self,s,datasets) if preserve_position else from_spec(s,datasets,designs=self._designs,trust_javascript=True)
         result.width=self.width;result.height=self.height;result._selection_keys=self._selection_keys
         return result
 

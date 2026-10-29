@@ -107,3 +107,13 @@ then inspect that returned retained chart. Ordinary `live.snapshot()` returns th
 retained recipes and does not assert their positions match a moving browser.
 Save/open preserves the same existing state envelope; no new persistence format
 or scientific metadata is introduced.
+
+Changed prepared frame tables preserve the retained **typed supplied frame key**,
+not its old ordinal. Removing an earlier state or reordering an input-ordered
+registry can change `inspect()["position"]["index"]` while keeping the same exact
+scientific coordinate. If that supplied state itself is absent, `update(data)`,
+implicit-index `evolve(data)`, and display data-reference updates refuse with
+`VI_UPDATE_POSITION`. Choose a genuinely supplied replacement explicitly with
+`chart.evolve(data=new_table, index=...)`. This does not estimate, interpolate,
+or choose a nearest state. Live full replacements still use the supplied recipe;
+capture a current paused browser recipe explicitly before editing when needed.
