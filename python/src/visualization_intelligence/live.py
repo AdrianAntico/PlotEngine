@@ -298,19 +298,39 @@ class LiveSession:
             finally:self._waiters.pop(seq,None)
     def receipt(self,sequence: int) -> dict | None:
         with self._cv:return deepcopy(self._acks.get(sequence))
-    def update(self,chart: Chart,*,index: int=0,timeout: float=10) -> dict:
+    def _view_index(self,view,index):
+        if view is not _UNSET:
+            if type(index) is not int or index!=0:raise VIError('VI_VIEW: use a mounted view path or an explicit index, not both')
+            from .experience import Composition
+            node=self.chart;offset=0;remaining=view
+            while True:
+                if not isinstance(node,Composition):raise VIError('VI_VIEW: a mounted display is required for view selection')
+                at,tail=node._view_child(remaining)
+                offset+=sum(len(_flatten_charts(c)) for c in node.charts[:at])
+                node=node.charts[at]
+                if tail:remaining=tail;continue
+                if isinstance(node,Composition):raise VIError('VI_VIEW: select one chart inside the mounted display')
+                index=offset;break
+        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        return index
+    def update(self,chart: Chart,*,index: int=0,view: Any=_UNSET,timeout: float=10) -> dict:
         """Update one chart, or all leaves of the same mounted display layout.
+
+        view selects one nested leaf from a same-layout retained display (or
+        targets one supplied Chart). Capture a paused current recipe explicitly
+        before structural edits when its observed scientific position is wanted.
 
         Displays delegate to update_many: receipts remain per output and are
         not transactional. DOM layout changes require a new display session.
         """
-        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        target=self._view_index(view,index)
         from .experience import Composition
         if isinstance(chart,Composition):
-            if index!=0 or _layout_signature(chart)!=self._layout:
+            if (view is _UNSET and index!=0) or _layout_signature(chart)!=self._layout:
                 raise VIError('VI_DISPLAY_LAYOUT: update the same mounted layout at index 0; use a new session for layout or panel-title changes')
-            return self.update_many(dict(enumerate(_flatten_charts(chart))),timeout=timeout)
-        return self._send('chart',index=index,timeout=timeout,chart=chart_payload(chart),_retain={index:chart})
+            if view is _UNSET:return self.update_many(dict(enumerate(_flatten_charts(chart))),timeout=timeout)
+            chart=_flatten_charts(chart)[target]
+        return self._send('chart',index=target,timeout=timeout,chart=chart_payload(chart),_retain={target:chart})
     def snapshot(self, *, capture_position: bool = False, timeout: float = 10) -> Chart:
         """Return retained recipes; optionally capture a proved paused position.
 
@@ -382,19 +402,7 @@ class LiveSession:
         Frames use the existing presentation-overlay protocol. Unknown native
         data changes require update(), and arbitrary ECharts patches use patch().
         """
-        if view is not _UNSET:
-            if type(index) is not int or index!=0:raise VIError('VI_VIEW: use a mounted view path or an explicit index, not both')
-            from .experience import Composition
-            node=self.chart;offset=0;remaining=view
-            while True:
-                if not isinstance(node,Composition):raise VIError('VI_VIEW: a mounted display is required for view selection')
-                at,tail=node._view_child(remaining)
-                offset+=sum(len(_flatten_charts(c)) for c in node.charts[:at])
-                node=node.charts[at]
-                if tail:remaining=tail;continue
-                if isinstance(node,Composition):raise VIError('VI_VIEW: select one chart inside the mounted display')
-                index=offset;break
-        if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
+        index=self._view_index(view,index)
         with self._cv:template=self._templates.get(index)
         if template is None:raise VIError('VI_LIVE_STYLE: retained context unavailable; use update() or native patch()')
         for k,v in dict(title=title,font_size=font_size,font_family=font_family,palette=palette,background=background,foreground=foreground).items():

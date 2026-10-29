@@ -271,7 +271,7 @@ class Chart:
         if secondary_label is not _UNSET:
             axes=out.get('yAxis',{});axes=axes if isinstance(axes,list) else [axes]
             if len(axes)<2: axes=[*axes,dict(type='value')]
-            out['yAxis']=[axes[0],merge(axes[1],dict(name=secondary_label or '')),*axes[2:]]
+            out['yAxis']=[axes[0],merge(axes[1],dict(name=secondary_label or '',nameLocation='middle',nameGap=50,nameRotate=90)),*axes[2:]]
         if secondary_formatter is not _UNSET:
             axes=out.get('yAxis')
             if not isinstance(axes,list) or len(axes)<2:raise VIError('VI_AXIS: secondary formatter requires a secondary axis')
@@ -347,13 +347,28 @@ class Chart:
             raise VIError('VI_DATA_REF: choose an existing retained table from chart.data_refs; no live browser capture is implied')
         return self._datasets[data_ref].clone()
 
-    def update(self, data: Any = None, **settings: Any) -> 'Chart':
-        if data is None: return self.customize(**settings)
-        if not self._recipe or not self._recipe.get('data'): raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
-        from .spec import from_spec
+    def update(self, data: Any = None, *, layers: Any = _UNSET, **settings: Any) -> 'Chart':
+        """Replace supplied data and/or reusable layers through the existing spec.
+
+        Omitted layers remain unchanged; [] explicitly removes added layers.
+        Current authored frame index, mappings, designs and identity roots remain.
+        This edits a retained chart; live application is explicit.
+        """
+        if data is None and layers is _UNSET:return self.customize(**settings)
+        if not self._recipe or not self._recipe.get('data'):raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
+        from .spec import from_spec, _refs
         from ._data import frame
-        datasets=dict(self._datasets);datasets[self._recipe['data']]=frame(data)
-        result=from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True).customize(**settings)
+        datasets=dict(self._datasets)
+        if data is not None:datasets[self._recipe['data']]=frame(data)
+        specification=self.to_spec()
+        if layers is not _UNSET:
+            if not isinstance(layers,list) or any(not isinstance(l,dict) for l in layers):raise VIError('VI_LAYER: supply a list of reusable layers; [] removes added layers')
+            if any('native' in l and 'options' in l for l in layers):raise VIError('VI_LAYER: supply native or shared options once per layer')
+            # New user input does not inherit the retained recipe's callback
+            # admission. Only existing JS objects or current explicit trust pass.
+            admitted=_refs(deepcopy(layers),datasets,trust_javascript=trust_enabled())
+            specification['layers']=[{('options' if k=='native' else k):v for k,v in l.items()} for l in admitted]
+        result=from_spec(specification,datasets,designs=self._designs,trust_javascript=True).customize(**settings)
         result._selection_keys=self._selection_keys
         return result
     def evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,

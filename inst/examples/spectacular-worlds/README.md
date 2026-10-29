@@ -40,3 +40,48 @@ Full `live.update(chart)` retains its explicit replacement semantics; replacing
 an authored collection can restore its authored frame index. Use `customize`
 for presentation edits and `update` for changed supplied data. Genuine paint,
 pending-operation and stable paused capture requirements remain unchanged.
+
+## Add, replace or remove a scientific layer in the current supplied state
+
+```python
+path = ("Probability mass", "Distribution", "Where does probability live?")
+current = live.snapshot(capture_position=True)  # explicitly paused, genuinely painted
+edited = current.edit_view(path,
+    layers=[vi.layer("cumulative", axis=1, name="Cumulative probability")],
+    secondary_label="Cumulative probability")
+receipt = live.update(edited, view=path)  # one target; other views stay untouched
+live.wait_painted(receipt)
+```
+
+`Chart.update(layers=[vi.layer(...)])` and nested `edit_view(..., layers=...)`
+reuse the original data, mappings, supplied frame index, designs and identity
+roots. Omission preserves layers; `layers=[]` removes added layers. Supply
+`data=prepared_table` in the same edit to replace the target's retained table.
+VI does not derive the added variable: this example's CDF is supplied by PE.
+New layer callbacks require their own explicit authorization; retained callback
+admission never authorizes a new imported script. Native layer options remain
+available through `vi.layer(..., native=...)`.
+
+`live.update(display, view=path)` selects just that same-layout display leaf;
+`live.update(chart, view=path)` targets the supplied chart directly. No automatic
+position capture is implied. Capture the current paused recipe explicitly when
+the observed position/selection is wanted, then edit it. Replacing a complete
+display without `view=` keeps its existing all-view replacement semantics.
+Recompiling changed layers/data is structural work, not a presentation overlay.
+Existing explicit secondary-axis/native settings remain ordinary chart settings;
+revise them explicitly when removing a layer if the axis presentation should change.
+
+Run `python edit_layers.py NEW_OUTPUT [PREPARED_PROBABILITY_CSV]` with installed VI for a saved/reopened mixed density/CDF experience and a separate layer-removal export. The supplied median-mass reference line is a presentation annotation, not a calculated estimate. The optional prepared table remains the caller/scientific producer's responsibility.
+
+### Current linked-peer paint limitation
+
+A structural replacement can restore a selected identity in another linked view.
+The target receipt settles only the requested chart. In the tested selected
+mixed-layer case, a linked peer remained `model_applied` after the target genuinely
+painted, so a fresh whole-world position capture correctly refused. An actual
+responsive resize produced a native finished event for that peer and allowed
+capture; this does not establish unassisted post-replacement capture reliability.
+The renderer-owner handoff remains open. Never treat target paint as peer paint.
+Saving `edited` records the explicitly captured-before-edit retained recipe and
+its requested edit, not a new browser observation. A fresh browser-state capture
+still requires every relevant output to be genuinely settled.

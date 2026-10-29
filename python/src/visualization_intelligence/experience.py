@@ -98,7 +98,7 @@ class Composition(Chart):
         elif type(view) is int and 0<=view<len(self.charts):at=view
         else:raise VIError('VI_VIEW: supply a valid zero-based index or unique display title')
         return at,path[1:]
-    def edit_view(self, view: int | str | tuple, *, data: Any = None, **settings) -> 'Composition':
+    def edit_view(self, view: int | str | tuple, *, data: Any = None, layers: Any = _UNSET, **settings) -> 'Composition':
         """Edit an immediate view, or follow an explicit tuple/list of view selectors.
 
         Untouched charts retain their existing objects and preloaded frames.
@@ -108,8 +108,12 @@ class Composition(Chart):
         charts=list(self.charts)
         if tail:
             if not isinstance(charts[at],Composition):raise VIError('VI_VIEW: path continues beyond a chart')
-            charts[at]=charts[at].edit_view(tail,data=data,**settings)
-        else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
+            charts[at]=charts[at].edit_view(tail,data=data,layers=layers,**settings)
+        else:
+            if layers is not _UNSET:
+                if isinstance(charts[at],Composition):raise VIError('VI_LAYER: select one mapped chart for layer edits')
+                charts[at]=charts[at].update(data,layers=layers,**settings)
+            else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
         return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
                            height=self.height,width=self.width,label=self.label)
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])
