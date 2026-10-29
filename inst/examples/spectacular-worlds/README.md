@@ -73,17 +73,21 @@ revise them explicitly when removing a layer if the axis presentation should cha
 
 Run `python edit_layers.py NEW_OUTPUT [PREPARED_PROBABILITY_CSV]` with installed VI for a saved/reopened mixed density/CDF experience and a separate layer-removal export. The supplied median-mass reference line is a presentation annotation, not a calculated estimate. The optional prepared table remains the caller/scientific producer's responsibility.
 
-### Current linked-peer paint limitation
+### Linked-peer paint after restoring an existing selection
 
-A structural replacement can restore a selected identity in another linked view.
-The target receipt settles only the requested chart. In the tested selected
-mixed-layer case, a linked peer remained `model_applied` after the target genuinely
-painted, so a fresh whole-world position capture correctly refused. An actual
-responsive resize produced a native finished event for that peer and allowed
-capture; this does not establish unassisted post-replacement capture reliability.
-The renderer-owner handoff remains open. Never treat target paint as peer paint.
-Saving `edited` records the explicitly captured-before-edit retained recipe and
-its requested edit, not a new browser observation. A fresh browser-state capture
-still requires every relevant output to be genuinely settled.
+Earlier source could leave a linked peer `model_applied` after structural
+replacement restored the same selected identity. Whole-world position capture
+correctly refused even though the target had genuinely painted. The bounded
+selection repair requests a real redraw of the existing native display list
+following selection actions. It does not synthesize `finished`, alter ACKs,
+resend data, recreate a chart, or transfer another revision's paint.
+
+The selected six-view scientific example now adds/removes a supplied CDF layer,
+then captures and saves the current paused world without resizing a peer or
+making a later presentation edit. Save/reopen/resume preserves supplied positions
+and identities. Target paint alone still is not peer paint: every relevant
+output must genuinely settle before browser-position capture. Other native
+engine failure/recovery and offscreen/compositor guarantees remain separately
+qualified; this bounded witness is not general production acceptance.
 
 Malformed reusable layer envelopes refuse with `VI_LAYER` and the zero-based layer index before new table materialization. Use `vi.layer("column")` for defaults; shared-spec objects explicitly name `y` and `type`, with integer axis 0 or 1 and an object for `options`. This checks mapping/transport structure, not supplied analytical observations. Full native series properties remain available inside the option object.

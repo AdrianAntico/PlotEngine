@@ -23,6 +23,11 @@
    var q=Array.from(expanded);for(var h=0;h<q.length;h++)(children.get(q[h])||[]).forEach(function(k){if(!expanded.has(k)){expanded.add(k);q.push(k);}});
    var per=new Map();all.forEach(function(i){if(!per.has(i.series))per.set(i.series,{all:[],selected:[]});var v=per.get(i.series);v.all.push(i.index);if(expanded.has(i.key))v.selected.push(i.index);});
    per.forEach(function(v,index){c.dispatchAction({type:'unselect',seriesIndex:index,dataIndex:v.all,escapeConnect:true},{silent:true});if(v.selected.length)c.dispatchAction({type:'select',seriesIndex:index,dataIndex:v.selected,escapeConnect:true},{silent:true});});
+   // Some native series apply selection without scheduling a visible update.
+   // Invalidate only the existing display list so the engine can genuinely paint
+   // that state. Completion still comes exclusively from native finished; this
+   // does not emit an event, replace data, rebuild a model or recreate a chart.
+   c.getZr().refresh();
    s.active=Array.from(new Set(all.filter(function(i){return expanded.has(i.key);}).map(function(i){return i.key;})));notify(c);return read(c);
  }
  function identityGroup(c){var s=states.get(c);return s&&s.group!==undefined?s.group:c.group;}
