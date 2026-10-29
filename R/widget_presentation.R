@@ -17,6 +17,10 @@
  envelope$x
 }
 .vi_widget_transform <- function(widget,fn) {
+ recipe<-attr(widget,"vi_evolution_recipe")
+ if(!is.null(recipe)&&!is.null(recipe$chart)) {
+  recipe$chart<-fn(recipe$chart);attr(widget,"vi_evolution_recipe")<-recipe
+ }
  apply<-function(payload) {
   chart<-vi_chart(payload$option,controls=.vi_controls_from_widget(payload$controls))
   chart$presentation_native<-attr(payload,"vi_presentation_native")
@@ -25,7 +29,8 @@
   attr(payload,"vi_presentation_native")<-styled$presentation_native
   payload
  }
- initial<-apply(widget$x)
+ initial<-apply(.vi_message_widget(widget,NULL))
+ attr(widget,"vi_message_callbacks")<-.vi_message_callbacks(initial)
  fast<-.vi_style_widget(widget,initial);if(!is.null(fast))return(fast)
  for(i in seq_along(widget$jsHooks$render)) {
   hook<-widget$jsHooks$render[[i]]

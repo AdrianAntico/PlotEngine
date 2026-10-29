@@ -3,7 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 import polars as pl
-from .core import Chart
+from .core import Chart, _UNSET
 from ._data import frame, columns, identity, scalar, VIError
 from .design import DesignRegistry
 
@@ -61,6 +61,45 @@ class Composition(Chart):
         supplied=frame(data)
         return Composition([c.update(supplied,**settings) for c in self.charts],kind=self.kind,columns=self.columns,
                            titles=self.titles,height=self.height,width=self.width,label=self.label)
+    def evolve(self, data: Any = None, *, interval: Any = _UNSET, loop: Any = _UNSET,
+               autoplay: Any = _UNSET, playback_group: Any = _UNSET,
+               frame_order: Any = _UNSET, show_controls: Any = _UNSET,
+               index: Any = _UNSET) -> 'Composition':
+        """Revise existing players; static panels remain unchanged.
+
+        Replace supplied tables with update(data/data_refs) first. This is a
+        retained edit, not live application or a capture of browser position.
+        """
+        if data is not None:raise VIError('VI_EVOLUTION: use display.update(data or data_refs) before editing player controls')
+        settings={k:v for k,v in locals().items() if k not in ('self','data') and v is not _UNSET}
+        found=0
+        def visit(node):
+            nonlocal found
+            if isinstance(node,Composition):
+                return Composition([visit(c) for c in node.charts],kind=node.kind,columns=node.columns,
+                                   titles=node.titles,height=node.height,width=node.width,label=node.label)
+            if node._frames:
+                found+=1;return node.evolve(**settings)
+            return node
+        result=visit(self)
+        if not found:raise VIError('VI_EVOLUTION: display has no existing supplied-frame player')
+        return result
+    def edit_view(self, view: int | str, *, data: Any = None, **settings) -> 'Composition':
+        """Edit one immediate view by zero-based index or unique display title.
+
+        Untouched charts retain their existing objects and preloaded frames.
+        Returns a retained display; use LiveSession.update explicitly to apply.
+        """
+        if isinstance(view,str):
+            matches=[i for i,title in enumerate(self.titles) if title==view]
+            if len(matches)!=1:raise VIError('VI_VIEW: supply a unique display title or zero-based index')
+            at=matches[0]
+        elif type(view) is int and 0<=view<len(self.charts):at=view
+        else:raise VIError('VI_VIEW: supply a valid zero-based index or unique display title')
+        charts=list(self.charts)
+        charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
+        return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
+                           height=self.height,width=self.width,label=self.label)
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])
 
 def Display(*charts: Chart, columns: int=2, titles: list[str] | None=None,height=460,width='100%') -> Composition:
@@ -133,5 +172,61 @@ def _evolve(s,data,designs,trust_javascript=False):
     if not isinstance(index,int) or not 1<=index<=len(options):raise VIError('VI_FRAME_INDEX: one-based supplied frame index required')
     selected=options[index-1]
     original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
-              navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=True)
+              navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=fr.get('show_controls',True))
     original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s.get('data')};original._datasets={k:frame(data[k]) for k in used if k in data};return original
+
+def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
+          scenario: str | list[str] | None = None, columns: int = 2,
+          titles: list[str] | None = None, interval: int = 1000,
+          loop: bool = False, autoplay: bool = False, show_controls: bool = True,
+          index: int = 1, frame_order: str = 'time',
+          playback_group: str | None = None, selection_group: str | None = None,
+          linked_selection: bool = True, description: str | None = None, caption: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
+    """Bind supplied states to ordinary chart templates in one linked display.
+
+    Returns the existing Composition/shared spec, not another world model.
+    Supplied time/scenario/keys are explicit; no aggregation or estimation.
+    Saved results use ordinary update/evolve/customize/save/open APIs. Native
+    charts without a retained mapping require an explicit frame construction.
+    Autoplay defaults off; interpolation is visual, never an extra model state.
+    """
+    from uuid import uuid4
+    from .spec import from_spec
+    if not views or any(not isinstance(v, Chart) or isinstance(v, Composition) or not v._recipe for v in views):
+        raise VIError('VI_WORLD: supply retained chart templates, not native charts or displays')
+    if type(linked_selection) is not bool:
+        raise VIError('VI_WORLD: linked_selection requires a boolean')
+    if type(columns) is not int or columns < 1:
+        raise VIError('VI_WORLD: columns requires a positive integer')
+    for name,value in [('playback_group',playback_group),('selection_group',selection_group)]:
+        if value is not None and (not isinstance(value,str) or not value):
+            raise VIError('VI_WORLD: '+name+' requires a nonempty name or None')
+    if caption is not None and not isinstance(caption,str):raise VIError('VI_WORLD: caption requires text or None')
+    supplied=frame(dt)
+    # One wrapper snapshot; underlying Polars buffers stay immutable/shared.
+    group=playback_group or 'vi-world-'+uuid4().hex
+    selection=selection_group or group
+    result=[]
+    for view in views:
+        s=view.to_spec();ref=s.get('data')
+        if description is not None:s.setdefault('args',{})['description']=description
+        if caption is not None:
+            from .design import merge
+            s['native']=merge(dict(title=dict(subtext=caption),grid=dict(top=100)),s.get('native') or {})
+        if not isinstance(ref,str) or ref not in view._datasets:
+            raise VIError('VI_WORLD: each view needs a primary retained table; use existing evolve for process structures')
+        datasets=dict(view._datasets);datasets[ref]=supplied
+        if linked_selection:
+            interaction=dict(s.get('interactions') or {})
+            interaction['selection']=dict(keys=[keys] if isinstance(keys,str) else keys,mode='multiple',scope='entity')
+            interaction['group']=selection
+            s['interactions']=interaction
+        # Reuse ordinary evolve validation and its single shared-spec compiler.
+        # A lightweight retained shell avoids compiling the full collection once
+        # before frame partitioning.
+        from copy import copy
+        template=copy(view);template._recipe=s;template._datasets=datasets
+        result.append(template.evolve(supplied,time=time,keys=keys,scenario=scenario,
+            interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,
+            index=index,frame_order=frame_order,playback_group=group))
+    return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)

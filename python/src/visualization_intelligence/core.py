@@ -303,6 +303,26 @@ class Chart:
             if name in args and value['family'] in ('Bars','Lines','Areas','Points','Diagnostics','vi_bar','vi_line','vi_area','vi_scatter'):
                 limits=args.pop(name);args[prefix+'_min']=limits[0] if limits else None;args[prefix+'_max']=limits[1] if limits else None
         return json.loads(dumps(value))
+    @property
+    def data_refs(self) -> tuple[str, ...]:
+        """Named retained external tables, in existing specification order."""
+        return tuple(self._datasets)
+
+    def data(self, data_ref: str | None = None) -> pl.DataFrame:
+        """Read a retained table through native Polars without archive inspection.
+
+        Returns a caller-owned DataFrame sharing immutable native buffers. No
+        observations are scanned or revalidated. Multiple-table displays require
+        an explicit name from data_refs. This is retained data, not live capture.
+        """
+        if data_ref is None:
+            recipe=self._recipe or {}
+            data_ref=(recipe.get('frames') or {}).get('data_ref') or recipe.get('data')
+            if data_ref is None and len(self._datasets)==1:data_ref=next(iter(self._datasets))
+        if not isinstance(data_ref,str) or data_ref not in self._datasets:
+            raise VIError('VI_DATA_REF: choose an existing retained table from chart.data_refs; no live browser capture is implied')
+        return self._datasets[data_ref].clone()
+
     def update(self, data: Any = None, **settings: Any) -> 'Chart':
         if data is None: return self.customize(**settings)
         if not self._recipe or not self._recipe.get('data'): raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
@@ -310,34 +330,72 @@ class Chart:
         from ._data import frame
         datasets=dict(self._datasets);datasets[self._recipe['data']]=frame(data)
         return from_spec(self.to_spec(),datasets,designs=self._designs,trust_javascript=True).customize(**settings)
-    def evolve(self, data: Any = None, *, time: str, keys: str | list[str],
-               scenario: str | list[str] | None = None, data_ref: str | None = None,
-               interval: int = 1000, loop: bool = False, autoplay: bool = False,
-               playback_group: str | None = None, frame_order: str = "time") -> 'Chart':
-        """Return a supplied-frame experience through the existing shared spec.
+    def evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,
+               scenario: Any = _UNSET, data_ref: str | None = None,
+               interval: Any = _UNSET, loop: Any = _UNSET, autoplay: Any = _UNSET,
+               playback_group: Any = _UNSET, frame_order: Any = _UNSET,
+               show_controls: Any = _UNSET, index: Any = _UNSET) -> 'Chart':
+        """Create or revise a retained supplied-frame experience.
 
-        Does not update an existing browser. Send the result to LiveSession.update
-        to bind it live. Only the explicitly named primary table is framed; other
-        external tables (such as a network's static relationships) remain supplied.
-        No intermediate analytical states or estimates are generated.
+        Reopened players inherit roles and unchanged settings. Timing-only edits
+        share the existing preloaded collection; no data copy or compilation.
+        Data/role changes reuse the common shared-spec compiler. Live browser
+        application remains an explicit LiveSession.update operation.
         """
         from .spec import from_spec
         from ._data import frame
-        s=self.to_spec();datasets=dict(self._datasets)
+        import math
+        s=self.to_spec();datasets=dict(self._datasets);old=s.get('frames') or {}
+        fr=dict(old)
+        if data_ref is None:data_ref=old.get('data_ref') or s.get('data')
         if data_ref is None:
-            data_ref=s.get('data')
-            # Scene already declares its node table as an external argument.
             nodes=(s.get('args') or {}).get('nodes')
-            if data_ref is None and isinstance(nodes,dict):data_ref=nodes.get('data_ref')
+            if isinstance(nodes,dict):data_ref=nodes.get('data_ref')
             if data_ref is None and len(datasets)==1:data_ref=next(iter(datasets))
         if not isinstance(data_ref,str) or data_ref not in datasets:
-            raise VIError('VI_EVOLUTION: select an existing retained data_ref; native charts without retained data cannot infer a mapping')
+            raise VIError('VI_EVOLUTION: select an existing retained data_ref; native charts cannot infer a mapping')
+        time=old.get('time') if time is None else time
+        keys=old.get('keys') if keys is None else keys
+        if not isinstance(time,str) or not time or not keys:
+            raise VIError('VI_EVOLUTION: new players require explicit time and keys column names')
+        fr.update(data_ref=data_ref,time=time,keys=[keys] if isinstance(keys,str) else keys)
+        if scenario is not _UNSET:fr['scenario']=[scenario] if isinstance(scenario,str) else scenario or []
+        else:fr.setdefault('scenario',[])
+        for name,value,default in [('interval',interval,1000),('loop',loop,False),('autoplay',autoplay,False),
+                                   ('playback_group',playback_group,None),('frame_order',frame_order,'time'),
+                                   ('show_controls',show_controls,True),('index',index,1)]:
+            if value is not _UNSET:fr[name]=value
+            else:fr.setdefault(name,default)
+        if type(fr['interval']) not in (int,float) or not math.isfinite(fr['interval']) or fr['interval']<=0:
+            raise VIError('VI_FRAMES: positive finite interval required')
+        if any(type(fr[n]) is not bool for n in ('loop','autoplay','show_controls')):
+            raise VIError('VI_FRAMES: loop, autoplay and show_controls require booleans')
+        if fr['playback_group'] is not None and (not isinstance(fr['playback_group'],str) or not fr['playback_group']):
+            raise VIError('VI_FRAMES: playback_group requires a nonempty name or None')
+        if type(fr['index']) is not int or fr['index']<1:raise VIError('VI_FRAME_INDEX: one-based supplied index required')
+        s['frames']=fr
+        unchanged_roles=all(fr.get(n)==old.get(n,'time' if n=='frame_order' else None) for n in ('data_ref','time','keys','scenario','frame_order'))
+        selected=None
+        if self._frames and data is None and unchanged_roles:
+            if fr['index']>len(self._frames['frames']):raise VIError('VI_FRAME_INDEX: supplied index exceeds registered frames')
+            candidate=self._frames['frames'][fr['index']-1]
+            # Reuse a supplied target only when no presentation overlay needs
+            # replay and controls match. Other cases keep the existing compiler.
+            if not self._frame_ops and candidate['widget'].get('controls')==self._controls:selected=candidate
+        if self._frames and data is None and unchanged_roles and (fr['index']==old.get('index',1) or selected is not None):
+            frames=dict(self._frames)
+            for name in ('interval','loop','autoplay','show_controls','index'):frames[name]=fr[name]
+            frames['group']=fr['playback_group']
+            option=self._option if selected is None else selected['widget']['option']
+            metadata=self._metadata if selected is None else selected['metadata']
+            result=Chart(option,controls=self._controls,metadata=metadata,recipe=s,
+                         datasets=datasets,frames=frames,width=self.width,height=self.height,designs=self._designs)
+            result._frame_ops=list(self._frame_ops)
+            return result
         if data is not None:datasets[data_ref]=frame(data)
-        s['frames']=dict(data_ref=data_ref,time=time,keys=[keys] if isinstance(keys,str) else keys,
-                         scenario=[scenario] if isinstance(scenario,str) else scenario or [],
-                         interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group,
-                         frame_order=frame_order)
-        return from_spec(s,datasets,designs=self._designs,trust_javascript=True)
+        result=from_spec(s,datasets,designs=self._designs,trust_javascript=True)
+        result.width=self.width;result.height=self.height
+        return result
 
     def save(self, path: str | Path, *, overwrite: bool = False) -> Path:
         path=Path(path)

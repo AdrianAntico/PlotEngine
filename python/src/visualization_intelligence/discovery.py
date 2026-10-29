@@ -10,7 +10,7 @@ from ._data import VIError
 def _direct_exports():
     """Public Python callables named by the catalog but absent from discovery constructors."""
     from .data_only import data_only_option
-    from .experience import Display, Tabs, Sections, Evolution
+    from .experience import Display, Tabs, Sections, Evolution, World, Composition
     from .advanced import Network, Transitions
     from .core import Chart, open_chart
     from .live import LiveSession
@@ -21,6 +21,12 @@ def _direct_exports():
         'vi_update_many': LiveSession.update_many, 'vi_state': LiveSession.state,
         'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
+        'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
+        'vi_world': World, 'World': World,
+        'Composition.edit_view': Composition.edit_view,
+        'Chart.evolve': Chart.evolve,
+        'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
+        'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,
     }
 
 @lru_cache(maxsize=1)
@@ -38,7 +44,7 @@ def capabilities(query: str | None = None) -> list[dict]:
         bound={name for name,_,_ in routes}
         # One capability may have several public routes. An existing discovery
         # constructor must not hide another implemented catalog export.
-        for export in (item.get('api') or {}).get('candidate_exports') or []:
+        for export in list((item.get('api') or {}).get('candidate_exports') or [])+list((item.get('discovery',{}).get('public_api') or {}).get('python') or []):
             fn=constructors.get(export) or direct.get(export)
             if fn is not None and export not in bound:
                 routes.append((export,fn,'candidate_export' if export in constructors else 'direct_call'))
@@ -116,7 +122,8 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
     if type(limit) is not int or limit<1:raise VIError("VI_DISCOVERY: limit must be a positive integer")
     if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
     if intent is None:
-        return [dict(start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
+        guide=_catalog()["discovery_contract"]
+        return [dict(data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),world="World(data, *chart_templates, time=..., keys=..., scenario=...) returns ordinary editable Display",start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
     if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
     roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
     catalog=_catalog();query=_tokens(intent)
@@ -154,7 +161,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
         available=bool(routes) and row.get('implementation',{}).get('status','').startswith('IMPLEMENTED')
         if executable and not available:continue
         card=dict(id=row['id'],label=row['label'],available=available,routes=routes,
-                  workflow=dict(modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
+                  workflow=dict(data="chart.data() or chart.data(name); chart.data_refs",modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
                   limits=deepcopy(row.get('implementation',{}).get('remaining_gaps',[])))
         if not compact:card['catalog']=deepcopy(row)
         ranked.append((max(scores),order,card))

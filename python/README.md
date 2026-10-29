@@ -1,5 +1,7 @@
 # VisualizationIntelligence for Python
 
+[Editable supplied scientific worlds](../inst/examples/living-worlds/README.md): reopen players and linked displays, revise supplied states or timing, retain mappings, and compare owner-produced constraint branches. Scientific and renderer limitations are explicit.
+
 Native Polars visualization with the shared VisualizationIntelligence ECharts
 6.1.0 / ECharts-GL 2.1.0 renderer. No R, Rscript, rpy2, Shiny, R service, or
 installed R package is needed. Python compiles data, specifications, designs,
@@ -554,3 +556,6 @@ ACK or visible values alone do not certify that acknowledgment. Supplied-frame
 display updates currently have a reproduced completion timeout under independent
 consumer use; preserve the receipt and inspect `state()` rather than treating a
 timeout as success. This limitation is handed to the rendering owner.
+
+
+[Living scientific worlds: named World/vi_world construction, targeted editing, and supplied calendar fixtures](../inst/examples/scientific-world/README.md).

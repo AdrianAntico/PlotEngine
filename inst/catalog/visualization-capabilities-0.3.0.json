@@ -9145,7 +9145,7 @@
           "vi_seek",
           "vi_play",
           "vi_pause"
-        ],
+        , "vi_world", "World"],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation."
       },
@@ -33694,6 +33694,57 @@
       "children_layers": "children are complete shared specs; layers use the documented layer contract. Modify replaces complete lists; patch merges named fields.",
       "frames": "data_ref is a dataset name; time/keys/scenario are column references, not selected values. Use exact supplied keys; no nearest state or estimation.",
       "modify": "Reuse original data. vi_spec_validate(spec,data,designs=registry) checks structural compatibility before render; an unbound spec is not a live widget."
-    }
+    },
+    "experience_choices": [
+      {
+        "kind": "static",
+        "when": "One supplied state; no navigation or coordinated selection needed.",
+        "python": "Use the named constructor; chart.export(path).",
+        "r": "Use the named constructor; vi_render(chart).",
+        "requires": [
+          "explicit chart mappings"
+        ]
+      },
+      {
+        "kind": "interactive",
+        "when": "One state with detail, zoom or identity selection.",
+        "python": "chart.customize(...); live = chart.serve(); live.select(keys=[...]) after wait_ready() for explicit live identity selection.",
+        "r": "vi_customize(chart,...); vi_proxy() and vi_select(proxy,entities=...) for explicit Shiny identity selection.",
+        "requires": [
+          "supplied stable keys for identity selection"
+        ]
+      },
+      {
+        "kind": "timeline",
+        "when": "Supplied ordered states with stable identities; users need step, rewind, play or pause.",
+        "python": "chart.evolve(states,time=\"time\",keys=\"id\",autoplay=False); reopened.evolve(interval=500)",
+        "r": "vi_evolution(chart,states,time=\"time\",keys=\"id\",autoplay=FALSE); vi_evolution(reopened,interval=500)",
+        "requires": [
+          "supplied state table",
+          "explicit time and identity columns"
+        ]
+      },
+      {
+        "kind": "scenario_comparison",
+        "when": "Compare supplied alternative assumptions at matching supplied coordinates.",
+        "python": "chart.evolve(states,time=\"time\",keys=\"id\",scenario=\"scenario\"); Tabs(...) or Display(...)",
+        "r": "vi_evolution(chart,states,time=\"time\",keys=\"id\",scenario=\"scenario\"); vi_tabs() or vi_board()",
+        "requires": [
+          "supplied scenario column",
+          "supplied states; no branching model is calculated"
+        ]
+      },
+      {
+        "kind": "linked_views",
+        "when": "Several views answer different questions about the same supplied entities.",
+        "python": "Display(...), Tabs(...) or Sections(...); shared selection_group and playback_group when appropriate.",
+        "r": "vi_board(), vi_tabs() or vi_sections(); shared identity selection and playback_group when appropriate.",
+        "requires": [
+          "compatible supplied identity keys",
+          "compatible typed time/scenario keys for coordinated playback"
+        ]
+      }
+    ],
+    "experience_limits": "Choose only from declared analytical intent. No observation scans, scientific method selection, estimated trajectories or invented uncertainty. Playback selects supplied states; display cadence is not physical elapsed time. Visual interpolation is not a calculated state. Retained edits do not imply live application or capture of a browser selection/position."
   }
 }

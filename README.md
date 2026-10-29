@@ -1,5 +1,7 @@
 # VisualizationIntelligence
 
+[Editable supplied scientific worlds](inst/examples/living-worlds/README.md): reopen players and linked displays, revise supplied states or timing, retain mappings, and compare owner-produced constraint branches. Scientific and renderer limitations are explicit.
+
 [Native Python package](python/README.md): Polars/Pandas inputs, shared specifications and renderer, offline reports, scientific views and live Python updates; no R dependency.
 
 [Product Maturity 6.0](inst/PRODUCT_MATURITY_6.md): live lifecycle, supplied paint state, bounded resources and editable installed workflows.
@@ -70,3 +72,6 @@ Analytical boards draw returned outputs from ScopingIntelligence, NetworkIntelli
 ## Not in this gallery
 
 Geographic maps are not registered. Globe, bar3D, graphGL, and ray-marched volume are not in this build. Pictorial bar, theme river, and the Apache data-transform pages are not demonstrated. The coverage list is at the top of the [gallery](GALLERY.md).
+
+
+[Living scientific worlds: named World/vi_world construction, targeted editing, and supplied calendar fixtures](inst/examples/scientific-world/README.md).

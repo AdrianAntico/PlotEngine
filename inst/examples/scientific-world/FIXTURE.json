@@ -1,0 +1,12 @@
+{
+  "kind": "Explicitly identified illustrative supplied fixture, NOT optimization results",
+  "scientific_authority": "NONE; API/rendering demonstration only",
+  "calendar": "Authored monthly, quarterly and annual decision dates. No inferred dynamics.",
+  "frontiers": "Authored concave resource/outcome coordinates; not fitted or optimized by VI",
+  "uncertainty": "Authored supplied bounds; no sampling, probability, confidence or coverage claim",
+  "decisions": "Authored A/C allocation reversals. No economic or causal recommendation.",
+  "rows": 255,
+  "frames": 51,
+  "entities": 5,
+  "inputs": "Literal tables authored for this demonstration; no employer or protected evaluation data"
+}
