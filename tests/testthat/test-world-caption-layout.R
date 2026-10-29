@@ -1,0 +1,17 @@
+test_that("automatic legends clear scientific captions and preserve authored placement",{
+ d<-data.table::data.table(x=c(1,2,1,2,1,2),y=c(1.25,2.5,3.75,4.5,5.25,6.5),id=rep(c("A","B","C"),each=2))
+ chart<-vi_scatter(d,"x","y",group="id")
+ before<-data.table::copy(d);o<-vi_plot_option(chart)
+ expect_equal(o$legend$bottom,12);expect_null(o$legend$top)
+ explicit_data<-vi_plot_option(vi_customize(chart,legend="top"))
+ expect_identical(o$series,explicit_data$series);expect_identical(o$dataset,explicit_data$dataset)
+ expect_identical(d,before)
+ explicit<-vi_plot_option(vi_customize(chart,legend="top"));expect_equal(explicit$legend$top,72);expect_null(explicit$legend$bottom)
+ native<-vi_plot_option(vi_customize(chart,native=list(legend=list(top=45))));expect_equal(native$legend$top,45);expect_null(native$legend$bottom)
+ absent<-vi_plot_option(vi_customize(chart,legend="none"));expect_false(absent$legend$show)
+ bad_caption<-list(title=list(subtext="Short supplied caption"))
+ expect_error(vi_scatter(d,"x","y",group="id",native=bad_caption),"cannot hide")
+
+ longer<-vi_plot_option(vi_scatter(d,"x","y",group="id",native=list(title=list(subtext=paste(paste(rep("Explicit supplied scope",8),collapse=" "),o$title$subtext,sep="\n")))))
+ expect_equal(longer$legend$bottom,12)
+})

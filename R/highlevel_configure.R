@@ -163,6 +163,15 @@
   })
   position<-config$legend$position
   ordinary$legend<-list(show=if(position=="auto")length(unique(targets[nzchar(targets)]))>1L else position!="none")
+  # Automatic top legends must not occupy multi-line scientific captions.
+  # Explicit named/native placement and authored media remain authoritative.
+  caption<-before$title$subtext
+  if(is.character(config$native$title$subtext)&&length(config$native$title$subtext)==1L)caption<-config$native$title$subtext
+  native_placement<-any(vapply(.vi_config_components(config$native$legend),function(z)
+    is.list(z)&&any(c("top","bottom","left","right","orient")%in%names(z)),logical(1)))
+  long_caption<-is.character(caption)&&length(caption)==1L&&!is.na(caption)&&
+    (nchar(caption)>96L||grepl("\n",caption,fixed=TRUE))
+  if(position=="auto"&&isTRUE(ordinary$legend$show)&&long_caption&&!native_placement&&is.null(config$native$media))position<-"bottom"
   if(position=="bottom"){
     ordinary$legend<-list(show=TRUE,top=vi_clear(),bottom=12,left="center")
     # Leave room for tick labels, axis title and the legend. Native user grid
