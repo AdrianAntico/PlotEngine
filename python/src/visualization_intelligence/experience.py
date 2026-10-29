@@ -85,12 +85,16 @@ class Composition(Chart):
         result=visit(self)
         if not found:raise VIError('VI_EVOLUTION: display has no existing supplied-frame player')
         return result
-    def edit_view(self, view: int | str, *, data: Any = None, **settings) -> 'Composition':
-        """Edit one immediate view by zero-based index or unique display title.
+    def edit_view(self, view: int | str | tuple, *, data: Any = None, **settings) -> 'Composition':
+        """Edit an immediate view, or follow an explicit tuple/list of view selectors.
 
         Untouched charts retain their existing objects and preloaded frames.
         Returns a retained display; use LiveSession.update explicitly to apply.
         """
+        path=tuple(view) if isinstance(view,(tuple,list)) else (view,)
+        if not path or any(not (type(v) is int or isinstance(v,str) and v) for v in path):
+            raise VIError('VI_VIEW: use a nonempty path of zero-based indices or unique display titles')
+        view=path[0]
         if isinstance(view,str):
             matches=[i for i,title in enumerate(self.titles) if title==view]
             if len(matches)!=1:raise VIError('VI_VIEW: supply a unique display title or zero-based index')
@@ -98,7 +102,10 @@ class Composition(Chart):
         elif type(view) is int and 0<=view<len(self.charts):at=view
         else:raise VIError('VI_VIEW: supply a valid zero-based index or unique display title')
         charts=list(self.charts)
-        charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
+        if len(path)>1:
+            if not isinstance(charts[at],Composition):raise VIError('VI_VIEW: path continues beyond a chart')
+            charts[at]=charts[at].edit_view(path[1:],data=data,**settings)
+        else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
         return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
                            height=self.height,width=self.width,label=self.label)
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])

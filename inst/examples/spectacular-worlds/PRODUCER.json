@@ -1,0 +1,54 @@
+{
+  "mathematicalintelligence": {
+    "version": "0.6.2",
+    "source": "8c0e17e278f65b37090fcbb7dd4046a574bee369",
+    "method": "fft",
+    "authority": "Author-defined finite impulse; actual owner DFT outputs, not empirical signal/model validation",
+    "confidence": "not_established"
+  },
+  "probabilityengine": {
+    "version": "2.6.3",
+    "source": "48e0b1e7f5cf7220b3a4c783a98149edd37e3f47",
+    "methods": [
+      "Dist.normal",
+      "quantile",
+      "pdf",
+      "cdf"
+    ],
+    "authority": "Explicit assumed normal laws; distribution mass intervals, NOT confidence intervals or fitted predictions",
+    "max_cdf_quantile_error": 1.3877787807814457e-16
+  },
+  "frames": {
+    "phase": 64,
+    "probability": 34
+  },
+  "rows": {
+    "phase": 192,
+    "signal": 2048,
+    "probability": 3366,
+    "interval": 34
+  },
+  "scope": "No allocation/optimization/dated uncertainty outputs generated; rejected trajectories untouched",
+  "files": [
+    {
+      "path": "fft-artifacts.json",
+      "sha256": "89c91e1f3fa078c2f36c6c80364763b3a9e850db5040b21fd3c3572cac59a5f6"
+    },
+    {
+      "path": "interval.csv",
+      "sha256": "5522fc9b2eed08232481f7c528a8972c1403ff22a709836f5516c7b408a36601"
+    },
+    {
+      "path": "phase.csv",
+      "sha256": "4c4b5778ede2429833185d6fa8b964ad64cc4fdbcb4659c652a96771144a2b7f"
+    },
+    {
+      "path": "probability.csv",
+      "sha256": "b122759837e7cb7ba7a7b9b07b21b67ac4f7ce5a8b823c20c6365cbc014f043e"
+    },
+    {
+      "path": "signal.csv",
+      "sha256": "dcea1f5bfe62dfcc2e6802e2486e23d6008e0d6c8c61082d37ccd3accfafa14c"
+    }
+  ]
+}

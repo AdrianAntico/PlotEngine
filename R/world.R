@@ -45,7 +45,7 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
 
 #' Edit one leaf view in an existing display
 #' @param display Existing board, tabs, sections or chart layout.
-#' @param view One-based leaf index in display order.
+#' @param view One-based leaf index, or an explicit list path of one-based child indices or unique immediate view titles.
 #' @param ... Named vi_customize settings for the target view only.
 #' @param frames Optional replacement supplied states for the target player.
 #' @return The same existing display class with only the targeted member edited.
@@ -53,7 +53,39 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
 vi_edit_view <- function(display,view,...,frames=NULL) {
  if(!inherits(display,c("vi_board","vi_tabs","vi_sections","vi_chart_layout")))
   stop("VI_VIEW: use an existing display",call.=FALSE)
- .vi_parameter_number(view,"view",1,integer=TRUE);count<-0L;found<-FALSE;settings<-list(...)
+ settings<-list(...)
+ apply_target<-function(node) {
+  if(!is.null(frames))node<-vi_evolution(node,frames)
+  if(length(settings))node<-do.call(vi_customize,c(list(chart=node),settings))
+  node
+ }
+ if(is.list(view)&&!is.data.frame(view)) {
+  if(!length(view))stop("VI_VIEW_PATH: supply a nonempty path",call.=FALSE)
+  label<-function(w) {
+   text<-if(inherits(w,"vi_visualization"))vi_plot_option(w)$title$text else w$x$option$title$text
+   if(is.character(text)&&length(text)==1L&&!is.na(text))text else ""
+  }
+  follow<-function(node,path) {
+   if(inherits(node,"vi_tabs")){kids<-node$widgets;titles<-node$titles;kind<-"tabs"}
+   else if(inherits(node,"vi_sections")){kids<-node$boards;titles<-node$titles;kind<-"sections"}
+   else if(inherits(node,"vi_board")){kids<-lapply(node$panels,`[[`,"widget");titles<-vapply(kids,label,"");kind<-"board"}
+   else if(inherits(node,"vi_chart_layout")){kids<-node$plots;titles<-vapply(kids,label,"");kind<-"layout"}
+   else stop("VI_VIEW_PATH: path continues beyond a chart",call.=FALSE)
+   key<-path[[1L]]
+   if(is.character(key)&&length(key)==1L&&!is.na(key)&&nzchar(key)) {
+    at<-which(titles==key);if(length(at)!=1L)stop("VI_VIEW_PATH: title must name one immediate view",call.=FALSE)
+   } else {
+    .vi_parameter_number(key,"view path index",1,integer=TRUE)
+    if(length(key)!=1L||key>length(kids))stop("VI_VIEW_PATH: index exceeds this display",call.=FALSE)
+    at<-as.integer(key)
+   }
+   child<-if(length(path)>1L)follow(kids[[at]],path[-1L]) else apply_target(kids[[at]])
+   if(kind=="tabs")node$widgets[[at]]<-child else if(kind=="sections")node$boards[[at]]<-child else if(kind=="board")node$panels[[at]]$widget<-child else node$plots[[at]]<-child
+   node
+  }
+  return(follow(display,view))
+ }
+ .vi_parameter_number(view,"view",1,integer=TRUE);count<-0L;found<-FALSE
  visit<-function(node) {
   if(inherits(node,"vi_tabs")){node$widgets<-lapply(node$widgets,visit);return(node)}
   if(inherits(node,c("vi_board","vi_sections")))return(.vi_display_map(node,visit))
@@ -61,9 +93,7 @@ vi_edit_view <- function(display,view,...,frames=NULL) {
   count<<-count+1L
   if(count!=view)return(node)
   found<<-TRUE
-  if(!is.null(frames))node<-vi_evolution(node,frames)
-  if(length(settings))node<-do.call(vi_customize,c(list(chart=node),settings))
-  node
+  apply_target(node)
  }
  result<-visit(display)
  if(!found)stop("VI_VIEW: view exceeds the existing display leaf count",call.=FALSE)

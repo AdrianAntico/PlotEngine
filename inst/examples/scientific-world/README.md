@@ -137,3 +137,21 @@ Capture is the latest acknowledged paused state, not an atomic browser read.
 unpainted, mismatched or unretained state refuses explicitly. Camera/zoom and
 unretained native edits are not silently reconstructed. Capturing reuses the
 existing preloaded wire and does not rerun scientific calculations.
+
+## Edit a nested scientific view directly
+
+Use the existing display titles as an explicit path, without reconstructing the parent display:
+
+```python
+edited = experience.edit_view(("Dynamics", "Phase"), title="Revised phase portrait")
+edited = edited.edit_view(("Dynamics", "Phase"), data=changed_supplied_states)
+edited.save("revised.vi")
+```
+
+```r
+edited <- vi_edit_view(experience, list("Dynamics", "Phase"), title="Revised phase portrait")
+edited <- vi_edit_view(edited, list("Dynamics", "Phase"), frames=changed_supplied_states)
+vi_save(edited, "revised.rds")
+```
+
+Each title must identify one immediate child at its level. Explicit child indices also work (zero-based Python, one-based R); Python's existing scalar immediate selectors and R's scalar leaf indices retain their meanings. The targeted view changes through ordinary update/customization. Untouched views, prepared tables and preloaded frame collections remain retained. These calls edit the saved object; live application is still explicit. Invalid, ambiguous and beyond-leaf paths refuse.
