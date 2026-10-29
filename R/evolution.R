@@ -38,8 +38,7 @@
  if(inherits(chart,"vi_process_scene")){out<-.vi_process_scene_build(frames,index,chart$scene);out$controls$on<-chart$controls$on;return(out)}
  if(!inherits(chart,"vi_visualization"))stop("VI_EVOLUTION: supply a retained chart or process scene",call.=FALSE)
  out<-chart;out$prepared<-vi_frame_data(frames,index)
- out<-.vi_design_refresh(out)
- .vi_guide_chart(out,out$prepared$data,attr(frames,"vi_guide"))
+ .vi_design_refresh(out)
 }
 .vi_proxy_frame_chart <- function(proxy,frames,index) {
  template<-if(is.function(proxy$frame_template))proxy$frame_template else proxy$chart
@@ -114,12 +113,17 @@
  .vi_parameter_text(playback_group,"playback_group")
  if(is.null(labels))labels<-vapply(seq_len(count),function(i)paste(vapply(names(f$frame_keys),function(k)paste0(k,"=",as.character(f$frame_keys[[k]][i])),""),collapse=", "),"")
  if(!is.character(labels)||length(labels)!=count||anyNA(labels))stop("VI_EVOLUTION: one readable label per supplied frame required",call.=FALSE)
- cached<-if(reuse&&is.null(attr(frames,"vi_guide"))&&.vi_evolution_reusable(chart,frames)){
-  o<-if(is.null(initial_option))vi_plot_option(.vi_frame_chart(chart,frames,index)) else initial_option
+ cached<-if(reuse&&.vi_evolution_reusable(chart,frames)){
+  o<-if(is.null(initial_option)||!is.null(attr(frames,"vi_guide")))vi_plot_option(.vi_frame_chart(chart,frames,index)) else initial_option
   series<-.vi_config_components(o$series)
   if(is.null(o$dataset)&&all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))o else NULL
  } else NULL
- messages<-lapply(seq_len(count),function(i){c<-if(i==index&&!is.null(initial_chart))initial_chart else .vi_frame_chart(chart,frames,i);.vi_chart_message(c,FALSE,TRUE,transport,widget=if(i==index)initial_widget else NULL,option=cached)})
+ messages<-lapply(seq_len(count),function(i){
+  c<-if(i==index&&!is.null(initial_chart))initial_chart else .vi_frame_chart(chart,frames,i)
+  m<-.vi_chart_message(c,FALSE,TRUE,transport,widget=if(i==index)initial_widget else NULL,option=cached)
+  if(!is.null(attr(frames,"vi_guide"))&&!(i==index&&!is.null(initial_widget)))m$widget$option<-.vi_guide_option(m$widget$option,c$prepared$data,attr(frames,"vi_guide"))
+  m
+ })
  common<-messages[[1]]$widget$controls
  if(all(vapply(messages,function(m)identical(m$widget$controls,common),logical(1))))for(i in seq_along(messages))messages[[i]]$widget$controls<-NULL else common<-NULL
  if(!is.null(initial_widget))messages[[index]]$widget<-NULL
@@ -157,6 +161,7 @@ vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,lo
  if(!is.null(guide)&&!inherits(chart,"vi_visualization"))stop("VI_GUIDE: use a retained mapped chart for supplied presentation roles",call.=FALSE)
  first<-.vi_frame_chart(chart,frames,index)
  option<-if(inherits(first,"vi_visualization"))vi_plot_option(first) else NULL
+ if(!is.null(guide))option<-.vi_guide_option(option,first$prepared$data,guide)
  widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
  if(is.numeric(height)&&length(height)==1L&&is.finite(height)&&height>0)widget$sizingPolicy$defaultHeight<-height
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option,navigation=navigation,frame_order=frame_order,initial_chart=first)
@@ -183,6 +188,7 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
  attr(frames,"vi_guide")<-guide
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-if(is.function(proxy$frame_template))proxy$frame_template else proxy$chart
+ if(!is.null(guide)&&!inherits(chart,"vi_visualization"))stop("VI_GUIDE: use a retained mapped chart for supplied presentation roles",call.=FALSE)
  if(is.null(index)) {
   # Explicit opt-in: last observed paused paint, not an atomic browser capture.
   at<-.vi_navigation_sequence(proxy)$position

@@ -2,8 +2,6 @@
 # The preloaded collection remains solely in the existing renderer wire.
 .vi_evolution_recipe <- function(first,chart,frames,settings) {
  f<-.vi_frame_source(frames)
- base<-attr(first,"vi_guide_original_options")
- if(!is.null(base)){first$specification$options<-base$options;first$specification$configuration<-base$configuration;attr(first,"vi_guide_original_options")<-NULL}
  supported<-!is.function(chart)&&(inherits(first,"vi_visualization")&&inherits(frames,"vi_supplied_frames")||inherits(first,"vi_process_scene")&&inherits(frames,c("vi_supplied_frames","vi_relationship_frames")))
  list(version=1L,chart=if(supported)first else NULL,
       roles=list(time=f$frame,keys=f$keys,scenario=f$scenario,

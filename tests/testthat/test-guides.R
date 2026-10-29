@@ -18,3 +18,11 @@ test_that("world guide maps prepared state text and invalid roles refuse",{
  expect_match(w$panels[[1]]$widget$x$option$title$subtext,"Observe")
  expect_error(vi_evolution(vi_scatter(d,"x","y"),d,time="t",keys="id",guide=list(text="missing")),"VI_GUIDE")
 })
+
+test_that("guided shared-presentation caching equals uncached supplied options",{
+ d<-guide_fixture();f<-vi_prepare_frames(d,"t","id");attr(f,"vi_guide")<-list(text="text",xlim=c("lo","hi"))
+ chart<-vi_scatter(d,"x","y");build<-VisualizationIntelligence:::.vi_evolution_spec
+ args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
+ a<-do.call(build,c(args,list(reuse=TRUE)));b<-do.call(build,c(args,list(reuse=FALSE)))
+ expect_identical(a$frames,b$frames);expect_equal(a$compilation,"shared-presentation")
+})
