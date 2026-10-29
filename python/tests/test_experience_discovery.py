@@ -147,3 +147,15 @@ def test_live_public_methods_are_discoverable_without_fake_constructors():
             target=vi
             for part in binding['python_qualified'].split('.'):target=getattr(target,part)
             assert callable(target)
+
+
+def test_existing_timeline_discovery_exposes_callable_navigation_and_capture():
+    from visualization_intelligence.discovery import _direct_exports
+    exports=_direct_exports()
+    for name in ['vi_step','vi_rewind','vi_snapshot','LiveSession.snapshot']:
+        assert callable(exports[name])
+    from importlib.resources import files
+    catalog=json.loads(files('visualization_intelligence').joinpath('assets/capabilities.json').read_text())
+    for row in catalog['capabilities']:
+        if row['id'] in ['compose.timeline','interaction.frame_controls']:
+            assert {'vi_step','vi_rewind','vi_snapshot'} <= set(row['api']['candidate_exports'])

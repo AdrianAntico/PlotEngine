@@ -265,3 +265,5 @@ export(vi_world)
 export(vi_edit_view)
 export(vi_step)
 export(vi_rewind)
+
+export(vi_snapshot)

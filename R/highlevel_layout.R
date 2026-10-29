@@ -55,6 +55,7 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
   .vi_parameter_flag(overwrite,"overwrite")
   if(format=="auto")format<-if(grepl("\\.rds$",file,ignore.case=TRUE))"rds" else "html"
   if(file.exists(file)&&!overwrite)stop("VI_SAVE: file exists; choose overwrite=TRUE or another path",call.=FALSE)
+  if(inherits(x,"vi_proxy"))x<-vi_snapshot(x)
   supported<-inherits(x,c("vi_visualization","vi_chart","vi_chart_layout","visualizationintelligence","vi_board","vi_tabs","vi_sections"))
   if(!supported)stop("VI_SAVE: requires a VI chart, player or display",call.=FALSE)
   parent<-dirname(file);if(!dir.exists(parent)&&!dir.create(parent,recursive=TRUE,showWarnings=FALSE))stop("VI_SAVE: cannot create output parent: ",parent,call.=FALSE)

@@ -88,7 +88,7 @@
 #' @param session Shiny session; NULL uses the current reactive domain.
 #' @param frames Optional supplied frames matching an evolution widget, or a raw table with named roles, for lazy R-template synchronization.
 #' @param time,keys,scenario,frame_registry,metadata Raw-table frame roles and metadata passed to the existing vi_prepare_frames helper. Omit for existing containers.
-#' @param chart Optional retained chart template, or a deterministic frame builder when frames is supplied.
+#' @param chart Optional retained chart template, authored mapped player, or a deterministic frame builder when frames is supplied.
 #' @return A proxy environment. Sending a command queues work; vi_state() reports actual browser acknowledgement.
 #' @export
 vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
@@ -99,6 +99,13 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
     session<-shiny::getDefaultReactiveDomain()
   }
   if(is.null(session)||!is.function(session$sendCustomMessage))stop("VI_PROXY: a Shiny session is required",call.=FALSE)
+  player<-NULL
+  if(inherits(chart,"visualizationintelligence")) {
+    player<-chart;retained<-attr(player,"vi_evolution_recipe")
+    if(is.null(retained$chart)||length(.vi_evolution_hook(player))!=1L)
+      stop("VI_PROXY: a supplied-frame widget requires its retained mapped recipe",call.=FALSE)
+    chart<-retained$chart
+  }
   recipe<-chart
   if(is.function(chart)){if(is.null(frames))stop("VI_PROXY: frame builders require supplied frames",call.=FALSE);chart<-.vi_frame_chart(chart,frames,1L)}
   if(!is.null(chart)&&!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_PROXY: chart must be a retained VI chart",call.=FALSE)
@@ -108,6 +115,14 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   out$applied_chart<-chart;out$applied_chart_id<-NULL;out$applied_sequence<-0L;out$pending_chart<-chart;out$pending_sequence<-0L
   out$token<-paste0(output_id,"-",basename(tempfile("vi-proxy-")))
   if(!is.null(frames)){.vi_frame_source(frames);if(is.null(chart))stop("VI_PROXY: frames require a chart template",call.=FALSE);out$frame_source<-frames;out$frame_template<-recipe;out$frame_keys<-.vi_frame_keys(frames)}
+  if(!is.null(player)) {
+    out$frame_widget<-player
+    hook<-.vi_evolution_hook(player);spec<-.vi_wire_read(player$jsHooks$render[[hook]]$data$wire)$spec
+    out$frame_collection<-spec$id
+    if(is.null(out$frame_keys))out$frame_keys<-unlist(spec$keys,use.names=FALSE)
+    out$frame_uniform_shape<-isTRUE(attr(player$jsHooks$render[[hook]],"vi_uniform_shape"))
+    out$frame_settings<-attr(player,"vi_evolution_recipe")$settings[c("labels","interval","loop","autoplay","show_controls","playback_group","transport","navigation","frame_order")]
+  }
   class(out)<-"vi_proxy"
   if(requireNamespace("shiny",quietly=TRUE)&&inherits(session,c("ShinySession","session_proxy")))
     shiny::observeEvent(session$input[[out$input_id]],{
@@ -192,6 +207,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
     token=proxy$token,request=request,op=op),list(...)))
   proxy$session$sendCustomMessage("vi-live-1.0",wire)
   proxy$sequence<-request
+  if(op%in%c("patch","append","events"))proxy$frame_widget<-NULL
   .vi_record_template(proxy)
 }
 #' Read the latest actual browser acknowledgement
@@ -228,6 +244,7 @@ vi_live <- function(widget,metadata=NULL) {
   .vi_parameter_flag(reset,"reset");.vi_parameter_flag(preserve,"preserve")
   message<-.vi_chart_message(chart,reset,preserve,transport,option=option)
   do.call(.vi_send,c(list(proxy=proxy,op="chart"),message))
+  proxy$frame_widget<-NULL # A new chart cannot silently authenticate an old preloaded recipe.
   # This is the queued R template, not a claim of browser application.
   proxy$chart<-if(inherits(chart,c("vi_visualization","vi_chart")))chart else NULL
   .vi_record_template(proxy)

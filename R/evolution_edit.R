@@ -60,9 +60,13 @@
    .vi_parameter_number(values$index,"index",1,length(spec$frames),integer=TRUE)
    old<-spec$index;at<-as.integer(values$index)
    if(old!=at) {
-    spec$frames[[old]]$widget<-node$x;node$x<-spec$frames[[at]]$widget
+    # Restore only byte-identical callbacks from the existing admitted inventory.
+    # Published widget data intentionally drops private authorization attributes.
+    spec$frames[[old]]$widget<-.vi_message_widget(node,if(is.null(recipe))NULL else recipe$chart)
+    node$x<-spec$frames[[at]]$widget
     if(is.null(node$x$controls))node$x$controls<-spec$controls
     spec$frames[[at]]$widget<-NULL
+    attr(node,"vi_message_callbacks")<-.vi_message_callbacks(node$x)
     # Revise the existing live attachment in place, before frame registration.
     for(j in seq_along(node$jsHooks$render))if(identical(node$jsHooks$render[[j]]$code,"function(el,x,data){VisualizationIntelligence.attach(el,x.controls,data);}"))
      node$jsHooks$render[[j]]$data<-spec$frames[[at]]$metadata

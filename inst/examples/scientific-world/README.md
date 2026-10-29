@@ -117,3 +117,19 @@ full cross-language browser-state capture parity.
 Rebinding a mounted collection without a new playback group preserves its current
 linked group. An explicit different group still moves the view. This keeps a
 retained R presentation edit from silently disconnecting companion views.
+
+
+### Capture a live R world without reconstructing the analysis
+
+Pass the authored player to the ordinary proxy: `vi_proxy("plot", session,
+chart = player, frames = supplied_frames)`. After `vi_pause(proxy)` and an
+acknowledged `render_finished` receipt, `vi_save(proxy, "world.rds")` saves its
+supplied position, cadence and selected identity roots. `vi_open("world.rds")`
+returns a normal editable player. For coordinated outputs use
+`vi_save(vi_snapshot(list(first_proxy, second_proxy)), "world.rds")`.
+
+Capture is the latest acknowledged paused state, not an atomic browser read.
+`vi_readback(proxy)` requests a fresh asynchronous observation. Playing, pending,
+unpainted, mismatched or unretained state refuses explicitly. Camera/zoom and
+unretained native edits are not silently reconstructed. Capturing reuses the
+existing preloaded wire and does not rerun scientific calculations.

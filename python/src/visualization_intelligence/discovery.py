@@ -22,11 +22,12 @@ def _direct_exports():
         'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
         'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
+        'vi_step': LiveSession.step, 'vi_rewind': LiveSession.rewind, 'vi_snapshot': LiveSession.snapshot,
         'vi_world': World, 'World': World,
         'Composition.edit_view': Composition.edit_view,
         'Chart.evolve': Chart.evolve,
         'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
-        'LiveSession.step': LiveSession.step, 'LiveSession.rewind': LiveSession.rewind,
+        'LiveSession.step': LiveSession.step, 'LiveSession.rewind': LiveSession.rewind, 'LiveSession.snapshot': LiveSession.snapshot,
         'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,
     }
 

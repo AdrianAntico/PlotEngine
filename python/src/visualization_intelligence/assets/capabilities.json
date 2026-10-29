@@ -9144,8 +9144,13 @@
           "vi_bind_frames",
           "vi_seek",
           "vi_play",
-          "vi_pause"
-        , "vi_world", "World"],
+          "vi_pause",
+          "vi_world",
+          "World",
+          "vi_step",
+          "vi_rewind",
+          "vi_snapshot"
+        ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation."
       },
@@ -9501,7 +9506,10 @@
             "vi_bind_frames",
             "vi_seek",
             "vi_play",
-            "vi_pause"
+            "vi_pause",
+            "vi_step",
+            "vi_rewind",
+            "vi_snapshot"
           ],
           "python": [
             "Evolution",
@@ -9509,7 +9517,10 @@
             "LiveSession.update",
             "LiveSession.seek",
             "LiveSession.play",
-            "LiveSession.pause"
+            "LiveSession.pause",
+            "LiveSession.step",
+            "LiveSession.rewind",
+            "LiveSession.snapshot"
           ]
         },
         "lifecycle": {
@@ -11465,7 +11476,10 @@
           "vi_seek",
           "vi_play",
           "vi_pause",
-          "vi_bind_frames"
+          "vi_bind_frames",
+          "vi_step",
+          "vi_rewind",
+          "vi_snapshot"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
         "prepared_data_bridge": "Direct supplied data or existing owner structures; structural/transport safeguards only; no repeated analytical validation."
@@ -11634,7 +11648,19 @@
           }
         },
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "public_api": {
+          "r": [
+            "vi_step",
+            "vi_rewind",
+            "vi_snapshot"
+          ],
+          "python": [
+            "LiveSession.step",
+            "LiveSession.rewind",
+            "LiveSession.snapshot"
+          ]
+        }
       }
     },
     {
