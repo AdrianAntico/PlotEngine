@@ -13,3 +13,30 @@ PRODUCER.json binds CSV and full FFT artifacts by SHA256. `produce.py NEW_DIRECT
 The dated nonlinear-allocation flagship remains separate: the available DecisionIntelligence frontier has traversal steps and unavailable uncertainty. No calendar trajectories, changing constraint results or uncertainty are invented here. Those require qualified supplied producer outputs.
 
 Nested edits: Python `world.edit_view(("Fourier shift", "Coefficients", "A shift becomes rotation"), title="Revised")`; R `vi_edit_view(world, list("Fourier shift", 1L), title="Revised")`. Python indices are zero-based immediate children; R list paths are one-based immediate children. R scalar indices preserve the existing leaf-index convention. Untouched views retain their objects and frames. A retained edit is not a live-browser application; use existing session/proxy update APIs explicitly.
+
+## Edit a running nested world without replacing its supplied collection
+
+```python
+live = world.serve()
+# Open live.url and wait for the mounted browser.
+live.wait_ready()
+receipt = live.customize(
+    view=("Fourier shift", "Coefficients", "A shift becomes rotation"),
+    title="Phase at the currently supplied shift", x_label="Real coefficient")
+live.wait_painted(receipt)
+# Pause/reveal and genuinely paint required outputs before position capture.
+saved = live.snapshot(capture_position=True)
+saved.save("edited-live-world.vi")
+live.close()
+```
+
+The view path uses the same immediate titles/indices as retained `edit_view`.
+It must end at one chart. Existing `index=` remains available; use one targeting
+strategy per call. Invalid paths refuse before admission. Chart titles may change;
+the mounted composition's panel labels remain the selectors until a new layout
+is mounted. The existing frame presentation overlay preserves current supplied
+position, group, selection and all unaffected views without resending data.
+Full `live.update(chart)` retains its explicit replacement semantics; replacing
+an authored collection can restore its authored frame index. Use `customize`
+for presentation edits and `update` for changed supplied data. Genuine paint,
+pending-operation and stable paused capture requirements remain unchanged.

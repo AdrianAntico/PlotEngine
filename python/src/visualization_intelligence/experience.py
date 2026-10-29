@@ -85,12 +85,8 @@ class Composition(Chart):
         result=visit(self)
         if not found:raise VIError('VI_EVOLUTION: display has no existing supplied-frame player')
         return result
-    def edit_view(self, view: int | str | tuple, *, data: Any = None, **settings) -> 'Composition':
-        """Edit an immediate view, or follow an explicit tuple/list of view selectors.
-
-        Untouched charts retain their existing objects and preloaded frames.
-        Returns a retained display; use LiveSession.update explicitly to apply.
-        """
+    def _view_child(self,view):
+        """Resolve an existing immediate selector and remaining explicit path."""
         path=tuple(view) if isinstance(view,(tuple,list)) else (view,)
         if not path or any(not (type(v) is int or isinstance(v,str) and v) for v in path):
             raise VIError('VI_VIEW: use a nonempty path of zero-based indices or unique display titles')
@@ -101,10 +97,18 @@ class Composition(Chart):
             at=matches[0]
         elif type(view) is int and 0<=view<len(self.charts):at=view
         else:raise VIError('VI_VIEW: supply a valid zero-based index or unique display title')
+        return at,path[1:]
+    def edit_view(self, view: int | str | tuple, *, data: Any = None, **settings) -> 'Composition':
+        """Edit an immediate view, or follow an explicit tuple/list of view selectors.
+
+        Untouched charts retain their existing objects and preloaded frames.
+        Returns a retained display; use LiveSession.update explicitly to apply.
+        """
+        at,tail=self._view_child(view)
         charts=list(self.charts)
-        if len(path)>1:
+        if tail:
             if not isinstance(charts[at],Composition):raise VIError('VI_VIEW: path continues beyond a chart')
-            charts[at]=charts[at].edit_view(path[1:],data=data,**settings)
+            charts[at]=charts[at].edit_view(tail,data=data,**settings)
         else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
         return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
                            height=self.height,width=self.width,label=self.label)

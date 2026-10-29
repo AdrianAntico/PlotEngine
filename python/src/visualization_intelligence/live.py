@@ -372,13 +372,28 @@ class LiveSession:
         charts=dict(charts)
         if not charts or not all(self._valid_index(i) for i in charts):raise VIError('VI_INDEX: nonempty mapping of mounted integer chart indices required')
         return self._send('many',timeout=timeout,charts=[dict(index=i,chart=chart_payload(c)) for i,c in charts.items()],_retain=charts)
-    def customize(self,*,index: int=0,timeout: float=10,title: Any=_UNSET,font_size: Any=_UNSET,
+    def customize(self,*,index: int=0,view: Any=_UNSET,timeout: float=10,title: Any=_UNSET,font_size: Any=_UNSET,
                   font_family: Any=_UNSET,palette: Any=_UNSET,background: Any=_UNSET,foreground: Any=_UNSET,**settings) -> dict:
         """Apply Chart.customize settings without retransmitting mapped data.
 
+        A mounted display can select one leaf by view title/index or an explicit
+        nested tuple/list path, using Composition.edit_view selector semantics.
+        Presentation edits preserve current playback and leave other views alone.
         Frames use the existing presentation-overlay protocol. Unknown native
         data changes require update(), and arbitrary ECharts patches use patch().
         """
+        if view is not _UNSET:
+            if type(index) is not int or index!=0:raise VIError('VI_VIEW: use a mounted view path or an explicit index, not both')
+            from .experience import Composition
+            node=self.chart;offset=0;remaining=view
+            while True:
+                if not isinstance(node,Composition):raise VIError('VI_VIEW: a mounted display is required for view selection')
+                at,tail=node._view_child(remaining)
+                offset+=sum(len(_flatten_charts(c)) for c in node.charts[:at])
+                node=node.charts[at]
+                if tail:remaining=tail;continue
+                if isinstance(node,Composition):raise VIError('VI_VIEW: select one chart inside the mounted display')
+                index=offset;break
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         with self._cv:template=self._templates.get(index)
         if template is None:raise VIError('VI_LIVE_STYLE: retained context unavailable; use update() or native patch()')
