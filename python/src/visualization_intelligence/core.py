@@ -121,7 +121,7 @@ _UNSET = object()
 def _axes(option: dict, patch: dict) -> dict:
     out = dict(option)
     for k,v in patch.items():
-        if k in ('xAxis','yAxis') and k not in out and any(t in out for t in ('xAxis3D','yAxis3D')): continue
+        if k in ('xAxis','yAxis') and k not in out and not any(t in out for t in ('xAxis','yAxis','grid')): continue
         if k in ('xAxis','yAxis') and isinstance(out.get(k),list) and isinstance(v,dict):
             primary=bool(set(v)&{'name','min','max'}) or 'formatter' in v.get('axisLabel',{})
             out[k]=[merge(a,v) if i==0 or not primary else a for i,a in enumerate(out[k])]
@@ -249,7 +249,10 @@ class Chart:
         values={k:v for k,v in locals().items() if k not in ('self','native') and v is not _UNSET}
         patch={}; controls=dict(self._controls)
         if 'design' in values:
-            registry=self._designs or (designs() if isinstance(values['design'],str) else None)
+            registry=self._designs
+            if isinstance(values['design'],str) and values['design'] not in registry.inspect():
+                payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries'])
+                registry=DesignRegistry(payload)
             d=values['design'];d=registry.get(d) if isinstance(d,str) else d
             patch=design_option(d)
             for axis,base in [('xAxis3D','xAxis'),('yAxis3D','yAxis'),('zAxis3D','yAxis')]:
@@ -378,6 +381,8 @@ class Chart:
         return result
     def to_spec(self) -> dict:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='visualizationintelligence.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))
+        if not self._recipe:
+            value['interactions']={dict(registerTheme='register_theme',registerSeries='register_series').get(k,k):v for k,v in value['interactions'].items()}
         args=value.get('args',{})
         # Accept Python names at construction, but emit existing shared names.
         value['family']={'Points3D':'vi_points_3d','Path3D':'vi_path_3d','Vectors3D':'vi_vectors_3d','Sankey':'vi_sankey'}.get(value['family'],value['family'])

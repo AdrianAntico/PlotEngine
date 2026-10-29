@@ -109,7 +109,11 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
     if family=='native':
         if s.get('data') or s.get('mapping') or s.get('layers'):raise VIError('SPEC_NATIVE: use external data_ref inside native options')
         native=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
-        c=Chart(native)
+        c=Chart(native,designs=designs)
+        if s.get('style') or s.get('design'):
+            resolved=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
+            # The same presentation editor, then explicit native intent wins.
+            c=c.customize(design=resolved).customize(native=native)
     else:
         constructors=_constructors()
         if family not in constructors:
@@ -152,6 +156,9 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             clears={k:None for k,v in args.items() if v is None and k in fields}
             if clears:c=c.customize(**clears)
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
+    if s.get('design'):
+        entry=designs.inspect(s['design'])
+        if entry['kind']=='theme':c._controls.update(theme=s['design'],registerTheme=dict(name=s['design'],theme=entry.get('native') or {}))
     interactions=_refs(s.get('interactions') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(interactions,admitted=trust_javascript)
     series=interactions.get('register_series')
     if series:

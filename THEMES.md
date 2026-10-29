@@ -134,3 +134,20 @@ Small bar charts show values by default; larger categorical tables suppress the 
 Use Python `vi.option_keys("tooltip")` or R `vi_config_keys("tooltip")` for compact property discovery. Python `vi.options(**{"series[1].lineStyle.width":4})` and R `vi_options(\`series[1].lineStyle.width\`=4)` produce ordinary native options, with zero-based component indices. Partial component customization preserves other series and mappings; explicit empty arrays clear, and full native construction/live replacement remain deliberate full-replacement operations. Inspect resolved options through Python `chart.option`, R `vi_plot_option(chart)` and the existing configuration report.
 
 Advanced supplied-state motion, linked selections, composition, native ECharts/GL access and saved editing continue through the same public chart lifecycle. A theme is presentation, never statistical authority.
+
+
+## Native ECharts charts and saved designs
+
+Python native charts use the same curated names as prepared-data constructors:
+
+```python
+native_chart = vi.Chart({
+    "xAxis": {"type": "category", "data": ["A", "B"]},
+    "yAxis": {"type": "value"},
+    "series": [{"type": "bar", "data": [2., 5.]}],
+}).customize(
+    design="nocturne",
+)
+```
+
+`save()` and `open_chart()` preserve registered native theme definitions, including family-specific graph, line, and bar styling. Shared native specifications can declare `design` and semantic `style` alongside native options. Explicit native properties remain authoritative; use `customize(native=vi.options(**{"title.text": "Revised native title"}))` to change one. Registered named themes also survive saved/reopened mixed displays; applying a design does not introduce Cartesian axes into graphs or other non-Cartesian views.
