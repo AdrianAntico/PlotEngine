@@ -10,7 +10,7 @@
  }
  if(!nrow(data))return(option)
  cue<-character()
- for(role in names(guide)) {
+ for(role in c(intersect(c("xlim","ylim"),names(guide)),setdiff(names(guide),c("xlim","ylim")))) {
   cols<-guide[[role]]
   if(role%in%c("heading","text")) {
    value<-data[[cols]][1L]
@@ -27,8 +27,14 @@
     if(length(a)!=1L||is.null(a[[1]])||(!is.null(a[[1]]$type)&&a[[1]]$type!="value"))stop("VI_GUIDE: point requires one numeric Cartesian x/y axis",call.=FALSE)
    }
    if(!length(option$series))stop("VI_GUIDE: point requires an existing drawing series",call.=FALSE)
+   fraction<-function(axis,value) {
+    a<-option[[axis]][[1L]];lo<-a$min;hi<-a$max
+    if(is.numeric(lo)&&length(lo)==1L&&is.finite(lo)&&is.numeric(hi)&&length(hi)==1L&&is.finite(hi)&&hi>lo)(value-lo)/(hi-lo) else .5
+   }
+   fx<-fraction("xAxis",raw[[1L]]);fy<-fraction("yAxis",raw[[2L]])
+   placement<-if(fx<.25)"right" else if(fx>.75)"left" else if(fy>.75)"bottom" else "top"
    point<-list(name=raw[[3]],coord=vi_array(raw[1:2]),symbol="circle",symbolSize=9,
-    itemStyle=list(color="#d97706"),label=list(show=TRUE,formatter="{b}",position="top",distance=10,
+    itemStyle=list(color="#d97706"),label=list(show=TRUE,formatter="{b}",position=placement,distance=10,
     color="#172b4d",backgroundColor="rgba(255,255,255,0.96)",borderColor="#c5d4e4",borderWidth=1,
     borderRadius=4,padding=vi_array(c(5,8)),fontSize=12,lineHeight=18,width=200,overflow="break"))
    marks<-option$series[[1]]$markPoint

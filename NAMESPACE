@@ -267,3 +267,6 @@ export(vi_step)
 export(vi_rewind)
 
 export(vi_snapshot)
+
+export(Sankey)
+export(Network)

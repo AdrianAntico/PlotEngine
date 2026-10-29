@@ -84,3 +84,12 @@ def test_point_style_keeps_explicit_native_presentation_and_scientific_signed_ze
  point=w._option['series'][0]['markPoint']['data'][0]
  assert point['label']['color']=='#001122' and point['label']['fontSize']==15 and point['symbolSize']==13
  assert math.copysign(1,point['coord'][0])==-1 and point['coord'][1].hex()==d['y'][0].hex()
+
+
+def test_edge_cues_use_declared_viewport_and_preserve_native_choice():
+ d=pl.DataFrame(dict(t=[0,1,2],id=['a','a','a'],x=[-1.,1.,0.],y=[0.,0.,1.],note=['left','right','upper'],lo=[-1.2]*3,hi=[1.2]*3))
+ c=vi.Points(d,'x','y').evolve(time='t',keys='id',guide={'point':['x','y','note'],'xlim':['lo','hi'],'ylim':['lo','hi']})
+ assert [c.evolve(index=i)._option['series'][0]['markPoint']['data'][-1]['label']['position'] for i in (1,2,3)]==['right','left','bottom']
+ explicit=vi.Points(d,'x','y',native={'series':[{'markPoint':{'label':{'position':'top'}}}]}).evolve(time='t',keys='id',guide={'point':['x','y','note'],'xlim':['lo','hi']})
+ assert explicit._option['series'][0]['markPoint']['data'][-1]['label']['position']=='top'
+ assert c.data().equals(d)

@@ -16,7 +16,7 @@ def guide_option(option, data, guide):
     columns(data,names)
     if not data.height:return option
     cue={};out=deepcopy(option)
-    for role,names in guide.items():
+    for role,names in sorted(guide.items(),key=lambda item:0 if item[0] in ('xlim','ylim') else 1):
         if role in ('heading','text'):
             v=data[names][0]
             if v is not None and not isinstance(v,str):raise VIError('VI_GUIDE: heading/text values require text or null')
@@ -34,8 +34,14 @@ def guide_option(option, data, guide):
             series=out.get('series')
             if not isinstance(series,list) or not series:raise VIError('VI_GUIDE: point requires an existing drawing series')
             marks=series[0].setdefault('markPoint',{})
+            def edge_fraction(axis,value):
+                a=out[axis];a=a[0] if isinstance(a,list) else a
+                lo,hi=a.get('min'),a.get('max')
+                return (value-lo)/(hi-lo) if all(type(v) in (int,float) and math.isfinite(v) for v in (lo,hi)) and hi>lo else .5
+            fx,fy=edge_fraction('xAxis',x),edge_fraction('yAxis',y)
+            placement='right' if fx<.25 else 'left' if fx>.75 else 'bottom' if fy>.75 else 'top'
             point=dict(name=text,coord=[x,y],symbol='circle',symbolSize=9,
-                itemStyle=dict(color='#d97706'),label=dict(show=True,formatter='{b}',position='top',distance=10,
+                itemStyle=dict(color='#d97706'),label=dict(show=True,formatter='{b}',position=placement,distance=10,
                 color='#172b4d',backgroundColor='rgba(255,255,255,0.96)',borderColor='#c5d4e4',borderWidth=1,
                 borderRadius=4,padding=[5,8],fontSize=12,lineHeight=18,width=200,overflow='break'))
             point['symbolSize']=marks.get('symbolSize',point['symbolSize'])

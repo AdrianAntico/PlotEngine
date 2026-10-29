@@ -63,3 +63,11 @@ test_that("point cue native styles and scientific signs are retained",{
  expect_equal(p$label$color,"#001122");expect_equal(p$label$fontSize,15);expect_equal(p$symbolSize,13)
  expect_identical(1/p$coord[[1]],-Inf);expect_identical(p$coord[[2]],d$y[1])
 })
+
+
+test_that("edge cues use declared viewports without overriding native placement", {
+ d<-data.table::data.table(t=0:2,id="a",x=c(-1,1,0),y=c(0,0,1),note=c("left","right","upper"),lo=-1.2,hi=1.2)
+ c<-vi_evolution(Points(d,"x","y"),frames=d,time="t",keys="id",guide=list(point=c("x","y","note"),xlim=c("lo","hi"),ylim=c("lo","hi")))
+ positions<-vapply(1:3,function(i)vi_evolution(c,index=i)$x$option$series[[1]]$markPoint$data[[1]]$label$position,character(1))
+ expect_equal(positions,c("right","left","bottom"))
+})
