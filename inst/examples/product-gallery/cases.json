@@ -1,0 +1,279 @@
+{
+  "contract": "documentation.examples",
+  "version": 1,
+  "scope": "Executable gallery cases, not an authoritative capability registry or qualification scorecard",
+  "cases": [
+    {
+      "id": "bars",
+      "title": "Bars, ready to present",
+      "python": "vi.Bars(orders,'month','revenue',title='Revenue by month',y_label='Revenue')",
+      "r": "Bars(orders,'month','revenue',title='Revenue by month',y_label='Revenue')",
+      "semantics": "Every bar is a supplied value; no implicit aggregation.",
+      "layer": "constructor"
+    },
+    {
+      "id": "lines",
+      "title": "Lines with supplied gaps",
+      "python": "vi.Lines(xy,'x','y',title='A supplied relationship',show_symbol=True)",
+      "r": "Lines(xy,'x','y',title='A supplied relationship',native=list(series=list(list(showSymbol=TRUE))))",
+      "semantics": "Connects supplied points; does not fit a model.",
+      "layer": "constructor"
+    },
+    {
+      "id": "areas",
+      "title": "Area and accumulation",
+      "python": "vi.Areas(orders,'month','revenue',title='Prepared totals')",
+      "r": "Areas(orders,'month','revenue',title='Prepared totals')",
+      "semantics": "Area fill is presentation; cumulative mathematics remains upstream.",
+      "layer": "constructor"
+    },
+    {
+      "id": "points",
+      "title": "Scatter and identities",
+      "python": "vi.Points(xy,'x','y',title='Supplied coordinates',symbol_size=16)",
+      "r": "Points(xy,'x','y',title='Supplied coordinates',native=list(series=list(list(symbolSize=16))))",
+      "semantics": "Shows supplied coordinates; no fitted trend is added.",
+      "layer": "constructor"
+    },
+    {
+      "id": "mixed",
+      "title": "Bars + line + two axes",
+      "python": "vi.Bars(orders,'month','revenue',layers=[vi.layer('visits','line',axis=1)],y_label='Revenue',secondary_label='Visits',title='Two supplied measures')",
+      "r": "Bars(orders,'month','revenue',layers=list(vi_series('visits','line',axis=1L)),y_label='Revenue',secondary_label='Visits',title='Two supplied measures')",
+      "semantics": "Revenue and visits have separate explicit axes. Their scales are not comparable.",
+      "layer": "composition"
+    },
+    {
+      "id": "grouped",
+      "title": "Grouped comparisons",
+      "python": "vi.Bars(orders,'month',['revenue','plan'],title='Actual and plan',legend='bottom')",
+      "r": "Bars(orders,'month',c('revenue','plan'),title='Actual and plan',legend='bottom')",
+      "semantics": "Both prepared series retain their supplied values.",
+      "layer": "constructor"
+    },
+    {
+      "id": "stacked",
+      "title": "Explicitly stacked series",
+      "python": "vi.Bars(orders,'month',['revenue','plan'],stacked=True,title='Two additive supplied components')",
+      "r": "Bars(orders,'month',c('revenue','plan'),stack=TRUE,title='Two additive supplied components')",
+      "semantics": "Illustrative additive components only; stacking is not an analytical claim.",
+      "layer": "constructor"
+    },
+    {
+      "id": "heatmap",
+      "title": "Heatmaps",
+      "python": "vi.Heatmap(heat,'column','row','value',title='Supplied matrix')",
+      "r": "Heatmap(heat,'column','row','value',title='Supplied matrix')",
+      "semantics": "Cell values and categorical axes are supplied.",
+      "layer": "constructor"
+    },
+    {
+      "id": "candles",
+      "title": "Candlesticks",
+      "python": "vi.Candles(ohlc,'day',title='Supplied OHLC')",
+      "r": "Candles(ohlc,'day',title='Supplied OHLC')",
+      "semantics": "Open, close, low and high are supplied; no trading or return model.",
+      "layer": "constructor"
+    },
+    {
+      "id": "pie",
+      "title": "Parts of a whole",
+      "python": "vi.Pie(orders,'month','revenue',title='Prepared composition')",
+      "r": "Pie(orders,'month','revenue',title='Prepared composition')",
+      "semantics": "Values are supplied; the visual share does not estimate uncertainty.",
+      "layer": "constructor"
+    },
+    {
+      "id": "sankey",
+      "title": "Sankey flows",
+      "python": "vi.Sankey(flows,'source','target','value',title='Prepared flow')",
+      "r": "Sankey(flows,'source','target','value',title='Prepared flow')",
+      "semantics": "Flows are supplied; no conservation/balance inference is performed.",
+      "layer": "constructor"
+    },
+    {
+      "id": "network",
+      "title": "Network relationships",
+      "python": "vi.Network(nodes,edges,x='x',y='y',title='Supplied relationships')",
+      "r": "Network(nodes,edges,x='x',y='y',title='Supplied relationships')",
+      "semantics": "Nodes, relationships and positions are supplied.",
+      "layer": "constructor"
+    },
+    {
+      "id": "scene",
+      "title": "Process scenes",
+      "python": "vi.Scene(nodes,edges,x='x',y='y',title='Prepared process')",
+      "r": "Scene(nodes,edges,title='Prepared process')",
+      "semantics": "Represents supplied entities and edges, not a process estimator.",
+      "layer": "constructor"
+    },
+    {
+      "id": "forest",
+      "title": "Supplied intervals",
+      "python": "vi.Forest(intervals,'label','estimate','lower','upper',reference=0,title='Supplied estimates and bounds')",
+      "r": "Forest(intervals,'label','estimate','lower','upper',reference=0,title='Supplied estimates and bounds')",
+      "semantics": "Bounds and estimates are supplied. No confidence or coverage level is inferred.",
+      "layer": "constructor"
+    },
+    {
+      "id": "density",
+      "title": "Prepared distribution density",
+      "python": "vi.Distribution(xy,'x','density',title='Supplied density')",
+      "r": "Lines(xy,'x','density',title='Supplied density')",
+      "semantics": "R uses an ordinary line here; Python has a supplied Distribution adapter. Neither estimates density.",
+      "layer": "constructor"
+    },
+    {
+      "id": "cdf",
+      "title": "Prepared cumulative distribution",
+      "python": "vi.Lines(xy,'x','cdf',title='Supplied cumulative mass')",
+      "r": "Lines(xy,'x','cdf',title='Supplied cumulative mass')",
+      "semantics": "Cumulative mass is supplied, not a confidence interval.",
+      "layer": "constructor"
+    },
+    {
+      "id": "boxes",
+      "title": "Prepared five-number geometry",
+      "python": "vi.Boxes(boxes,'label','lower','q1','median','q3','upper',title='Supplied summaries')",
+      "r": "Boxes(boxes,'label','lower','q1','median','q3','upper',title='Supplied summaries')",
+      "semantics": "No quartiles/outliers are estimated. The summaries are caller-supplied.",
+      "layer": "constructor"
+    },
+    {
+      "id": "diagnostics",
+      "title": "Model diagnostic results",
+      "python": "vi.Diagnostics(xy,'x','residual',title='Supplied residuals')",
+      "r": "Diagnostics(xy,'x','residual',title='Supplied residuals')",
+      "semantics": "Fitted values/residuals come from the analytical owner; no model is fitted.",
+      "layer": "constructor"
+    },
+    {
+      "id": "surface3d",
+      "title": "Supplied 3D surfaces",
+      "python": "vi.Surface3D(surface,'x','y','z',title='Supplied surface')",
+      "r": "Surface3D(surface,'x','y','z',title='Supplied surface')",
+      "semantics": "A supplied grid is rendered using ECharts-GL; no new mathematical surface is estimated.",
+      "layer": "constructor"
+    },
+    {
+      "id": "points3d",
+      "title": "Supplied 3D points",
+      "python": "vi.Points3D(surface,'x','y','z',symbol_size=14,title='Supplied spatial points')",
+      "r": "vi_points_3d(surface,'x','y','z',point_size=14,title='Supplied spatial points')",
+      "semantics": "All three coordinates are supplied.",
+      "layer": "constructor"
+    },
+    {
+      "id": "path3d",
+      "title": "Supplied 3D paths",
+      "python": "vi.Path3D(path,'x','y','z',title='Supplied spatial path')",
+      "r": "vi_path_3d(path,'x','y','z',path='path_id',title='Supplied spatial path')",
+      "semantics": "Connects supplied vertices; visual segments are not extra scientific states.",
+      "layer": "constructor"
+    },
+    {
+      "id": "vectors3d",
+      "title": "Supplied 3D vectors",
+      "python": "vi.Vectors3D(vectors,'x','y','z','xend','yend','zend',id='id',title='Supplied vector endpoints')",
+      "r": "vi_vectors_3d(vectors,'x','y','z','xend','yend','zend',id='id',title='Supplied vector endpoints')",
+      "semantics": "Both endpoints are supplied; no vector field is calculated.",
+      "layer": "constructor"
+    },
+    {
+      "id": "treemap",
+      "title": "Hierarchical treemaps",
+      "python": "vi.Chart(native['treemap'])",
+      "r": "vi_chart(native$treemap)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "sunburst",
+      "title": "Sunburst hierarchy",
+      "python": "vi.Chart(native['sunburst'])",
+      "r": "vi_chart(native$sunburst)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "funnel",
+      "title": "Funnel stages",
+      "python": "vi.Chart(native['funnel'])",
+      "r": "vi_chart(native$funnel)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "gauge",
+      "title": "Native gauges",
+      "python": "vi.Chart(native['gauge'])",
+      "r": "vi_chart(native$gauge)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "radar",
+      "title": "Radar profiles",
+      "python": "vi.Chart(native['radar'])",
+      "r": "vi_chart(native$radar)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "tree",
+      "title": "Native trees",
+      "python": "vi.Chart(native['tree'])",
+      "r": "vi_chart(native$tree)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar heatmaps",
+      "python": "vi.Chart(native['calendar'])",
+      "r": "vi_chart(native$calendar)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "parallel",
+      "title": "Parallel-coordinate ensembles",
+      "python": "vi.Chart(native['parallel'])",
+      "r": "vi_chart(native$parallel)",
+      "semantics": "Native ECharts options using the shared VI renderer. Values/hierarchy are supplied; no dedicated Python constructor is claimed.",
+      "layer": "native"
+    },
+    {
+      "id": "histogram",
+      "title": "Prepared histogram bins",
+      "python": null,
+      "r": "Histogram(bins,'lower','upper','count',title='Supplied bins and counts')",
+      "semantics": "R-only named constructor. Boundaries, counts and closure are supplied; VI does not bin observations.",
+      "layer": "constructor"
+    },
+    {
+      "id": "ternary",
+      "title": "Supplied ternary coordinates",
+      "python": null,
+      "r": "Ternary(ternary,'a','b','c',id='id',title='Supplied composition')",
+      "semantics": "R-only high-level constructor in this gallery; no Python parity claimed. Supplied fractions are not inferred.",
+      "layer": "constructor"
+    },
+    {
+      "id": "vectors2d",
+      "title": "Supplied vector geometry",
+      "python": null,
+      "r": "Vectors(vectors,'x','y','xend','yend',id='id',title='Supplied planar endpoints')",
+      "semantics": "R-only named vector adapter here; no field estimation.",
+      "layer": "constructor"
+    },
+    {
+      "id": "surfaceviews",
+      "title": "Surface and cross-sections",
+      "python": null,
+      "r": "SurfaceViews(surface,'x','y','z',at_x=0,at_y=0)",
+      "semantics": "R-only high-level composition. Cross-sections use supplied grid coordinates.",
+      "layer": "constructor"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "treemap": {
+    "series": [
+      {
+        "type": "treemap",
+        "data": [
+          {
+            "name": "Research",
+            "value": 6,
+            "children": [
+              {
+                "name": "Methods",
+                "value": 4
+              },
+              {
+                "name": "Data",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "name": "Delivery",
+            "value": 4
+          }
+        ]
+      }
+    ]
+  },
+  "sunburst": {
+    "series": [
+      {
+        "type": "sunburst",
+        "radius": [
+          0,
+          "85%"
+        ],
+        "data": [
+          {
+            "name": "Research",
+            "value": 6,
+            "children": [
+              {
+                "name": "Methods",
+                "value": 4
+              },
+              {
+                "name": "Data",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "name": "Delivery",
+            "value": 4
+          }
+        ]
+      }
+    ]
+  },
+  "funnel": {
+    "series": [
+      {
+        "type": "funnel",
+        "left": "20%",
+        "width": "60%",
+        "data": [
+          {
+            "name": "Inputs",
+            "value": 100
+          },
+          {
+            "name": "Prepared",
+            "value": 80
+          },
+          {
+            "name": "Published",
+            "value": 55
+          }
+        ]
+      }
+    ]
+  },
+  "gauge": {
+    "series": [
+      {
+        "type": "gauge",
+        "min": 0,
+        "max": 100,
+        "detail": {
+          "formatter": "{value}%"
+        },
+        "data": [
+          {
+            "value": 72,
+            "name": "Supplied progress"
+          }
+        ]
+      }
+    ]
+  },
+  "radar": {
+    "radar": {
+      "indicator": [
+        {
+          "name": "Clarity",
+          "max": 10
+        },
+        {
+          "name": "Fidelity",
+          "max": 10
+        },
+        {
+          "name": "Reach",
+          "max": 10
+        },
+        {
+          "name": "Speed",
+          "max": 10
+        },
+        {
+          "name": "Control",
+          "max": 10
+        }
+      ]
+    },
+    "series": [
+      {
+        "type": "radar",
+        "data": [
+          {
+            "name": "Supplied profile",
+            "value": [
+              8,
+              9,
+              7,
+              6,
+              9
+            ]
+          }
+        ],
+        "areaStyle": {
+          "opacity": 0.18
+        }
+      }
+    ]
+  },
+  "tree": {
+    "series": [
+      {
+        "type": "tree",
+        "data": [
+          {
+            "name": "Question",
+            "children": [
+              {
+                "name": "Evidence",
+                "children": [
+                  {
+                    "name": "Supplied data"
+                  }
+                ]
+              },
+              {
+                "name": "Delivery"
+              }
+            ]
+          }
+        ],
+        "left": "12%",
+        "right": "15%",
+        "label": {
+          "position": "left"
+        },
+        "leaves": {
+          "label": {
+            "position": "right"
+          }
+        }
+      }
+    ]
+  },
+  "calendar": {
+    "visualMap": {
+      "min": 0,
+      "max": 8,
+      "orient": "horizontal",
+      "left": "center",
+      "bottom": 5
+    },
+    "calendar": {
+      "range": "2026-01",
+      "top": 65,
+      "cellSize": [
+        "auto",
+        24
+      ]
+    },
+    "series": [
+      {
+        "type": "heatmap",
+        "coordinateSystem": "calendar",
+        "data": [
+          [
+            "2026-01-02",
+            2
+          ],
+          [
+            "2026-01-05",
+            7
+          ],
+          [
+            "2026-01-10",
+            4
+          ],
+          [
+            "2026-01-19",
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  "parallel": {
+    "parallelAxis": [
+      {
+        "dim": 0,
+        "name": "Cost"
+      },
+      {
+        "dim": 1,
+        "name": "Benefit"
+      },
+      {
+        "dim": 2,
+        "name": "Risk"
+      }
+    ],
+    "series": [
+      {
+        "type": "parallel",
+        "lineStyle": {
+          "width": 3
+        },
+        "data": [
+          [
+            2,
+            8,
+            3
+          ],
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            1,
+            5,
+            6
+          ]
+        ]
+      }
+    ]
+  }
+}

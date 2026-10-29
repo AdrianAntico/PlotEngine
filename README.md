@@ -1,77 +1,130 @@
 # VisualizationIntelligence
 
-[Editable supplied scientific worlds](inst/examples/living-worlds/README.md): reopen players and linked displays, revise supplied states or timing, retain mappings, and compare owner-produced constraint branches. Scientific and renderer limitations are explicit.
+**Prepared data. Finished charts. Living scientific worlds.**
 
-[Native Python package](python/README.md): Polars/Pandas inputs, shared specifications and renderer, offline reports, scientific views and live Python updates; no R dependency.
+VisualizationIntelligence brings a concise R/Python API, native ECharts and ECharts-GL access, and editable linked scientific experiences into one lifecycle. Start with a table and variable names. Add layers, reusable designs, supplied-state motion and interactions as the question grows.
 
-[Product Maturity 6.0](inst/PRODUCT_MATURITY_6.md): live lifecycle, supplied paint state, bounded resources and editable installed workflows.
+![Actual installed VI chart families](man/figures/product-gallery/overview.jpg)
 
-[Product Completion 5.0](inst/PRODUCT_COMPLETION_5.md): reliable named edits, editable workflows, reduced-motion controls and truthful engine recovery.
+[Visual gallery](GALLERY.md) · [Runnable R/Python cookbook](inst/examples/product-gallery/README.md) · [Python API](python/README.md) · [Capability catalog](inst/catalog/README.md) · [Scientific-world guides](inst/examples/spectacular-worlds/GUIDES.md)
 
-[Product Completion 4.0 workflows](inst/PRODUCT_COMPLETION_4.md): compact player restyling, editable reports, coordinated live updates, and keyboard navigation.
+## A table, a chart, a finished result
 
-Charts from R that look finished before you touch a theme.
+Python uses Polars; R uses data.table. No preparation envelope or explicit widget is required for ordinary plotting.
 
-Pass a table or a native [Apache ECharts](https://echarts.apache.org/) option. The installed widget draws it with the harbor theme `vi`, or `vi-dark` when you ask for it. A field you set replaces that default. You do not configure dozens of colors, fonts, and gaps to get a chart you can show someone.
+```python
+import polars as pl
+import visualization_intelligence as vi
 
-The [full gallery](GALLERY.md) is the catalog: every picture is a screenshot of the installed widget, every example is runnable, and each one says whether it is a native ECharts series or a VI enhancement. The Apache gallery is the rendering reference. This page is the reason to open the package.
-
-## Light and dark, with no extra arguments
-
-<p>
-<img src="man/figures/vi-hero.png" width="420" alt="Cafe orders: navy revenue bars and an amber visits line">
-<img src="man/figures/vi-hero-dark.png" width="420" alt="The same cafe orders on the dark theme">
-</p>
-
-## What the package adds
-
-<p>
-<img src="man/figures/vi-scene.png" width="320" alt="Layered scoring pipeline with orthogonal connectors">
-<img src="man/figures/vi-flow.png" width="320" alt="Supplied flow arrows with two phase trajectories">
-<img src="man/figures/vi-transitions.png" width="320" alt="Transition matrix, directed graph, holding curve, and population curve">
-</p>
-
-Process diagrams, supplied scientific geometry, and a coordinated transition board are ordinary public calls. Endpoints, contour vertices, and transition values stay the rows you pass. The package does not invent the points in between.
-
-More of the same standard of finish: [distributions](GALLERY.md#distribution-and-uncertainty), [hierarchies and flows](GALLERY.md#partitions-flows-and-measures), [radar, boxplot, calendar, tree, and a parallel ensemble](GALLERY.md#native-families-and-a-parallel-ensemble), [evolution over supplied frames](GALLERY.md#evolution-over-supplied-frames), [supplied field cross-sections](GALLERY.md#supplied-field-and-cross-sections), [supplied interval fans](GALLERY.md#supplied-interval-fan), [supplied 3D states](GALLERY.md#supplied-spatial-states), and [pages of linked charts](GALLERY.md#linked-revenue-and-visits).
-
-The [high-level API guide](inst/PRODUCT_EXPERIENCE_3.md) covers one-call charts, reusable designs, supplied scientific views, composition, and live customization, with [runnable examples](inst/examples/product-experience-3.R).
-
-## One chart
-
-```r
-orders <- data.table::data.table(
-  month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
-  revenue = c(42, 48, 45, 61, 58, 72),
-  visits = c(320, 340, 300, 410, 390, 460)
-)
-VisualizationIntelligence::Bars(
-  dt = orders, XVar = "month", YVar = c("revenue", "visits"),
-  title = "Cafe orders"
-)
+sales = pl.DataFrame({'month':['Jan','Feb','Mar'], 'revenue':[12,18,15]})
+chart = vi.Bars(sales, 'month', 'revenue', title='Revenue', y_label='USD')
+chart.export('revenue.html')       # standalone browser display
+chart.save('revenue.vi')          # editable retained chart
+reopened = vi.open_chart('revenue.vi')
+reopened.customize(title='Revenue, reviewed').export('reviewed.html')
 ```
 
-The named constructors render automatically when printed and remain retained charts for composition and live updates. `Bars()`, `Lines()`, `Areas()` and `Points()` expose common settings through R autocomplete; `Forest()`, `Ternary()` and `Surface3D()` keep the scientific owner's direct parameters. [Analytical intent discovery](inst/CAPABILITY_INTELLIGENCE.md) finds declared inputs and executable shared-spec templates. [Human and agent experience](inst/HUMAN_AGENT_EXPERIENCE.md) covers semantic designs, portable theme/preset registries and external-data specifications, with [ten installed runnable demonstrations](inst/examples/human-agent-experience.R) and a [live spec update app](inst/examples/human-agent-live-app.R).
+```r
+library(data.table)
+library(VisualizationIntelligence)
 
-`vi_controls(theme = "vi-dark")` is the dark pair. Native ECharts options go through `vi_chart()`. The [gallery](GALLERY.md) has the rest of the constructors, including scenes, boards, vector fields, contours, transition views, and cartesian 3D.
+sales <- data.table(month=c('Jan','Feb','Mar'), revenue=c(12,18,15))
+chart <- Bars(sales, 'month', 'revenue', title='Revenue', y_label='USD')
+vi_save(chart, 'revenue.html')
+vi_save(chart, 'revenue.rds')
+reopened <- vi_open('revenue.rds')
+vi_save(vi_customize(reopened, title='Revenue, reviewed'), 'reviewed.html')
+```
 
-Executable JavaScript is off until the developer opts in. `vi_config(trust = TRUE)` in R and `vi.configure(trust=True)` in Python permit callbacks and custom executable renderers for that session or context. Use either one only when the developer trusts the code source. A `trust` field inside a specification does not grant that permission. Declarative ECharts options stay available with the default.
+The [executable cookbook](inst/examples/product-gallery/README.md) runs 30 Python and 34 R examples through the installed public packages, save/reopen checks and native browser rendering. Counts describe this gallery, not a claim that language APIs are identical.
 
-## Supplied 3D
+## One product, four ways to work
 
-<img src="man/figures/vi-surface-3d.png" width="640" alt="Supplied response surface with two modes, navy in the low values and amber at the peaks">
+| Start here | Python | R | Choose it for |
+|---|---|---|---|
+| Familiar chart | `Bars`, `Lines`, `Areas`, `Points`, `Forest`, `Sankey`, `Network` | `Bars`, `Lines`, `Areas`, `Points`, `Forest`, `Sankey`, `Network` | A prepared table and named arguments |
+| Compose and customize | `layer`, `Mixed`, `Display`, `Tabs`, `Sections`, `design` | `vi_series`, `Mixed`, `vi_board`, `vi_tabs`, `vi_sections`, `vi_design` | Mixed series, axes, reusable presentation and layouts |
+| Living scientific experience | `World`, `Chart.evolve`, `LiveSession` | `vi_world`, `vi_evolution`, Shiny proxies | Supplied states, scenarios, stable identities and genuine paint-aware updates |
+| Native engine access | `Chart(option)` and `native=` | `vi_chart(option)` and `native=` | Full ECharts options and deliberate advanced extensions |
 
-`vi_surface_3d()`, `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` take a table and column names. A supplied frame player can rebuild the same surface as the rows change. The [spatial gallery](GALLERY.md#supplied-spatial-states) has the dark theme, the point cloud, the paths, the vector field, and the forecast frames.
+These paths interoperate. Retained charts can be composed, restyled, saved and reopened. Native options remain available when a named convenience is insufficient. R and Python signatures differ; each gallery card shows the actual call for its language.
 
-<img src="man/figures/vi-motion-board.png" width="640" alt="One supplied state across a density, a field, trajectories, a process, a transition matrix, and an outcome line">
+## Living Scientific Worlds
 
-The same supplied scenario and time can move those 3D views together with a process scene, a transition matrix, and an outcome line. Matched vertices glide between the frames you supply. While they move, the chart says the paint is visual and the supplied frame is the seek target. The [motion gallery](GALLERY.md#supplied-mathematical-motion) shows baseline time 1, that glide, and baseline time 2.
+Supply the mathematical states. VI represents them, links views and makes exploration reversible. It does not estimate, optimize, interpolate scientific states or turn a parameter into calendar time.
 
-Analytical boards draw returned outputs from ScopingIntelligence, NetworkIntelligence, ProbabilityEngine, ForecastIntelligence, MathematicalIntelligence, DecisionIntelligence, RankingIntelligence, MeasurementIntelligence, StructuralIntelligence, SurveyIntelligence, and FinancialIntelligence. The [analytical gallery](GALLERY.md#analytical-experiences) has the inquiry graph, the diffusion, the probability geometry, the regime forecast, the linear structure, the frontier, the ranking, the measurement architecture, the structural decomposition, the survey totals, and the claim. The same returned loadings now take a context-aware reading: four significant digits when the values are separated, and more digits, up to fifteen, when a closer pair would otherwise look the same. The [adaptive presentation gallery](GALLERY.md#adaptive-presentation) shows that reading beside long labels, a declared currency unit, a quiet axis, a process scene, and the same board at desktop, 700px, and mobile widths. The [visual excellence gallery](GALLERY.md#visual-excellence) continues it: a narrow title wraps, a quiet color bar keeps both ends, and a pair past eight digits stays distinct. The [visual product gallery](GALLERY.md#visual-product) carries the same charts into a narrow frame: long stage names turn so each one can be read, and a quiet surface keeps its color-bar ends off the axes. The [visual maturity gallery](GALLERY.md#visual-maturity) stands those stage names upright, keeps the same names on a horizontal bar, places the quiet-surface axis titles, and draws a graph whose edges share a target. The [visual readiness gallery](GALLERY.md#visual-readiness) carries those charts onto a dark canvas: axis text lifts with the background, a supplied dollar amount keeps its decimals, and a quiet surface keeps its color-bar ends. The [shared rendering gallery](GALLERY.md#shared-rendering) opens those same ECharts assets from Python: a Polars frame supplies the stage totals, a Pandas frame supplies the quiet-forecast readings, and the page does not start R. The [Python package gallery](GALLERY.md#python-package) is built by `visualization_intelligence`: Polars stage frames, a Pandas quiet forecast, and a supplied tetrahedron, opened with those same scripts.
+```python
+world = vi.World(prepared,
+    vi.Points(prepared.head(3), 'real', 'imag', group='frequency'),
+    time='shift', scenario='direction', keys='frequency',
+    guide={'heading':'chapter', 'point':['note_x','note_y','note']},
+    interval=850, caption='Supplied FFT coefficients; shift is not time.')
+world.save('world.vi')
+world.export('world.html')
+```
 
-## Not in this gallery
+```r
+world <- vi_world(prepared,
+  Points(prepared[1:3], 'real', 'imag', group='frequency'),
+  time='shift', scenario='direction', keys='frequency',
+  guide=list(heading='chapter', point=c('note_x','note_y','note')),
+  interval=850, caption='Supplied FFT coefficients; shift is not time.')
+vi_save(world, 'world.rds')
+vi_save(world, 'world.html')
+```
 
-Geographic maps are not registered. Globe, bar3D, graphGL, and ray-marched volume are not in this build. Pictorial bar, theme river, and the Apache data-transform pages are not demonstrated. The coverage list is at the top of the [gallery](GALLERY.md).
+`prepared` contains the supplied states and cue columns; the complete source-bound programs and fixtures are in the [scientific cookbook](inst/examples/product-gallery/README.md#scientific-worlds). State-bound notes, viewports, linked identities, scenarios and playback reuse the same chart/specification lifecycle.
 
+![Actual Fourier supplied-state navigation](man/figures/product-gallery/fourier.gif)
 
-[Living scientific worlds: named World/vi_world construction, targeted editing, and supplied calendar fixtures](inst/examples/scientific-world/README.md).
+![Actual assumed-probability supplied-state navigation](man/figures/product-gallery/probability.gif)
+
+![Actual deterministic allocation traversal](man/figures/product-gallery/decision.gif)
+
+These previews record actual native browser renders at selected supplied states, including reverse navigation. They are not fabricated interpolation or a playback-rate benchmark. Fourier coefficients come from MathematicsIntelligence; probability states come from ProbabilityEngine; deterministic frontiers come from DecisionIntelligence. **Shift/location/traversal are not calendar time. Central distribution mass is not a confidence interval. Decision uncertainty is unavailable.** A dated allocation-with-uncertainty flagship requires qualified producer outputs and is not claimed here.
+
+## Design once, reuse deliberately
+
+```python
+research = vi.design(mode='dark', style='scientific', colors='#38bdf8',
+    harmony='analogous', fill='gradient', spacing='roomy')
+chart = vi.Bars(sales, 'month', 'revenue', design=research, legend='bottom')
+registry = vi.DesignRegistry().register('research', **research)
+registry.export('designs.json')
+```
+
+```r
+research <- vi_design(mode='dark', style='scientific', colors='#38bdf8',
+  harmony='analogous', fill='gradient', spacing='roomy')
+chart <- Bars(sales, 'month', 'revenue', design=research, legend='bottom')
+registry <- vi_design_register(vi_design_registry(), 'research', settings=research)
+vi_design_export(registry, 'designs.json')
+```
+
+Semantic mode, palettes, harmony, typography, spacing, labels and interactions are reusable values. Explicit native overrides retain their authority. Registries are portable JSON, not mutable global package state. See [Python design and live APIs](python/README.md) and R help for `vi_design`, `vi_design_register`, `vi_customize` and `vi_resolve_config`.
+
+## Agent-friendly, without a second renderer
+
+Python `vi.discover('supplied uncertainty across scenarios')` returns compact guidance from the existing capability catalog. Inspect real constructor signatures with `help(vi.Forest)` or R `args(Forest)`. Shared specifications keep external data references separate from the portable mapping/configuration; agents use the same constructors, edits, archives and live lifecycle as humans.
+
+`Chart.inspect()` describes the **retained** recipe and last captured supplied position; it is not fresh live-browser telemetry. `data_refs` and `data(ref)` expose retained prepared tables without archive surgery. `Composition.edit_view()` and `LiveSession.customize(view=...)` target nested views; unaffected live views need not be resent. A changed R/Python object alone is not a live update.
+
+For live Python use the public `LiveSession` update/seek/step/rewind/play methods and `wait_painted(receipt)`. For R use Shiny's existing VI proxy/bind/update/snapshot APIs. Paint acknowledgment comes from native renderer completion, not an invented timer. A live snapshot requires a settled, paused supported state and can refuse unsettled operations. Camera, zoom, focus and arbitrary native edits are not an atomic scientific snapshot.
+
+## Breadth, with honest boundaries
+
+- Ordinary charts, mixed/grouped/stacked series, multiple axes, supplied uncertainty and diagnostics.
+- Networks, flows, process scenes, native hierarchy/tree/calendar/radar/parallel families.
+- 3D points, paths, surfaces and supplied vector geometry through the pinned native assets.
+- Boards, tabs, sections, linked selections, supplied scenarios and saved editable worlds.
+- Native JavaScript customization remains opt-in and subject to callback admission. Opening an untrusted archive does not authorize arbitrary code.
+
+The [gallery](GALLERY.md) labels named constructors, native-option examples and R-only adapters. A pictured capability is not automatically full R/Python parity, accessibility qualification or competitive acceptance.
+
+## Install and reproduce
+
+From an authorized checkout, install Python with `python -m pip install ./python`; install R with `R CMD INSTALL .` after its declared dependencies. Python does not require R. ECharts assets are bundled for offline exports. Check [python/README.md](python/README.md) for supported input types and dependency details.
+
+Run the [gallery commands](inst/examples/product-gallery/README.md) in clean output directories. Example fixtures are explicit illustrative prepared data; scientific fixtures retain producer source identities and limitations. The same folder contains an automated documentation/source/asset check. Historical galleries and prior evidence remain available in [GALLERY-HISTORICAL.md](GALLERY-HISTORICAL.md) and [README-HISTORICAL.md](README-HISTORICAL.md).
+
+This is active private development, not a release announcement or self-awarded readiness score. See the existing [capability catalog](inst/catalog/README.md) for breadth and remaining roadmap.
