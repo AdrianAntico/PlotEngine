@@ -8,6 +8,10 @@ installed R package is needed. Python compiles data, specifications, designs,
 frames and public APIs natively. The small browser host adapter calls the shared `mount()` API and existing
 update/selection/player interfaces. It neither loads nor defines HTMLWidgets.
 
+## Themes and first-chart controls
+
+[Actual six-profile gallery and complete bilingual programs](../THEMES.md). New ordinary constructors use studio; choose `design="nocturne"` or derive a reusable registry with `vi.designs().register("my-lab", extends="nocturne", colors=["#FFB454", "#67D4BF"])`. `vi.option_keys("tooltip")` discovers pinned native properties; `vi.options(**{"series[1].lineStyle.width":4})` creates ordinary native options without nested dictionaries. Explicit named/native choices remain higher priority. Dense lines receive navigation; small categorical tables do not.
+
 ## Install and plot
 
 From this repository:

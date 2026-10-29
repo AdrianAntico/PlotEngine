@@ -1,6 +1,6 @@
 # Visual gallery
 
-Actual installed output. Each complete program uses named public arguments and supplied prepared fixtures. [Themes and first-chart defaults](THEMES.md) · [Executable cookbook](inst/examples/product-gallery/README.md). Historical screenshots and prior compact calls remain in Git history; current cards are rerendered for these defaults.
+Actual installed output. Each complete program uses named public arguments and supplied prepared fixtures. [Themes and first-chart defaults](THEMES.md) Â· [Executable cookbook](inst/examples/product-gallery/README.md). Historical screenshots and prior compact calls remain in Git history; current cards are rerendered for these defaults.
 
 ## Bars, ready to present
 

@@ -52,3 +52,9 @@ edited <- vi_customize(chart, symbol_size=18, show_symbol=FALSE, line_width=4)
 ```
 
 Marker size applies to existing Cartesian scatter/line series; visibility and stroke width apply to Cartesian line series, including area fills and mixed overlays. Unrelated bar series stay untouched. Values must be finite nonnegative scalar numbers or a logical visibility flag; unsupported families and invalid values (including explicit NULL/None) refuse `VI_STYLE`. Omission preserves prior settings. Explicit native overrides retain precedence. Saved recipes and supplied-frame presentation overlays preserve the edit through existing replay/navigation; no scientific rows or endpoints change. An R/Python retained edit alone does not update a mounted browser.
+
+## Current first-five-minutes experience
+
+The current cards use complete programs and named arguments; the installed runners execute those same expressions. All64 R/Python static outputs were rendered again under the current source. [Six native-backed themes and complete programs](../../../THEMES.md) demonstrate one consistent supplied dataset, flat/gradient styles, immutable inheritance, saved editing and zero-based native option paths. Run the shipped `first-five-minutes/themes.py` or `themes.R` with a new output directory. Historical motion previews keep their source-specific producer evidence; static regeneration does not transfer that acceptance.
+
+The bounded player guard accepts only validated axis stroke dash leaves (solid/dashed/dotted or explicit removal). Scientific axis types, data, mappings and identities remain protected. Native ECharts theme definitions remain registered themes; they are not emitted as ordinary root options.

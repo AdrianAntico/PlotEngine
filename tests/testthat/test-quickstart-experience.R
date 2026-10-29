@@ -51,3 +51,20 @@ test_that("registered theme family definitions stay out of ordinary options", {
  expect_null(option$categoryAxis);expect_null(option$valueAxis);expect_null(option$line)
  expect_true(length(c$specification$controls$register_theme$theme$line)>0L)
 })
+
+
+test_that("frame cache preserves density-dependent automatic bar labels", {
+ d<-data.frame(t=c(rep(0,3),rep(1,30)),id=c(as.character(1:3),as.character(1:30)),y=c(1:3,1:30))
+ f<-vi_prepare_frames(d,"t","id")
+ chart<-Bars(vi_frame_data(f,1),"id","y")
+ w<-vi_evolution(chart,f)
+ hook<-w$jsHooks$render[[length(w$jsHooks$render)]]
+ spec<-jsonlite::fromJSON(hook$data$wire,simplifyVector=FALSE)$x$spec
+ expect_identical(spec$compilation,"per-frame")
+ expect_true(w$x$option$series[[1]]$label$show)
+ expect_false(spec$frames[[2]]$widget$option$series[[1]]$label$show)
+ explicit<-vi_evolution(vi_customize(chart,labels=TRUE),f)
+ hook<-explicit$jsHooks$render[[length(explicit$jsHooks$render)]]
+ spec<-jsonlite::fromJSON(hook$data$wire,simplifyVector=FALSE)$x$spec
+ expect_true(spec$frames[[2]]$widget$option$series[[1]]$label$show)
+})

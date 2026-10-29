@@ -10,7 +10,7 @@ for c in cases:
   except SyntaxError as e:errors.append(str(e))
  for lang in ['python','r']:
   if c[lang] and not(root/'man/figures/product-gallery'/f"{lang}-{c['id']}.png").is_file():errors.append('Missing render: '+lang+' '+c['id'])
-for name in ['README.md','GALLERY.md','inst/examples/product-gallery/README.md']:
+for name in ['README.md','GALLERY.md','THEMES.md','inst/examples/product-gallery/README.md']:
  text=(root/name).read_text(encoding='utf-8')
  for link in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',text):
   if '://' in link or link.startswith('#'):continue

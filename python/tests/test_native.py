@@ -327,7 +327,8 @@ def test_live_style_patch_does_not_include_observations(df):
 
 def test_nonuniform_frame_series_style_refuses_unsound_overlay():
     d=pl.DataFrame({'t':[0,0,1],'g':['A','B','A'],'id':['a','b','a'],'y':[1.,2.,3.]})
-    c=vi.Evolution(d,'id','y',time='t',keys='id',type='bar',group='g')
+    # Make an actual label change: small bars now show labels by default.
+    c=vi.Evolution(d,'id','y',time='t',keys='id',type='bar',group='g',labels=False)
     with pytest.raises(vi.VIError,match='nonuniform'):c.customize(labels=True)
     assert c.customize(font_size=18)._frames is c._frames
 

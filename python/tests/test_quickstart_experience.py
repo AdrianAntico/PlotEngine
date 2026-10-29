@@ -94,3 +94,11 @@ def test_registered_theme_definitions_are_not_frame_option_paths():
  assert all(op['path'][0] not in ('categoryAxis','valueAxis','line','bar','scatter','pie') for op in out._frame_ops)
  assert out._controls['registerTheme']['theme']['line']
  assert out.data().equals(d)
+
+
+def test_automatic_bar_label_density_tracks_supplied_frames():
+ d=pl.DataFrame({'t':[0]*3+[1]*30,'id':[str(i)for i in range(3)]+[str(i)for i in range(30)],'value':list(range(3))+list(range(30))})
+ c=vi.Bars(d,'id','value').evolve(time='t',keys='id')
+ assert c._frames['frames'][0]['widget']['option']['series'][0]['label']['show'] is True
+ assert c._frames['frames'][1]['widget']['option']['series'][0]['label']['show'] is False
+ assert c.data().equals(d)
