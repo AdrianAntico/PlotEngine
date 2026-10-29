@@ -3,7 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 import polars as pl
-from .core import Chart
+from .core import Chart, _UNSET
 from ._data import frame, columns, identity, scalar, VIError
 from .design import DesignRegistry
 
@@ -61,6 +61,29 @@ class Composition(Chart):
         supplied=frame(data)
         return Composition([c.update(supplied,**settings) for c in self.charts],kind=self.kind,columns=self.columns,
                            titles=self.titles,height=self.height,width=self.width,label=self.label)
+    def evolve(self, data: Any = None, *, interval: Any = _UNSET, loop: Any = _UNSET,
+               autoplay: Any = _UNSET, playback_group: Any = _UNSET,
+               frame_order: Any = _UNSET, show_controls: Any = _UNSET,
+               index: Any = _UNSET) -> 'Composition':
+        """Revise existing players; static panels remain unchanged.
+
+        Replace supplied tables with update(data/data_refs) first. This is a
+        retained edit, not live application or a capture of browser position.
+        """
+        if data is not None:raise VIError('VI_EVOLUTION: use display.update(data or data_refs) before editing player controls')
+        settings={k:v for k,v in locals().items() if k not in ('self','data') and v is not _UNSET}
+        found=0
+        def visit(node):
+            nonlocal found
+            if isinstance(node,Composition):
+                return Composition([visit(c) for c in node.charts],kind=node.kind,columns=node.columns,
+                                   titles=node.titles,height=node.height,width=node.width,label=node.label)
+            if node._frames:
+                found+=1;return node.evolve(**settings)
+            return node
+        result=visit(self)
+        if not found:raise VIError('VI_EVOLUTION: display has no existing supplied-frame player')
+        return result
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',children=[c.inspect() for c in self.charts])
 
 def Display(*charts: Chart, columns: int=2, titles: list[str] | None=None,height=460,width='100%') -> Composition:
@@ -133,5 +156,5 @@ def _evolve(s,data,designs,trust_javascript=False):
     if not isinstance(index,int) or not 1<=index<=len(options):raise VIError('VI_FRAME_INDEX: one-based supplied frame index required')
     selected=options[index-1]
     original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
-              navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=True)
+              navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=fr.get('show_controls',True))
     original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s.get('data')};original._datasets={k:frame(data[k]) for k in used if k in data};return original

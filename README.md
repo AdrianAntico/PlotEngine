@@ -1,5 +1,7 @@
 # VisualizationIntelligence
 
+[Editable supplied scientific worlds](inst/examples/living-worlds/README.md): reopen players and linked displays, revise supplied states or timing, retain mappings, and compare owner-produced constraint branches. Scientific and renderer limitations are explicit.
+
 [Native Python package](python/README.md): Polars/Pandas inputs, shared specifications and renderer, offline reports, scientific views and live Python updates; no R dependency.
 
 [Product Maturity 6.0](inst/PRODUCT_MATURITY_6.md): live lifecycle, supplied paint state, bounded resources and editable installed workflows.

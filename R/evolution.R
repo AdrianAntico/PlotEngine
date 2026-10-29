@@ -124,8 +124,8 @@
  list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group,compilation=if(is.null(cached))"per-frame" else "shared-presentation",navigation=.vi_frame_navigation(frames,navigation,frame_order))
 }
 #' Navigate and play supplied analytical states through the common chart lifecycle
-#' @param chart A retained chart/process scene, or a deterministic function receiving one existing supplied frame and returning a normal retained/native VI chart. Scientific states are supplied.
-#' @param frames Existing supplied frames or relationship/process frames, or a raw supplied table with named time/keys roles.
+#' @param chart An existing player/display for editing, or a retained chart/process scene, or a deterministic function receiving one existing supplied frame and returning a normal retained/native VI chart. Scientific states are supplied.
+#' @param frames NULL for timing-only edits, replacement supplied states for saved players, or existing supplied frames or relationship/process frames, or a raw supplied table with named time/keys roles.
 #' @param index One-based initial supplied frame position.
 #' @param labels Optional readable labels, one per registered frame.
 #' @param interval Playback interval in milliseconds, at least16.
@@ -142,8 +142,11 @@
 #' @param metadata Optional supplied raw-table metadata. Omit role arguments for existing frame containers.
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
 #' @export
-vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
- frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
+vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
+ provided<-names(match.call())
+ if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections","vi_chart_layout")))
+  return(.vi_evolution_edit(chart,frames,provided,mget(names(formals(vi_evolution)),envir=environment(),inherits=FALSE)))
+ frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,provided)
  first<-.vi_frame_chart(chart,frames,index)
  option<-if(inherits(first,"vi_visualization"))vi_plot_option(first) else NULL
  widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
@@ -152,6 +155,10 @@ vi_evolution <- function(chart,frames,index=1L,labels=NULL,interval=1000,loop=FA
  widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_uniform_shape")<-all(vapply(spec$frames,function(m)is.null(m$widget)||identical(.vi_style_shape(m$widget$option),.vi_style_shape(widget$x$option)),logical(1)))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_frame_presentation")<-lapply(spec$frames,function(m)attr(m$widget,"vi_presentation_native"))
+ settings<-mget(c("index","labels","interval","loop","autoplay","show_controls","playback_group","transport","width","height","elementId","navigation","frame_order"),envir=environment(),inherits=FALSE)
+ attr(widget,"vi_evolution_recipe")<-.vi_evolution_recipe(first,chart,frames,settings)
+ # Reuse the sparse admitted inventory, not trust inferred from widget text.
+ attr(widget,"vi_message_callbacks")<-.vi_message_callbacks(.vi_message_widget(widget,first))
  widget
 }
 #' Bind supplied frame navigation to an already rendered Shiny chart

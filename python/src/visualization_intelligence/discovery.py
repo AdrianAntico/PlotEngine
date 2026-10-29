@@ -21,6 +21,10 @@ def _direct_exports():
         'vi_update_many': LiveSession.update_many, 'vi_state': LiveSession.state,
         'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
+        'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
+        'Chart.evolve': Chart.evolve,
+        'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
+        'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,
     }
 
 @lru_cache(maxsize=1)
@@ -38,7 +42,7 @@ def capabilities(query: str | None = None) -> list[dict]:
         bound={name for name,_,_ in routes}
         # One capability may have several public routes. An existing discovery
         # constructor must not hide another implemented catalog export.
-        for export in (item.get('api') or {}).get('candidate_exports') or []:
+        for export in list((item.get('api') or {}).get('candidate_exports') or [])+list((item.get('discovery',{}).get('public_api') or {}).get('python') or []):
             fn=constructors.get(export) or direct.get(export)
             if fn is not None and export not in bound:
                 routes.append((export,fn,'candidate_export' if export in constructors else 'direct_call'))
@@ -116,7 +120,8 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
     if type(limit) is not int or limit<1:raise VIError("VI_DISCOVERY: limit must be a positive integer")
     if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
     if intent is None:
-        return [dict(start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
+        guide=_catalog()["discovery_contract"]
+        return [dict(experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot()",scope="Supplied results only. Available callables are not independent qualification.")]
     if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
     roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
     catalog=_catalog();query=_tokens(intent)
