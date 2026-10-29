@@ -222,6 +222,13 @@ def _option_schema():
     return json.loads((Path(__file__).parent/'assets'/'echarts-option-6.1.0.json').read_text(encoding='utf-8'))
 
 
+def _area_paint(color: str, fill: str):
+    """A native vertical fade; coordinates and supplied data remain untouched."""
+    if fill!='gradient' or not isinstance(color,str) or len(color)!=7 or not color.startswith('#'):return color
+    rgb=[int(color[k:k+2],16) for k in (1,3,5)]
+    return dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=color),dict(offset=1,color='rgba('+','.join(str(v) for v in rgb)+',0)')])
+
+
 def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None) -> dict:
     """Repaint generated presentation only; authored native overrides merge later."""
     if not isinstance(colors,(list,tuple)) or not colors:return option
@@ -231,13 +238,14 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
         kind=old.get('type')
         if kind not in ('bar','line','scatter','scatter3D','line3D','boxplot'):continue
         # Explicit layer colors remain above a general palette preference.
-        authored=False
+        authored=False;area_authored=False
         sid=old.get('id','').split(':')
         if len(sid)>2 and sid[0]=='vi' and sid[2].isdigit():
             j=int(sid[2])-base_count
             layers=recipe.get('layers') or []
             if 0<=j<len(layers):
                 layer=layers[j];native=layer.get('options',layer.get('native',{})) or {}
+                area_authored='color' in (native.get('areaStyle') or {})
                 authored=bool(layer.get('color')) or bool((native.get('itemStyle') or {}).get('color')) or bool((native.get('lineStyle') or {}).get('color'))
         if authored:continue
         color=colors[i%len(colors)];paint=color
@@ -247,6 +255,7 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
             paint=dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=light),dict(offset=1,color=color)])
         patch=dict(itemStyle=dict(color=paint))
         if kind in ('line','line3D'):patch['lineStyle']=dict(color=color)
+        if kind=='line' and 'areaStyle' in old and not area_authored:patch['areaStyle']=dict(color=_area_paint(color,fill))
         out['series'][i]=merge(old,patch)
     return out
 

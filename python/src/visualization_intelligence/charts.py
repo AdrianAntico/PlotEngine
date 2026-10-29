@@ -6,7 +6,7 @@ from typing import Any, Sequence
 import polars as pl
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
-from .design import merge, design_option, DesignRegistry, theme_name, designs
+from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint
 
 
 def _validate_layers(layers: Any) -> None:
@@ -97,7 +97,11 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             if symbol_size is not None:s['symbolSize']=symbol_size
             if 'symbol_size' in l:s['symbolSize']=l['symbol_size']
             if 'labels' in l:s['label']=dict(show=l['labels'])
-            if l['type']=='area':s['areaStyle']={}
+            if l['type']=='area':
+                color=l.get('color') or (selected or {}).get('colors',['#2563eb'])[(gi*len(ls)+j)%len((selected or {}).get('colors',['#2563eb']))]
+                s['areaStyle']=dict(color=_area_paint(color,(selected or {}).get('fill','flat')))
+                s.setdefault('itemStyle',{})['color']=color
+                s.setdefault('lineStyle',{})['color']=color
             if l['type']=='bar' and selected and selected.get('fill')=='gradient':
                 colors=selected['colors'];color=colors[(gi*len(ls)+j)%len(colors)]
                 if isinstance(color,str) and len(color)==7 and color.startswith('#'):

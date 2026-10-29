@@ -1,42 +1,201 @@
 # VisualizationIntelligence
 
-**Prepared data. Finished charts. Living scientific worlds.**
+**Prepared data. A visual identity. An experience you can keep editing.**
 
-VisualizationIntelligence brings a concise R/Python API, native ECharts and ECharts-GL access, and editable linked scientific experiences into one lifecycle. Start with a table and variable names. Add layers, reusable designs, supplied-state motion and interactions as the question grows.
+![Nocturne: actual installed VI bars and line, with supplied values, native hover and legend controls](man/figures/visible-experience/nocturne.png)
 
-![Actual installed VI chart families](man/figures/product-gallery/overview.jpg)
+Six curated designs. Chart-aware controls. Mixed layers. Editable R/Python charts and Living Scientific Worlds, powered by native ECharts and ECharts-GL.
 
-[Themes and first chart](THEMES.md) · [Visual gallery](GALLERY.md) · [Runnable R/Python cookbook](inst/examples/product-gallery/README.md) · [Python API](python/README.md) · [Capability catalog](inst/catalog/README.md) · [Scientific-world guides](inst/examples/spectacular-worlds/GUIDES.md)
+**That image is the public call below**, rendered at 940 x 480 from six supplied rows. Labels, hover emphasis, a scrollable legend and image export come with the chart. No preparation envelope, explicit widget or nested configuration is required.
 
-## A table, a chart, a finished result
+## Start with a finished chart
 
-Python uses Polars; R uses data.table. No preparation envelope or explicit widget is required for ordinary plotting.
+**Python**
 
 ```python
 import polars as pl
 import visualization_intelligence as vi
 
-sales = pl.DataFrame({'month':['Jan','Feb','Mar'], 'revenue':[12,18,15]})
-chart = vi.Bars(sales, 'month', 'revenue', title='Revenue', y_label='USD')
-chart.export('revenue.html')       # standalone browser display
-chart.save('revenue.vi')          # editable retained chart
-reopened = vi.open_chart('revenue.vi')
-reopened.customize(title='Revenue, reviewed').export('reviewed.html')
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "revenue": [42., 58., 51., 72., 68., 84.],
+    "plan": [48., 54., 60., 66., 72., 78.],
+})
+
+chart = vi.Bars(
+    dt=sales,
+    XVar="month",
+    YVar="revenue",
+    layers=[
+        vi.layer(
+            y="plan",
+            name="Plan",
+        ),
+    ],
+    design="nocturne",
+    title="Performance, in perspective",
+    y_label="Revenue",
+    width=940,
+    height=480,
+)
+chart.export(path="performance.html")
+chart.save(path="performance.vi")
 ```
+
+**R**
 
 ```r
 library(data.table)
 library(VisualizationIntelligence)
 
-sales <- data.table(month=c('Jan','Feb','Mar'), revenue=c(12,18,15))
-chart <- Bars(sales, 'month', 'revenue', title='Revenue', y_label='USD')
-vi_save(chart, 'revenue.html')
-vi_save(chart, 'revenue.rds')
-reopened <- vi_open('revenue.rds')
-vi_save(vi_customize(reopened, title='Revenue, reviewed'), 'reviewed.html')
+sales <- data.table(
+  month=c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  revenue=c(42, 58, 51, 72, 68, 84),
+  plan=c(48, 54, 60, 66, 72, 78)
+)
+
+chart <- Bars(
+  dt=sales,
+  XVar="month",
+  YVar="revenue",
+  layers=list(
+    vi_series(
+      y="plan",
+      name="Plan"
+    )
+  ),
+  design="nocturne",
+  title="Performance, in perspective",
+  y_label="Revenue",
+  width=940,
+  height=480
+)
+vi_save(
+  x=chart,
+  file="performance.html"
+)
+vi_save(
+  x=chart,
+  file="performance.rds"
+)
 ```
 
-The [executable cookbook](inst/examples/product-gallery/README.md) runs 30 Python and 34 R examples through the installed public packages, save/reopen checks and native browser rendering. Counts describe this gallery, not a claim that language APIs are identical.
+## Choose a visual identity
+
+| Studio: clear and professional | Nocturne: crisp on navy |
+|---|---|
+| ![Studio](man/figures/visible-experience/studio.png) | ![Nocturne](man/figures/visible-experience/nocturne.png) |
+| **Editorial: warm paper and serif** | **Aurora: mint on deep teal** |
+| ![Editorial](man/figures/visible-experience/editorial.png) | ![Aurora](man/figures/visible-experience/aurora.png) |
+| **Copper: warm contrast** | **Ink: restrained monochrome** |
+| ![Copper](man/figures/visible-experience/copper.png) | ![Ink](man/figures/visible-experience/ink.png) |
+
+All six use **identical supplied data, title, series, axes and dimensions**. Change `design="nocturne"` to any name above. The [visual gallery](GALLERY.md#six-designs-one-dataset) shows the native-theme baseline, inheritance, targeted overrides and five chart-aware defaults directly alongside executable code.
+
+## Make it yours, then reuse it
+
+![Before: Nocturne; after: inherited research colors and a targeted dashed Plan line](man/figures/visible-experience/inheritance-overrides.jpg)
+
+Start from a design, change its reusable definition, then override just the line you mean. The two supplied series and their values stay unchanged. The original registry remains unchanged too.
+
+<details><summary>Executable Python customization (continue from the sales table above)</summary>
+
+```python
+registry = vi.designs().register(
+    name="research",
+    extends="nocturne",
+    colors=["#FFB454", "#67D4BF"],
+    font_size=15,
+)
+registry.export(path="research.json")
+reused_registry = vi.DesignRegistry.open(path="research.json")
+custom = vi.Bars(
+    dt=sales,
+    XVar="month",
+    YVar="revenue",
+    layers=[
+        vi.layer(
+            y="plan",
+            name="Plan",
+        ),
+    ],
+    title="Performance, in perspective",
+    y_label="Revenue",
+    design="research",
+    registry=reused_registry,
+    width=940,
+    height=480,
+)
+reviewed = custom.customize(
+    native=vi.options(**{
+        "series[1].lineStyle.width": 6,
+        "series[1].lineStyle.type": "dashed",
+        "series[1].symbolSize": 10,
+    }),
+)
+reviewed.save(path="research.vi")
+vi.open_chart(path="research.vi").export(path="research.html")
+```
+
+</details>
+
+<details><summary>Executable R customization (continue from the sales table above)</summary>
+
+```r
+registry <- vi_design_register(
+  registry=vi_designs(),
+  name="research",
+  extends="nocturne",
+  settings=list(
+    colors=c("#FFB454", "#67D4BF"),
+    font_size=15
+  )
+)
+vi_design_export(
+  registry=registry,
+  path="research.json"
+)
+reused_registry <- vi_design_import(path="research.json")
+custom <- Bars(
+  dt=sales,
+  XVar="month",
+  YVar="revenue",
+  layers=list(
+    vi_series(
+      y="plan",
+      name="Plan"
+    )
+  ),
+  title="Performance, in perspective",
+  y_label="Revenue",
+  design="research",
+  registry=reused_registry,
+  width=940,
+  height=480
+)
+reviewed <- vi_customize(
+  chart=custom,
+  native=vi_options(
+    `series[1].lineStyle.width`=6,
+    `series[1].lineStyle.type`="dashed",
+    `series[1].symbolSize`=10
+  )
+)
+vi_save(
+  x=reviewed,
+  file="research.rds"
+)
+vi_save(
+  x=vi_open(file="research.rds"),
+  file="research.html"
+)
+```
+
+</details>
+
+**Discover before guessing:** `vi.designs().inspect("nocturne")` / `vi_design_inspect(vi_designs(), "nocturne")` expose definitions; `vi.option_keys("tooltip")` / `vi_config_keys("tooltip")` list native keys. `vi.options()` / `vi_options()` build literal native paths with zero-based component indices. Explicit native overrides win. Registry JSON saves the reusable design; `.vi` / `.rds` saves the editable visualization.
+
+[Full visual gallery](GALLERY.md) | [Complete runnable R/Python showcase](inst/examples/visible-experience/README.md) | [Theme reference](THEMES.md) | [Python API](python/README.md)
 
 ## One product, four ways to work
 
@@ -54,23 +213,52 @@ These paths interoperate. Retained charts can be composed, restyled, saved and r
 Supply the mathematical states. VI represents them, links views and makes exploration reversible. It does not estimate, optimize, interpolate scientific states or turn a parameter into calendar time.
 
 ```python
-world = vi.World(prepared,
-    vi.Points(prepared.head(3), 'real', 'imag', group='frequency'),
-    time='shift', scenario='direction', keys='frequency',
-    guide={'heading':'chapter', 'point':['note_x','note_y','note']},
-    interval=850, caption='Supplied FFT coefficients; shift is not time.')
+world = vi.World(
+    prepared,
+    vi.Points(
+        dt=prepared.head(3),
+        XVar="real",
+        YVar="imag",
+        group="frequency",
+    ),
+    time="shift",
+    scenario="direction",
+    keys="frequency",
+    guide={"heading": "chapter", "point": ["note_x", "note_y", "note"]},
+    interval=850,
+    caption="Supplied FFT coefficients; shift is not time.",
+)
 world.save('world.vi')
 world.export('world.html')
 ```
 
 ```r
-world <- vi_world(prepared,
-  Points(prepared[1:3], 'real', 'imag', group='frequency'),
-  time='shift', scenario='direction', keys='frequency',
-  guide=list(heading='chapter', point=c('note_x','note_y','note')),
-  interval=850, caption='Supplied FFT coefficients; shift is not time.')
-vi_save(world, 'world.rds')
-vi_save(world, 'world.html')
+world <- vi_world(
+  prepared,
+  Points(
+    dt=prepared[1:3],
+    XVar="real",
+    YVar="imag",
+    group="frequency"
+  ),
+  time="shift",
+  scenario="direction",
+  keys="frequency",
+  guide=list(
+    heading="chapter",
+    point=c("note_x", "note_y", "note")
+  ),
+  interval=850,
+  caption="Supplied FFT coefficients; shift is not time."
+)
+vi_save(
+  x=world,
+  file="world.rds"
+)
+vi_save(
+  x=world,
+  file="world.html"
+)
 ```
 
 `prepared` contains the supplied states and cue columns; the complete source-bound programs and fixtures are in the [scientific cookbook](inst/examples/product-gallery/README.md#scientific-worlds). State-bound notes, viewports, linked identities, scenarios and playback reuse the same chart/specification lifecycle.
@@ -81,7 +269,7 @@ vi_save(world, 'world.html')
 
 ![Actual deterministic allocation traversal](man/figures/product-gallery/decision.gif)
 
-These previews record actual native browser renders at selected supplied states, including reverse navigation. They are not fabricated interpolation or a playback-rate benchmark. Fourier coefficients come from MathematicsIntelligence; probability states come from ProbabilityEngine; deterministic frontiers come from DecisionIntelligence. **Shift/location/traversal are not calendar time. Central distribution mass is not a confidence interval. Decision uncertainty is unavailable.** A dated allocation-with-uncertainty flagship requires qualified producer outputs and is not claimed here.
+These preserved, source-specific previews record actual native browser renders at selected supplied states, including reverse navigation. They are not fabricated interpolation or a playback-rate benchmark. Fourier coefficients come from MathematicsIntelligence; probability states come from ProbabilityEngine; deterministic frontiers come from DecisionIntelligence. **Shift/location/traversal are not calendar time. Central distribution mass is not a confidence interval. Decision uncertainty is unavailable.** A dated allocation-with-uncertainty flagship requires qualified producer outputs and is not claimed here.
 
 ## Design once, reuse deliberately
 
