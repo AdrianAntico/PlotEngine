@@ -117,3 +117,11 @@ implicit-index `evolve(data)`, and display data-reference updates refuse with
 `chart.evolve(data=new_table, index=...)`. This does not estimate, interpolate,
 or choose a nearest state. Live full replacements still use the supplied recipe;
 capture a current paused browser recipe explicitly before editing when needed.
+
+In R, `vi_evolution(player, frames=new_frames)` also retains the exact typed
+supplied frame key when `index` is omitted. New registries may reorder ordinal
+positions. An absent key refuses with `VI_UPDATE_POSITION`; supplying `index`
+explicitly chooses a declared replacement. Raw-table edits inherit the retained
+`frame_registry`, so an explicitly declared empty state can remain a valid
+position. This distinction preserves caller declarations rather than inventing
+observations or imposing an implicit nearest-state policy.

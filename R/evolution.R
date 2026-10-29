@@ -143,6 +143,9 @@
 #' @param metadata Optional supplied raw-table metadata. Omit role arguments for existing frame containers.
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
 #' @export
+# Replacing a retained player's frames without index preserves its existing typed
+# frame key; an absent key requires explicit caller selection. Declared empty
+# registry states remain supplied states, not estimated observations.
 vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
  provided<-names(match.call())
  if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections","vi_chart_layout")))

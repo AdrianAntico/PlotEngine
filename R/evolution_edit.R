@@ -42,6 +42,16 @@
      stop("VI_EVOLUTION_EDIT: role arguments accompany raw tables, not existing frame containers",call.=FALSE)
     supplied<-frames
    }
+   if(!"index"%in%changed) {
+    # Reuse the existing typed frame identity, not its old registry ordinal.
+    # A declared registry may intentionally retain an empty supplied state.
+    message<-.vi_wire_read(node$jsHooks$render[[hook]]$data$wire)
+    current<-message$spec$keys[[message$spec$index]]
+    at<-match(current,.vi_frame_keys(supplied))
+    if(length(at)!=1L||is.na(at))
+     stop("VI_UPDATE_POSITION: retained typed supplied state is absent; supply index explicitly",call.=FALSE)
+    settings$index<-as.integer(at)
+   }
    out<-do.call(vi_evolution,c(list(chart=recipe$chart,frames=supplied),settings))
    # Composition ids/groups are consumer placement, not a new scientific recipe.
    out$elementId<-if("elementId"%in%changed)values$elementId else node$elementId
