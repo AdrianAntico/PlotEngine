@@ -34,18 +34,21 @@ def _page_ink(chart: Chart) -> tuple[str,str]:
     return '#ffffff','#14253d'
 
 def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None) -> tuple[str,list[str]]:
-    records=[];count=0
+    records=[];count=0;groups=0
     def node(c):
-        nonlocal count
+        nonlocal count,groups
         if isinstance(c,Composition):
+            # Allocate the existing DOM composition identity before recursion.
+            # Leaf counts are not unique identities for nested tab containers.
+            group=groups;groups+=1
             children=[]
             for i,(title,child) in enumerate(zip(c.titles,c.charts)):
-                body=node(child);panel=f'vi-panel-{len(records)}-{i}-{count}'
+                body=node(child);panel=f'vi-panel-{group}-{i}'
                 if c.kind=='sections':children.append('<details open><summary>'+escape(title)+'</summary>'+body+'</details>')
                 elif c.kind=='tabs':children.append((panel,title,body))
                 else:children.append('<section aria-label="'+escape(title,quote=True)+'">'+body+'</section>')
             if c.kind=='tabs':
-                tabid='vi-tabs-'+str(count)
+                tabid='vi-tabs-'+str(group)
                 buttons=''.join('<button role="tab" id="'+tabid+'-'+str(i)+'" aria-controls="'+pid+'" aria-selected="'+str(i==0).lower()+'" tabindex="'+('0' if i==0 else '-1')+'">'+escape(t)+'</button>' for i,(pid,t,_) in enumerate(children))
                 panels=''.join('<section role="tabpanel" aria-labelledby="'+tabid+'-'+str(i)+'" id="'+pid+'"'+(' hidden' if i else '')+'>'+body+'</section>' for i,(pid,_,body) in enumerate(children))
                 return '<div data-vi-tabs><div role="tablist" aria-label="'+escape(c.label,quote=True)+'">'+buttons+'</div>'+panels+'</div>'

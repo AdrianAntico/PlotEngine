@@ -50,9 +50,13 @@ Run `python world.py NEW_OUTPUT` after installation. Run `Rscript world.R NEW_OU
 
 ## Motion and live-update boundaries
 
-Native ECharts interpolation is visual presentation, not additional calculated scientific states. Use native `animation=False` for exact endpoint-only changes as these examples do. Supplied dates can be irregular; `interval` is playback cadence and is not the scientific elapsed time. Defaults keep autoplay off. Existing renderer Play/Pause and group-rebind/paint acknowledgment defects are owner handoffs6482464084/6484079733/6482092650; this API does not bypass them or claim fully qualified playback. Manual reversible scenario/date navigation and exact frame values require actual browser evidence.
+Native ECharts interpolation is visual presentation, not additional calculated scientific states. Use native `animation=False` for exact endpoint-only changes as these examples do. Supplied dates can be irregular; `interval` is playback cadence and is not scientific elapsed time. Defaults keep autoplay off. Earlier playback, cadence and native-paint failures remain historical source-specific evidence; successful model application alone is never proof of paint. Manual and automatic navigation still require real browser verification for the source and workload being qualified.
 
-Retained edits are separate from live updates: `live=world.serve(); live.show(); live.wait_ready(); receipt=live.update(edited)` explicitly applies a new object. `wait_painted` must observe genuine completion; model_applied is not proof of paint. Existing R/Shiny proxy update APIs stay authoritative. No transactional, sustained-memory or browser-state capture guarantee is added. `paused = live.snapshot(capture_position=True)` captures a paused supplied-frame index only after two stable, genuinely painted readbacks match the retained recipe. It saves existing frame indices without copying observations or capturing selection/playing state. Playing, pending, unpainted, inconsistent or changing outputs refuse. Multi-output observation is sequential, not atomic; arbitrary native browser edits and selection are not captured. Default `live.snapshot()` keeps its local acknowledged-recipe behavior. R saved indices remain authored positions; no R/Shiny position-capture parity is claimed.
+Retained edits are separate from live updates: `live=world.serve(); live.show(); live.wait_ready(); receipt=live.update(edited)` explicitly applies a new object. `wait_painted` must observe genuine completion. `paused = live.snapshot(capture_position=True)` requires two stable, paused, genuinely painted readbacks matching the retained recipe, then saves the existing supplied indices and selected scientific identity roots. `open_chart()` restores those supported states, and ordinary edits preserve them. Playing, pending, unpainted, inconsistent or changing outputs refuse. Camera, zoom, arbitrary native edits and playing state are not captured. Multi-output observations are sequential, not atomic or transactional. Default `live.snapshot()` keeps its local acknowledged-recipe behavior.
+
+R uses the same existing player/archive lifecycle through `vi_snapshot(proxy)` or `vi_save(proxy,"world.rds")`. For linked outputs use `vi_snapshot(list(first_proxy,second_proxy))`; initialize proxies from the authored player with `vi_proxy("plot",session,chart=player,frames=supplied_frames)`. Pause and observe the latest applied `render_finished` state; `vi_readback()` requests a fresh asynchronous observation. `vi_open()` returns an ordinary editable player or board. Capture preserves acknowledged supplied position, cadence, selected identity roots and retained edits; inconsistent linked states and unsupported native edits refuse. R remains asynchronous, and neither language claims atomic browser-state capture.
+
+Python `Tabs` can contain boards, sections and nested tabs. Each tab controls its own panel, and arrow/Home/End keyboard navigation stays in that tab group. Supplied playback position and selection belong to the chart lifecycle; active tab choice/focus are presentation state and are not currently saved in the editable archive. Hiding a panel does not by itself prove it painted a newer revision: reveal it and observe genuine paint when that is required.
 
 Optional Report integration uses the existing public Report adapter in `../living-worlds/report.py`; source values/provenance/fixture limits must accompany reports. No Report runtime dependency or competing reporting system is added. See private evidence for exact installed/browser qualification and preserved failures. No readiness score or competitive superiority is self-awarded.
 
@@ -110,9 +114,9 @@ is not scientific time and does not create intermediate analytical states.
 
 Python paused `snapshot(capture_position=True)` preserves selected identity keys
 and supplied position in the existing editable archive. `open_chart()` restores
-them, and playback can resume from that supplied state. R retains its existing
-archive/proxy interfaces; this Python capture convenience does not establish
-full cross-language browser-state capture parity.
+them, and playback can resume from that supplied state. R now provides the corresponding acknowledged capture through `vi_snapshot()`
+and proxy `vi_save()`, with asynchronous observation and the same explicit
+non-atomic/native-state limitations described above.
 
 Rebinding a mounted collection without a new playback group preserves its current
 linked group. An explicit different group still moves the view. This keeps a
