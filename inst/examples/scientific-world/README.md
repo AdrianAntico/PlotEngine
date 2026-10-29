@@ -95,3 +95,21 @@ and order, and reuse `vi_seek`. `vi_play(proxy)` already retains registered
 settings when interval/loop are omitted. Neither language reconstructs charts
 or estimates missing scientific states to navigate. Full scientific
 qualification and renderer playback/paint corrections remain separate.
+
+
+### Native playback completion
+
+Play and pause change the player, not necessarily the chart model. Their receipts
+retain the current model revision and its genuine native paint status; pause does
+not manufacture a finished event. Selection and supplied-frame changes await
+ECharts finished events for the affected linked charts. Pending animation remains
+pending, and a newer supplied frame supersedes an earlier target. A successful
+model receipt alone is not proof of paint. Rebinding a collection applies its
+registered cadence and loop to the existing player group. Presentation cadence
+is not scientific time and does not create intermediate analytical states.
+
+Python paused `snapshot(capture_position=True)` preserves selected identity keys
+and supplied position in the existing editable archive. `open_chart()` restores
+them, and playback can resume from that supplied state. R retains its existing
+archive/proxy interfaces; this Python capture convenience does not establish
+full cross-language browser-state capture parity.

@@ -88,7 +88,11 @@
   if(root.matchMedia){c.motion=root.matchMedia('(prefers-reduced-motion: reduce)');c.motionChanged=function(e){if(e.matches&&active.has(c.el))pause(c);};c.motion.addEventListener('change',c.motionChanged);}
   if(focused&&c.ui){var target=focused.group?c.ui:Array.from(c.ui.querySelectorAll('[aria-label]')).find(function(e){return e.getAttribute('aria-label')===focused.label;});if(target)target.focus({preventScroll:true});}
   if(!observer){observer=new MutationObserver(function(){active.forEach(function(v){if(!v.el.isConnected)dispose(v);});});observer.observe(document.documentElement,{childList:true,subtree:true});}
-  if(!initial||index!==spec.index-1)seek(c,index+1);else changed(g);if(spec.autoplay&&!reducedMotion())play(c);return state(el);
+  if(!initial||index!==spec.index-1)seek(c,index+1);else changed(g);if(g.interval!==spec.interval||g.loop!==spec.loop){
+    if(g.playing)play(c,{interval:spec.interval,loop:spec.loop});
+    else {g.interval=spec.interval;g.loop=spec.loop;changed(g);}
+  }
+  if(spec.autoplay&&!reducedMotion())play(c);return state(el);
  },restyle:restyle,state:state,has:function(el){return active.has(el);},pause:function(el){return pause(requireController(el));},play:function(el,options){return play(requireController(el),options);},seek:function(el,index){return seek(requireController(el),index);},
  synchronize:function(el,metadata){var c=active.get(el);if(!c)return;var key=metadataKey(metadata),i=c.spec.frames.findIndex(function(f){return key!==null&&metadataKey(f.metadata)===key;});if(i<0)c.desynced=true;else{c.index=i;c.desynced=false;group(c).key=c.spec.keys[i];}refresh(c);},
  dispose:function(el){var c=active.get(el);if(c)dispose(c);}

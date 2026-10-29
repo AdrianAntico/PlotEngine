@@ -575,7 +575,9 @@ subsequent frame changes retain the same identities, including latent keys.
 Presentation and supplied-data edits preserve this captured UI state. It is not
 scientific metadata or a second chart model. The capture still refuses unproved
 paint, changed selection/context, native selection errors or playing state.
-The known renderer control/selection paint-attribution defect remains a blocker
-to some otherwise visible full playback/capture sequences; no timer is treated
-as paint. Authored/native browser option edits and actively playing state are
+Control-only Play/Pause retains the current model revision and its genuine
+paint or pending-paint status. Selection subscribes before native actions for
+each linked view; partial native failures remain explicit. Initial and recovered
+engines consume a matching native finished receipt or await the next real event.
+No timer is treated as paint. A newer frame supersedes an older paint target. Authored/native browser option edits and actively playing state are
 not automatically captured. These additions do not claim full R snapshot parity.

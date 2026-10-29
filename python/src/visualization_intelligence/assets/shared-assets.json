@@ -1,5 +1,5 @@
 {
-  "source_sha": "2fcf293742db271014c3b0c92a94014375aa3ac8",
+  "source_sha": "444f97070193613136f82a3f675fbb547a036bce",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -13,23 +13,23 @@
     },
     "vi-selection.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-selection.js",
-      "sha256": "4a7e7c95b659a7eda5616b37fb6c57bd452690f7fac58cdbfc1ccaeed6336461"
+      "sha256": "364d721d33436a74d1da356a7741cc8ea62c1ab8c2af0679b38a95293c717987"
     },
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
-      "sha256": "4e37c5e6237c7b43e47a7d3c31ff167a78bea996bfc1b4b469e36494c13cb121"
+      "sha256": "54fb5559f99648e8b9e0fa10df58a657f19822ce35775a5ec38c2c4c8ce85643"
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
-      "sha256": "518b4a52846c01ef1d2f8da32f6ed43aaee7dd273f4741f7510cfad05ea2dfc7"
+      "sha256": "dd2be19c87a14893b30d4515931d4d9866d8124b34814ec6ee4bf190d80facfc"
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
-      "sha256": "5d2c7d0e2d0126eea0a2a659f7378e2677622da80134cc4d44bfcb315456f274"
+      "sha256": "26a2c03ddb239bb8bca4827e580980e9ff762e31f3d5dad4020e081213602e0b"
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "fbab393dd1f7e0d2bc47d18ffdf1eaed2f15a2e6c48df03f9e905dee7808ea37"
+      "sha256": "bd7102ec3b3f12fd33c4c18834b9c8dc062cb8b1f3173689671ae905a37a5431"
     },
     "spec.schema.json": {
       "source": "inst/schema/visualization-spec-1.0.json",

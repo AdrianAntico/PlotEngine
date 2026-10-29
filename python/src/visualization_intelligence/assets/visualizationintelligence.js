@@ -26,7 +26,7 @@ var viDefinition={
   type: "output",
   factory: function(el, width, height) {
     "use strict";
-    var chart = null;
+    var chart = null, initialPaint = null;
     var lastWidth = width;
     var lastHeight = height;
     var appliedWidth = 0;
@@ -940,6 +940,11 @@ var viDefinition={
       }
       try { chart = echarts.init(el, controls.theme || "vi", initOpts); }
       catch (initError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw initError; }
+      // Subscribe before the first setOption: animation-disabled engines can finish
+      // before the language host attaches. This receipt is consumed once, for this engine.
+      var paintedChart=chart, receipt={chart:chart,finished:false};initialPaint=receipt;
+      function initialFinished(){receipt.finished=true;paintedChart.off('finished',initialFinished);}
+      paintedChart.on('finished',initialFinished);
       try { chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true}); }
       catch (optionError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw optionError; }
       viMarkPaint(el, chart, lastShown);
@@ -1277,6 +1282,7 @@ var viDefinition={
       dispose: dispose,
       finishMotion: finishMotion,
       getSuppliedOption: function(){return sourceOption;},
+      takeInitialPaint: function(){var receipt=initialPaint;initialPaint=null;return receipt;},
       getChart: function() {
         return chart;
       }

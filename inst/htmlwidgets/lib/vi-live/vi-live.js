@@ -231,7 +231,7 @@
   }
   function run(x,delivery) {
     if(x.op==='batch')return batch(x,delivery);
-    var t=target(x.id),s=state(t),entryRevision=s.revision,mutating=false,known=false,complete=null;
+    var t=target(x.id),s=state(t),entryRevision=s.revision,mutating=false,known=false,complete=null,linkedPaint=[];
     // A stale packet must not replace the current successful request/status.
     if(x.token && Number.isInteger(x.request) && (s.tokens[x.token] || 0)>=x.request) {
       s.rejection={state:'superseded',request:{token:x.token,sequence:x.request},error:'VI_UPDATE_STALE: duplicate/out-of-order request'};
@@ -283,6 +283,13 @@
           if(!t.chart || t.chart.isDisposed())throw new Error('VI_UPDATE_RECOVERY: replacement instance unavailable');
           s.chart=t.chart;s.needsRecovery=false;
           s.recovery={reason:'engine-failure',remounted:true,previous_chart_id:oldId,chart_id:t.chart.id};
+          var initialPaint=t.widget.takeInitialPaint&&t.widget.takeInitialPaint();
+          complete=watch(t,s);
+          // Only a native finished event from this replacement engine can settle it.
+          if(initialPaint&&initialPaint.chart===t.chart&&initialPaint.finished){
+            t.chart.off('finished',s.finish);s.finish=null;
+            complete=function(rev){if(s.revision===rev&&s.status==='applied'){s.stage='render_finished';s.paint_revision=null;s.paint_request=null;if(s.delivery)s.delivery.state='painted';emit(t,false);}};
+          }
         } else if(t.widget.getChart()!==t.chart)throw new Error('VI_UPDATE_IDENTITY: unexpected reinitialization');
         if(root.VISelection&&selectedKeys!==null)root.VISelection.select(t.chart,selectedKeys,true,true);
         if(selectedKeys===null)s.policy.selection='linked-if-available';
@@ -291,6 +298,13 @@
         if(!x.player_frame&&root.VIPlayer)root.VIPlayer.synchronize(t.el,s.metadata);
       } else if(x.op==='selection') {
         if(!root.VISelection)throw new Error('VI_SELECTION: mechanism unavailable');
+        if(!Array.isArray(x.keys)||x.keys.some(function(k){return typeof k!=='string';}))throw new Error('VI_SELECTION: identity key array required');
+        // Subscribe before native actions: animation-disabled ECharts may finish synchronously.
+        root.VISelection.targets(t.chart).forEach(function(chart){
+          var peer=target(chart.getDom()),ps=state(peer);
+          linkedPaint.push({target:peer,state:ps,complete:watch(peer,ps)});
+          ps.status='applying';ps.stage='applying';
+        });
         mutating=true;root.VISelection.select(t.chart,x.keys,x.selected,x.replace);
       } else if(x.op==='events') {
         checkHandlers(x.on);var ec=Object.assign({},s.controls,{update:'merge',on:x.on || []});
@@ -329,7 +343,15 @@
         emit(t,false);return read(t,false);
       }
       var delegated=['frames','playback','frame_style'].includes(x.op)&&s.revision!==entryRevision;
-      if(!delegated)s.revision++;s.status='applied';if(!delegated||s.stage!=='render_finished')s.stage='model_applied';s.error=null;
+      // Play/pause without a frame change does not create a chart-model revision.
+      // Preserve a genuine finished signal or the existing pending native watcher.
+      var controlOnly=(x.op==='playback'||(x.op==='frames'&&x.initial))&&!delegated;
+      if(!delegated&&!controlOnly)s.revision++;
+      s.status='applied';if(!controlOnly&&(!delegated||s.stage!=='render_finished'))s.stage='model_applied';s.error=null;
+      linkedPaint.forEach(function(p){
+        if(p.target.chart!==t.chart){p.state.revision++;p.state.status='applied';p.state.stage='model_applied';p.state.error=null;}
+        p.complete(p.state.revision);emit(p.target,false);
+      });
       if(delegated&&s.paint_revision===s.revision)s.paint_request=s.request;
       if(delivery)s.delivery=Object.assign({},delivery,{state:s.stage==='render_finished'?'painted':'applied',request:s.request});
       // Acknowledgement is explicitly model application, not a claim of animation completion.
@@ -342,6 +364,13 @@
       if(delivery)s.delivery=Object.assign({},delivery,{state:s.status,request:s.request});
       if(s.finish){t.chart.off('finished',s.finish);s.finish=null;}
       if(mutating){s.metadata=null;s.metadata_status='uncertain';s.needsRecovery=true;}
+      // A linked action may fail after mutating earlier peers. Never leave their
+      // prior paint receipts looking current or watchers waiting indefinitely.
+      linkedPaint.forEach(function(p){if(p.target.chart===t.chart)return;
+        if(p.state.finish){p.target.chart.off('finished',p.state.finish);p.state.finish=null;}
+        p.state.status='failed';p.state.stage='not_applied';p.state.error=s.error;
+        p.state.metadata=null;p.state.metadata_status='uncertain';p.state.needsRecovery=true;emit(p.target,false);
+      });
       emit(t,false);throw e;
     }
   }
@@ -409,7 +438,7 @@
       s.request={token:null,sequence:null};s.metadata=null;s.metadata_status='unknown';
       return emit({el:el,widget:widgetOf(el),chart:chart},false);
     },
-    attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';var renderState=t.el.getAttribute('data-vi-render');if(renderState && renderState!=='ready'){s.status='failed';s.stage='not_applied';s.error=renderState;}else{s.error=null;s.stage='model_applied';s.status='mounted';}if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
+    attach:function(el,controls,metadata){var t=target(el),s=state(t);if(s.initialized)s.revision++;s.controls=controls || controlsFromDOM(t.el);s.initialized=true;s.metadata=copy(metadata);s.metadata_status=metadata==null ? 'unknown' : 'current';var renderState=t.el.getAttribute('data-vi-render');if(renderState && renderState!=='ready'){s.status='failed';s.stage='not_applied';s.error=renderState;}else{s.error=null;s.stage='model_applied';s.status='applied';var initial=t.widget.takeInitialPaint&&t.widget.takeInitialPaint();if(initial&&initial.chart===t.chart&&initial.finished)s.stage='render_finished';else {var finish=watch(t,s);finish(s.revision);}}if(!s.selectionListener){var element=t.el;s.selectionListener=function(){try{var current=target(element);if(state(current).status!=='applying')emit(current,false);}catch(ignore){}};element.addEventListener('vi-selection',s.selectionListener);}return emit(t,false);},
     updateMany:function(updates){return batch({updates:updates.map(function(u){var t=target(u.id);return {id:t.el.id,op:'chart',widget:{option:u.option,controls:u.controls||state(t).controls},metadata:u.metadata,metadata_known:u.metadata!=null,preserve:u.preserve!==false,reset:!!u.reset,player_frame:u.player_frame};})});},
     registerFrames:function(value,wire,initial){var x=decode(wire);x.id=target(value).el.id;x.initial=initial;return run(x);},
     restyleFrames:function(value,wire){var x=decode(wire);x.id=target(value).el.id;return run(x);},
