@@ -2,7 +2,7 @@ library(VisualizationIntelligence)
 args<-commandArgs(TRUE);source<-args[1];out<-args[2];dir.create(out,recursive=TRUE,showWarnings=FALSE)
 p<-data.table::fread(file.path(source,"phase.csv"),colClasses=c(frequency="character"));d<-data.table::fread(file.path(source,"probability.csv"))
 phase<-vi_world(p,
- vi_scatter(p[1:3],"real","imag",group="frequency",title="A shift becomes rotation",x_label="Real coefficient",y_label="Imaginary coefficient",x_min=-1.2,x_max=1.2,y_min=-1.2,y_max=1.2,native=list(animation=FALSE,grid=list(containLabel=FALSE,outerBoundsMode="none",left=65,top=110,width=280,height=280),media=list(list(query=list(maxWidth=440),option=list(grid=list(width=210,height=210)))))),
+ vi_scatter(p[1:3],"real","imag",group="frequency",title="A shift becomes rotation",x_label="Real coefficient",y_label="Imaginary coefficient",x_min=-1.2,x_max=1.2,y_min=-1.2,y_max=1.2,native=list(animation=FALSE,grid=list(containLabel=FALSE,outerBoundsMode="none",left=65,top=110,width=280,height=280),media=list(list(query=list(maxWidth=440),option=list(grid=list(width=210,height=210,containLabel=FALSE,outerBoundsMode="none",left=65,top=150)))))),
  vi_bar(p[1:3],"frequency",c("real","imag"),title="Cartesian components",legend="bottom",native=list(animation=FALSE)),
  time="shift",scenario="direction",keys="frequency",playback_group="fourier-shift",height=500,interval=650,caption="MathI DFT; discrete shift is NOT elapsed time",metadata=list(producer="MathI 8c0e17e",confidence="not_established"))
 laws<-vi_world(d,
