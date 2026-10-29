@@ -67,10 +67,12 @@ def guide_option(option, data, guide):
             title=title[0]
         context=title.get('subtext') or ''
         title['subtext']='\n'.join([cue[k] for k in ('heading','text') if k in cue]+([context]if context else []))
-        title.setdefault('subtextStyle',{}).update(lineHeight=19,fontSize=12,width=600,overflow='break',align='left')
+        # Let the existing renderer fit unmeasured captions to each panel.
+        # An explicit native text width remains the caller's constraint.
+        title.setdefault('subtextStyle',{}).update(lineHeight=19,fontSize=12,overflow='break',align='left')
         title.update(left=20,right=20)
         media=out.setdefault('media',[])
-        media.append(dict(query=dict(maxWidth=440),option=dict(title=dict(subtextStyle=dict(width=300)),grid=dict(top=205))))
+        media.append(dict(query=dict(maxWidth=440),option=dict(grid=dict(top=205))))
         grid=out.get('grid')
         if isinstance(grid,dict):grid['top']=max(125,grid.get('top',0) if isinstance(grid.get('top',0),(int,float)) else 0)
     return out

@@ -93,3 +93,19 @@ def test_edge_cues_use_declared_viewport_and_preserve_native_choice():
  explicit=vi.Points(d,'x','y',native={'series':[{'markPoint':{'label':{'position':'top'}}}]}).evolve(time='t',keys='id',guide={'point':['x','y','note'],'xlim':['lo','hi']})
  assert explicit._option['series'][0]['markPoint']['data'][-1]['label']['position']=='top'
  assert c.data().equals(d)
+
+
+def test_guide_caption_resizes_without_overriding_authored_measure(tmp_path):
+ d=supplied();base=vi.Points(d,'x','y',width='100%')
+ w=base.evolve(time='t',keys='id',guide={'text':'text'})
+ assert 'width' not in w.option['title']['subtextStyle']
+ assert all('title' not in m.get('option',{}) for m in w.option.get('media',[]))
+ p=tmp_path/'responsive.vi';w.evolve(index=2).save(p)
+ o=vi.open_chart(p);assert o.data().equals(d)
+ assert o.option==w.evolve(index=2).option
+ assert o.evolve(index=1).option['title']['subtext']==w.option['title']['subtext']
+ measured=base.customize(native={'title':{'subtextStyle':{'width':180}}}).evolve(time='t',keys='id',guide={'text':'text'})
+ assert measured.option['title']['subtextStyle']['width']==180
+ measured.save(tmp_path/'measured.vi')
+ assert vi.open_chart(tmp_path/'measured.vi').option['title']['subtextStyle']['width']==180
+ assert measured.data().equals(d) and base.data().equals(d)

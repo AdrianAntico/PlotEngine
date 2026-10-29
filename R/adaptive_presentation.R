@@ -339,7 +339,7 @@
 .vi_title_wrap <- function(width, line) {
   list(
     textStyle = list(width = width, overflow = "break", lineHeight = line),
-    subtextStyle = list(width = width, overflow = "break", lineHeight = max(14L, line - 2L))
+    subtextStyle = list(overflow = "break", lineHeight = max(14L, line - 2L))
   )
 }
 .vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL, axes = TRUE, color_bar = FALSE) {

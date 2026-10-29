@@ -71,3 +71,19 @@ test_that("edge cues use declared viewports without overriding native placement"
  positions<-vapply(1:3,function(i)vi_evolution(c,index=i)$x$option$series[[1]]$markPoint$data[[1]]$label$position,character(1))
  expect_equal(positions,c("right","left","bottom"))
 })
+
+
+test_that("guided captions fit each panel and retain explicit native measures",{
+ d<-guide_fixture();base<-vi_scatter(d,"x","y")
+ w<-vi_evolution(base,d,time="t",keys="id",guide=list(text="text"))
+ expect_null(w$x$option$title$subtextStyle$width)
+ expect_true(all(vapply(w$x$option$media,function(m)is.null(m$option$title$subtextStyle$width),logical(1))))
+ p<-tempfile(fileext=".rds");vi_save(vi_evolution(w,index=2L),p);o<-vi_open(p)
+ expect_identical(attr(o$x,"TOJSON_ARGS"),VisualizationIntelligence:::vi_json_args())
+ expect_equal(o$x$option,vi_evolution(w,index=2L)$x$option,tolerance=0)
+ expect_equal(vi_evolution(o,index=1L)$x$option$title$subtext,w$x$option$title$subtext)
+ measured<-vi_evolution(vi_customize(base,native=list(title=list(subtextStyle=list(width=180)))),d,time="t",keys="id",guide=list(text="text"))
+ expect_equal(measured$x$option$title$subtextStyle$width,180)
+ p<-tempfile(fileext=".rds");vi_save(measured,p);expect_equal(vi_open(p)$x$option$title$subtextStyle$width,180)
+ expect_equal(d,guide_fixture(),tolerance=0)
+})

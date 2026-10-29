@@ -58,9 +58,10 @@
  if(length(cue)) {
   text<-unname(cue[intersect(c("heading","text"),names(cue))]);context<-option$title$subtext
   option$title$subtext<-paste(c(text,context),collapse="\n")
-  option$title$subtextStyle$lineHeight<-19;option$title$subtextStyle$fontSize<-12;option$title$subtextStyle$width<-600;option$title$subtextStyle$overflow<-"break";option$title$subtextStyle$align<-"left"
+  # Existing renderer fits an unmeasured caption; explicit native widths win.
+  option$title$subtextStyle$lineHeight<-19;option$title$subtextStyle$fontSize<-12;option$title$subtextStyle$overflow<-"break";option$title$subtextStyle$align<-"left"
   option$title$left<-20;option$title$right<-20
-  option$media<-c(option$media,list(list(query=list(maxWidth=440),option=list(title=list(subtextStyle=list(width=300)),grid=list(top=205)))))
+  option$media<-c(option$media,list(list(query=list(maxWidth=440),option=list(grid=list(top=205)))))
   option$grid$top<-max(125,if(is.numeric(option$grid$top))option$grid$top else 0)
  }
  # Modify native presentation only; the existing compiler owns data and callbacks.

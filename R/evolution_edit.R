@@ -74,6 +74,8 @@
     # Published widget data intentionally drops private authorization attributes.
     spec$frames[[old]]$widget<-.vi_message_widget(node,if(is.null(recipe))NULL else recipe$chart)
     node$x<-spec$frames[[at]]$widget
+    # Wire decoding restores values, not htmlwidgets serialization attributes.
+    attr(node$x,"TOJSON_ARGS")<-vi_json_args()
     if(is.null(node$x$controls))node$x$controls<-spec$controls
     spec$frames[[at]]$widget<-NULL
     attr(node,"vi_message_callbacks")<-.vi_message_callbacks(node$x)
