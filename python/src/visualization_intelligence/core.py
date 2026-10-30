@@ -300,7 +300,15 @@ class Chart:
                 if legend not in ('auto','none','top','bottom','left','right'):
                     raise VIError('VI_LEGEND: use a boolean, None, auto, none, top, bottom, left or right')
                 if legend=='none':patch['legend']={'show':False}
-                elif legend!='auto':
+                elif legend=='auto':
+                    selected=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
+                    automatic=design_option(selected).get('legend',{})
+                    patch['legend']={k:deepcopy(automatic.get(k)) for k in ('left','right','top','bottom')}
+                    patch['legend']['orient']=automatic.get('orient','horizontal')
+                    if 'show' in automatic:patch['legend']['show']=automatic['show']
+                    elif self._recipe and 'xAxis' in self._option and 'yAxis' in self._option:
+                        patch['legend']['show']=len(self._option.get('series',[]))>1 or (self._recipe.get('args',{}).get('group') is not None)
+                else:
                     vertical=legend in ('left','right')
                     patch['legend']=dict(show=True,orient='vertical' if vertical else 'horizontal',
                         left=None if vertical else 'center',right=None,top='middle' if vertical else None,bottom=None)
@@ -378,13 +386,13 @@ class Chart:
         # Existing generated navigator branches must follow named placement.
         # Authored media/legend options keep their existing higher priority.
         authored=merge(self._recipe.get('native',{}) if self._recipe else {},native or {})
-        if isinstance(legend,str) and legend in ('top','bottom','left','right') and 'media' not in authored and 'legend' not in authored:
+        if isinstance(legend,str) and legend in ('auto','top','bottom','left','right') and 'media' not in authored and 'legend' not in authored:
             out['media']=deepcopy(out.get('media',[]))
             for branch in out['media']:
                 opts=branch.get('option',{});zooms=opts.get('dataZoom',[])
                 if isinstance(zooms,list) and any(isinstance(z,dict) and str(z.get('id','')).startswith('vi-adaptive-') for z in zooms):
                     placement=deepcopy(patch['legend'])
-                    if legend=='bottom' and any(z.get('type')=='slider' and z.get('show') for z in zooms):placement['bottom']=50
+                    if legend in ('auto','bottom') and any(z.get('type')=='slider' and z.get('show') for z in zooms):placement.update(bottom=50,top='auto')
                     opts['legend']=merge(opts.get('legend',{}),placement)
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
