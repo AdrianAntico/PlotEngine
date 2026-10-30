@@ -139,7 +139,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
    # Later authored header/grid intent must outrank old responsive defaults,
    # just as a later explicit zoom switch outranks an automatic navigator.
    layout_native<-"native"%in%provided&&any(c("title","grid")%in%names(values$native))
-   if("zoom"%in%provided||layout_native)out<-.vi_design_refresh(out)
+   if(any(c("zoom","padding")%in%provided)||layout_native)out<-.vi_design_refresh(out)
   }
   out
 }
