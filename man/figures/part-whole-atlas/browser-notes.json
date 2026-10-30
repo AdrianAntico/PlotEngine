@@ -1,0 +1,1764 @@
+[
+  {
+    "file": "observed-python/desktop/pie-shares.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-python/desktop/pie-shares-tip.png"
+  },
+  {
+    "file": "observed-python/desktop/donut.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/desktop/pie-many.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Broadcast",
+          "value": 22
+        },
+        {
+          "name": "Affiliate",
+          "value": 16
+        },
+        {
+          "name": "Search",
+          "value": 14
+        },
+        {
+          "name": "Social",
+          "value": 11
+        },
+        {
+          "name": "Email",
+          "value": 9
+        },
+        {
+          "name": "Partner",
+          "value": 7
+        },
+        {
+          "name": "Events",
+          "value": 5
+        },
+        {
+          "name": "Direct",
+          "value": 3
+        },
+        {
+          "name": "Hold",
+          "value": 0
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-python/desktop/pie-many-tip.png",
+    "hidden": "observed-python/desktop/pie-many-hidden.png",
+    "after": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Broadcast",
+          "value": 22
+        },
+        {
+          "name": "Affiliate",
+          "value": 16
+        },
+        {
+          "name": "Search",
+          "value": 14
+        },
+        {
+          "name": "Social",
+          "value": 11
+        },
+        {
+          "name": "Email",
+          "value": 9
+        },
+        {
+          "name": "Partner",
+          "value": 7
+        },
+        {
+          "name": "Events",
+          "value": 5
+        },
+        {
+          "name": "Direct",
+          "value": 3
+        },
+        {
+          "name": "Hold",
+          "value": 0
+        }
+      ]
+    }
+  },
+  {
+    "file": "observed-python/desktop/rose.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Q1",
+          "value": 12
+        },
+        {
+          "name": "Q2",
+          "value": 28
+        },
+        {
+          "name": "Q3",
+          "value": 19
+        },
+        {
+          "name": "Q4",
+          "value": 35
+        },
+        {
+          "name": "Q5",
+          "value": 8
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/desktop/pie-native.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/desktop/pie-aurora.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Owned",
+          "value": 36
+        },
+        {
+          "name": "Partner referral",
+          "value": 21
+        },
+        {
+          "name": "Field",
+          "value": 14
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/desktop/donut-reopened.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1400,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/pie-shares.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/donut.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/pie-many.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Broadcast",
+          "value": 22
+        },
+        {
+          "name": "Affiliate",
+          "value": 16
+        },
+        {
+          "name": "Search",
+          "value": 14
+        },
+        {
+          "name": "Social",
+          "value": 11
+        },
+        {
+          "name": "Email",
+          "value": 9
+        },
+        {
+          "name": "Partner",
+          "value": 7
+        },
+        {
+          "name": "Events",
+          "value": 5
+        },
+        {
+          "name": "Direct",
+          "value": 3
+        },
+        {
+          "name": "Hold",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/rose.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Q1",
+          "value": 12
+        },
+        {
+          "name": "Q2",
+          "value": 28
+        },
+        {
+          "name": "Q3",
+          "value": 19
+        },
+        {
+          "name": "Q4",
+          "value": 35
+        },
+        {
+          "name": "Q5",
+          "value": 8
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/pie-native.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/pie-aurora.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Owned",
+          "value": 36
+        },
+        {
+          "name": "Partner referral",
+          "value": 21
+        },
+        {
+          "name": "Field",
+          "value": 14
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-python/narrow/donut-reopened.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 370,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/pie-shares.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/pie-shares-tip.png"
+  },
+  {
+    "file": "observed-r/desktop/donut.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/pie-many.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Broadcast",
+          "value": 22
+        },
+        {
+          "name": "Affiliate",
+          "value": 16
+        },
+        {
+          "name": "Search",
+          "value": 14
+        },
+        {
+          "name": "Social",
+          "value": 11
+        },
+        {
+          "name": "Email",
+          "value": 9
+        },
+        {
+          "name": "Partner",
+          "value": 7
+        },
+        {
+          "name": "Events",
+          "value": 5
+        },
+        {
+          "name": "Direct",
+          "value": 3
+        },
+        {
+          "name": "Hold",
+          "value": 0
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/pie-many-tip.png",
+    "hidden": "observed-r/desktop/pie-many-hidden.png",
+    "after": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Broadcast",
+          "value": 22
+        },
+        {
+          "name": "Affiliate",
+          "value": 16
+        },
+        {
+          "name": "Search",
+          "value": 14
+        },
+        {
+          "name": "Social",
+          "value": 11
+        },
+        {
+          "name": "Email",
+          "value": 9
+        },
+        {
+          "name": "Partner",
+          "value": 7
+        },
+        {
+          "name": "Events",
+          "value": 5
+        },
+        {
+          "name": "Direct",
+          "value": 3
+        },
+        {
+          "name": "Hold",
+          "value": 0
+        }
+      ]
+    }
+  },
+  {
+    "file": "observed-r/desktop/rose.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Q1",
+          "value": 12
+        },
+        {
+          "name": "Q2",
+          "value": 28
+        },
+        {
+          "name": "Q3",
+          "value": 19
+        },
+        {
+          "name": "Q4",
+          "value": 35
+        },
+        {
+          "name": "Q5",
+          "value": 8
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/pie-native.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/pie-aurora.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Owned",
+          "value": 36
+        },
+        {
+          "name": "Partner referral",
+          "value": 21
+        },
+        {
+          "name": "Field",
+          "value": 14
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/donut-reopened.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/funnel-order.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "funnel",
+      "radius": null,
+      "sort": "none",
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Inquire",
+          "value": 40
+        },
+        {
+          "name": "Qualify",
+          "value": 70
+        },
+        {
+          "name": "Propose",
+          "value": 25
+        },
+        {
+          "name": "Commit",
+          "value": 55
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/funnel-order-tip.png"
+  },
+  {
+    "file": "observed-r/desktop/funnel-sort.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "funnel",
+      "radius": null,
+      "sort": "descending",
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Inquire",
+          "value": 40
+        },
+        {
+          "name": "Qualify",
+          "value": 70
+        },
+        {
+          "name": "Propose",
+          "value": 25
+        },
+        {
+          "name": "Commit",
+          "value": 55
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/gauge-temperature.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "gauge",
+      "radius": "76%",
+      "sort": null,
+      "formatter": null,
+      "legend": false,
+      "decal": false,
+      "min": -40,
+      "max": 60,
+      "detail": "{value}",
+      "animation": false,
+      "rows": [
+        {
+          "name": "Temperature",
+          "value": -12
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/gauge-temperature-tip.png"
+  },
+  {
+    "file": "observed-r/desktop/gauge-load.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 460,
+      "type": "gauge",
+      "radius": "76%",
+      "sort": null,
+      "formatter": null,
+      "legend": false,
+      "decal": false,
+      "min": 0,
+      "max": 80,
+      "detail": "{value}",
+      "animation": false,
+      "rows": [
+        {
+          "name": "Load",
+          "value": 62
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/gauge-level.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 300,
+      "type": "gauge",
+      "radius": "76%",
+      "sort": null,
+      "formatter": null,
+      "legend": false,
+      "decal": false,
+      "min": 0,
+      "max": 40,
+      "detail": "{value}",
+      "animation": false,
+      "rows": [
+        {
+          "name": "Level",
+          "value": 18
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/pie-shares.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/donut.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/pie-many.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Broadcast",
+          "value": 22
+        },
+        {
+          "name": "Affiliate",
+          "value": 16
+        },
+        {
+          "name": "Search",
+          "value": 14
+        },
+        {
+          "name": "Social",
+          "value": 11
+        },
+        {
+          "name": "Email",
+          "value": 9
+        },
+        {
+          "name": "Partner",
+          "value": 7
+        },
+        {
+          "name": "Events",
+          "value": 5
+        },
+        {
+          "name": "Direct",
+          "value": 3
+        },
+        {
+          "name": "Hold",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/rose.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Q1",
+          "value": 12
+        },
+        {
+          "name": "Q2",
+          "value": 28
+        },
+        {
+          "name": "Q3",
+          "value": 19
+        },
+        {
+          "name": "Q4",
+          "value": 35
+        },
+        {
+          "name": "Q5",
+          "value": 8
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/pie-native.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "TV",
+          "value": 42
+        },
+        {
+          "name": "Video",
+          "value": 28
+        },
+        {
+          "name": "Search",
+          "value": 18
+        },
+        {
+          "name": "Social",
+          "value": 9
+        },
+        {
+          "name": "Direct",
+          "value": 6
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/pie-aurora.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "0%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Owned",
+          "value": 36
+        },
+        {
+          "name": "Partner referral",
+          "value": 21
+        },
+        {
+          "name": "Field",
+          "value": 14
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/donut-reopened.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "pie",
+      "radius": [
+        "58%",
+        "72%"
+      ],
+      "sort": null,
+      "formatter": "{c}",
+      "legend": true,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "North America",
+          "value": 48
+        },
+        {
+          "name": "Europe",
+          "value": 31
+        },
+        {
+          "name": "Asia Pacific",
+          "value": 22
+        },
+        {
+          "name": "Other",
+          "value": 7
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/funnel-order.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "funnel",
+      "radius": null,
+      "sort": "none",
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Inquire",
+          "value": 40
+        },
+        {
+          "name": "Qualify",
+          "value": 70
+        },
+        {
+          "name": "Propose",
+          "value": 25
+        },
+        {
+          "name": "Commit",
+          "value": 55
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/funnel-sort.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "funnel",
+      "radius": null,
+      "sort": "descending",
+      "formatter": "{b}\n{c}",
+      "legend": false,
+      "decal": false,
+      "min": null,
+      "max": null,
+      "detail": null,
+      "animation": null,
+      "rows": [
+        {
+          "name": "Inquire",
+          "value": 40
+        },
+        {
+          "name": "Qualify",
+          "value": 70
+        },
+        {
+          "name": "Propose",
+          "value": 25
+        },
+        {
+          "name": "Commit",
+          "value": 55
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/gauge-temperature.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "gauge",
+      "radius": "76%",
+      "sort": null,
+      "formatter": null,
+      "legend": false,
+      "decal": false,
+      "min": -40,
+      "max": 60,
+      "detail": "{value}",
+      "animation": false,
+      "rows": [
+        {
+          "name": "Temperature",
+          "value": -12
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/gauge-load.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 460,
+      "type": "gauge",
+      "radius": "76%",
+      "sort": null,
+      "formatter": null,
+      "legend": false,
+      "decal": false,
+      "min": 0,
+      "max": 80,
+      "detail": "{value}",
+      "animation": false,
+      "rows": [
+        {
+          "name": "Load",
+          "value": 62
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/gauge-level.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 300,
+      "type": "gauge",
+      "radius": "76%",
+      "sort": null,
+      "formatter": null,
+      "legend": false,
+      "decal": false,
+      "min": 0,
+      "max": 40,
+      "detail": "{value}",
+      "animation": false,
+      "rows": [
+        {
+          "name": "Level",
+          "value": 18
+        }
+      ]
+    },
+    "errors": []
+  }
+]

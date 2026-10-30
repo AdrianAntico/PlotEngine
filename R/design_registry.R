@@ -151,6 +151,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(is.null(palette))palette<-if(is.character(option$color))option$color else c("#1d4e89","#e07a2f","#0e8f7a")
   patch$color<-lapply(palette,.vi_bar_gradient)
  } else if(!is.null(palette))patch$color<-unname(palette)
+ part_types<-vapply(.vi_config_components(option$series),function(s) if(is.character(s$type)) s$type else "", "")
+ if(length(palette)&&any(part_types %in% c("pie","funnel","gauge"))) patch$color<-as.list(unname(palette))
  if(!is.null(option$grid3D))patch$toolbox$show<-FALSE
  if(inherits(chart,"vi_chart")&&length(option$toolbox))patch$toolbox<-.vi_object_merge(patch$toolbox,option$toolbox)
  patch$animation<-design$interaction=="interactive"
@@ -267,6 +269,26 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(item$type%in%c("graph","tree","sankey")) {
     current<-if(is.numeric(z$label$fontSize))z$label$fontSize else size
     z$label$fontSize<-max(11,current-1)
+   }
+   if(identical(item$type,"funnel")&&is.null(item$itemStyle$borderColor)&&is.character(paper)&&length(paper)==1L&&!is.na(paper)&&nzchar(paper)) {
+    if(is.null(z$itemStyle))z$itemStyle<-list()
+    z$itemStyle$borderColor<-paper
+    if(is.null(item$itemStyle$borderWidth))z$itemStyle$borderWidth<-2
+   }
+   if(identical(item$type,"gauge")&&length(colors)) {
+    col<-colors[[1L]]
+    track<-col
+    if(is.character(paper)&&length(paper)==1L&&grepl("^#[0-9A-Fa-f]{6}$",paper)&&is.character(col)&&length(col)==1L&&grepl("^#[0-9A-Fa-f]{6}$",col)) {
+     rgb<-as.numeric((grDevices::col2rgb(paper)*.78+grDevices::col2rgb(col)*.22)/255)
+     track<-grDevices::rgb(rgb[1L],rgb[2L],rgb[3L])
+    }
+    if(is.null(item$progress$itemStyle$color))z$progress<-list(itemStyle=list(color=col))
+    if(is.null(item$pointer$itemStyle$color))z$pointer<-list(itemStyle=list(color=fg))
+    if(is.null(item$anchor$itemStyle$color))z$anchor<-list(itemStyle=list(color=paper,borderColor=col,borderWidth=2))
+    if(is.null(item$axisLine$lineStyle$color))z$axisLine<-list(lineStyle=list(color=list(list(1,track))))
+    if(is.null(item$detail$color))z$detail<-list(color=fg)
+    if(is.null(item$title$color))z$title<-list(color=fg)
+    if(is.null(item$axisLabel$color))z$axisLabel<-list(color=fg)
    }
    z
   })

@@ -398,7 +398,7 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
       for (part in c("axisLabel", "title", "detail")) {
         if (is.list(node[[part]]) && !.vi_native_color_set(native, "series", i, c(part, "color"))) node[[part]]$color <- text(node[[part]]$color)
       }
-      if (is.null(node$select) && node$type %in% c("bar", "line", "scatter", "graph") && !.vi_native_color_set(native, "series", i, c("select", "itemStyle", "borderColor"))) {
+      if (is.null(node$select) && is.character(node$type) && length(node$type) == 1L && node$type %in% c("bar", "line", "scatter", "graph") && !.vi_native_color_set(native, "series", i, c("select", "itemStyle", "borderColor"))) {
         node$select <- list(itemStyle = list(borderWidth = 2, borderColor = "#f8fafc"))
       }
       node

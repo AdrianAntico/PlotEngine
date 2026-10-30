@@ -334,7 +334,9 @@ class Chart:
         if tooltip_digits is not _UNSET:
             if tooltip_digits is not None and (not isinstance(tooltip_digits,int) or not 0<=tooltip_digits<=17):raise VIError('VI_TOOLTIP: digits must be 0..17 or None')
             patch.setdefault('tooltip',{})['valueFormatter']=library_js("function(v){return typeof v==='number'&&isFinite(v)?v.toFixed("+str(tooltip_digits)+"):v;}") if tooltip_digits is not None else None
-        if description is not _UNSET: patch['aria']=dict(enabled=True,label=dict(description=description or ''))
+        if description is not _UNSET:
+            current=self._option.get('aria') if isinstance(self._option.get('aria'),dict) else {}
+            patch['aria']=merge(current,dict(enabled=True,label=dict(description=description or '')))
         if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)] if zoom else []
         out=_axes(self._option,patch)
         if palette is not _UNSET or 'design' in values:

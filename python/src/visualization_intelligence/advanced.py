@@ -5,7 +5,7 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie
 from .charts import Bars, Lines, layer
 
 
@@ -31,6 +31,8 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     elif not any(k in option for k in ('xAxis','yAxis')):base.pop('xAxis',None);base.pop('yAxis',None)
     out=merge(base,option)
     if family=='Heatmap':out=_intensity_palette(out,(selected or {}).get('colors') or ['#2458a6'])
+    if any(isinstance(s, dict) and s.get('type')=='pie' for s in out.get('series') or []):
+        out=paint_pie(out,(selected or {}).get('colors'), native)
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True),**placement)
@@ -264,8 +266,33 @@ def Candles(dt: Any,XVar: str,Open: str='open',Close: str='close',Low: str='low'
     return _chart(dict(xAxis=dict(type='category',data=s[XVar]),yAxis=dict(type='value'),series=[dict(type='candlestick',id='vi:candles',data=rows)]),'Candles',{'data':d},dict(XVar=XVar,Open=Open,Close=Close,Low=Low,High=High),title=title,**settings)
 
 
-def Pie(dt: Any,LabelVar: str,ValueVar: str,*,title=None,**settings) -> Chart:
-    d=frame(dt);s,_=transport(d,[LabelVar,ValueVar]);return _chart(dict(series=[dict(type='pie',id='vi:pie',radius=['0%','70%'],data=[dict(name=n,value=v) for n,v in zip(s[LabelVar],s[ValueVar])])]),'Pie',{'data':d},dict(LabelVar=LabelVar,ValueVar=ValueVar),title=title,**settings)
+def Pie(dt: Any,LabelVar: str,ValueVar: str,*,hole=0,rose=False,title=None,**settings) -> Chart:
+    """Supplied slice names and values. A hole is the inner radius. No share or total is computed."""
+    import math
+    if type(hole) is bool or not isinstance(hole,(int,float)) or not math.isfinite(hole) or hole<0 or hole>90:
+        raise VIError('VI_PIE: hole is an inner radius from 0 to 90')
+    if rose is not False and rose not in ('radius','area'):
+        raise VIError('VI_PIE: rose is False, radius, or area')
+    d=frame(dt);s,_=transport(d,[LabelVar,ValueVar])
+    labels=list(s[LabelVar]);values=list(s[ValueVar]);outside=len(labels)<=6
+    native=settings.get('native') or {}
+    series=dict(type='pie',id='vi:pie',radius=[f'{hole}%','72%'],center=['50%','46%'],avoidLabelOverlap=True,
+                itemStyle=dict(borderWidth=3 if hole else 2,borderRadius=8 if hole else 4),
+                label=dict(show=outside,position='outside',formatter='{b}\n{c}',fontWeight=600,fontSize=13 if outside else 11),
+                labelLine=dict(show=outside,length=12,length2=10),labelLayout=dict(hideOverlap=True),
+                emphasis=dict(focus='self',scale=True,scaleSize=6),
+                data=[dict(name=n,value=v) for n,v in zip(labels,values)])
+    if rose:series['roseType']=rose
+    option=dict(series=[series],legend=dict(type='scroll',bottom=8,left='center',show=not outside),
+                tooltip=dict(trigger='item',confine=True),aria=dict(enabled=True,decal=dict(show=False)))
+    if 'media' not in native and settings.get('labels') is not False and settings.get('legend') not in ('none', False):
+        narrow_label=dict(show=True,position='outside',formatter='{b}\n{c}',fontSize=11) if rose else dict(show=True,position='inside',formatter='{c}')
+        narrow_line=dict(show=True,length=8,length2=6) if rose else dict(show=False)
+        option['media']=[dict(query=dict(maxWidth=420),option=dict(
+            title=dict(textStyle=dict(width=240,overflow='break'),subtextStyle=dict(width=240,overflow='break')),
+            series=[dict(label=narrow_label,labelLine=narrow_line)],
+            legend=dict(show=True,type='scroll')))]
+    return _chart(option,'Pie',{'data':d},dict(LabelVar=LabelVar,ValueVar=ValueVar),args=dict(hole=hole,rose=rose),title=title,**settings)
 
 
 def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',

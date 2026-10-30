@@ -19,6 +19,12 @@
    pseries$itemStyle$color<-if(design$fill=="gradient"&&s$type=="bar").vi_bar_gradient(col) else col
    if(s$type%in%c("line","lines","line3D"))pseries$lineStyle$color<-col
   }
+  if(identical(s$type,"pie")) {
+   if(is.null(pseries$itemStyle))pseries$itemStyle<-list()
+   pseries$itemStyle$borderColor<-paper
+   if(is.null(pseries$label))pseries$label<-list()
+   pseries$label$color<-fg
+  }
   if(identical(s$type,"scatter")&&identical(s$name,"Supplied outliers")) {
    if(is.null(pseries$itemStyle)) pseries$itemStyle<-list()
    pseries$itemStyle$borderColor<-paper
@@ -52,5 +58,6 @@
   }
   pseries
  })
+ if(length(palette)&&any(vapply(ss,function(s) identical(s$type,"pie"),logical(1)))) out$color<-as.list(unname(colors))
  out
 }

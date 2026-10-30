@@ -275,10 +275,44 @@ def _intensity_palette(option: dict, colors: list, *, explicit: bool=False) -> d
     return merge(option,dict(visualMap=patch))
 
 
+def paint_pie(option: dict, colors, native: dict | None=None) -> dict:
+    """Solid category colors and a paper gap. Supplied slice values stay on the series."""
+    series=option.get('series') or []
+    if not any(isinstance(s, dict) and s.get('type')=='pie' for s in series):
+        return option
+    native=native or {}
+    out=dict(option)
+    if isinstance(colors, str):
+        colors=[colors]
+    solids=[c for c in list(colors or []) if isinstance(c, str) and c]
+    if solids and 'color' not in native:
+        out['color']=solids
+    native_series=native.get('series')
+    paper=out.get('backgroundColor')
+    ink=(out.get('textStyle') or {}).get('color') if isinstance(out.get('textStyle'), dict) else None
+    painted=[]
+    for i, old in enumerate(series):
+        if not isinstance(old, dict) or old.get('type')!='pie':
+            painted.append(old)
+            continue
+        part=native_series if isinstance(native_series, dict) else native_series[i] if isinstance(native_series, list) and i < len(native_series) and isinstance(native_series[i], dict) else {}
+        item=part.get('itemStyle') or {}
+        label=part.get('label') or {}
+        patch={}
+        if 'borderColor' not in item and isinstance(paper, str) and paper:
+            patch['itemStyle']=dict(borderColor=paper)
+        if 'color' not in label and isinstance(ink, str) and ink:
+            patch['label']=dict(color=ink)
+        painted.append(merge(old, patch) if patch else old)
+    out['series']=painted
+    return out
+
+
 def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None, intensity_explicit: bool=False) -> dict:
     """Repaint generated presentation only; authored native overrides merge later."""
     if not isinstance(colors,(list,tuple)) or not colors:return option
     out=dict(option);out['series']=list(option.get('series',[]));recipe=recipe or {}
+    out=paint_pie(out, colors, recipe.get('native') or {})
     if recipe.get('family')=='Heatmap':out=_intensity_palette(out,colors,explicit=intensity_explicit)
     # A supplied color channel owns point color. Theme and palette edits repaint
     # that ramp and leave its domain, categories, and size channel alone.

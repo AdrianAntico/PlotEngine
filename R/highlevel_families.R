@@ -120,6 +120,21 @@ vi_gauge <- function(data,value,min,max,label=NULL,title=NULL,theme=vi_theme(),s
 vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),labels=TRUE,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"heatmap",list(x=x,y=y,value=value),list(domain=domain,colors=colors,labels=labels,series_options=series_options),title,theme,options,controls)
 })
+# The shared finish step already installs a caption grid and its title wrap.
+# That wrap sizes the heading and leaves the scientific subtitle full width,
+# so a narrow frame runs the subtitle into the toolbox. A later query merges
+# over it. Outside stage labels stay outside: the slices are pale and the
+# theme ink is meant for the paper beside them.
+.vi_part_narrow_title <- function() list(textStyle=list(width=240,overflow="break"),subtextStyle=list(width=240,overflow="break"))
+.vi_funnel_media <- function() list(list(query=list(maxWidth=420),option=list(title=.vi_part_narrow_title(),legend=list(show=FALSE),series=list(list(top=120)))))
+.vi_gauge_media <- function() list(list(query=list(maxWidth=420),option=list(title=.vi_part_narrow_title())))
+.vi_part_finish <- function(option, media, authored=FALSE) {
+  if(is.null(option$legend$show)) option$legend$show <- FALSE
+  if(is.null(option$tooltip$confine)) option$tooltip$confine <- TRUE
+  if(is.null(option$aria)) option$aria <- list(enabled=TRUE, decal=list(show=FALSE))
+  if(!isTRUE(authored)) option$media <- c(option$media, media)
+  option
+}
 .vi_family_option <- function(d,s) {
   f<-s$family;m<-s$mapping;p<-s$settings
   if(!is.character(f)||length(f)!=1L||!f%in%c("graph","sankey","treemap","sunburst","candlestick","funnel","gauge","heatmap")||!is.list(m)||!is.list(p)) .vi_chart_stop("INVALID_FAMILY","specification","unsupported/mutated family specification")
@@ -186,15 +201,25 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     if(anyDuplicated(d$data[[m$label]])) .vi_chart_stop("STAGE_IDENTITY","label","funnel stages require unique supplied labels")
     if(length(p$sort)!=1L||!p$sort%in%c("none","descending","ascending")) .vi_chart_stop("FUNNEL_ORDER","sort","unknown stage-order policy")
     rows<-lapply(seq_along(v),function(i)list(name=as.character(d$data[[m$label]][i]),value=v[[i]]))
-    q<-.vi_family_series("funnel",p$series_options,list(data=rows,sort=p$sort,gap=6,top=78,bottom=24,left="12%",width="68%",label=list(show=TRUE,position="right",fontWeight="600",formatter="{b}: {c}")))
-    return(.vi_family_root(d,s,list(q),detail=paste("Supplied stage values; ordering:",p$sort,"; no conversion rates inferred")))
+    q<-.vi_family_series("funnel",p$series_options,list(data=rows,sort=p$sort,gap=8,minSize="8%",maxSize="78%",top=84,bottom=28,left="8%",width="62%",
+      itemStyle=list(borderWidth=2,borderRadius=6),emphasis=list(focus="self"),
+      label=list(show=TRUE,position="right",fontWeight="600",formatter="{b}\n{c}"),labelLayout=list(hideOverlap=TRUE)))
+    option<-.vi_family_root(d,s,list(q),detail=paste("Supplied stage values; ordering:",p$sort,"; no conversion rates inferred"))
+    return(.vi_part_finish(option,.vi_funnel_media(),!is.null(s$options$media)))
   }
   if(f=="gauge") {
     if(length(v)!=1L) .vi_chart_stop("GAUGE_ROWS","data","one supplied indicator per gauge; compose independent panels for more")
     if(!is.numeric(p$min)||!is.numeric(p$max)||length(p$min)!=1L||length(p$max)!=1L||!is.finite(p$min)||!is.finite(p$max)||p$min>=p$max||v<p$min||v>p$max) .vi_chart_stop("GAUGE_DOMAIN","min/max","explicit increasing bounds must contain supplied value; no clipping")
     label<-.vi_label_unit(d,m$value);if(!is.null(m$label)){.vi_one_column(d,m$label);.vi_category_levels(d$data[[m$label]],"label");label<-as.character(d$data[[m$label]][1])}
-    q<-.vi_family_series("gauge",p$series_options,list(min=p$min,max=p$max,data=list(list(name=label,value=v[[1]])),center=vi_array(c("50%","58%")),radius="74%",progress=list(show=TRUE,roundCap=TRUE,width=16),axisLine=list(roundCap=TRUE,lineStyle=list(width=16)),detail=list(formatter="{value}",fontWeight="700",fontSize=28),title=list(fontSize=14)))
-    return(.vi_family_root(d,s,list(q),detail="Supplied indicator and explicit domain; no percentage or target inferred"))
+    q<-.vi_family_series("gauge",p$series_options,list(min=p$min,max=p$max,data=list(list(name=label,value=v[[1]])),startAngle=210,endAngle=-30,
+      center=vi_array(c("50%","58%")),radius="76%",splitNumber=4,
+      progress=list(show=TRUE,roundCap=TRUE,width=18),pointer=list(show=TRUE,length="68%",width=5),
+      axisLine=list(roundCap=TRUE,lineStyle=list(width=18)),axisTick=list(show=FALSE),splitLine=list(show=FALSE),
+      axisLabel=list(distance=16,fontSize=12),anchor=list(show=TRUE,showAbove=TRUE,size=14),
+      title=list(fontSize=13,offsetCenter=vi_array(list(0,"78%"))),
+      detail=list(formatter="{value}",fontWeight="700",fontSize=32,offsetCenter=vi_array(list(0,"40%")),valueAnimation=FALSE)))
+    option<-.vi_family_root(d,s,list(q),detail="Supplied indicator and explicit domain; no percentage or target inferred")
+    return(.vi_part_finish(option,.vi_gauge_media(),!is.null(s$options$media)))
   }
   .vi_one_column(d,m$x);.vi_one_column(d,m$y)
   xs<-.vi_category_levels(d$data[[m$x]],"x");ys<-.vi_category_levels(d$data[[m$y]],"y")

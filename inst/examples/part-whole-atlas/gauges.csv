@@ -1,0 +1,4 @@
+name,value,min,max
+Temperature,-12,-40,60
+Load,62,0,80
+Level,18,0,40

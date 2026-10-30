@@ -52,6 +52,24 @@ Installed Chromium captures. The concept image is a design reference and is labe
 
 [Programs, interactions, and the concept-versus-installed notes](inst/examples/distributions-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Part to whole
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/part-whole-atlas).
+
+| Installed slices | Installed donut |
+|---|---|
+| ![Supplied channel values](man/figures/part-whole-atlas/observed-python/desktop/pie-shares.png) | ![Supplied regional values](man/figures/part-whole-atlas/observed-python/desktop/donut.png) |
+
+| Supplied stage order | Supplied temperature |
+|---|---|
+| ![Inquire 40, Qualify 70, Propose 25, Commit 55](man/figures/part-whole-atlas/observed-r/desktop/funnel-order.png) | ![Temperature -12 on -40 to 60](man/figures/part-whole-atlas/observed-r/desktop/gauge-temperature.png) |
+
+The same channel pie at 390 pixels puts the supplied values inside the slices and shows the legend.
+
+![Narrow channel values](man/figures/part-whole-atlas/observed-python/narrow/pie-shares.png)
+
+[Programs, interactions, and limitations](inst/examples/part-whole-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

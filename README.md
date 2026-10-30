@@ -32,6 +32,16 @@ Category counts keep a missing bin empty. R histograms use the supplied widths. 
 
 [R and Python programs, the concept reference, screenshots, and limitations](inst/examples/distributions-atlas) · [Gallery](GALLERY.md#distributions) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Part to whole — supplied slices, stages, and indicators
+
+![Installed channel values, name and value on each slice](man/figures/part-whole-atlas/observed-python/desktop/pie-shares.png)
+
+![Installed Nocturne donut](man/figures/part-whole-atlas/observed-python/desktop/donut.png)
+
+Up to six slices name themselves and hide the extra legend. A hole is a donut. A rose keeps the same outer radius. More than six slices keep a scroll legend, including a supplied zero that has no arc. Below 420 pixels the values move inside and the legend stays. R funnels keep the supplied stage order. R gauges print the supplied indicator on the caller's domain, with no percent and no inferred target.
+
+[R and Python programs, screenshots, and limitations](inst/examples/part-whole-atlas) · [Gallery](GALLERY.md#part-to-whole) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |
