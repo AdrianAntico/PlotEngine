@@ -378,14 +378,32 @@ class Chart:
         elif line_type is not _UNSET:
             # Global line dash is retained through existing native style patches.
             targeted=[{k:deepcopy(s[k]) for k in ('id','lineStyle') if k in s} for s in out.get('series',[]) if s.get('type')=='line']
-        # A named zoom switch also governs conditional presentation branches.
+        # Explicit navigation choices retire generated navigator presentation,
+        # while authored media and native options keep their existing priority.
+        authored=merge(self._recipe.get('native',{}) if self._recipe else {},native or {})
         if zoom is not _UNSET:
-            out['media']=deepcopy(out.get('media',[]))
-            for branch in out['media']:
+            branches=[]
+            for branch in deepcopy(out.get('media',[])):
+                zooms=branch.get('option',{}).get('dataZoom',[])
+                generated=isinstance(zooms,list) and any(isinstance(z,dict) and str(z.get('id','')).startswith('vi-adaptive-') for z in zooms)
+                if zoom is False and generated and 'media' not in authored:continue
                 branch.setdefault('option',{})['dataZoom']=deepcopy(out.get('dataZoom',[]))
+                branches.append(branch)
+            out['media']=branches
+            if self._recipe and 'xAxis' in out and 'yAxis' in out:
+                selected=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe.get('design') else self._recipe.get('style',{})
+                automatic=design_option(selected)
+                feature=automatic.get('toolbox',{}).get('feature',{}).get('dataZoom',dict(show=bool(zoom)))
+                out.setdefault('toolbox',{}).setdefault('feature',{})['dataZoom']=deepcopy(feature)
+            if zoom is False and self._recipe and 'xAxis' in out and 'yAxis' in out:
+                args=merge(self._recipe.get('args',{}),values)
+                if args.get('padding') is None:out.setdefault('grid',{})['bottom']=automatic.get('grid',{}).get('bottom',65)
+                position=args.get('legend')
+                if position in (None,'auto','none',True,False):
+                    for key in ('top','bottom'):out.setdefault('legend',{})[key]=automatic.get('legend',{}).get(key)
+                elif position=='bottom':out.setdefault('legend',{}).update(top=None,bottom=0)
         # Existing generated navigator branches must follow named placement.
         # Authored media/legend options keep their existing higher priority.
-        authored=merge(self._recipe.get('native',{}) if self._recipe else {},native or {})
         if isinstance(legend,str) and legend in ('auto','top','bottom','left','right') and 'media' not in authored and 'legend' not in authored:
             out['media']=deepcopy(out.get('media',[]))
             for branch in out['media']:

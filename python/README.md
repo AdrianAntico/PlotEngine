@@ -589,3 +589,10 @@ not automatically captured. These additions do not claim full R snapshot parity.
 ### Named marker and line edits
 
 `chart.customize(symbol_size=18, show_symbol=False, line_width=4)` updates existing Cartesian line/scatter presentation without rebuilding the supplied table. Marker size supports line/scatter; visibility and stroke width support line series. Unsupported families/invalid scalars refuse `VI_STYLE`; explicit native overrides win. The same settings pass through `LiveSession.customize()` and nested `edit_view()`, using existing genuine-paint receipt semantics. Saved charts and frame overlays retain these settings. Explicit `None` is not a reset command for these three fields.
+
+
+### Explicit navigation choices and live boundary
+
+`chart.customize(zoom=False)` removes generated navigation spacing and range tools from retained renders and saved/reopened charts. Named legend choices, padding and authored native media/toolbox options keep their priority. `zoom=True` restores the existing range tool; supplied tables are reused.
+
+Live limitation: an already mounted chart can retain native media/navigation components after `live.customize(zoom=False)`, even when that revision genuinely finishes painting. A paint receipt establishes completion, not equality of every requested option. The retained saved chart reopens with navigation disabled; this does not establish that the existing live mount changed. No automatic engine rebuild or silent fallback is performed. This boundary requires a separate native-update correction.
