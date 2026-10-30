@@ -1,4 +1,4 @@
-.vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE) {
+.vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE,legend_bottom=FALSE) {
  if(!length(option$xAxis)||!length(option$yAxis))return(list())
  ss<-.vi_config_components(option$series);cart<-vapply(ss,function(s)s$type%in%c("bar","line","scatter"),logical(1))
  if(!any(cart))return(list())
@@ -14,6 +14,7 @@
  if(dense&&!identical(zoom,FALSE)) {
   patch$dataZoom<-list(list(type="inside",filterMode="none",xAxisIndex=0L),list(type="slider",filterMode="none",xAxisIndex=0L,height=22,bottom=12))
   patch$grid<-list(bottom=96)
+  if(legend_auto&&is.null(native$legend))patch$legend<-list(top="auto",bottom=50)
   patch$toolbox$feature$dataZoom<-list(title=list(zoom="Select range",back="Previous range"),yAxisIndex="none")
  }
  patch$series<-lapply(ss,function(s){
@@ -39,7 +40,7 @@
     grids<-.vi_config_components(option$grid);ng<-.vi_config_components(native$grid)
     if(!length(ng)||is.null(ng[[1]]$bottom))p$grid<-list(bottom=if(active)96 else if(length(grids)&&!is.null(grids[[1]]$bottom))grids[[1]]$bottom else 65)
     legends<-.vi_config_components(option$legend)
-    if(legend_auto&&is.null(native$legend))p$legend<-list(bottom=if(active)50 else if(length(legends)&&!is.null(legends[[1]]$bottom))legends[[1]]$bottom else 12,top=if(active)"auto" else if(length(legends)&&!is.null(legends[[1]]$top))legends[[1]]$top else "auto")
+    if(legend_auto&&is.null(native$legend))p$legend<-list(bottom=if(active)50 else if(legend_bottom)12 else if(length(legends)&&!is.null(legends[[1]]$bottom))legends[[1]]$bottom else 12,top=if(active||legend_bottom)"auto" else if(length(legends)&&!is.null(legends[[1]]$top))legends[[1]]$top else "auto")
     if(is.null(native$toolbox$feature$dataZoom)){p$toolbox$feature$dataZoom<-list(show=active,title=list(zoom="Select range",back="Previous range"));p$toolbox$feature$dataZoom[[if(horizontal)"xAxisIndex" else "yAxisIndex"]]<-"none"}
     media[[length(media)+1L]]<-list(query=if(active)list(maxWidth=threshold) else list(minWidth=threshold+1),option=p)
    }

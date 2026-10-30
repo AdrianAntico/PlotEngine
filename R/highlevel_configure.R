@@ -173,7 +173,7 @@
     (nchar(caption)>96L||grepl("\n",caption,fixed=TRUE))
   if(position=="auto"&&isTRUE(ordinary$legend$show)&&long_caption&&!native_placement&&is.null(config$native$media))position<-"bottom"
   if(position=="bottom"){
-    ordinary$legend<-list(show=TRUE,top=vi_clear(),bottom=12,left="center")
+    ordinary$legend<-list(show=TRUE,orient="horizontal",top="auto",bottom=12,left="center",right="auto")
     # Leave room for tick labels, axis title and the legend. Native user grid
     # options still take precedence over this common presentation default.
     if(length(base$grid)){
@@ -181,8 +181,8 @@
       ordinary$grid<-if(length(pads)==1L&&!is.null(names(base$grid)))pads[[1L]] else pads
     }
   }
-  if(position=="top")ordinary$legend<-list(show=TRUE,bottom=vi_clear(),top=72,left="center")
-  if(position%in%c("left","right")){ordinary$legend$orient<-"vertical";ordinary$legend$top<-"middle";ordinary$legend[[position]]<-12}
+  if(position=="top")ordinary$legend<-list(show=TRUE,orient="horizontal",bottom="auto",top=72,left="center",right="auto")
+  if(position%in%c("left","right")){ordinary$legend<-list(show=TRUE,orient="vertical",top="middle",bottom="auto",left="auto",right="auto");ordinary$legend[[position]]<-12}
   if(!is.null(preparation)&&position%in%c("auto","top")&&isTRUE(ordinary$legend$show)) {
     t<-.vi_config_components(preview$title)[[1L]]
     if(is.numeric(t$top)&&length(t$top)==1L&&is.numeric(t$textStyle$fontSize)&&is.numeric(t$subtextStyle$fontSize)) {
@@ -331,12 +331,15 @@
   ordinary$series<-shared
   actual_native<-chart$specification[["design_base_native"]];if(is.null(actual_native))actual_native<-config$native
   quiet<-identical(config$native$tooltip$show,FALSE)&&identical(config$native$toolbox$show,FALSE)
-  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,identical(config$legend$position,"auto"),quiet)
+  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,config$legend$position%in%c("auto","bottom"),quiet,legend_bottom=identical(config$legend$position,"bottom"))
   # Media entries are independent query rules, not positional components.
   # Merge presentation normally, then append navigation rules after responsive
   # layout rules so their explicit active/inactive choices remain reversible.
   media<-c(ordinary$media,quick$media)
   ordinary<-.vi_presentation_merge(quick,ordinary)
+  # A named bottom legend still shares space with automatic native navigation.
+  # Explicit native placement resolves above this generated reservation.
+  if(position=="bottom"&&!is.null(quick$legend))ordinary$legend<-.vi_presentation_merge(ordinary$legend,quick$legend)
   if(length(quick$media))ordinary$media<-media
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
