@@ -208,64 +208,112 @@ var viDefinition={
       return component;
     }
 
-    function fitCaption() {
+    function fitCaption(beforeLayout) {
       if (!chartLive() || !sourceOption) return;
-      var width = chart.getWidth();
-      var height = chart.getHeight();
-      if (!(width >= 80) || !(height >= 80)) return;
-      var title = sourceOption.title;
-      if (Array.isArray(title)) title = title[0];
-      if (!title || title.subtext == null || title.subtext === "") return;
-      var style = title.subtextStyle || {};
-      var authoredWidth = typeof style.width === "number" ? style.width : null;
-      var overflow = style.overflow;
-      // A numeric width, or an overflow other than break, is the caller's constraint.
-      if (authoredWidth == null && overflow != null && overflow !== "break") return;
-      var inner = authoredWidth != null ? authoredWidth : Math.max(96, Math.round(width - 48));
-      var fontSize = typeof style.fontSize === "number" ? style.fontSize : 11;
-      var lineHeight = typeof style.lineHeight === "number" ? style.lineHeight : 15;
-      var per = Math.max(8, inner / Math.max(5.2, fontSize * 0.52));
-      var parts = String(title.subtext).split("\n");
-      var lines = 0;
-      for (var i = 0; i < parts.length; i++) {
-        lines += Math.max(1, Math.ceil(parts[i].length / per));
+      var width = chart.getWidth(), height = chart.getHeight();
+      var title = singleComponent(sourceOption.title), grid = singleComponent(sourceOption.grid);
+      if (width < 80 || height < 80 || !title || !grid || !sourceOption.xAxis || !sourceOption.yAxis) return;
+      // Multiple/custom title layouts and rich text remain caller-owned.
+      if ((title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich)) return;
+      if (title.left != null && ![0,12,18,20,24,'left'].includes(title.left)) return;
+      if (title.top != null && (typeof title.top !== 'number' || title.top > 32)) return;
+      var media=sourceOption.media || [];
+      // Recognize only existing generated header/navigation queries. A custom
+      // media header remains the author's layout, not a competing fit policy.
+      var custom=media.some(function(branch){
+        var o=branch.option || {}, w=o.title && o.title.textStyle && o.title.textStyle.width;
+        var generated=w===620 || w===268 || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
+        return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
+      });
+      if (custom) return;
+      function mergeHeader(base,patch) {
+        var out=Object.assign({},base || {},patch || {});
+        ['textStyle','subtextStyle'].forEach(function(k){if(patch && patch[k])out[k]=Object.assign({},(base || {})[k] || {},patch[k]);});
+        return out;
       }
-      var extra = lines - parts.length;
-      var key = inner + ":" + extra;
+      function applyHeader(patch) {
+        var update=Object.assign({},patch);
+        if (media.length) update.media=media.map(function(branch){
+          var out=Object.assign({},branch), options=Object.assign({},branch.option || {});
+          ['title','grid','legend'].forEach(function(k){if(patch[k])options[k]=mergeHeader(options[k],patch[k]);});
+          out.option=options;return out;
+        });
+        // Header geometry is another real native paint, not the earlier
+        // setOption's receipt. Re-arm existing observers before each reflow.
+        if (typeof beforeLayout==='function') beforeLayout();
+        if (initialPaint && initialPaint.chart===chart) {
+          var receipt=initialPaint, owner=chart;receipt.finished=false;
+          function headerFinished(){receipt.finished=true;owner.off('finished',headerFinished);}
+          owner.on('finished',headerFinished);
+        }
+        chart.setOption(update);
+      }
+      var key = width + ':' + height + ':' + JSON.stringify(title);
       if (key === captionKey) return;
       captionKey = key;
-      var grid = singleComponent(sourceOption.grid);
-      var legend = singleComponent(sourceOption.legend);
-      var titlePatch = authoredWidth != null ? null : {subtextStyle: {width: inner, overflow: "break"}};
-      if (extra <= 0) {
-        if (!captionApplied) return;
-        captionApplied = false;
-        var restore = {};
-        if (titlePatch) restore.title = titlePatch;
-        if (grid && typeof grid.top === "number") restore.grid = {top: grid.top};
-        if (legend && (legend.top === 44 || legend.top === 62)) restore.legend = {top: legend.top};
-        chart.setOption(restore);
-        return;
+      function rect(group) {
+        if (!group) return null;
+        if (group.getComputedTransform) group.getComputedTransform();
+        var r=group.getBoundingRect(), p=group.transformCoordToGlobal(r.x,r.y);
+        return {x:p[0],y:p[1],width:r.width,height:r.height};
       }
-      var bump = extra * lineHeight + 20;
-      var patch = {};
-      if (titlePatch) patch.title = titlePatch;
-      var gridTop = grid && typeof grid.top === "number" ? grid.top : null;
-      var gridMoves = gridTop == null || (typeof gridTop === "number" && gridTop >= 64 && gridTop <= 200);
-      if (gridMoves) {
-        var baseTop = gridTop == null ? 72 : gridTop;
-        var nextTop = baseTop + bump;
-        var cap = Math.round(height * 0.46);
-        if (nextTop > cap) nextTop = Math.max(baseTop, cap);
-        patch.grid = {top: nextTop};
+      function textRects() {
+        var model=chart.getModel().getComponent('title'), view=model && chart.getViewOfComponentModel(model), out=[];
+        if (view) view.group.traverse(function(node){if(node.type==='text')out.push({text:node.style.text,rect:rect(node)});});
+        return out;
       }
-      if (legend && (legend.top === 44 || legend.top === 62)) {
-        var nextLegend = legend.top + bump;
-        if (patch.grid && nextLegend > patch.grid.top - 24) nextLegend = Math.max(legend.top, patch.grid.top - 24);
-        patch.legend = {top: nextLegend};
+      var texts=textRects(), main=texts[0] && texts[0].rect;
+      if (!main) return;
+      var toolbox=singleComponent(sourceOption.toolbox), tool=null;
+      if (toolbox && toolbox.show!==false && (toolbox.top===18 || toolbox.top===48) && toolbox.right===20 && (toolbox.orient==null || toolbox.orient==='horizontal')) {
+        var model=chart.getModel().getComponent('toolbox'),view=model && chart.getViewOfComponentModel(model);
+        tool=view && rect(view.group);
       }
-      captionApplied = true;
-      chart.setOption(patch);
+      var full=Math.max(96,Math.floor(width-main.x-24)), measure=full;
+      if (tool && tool.width>0 && tool.x>main.x && tool.y<main.y+main.height && tool.y+tool.height>main.y) measure=Math.max(96,Math.floor(tool.x-main.x-12));
+      var style=title.textStyle || {}, sub=title.subtextStyle || {}, patch={title:{}};
+      var defaultGap=title.itemGap==null || title.itemGap===4 || title.itemGap===10;
+      var baseGap=title.itemGap==null ? 10 : title.itemGap;
+      if(defaultGap)patch.title.itemGap=baseGap;
+      if (typeof style.width!=='number' && (style.overflow==null || style.overflow==='break')) patch.title.textStyle={width:measure,overflow:'break'};
+      if (title.subtext && typeof sub.width!=='number' && (sub.overflow==null || sub.overflow==='break')) patch.title.subtextStyle={width:full,overflow:'break'};
+      // Measure the native wrapped text, rather than estimating characters/lines.
+      if (Object.keys(patch.title).length) applyHeader(patch);
+      texts=textRects();var bottom=0, gapDelta=0;
+      if(defaultGap && tool && title.subtext && texts[0]) {
+        var m=texts[0].rect, gap=Math.max(baseGap,Math.ceil(tool.y+tool.height+8-m.y-m.height));
+        gapDelta=gap-baseGap;patch.title.itemGap=gap;
+      }
+      texts.forEach(function(t,i){bottom=Math.max(bottom,t.rect.y+t.rect.height+(i>0?gapDelta:0));});
+      var clearance=20;
+      // End-position scientific axis names sit above the plot. Measure their
+      // native text height, independent of any in-flight position animation.
+      chart.getModel().queryComponents({mainType:'yAxis'}).forEach(function(axis){
+        var location=axis.get('nameLocation'), upper=axis.get('inverse') ? location==='start' : location==='end';
+        var name=axis.get('name'), view=chart.getViewOfComponentModel(axis);
+        if(!upper || !name || !view)return;
+        view.group.traverse(function(node){if(node.type==='text' && node.style.text===name)clearance=Math.max(clearance,(Number(axis.get('nameGap')) || 0)+node.getBoundingRect().height+8);});
+      });
+      var next={}, top=typeof grid.top==='number' ? grid.top : 72;
+      // The existing default-header range excludes explicit large/custom insets.
+      if (top>=64 && top<=200) next.grid={top:Math.max(top,Math.min(Math.ceil(bottom+clearance),Math.round(height*0.46)))};
+      var legend=singleComponent(sourceOption.legend);
+      if (legend && (legend.top===44 || legend.top===62)) next.legend={top:Math.max(legend.top,Math.ceil(bottom+8))};
+      captionApplied=true;
+      if (Object.keys(next).length) {if(next.grid)patch.grid=next.grid;if(next.legend)patch.legend=next.legend;applyHeader(patch);}
+    }
+
+    function fitHeaderPatch(patch,beforeLayout) {
+      if (!sourceOption || !patch) return;
+      var next=Object.assign({},sourceOption), changed=false;
+      ['title','grid','legend','toolbox','media'].forEach(function(key){
+        if (!Object.prototype.hasOwnProperty.call(patch,key)) return;
+        changed=true;var old=singleComponent(next[key]),value=singleComponent(patch[key]);
+        if (!old || !value) {next[key]=patch[key];return;}
+        next[key]=Object.assign({},old,value);
+        ['textStyle','subtextStyle'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
+      });
+      if (changed) {sourceOption=next;captionKey='';fitCaption(beforeLayout);}
     }
 
     function observe() {
@@ -1281,6 +1329,7 @@ var viDefinition={
       },
       dispose: dispose,
       finishMotion: finishMotion,
+      fitHeader: fitHeaderPatch,
       getSuppliedOption: function(){return sourceOption;},
       takeInitialPaint: function(){var receipt=initialPaint;initialPaint=null;return receipt;},
       getChart: function() {

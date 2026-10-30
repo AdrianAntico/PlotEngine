@@ -315,6 +315,7 @@
         // Cancel old paint attribution before settling an opt-in visual glide.
         complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
         complete=watch(t,s);t.chart.setOption(x.option,x.settings || {});
+        if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);});
         if(root.VisualizationIntelligence.assessPaint && x.option){
           var paint=root.VisualizationIntelligence.assessPaint(t.chart,x.option);
           if(!paint.ok || !paint.empty){
