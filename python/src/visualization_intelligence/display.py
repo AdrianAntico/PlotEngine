@@ -21,17 +21,38 @@ def chart_payload(chart: Chart) -> dict:
     out['evals']=eval_paths(out)
     return out
 
-def _page_ink(chart: Chart) -> tuple[str,str]:
-    papers=[]
+def _page_style(chart: Chart) -> str:
+    """Ephemeral chrome from existing native appearance, never scientific state."""
+    import re
+    leaves=[]
     def walk(node):
-        if isinstance(node, Composition):
-            for child in node.charts: walk(child)
-            return
-        bg=node._option.get('backgroundColor')
-        if isinstance(bg,str): papers.append(bg.lower())
+        if isinstance(node,Composition):
+            for child in node.charts:walk(child)
+        else:leaves.append(node._option)
     walk(chart)
-    if papers and all(item=='#0f172a' for item in papers): return '#0f172a','#f1f5f9'
-    return '#ffffff','#14253d'
+    def color(value,fallback):
+        if isinstance(value,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',value):return value
+        return fallback
+    option=leaves[0] if leaves else {}
+    papers=[color(o.get('backgroundColor'),'#ffffff') for o in leaves]
+    paper=max(dict.fromkeys(papers),key=papers.count) if papers else '#ffffff'
+    option=next((o for o,p in zip(leaves,papers) if p==paper),option)
+    rgb=lambda c:tuple(int(c[i:i+2],16) for i in (1,3,5))
+    dark=sum(v*w for v,w in zip(rgb(paper),(.299,.587,.114)))<140
+    ink=color(option.get('textStyle',{}).get('color'),'#edf3fc' if dark else '#172d4a')
+    palette=option.get('color') or ['#2563eb'];accent=palette[0] if isinstance(palette,list) else palette
+    if isinstance(accent,dict):accent=(accent.get('colorStops') or [{}])[0].get('color')
+    accent=color(accent,'#7dd3fc' if dark else '#2458a6')
+    def blend(a,b,t):return '#'+''.join(f'{round(x*(1-t)+y*t):02x}' for x,y in zip(rgb(a),rgb(b)))
+    font=option.get('textStyle',{}).get('fontFamily','system-ui,sans-serif')
+    if not isinstance(font,str) or not re.fullmatch(r'[a-zA-Z0-9 ,_\-]+',font):font='system-ui,sans-serif'
+    active='#101a2e' if sum(v*w for v,w in zip(rgb(accent),(.299,.587,.114)))>160 else '#ffffff'
+    values={'canvas':blend(paper,'#000000' if dark else ink,.14 if dark else .035),'surface':paper,'ink':ink,'muted':blend(paper,ink,.68),'border':blend(paper,ink,.17),'soft':blend(paper,ink,.055),'accent':accent,'active-ink':active,'font':font}
+    return ';'.join('--vi-'+k+':'+v for k,v in values.items())
+
+def _page_ink(chart: Chart) -> tuple[str,str]:
+    values=dict(pair.split(':',1) for pair in _page_style(chart).split(';'))
+    return values['--vi-canvas'],values['--vi-ink']
 
 def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None) -> tuple[str,list[str]]:
     records=[];count=0;groups=0
@@ -51,8 +72,8 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
                 tabid='vi-tabs-'+str(group)
                 buttons=''.join('<button role="tab" id="'+tabid+'-'+str(i)+'" aria-controls="'+pid+'" aria-selected="'+str(i==0).lower()+'" tabindex="'+('0' if i==0 else '-1')+'">'+escape(t)+'</button>' for i,(pid,t,_) in enumerate(children))
                 panels=''.join('<section role="tabpanel" aria-labelledby="'+tabid+'-'+str(i)+'" id="'+pid+'"'+(' hidden' if i else '')+'>'+body+'</section>' for i,(pid,_,body) in enumerate(children))
-                return '<div data-vi-tabs><div role="tablist" aria-label="'+escape(c.label,quote=True)+'">'+buttons+'</div>'+panels+'</div>'
-            return '<div class="vi-board" style="--vi-columns:'+str(c.columns)+'">'+''.join(children)+'</div>' if c.kind=='board' else ''.join(children)
+                return '<div data-vi-tabs style="'+escape(_page_style(c),quote=True)+'"><div role="tablist" aria-label="'+escape(c.label,quote=True)+'">'+buttons+'</div>'+panels+'</div>'
+            return '<div class="vi-board" style="'+escape(_page_style(c),quote=True)+';--vi-columns:'+str(c.columns)+'">'+''.join(children)+'</div>' if c.kind=='board' else ''.join(children)
         if leaf_overrides is not None:
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
@@ -70,9 +91,20 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
         if inline:tags.append('<script>'+asset.read_text(encoding='utf-8').replace('</script',r'<\/script')+'</script>')
         else:tags.append('<script src="assets/'+name+'"></script>')
     payload=dumps(dict(charts=records,live=live),host_trust=True)
-    paper,ink=_page_ink(chart)
-    css='body{margin:12px;font:13px/1.45 system-ui,sans-serif;color:%s;background:%s}*{box-sizing:border-box}[hidden]{display:none!important}.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:16px}.vi-board>section{min-width:0}button,summary{min-height:36px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}[role=tab]{border:1px solid #64748b;background:white;border-radius:6px;padding:8px 14px}[role=tab][aria-selected=true]{background:#1d4ed8;color:white}details{margin-bottom:12px}summary{padding:8px}@media(max-width:650px){.vi-board{grid-template-columns:1fr}}@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}' % (ink,paper)
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
+    css="""body{margin:0;padding:20px;font:13px/1.45 var(--vi-font);color:var(--vi-ink);background:var(--vi-canvas)}*{box-sizing:border-box}[hidden]{display:none!important}
+.vi-board{display:grid;grid-template-columns:repeat(var(--vi-columns),minmax(0,1fr));gap:18px}
+.vi-board>section{min-width:0;background:var(--vi-surface);border:1px solid var(--vi-border);border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #00000012}
+button,summary{min-height:40px;cursor:pointer;font:inherit}button:focus-visible,summary:focus-visible{outline:3px solid var(--vi-accent);outline-offset:3px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;padding:6px;margin-bottom:18px;border:1px solid var(--vi-border);border-radius:14px;background:var(--vi-soft);width:fit-content;max-width:100%}
+[role=tab]{border:1px solid transparent;color:var(--vi-muted);background:transparent;border-radius:9px;padding:10px 18px;font-weight:650;overflow-wrap:anywhere;max-width:100%}
+[role=tab][aria-selected=true]{background:var(--vi-accent);color:var(--vi-active-ink);box-shadow:0 3px 10px #00000020}
+details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi-surface);border-radius:14px;overflow:hidden}summary{padding:14px 18px;font-weight:650}
+.vi-frame-controls{font-family:var(--vi-font)!important;border-radius:12px!important;box-shadow:0 4px 14px #0000000a}
+.vi-frame-controls input[type=range]{accent-color:var(--vi-accent)!important}.vi-frame-controls button{transition:box-shadow .15s}.vi-frame-controls button:hover{box-shadow:inset 0 0 0 1px var(--vi-accent)}
+@media(max-width:650px){body{padding:10px}.vi-board{grid-template-columns:1fr;gap:12px}[role=tablist]{margin-bottom:12px}[role=tab]{padding:8px 12px}.vi-board>section{border-radius:12px}}
+@media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}@media(prefers-reduced-motion:reduce){.vi-frame-controls button{transition:none}}
+"""
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'">'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
 
 def html_document(chart: Chart, *, inline: bool=True) -> str:
     if not inline:raise VIError('VI_HTML: use export(directory) to write external offline assets')

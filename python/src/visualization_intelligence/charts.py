@@ -128,7 +128,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if semantic and semantic.get('labels','auto')!='auto':
         for entry in series:entry['label']=dict(show=semantic['labels']=='all')
     dense=max((sub.height for sub in groups),default=0)>240 and any(s['type']=='line' for s in series)
-    defaults=dict(tooltip=dict(confine=True,borderWidth=0,padding=[12,16]),toolbox=dict(show=True,right=18,top=48,itemSize=15,feature=dict(saveAsImage=dict(title='Save image',pixelRatio=2))))
+    defaults=dict(tooltip=dict(confine=True,borderWidth=0,padding=[12,16]),toolbox=dict(show=True,right=20,top=18,itemSize=15,feature=dict(saveAsImage=dict(title='Save image',pixelRatio=2))))
     if dense and settings.get('zoom') is not False and not (selected and selected.get('interaction')=='quiet'):
         defaults['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)]
         defaults['grid']=dict(bottom=96)

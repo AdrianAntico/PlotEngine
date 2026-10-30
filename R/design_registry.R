@@ -227,18 +227,48 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    z
   })
  }
+ # Only the existing default sequential heatmap ramp follows the visual identity.
+ # Supplied domains, explicit ramps, and native overrides remain authoritative.
+ if(!is.null(option$visualMap)) {
+  patch$visualMap<-list(textStyle=list(color=fg,fontFamily=design$font_family,fontSize=size))
+  if(identical(unname(unlist(option$visualMap$inRange$color)),c("#e7eef8","#1d4e89"))&&length(palette)) {
+   paper<-if(!is.null(design$native$backgroundColor))design$native$backgroundColor else if(dark)"#0f172a" else "#ffffff"
+   rgb<-as.numeric((grDevices::col2rgb(paper)*.88+grDevices::col2rgb(palette[[1L]])*.12)/255)
+   patch$visualMap$inRange<-list(color=c(grDevices::rgb(rgb[1L],rgb[2L],rgb[3L]),palette[[1L]]))
+  }
+ }
+ # Generated responsive options already contain resolved axis styles. Carry the
+ # same curated appearance into those existing branches without moving axes,
+ # replacing observations, or overriding the caller's later native media intent.
+ if(length(option$media)&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+  patch$media<-lapply(option$media,function(media) {
+   for(key in c("xAxis","yAxis"))if(!is.null(media$option[[key]])&&!is.null(design$native[[key]])) {
+    appearance<-design$native[[key]][intersect(c("axisLine","axisTick","splitLine"),names(design$native[[key]]))]
+    if(!is.null(design$native[[key]]$axisLabel$color))appearance$axisLabel<-list(color=design$native[[key]]$axisLabel$color)
+    axes<-media$option[[key]];single<-!is.null(names(axes))
+    axes<-lapply(.vi_config_components(axes),function(axis).vi_object_merge(axis,appearance))
+    media$option[[key]]<-if(single)axes[[1L]] else axes
+   }
+   media
+  })
+ }
  # Existing explicit root intent wins semantic defaults; final native wins both.
  prior<-if(inherits(chart,"vi_visualization")) {
   saved<-chart$specification[["design_base_native"]]
   if(is.null(saved))chart$specification$configuration$native else saved
  } else if(!is.null(chart$presentation_native))chart$presentation_native else if(!is.null(chart$scene$native))chart$scene$native else list()
- explicit<-.vi_object_merge(.vi_object_merge(design$native,if(is.null(prior))list() else prior),native)
+ # Curated Cartesian appearance must not invent axes for network/flow/radial charts.
+ theme_native<-design$native
+ for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_native[[key]]<-NULL
+ explicit<-.vi_object_merge(.vi_object_merge(theme_native,if(is.null(prior))list() else prior),native)
  if(inherits(chart,"vi_visualization")) {
   controls<-chart$specification$controls
   if(is.null(controls))controls<-vi_controls()
   controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   patch<-.vi_object_merge(.vi_design_theme_options(entry$native),patch)
+   theme_options<-.vi_design_theme_options(entry$native)
+   for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_options[[key]]<-NULL
+   patch<-.vi_object_merge(theme_options,patch)
    controls$theme<-paste0(entry$name,"@",entry$version)
    controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
@@ -253,7 +283,9 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   explicit<-.vi_object_merge(.vi_design_theme_options(entry$native),explicit)
+   theme_options<-.vi_design_theme_options(entry$native)
+   for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_options[[key]]<-NULL
+   explicit<-.vi_object_merge(theme_options,explicit)
    chart$controls$theme<-paste0(entry$name,"@",entry$version)
    chart$controls$register_theme<-list(name=chart$controls$theme,theme=entry$native)
   }

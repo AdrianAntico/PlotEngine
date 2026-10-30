@@ -10,7 +10,7 @@
  }
  if(!length(option$dataset)&&length(ss)&&all(vapply(ss,function(s)!is.null(s$data),logical(1))))rows<-max(vapply(ss,function(s)length(s$data),integer(1)))
  dense<-rows>240L&&any(vapply(ss,function(s)identical(s$type,"line"),logical(1)))
- patch<-list(tooltip=list(confine=TRUE,borderWidth=0,padding=vi_array(c(12,16))),toolbox=list(show=TRUE,right=18,top=48,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
+ patch<-list(tooltip=list(confine=TRUE,borderWidth=0,padding=vi_array(c(12,16))),toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
  if(dense&&!identical(zoom,FALSE)) {
   patch$dataZoom<-list(list(type="inside",filterMode="none",xAxisIndex=0L),list(type="slider",filterMode="none",xAxisIndex=0L,height=22,bottom=12))
   patch$grid<-list(bottom=96)

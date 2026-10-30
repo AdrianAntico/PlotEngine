@@ -2,11 +2,13 @@
 
 **Prepared data. A visual identity. An experience you can keep editing.**
 
-![Nocturne: actual installed VI bars and line, with supplied values, native hover and legend controls](man/figures/visible-experience/nocturne.png)
+![Actual installed VI: a complete Nocturne experience with coordinated navigation, native area zoom, supplied plan, unit trade-offs and intensity](man/figures/spectacular-defaults/nocturne.png)
 
-Six curated designs. Chart-aware controls. Mixed layers. Editable R/Python charts and Living Scientific Worlds, powered by native ECharts and ECharts-GL.
+**A finished experience, not four disconnected charts.** The same visual identity now carries through the canvas, cards, tabs, legends, tooltips and supplied-state navigation. Chart-aware labels, native hover, useful dense-series zoom and image export remain available by default; scientific values are supplied, never inferred by VI.
 
-**That image is the public call below**, rendered at 940 x 480 from six supplied rows. Labels, hover emphasis, a scrollable legend and image export come with the chart. No preparation envelope, explicit widget or nested configuration is required.
+Create charts with `theme="nocturne"`, put them in `Display(...)`, then customize and save the ordinary retained result. No dashboard configuration or theme registration is required. [Six complete themes and before/after](GALLERY.md#complete-experiences-six-visual-identities) · [Runnable R/Python experiences](inst/examples/spectacular-defaults).
+
+These screenshots use explicit display fixtures. The linked scientific World uses existing public-producer states with its scope stated alongside the example. Native overrides retain precedence.
 
 ## Start with a finished chart
 

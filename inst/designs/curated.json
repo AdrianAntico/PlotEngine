@@ -35,7 +35,7 @@
           "title": {
             "textStyle": {
               "color": "#172D4A",
-              "fontSize": 23,
+              "fontSize": 18,
               "fontWeight": 700,
               "fontFamily": "system-ui, sans-serif"
             },
@@ -43,7 +43,55 @@
             "top": 14
           },
           "legend": {
-            "itemGap": 20
+            "itemGap": 18,
+            "itemWidth": 18,
+            "itemHeight": 9
+          },
+          "xAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": false
+            },
+            "axisLabel": {
+              "color": "#172D4A",
+              "margin": 12
+            }
+          },
+          "yAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": true,
+              "lineStyle": {
+                "color": "rgba(60,85,115,0.10)",
+                "type": "solid"
+              }
+            },
+            "axisLabel": {
+              "color": "#172D4A",
+              "margin": 12
+            }
+          },
+          "toolbox": {
+            "iconStyle": {
+              "borderColor": "#172D4A",
+              "opacity": 0.65
+            },
+            "emphasis": {
+              "iconStyle": {
+                "borderColor": "#2458A6",
+                "opacity": 1
+              }
+            }
           }
         }
       },
@@ -63,7 +111,7 @@
         "title": {
           "textStyle": {
             "color": "#172D4A",
-            "fontSize": 23,
+            "fontSize": 18,
             "fontWeight": 700,
             "fontFamily": "system-ui, sans-serif"
           },
@@ -79,7 +127,9 @@
           "textStyle": {
             "color": "#172D4A"
           },
-          "itemGap": 20
+          "itemGap": 18,
+          "itemWidth": 18,
+          "itemHeight": 9
         },
         "tooltip": {
           "backgroundColor": "#F5F8FC",
@@ -105,7 +155,11 @@
             "color": "#172D4A"
           },
           "splitLine": {
-            "show": false
+            "show": false,
+            "lineStyle": {
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
+            }
           }
         },
         "valueAxis": {
@@ -119,9 +173,10 @@
             "color": "#172D4A"
           },
           "splitLine": {
+            "show": true,
             "lineStyle": {
-              "color": "rgba(70,95,125,0.13)",
-              "type": "dashed"
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
             }
           }
         },
@@ -164,12 +219,48 @@
         },
         "toolbox": {
           "iconStyle": {
-            "borderColor": "#172D4A"
+            "borderColor": "#172D4A",
+            "opacity": 0.65
           },
           "emphasis": {
             "iconStyle": {
-              "borderColor": "#2458A6"
+              "borderColor": "#2458A6",
+              "opacity": 1
             }
+          }
+        },
+        "xAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#172D4A",
+            "margin": 12
+          }
+        },
+        "yAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
+            }
+          },
+          "axisLabel": {
+            "color": "#172D4A",
+            "margin": 12
           }
         }
       }
@@ -207,7 +298,7 @@
           "title": {
             "textStyle": {
               "color": "#EDF5FF",
-              "fontSize": 23,
+              "fontSize": 18,
               "fontWeight": 700,
               "fontFamily": "system-ui, sans-serif"
             },
@@ -215,7 +306,55 @@
             "top": 14
           },
           "legend": {
-            "itemGap": 20
+            "itemGap": 18,
+            "itemWidth": 18,
+            "itemHeight": 9
+          },
+          "xAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": false
+            },
+            "axisLabel": {
+              "color": "#EDF5FF",
+              "margin": 12
+            }
+          },
+          "yAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": true,
+              "lineStyle": {
+                "color": "rgba(180,205,235,0.12)",
+                "type": "solid"
+              }
+            },
+            "axisLabel": {
+              "color": "#EDF5FF",
+              "margin": 12
+            }
+          },
+          "toolbox": {
+            "iconStyle": {
+              "borderColor": "#EDF5FF",
+              "opacity": 0.65
+            },
+            "emphasis": {
+              "iconStyle": {
+                "borderColor": "#63D5FF",
+                "opacity": 1
+              }
+            }
           }
         }
       },
@@ -235,7 +374,7 @@
         "title": {
           "textStyle": {
             "color": "#EDF5FF",
-            "fontSize": 23,
+            "fontSize": 18,
             "fontWeight": 700,
             "fontFamily": "system-ui, sans-serif"
           },
@@ -251,7 +390,9 @@
           "textStyle": {
             "color": "#EDF5FF"
           },
-          "itemGap": 20
+          "itemGap": 18,
+          "itemWidth": 18,
+          "itemHeight": 9
         },
         "tooltip": {
           "backgroundColor": "#101A2E",
@@ -277,7 +418,11 @@
             "color": "#EDF5FF"
           },
           "splitLine": {
-            "show": false
+            "show": false,
+            "lineStyle": {
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
+            }
           }
         },
         "valueAxis": {
@@ -291,9 +436,10 @@
             "color": "#EDF5FF"
           },
           "splitLine": {
+            "show": true,
             "lineStyle": {
-              "color": "rgba(170,195,220,0.16)",
-              "type": "dashed"
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
             }
           }
         },
@@ -336,12 +482,48 @@
         },
         "toolbox": {
           "iconStyle": {
-            "borderColor": "#EDF5FF"
+            "borderColor": "#EDF5FF",
+            "opacity": 0.65
           },
           "emphasis": {
             "iconStyle": {
-              "borderColor": "#63D5FF"
+              "borderColor": "#63D5FF",
+              "opacity": 1
             }
+          }
+        },
+        "xAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#EDF5FF",
+            "margin": 12
+          }
+        },
+        "yAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
+            }
+          },
+          "axisLabel": {
+            "color": "#EDF5FF",
+            "margin": 12
           }
         }
       }
@@ -379,7 +561,7 @@
           "title": {
             "textStyle": {
               "color": "#302836",
-              "fontSize": 23,
+              "fontSize": 18,
               "fontWeight": 700,
               "fontFamily": "Georgia, serif"
             },
@@ -387,7 +569,55 @@
             "top": 14
           },
           "legend": {
-            "itemGap": 20
+            "itemGap": 18,
+            "itemWidth": 18,
+            "itemHeight": 9
+          },
+          "xAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": false
+            },
+            "axisLabel": {
+              "color": "#302836",
+              "margin": 12
+            }
+          },
+          "yAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": true,
+              "lineStyle": {
+                "color": "rgba(60,85,115,0.10)",
+                "type": "solid"
+              }
+            },
+            "axisLabel": {
+              "color": "#302836",
+              "margin": 12
+            }
+          },
+          "toolbox": {
+            "iconStyle": {
+              "borderColor": "#302836",
+              "opacity": 0.65
+            },
+            "emphasis": {
+              "iconStyle": {
+                "borderColor": "#773F66",
+                "opacity": 1
+              }
+            }
           }
         }
       },
@@ -407,7 +637,7 @@
         "title": {
           "textStyle": {
             "color": "#302836",
-            "fontSize": 23,
+            "fontSize": 18,
             "fontWeight": 700,
             "fontFamily": "Georgia, serif"
           },
@@ -423,7 +653,9 @@
           "textStyle": {
             "color": "#302836"
           },
-          "itemGap": 20
+          "itemGap": 18,
+          "itemWidth": 18,
+          "itemHeight": 9
         },
         "tooltip": {
           "backgroundColor": "#FCF8F0",
@@ -449,7 +681,11 @@
             "color": "#302836"
           },
           "splitLine": {
-            "show": false
+            "show": false,
+            "lineStyle": {
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
+            }
           }
         },
         "valueAxis": {
@@ -463,9 +699,10 @@
             "color": "#302836"
           },
           "splitLine": {
+            "show": true,
             "lineStyle": {
-              "color": "rgba(70,95,125,0.13)",
-              "type": "dashed"
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
             }
           }
         },
@@ -508,12 +745,48 @@
         },
         "toolbox": {
           "iconStyle": {
-            "borderColor": "#302836"
+            "borderColor": "#302836",
+            "opacity": 0.65
           },
           "emphasis": {
             "iconStyle": {
-              "borderColor": "#773F66"
+              "borderColor": "#773F66",
+              "opacity": 1
             }
+          }
+        },
+        "xAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#302836",
+            "margin": 12
+          }
+        },
+        "yAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
+            }
+          },
+          "axisLabel": {
+            "color": "#302836",
+            "margin": 12
           }
         }
       }
@@ -551,7 +824,7 @@
           "title": {
             "textStyle": {
               "color": "#DEFFF6",
-              "fontSize": 23,
+              "fontSize": 18,
               "fontWeight": 700,
               "fontFamily": "system-ui, sans-serif",
               "textShadowColor": "#57F2CF",
@@ -561,7 +834,55 @@
             "top": 14
           },
           "legend": {
-            "itemGap": 20
+            "itemGap": 18,
+            "itemWidth": 18,
+            "itemHeight": 9
+          },
+          "xAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": false
+            },
+            "axisLabel": {
+              "color": "#DEFFF6",
+              "margin": 12
+            }
+          },
+          "yAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": true,
+              "lineStyle": {
+                "color": "rgba(180,205,235,0.12)",
+                "type": "solid"
+              }
+            },
+            "axisLabel": {
+              "color": "#DEFFF6",
+              "margin": 12
+            }
+          },
+          "toolbox": {
+            "iconStyle": {
+              "borderColor": "#DEFFF6",
+              "opacity": 0.65
+            },
+            "emphasis": {
+              "iconStyle": {
+                "borderColor": "#57F2CF",
+                "opacity": 1
+              }
+            }
           }
         }
       },
@@ -581,7 +902,7 @@
         "title": {
           "textStyle": {
             "color": "#DEFFF6",
-            "fontSize": 23,
+            "fontSize": 18,
             "fontWeight": 700,
             "fontFamily": "system-ui, sans-serif",
             "textShadowColor": "#57F2CF",
@@ -599,7 +920,9 @@
           "textStyle": {
             "color": "#DEFFF6"
           },
-          "itemGap": 20
+          "itemGap": 18,
+          "itemWidth": 18,
+          "itemHeight": 9
         },
         "tooltip": {
           "backgroundColor": "#08242C",
@@ -625,7 +948,11 @@
             "color": "#DEFFF6"
           },
           "splitLine": {
-            "show": false
+            "show": false,
+            "lineStyle": {
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
+            }
           }
         },
         "valueAxis": {
@@ -639,9 +966,10 @@
             "color": "#DEFFF6"
           },
           "splitLine": {
+            "show": true,
             "lineStyle": {
-              "color": "rgba(170,195,220,0.16)",
-              "type": "dashed"
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
             }
           }
         },
@@ -684,12 +1012,48 @@
         },
         "toolbox": {
           "iconStyle": {
-            "borderColor": "#DEFFF6"
+            "borderColor": "#DEFFF6",
+            "opacity": 0.65
           },
           "emphasis": {
             "iconStyle": {
-              "borderColor": "#57F2CF"
+              "borderColor": "#57F2CF",
+              "opacity": 1
             }
+          }
+        },
+        "xAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#DEFFF6",
+            "margin": 12
+          }
+        },
+        "yAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
+            }
+          },
+          "axisLabel": {
+            "color": "#DEFFF6",
+            "margin": 12
           }
         }
       }
@@ -727,7 +1091,7 @@
           "title": {
             "textStyle": {
               "color": "#FAEBDD",
-              "fontSize": 23,
+              "fontSize": 18,
               "fontWeight": 700,
               "fontFamily": "Georgia, serif"
             },
@@ -735,7 +1099,55 @@
             "top": 14
           },
           "legend": {
-            "itemGap": 20
+            "itemGap": 18,
+            "itemWidth": 18,
+            "itemHeight": 9
+          },
+          "xAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": false
+            },
+            "axisLabel": {
+              "color": "#FAEBDD",
+              "margin": 12
+            }
+          },
+          "yAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": true,
+              "lineStyle": {
+                "color": "rgba(180,205,235,0.12)",
+                "type": "solid"
+              }
+            },
+            "axisLabel": {
+              "color": "#FAEBDD",
+              "margin": 12
+            }
+          },
+          "toolbox": {
+            "iconStyle": {
+              "borderColor": "#FAEBDD",
+              "opacity": 0.65
+            },
+            "emphasis": {
+              "iconStyle": {
+                "borderColor": "#EAA76C",
+                "opacity": 1
+              }
+            }
           }
         }
       },
@@ -755,7 +1167,7 @@
         "title": {
           "textStyle": {
             "color": "#FAEBDD",
-            "fontSize": 23,
+            "fontSize": 18,
             "fontWeight": 700,
             "fontFamily": "Georgia, serif"
           },
@@ -771,7 +1183,9 @@
           "textStyle": {
             "color": "#FAEBDD"
           },
-          "itemGap": 20
+          "itemGap": 18,
+          "itemWidth": 18,
+          "itemHeight": 9
         },
         "tooltip": {
           "backgroundColor": "#251E1A",
@@ -797,7 +1211,11 @@
             "color": "#FAEBDD"
           },
           "splitLine": {
-            "show": false
+            "show": false,
+            "lineStyle": {
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
+            }
           }
         },
         "valueAxis": {
@@ -811,9 +1229,10 @@
             "color": "#FAEBDD"
           },
           "splitLine": {
+            "show": true,
             "lineStyle": {
-              "color": "rgba(170,195,220,0.16)",
-              "type": "dashed"
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
             }
           }
         },
@@ -856,12 +1275,48 @@
         },
         "toolbox": {
           "iconStyle": {
-            "borderColor": "#FAEBDD"
+            "borderColor": "#FAEBDD",
+            "opacity": 0.65
           },
           "emphasis": {
             "iconStyle": {
-              "borderColor": "#EAA76C"
+              "borderColor": "#EAA76C",
+              "opacity": 1
             }
+          }
+        },
+        "xAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#FAEBDD",
+            "margin": 12
+          }
+        },
+        "yAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "rgba(180,205,235,0.12)",
+              "type": "solid"
+            }
+          },
+          "axisLabel": {
+            "color": "#FAEBDD",
+            "margin": 12
           }
         }
       }
@@ -899,7 +1354,7 @@
           "title": {
             "textStyle": {
               "color": "#172033",
-              "fontSize": 23,
+              "fontSize": 18,
               "fontWeight": 700,
               "fontFamily": "system-ui, sans-serif"
             },
@@ -907,7 +1362,55 @@
             "top": 14
           },
           "legend": {
-            "itemGap": 20
+            "itemGap": 18,
+            "itemWidth": 18,
+            "itemHeight": 9
+          },
+          "xAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": false
+            },
+            "axisLabel": {
+              "color": "#172033",
+              "margin": 12
+            }
+          },
+          "yAxis": {
+            "axisLine": {
+              "show": false
+            },
+            "axisTick": {
+              "show": false
+            },
+            "splitLine": {
+              "show": true,
+              "lineStyle": {
+                "color": "rgba(60,85,115,0.10)",
+                "type": "solid"
+              }
+            },
+            "axisLabel": {
+              "color": "#172033",
+              "margin": 12
+            }
+          },
+          "toolbox": {
+            "iconStyle": {
+              "borderColor": "#172033",
+              "opacity": 0.65
+            },
+            "emphasis": {
+              "iconStyle": {
+                "borderColor": "#223047",
+                "opacity": 1
+              }
+            }
           }
         }
       },
@@ -927,7 +1430,7 @@
         "title": {
           "textStyle": {
             "color": "#172033",
-            "fontSize": 23,
+            "fontSize": 18,
             "fontWeight": 700,
             "fontFamily": "system-ui, sans-serif"
           },
@@ -943,7 +1446,9 @@
           "textStyle": {
             "color": "#172033"
           },
-          "itemGap": 20
+          "itemGap": 18,
+          "itemWidth": 18,
+          "itemHeight": 9
         },
         "tooltip": {
           "backgroundColor": "#FFFFFF",
@@ -969,7 +1474,11 @@
             "color": "#172033"
           },
           "splitLine": {
-            "show": false
+            "show": false,
+            "lineStyle": {
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
+            }
           }
         },
         "valueAxis": {
@@ -983,9 +1492,10 @@
             "color": "#172033"
           },
           "splitLine": {
+            "show": true,
             "lineStyle": {
-              "color": "rgba(70,95,125,0.13)",
-              "type": "dashed"
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
             }
           }
         },
@@ -1028,12 +1538,48 @@
         },
         "toolbox": {
           "iconStyle": {
-            "borderColor": "#172033"
+            "borderColor": "#172033",
+            "opacity": 0.65
           },
           "emphasis": {
             "iconStyle": {
-              "borderColor": "#223047"
+              "borderColor": "#223047",
+              "opacity": 1
             }
+          }
+        },
+        "xAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": false
+          },
+          "axisLabel": {
+            "color": "#172033",
+            "margin": 12
+          }
+        },
+        "yAxis": {
+          "axisLine": {
+            "show": false
+          },
+          "axisTick": {
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "rgba(60,85,115,0.10)",
+              "type": "solid"
+            }
+          },
+          "axisLabel": {
+            "color": "#172033",
+            "margin": 12
           }
         }
       }

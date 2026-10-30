@@ -270,12 +270,12 @@ vi_board_html <- function(x) {
   }
   dark <- .vi_board_dark(x)
   rules <- paste0(
-    ".vi-board-frame{container-type:inline-size;container-name:vi-board;width:100%;background:#f4f7fb;border-radius:16px;padding:12px;box-sizing:border-box;}",
+    ".vi-board-frame{container-type:inline-size;container-name:vi-board;width:100%;background:var(--vi-canvas,#f4f7fb);border-radius:16px;padding:12px;box-sizing:border-box;}",
     ".vi-board{display:grid;width:100%;align-items:stretch;}",
     ".vi-board-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--vi-min-column,280px)),1fr));}",
     ".vi-board-counted,.vi-board-placed{grid-template-columns:repeat(var(--vi-board-columns),minmax(0,1fr));}",
-    ".vi-board-cell{min-width:0;min-height:0;height:var(--vi-cell-height,400px);background:#ffffff;border:1px solid #e5edf5;border-radius:14px;box-shadow:0 8px 22px rgba(15,23,42,0.06);overflow:hidden;}",
-    ".vi-board-cell:focus-within{outline:3px solid #38bdf8;outline-offset:2px;box-shadow:0 0 0 1px #0f172a;}",
+    ".vi-board-cell{min-width:0;min-height:0;height:var(--vi-cell-height,400px);background:var(--vi-surface,#ffffff);border:1px solid var(--vi-border,#e5edf5);border-radius:14px;box-shadow:0 8px 22px rgba(15,23,42,0.06);overflow:hidden;}",
+    ".vi-board-cell:focus-within{outline:3px solid #38bdf8;outline-offset:2px;box-shadow:0 0 0 1px var(--vi-surface,#0f172a);}",
     ".vi-board-cell .html-widget{width:100% !important;height:100% !important;}",
     "@container vi-board (max-width:720px){.vi-board{grid-template-columns:minmax(0,1fr);}",
     ".vi-board-cell{grid-column:auto !important;grid-row:auto !important;}}",
@@ -284,8 +284,8 @@ vi_board_html <- function(x) {
     ".vi-board-cell{border-radius:8px;box-shadow:none;}}"
   )
   if (isTRUE(dark)) rules <- paste0(rules,
-    ".vi-board-frame.vi-board-dark{background:#0f172a;color:#e8eef6;}",
-    ".vi-board-frame.vi-board-dark .vi-board-cell{background:#0f172a;border-color:#4b6078;box-shadow:none;}"
+    ".vi-board-frame.vi-board-dark{background:var(--vi-surface,#0f172a);color:var(--vi-ink,#e8eef6);}",
+    ".vi-board-frame.vi-board-dark .vi-board-cell{background:var(--vi-surface,#0f172a);border-color:var(--vi-border,#4b6078);box-shadow:none;}"
   )
   cells <- lapply(x$panels, function(panel) {
     style <- paste0("height:", panel$height, ";--vi-cell-height:", panel$height, ";")
@@ -313,6 +313,7 @@ vi_board_html <- function(x) {
     htmltools::tags$style(htmltools::HTML(rules)),
     htmltools::tags$div(
       class = if (isTRUE(dark)) "vi-board-frame vi-board-dark" else "vi-board-frame",
+      style = .vi_composition_style(lapply(x$panels,`[[`,"widget")),
       `data-vi-board` = x$version,
       `data-vi-board-mode` = x$mode,
       `data-vi-board-link` = if (is.null(x$link)) "" else x$link,

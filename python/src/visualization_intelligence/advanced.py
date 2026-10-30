@@ -26,6 +26,15 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
                   nameTextStyle=dict(color=face['ink'],fontFamily=face['font_family'],fontSize=face['font_size']))
         for k in ('xAxis3D','yAxis3D','zAxis3D'):option[k]=merge(axis,option.get(k,{}))
     elif not any(k in option for k in ('xAxis','yAxis')):base.pop('xAxis',None);base.pop('yAxis',None)
+    if family=='Heatmap' and isinstance(option.get('visualMap'),dict):
+        # Sequential intensity retains its supplied domain; only appearance changes.
+        palette=(selected or {}).get('colors') or ['#2458a6']
+        color=palette[0];paper=base.get('backgroundColor','#ffffff')
+        import re
+        if isinstance(color,str) and isinstance(paper,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',color) and re.fullmatch(r'#[0-9a-fA-F]{6}',paper):
+            low='#'+''.join(f'{round(int(paper[i:i+2],16)*.88+int(color[i:i+2],16)*.12):02x}' for i in (1,3,5))
+            option=merge(option,dict(visualMap=dict(inRange=dict(color=[low,color]))))
+        option=merge(option,dict(visualMap=dict(textStyle=base.get('textStyle',{}))))
     out=merge(base,option)
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)

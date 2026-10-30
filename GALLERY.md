@@ -1,5 +1,69 @@
 # Visual gallery
 
+## Complete experiences: six visual identities
+
+The same four supplied datasets and viewport (**1420 × 1000**) are used in each composition. The cards include an area with native range navigation, bars with a supplied Plan line, identity-capable unit scatter, and an intensity matrix. Themes carry through the surrounding canvas and navigation; the sequential intensity scale retains its supplied domain. Responsive layouts stack the same charts instead of shrinking their scientific content into unreadable thumbnails.
+
+| Studio | Nocturne |
+|---|---|
+| ![Actual Studio composition](man/figures/spectacular-defaults/studio.png) | ![Actual Nocturne composition](man/figures/spectacular-defaults/nocturne.png) |
+| **Editorial** | **Aurora** |
+| ![Actual Editorial composition](man/figures/spectacular-defaults/editorial.png) | ![Actual Aurora composition](man/figures/spectacular-defaults/aurora.png) |
+| **Copper** | **Ink** |
+| ![Actual Copper composition](man/figures/spectacular-defaults/copper.png) | ![Actual Ink composition](man/figures/spectacular-defaults/ink.png) |
+
+### The same identity in installed R
+
+![Actual R Nocturne composition with retained scientific source/currentness captions](man/figures/spectacular-defaults/r-nocturne.png)
+
+R's boards, tabs and sections derive their canvas, borders and control accents from the existing chart appearance too. Required scientific context remains visible. The supplied-state R World also saves and reopens through the ordinary archive; the [runnable example](inst/examples/spectacular-defaults/r.R) uses the same frozen public-producer data.
+
+<img src="man/figures/spectacular-defaults/r-world-narrow.png" alt="Actual narrow R supplied-state World with native navigation" width="390">
+
+### Native ECharts → VI → your visual identity
+
+The same 12 supplied rows, two series and **600 × 350** native chart dimensions. No rescaling or changed data makes one design look better.
+
+| Native ECharts dark | VI Nocturne | Inherited Research value |
+|---|---|---|
+| ![Native ECharts dark](man/figures/spectacular-defaults/native-dark.png) | ![VI enhanced Nocturne](man/figures/spectacular-defaults/enhanced-nocturne.png) | ![User Research palette](man/figures/spectacular-defaults/custom-research.png) |
+
+The existing `theme("research", extends="nocturne", colors=...)` / `vi_theme(...)` value carries a palette and typography through existing charts. Inspect, customize, save and reuse it with the [ordinary theme API](THEMES.md). Explicit native options still win. No global registration is needed.
+
+### Before → after, through the public API
+
+| Earlier installed composition | Current installed composition |
+|---|---|
+| ![Before: white page, generic tabs and heavy grids](man/figures/spectacular-defaults/before.png) | ![After: coherent Nocturne canvas, navigation and quiet grids](man/figures/spectacular-defaults/nocturne.png) |
+
+Same data, chart declarations, 350px declared chart height and 1420px page viewport. Card borders, gutters and navigation now form part of the presentation; inner chart widths therefore follow the responsive layout. The separate native/VI/custom chart comparison below uses fixed identical chart dimensions.
+
+**Python: ordinary retained charts compose directly.**
+
+```python
+experience = vi.Display(
+    revenue_chart,
+    unit_chart,
+    columns=2,
+)
+experience.save("experience.vi")
+experience.export("experience.html")
+```
+
+**R: the same creation and persistence pattern.**
+
+```r
+experience <- Display(
+  revenue_chart,
+  unit_chart,
+  columns=2
+)
+vi_save(experience, "experience.rds")
+vi_save(experience, "experience.html")
+```
+
+The complete runnable scripts include every input and chart declaration: [Python](inst/examples/spectacular-defaults/python.py), [R](inst/examples/spectacular-defaults/r.R), [scientific provenance and scope](inst/examples/spectacular-defaults/README.md). Existing family cards below retain their source-specific earlier rendering provenance; these new complete-composition images are current installed output.
+
 **Create → Customize → Save:** all rendered designs below are ordinary VI charts.
 Start with `Bars(data=sales, x="month", y="revenue", theme="nocturne")` in R,
 or `vi.Bars(...)` in Python. Add a named `vi_layer(...)` / `vi.layer(...)`, then
