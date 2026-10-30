@@ -51,6 +51,14 @@ print.vi_chart_layout <- function(x,...) {print(vi_layout_widget(x),...);invisib
 #'   together for HTML reopening. RDS retains the editable object for vi_open().
 #' @export
 vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_chart_try({
+  if(inherits(x,"vi_theme_ref")) {
+   .vi_hl_text(file,"file",FALSE);.vi_parameter_flag(overwrite,"overwrite")
+   if(!identical(format,c("auto","html","rds"))&&!identical(format,"auto"))stop("VI_THEME: themes save as portable JSON",call.=FALSE)
+   if(file.exists(file)&&!overwrite)stop("VI_SAVE: file exists; choose overwrite=TRUE",call.=FALSE)
+   registry<-x$registry;registry$entries<-registry$entries[x$name]
+   text<-vi_design_export(registry)
+   writeLines(text,file,useBytes=TRUE);return(invisible(file))
+  }
   .vi_hl_text(file,"file",FALSE);format<-match.arg(format)
   .vi_parameter_flag(overwrite,"overwrite")
   if(format=="auto")format<-if(grepl("\\.rds$",file,ignore.case=TRUE))"rds" else "html"

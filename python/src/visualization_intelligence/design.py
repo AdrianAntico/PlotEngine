@@ -290,3 +290,58 @@ def native_overlay(option: dict, patch: dict) -> dict:
             existing[at]=merge(existing[at],part) if isinstance(existing[at],dict) and isinstance(part,dict) else deepcopy(part)
         out[key]=existing if was_list or isinstance(value,list) else existing[0]
     return out
+
+
+class Theme:
+    """A reusable immutable value backed by VI's existing portable design contract."""
+    __slots__ = ('_name', '_registry')
+    def __init__(self, name, registry):
+        object.__setattr__(self, '_name', name)
+        object.__setattr__(self, '_registry', DesignRegistry(registry.to_dict()))
+    def __setattr__(self, name, value):
+        raise AttributeError('Theme is immutable; derive another with vi.theme(..., extends=theme)')
+    @property
+    def name(self): return self._name
+    def inspect(self): return self._registry.inspect(self.name)
+    def save(self, path, *, overwrite=False):
+        if type(overwrite) is not bool:raise VIError('VI_SAVE: overwrite requires a boolean')
+        path=Path(path)
+        if path.exists() and not overwrite:raise VIError('VI_SAVE: file exists; choose overwrite=True')
+        payload=self._registry.to_dict();payload['entries']={self.name:self.inspect()}
+        path.write_text(json.dumps(payload,indent=2),encoding='utf-8')
+        return path
+
+def theme(name='studio', *, extends=None, colors=None, font_family=None, font_size=None,
+          mode=None, style=None, fill=None, contrast=None, spacing=None, labels=None,
+          interaction=None, native=None):
+    """Inspect, derive or reopen one theme. Pass the returned value as theme=."""
+    if isinstance(name,Theme):
+        if any(v is not None for v in (extends,colors,font_family,font_size,mode,style,fill,contrast,spacing,labels,interaction,native)):raise VIError('VI_THEME: supply the parent once')
+        return name
+    if not isinstance(name,(str,Path)) or not str(name):raise VIError('VI_THEME: a theme name or JSON path is required')
+    name=str(name)
+    settings={k:v for k,v in dict(colors=colors,font_family=font_family,font_size=font_size,mode=mode,
+        style=style,fill=fill,contrast=contrast,spacing=spacing,labels=labels,interaction=interaction).items() if v is not None}
+    if name.lower().endswith('.json'):
+        if settings or extends is not None or native is not None:raise VIError('VI_THEME: reopen a file, then derive a named theme')
+        registry=DesignRegistry.open(name);entries=registry.inspect()
+        if len(entries)!=1:raise VIError('VI_THEME: a reusable theme file must contain exactly one entry')
+        return Theme(next(iter(entries)),registry)
+    registry=extends._registry if isinstance(extends,Theme) else designs()
+    parent=extends.name if isinstance(extends,Theme) else extends
+    if parent is None and not settings and native is None:
+        registry.get(name);return Theme(name,registry)
+    parent=parent or (name if name in registry.inspect() else 'studio')
+    registry=registry.register(name,extends=parent,replace=name in registry.inspect(),native=native,**settings)
+    return Theme(name,registry)
+
+def _theme_design(value, design_value=None, registry=None):
+    if value is None:return design_value,registry
+    if design_value is not None:raise VIError('VI_THEME: supply theme or design, not both')
+    if not isinstance(value,Theme):
+        if isinstance(value,str) and not value.lower().endswith('.json') and registry is not None and value in registry.inspect():return value,registry
+        value=theme(value)
+    payload=designs().to_dict()
+    if registry is not None:payload['entries'].update(registry.to_dict()['entries'])
+    payload['entries'].update(value._registry.to_dict()['entries'])
+    return value.name,DesignRegistry(payload)

@@ -1,6 +1,9 @@
 # One-call names share the retained hybrid chart and printing lifecycle.
 
-Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,orientation=c("vertical","horizontal"),description=NULL) {
+Bars <- function(dt=NULL,XVar=NULL,YVar=NULL,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,orientation=c("vertical","horizontal"),description=NULL,data=NULL,x=NULL,y=NULL) {
+ mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
+ if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
+
  orientation<-match.arg(orientation)
  physical_native<-NULL
  if(orientation=="horizontal") {
@@ -34,7 +37,10 @@ Bars <- function(dt,XVar,YVar,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,t
  chart
 }
 
-Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=NULL,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL) {
+Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL) {
+ mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
+ if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
+
  if(is.null(design)&&missing(theme))design<-"studio"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
@@ -57,7 +63,10 @@ Lines <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=NULL,line_width=2,group=
  chart
 }
 
-Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL) {
+Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL) {
+ mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
+ if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
+
  if(is.null(design)&&missing(theme))design<-"studio"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
@@ -80,7 +89,10 @@ Areas <- function(dt,XVar,YVar,smooth=FALSE,show_symbol=FALSE,line_width=2,opaci
  chart
 }
 
-Points <- function(dt,XVar,YVar,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL) {
+Points <- function(dt=NULL,XVar=NULL,YVar=NULL,symbol_size=8,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL) {
+ mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
+ if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
+
  if(is.null(design)&&missing(theme))design<-"studio"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar

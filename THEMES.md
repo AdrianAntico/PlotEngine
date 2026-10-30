@@ -1,3 +1,28 @@
+# Themes without ceremony
+
+**Create → Customize → Save.** Use `theme="nocturne"` directly on `Bars`,
+`Lines`, `Areas` and `Points` in R/Python. `data=`, `x=` and `y=` name the supplied
+mapping. Existing positional calls and `design=` still work; supply each role once.
+
+Derive a value with Python `vi.theme("research", extends="nocturne", colors=[...], font_size=15)`
+or R `vi_theme("research", extends="nocturne", colors=c(...), font_size=15)`.
+Pass that value as `theme=research`. Inspect with `research.inspect()` / `print(research)`.
+Save with `research.save("research.json")` / `vi_save(research, "research.json")`;
+reopen with `vi.theme("research.json")` / `vi_theme("research.json")`.
+The same existing portable design JSON stores a single flattened definition;
+no global registration or external parent file is needed. Multi-entry advanced
+registry files require explicit registry APIs. Custom names are not global variables.
+
+Style the existing `layer` / `vi_layer` directly: `name`, `line_width`, `line_type`
+(`solid`, `dashed`, `dotted`), `symbol_size`, `show_symbol`, `opacity` and explicit
+native overrides. Revise one existing line with
+`chart.customize(series="Plan", line_width=4)` /
+`vi_customize(chart, series="Plan", line_width=4)`. A stable id disambiguates duplicate
+names. These are presentation edits, with no aggregation or estimation.
+
+The [README](README.md#create--customize--save) contains complete executable R/Python
+calls. Curated gallery and advanced native/registry controls follow.
+
 # A finished first chart
 
 Ordinary `Bars`, `Lines`, `Areas` and `Points` start with **studio** unless an explicit legacy R `theme=` is supplied. Your supplied values remain unchanged. Six native-backed profiles share the existing portable design registry; no theme-specific rendering engine is involved.

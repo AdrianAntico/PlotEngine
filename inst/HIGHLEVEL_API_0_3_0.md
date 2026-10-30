@@ -1,3 +1,30 @@
+# Recommended public API: Create → Customize → Save
+
+Use familiar `Bars`, `Lines`, `Areas`, `Points` with named `data`, `x`, `y`, `theme`.
+R: `Bars(data=d, x="month", y="revenue", theme="nocturne")`.
+Python: `vi.Bars(data=d, x="month", y="revenue", theme="nocturne")`.
+Old `dt/XVar/YVar` aliases remain, but conflicting aliases refuse `VI_ARGUMENT`.
+
+Python `vi.theme(name, extends=..., colors=..., font_size=...)` and R
+`vi_theme(name, extends=..., colors=..., font_size=...)` return reusable values.
+Pass the value as `theme=`; `theme="path.json"` reopens a single saved definition.
+Python `theme.inspect()` / R `print(theme)` expose the selected definition.
+Python `theme.save(path)` / R `vi_save(theme,path)` use existing portable design JSON.
+No implicit global registration. Legacy R `vi_theme("report"/"midnight"/"paper"/"presentation")`
+keeps its existing typed preset behavior. `theme` and `design` are alternatives.
+
+`layer` / `vi_layer` map supplied columns and accept direct `name`, `line_width`,
+`line_type`, `show_symbol`, `symbol_size`, `opacity`; native options win on construction.
+`Chart.customize(series="Plan", line_width=4)` / `vi_customize(chart, series="Plan", line_width=4)`
+target one exact series name or stable id; ambiguity/missing targets refuse `VI_SERIES`.
+Use named line styling for ordinary edits, native ECharts properties for specialized ones.
+Retain the returned value. Save/reopen uses `chart.save`/`open_chart` and `vi_save`/`vi_open`.
+No scientific estimation, observation validation or new persistence authority is introduced.
+
+See [complete bilingual runnable calls](../README.md#create--customize--save),
+[visual gallery](../GALLERY.md) and [theme reference](../THEMES.md).
+The established configuration and composition APIs below remain advanced controls.
+
 # Plot creation and parameter management (0.3.0)
 
 Development status: this API is being qualified against the owned configuration

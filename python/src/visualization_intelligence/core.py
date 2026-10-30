@@ -10,7 +10,7 @@ from typing import Any
 from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 import polars as pl
 from ._data import VIError, encode_frame, decode_frame
-from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay
+from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay, _theme_design
 
 # Session authorization. A copied context or a closed scope keeps its own value.
 _trust: contextvars.ContextVar[bool] = contextvars.ContextVar('visualizationintelligence_trust', default=False)
@@ -244,12 +244,27 @@ class Chart:
                   background: Any = _UNSET, foreground: Any = _UNSET, padding: Any = _UNSET,
                   labels: Any = _UNSET, symbol_size: Any = _UNSET, show_symbol: Any = _UNSET, line_width: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET, zlim: Any = _UNSET,
                   x_formatter: Any = _UNSET, y_formatter: Any = _UNSET, z_formatter: Any = _UNSET, secondary_formatter: Any = _UNSET, tooltip_formatter: Any = _UNSET, tooltip_digits: Any = _UNSET, description: Any = _UNSET,
-                  design: Any = _UNSET, on_click: Any = _UNSET, on_hover: Any = _UNSET,
+                  design: Any = _UNSET, theme: Any = _UNSET, series: Any = _UNSET, line_type: Any = _UNSET, on_click: Any = _UNSET, on_hover: Any = _UNSET,
                   native: dict | None = None) -> 'Chart':
         values={k:v for k,v in locals().items() if k not in ('self','native') and v is not _UNSET}
+        active_registry=self._designs
+        if theme is not _UNSET:
+            chosen,active_registry=_theme_design(theme,None if design is _UNSET else design,active_registry)
+            values.pop('theme',None);values['design']=chosen
+        values.pop('series',None);values.pop('line_type',None)
+        target=None;target_identity=None
+        if series is not _UNSET:
+            if not isinstance(series,str) or not series:raise VIError('VI_SERIES: supply one exact series name or id')
+            hits=[i for i,s in enumerate(self._option.get('series',[])) if s.get('id')==series]
+            target_identity='id'
+            if not hits:
+                hits=[i for i,s in enumerate(self._option.get('series',[])) if s.get('name')==series];target_identity='name'
+            if len(hits)!=1:raise VIError('VI_SERIES: target is missing or ambiguous; use an exact stable id')
+            target=hits[0]
+        if line_type is not _UNSET and line_type not in ('solid','dashed','dotted'):raise VIError('VI_STYLE: line_type is solid, dashed or dotted')
         patch={}; controls=dict(self._controls)
         if 'design' in values:
-            registry=self._designs
+            registry=active_registry
             if isinstance(values['design'],str) and values['design'] not in registry.inspect():
                 payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries'])
                 registry=DesignRegistry(payload)
@@ -318,17 +333,19 @@ class Chart:
             if colors:out=palette_series(out,colors,fill=(active or {}).get('fill','flat'),recipe=self._recipe)
         if labels is not _UNSET:
             out['series']=[merge(s,dict(label=dict(show=bool(labels)))) for s in out.get('series',[])]
-        for field,value in [('symbol_size',symbol_size),('show_symbol',show_symbol),('line_width',line_width)]:
+        for field,value in [('symbol_size',symbol_size),('show_symbol',show_symbol),('line_width',line_width),('line_type',line_type)]:
             if value is _UNSET:continue
             if field=='show_symbol':
                 if type(value) is not bool:raise VIError('VI_STYLE: show_symbol requires a boolean')
+            elif field=='line_type':pass
             elif type(value) not in (int,float) or not math.isfinite(value) or value<0:
                 raise VIError('VI_STYLE: '+field+' requires a finite nonnegative number')
             eligible=[i for i,s in enumerate(out.get('series',[])) if s.get('type') in (('line','scatter') if field=='symbol_size' else ('line',))]
+            if target is not None:eligible=[i for i in eligible if i==target]
             if not eligible:raise VIError('VI_STYLE: '+field+' requires an existing Cartesian '+('line/scatter' if field=='symbol_size' else 'line')+' series')
             out['series']=list(out['series'])
             for i in eligible:
-                style={'lineStyle':{'width':value}} if field=='line_width' else {('showSymbol' if field=='show_symbol' else 'symbolSize'):value}
+                style={'lineStyle':{('width' if field=='line_width' else 'type'):value}} if field in ('line_width','line_type') else {('showSymbol' if field=='show_symbol' else 'symbolSize'):value}
                 out['series'][i]=merge(out['series'][i],style)
         if secondary_label is not _UNSET:
             axes=out.get('yAxis',{});axes=axes if isinstance(axes,list) else [axes]
@@ -344,7 +361,16 @@ class Chart:
                 if fn is not None and not isinstance(fn,JS): raise VIError('VI_CALLBACK: wrap trusted JavaScript with vi.JS')
                 controls['on']=[v for v in controls.get('on',[]) if v['event']!=event]
                 if fn is not None: controls['on'].append(dict(event=event,handler=fn,query=None))
+        targeted=None
+        if target is not None:
+            s=out['series'][target];targeted={k:deepcopy(s[k]) for k in (target_identity,'lineStyle','symbolSize','showSymbol') if k in s}
+            for key in ('line_width','symbol_size','show_symbol'):values.pop(key,None)
+        elif line_type is not _UNSET:
+            # Global line dash is retained through existing native style patches.
+            targeted=[{k:deepcopy(s[k]) for k in ('id','lineStyle') if k in s} for s in out.get('series',[]) if s.get('type')=='line']
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
+        if targeted is not None:
+            out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})
         recipe=deepcopy(self._recipe)
         if recipe:
             recipe['args']=merge(recipe.get('args',{}),{k:v for k,v in values.items() if k!='design'})
@@ -352,6 +378,15 @@ class Chart:
                 if isinstance(values['design'],str): recipe['design']=values['design'];recipe['style']={}
                 else: recipe['design']=None;recipe['style']=deepcopy(values['design'] or {})
             recipe['native']=merge(recipe.get('native',{}),native or {})
+            if targeted is not None:
+                patches=recipe['native'].get('series',[])
+                patches=deepcopy(patches if isinstance(patches,list) else [patches])
+                for p in (targeted if isinstance(targeted,list) else [targeted]):
+                    identity='id' if 'id' in p else 'name'
+                    hits=[i for i,q in enumerate(patches) if q.get(identity)==p.get(identity)]
+                    if hits:patches[hits[0]]=merge(patches[hits[0]],p)
+                    else:patches.append(p)
+                recipe['native']['series']=patches
         result=Chart(out,controls=controls,metadata=self._metadata,recipe=recipe,datasets=self._datasets,frames=self._frames,width=self.width,height=self.height,designs=registry if 'design' in values else self._designs)
         if self._frames:
             if native and any(k in native for k in ('dataset','series')):raise VIError('VI_FRAME_STYLE: rebuild supplied frames for native data/series changes')
@@ -371,6 +406,7 @@ class Chart:
             prior=list(self._frame_ops)
             for op in ops:
                 prior=[old for old in prior if old['path'][:len(op['path'])]!=op['path']];prior.append(op)
+            if target is not None and any(len(f['widget']['option'].get('series',[]))<=target or f['widget']['option']['series'][target].get(target_identity)!=series for f in self._frames['frames']):raise VIError('VI_FRAME_STYLE: changing series identities require styling in the Evolution constructor')
             signatures={tuple((x.get('id'),x.get('type')) for x in f['widget']['option'].get('series',[])) for f in self._frames['frames']}
             if len(signatures)>1 and any(op['path'][0]=='series' for op in prior):raise VIError('VI_FRAME_STYLE: nonuniform series require styling in the Evolution constructor')
             result._frame_ops=prior

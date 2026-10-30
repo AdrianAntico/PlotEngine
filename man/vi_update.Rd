@@ -56,6 +56,7 @@ vi_update(
 )
 }
 \arguments{
+\item{series, line_type}{Target one exact rendered name or stable id and select solid, dashed or dotted line styling. Missing/ambiguous targets refuse VI_SERIES; ordinary named width/marker arguments affect only that target.}
 \item{symbol_size, show_symbol, line_width}{Named presentation for existing Cartesian line/scatter series: finite nonnegative marker size, logical line-marker visibility, and finite nonnegative line stroke width. Unsupported families or invalid scalar settings refuse VI_STYLE. Omission preserves prior intent; explicit native settings retain precedence. These edits do not change supplied observations.}
 
 \item{x_formatter, y_formatter, z_formatter}{Native axis label template or JavaScript; see the product experience examples. NULL clears the formatter.}

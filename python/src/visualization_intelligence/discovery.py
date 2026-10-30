@@ -13,8 +13,12 @@ def _direct_exports():
     from .experience import Display, Tabs, Sections, Evolution, World, Composition
     from .advanced import Network, Transitions
     from .core import Chart, open_chart
+    from .design import theme, Theme
+    from .charts import layer
     from .live import LiveSession
     return {
+        'vi_theme': theme, 'theme': theme, 'Theme.inspect': Theme.inspect, 'Theme.save': Theme.save,
+        'Chart.customize': Chart.customize, 'layer': layer,
         'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution, 'vi_network':Network, 'vi_transition_system':Transitions,
         'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
         'vi_proxy': Chart.serve, 'vi_update': LiveSession.update,
@@ -73,7 +77,7 @@ def _call_signature(fn, compact):
     sig=inspect.signature(fn)
     if not compact:return str(sig)
     required=[n for n,p in sig.parameters.items() if p.default is inspect.Parameter.empty and p.kind not in (p.VAR_POSITIONAL,p.VAR_KEYWORD)]
-    common=[n for n in ('title','keys','time','scenario','layers','design','native') if n in sig.parameters and n not in required]
+    common=[n for n in ('data','x','y','theme','title','keys','time','scenario','layers','native') if n in sig.parameters and n not in required]
     return "("+", ".join(required+common)+", ...)"
 
 def _spec_arguments_fit(route, fn):
@@ -125,7 +129,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
     if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
     if intent is None:
         guide=_catalog()["discovery_contract"]
-        return [dict(data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),world="World(data, *chart_templates, time=..., keys=..., scenario=...) returns ordinary editable Display",guide="World(..., guide={heading: column, text: column, xlim: [min_column,max_column], ylim: [min_column,max_column], point: [x_column,y_column,text_column]}); first supplied observation per state supplies reversible presentation only",start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot(); live.pause(); live.seek(time=supplied_time, scenario=supplied_scenario); live.step(); live.rewind()",scope="Supplied results only. Available callables are not independent qualification.")]
+        return [dict(workflow="Create: Bars(data=..., x=..., y=..., theme=...). Customize: chart.customize(series=exact_name_or_id, line_width=...). Save: chart.save/open_chart. Reusable themes: theme(name, extends=..., colors=..., font_size=...).inspect/save; theme(path.json). layers: layer(y=..., name=..., line_width=..., line_type=..., symbol_size=...). Native/registry APIs remain advanced.",data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),world="World(data, *chart_templates, time=..., keys=..., scenario=...) returns ordinary editable Display",guide="World(..., guide={heading: column, text: column, xlim: [min_column,max_column], ylim: [min_column,max_column], point: [x_column,y_column,text_column]}); first supplied observation per state supplies reversible presentation only",start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot(); live.pause(); live.seek(time=supplied_time, scenario=supplied_scenario); live.step(); live.rewind()",scope="Supplied results only. Available callables are not independent qualification.")]
     if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
     roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
     catalog=_catalog();query=_tokens(intent)

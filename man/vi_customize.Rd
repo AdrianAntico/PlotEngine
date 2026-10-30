@@ -13,9 +13,10 @@ vi_customize(chart, title = NULL, theme = NULL, palette = NULL,
     tooltip_fields = NULL, color_limits = NULL, size_limits = NULL,
     size_range = NULL, color_scale = NULL, description = NULL,
     padding = NULL, font_family = NULL, on_click = NULL, on_hover = NULL,
-    x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, z_formatter = NULL, z_label = NULL, z_min = NULL, z_max = NULL, label_overlap = NULL, label_width = NULL, symbol_size = NULL, show_symbol = NULL, line_width = NULL)
+    x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, z_formatter = NULL, z_label = NULL, z_min = NULL, z_max = NULL, label_overlap = NULL, label_width = NULL, symbol_size = NULL, show_symbol = NULL, line_width = NULL, series = NULL, line_type = NULL)
 }
 \arguments{
+\item{series, line_type}{Target one exact rendered name or stable id and select solid, dashed or dotted line styling. Missing/ambiguous targets refuse VI_SERIES; ordinary named width/marker arguments affect only that target.}
 \item{symbol_size, show_symbol, line_width}{Named presentation for existing Cartesian line/scatter series: finite nonnegative marker size, logical line-marker visibility, and finite nonnegative line stroke width. Unsupported families or invalid scalar settings refuse VI_STYLE. Omission preserves prior intent; explicit native settings retain precedence. These edits do not change supplied observations.}
 
 \item{x_formatter, y_formatter, z_formatter}{Native axis label template or JavaScript; see the product experience examples. NULL clears the formatter.}

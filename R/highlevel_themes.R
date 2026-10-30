@@ -30,7 +30,9 @@
 #'
 #' Themes change presentation only. Native positional arrays are replaced, never
 #' recursively merged. No theme implies qualified contrast or accessibility.
-#' @param preset report,midnight,paper or presentation.
+#' @param preset Curated theme name, single-theme JSON path, or legacy report/midnight/paper/presentation preset.
+#' @param extends Parent curated name or reusable theme value.
+#' @param colors Reusable theme palette; legacy presets continue to use palette.
 #' @param palette Explicit unnamed color vector; NULL uses the preset palette.
 #' @param font_family,font_size Optional typography overrides.
 #' @param background,foreground Optional explicit color strings.
@@ -42,7 +44,12 @@
 vi_theme <- function(preset=c("report","midnight","paper","presentation"),palette=NULL,
                      font_family=NULL,font_size=NULL,background=NULL,foreground=NULL,
                      grid=TRUE,axis=list(),legend=list(),tooltip=list(),label=list(),
-                     text=list(),title=list()) .vi_chart_try({
+                     text=list(),title=list(),extends=NULL,colors=NULL) .vi_chart_try({
+  if(!is.null(extends)||!is.null(colors)||(is.character(preset)&&length(preset)==1L&&!preset%in%c("report","midnight","paper","presentation"))) {
+    bad<-setdiff(names(match.call()),c("","preset","extends","colors","font_family","font_size"))
+    if(length(bad))stop("VI_THEME: reusable themes accept colors/font settings; use advanced design native options for ",paste(bad,collapse=", "),call.=FALSE)
+    return(.vi_theme_value(preset,extends,colors,font_family,font_size))
+  }
   preset <- match.arg(preset)
   if(!is.logical(grid)||length(grid)!=1L||is.na(grid)) .vi_chart_stop("INVALID_GRID","grid","use TRUE or FALSE")
   dark <- preset=="midnight"; paper <- preset=="paper"

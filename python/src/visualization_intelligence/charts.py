@@ -6,7 +6,7 @@ from typing import Any, Sequence
 import polars as pl
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
-from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint
+from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint, _theme_design
 
 
 def _validate_layers(layers: Any) -> None:
@@ -24,10 +24,19 @@ def _validate_layers(layers: Any) -> None:
 
 
 def layer(y: str, type: str = 'line', *, axis: int = 0, name: str | None = None,
-          stack: str | None = None, color: str | None = None, native: dict | None = None) -> dict:
+          stack: str | None = None, color: str | None = None, native: dict | None = None,
+          line_width: float | None = None, line_type: str | None = None, symbol_size: float | None = None,
+          show_symbol: bool | None = None, opacity: float | None = None) -> dict:
     if type not in ('bar','line','area','scatter'): raise VIError('VI_LAYER: use bar, line, area or scatter')
     if axis not in (0,1):raise VIError('VI_AXIS: axis is 0 or 1')
-    value=dict(y=y,type=type,axis=axis,name=name,stack=stack,color=color,native={} if native is None else native)
+    value=dict(y=y,type=type,axis=axis,name=name,stack=stack,color=color,native={} if native is None else deepcopy(native))
+    for key,v in dict(line_width=line_width,symbol_size=symbol_size,opacity=opacity).items():
+        if v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<0 or (key=='opacity' and v>1)):
+            raise VIError('VI_LAYER: '+key+' requires a finite nonnegative value'+(' <= 1' if key=='opacity' else ''))
+    if line_type is not None and line_type not in ('solid','dashed','dotted'):raise VIError('VI_LAYER: line_type is solid, dashed or dotted')
+    if show_symbol is not None and show_symbol.__class__ is not bool:raise VIError('VI_LAYER: show_symbol requires a boolean')
+    if type not in ('line','area') and any(v is not None for v in (line_width,line_type,show_symbol)):raise VIError('VI_LAYER: line settings require line or area')
+    value.update({k:v for k,v in dict(line_width=line_width,line_type=line_type,symbol_size=symbol_size,show_symbol=show_symbol,opacity=opacity).items() if v is not None})
     _validate_layers([value])
     return value
 
@@ -36,8 +45,9 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                layers: list[dict] | None = None, group: str | None = None,
                stacked: bool = False, horizontal: bool = False, keys: str | list[str] | None = None,
                selection_group: str | None = None, selection: str = 'multiple', selection_scope: str = 'row', design: dict | str | None = None,
-               registry: DesignRegistry | None = None, native: dict | None = None,
+               registry: DesignRegistry | None = None, native: dict | None = None, theme: Any = None,
                width: str | int = '100%', height: str | int = 460, **settings: Any) -> Chart:
+    design,registry=_theme_design(theme,design,registry)
     if design is None:
         design='studio'
         if registry is not None and 'studio' not in registry.inspect():
@@ -93,6 +103,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                 if key in l:s[key]=l[key]
             if 'show_symbol' in l:s['showSymbol']=l['show_symbol']
             if 'line_width' in l:s['lineStyle']=dict(width=l['line_width'])
+            if 'line_type' in l:s.setdefault('lineStyle',{})['type']=l['line_type']
             if 'opacity' in l:s.setdefault('itemStyle',{})['opacity']=l['opacity']
             if symbol_size is not None:s['symbolSize']=symbol_size
             if 'symbol_size' in l:s['symbolSize']=l['symbol_size']
@@ -147,7 +158,8 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     return c.customize(native=native,**settings)
 
 
-def Bars(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+def Bars(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
+    data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
@@ -162,13 +174,17 @@ def Bars(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = N
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
     native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
-    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    args=locals().copy()
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
+    for key in ('dt','XVar','YVar','data','x','y'):args.pop(key)
+
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
     return _cartesian(dt,XVar,YVar,kind="bar",**args)
 
 
-def Lines(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+def Lines(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
+    data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
@@ -184,13 +200,17 @@ def Lines(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = 
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
     native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
-    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    args=locals().copy()
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
+    for key in ('dt','XVar','YVar','data','x','y'):args.pop(key)
+
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
     return _cartesian(dt,XVar,YVar,kind="line",**args)
 
 
-def Areas(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+def Areas(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
+    data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
@@ -206,13 +226,17 @@ def Areas(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = 
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
     native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
-    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    args=locals().copy()
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
+    for key in ('dt','XVar','YVar','data','x','y'):args.pop(key)
+
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
     return _cartesian(dt,XVar,YVar,kind="area",**args)
 
 
-def Points(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None = None,
+def Points(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
+    data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False, symbol_size: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
@@ -227,7 +251,18 @@ def Points(dt: Any, XVar: str, YVar: str | Sequence[str], *, title: str | None =
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
     native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
-    args=locals().copy();args.pop("dt");args.pop("XVar");args.pop("YVar")
+    args=locals().copy()
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
+    for key in ('dt','XVar','YVar','data','x','y'):args.pop(key)
+
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
     return _cartesian(dt,XVar,YVar,kind="scatter",**args)
+
+
+def _mapping_aliases(dt,XVar,YVar,data,x,y):
+    for old,new,key in ((dt,data,'data/dt'),(XVar,x,'x/XVar'),(YVar,y,'y/YVar')):
+        if old is not None and new is not None:raise VIError('VI_ARGUMENT: supply '+key+' once')
+    result=(dt if data is None else data,XVar if x is None else x,YVar if y is None else y)
+    if any(v is None for v in result):raise VIError('VI_MAPPING: supply data, x and y')
+    return result

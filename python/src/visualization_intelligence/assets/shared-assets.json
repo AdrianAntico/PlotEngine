@@ -1,5 +1,5 @@
 {
-  "source_sha": "84593847c5758f2d400b8f42d7336fbe556bb787",
+  "source_sha": "c4ccb5637ff3f54a0dd10556fb55b6313413b5f3",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -29,7 +29,7 @@
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "af283a899301724dac2ef2e70a0a8aca771332c45838629bc52c721eca7b3879"
+      "sha256": "c5532fb329e465f12b35230b1b8ae38b240f105cad2508f4907ded6cd9a336c1"
     },
     "spec.schema.json": {
       "source": "inst/schema/visualization-spec-1.0.json",

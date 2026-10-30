@@ -18,13 +18,16 @@ vi_theme(
   tooltip = list(),
   label = list(),
   text = list(),
-  title = list()
+  title = list(),
+  extends = NULL,
+  colors = NULL
 )
 
 vi_style(chart, theme = vi_theme(), series = list(), options = list())
 }
 \arguments{
-\item{preset}{report,midnight,paper or presentation.}
+\item{preset}{Curated theme name, single-theme JSON path, or legacy report/midnight/paper/presentation preset.}
+\item{extends, colors}{Derive a reusable theme value from a curated name or theme value with an explicit palette. Pass it as theme=; inspect by printing; save using vi_save(value, "theme.json"). No global registration occurs.}
 
 \item{palette}{Explicit unnamed color vector; NULL uses the preset palette.}
 

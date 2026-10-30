@@ -274,3 +274,5 @@ export(Network)
 export(vi_designs)
 
 export(vi_options)
+
+S3method(print,vi_theme_ref)

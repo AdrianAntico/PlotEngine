@@ -5,12 +5,13 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design
 from .charts import Bars, Lines, layer
 
 
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
+    d,registry=_theme_design(settings.pop('theme',None),d,registry)
     if d is None:
         d='studio'
         if registry is not None and 'studio' not in registry.inspect():

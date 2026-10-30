@@ -17,6 +17,6 @@ vi_save(x, file, format = c("auto", "html", "rds"), overwrite = FALSE)
 file invisibly. Dependencies are saved alongside the HTML; keep them
   together for offline reopening. Use format="rds" and vi_open() to retain an editable visualization including metadata, supplied data and callbacks.
 }
-\description{
+\description{Reusable vi_theme values save as single-entry portable design JSON; charts retain existing HTML/RDS behavior.
 Save a chart or layout with local assets
 }

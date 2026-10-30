@@ -287,7 +287,7 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
  x_label=NULL,y_label=NULL,secondary_label=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,
  x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL,
  color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,color_limits=NULL,
- size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL) {
+ size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL,series=NULL,line_type=NULL) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);provided<-names(match.call())
   if(!any(c("chart","data","metadata")%in%provided)&&!is.null(proxy$frame_source)) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))

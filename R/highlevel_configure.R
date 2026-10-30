@@ -259,7 +259,9 @@
     }
     if(!length(patch$label))patch$label<-NULL
     shared[[i]]<-patch
-    if(length(config$native_series))native_shared[[i]]<-config$native_series
+    component<-if(length(chart$specification$composition$series)>=i)chart$specification$composition$series[[i]] else NULL
+    explicit<-if(is.null(component$options))list() else component$options
+    native_shared[[i]]<-.vi_object_merge(list(type=item$type),.vi_object_merge(config$native_series,explicit))
     style<-if(nzchar(targets[[i]]))config$series[[targets[[i]]]] else NULL
     if(!is.null(style)) {
       p<-.vi_config_series(style)

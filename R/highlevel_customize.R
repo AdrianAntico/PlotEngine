@@ -12,6 +12,8 @@
 #' Only supplied arguments change. Existing native settings, callbacks and
 #' mappings remain; advanced native patches stay available explicitly.
 #' @param chart A retained VI chart.
+#' @param series One exact rendered series name or stable id; ambiguity refuses VI_SERIES.
+#' @param line_type solid, dashed or dotted for the targeted line.
 #' @param title,theme,palette Common display settings.
 #' @param x_label,y_label,secondary_label Axis titles.
 #' @param x_rotate Optional x tick-label rotation.
@@ -42,7 +44,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
- color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL) {
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL,series=NULL,line_type=NULL) {
   provided<-names(match.call())
   if(inherits(chart,"vi_proxy")) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
@@ -67,6 +69,35 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     out<-do.call(vi_customize,c(list(chart=chart),args));out$specification$orientation<-"horizontal";return(out)
   }
   if(!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_CUSTOMIZE: use a retained VI chart, widget or display",call.=FALSE)
+  if("theme"%in%provided) {
+    resolved<-.vi_public_theme(theme)
+    if(!is.null(resolved$design)) {chart<-vi_design_apply(chart,resolved$design,resolved$registry);provided<-setdiff(provided,"theme")}
+  }
+  if("series"%in%provided) {
+    .vi_hl_text(series,"series",FALSE)
+    option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
+    hits<-which(vapply(option$series,function(s)identical(s$id,series),logical(1)))
+    if(!length(hits))hits<-which(vapply(option$series,function(s)identical(s$name,series),logical(1)))
+    if(length(hits)!=1L)stop("VI_SERIES: missing or ambiguous target; supply an exact stable id",call.=FALSE)
+    at<-hits[[1L]];item<-option$series[[at]];patch<-list()
+    for(n in intersect(provided,c("line_width","line_type","show_symbol","symbol_size"))) {
+      value<-get(n)
+      if(n%in%c("line_width","line_type","show_symbol")&&!identical(item$type,"line"))stop("VI_SERIES: line settings require a line series",call.=FALSE)
+      if(n=="line_type"){.vi_parameter_choice(value,c("solid","dashed","dotted"),n);patch$lineStyle$type<-value}
+      else if(n=="show_symbol"){.vi_parameter_flag(value,n);patch$showSymbol<-value}
+      else {.vi_parameter_number(value,n,0);if(n=="line_width")patch$lineStyle$width<-value else patch$symbolSize<-value}
+    }
+    # Existing native identity override; no positional array holes or table copies.
+    if(length(patch)) {
+      if(!is.null(item$id))patch$id<-item$id else patch$name<-item$name
+      # Resolve existing positional intent before storing an exact style change.
+      full<-lapply(option$series,function(s)Filter(Negate(is.null),list(id=s$id,name=s$name,type=s$type)))
+      full[[at]]<-.vi_object_merge(full[[at]],patch)
+      native<-.vi_presentation_merge(if(is.null(native))list() else native,list(series=full))
+      provided<-union(provided,"native")
+    }
+    provided<-setdiff(provided,c("series","line_width","line_type","show_symbol","symbol_size"))
+  } else if("line_type"%in%provided)stop("VI_SERIES: use series= with line_type",call.=FALSE)
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
   aesthetic_fields<-intersect(provided,.vi_aesthetic_names)
   if(inherits(chart,"vi_chart")&&length(aesthetic_fields))stop("VI_AESTHETICS: use a retained data chart for column mappings",call.=FALSE)

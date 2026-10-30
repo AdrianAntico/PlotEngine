@@ -12774,12 +12774,43 @@
         "groups": [
           "configuration"
         ],
-        "intents": [],
+        "intents": [
+          {
+            "id": "reusable-theme",
+            "phrases": [
+              "create reusable theme inherit colors font save reopen",
+              "style named layer without native series index"
+            ],
+            "purpose": "Presentation only through the existing immutable design and chart lifecycle."
+          }
+        ],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "DIRECT_CALL",
         "workflows": [],
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "required_inputs": [],
+        "public_api": {
+          "r": [
+            "vi_theme",
+            "vi_save",
+            "vi_customize",
+            "vi_layer"
+          ],
+          "python": [
+            "theme",
+            "Theme.inspect",
+            "Theme.save",
+            "Chart.customize",
+            "layer"
+          ]
+        },
+        "lifecycle": {
+          "status": "public_lifecycle",
+          "r": "research <- vi_theme(\"research\", extends=\"nocturne\", colors=c(\"#FFB454\",\"#67D4BF\"), font_size=15); vi_save(research,\"research.json\"); chart <- vi_customize(chart,series=\"Plan\",line_width=4)",
+          "python": "research = theme(\"research\", extends=\"nocturne\", colors=[\"#FFB454\",\"#67D4BF\"], font_size=15); research.save(\"research.json\"); chart = chart.customize(series=\"Plan\",line_width=4)",
+          "limits": "Theme values are not global registrations. Pass a value or single-theme JSON path as theme=. Existing registries/native ECharts remain advanced controls. No scientific or independent visual qualification implied."
+        }
       }
     },
     {

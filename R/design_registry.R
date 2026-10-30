@@ -309,3 +309,44 @@ vi_designs <- function() {
 .vi_design_theme_options <- function(native) {
  native[setdiff(names(native),c("categoryAxis","valueAxis","timeAxis","logAxis","line","bar","scatter","pie","candlestick","graph","map","gauge","boxplot","radar","funnel","sankey","treemap","sunburst","heatmap","parallel","tree","themeName"))]
 }
+
+
+# Reusable public theme values retain the existing portable design contract.
+.vi_theme_value <- function(name,extends=NULL,colors=NULL,font_family=NULL,font_size=NULL) {
+ if(inherits(name,"vi_theme_ref"))return(name)
+ .vi_hl_text(name,"theme",FALSE)
+ if(grepl("\\.json$",name,ignore.case=TRUE)) {
+  if(!is.null(extends)||!is.null(colors)||!is.null(font_family)||!is.null(font_size))stop("VI_THEME: reopen a file, then derive a named theme",call.=FALSE)
+  registry<-vi_design_import(path=name)
+  if(length(registry$entries)!=1L)stop("VI_THEME: reusable theme JSON requires exactly one entry",call.=FALSE)
+  return(structure(list(name=names(registry$entries)[[1L]],registry=registry),class="vi_theme_ref"))
+ }
+ registry<-if(inherits(extends,"vi_theme_ref"))extends$registry else vi_designs()
+ parent<-if(inherits(extends,"vi_theme_ref"))extends$name else extends
+ settings<-Filter(Negate(is.null),list(colors=colors,font_family=font_family,font_size=font_size))
+ if(is.null(parent)&&!length(settings))vi_design_inspect(registry,name) else {
+  if(is.null(parent))parent<-if(name%in%names(registry$entries))name else "studio"
+  registry<-vi_design_register(registry,name,extends=parent,settings=settings,replace=name%in%names(registry$entries))
+ }
+ structure(list(name=name,registry=registry),class="vi_theme_ref")
+}
+.vi_public_theme <- function(value,design=NULL,registry=NULL) {
+ if(is.character(value)&&length(value)==1L&&value%in%c("report","midnight","paper","presentation"))return(list(theme=value,design=design,registry=registry))
+ if((!is.character(value)&&!inherits(value,"vi_theme_ref"))||is.null(value))return(list(theme=value,design=design,registry=registry))
+ if(!is.null(design))stop("VI_THEME: supply theme or design, not both",call.=FALSE)
+ ref<-if(inherits(value,"vi_theme_ref"))value else if(is.character(value)&&!is.null(registry)&&value%in%names(registry$entries))structure(list(name=value,registry=registry),class="vi_theme_ref") else .vi_theme_value(value)
+ list(theme="report",design=ref$name,registry=ref$registry)
+}
+.vi_mapping_aliases <- function(dt,XVar,YVar,data,x,y) {
+ if((!is.null(dt)&&!is.null(data))||(!is.null(XVar)&&!is.null(x))||(!is.null(YVar)&&!is.null(y)))stop("VI_ARGUMENT: supply each data/x/y role once",call.=FALSE)
+ out<-list(dt=if(is.null(data))dt else data,XVar=if(is.null(x))XVar else x,YVar=if(is.null(y))YVar else y)
+ if(any(vapply(out,is.null,logical(1))))stop("VI_MAPPING: supply data, x and y",call.=FALSE)
+ out
+}
+
+print.vi_theme_ref <- function(x,...) {
+ entry<-vi_design_inspect(x$registry,x$name)
+ cat("VI theme:",x$name,"\n")
+ print(entry[c("settings","native")])
+ invisible(x)
+}

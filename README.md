@@ -23,16 +23,16 @@ sales = pl.DataFrame({
 })
 
 chart = vi.Bars(
-    dt=sales,
-    XVar="month",
-    YVar="revenue",
+    data=sales,
+    x="month",
+    y="revenue",
     layers=[
         vi.layer(
             y="plan",
             name="Plan",
         ),
     ],
-    design="nocturne",
+    theme="nocturne",
     title="Performance, in perspective",
     y_label="Revenue",
     width=940,
@@ -55,16 +55,16 @@ sales <- data.table(
 )
 
 chart <- Bars(
-  dt=sales,
-  XVar="month",
-  YVar="revenue",
+  data=sales,
+  x="month",
+  y="revenue",
   layers=list(
-    vi_series(
+    vi_layer(
       y="plan",
       name="Plan"
     )
   ),
-  design="nocturne",
+  theme="nocturne",
   title="Performance, in perspective",
   y_label="Revenue",
   width=940,
@@ -80,6 +80,102 @@ vi_save(
 )
 ```
 
+## Create → Customize → Save
+
+![Actual installed Python reusable Research theme and named Plan edit](man/figures/api-simple/python-research.png)
+
+Use a curated name directly with `theme=`. Derive a reusable theme value when you
+need your own visual identity; ordinary callers never need a registry. Themes
+change presentation, never supplied values or scientific authority.
+
+**Python**
+
+```python
+research = vi.theme(
+    "research",
+    extends="nocturne",
+    colors=["#FFB454", "#67D4BF"],
+    font_size=15,
+)
+research.save("research.json")
+research = vi.theme("research.json")
+chart = vi.Bars(
+    data=sales,
+    x="month",
+    y="revenue",
+    theme=research,
+    layers=[vi.layer(
+        y="plan",
+        name="Plan",
+        line_width=6,
+        line_type="dashed",
+        symbol_size=10,
+    )],
+    title="Research performance",
+    y_label="Revenue",
+    width=940,
+    height=480,
+)
+chart = chart.customize(
+    series="Plan",
+    line_width=4,
+    title="Revised research",
+)
+chart.save("research.vi")
+reopened = vi.open_chart("research.vi")
+```
+
+**R**
+
+```r
+research <- vi_theme(
+  "research",
+  extends="nocturne",
+  colors=c("#FFB454", "#67D4BF"),
+  font_size=15
+)
+vi_save(research, "research.json")
+research <- vi_theme("research.json")
+chart <- Bars(
+  data=sales,
+  x="month",
+  y="revenue",
+  theme=research,
+  layers=list(vi_layer(
+    y="plan",
+    name="Plan",
+    line_width=6,
+    line_type="dashed",
+    symbol_size=10
+  )),
+  title="Research performance",
+  y_label="Revenue",
+  width=940,
+  height=480
+)
+chart <- vi_customize(
+  chart,
+  series="Plan",
+  line_width=4,
+  title="Revised research"
+)
+vi_save(chart, "research.rds")
+reopened <- vi_open("research.rds")
+```
+
+Edits return a new retained value: keep the return. `series=` selects one exact
+name, or a stable native id when names repeat; missing or ambiguous targets refuse.
+Other series and supplied rows are preserved. `research.inspect()` in Python and
+`print(research)` in R show the reusable definition. Save refuses an existing path
+unless `overwrite=True` / `overwrite=TRUE` is explicit. A custom theme is a value,
+not a session-global name: pass `theme=research` or `theme="research.json"` in a new
+process. Built-in names are always available.
+
+For specialized ECharts properties, `native=vi.options(...)` / `native=vi_options(...)`
+remain the explicit escape hatch. Existing `design=`, immutable registries,
+positional `dt/XVar/YVar`, scientific compositions and Living Scientific Worlds
+remain supported. [Theme reference](THEMES.md) · [API reference](inst/HIGHLEVEL_API_0_3_0.md).
+
 ## Choose a visual identity
 
 | Studio: clear and professional | Nocturne: crisp on navy |
@@ -90,7 +186,7 @@ vi_save(
 | **Copper: warm contrast** | **Ink: restrained monochrome** |
 | ![Copper](man/figures/visible-experience/copper.png) | ![Ink](man/figures/visible-experience/ink.png) |
 
-All six use **identical supplied data, title, series, axes and dimensions**. Change `design="nocturne"` to any name above. The [visual gallery](GALLERY.md#six-designs-one-dataset) shows the native-theme baseline, inheritance, targeted overrides and five chart-aware defaults directly alongside executable code.
+All six use **identical supplied data, title, series, axes and dimensions**. Change `theme="nocturne"` to any name above. The [visual gallery](GALLERY.md#six-designs-one-dataset) shows the native-theme baseline, inheritance, targeted overrides and five chart-aware defaults directly alongside executable code.
 
 ## Make it yours, then reuse it
 
@@ -110,9 +206,9 @@ registry = vi.designs().register(
 registry.export(path="research.json")
 reused_registry = vi.DesignRegistry.open(path="research.json")
 custom = vi.Bars(
-    dt=sales,
-    XVar="month",
-    YVar="revenue",
+    data=sales,
+    x="month",
+    y="revenue",
     layers=[
         vi.layer(
             y="plan",
@@ -157,11 +253,11 @@ vi_design_export(
 )
 reused_registry <- vi_design_import(path="research.json")
 custom <- Bars(
-  dt=sales,
-  XVar="month",
-  YVar="revenue",
+  data=sales,
+  x="month",
+  y="revenue",
   layers=list(
-    vi_series(
+    vi_layer(
       y="plan",
       name="Plan"
     )
