@@ -375,6 +375,17 @@ class Chart:
             out['media']=deepcopy(out.get('media',[]))
             for branch in out['media']:
                 branch.setdefault('option',{})['dataZoom']=deepcopy(out.get('dataZoom',[]))
+        # Existing generated navigator branches must follow named placement.
+        # Authored media/legend options keep their existing higher priority.
+        authored=merge(self._recipe.get('native',{}) if self._recipe else {},native or {})
+        if isinstance(legend,str) and legend in ('top','bottom','left','right') and 'media' not in authored and 'legend' not in authored:
+            out['media']=deepcopy(out.get('media',[]))
+            for branch in out['media']:
+                opts=branch.get('option',{});zooms=opts.get('dataZoom',[])
+                if isinstance(zooms,list) and any(isinstance(z,dict) and str(z.get('id','')).startswith('vi-adaptive-') for z in zooms):
+                    placement=deepcopy(patch['legend'])
+                    if legend=='bottom' and any(z.get('type')=='slider' and z.get('show') for z in zooms):placement['bottom']=50
+                    opts['legend']=merge(opts.get('legend',{}),placement)
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})

@@ -57,8 +57,9 @@ def _adaptive_media(option, groups, layers, settings, native, selected, horizont
     for active,query in [(True,dict(maxWidth=threshold)),(False,dict(minWidth=threshold+1))]:
         patch=dict(dataZoom=[dict(z,disabled=not active,**({'show':active} if z['type']=='slider' else {})) for z in zoom])
         if not native.get('grid') or isinstance(native.get('grid'),dict) and 'bottom' not in native['grid']:patch['grid']=dict(bottom=96 if active else base.get('grid',{}).get('bottom',65))
-        if 'legend' not in native and 'legend' not in settings:
-            old=base.get('legend',{});patch['legend']=dict(bottom=50 if active else old.get('bottom',12),top='auto' if active else old.get('top','auto'))
+        if 'legend' not in native and ('legend' not in settings or settings.get('legend') in ('auto','bottom')):
+            old=base.get('legend',{});bottom=settings.get('legend')=='bottom'
+            patch['legend']=dict(bottom=50 if active else 0 if bottom else old.get('bottom',12),top='auto' if active or bottom else old.get('top','auto'))
         if 'dataZoom' not in (native.get('toolbox',{}).get('feature') or {}):patch['toolbox']=dict(feature=dict(dataZoom=dict(show=active,title=dict(zoom='Select range',back='Previous range'),**{('xAxisIndex' if horizontal else 'yAxisIndex'):'none'})))
         media.append(dict(query=query,option=patch))
     option['media']=list(option.get('media',[]))+media
