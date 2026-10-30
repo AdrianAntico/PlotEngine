@@ -503,7 +503,7 @@ class Chart:
             args['point_size']=args.pop('symbol_size')
         if 'tooltip' in args:value['native']=merge(value.get('native',{}),{'tooltip':{'show':args.pop('tooltip')}})
         for name,prefix in [('xlim','x'),('ylim','y')]:
-            if name in args and value['family'] in ('Bars','Lines','Areas','Points','Diagnostics','vi_bar','vi_line','vi_area','vi_scatter'):
+            if name in args and value['family'] in ('Bars','Lines','Areas','Points','Diagnostics','Distribution','vi_bar','vi_line','vi_area','vi_scatter'):
                 limits=args.pop(name);args[prefix+'_min']=limits[0] if limits else None;args[prefix+'_max']=limits[1] if limits else None
         return json.loads(dumps(value))
     @property

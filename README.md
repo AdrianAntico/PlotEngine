@@ -22,6 +22,16 @@ Circles follow the theme paper, stay solid through 48 rows, and ease only after 
 
 [R and Python programs, the concept reference, screenshots, and limitations](inst/examples/points-atlas) · [Gallery](GALLERY.md#points-scatter-and-bubble) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Distributions — supplied bins, summaries, and diagnostics
+
+![Installed category counts, one missing count kept](man/figures/distributions-atlas/observed-python/desktop/hist-counts.png)
+
+![Installed five-number summaries](man/figures/distributions-atlas/observed-python/desktop/boxes.png)
+
+Category counts keep a missing bin empty. R histograms use the supplied widths. Boxes draw the five supplied numbers, and R can add supplied outliers. Densities, residual origins, calibration diagonals, and quantile pairs use the coordinates you pass. The residual axis pad is display space, snapped to a short decimal.
+
+[R and Python programs, the concept reference, screenshots, and limitations](inst/examples/distributions-atlas) · [Gallery](GALLERY.md#distributions) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |

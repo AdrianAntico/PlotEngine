@@ -5,7 +5,7 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba
 from .charts import Bars, Lines, layer
 
 
@@ -120,11 +120,119 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
     return c
 
 
-def Distribution(dt: Any,x: str,y: str,*,kind: str = 'density',title=None,**settings) -> Chart:
+def _native_series(native) -> list:
+    series=(native or {}).get('series') if isinstance(native, dict) else None
+    if isinstance(series, dict):return [series]
+    if isinstance(series, list):return [item if isinstance(item, dict) else {} for item in series]
+    return []
+
+
+def _native_at(series: list, index: int, *path):
+    if index>=len(series):return None
+    cur=series[index]
+    for key in path:
+        if not isinstance(cur, dict) or key not in cur:return None
+        cur=cur[key]
+    return cur
+
+
+def _hexes(values) -> list:
+    return [c for c in values or [] if isinstance(c, str) and len(c)==7 and c.startswith('#')]
+
+
+def _theme_colors(chart: Chart) -> list:
+    recipe=chart._recipe or {}
+    style=recipe.get('style') if isinstance(recipe.get('style'), dict) else {}
+    colors=_hexes(style.get('colors'))
+    if colors:return colors
+    design_name=recipe.get('design')
+    if design_name and chart._designs:
+        colors=_hexes((chart._designs.get(design_name) or {}).get('colors'))
+        if colors:return colors
+    colors=_hexes(chart.option.get('color'))
+    return colors or ['#2458A6']
+
+
+def _present_histogram(chart: Chart, native: dict) -> None:
+    """Touching square bins of the supplied categories. Widths are not estimated."""
+    user=_native_series(native)
+    colors=_theme_colors(chart)
+    for i,series in enumerate(chart._option.get('series') or []):
+        if series.get('type')!='bar':continue
+        if _native_at(user, i, 'barCategoryGap') is None:series['barCategoryGap']='0%'
+        if _native_at(user, i, 'barGap') is None:series['barGap']='0%'
+        if _native_at(user, i, 'barMaxWidth') is None:series.pop('barMaxWidth', None)
+        style=series.setdefault('itemStyle', {})
+        if _native_at(user, i, 'itemStyle', 'borderRadius') is None:style['borderRadius']=0
+        if _native_at(user, i, 'itemStyle', 'color') is None:
+            style['color']=_bar_depth(colors[i%len(colors)])
+
+
+def _strip_generated_end_labels(option: dict, native: dict) -> None:
+    if 'media' not in (native or {}):
+        kept=[]
+        for branch in option.get('media') or []:
+            series=(branch.get('option') or {}).get('series')
+            generated=isinstance(series, list) and series and all(isinstance(item, dict) and set(item)=={'endLabel'} and (item.get('endLabel') or {}).get('show') is False for item in series)
+            if not generated:kept.append(branch)
+        option['media']=kept
+    user=_native_series(native)
+    for i,series in enumerate(option.get('series') or []):
+        if _native_at(user, i, 'endLabel') is not None:continue
+        if 'areaStyle' in series:series.pop('endLabel', None)
+    grid_owned=isinstance((native or {}).get('grid'), dict) and 'right' in native['grid']
+    grid=option.get('grid')
+    if not grid_owned and isinstance(grid, dict) and grid.get('right')==120 and not any(isinstance(s, dict) and 'endLabel' in s for s in option.get('series') or []):
+        grid['right']=75
+
+
+def _present_density(option: dict, native: dict, colors: list) -> None:
+    """A translucent wash under the supplied curve. The coordinates are not smoothed."""
+    user=_native_series(native)
+    for i,series in enumerate(option.get('series') or []):
+        if series.get('type')!='line':continue
+        color=colors[i%len(colors)]
+        if _native_at(user, i, 'lineStyle', 'color') is None and _native_at(user, i, 'itemStyle', 'color') is None:
+            series.setdefault('lineStyle', {})['color']=color
+            series.setdefault('itemStyle', {})['color']=color
+        authored=_native_at(user, i, 'areaStyle')
+        style=series.setdefault('areaStyle', {})
+        if not isinstance(authored, dict) or 'color' not in authored:style.setdefault('color', color)
+        if not isinstance(authored, dict) or 'opacity' not in authored:style.setdefault('opacity', 0.30)
+    _strip_generated_end_labels(option, native)
+
+
+def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=None, *, XVar: str | None=None, YVar: str | list | None=None, data: Any=None, kind: str='density', title=None, **settings) -> Chart:
+    """Draw supplied density, histogram, or quantile coordinates.
+
+    No bins, densities, quantiles, or smoothers are calculated. A histogram uses
+    the supplied category and height columns as touching bars. Variable numeric
+    widths are the R Histogram geometry. Quantile-quantile pairs are points.
+    """
     if kind not in ('density','histogram','qq'):raise VIError('VI_DISTRIBUTION: supply density, histogram or qq coordinates')
-    c=(Bars if kind=='histogram' else Lines)(dt,x,y,title=title,**settings)
-    # This public convenience is represented using existing Lines/Bars specs; no
-    # new shared family and no binning, smoothing, quantiles or density estimation.
+    if data is not None:
+        if dt is not None:raise VIError('VI_ARGUMENT: supply dt or data, not both')
+        dt=data
+    if x is None:x=XVar
+    elif XVar is not None and XVar!=x:raise VIError('VI_ARGUMENT: supply x or XVar, not both')
+    if y is None:y=YVar
+    elif YVar is not None and YVar!=y:raise VIError('VI_ARGUMENT: supply y or YVar, not both')
+    if not isinstance(x, str) or not x or y is None or y=='' or y==[]:raise VIError('VI_MAPPING: x and y are required')
+    native=settings.get('native') or {}
+    if kind=='histogram':
+        c=Bars(dt, x, y, title=title, **settings)
+        _present_histogram(c, native)
+    elif kind=='qq':
+        from .charts import Points
+        c=Points(dt, x, y, title=title, **settings)
+    else:
+        extra={}
+        if 'show_symbol' not in settings:extra['show_symbol']=False
+        if 'line_width' not in settings:extra['line_width']=2.5
+        c=Lines(dt, x, y, title=title, **extra, **settings)
+        _present_density(c._option, native, _theme_colors(c))
+    c._recipe['family']='Distribution'
+    c._recipe.setdefault('args', {})['kind']=kind
     return c
 
 
@@ -199,17 +307,120 @@ def Sankey(dt: Any,source: str,target: str,value: str,*,title=None,**settings) -
     return _chart(dict(series=[dict(id='vi:sankey',type='sankey',data=[dict(name=n) for n in names],links=links)]),'vi_sankey',{'data':d},dict(source=source,target=target,value=value),title=title,**settings)
 
 
+def _paint_box(chart: Chart) -> None:
+    user=_native_series(chart._recipe.get('native') if chart._recipe else None)
+    series=chart._option['series'][0]
+    if _native_at(user, 0, 'itemStyle', 'color') is not None:return
+    color=_theme_colors(chart)[0]
+    style=series.setdefault('itemStyle', {})
+    style['color']=_rgba(color, 0.48)
+    if _native_at(user, 0, 'itemStyle', 'borderColor') is None:style['borderColor']=color
+    if _native_at(user, 0, 'itemStyle', 'borderWidth') is None:style['borderWidth']=1.5
+
+
 def Boxes(dt: Any,LabelVar: str,Lower: str,Q1: str,Median: str,Q3: str,Upper: str,*,title=None,**settings) -> Chart:
     """Plot five supplied summaries. No quantiles or outliers are estimated."""
     d=frame(dt);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
-    option=dict(xAxis=dict(type='category',data=s[LabelVar]),yAxis=dict(type='value'),series=[dict(id='vi:boxes',type='boxplot',data=[list(v) for v in zip(*(s[n] for n in [Lower,Q1,Median,Q3,Upper]))])])
-    return _chart(option,'Boxes',{'data':d},dict(LabelVar=LabelVar,Lower=Lower,Q1=Q1,Median=Median,Q3=Q3,Upper=Upper),title=title,**settings)
+    option=dict(tooltip=dict(trigger='item',confine=True),xAxis=dict(type='category',data=s[LabelVar]),yAxis=dict(type='value'),
+                series=[dict(id='vi:boxes',name='Supplied summary',type='boxplot',boxWidth=[8,42],itemStyle=dict(borderWidth=1.5),emphasis=dict(focus='self'),
+                             data=[list(v) for v in zip(*(s[n] for n in [Lower,Q1,Median,Q3,Upper]))])])
+    chart=_chart(option,'Boxes',{'data':d},dict(LabelVar=LabelVar,Lower=Lower,Q1=Q1,Median=Median,Q3=Q3,Upper=Upper),title=title,**settings)
+    _paint_box(chart)
+    return chart
+
+
+def _finite(values) -> list:
+    import math
+    return [v for v in values if isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)]
+
+
+def _axis_bounded(native: dict, name: str) -> bool:
+    node=(native or {}).get(name)
+    if isinstance(node, list):node=node[0] if node else None
+    return isinstance(node, dict) and ('min' in node or 'max' in node)
+
+
+def _bound_from_ticks(ticks: int, unit_exp: int) -> float:
+    ticks=int(ticks)
+    if unit_exp>=0:return float(ticks*10**unit_exp)
+    places=-unit_exp
+    sign='-' if ticks<0 else ''
+    body=abs(ticks)
+    scale=10**places
+    if body>=scale:
+        whole,frac=divmod(body, scale)
+        text=f'{sign}{whole}.{frac:0{places}d}'
+    else:
+        text=f'{sign}0.{body:0{places}d}'
+    return float(text)
+
+
+def _short_outward(value: float, *, lower: bool) -> float:
+    """Snap display padding outward onto a two-figure decimal.
+
+    The result only keeps the residual origin in view. It is not an interval.
+    """
+    import math
+    if not math.isfinite(value) or value==0:return 0.0
+    unit_exp=math.floor(math.log10(abs(value)))-1
+    scaled=value/(10**unit_exp)
+    ticks=math.floor(scaled+1e-8) if lower else math.ceil(scaled-1e-8)
+    snapped=_bound_from_ticks(ticks, unit_exp)
+    if lower and snapped>value:
+        ticks-=1
+    elif not lower and snapped<value:
+        ticks+=1
+    else:
+        return snapped
+    return _bound_from_ticks(ticks, unit_exp)
+
+
+def _include_origin(axis: dict, values: list) -> None:
+    if not values or not isinstance(axis, dict) or 'min' in axis or 'max' in axis:return
+    lo=min(min(values), 0);hi=max(max(values), 0);span=hi-lo or 1
+    axis['min']=_short_outward(lo-span*0.06, lower=True)
+    axis['max']=_short_outward(hi+span*0.06, lower=False)
+
+
+def _column_name(value, label: str) -> str:
+    if isinstance(value, (list, tuple)):
+        if len(value) != 1 or not isinstance(value[0], str) or not value[0]:
+            raise VIError(f'VI_DIAGNOSTIC: {label} requires one supplied column')
+        return value[0]
+    if not isinstance(value, str) or not value:
+        raise VIError(f'VI_DIAGNOSTIC: {label} requires one supplied column')
+    return value
 
 
 def Diagnostics(dt: Any,XVar: str,YVar: str,*,kind: str='residuals',title=None,**settings) -> Chart:
-    """Show supplied residual, calibration or ROC coordinates without fitting."""
+    """Show supplied residual, calibration or ROC coordinates without fitting.
+
+    Residuals stay points. A dashed line at 0 is the residual origin, not a fit.
+    Calibration and ROC are lines. The unit square is used only when every finite
+    supplied coordinate is already inside it. No area is drawn under a ROC.
+    """
     from .charts import Points
     if kind not in ('residuals','calibration','roc'):raise VIError('VI_DIAGNOSTIC: residuals, calibration or roc supplied coordinates required')
-    c=Points(dt,XVar,YVar,title=title,**settings)
-    c._recipe['family']='Diagnostics';c._recipe['args']['kind']=kind
+    XVar,YVar=_column_name(XVar,'XVar'),_column_name(YVar,'YVar')
+    native=settings.get('native') or {}
+    if kind=='residuals':
+        c=Points(dt,XVar,YVar,title=title,**settings)
+        if _native_at(_native_series(native), 0, 'markLine') is None:
+            c._option['series'][0]['markLine']=dict(silent=True,symbol='none',label=dict(show=False),lineStyle=dict(type='dashed',width=1.25),data=[dict(yAxis=0)])
+        if not _axis_bounded(native, 'yAxis'):
+            _include_origin(c._option.get('yAxis'), _finite(c.data()[YVar].to_list()))
+    else:
+        extra={}
+        if 'line_width' not in settings:extra['line_width']=2.25
+        c=Lines(dt,XVar,YVar,title=title,**extra,**settings)
+        table=c.data()
+        finite=_finite(table[XVar].to_list())+_finite(table[YVar].to_list())
+        if finite and all(0<=v<=1 for v in finite):
+            for name in ('xAxis','yAxis'):
+                axis=c._option.get(name)
+                if not _axis_bounded(native, name) and isinstance(axis, dict) and 'min' not in axis and 'max' not in axis:
+                    axis['min']=0;axis['max']=1
+    c._recipe['family']='Diagnostics'
+    c._recipe['mapping']={'XVar':XVar,'YVar':YVar}
+    c._recipe['args']['kind']=kind
     return c

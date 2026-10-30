@@ -38,6 +38,20 @@ Twelve supplied labels on desktop, and the same chart at 390 pixels with the lab
 
 [Programs, interactions, and the concept-versus-installed notes](inst/examples/points-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Distributions
+
+Installed Chromium captures. The concept image is a design reference and is labeled as such in the [atlas](inst/examples/distributions-atlas).
+
+| Installed counts | Installed summaries |
+|---|---|
+| ![Supplied category counts, one missing](man/figures/distributions-atlas/observed-python/desktop/hist-counts.png) | ![Supplied five-number summaries](man/figures/distributions-atlas/observed-python/desktop/boxes.png) |
+
+| Installed curves | Installed residuals |
+|---|---|
+| ![Two supplied curves](man/figures/distributions-atlas/observed-python/desktop/density-groups.png) | ![Supplied residuals and the origin](man/figures/distributions-atlas/observed-python/desktop/residuals.png) |
+
+[Programs, interactions, and the concept-versus-installed notes](inst/examples/distributions-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

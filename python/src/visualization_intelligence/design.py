@@ -235,6 +235,20 @@ def _area_paint(color: str, fill: str):
     return dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=color),dict(offset=1,color='rgba('+','.join(str(v) for v in rgb)+',0)')])
 
 
+def _bar_depth(color: str):
+    """Lightened top to the theme color. Bin geometry stays the supplied columns."""
+    if not (isinstance(color,str) and len(color)==7 and color.startswith('#')):return color
+    rgb=[int(color[k:k+2],16) for k in (1,3,5)]
+    light='#'+''.join(f'{round(v+(255-v)*.28):02x}' for v in rgb)
+    return dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=light),dict(offset=1,color=color)])
+
+
+def _rgba(color: str, alpha: float):
+    if not (isinstance(color,str) and len(color)==7 and color.startswith('#')):return color
+    rgb=[int(color[k:k+2],16) for k in (1,3,5)]
+    return f'rgba({rgb[0]},{rgb[1]},{rgb[2]},{alpha})'
+
+
 def point_palette(colors, paper, kind, explicit: bool=False) -> list:
     """Display colors for a supplied point channel. Domains stay with the column."""
     colors=[c for c in list(colors or []) if isinstance(c,str) and c]
@@ -307,14 +321,18 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
             if stroke:out['series'][i]=merge(old, dict(itemStyle=dict(borderColor=paper)))
             continue
         color=colors[i%len(colors)];paint=color
-        if fill=='gradient' and kind=='bar' and isinstance(color,str) and len(color)==7 and color.startswith('#'):
-            rgb=[int(color[k:k+2],16) for k in (1,3,5)]
-            light='#'+''.join(f'{round(v+(255-v)*.28):02x}' for v in rgb)
-            paint=dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=light),dict(offset=1,color=color)])
-        patch=dict(itemStyle=dict(color=paint))
-        if stroke:patch['itemStyle']['borderColor']=paper
-        if kind in ('line','line3D'):patch['lineStyle']=dict(color=color)
-        if kind=='line' and 'areaStyle' in old and not area_authored:patch['areaStyle']=dict(color=_area_paint(color,fill))
+        histogram=recipe.get('family')=='Distribution' and (recipe.get('args') or {}).get('kind')=='histogram' and kind=='bar'
+        if kind=='bar' and isinstance(color,str) and len(color)==7 and color.startswith('#') and (fill=='gradient' or histogram):
+            paint=_bar_depth(color)
+        if kind=='boxplot':
+            patch=dict(itemStyle=dict(color=_rgba(color,0.48),borderColor=color,borderWidth=1.5))
+        else:
+            patch=dict(itemStyle=dict(color=paint))
+            if stroke:patch['itemStyle']['borderColor']=paper
+            if kind in ('line','line3D'):patch['lineStyle']=dict(color=color)
+            if kind=='line' and 'areaStyle' in old and not area_authored:
+                density=recipe.get('family')=='Distribution' and (recipe.get('args') or {}).get('kind')=='density'
+                patch['areaStyle']=dict(color=color if density else _area_paint(color,fill))
         out['series'][i]=merge(old,patch)
     return out
 

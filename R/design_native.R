@@ -2,6 +2,7 @@
 .vi_design_native_patch <- function(option,design,palette,fg,size) {
  out<-list();dark<-design$mode=="dark"
  colors<-if(length(palette))palette else if(is.character(option$color))option$color else c("#2563eb","#e07a2f")
+ paper<-if(is.character(design$native$backgroundColor)&&length(design$native$backgroundColor)==1L&&nzchar(design$native$backgroundColor)) design$native$backgroundColor else if(isTRUE(dark)) "#0f172a" else "#ffffff"
  if(length(palette)&&!is.null(option$visualMap))out$visualMap<-lapply(.vi_config_components(option$visualMap),function(v){v$inRange$color<-colors;v$textStyle$color<-fg;v})
  ss<-.vi_config_components(option$series)
  out$series<-lapply(seq_along(ss),function(i){
@@ -10,9 +11,18 @@
   if(identical(s$type,"heatmap"))pseries$label<-.vi_object_merge(if(is.null(pseries$label))list() else pseries$label,list(color=vi_null(),textBorderWidth=0))
   if(identical(s$type,"bar")&&!identical(design$labels,"none"))pseries$labelLayout<-.vi_label_layout()
   if(identical(s$type,"graph"))pseries$labelLayout<-list(hideOverlap=TRUE)
-  if(length(palette)&&is.null(option$visualMap)&&s$type%in%c("bar","line","scatter","lines","boxplot","scatter3D","line3D")) {
+  if(identical(s$type,"boxplot")) {
+   pseries$itemStyle<-list(color=grDevices::adjustcolor(col, alpha.f=0.48), borderColor=col, borderWidth=1.5)
+  } else if(identical(s$type,"custom")&&identical(s$name,"Supplied bin counts")) {
+   pseries$itemStyle<-list(color=if(identical(design$fill,"gradient")).vi_bar_gradient(col) else col, borderColor=paper, borderWidth=1)
+  } else if(length(palette)&&is.null(option$visualMap)&&s$type%in%c("bar","line","scatter","lines","scatter3D","line3D")) {
    pseries$itemStyle$color<-if(design$fill=="gradient"&&s$type=="bar").vi_bar_gradient(col) else col
    if(s$type%in%c("line","lines","line3D"))pseries$lineStyle$color<-col
+  }
+  if(identical(s$type,"scatter")&&identical(s$name,"Supplied outliers")) {
+   if(is.null(pseries$itemStyle)) pseries$itemStyle<-list()
+   pseries$itemStyle$borderColor<-paper
+   if(is.null(pseries$itemStyle$borderWidth)) pseries$itemStyle$borderWidth<-1
   }
   if(identical(s$type,"bar")&&design$style%in%c("scientific","minimal")){
    if(is.null(pseries$itemStyle))pseries$itemStyle<-list()

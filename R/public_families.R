@@ -62,22 +62,100 @@ Gauge <- function(dt,ValueVar,min,max,LabelVar=NULL,title=NULL,columns=3,design=
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
+.vi_diagnostic_table <- function(dt) {
+ if(is.data.frame(dt)) return(dt)
+ if(is.list(dt)&&is.data.frame(dt$data)) return(dt$data)
+ NULL
+}
+.vi_finite_numbers <- function(x) {
+ if(is.null(x)) return(numeric())
+ if(is.factor(x)) x <- as.character(x)
+ if(!is.numeric(x)) return(numeric())
+ x[is.finite(x)]
+}
+.vi_series_has_mark <- function(series) {
+ if(!is.list(series)||!length(series)) return(FALSE)
+ parts <- if(is.null(names(series))) series else list(series)
+ any(vapply(parts, function(s) is.list(s)&&!is.null(s$markLine), logical(1)))
+}
+.vi_axis_bounded <- function(axis) {
+ if(!is.list(axis)||!length(axis)) return(FALSE)
+ node <- if(is.null(names(axis))) axis[[1L]] else axis
+ is.list(node)&&(!is.null(node$min)||!is.null(node$max))
+}
+.vi_bound_from_ticks <- function(ticks, unit_exp) {
+ ticks <- as.integer(round(ticks))
+ if (unit_exp >= 0) return(ticks * 10^unit_exp)
+ places <- as.integer(-unit_exp)
+ sign <- if (ticks < 0) "-" else ""
+ body <- abs(ticks)
+ scale <- 10^places
+ if (body >= scale) {
+  as.numeric(sprintf("%s%d.%0*d", sign, body %/% scale, places, body %% scale))
+ } else {
+  as.numeric(sprintf("%s0.%0*d", sign, places, body))
+ }
+}
+# Display padding only. Two significant figures, expanded away from the data,
+# so the axis label is a short decimal. This is not an interval.
+.vi_short_outward <- function(value, lower) {
+ if (!is.finite(value) || value == 0) return(0)
+ unit_exp <- floor(log10(abs(value))) - 1
+ scaled <- value / 10^unit_exp
+ ticks <- if (isTRUE(lower)) floor(scaled + 1e-8) else ceiling(scaled - 1e-8)
+ snapped <- .vi_bound_from_ticks(ticks, unit_exp)
+ if (isTRUE(lower) && snapped > value) ticks <- ticks - 1
+ if (!isTRUE(lower) && snapped < value) ticks <- ticks + 1
+ .vi_bound_from_ticks(ticks, unit_exp)
+}
+# Presentation only. The residual origin is the constant 0, not a fitted line.
+# Calibration and ROC axes use the unit square only when every finite supplied
+# coordinate is already inside it.
+.vi_diagnostic_presentation <- function(dt, x, y, kind, native) {
+ if(is.null(native)) native <- list()
+ presentation <- list()
+ if(identical(kind,"residuals")&&!.vi_series_has_mark(native$series)) {
+  presentation$series <- list(list(markLine=list(silent=TRUE, symbol="none", label=list(show=FALSE), lineStyle=list(type="dashed", width=1.25), data=list(list(yAxis=0)))))
+  if(!.vi_axis_bounded(native$yAxis)) {
+   table <- .vi_diagnostic_table(dt)
+   ys <- if(!is.null(table)&&x%in%names(table)&&y%in%names(table)) .vi_finite_numbers(table[[y]]) else numeric()
+   if(length(ys)) {
+    lo <- min(min(ys), 0); hi <- max(max(ys), 0); span <- hi-lo
+    if(!is.finite(span)||span==0) span <- 1
+    presentation$yAxis <- list(min=.vi_short_outward(lo-span*0.06, TRUE), max=.vi_short_outward(hi+span*0.06, FALSE))
+   }
+  }
+ }
+ if(kind%in%c("calibration","roc")) {
+  table <- .vi_diagnostic_table(dt)
+  if(!is.null(table)&&x%in%names(table)&&y%in%names(table)) {
+   vals <- c(.vi_finite_numbers(table[[x]]), .vi_finite_numbers(table[[y]]))
+   if(length(vals)&&all(vals>=0&vals<=1)) {
+    if(!.vi_axis_bounded(native$xAxis)) presentation$xAxis <- list(min=0, max=1)
+    if(!.vi_axis_bounded(native$yAxis)) presentation$yAxis <- list(min=0, max=1)
+   }
+  }
+ }
+ if(!length(presentation)) return(native)
+ .vi_presentation_merge(presentation, native)
+}
 Diagnostics <- function(dt,XVar,YVar,kind="residuals",title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_diagnostic(dt,XVar,YVar,kind=kind,title=title)
+ native<-.vi_diagnostic_presentation(dt,XVar,YVar,kind,native)
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
 Boxes <- function(dt,LabelVar,Lower,Q1,Median,Q3,Upper,title="Supplied box summaries",id=LabelVar,outliers=NULL,outlier_id=id,outlier_value="value",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  z<-.vi_scientific_input(dt,c(Lower,Q1,Median,Q3,Upper),list());.vi_columns(z$data,LabelVar)
  values<-lapply(seq_len(nrow(z$data)),function(i)as.list(unname(vapply(c(Lower,Q1,Median,Q3,Upper),function(n)z$data[[n]][i],numeric(1)))))
- series<-list(list(type="boxplot",data=values))
+ series<-list(list(type="boxplot",name="Supplied summary",data=values,boxWidth=list(8,42),itemStyle=list(borderWidth=1.5),emphasis=list(focus="self")))
  if(!is.null(outliers)) {
   geometry<-vi_prepare_box_geometry(z$data,keys=id,lower=Lower,q1=Q1,median=Median,q3=Q3,upper=Upper,outliers=outliers,outlier_keys=outlier_id,outlier_value=outlier_value,metadata=z$metadata)
   index<-geometry$metadata$geometry$outliers$category_index
-  series<-c(series,list(list(type="scatter",name="Supplied outliers",data=lapply(seq_along(index),function(i)list(index[i],geometry$tables$outliers[[outlier_value]][i])))))
+  series<-c(series,list(list(type="scatter",name="Supplied outliers",symbolSize=9,data=lapply(seq_along(index),function(i)list(index[i],geometry$tables$outliers[[outlier_value]][i])))))
   z$metadata<-geometry$metadata
  }
- chart<-vi_chart(list(title=list(text=title),tooltip=list(trigger="item"),xAxis=list(type="category",data=as.list(as.character(z$data[[LabelVar]]))),yAxis=list(type="value"),series=series),metadata=z$metadata)
+ chart<-vi_chart(list(title=list(text=title),tooltip=list(trigger="item",confine=TRUE),xAxis=list(type="category",data=as.list(as.character(z$data[[LabelVar]]))),yAxis=list(type="value"),series=series),metadata=z$metadata)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 

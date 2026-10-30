@@ -140,14 +140,35 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
   out <- vi_plot(data,x,y,type=if(kind=="density")"line" else "scatter",x_type="value",
     title=title,options=options,controls=controls)
   out$specification$required_shape <- kind
-  out$specification$distribution <- kind;out$specification$group <- group;vi_plot_option(out);out
+  out$specification$distribution <- kind;out$specification$group <- group
+  if(identical(kind,"density")) out <- .vi_density_presentation(out, options)
+  if(identical(kind,"qq")) out <- .vi_qq_presentation(out, options)
+  vi_plot_option(out);out
 })
+# A supplied density is a filled curve. Symbols stay quiet. Nothing is smoothed.
+.vi_density_presentation <- function(out, options) {
+  series <- if(is.list(options)) options$series else NULL
+  first <- if(!is.list(series)) NULL else if(is.null(names(series))) series[[1L]] else series
+  patch <- list()
+  if(is.null(first$areaStyle)) patch$areaStyle <- list(opacity=0.28)
+  if(is.null(first$showSymbol)) patch$showSymbol <- FALSE
+  if(is.null(first$lineStyle$width)) patch$lineStyle <- list(width=2.5)
+  if(!length(patch)) return(out)
+  vi_customize(out, native=list(series=list(patch)))
+}
+# Quantile pairs are points. The size is presentation; the coordinates stay supplied.
+.vi_qq_presentation <- function(out, options) {
+  series <- if(is.list(options)) options$series else NULL
+  first <- if(!is.list(series)) NULL else if(is.null(names(series))) series[[1L]] else series
+  if(!is.null(first$symbolSize)) return(out)
+  vi_customize(out, native=list(series=list(list(symbolSize=12))))
+}
 .vi_histogram_option <- function(d,s) {
   .vi_known_shape(d,"histogram");.vi_single_series(d,s$group);.vi_same_units(d,c("lower","upper"))
   n <- nrow(d$data)
   if(length(d$metadata$uncertainty)) .vi_chart_stop("UNSUPPORTED_UNCERTAINTY","histogram","interval annotations require a qualified adapter")
   rows <- lapply(seq_len(n),function(i)list(d$data$lower[[i]],d$data$upper[[i]],d$data$count[[i]],d$data$closure[[i]]))
-  draw <- .vi_js("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);return q?{type:'rect',shape:{x:q.x,y:q.y,width:q.width,height:q.height,r:Math.min(4,Math.abs(q.width)/3,Math.abs(q.height)/3)},style:{fill:api.visual('color'),stroke:'rgba(255,255,255,0.92)',lineWidth:1}}:null;}")
+  draw <- .vi_js("function(p,api){var a=api.coord([api.value(0),0]),b=api.coord([api.value(1),api.value(2)]);var q=echarts.graphic.clipRectByRect({x:a[0],y:b[1],width:b[0]-a[0],height:a[1]-b[1]},p.coordSys);if(!q)return null;var style=api.style({fill:api.visual('color'),stroke:api.visual('color'),lineWidth:1});var r=Math.min(2,Math.abs(q.width)/8,Math.abs(q.height)/8);return {type:'rect',shape:{x:q.x,y:q.y,width:q.width,height:q.height,r:r},style:style};}")
   series <- vi_series_spec("custom",rows,"Supplied bin counts",encode=list(x=list(0L,1L),y=2L,tooltip=list(0L,1L,2L,3L)),
     options=list(renderItem=draw,dimensions=list("lower","upper","count","closure")))
   o <- vi_cartesian_option(series,vi_axis_spec("value",.vi_label_unit(d,"lower")),

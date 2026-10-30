@@ -1,0 +1,1620 @@
+[
+  {
+    "file": "boxes-compact.html",
+    "stem": "boxes-compact",
+    "viewport": "desktop",
+    "shot_height": 276,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 240,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#63D5FF",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": false
+      }
+    ]
+  },
+  {
+    "file": "boxes-compact.html",
+    "stem": "boxes-compact",
+    "viewport": "narrow",
+    "shot_height": 266,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 240,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#63D5FF",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": false
+      }
+    ]
+  },
+  {
+    "file": "boxes.html",
+    "stem": "boxes",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#223047",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "boxes.html",
+    "stem": "boxes",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#223047",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "calibration.html",
+    "stem": "calibration",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "observed",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.25,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied predicted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied observed"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 6,
+          "missing": 0
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "calibration.html",
+    "stem": "calibration",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "observed",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.25,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied predicted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied observed"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 6,
+          "missing": 0
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-groups.html",
+    "stem": "density-groups",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": {
+      "legend": {
+        "target": "South / y",
+        "names": [
+          "North / y",
+          "South / y"
+        ],
+        "selected": {
+          "South / y": false,
+          "North / y": true
+        }
+      }
+    },
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "North / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          },
+          {
+            "name": "South / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied ordinate"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-groups.html",
+    "stem": "density-groups",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "North / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          },
+          {
+            "name": "South / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied ordinate"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-reopened.html",
+    "stem": "density-reopened",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "North / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          },
+          {
+            "name": "South / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied ordinate"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-reopened.html",
+    "stem": "density-reopened",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "North / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          },
+          {
+            "name": "South / y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied ordinate"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-tail.html",
+    "stem": "density-tail",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": [
+              {
+                "xAxis": 4.2,
+                "name": "Supplied threshold",
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": true,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied ordinate"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-tail.html",
+    "stem": "density-tail",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.3,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": [
+              {
+                "xAxis": 4.2,
+                "name": "Supplied threshold",
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": true,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied ordinate"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-counts.html",
+    "stem": "hist-counts",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": {
+      "tip": {
+        "shown": true
+      }
+    },
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "count",
+            "type": "bar",
+            "symbolSize": null,
+            "showSymbol": false,
+            "lineWidth": null,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": 0,
+            "colorType": "linear",
+            "barCategoryGap": "0%",
+            "barGap": "0%",
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": "Supplied bin"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied count"
+          }
+        ],
+        "count": {
+          "n": 6,
+          "missing": 1
+        },
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-counts.html",
+    "stem": "hist-counts",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "count",
+            "type": "bar",
+            "symbolSize": null,
+            "showSymbol": false,
+            "lineWidth": null,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": 0,
+            "colorType": "linear",
+            "barCategoryGap": "0%",
+            "barGap": "0%",
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": "Supplied bin"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied count"
+          }
+        ],
+        "count": {
+          "n": 6,
+          "missing": 1
+        },
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-native.html",
+    "stem": "hist-native",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "count",
+            "type": "bar",
+            "symbolSize": null,
+            "showSymbol": false,
+            "lineWidth": null,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": 0,
+            "colorType": "string",
+            "barCategoryGap": "0%",
+            "barGap": "0%",
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": "Supplied bin"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied count"
+          }
+        ],
+        "count": {
+          "n": 6,
+          "missing": 1
+        },
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-native.html",
+    "stem": "hist-native",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "count",
+            "type": "bar",
+            "symbolSize": null,
+            "showSymbol": false,
+            "lineWidth": null,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": 0,
+            "colorType": "string",
+            "barCategoryGap": "0%",
+            "barGap": "0%",
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": "Supplied bin"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied count"
+          }
+        ],
+        "count": {
+          "n": 6,
+          "missing": 1
+        },
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "qq.html",
+    "stem": "qq",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "observed",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": true,
+            "lineWidth": null,
+            "borderColor": "#251E1A",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied theoretical"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied observed"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 7,
+          "missing": 1
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "qq.html",
+    "stem": "qq",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "observed",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": true,
+            "lineWidth": null,
+            "borderColor": "#251E1A",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied theoretical"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied observed"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 7,
+          "missing": 1
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "residuals.html",
+    "stem": "residuals",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "residual",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": true,
+            "lineWidth": null,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": [
+              {
+                "yAxis": 0,
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied fitted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": -0.48,
+            "max": 0.61,
+            "name": "Supplied residual"
+          }
+        ],
+        "count": null,
+        "residual": {
+          "n": 8,
+          "missing": 1
+        },
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "residuals.html",
+    "stem": "residuals",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "residual",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": true,
+            "lineWidth": null,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": [
+              {
+                "yAxis": 0,
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "Supplied fitted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": -0.48,
+            "max": 0.61,
+            "name": "Supplied residual"
+          }
+        ],
+        "count": null,
+        "residual": {
+          "n": 8,
+          "missing": 1
+        },
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "roc.html",
+    "stem": "roc",
+    "viewport": "desktop",
+    "shot_height": 496,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 1400,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "tpr",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.25,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied false positive share"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied true positive share"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "roc.html",
+    "stem": "roc",
+    "viewport": "narrow",
+    "shot_height": 486,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "vi-python-0",
+        "width": 370,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "tpr",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.25,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied false positive share"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "Supplied true positive share"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  }
+]

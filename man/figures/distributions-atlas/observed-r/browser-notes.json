@@ -1,0 +1,1564 @@
+[
+  {
+    "file": "boxes-compact.html",
+    "stem": "boxes-compact",
+    "viewport": "desktop",
+    "shot_height": 256,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-b7cd14c296b8dd6be5d1",
+        "width": 1440,
+        "height": 240,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#63D5FF",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": false
+      }
+    ]
+  },
+  {
+    "file": "boxes-compact.html",
+    "stem": "boxes-compact",
+    "viewport": "narrow",
+    "shot_height": 256,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-b7cd14c296b8dd6be5d1",
+        "width": 390,
+        "height": 240,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#63D5FF",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": false
+      }
+    ]
+  },
+  {
+    "file": "boxes.html",
+    "stem": "boxes",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": {
+      "legend": {
+        "target": "Supplied outliers",
+        "names": [
+          "Supplied summary",
+          "Supplied outliers"
+        ],
+        "selected": {
+          "Supplied outliers": false,
+          "Supplied summary": true
+        }
+      }
+    },
+    "charts": [
+      {
+        "id": "htmlwidget-b2eed1c94be0b04cd097",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#EAA76C",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          },
+          {
+            "name": "Supplied outliers",
+            "type": "scatter",
+            "symbolSize": 9,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#251E1A",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 2
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "boxes.html",
+    "stem": "boxes",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-b2eed1c94be0b04cd097",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "Supplied summary",
+            "type": "boxplot",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#EAA76C",
+            "borderWidth": 1.5,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": [
+              8,
+              42
+            ],
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 4
+          },
+          {
+            "name": "Supplied outliers",
+            "type": "scatter",
+            "symbolSize": 9,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#251E1A",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 2
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "category",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": ""
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "calibration.html",
+    "stem": "calibration",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-cd141065f115755d416b",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "observed",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "predicted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "observed (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 6,
+          "missing": 0
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "calibration.html",
+    "stem": "calibration",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-cd141065f115755d416b",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "observed",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "predicted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "observed (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 6,
+          "missing": 0
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-south.html",
+    "stem": "density-south",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-9a769776cffb881276b8",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.28,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "y (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-south.html",
+    "stem": "density-south",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-9a769776cffb881276b8",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.28,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "y (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-tail.html",
+    "stem": "density-tail",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-33cd19d22b3a85239199",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.28,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": [
+              {
+                "xAxis": 4.2,
+                "name": "Supplied threshold",
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": true,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "y (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "density-tail.html",
+    "stem": "density-tail",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-33cd19d22b3a85239199",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": false,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": 0.28,
+            "areaColorType": "string",
+            "endLabel": true,
+            "markLine": [
+              {
+                "xAxis": 4.2,
+                "name": "Supplied threshold",
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": true,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "x"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "y (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-native.html",
+    "stem": "hist-native",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-582c0120cc493d01b41c",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "Supplied bin counts",
+            "type": "custom",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#1C1917",
+            "borderWidth": 1,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 6
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "lower"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": null,
+            "name": "count"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-native.html",
+    "stem": "hist-native",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-582c0120cc493d01b41c",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "Supplied bin counts",
+            "type": "custom",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#1C1917",
+            "borderWidth": 1,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 6
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "lower"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": null,
+            "name": "count"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-reopened.html",
+    "stem": "hist-reopened",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-9b89e3fff8e25b4609d9",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "Supplied bin counts",
+            "type": "custom",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#08242C",
+            "borderWidth": 1,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "linear",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 6
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "lower"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": null,
+            "name": "count"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-reopened.html",
+    "stem": "hist-reopened",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-9b89e3fff8e25b4609d9",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "Supplied bin counts",
+            "type": "custom",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#08242C",
+            "borderWidth": 1,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "linear",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 6
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "lower"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": null,
+            "name": "count"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-width.html",
+    "stem": "hist-width",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": {
+      "tip": {
+        "shown": true
+      }
+    },
+    "charts": [
+      {
+        "id": "htmlwidget-ef2b5396f8f7c8e9470a",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "Supplied bin counts",
+            "type": "custom",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "linear",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 6
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "lower"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": null,
+            "name": "count"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "hist-width.html",
+    "stem": "hist-width",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-ef2b5396f8f7c8e9470a",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "Supplied bin counts",
+            "type": "custom",
+            "symbolSize": null,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "linear",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": 6
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "lower"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": null,
+            "name": "count"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "qq.html",
+    "stem": "qq",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-994c9852f9f391352689",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "observed",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "theoretical"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "observed (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 7,
+          "missing": 0
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "qq.html",
+    "stem": "qq",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-994c9852f9f391352689",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "observed",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": null,
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "theoretical"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "observed (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": {
+          "n": 7,
+          "missing": 0
+        },
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "residuals.html",
+    "stem": "residuals",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-a7a8141774248d6f5459",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "residual",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#101A2E",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": [
+              {
+                "yAxis": 0,
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "fitted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": -0.48,
+            "max": 0.61,
+            "name": "residual (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": {
+          "n": 8,
+          "missing": 1
+        },
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "residuals.html",
+    "stem": "residuals",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-a7a8141774248d6f5459",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "residual",
+            "type": "scatter",
+            "symbolSize": 12,
+            "showSymbol": null,
+            "lineWidth": null,
+            "borderColor": "#101A2E",
+            "borderWidth": 1,
+            "opacity": 1,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": false,
+            "markLine": [
+              {
+                "yAxis": 0,
+                "label": {},
+                "emphasis": {
+                  "label": {}
+                }
+              }
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": null,
+            "max": null,
+            "name": "fitted"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": -0.48,
+            "max": 0.61,
+            "name": "residual (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": {
+          "n": 8,
+          "missing": 1
+        },
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "roc.html",
+    "stem": "roc",
+    "viewport": "desktop",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-85e6dc916655dbabfeb5",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "tpr",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "fpr"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "tpr (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  },
+  {
+    "file": "roc.html",
+    "stem": "roc",
+    "viewport": "narrow",
+    "shot_height": 476,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-85e6dc916655dbabfeb5",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "tpr",
+            "type": "line",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "lineWidth": 2.5,
+            "borderColor": null,
+            "borderWidth": null,
+            "opacity": null,
+            "borderRadius": null,
+            "colorType": "string",
+            "barCategoryGap": null,
+            "barGap": null,
+            "barMaxWidth": null,
+            "boxWidth": null,
+            "areaOpacity": null,
+            "areaColorType": null,
+            "endLabel": true,
+            "markLine": [
+              [
+                {
+                  "coord": [
+                    0,
+                    0
+                  ],
+                  "name": "Supplied diagonal",
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                },
+                {
+                  "coord": [
+                    1,
+                    1
+                  ],
+                  "label": {},
+                  "emphasis": {
+                    "label": {}
+                  }
+                }
+              ]
+            ],
+            "markArea": false,
+            "dataLength": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "fpr"
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "min": 0,
+            "max": 1,
+            "name": "tpr (unit unspecified)"
+          }
+        ],
+        "count": null,
+        "residual": null,
+        "observed": null,
+        "toolbox": true
+      }
+    ]
+  }
+]

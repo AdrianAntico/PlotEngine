@@ -208,8 +208,20 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     z$itemStyle<-list(color=if(design$fill=="gradient"&&item$type=="bar").vi_bar_gradient(col) else col)
     if(item$type=="line") {
      z$lineStyle<-list(color=col)
-     if(!is.null(item$areaStyle))z$areaStyle<-list(color=if(design$fill=="gradient").vi_area_gradient(col) else col)
+     if(!is.null(item$areaStyle)) {
+      # A supplied density stays a translucent wash of its line color.
+      density<-inherits(chart,"vi_visualization")&&identical(chart$specification$distribution,"density")
+      z$areaStyle<-list(color=if(!density&&design$fill=="gradient").vi_area_gradient(col) else col)
+     }
     }
+   }
+   if(identical(item$type,"boxplot")&&is.null(explicit_color)&&!on_color) {
+    col<-colors[[(i-1)%%length(colors)+1]]
+    z$itemStyle<-list(color=grDevices::adjustcolor(col, alpha.f=0.48), borderColor=col, borderWidth=1.5)
+   }
+   if(identical(item$type,"custom")&&identical(item$name,"Supplied bin counts")&&is.null(explicit_color)&&!on_color) {
+    col<-colors[[(i-1)%%length(colors)+1]]
+    z$itemStyle<-list(color=if(identical(design$fill,"gradient")).vi_bar_gradient(col) else col, borderColor=paper, borderWidth=1)
    }
    z$label<-list(color=if(is.null(config$labels$color))fg else config$labels$color,fontFamily=design$font_family,fontSize=if(is.null(config$labels$size))size else config$labels$size)
    if(design$labels!="auto"&&is.null(config$labels$show))z$label$show<-design$labels=="all"
