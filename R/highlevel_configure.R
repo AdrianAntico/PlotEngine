@@ -331,11 +331,22 @@
   ordinary$series<-shared
   actual_native<-chart$specification[["design_base_native"]];if(is.null(actual_native))actual_native<-config$native
   quiet<-identical(config$native$tooltip$show,FALSE)&&identical(config$native$toolbox$show,FALSE)
-  ordinary<-.vi_presentation_merge(.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,identical(config$legend$position,"auto"),quiet),ordinary)
+  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,identical(config$legend$position,"auto"),quiet)
+  # Media entries are independent query rules, not positional components.
+  # Merge presentation normally, then append navigation rules after responsive
+  # layout rules so their explicit active/inactive choices remain reversible.
+  media<-c(ordinary$media,quick$media)
+  ordinary<-.vi_presentation_merge(quick,ordinary)
+  if(length(quick$media))ordinary$media<-media
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
   resolved<-vi_resolve_config(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
     theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE)
+  # Query arrays have whole-rule identity: never zip an authored/generated
+  # query onto an unrelated responsive rule during component resolution.
+  authored_media<-config$native$media
+  if(is.list(authored_media)&&!inherits(authored_media,c("vi_clear","vi_replace","vi_null")))resolved$option$media<-authored_media
+  else if(is.null(authored_media)&&length(quick$media))resolved$option$media<-ordinary$media
   .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics))
   resolved
 }
