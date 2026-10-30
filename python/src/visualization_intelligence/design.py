@@ -229,10 +229,24 @@ def _area_paint(color: str, fill: str):
     return dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=color),dict(offset=1,color='rgba('+','.join(str(v) for v in rgb)+',0)')])
 
 
-def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None) -> dict:
+def _intensity_palette(option: dict, colors: list, *, explicit: bool=False) -> dict:
+    """Style the existing generated sequential scale without touching its domain."""
+    if not isinstance(option.get('visualMap'),dict) or not colors:return option
+    import re
+    color=colors[0];paper=option.get('backgroundColor','#ffffff')
+    patch=dict(textStyle=option.get('textStyle',{}))
+    if isinstance(color,str) and isinstance(paper,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',color) and re.fullmatch(r'#[0-9a-fA-F]{6}',paper):
+        low='#'+''.join(f'{round(int(paper[i:i+2],16)*.88+int(color[i:i+2],16)*.12):02x}' for i in (1,3,5))
+        patch['inRange']=dict(color=[low,color])
+    if explicit:patch['inRange']=dict(color=list(colors))
+    return merge(option,dict(visualMap=patch))
+
+
+def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None, intensity_explicit: bool=False) -> dict:
     """Repaint generated presentation only; authored native overrides merge later."""
     if not isinstance(colors,(list,tuple)) or not colors:return option
     out=dict(option);out['series']=list(option.get('series',[]));recipe=recipe or {}
+    if recipe.get('family')=='Heatmap':out=_intensity_palette(out,colors,explicit=intensity_explicit)
     mapped=recipe.get('mapping',{}).get('YVar',[]);base_count=1 if isinstance(mapped,str) else len(mapped)
     for i,old in enumerate(out['series']):
         kind=old.get('type')

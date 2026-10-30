@@ -330,7 +330,7 @@ class Chart:
         if palette is not _UNSET or 'design' in values:
             active=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
             colors=palette if palette is not _UNSET else (active or {}).get('colors')
-            if colors:out=palette_series(out,colors,fill=(active or {}).get('fill','flat'),recipe=self._recipe)
+            if colors:out=palette_series(out,colors,fill=(active or {}).get('fill','flat'),recipe=self._recipe,intensity_explicit=palette is not _UNSET)
         if labels is not _UNSET:
             out['series']=[merge(s,dict(label=dict(show=bool(labels)))) for s in out.get('series',[])]
         for field,value in [('symbol_size',symbol_size),('show_symbol',show_symbol),('line_width',line_width),('line_type',line_type)]:

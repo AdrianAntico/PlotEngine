@@ -114,6 +114,13 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   # supplied frame or recompile a complete native option just to bind a handler.
   if(!length(setdiff(provided,c("","chart"))))return(chart)
   if(inherits(chart,"vi_chart"))return(.vi_native_customize(chart,values,intersect(provided,names(values))))
+  # A named ramp edits the existing generated heatmap scale. Keep an authored
+  # native scale above this preference, exactly as for ordinary series colors.
+  if("palette"%in%provided&&identical(chart$specification$family,"heatmap")&&
+     is.null(chart$specification$design_base_native$visualMap$inRange$color)&&is.null(native$visualMap$inRange$color)) {
+    native<-.vi_presentation_merge(if(is.null(native))list() else native,list(visualMap=list(inRange=list(color=palette))))
+    values$native<-native;provided<-union(provided,"native")
+  }
   out<-vi_configure(chart,config=.vi_customize_config(chart,values,provided))
   if(!is.null(chart$specification[["design_base_native"]])) {
    explicit<-.vi_presentation_patch(vi_plot_option(chart),values,provided)

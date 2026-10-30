@@ -231,7 +231,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  # Supplied domains, explicit ramps, and native overrides remain authoritative.
  if(!is.null(option$visualMap)) {
   patch$visualMap<-list(textStyle=list(color=fg,fontFamily=design$font_family,fontSize=size))
-  if(identical(unname(unlist(option$visualMap$inRange$color)),c("#e7eef8","#1d4e89"))&&length(palette)) {
+  generated_heatmap<-inherits(chart,"vi_visualization")&&identical(chart$specification$family,"heatmap")&&identical(unname(unlist(chart$specification$settings$colors)),c("#e7eef8","#1d4e89"))
+  if((generated_heatmap||identical(unname(unlist(option$visualMap$inRange$color)),c("#e7eef8","#1d4e89")))&&length(palette)) {
    paper<-if(!is.null(design$native$backgroundColor))design$native$backgroundColor else if(dark)"#0f172a" else "#ffffff"
    rgb<-as.numeric((grDevices::col2rgb(paper)*.88+grDevices::col2rgb(palette[[1L]])*.12)/255)
    patch$visualMap$inRange<-list(color=c(grDevices::rgb(rgb[1L],rgb[2L],rgb[3L]),palette[[1L]]))
