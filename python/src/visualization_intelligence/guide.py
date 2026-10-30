@@ -40,10 +40,18 @@ def guide_option(option, data, guide):
                 return (value-lo)/(hi-lo) if all(type(v) in (int,float) and math.isfinite(v) for v in (lo,hi)) and hi>lo else .5
             fx,fy=edge_fraction('xAxis',x),edge_fraction('yAxis',y)
             placement='right' if fx<.25 else 'left' if fx>.75 else 'bottom' if fy>.75 else 'top'
+            # Reuse the resolved chart surface/ink/accent, not a separate
+            # annotation theme. Explicit markPoint styles still merge below.
+            tooltip=out.get('tooltip') or {};face=out.get('textStyle') or {}
+            if not isinstance(tooltip,dict):tooltip={}
+            ink=(tooltip.get('textStyle') or {}).get('color',face.get('color','#172b4d'))
+            paper=tooltip.get('backgroundColor',out.get('backgroundColor','rgba(255,255,255,0.96)'))
+            accent=tooltip.get('borderColor','#d97706')
             point=dict(name=text,coord=[x,y],symbol='circle',symbolSize=9,
-                itemStyle=dict(color='#d97706'),label=dict(show=True,formatter='{b}',position=placement,distance=10,
-                color='#172b4d',backgroundColor='rgba(255,255,255,0.96)',borderColor='#c5d4e4',borderWidth=1,
-                borderRadius=4,padding=[5,8],fontSize=12,lineHeight=18,width=200,overflow='break'))
+                itemStyle=dict(color=accent),label=dict(show=True,formatter='{b}',position=placement,distance=10,
+                color=ink,backgroundColor=paper,borderColor=accent,borderWidth=1,
+                borderRadius=6,padding=[6,9],fontSize=12,lineHeight=18,width=200,overflow='break'))
+            if face.get('fontFamily'):point['label']['fontFamily']=face['fontFamily']
             point['symbolSize']=marks.get('symbolSize',point['symbolSize'])
             point['symbol']=marks.get('symbol',point['symbol'])
             point['label'].update(marks.get('label',{}));point['label']['formatter']='{b}'
