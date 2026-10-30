@@ -408,23 +408,32 @@ class Chart:
                     if position in (None,'auto','bottom',True):branch['option'].setdefault('legend',{}).update(top='auto',bottom=50)
                 branches.append(branch)
             out['media']=branches
+            # _axes copies only the option envelope. Own the nested objects
+            # before a zoom choice writes into them, so the source chart stays
+            # byte-for-byte unchanged.
+            def own(key):
+                current=out.get(key)
+                if isinstance(current,dict):out[key]=deepcopy(current)
+                elif current is None:out[key]={}
+                return out[key]
             if self._recipe and 'xAxis' in out and 'yAxis' in out:
                 selected=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe.get('design') else self._recipe.get('style',{})
                 automatic=design_option(selected)
                 feature=automatic.get('toolbox',{}).get('feature',{}).get('dataZoom',dict(show=bool(zoom)))
-                out.setdefault('toolbox',{}).setdefault('feature',{})['dataZoom']=deepcopy(feature)
+                own('toolbox').setdefault('feature',{})['dataZoom']=deepcopy(feature)
             if zoom is True and self._recipe and 'xAxis' in out and 'yAxis' in out:
                 args=merge(self._recipe.get('args',{}),values)
-                if args.get('padding') is None and 'grid' not in authored:out.setdefault('grid',{})['bottom']=96
-                if args.get('legend') in (None,'auto','bottom',True) and 'legend' not in authored:
-                    out.setdefault('legend',{}).update(top='auto',bottom=50)
+                if args.get('padding') is None and 'grid' not in authored and isinstance(out.get('grid'),(dict,type(None))):own('grid')['bottom']=96
+                if args.get('legend') in (None,'auto','bottom',True) and 'legend' not in authored and isinstance(out.get('legend'),(dict,type(None))):
+                    own('legend').update(top='auto',bottom=50)
             if zoom is False and self._recipe and 'xAxis' in out and 'yAxis' in out:
                 args=merge(self._recipe.get('args',{}),values)
-                if args.get('padding') is None:out.setdefault('grid',{})['bottom']=automatic.get('grid',{}).get('bottom',65)
+                if args.get('padding') is None and isinstance(out.get('grid'),(dict,type(None))):own('grid')['bottom']=automatic.get('grid',{}).get('bottom',65)
                 position=args.get('legend')
-                if position in (None,'auto','none',True,False):
-                    for key in ('top','bottom'):out.setdefault('legend',{})[key]=automatic.get('legend',{}).get(key)
-                elif position=='bottom':out.setdefault('legend',{}).update(top=None,bottom=0)
+                if isinstance(out.get('legend'),(dict,type(None))):
+                    if position in (None,'auto','none',True,False):
+                        for key in ('top','bottom'):own('legend')[key]=automatic.get('legend',{}).get(key)
+                    elif position=='bottom':own('legend').update(top=None,bottom=0)
         # Existing generated navigator branches must follow named placement.
         # Authored media/legend options keep their existing higher priority.
         if isinstance(legend,str) and legend in ('auto','top','bottom','left','right') and 'media' not in authored and 'legend' not in authored:

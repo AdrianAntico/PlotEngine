@@ -1,0 +1,5 @@
+step,anchor,gain,drop,total
+Start,0,,,40
+Gain,40,18,,
+Drop,46,,12,
+Close,0,,,46

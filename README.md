@@ -2,6 +2,16 @@
 
 **Prepared data. A visual identity. An experience you can keep editing.**
 
+## Lines and bars — supplied patterns, installed output
+
+![Installed multiseries lines, endpoint names, missing gap intact](man/figures/lines-bars-atlas/observed-python/desktop/line-comparison.png)
+
+![Installed ranked bars in the supplied order](man/figures/lines-bars-atlas/observed-python/desktop/bar-ranked.png)
+
+Two to six lines can name themselves at the last point. Narrow widths keep the legend and hide those names. Short bar charts label values outside the bar. Missing observations stay missing. Bands, waterfalls, ranges, and scenario frames use the columns you supply.
+
+[R and Python programs, concept references, screenshots, and limitations](inst/examples/lines-bars-atlas) · [Gallery](GALLERY.md#lines-and-bars).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |

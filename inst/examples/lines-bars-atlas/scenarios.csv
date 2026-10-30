@@ -1,0 +1,11 @@
+scenario,edition,step,state,amount
+Steady,supplied,1,1,20
+Steady,supplied,2,1,24
+Steady,supplied,3,2,24
+Steady,supplied,4,2,31
+Steady,supplied,5,4,28
+Shift,supplied,1,1,12
+Shift,supplied,2,2,18
+Shift,supplied,3,2,30
+Shift,supplied,4,4,22
+Shift,supplied,5,3,26

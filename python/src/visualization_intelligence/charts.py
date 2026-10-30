@@ -165,10 +165,23 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
         if s['type']=='line':
-            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=False if declared['type']=='area' else not dense if axis_type=='value' else True
+            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=False if declared['type']=='area' else bool(key_cols) or groups[s['datasetIndex']].height<=48
             if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
-        if s['type']=='bar':s.setdefault('label',dict(show=d.height<=24,position='top',color=base.get('textStyle',{}).get('color','#14253d')));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
+        if s['type']=='bar':s['label']=merge(dict(show=d.height<=24 and all(l['type']=='bar' for l in ls),position='outside',color=base.get('textStyle',{}).get('color','#14253d')),s.get('label',{}));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
+    # Series names at the last supplied point. Narrow viewports keep the legend
+    # and drop the names so they do not cover the line. Explicit labels and
+    # native endLabel still win.
+    named=[s for s in series if s['type']=='line' and 'areaStyle' not in s]
+    if 2<=len(named)<=6 and settings.get('labels') is not False and not horizontal:
+        for s in named:
+            if 'endLabel' not in s:s['endLabel']=dict(show=True,formatter='{a}',distance=8)
+        grid=option.get('grid')
+        if isinstance(grid,dict) and 'right' not in ((native or {}).get('grid') or {}):
+            current=grid.get('right')
+            grid['right']=max(current,120) if isinstance(current,(int,float)) and not isinstance(current,bool) else 120
+        if 'media' not in (native or {}):
+            option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=dict(grid=dict(right=28),series=[dict(endLabel=dict(show=False)) for _ in series]))]
     option.update(dataset=sources,series=series)
     option=_adaptive_media(option,groups,ls,settings,native,selected,horizontal,base)
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']

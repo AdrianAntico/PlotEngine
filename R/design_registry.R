@@ -217,7 +217,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     explicit_show<-!is.null(config$native_series$showSymbol)||(!is.null(component)&&!is.null(component$options$showSymbol))
     explicit_width<-!is.null(config$native_series$lineStyle$width)||(!is.null(component)&&!is.null(component$options$lineStyle$width))
     if(!explicit_symbol)z$symbol<-"emptyCircle"
-    if(!explicit_show)z$showSymbol<-TRUE
+    if(!explicit_show)z$showSymbol<-isTRUE(item$showSymbol)
     if(!explicit_width){if(is.null(z$lineStyle))z$lineStyle<-list();z$lineStyle$width<-2.25}
    }
    if(identical(item$type,"scatter")&&identical(design$style,"minimal")) {

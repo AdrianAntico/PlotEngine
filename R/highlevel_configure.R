@@ -226,7 +226,7 @@
       if(item$type=="line"&&is.null(component$options$lineStyle$color))patch$lineStyle$color<-color
     }
     patch$label<-.vi_config_labels(config$labels)
-    if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-nrow(chart$prepared$data)<=24L
+    if(item$type=="bar"&&is.null(config$labels$show)&&is.null(item$label$show))patch$label$show<-nrow(chart$prepared$data)<=24L&&all(vapply(series,function(s)identical(s$type,"bar"),logical(1)))
     if(item$type=="bar"&&is.null(config$labels$position)&&is.null(item$label$position))patch$label$position<-"outside"
     # Outside marks use a range-aware reading. Supplied values stay exact.
     explicit_read<-!is.null(item$label$formatter)||!is.null(config$native_series$label$formatter)||!is.null(item$encode$label)
@@ -332,6 +332,29 @@
   actual_native<-chart$specification[["design_base_native"]];if(is.null(actual_native))actual_native<-config$native
   quiet<-identical(config$native$tooltip$show,FALSE)&&identical(config$native$toolbox$show,FALSE)
   quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,config$legend$position%in%c("auto","bottom"),quiet,legend_bottom=identical(config$legend$position,"bottom"))
+  # Existing retained selection intent needs point targets before selection keys
+  # are attached by the final compiler. Explicit series/native flags still win.
+  if(length(chart$specification$selection$keys)&&!identical(chart$specification$selection$mode,"none"))
+    for(i in seq_along(quick$series))if(identical(series[[i]]$type,"line")&&is.null(series[[i]]$areaStyle)&&is.null(series[[i]]$showSymbol)&&is.null(config$native_series$showSymbol))quick$series[[i]]$showSymbol<-TRUE
+  # Names sit on the last supplied point when a few lines share one panel.
+  # The existing narrow layout rule hides them. Outer bounds already contain
+  # the desktop labels, so this does not reserve a second right margin.
+  # Explicit endLabel and labels=FALSE win. A same-length native series list
+  # can replace one name; a shorter list is a structural replacement.
+  line_n<-sum(vapply(series,function(s)identical(s$type,"line")&&is.null(s$areaStyle),logical(1)))
+  if(line_n>=2L&&line_n<=6L&&!isFALSE(config$labels$show)) {
+    for(i in seq_along(quick$series))if(identical(series[[i]]$type,"line")&&is.null(series[[i]]$areaStyle)&&is.null(series[[i]]$endLabel)&&is.null(quick$series[[i]]$endLabel))
+      quick$series[[i]]$endLabel<-list(show=TRUE,formatter="{a}",distance=8)
+    if(is.null(actual_native$media)) {
+      hide<-lapply(quick$series,function(s)list(endLabel=list(show=FALSE)))
+      hit<-FALSE
+      if(length(ordinary$media))for(i in seq_along(ordinary$media))if(identical(ordinary$media[[i]]$query$maxWidth,420)) {
+        ordinary$media[[i]]$option$series<-hide
+        hit<-TRUE
+      }
+      if(!hit)quick$media<-c(quick$media,list(list(query=list(maxWidth=420),option=list(series=hide))))
+    }
+  }
   # Media entries are independent query rules, not positional components.
   # Merge presentation normally, then append navigation rules after responsive
   # layout rules so their explicit active/inactive choices remain reversible.

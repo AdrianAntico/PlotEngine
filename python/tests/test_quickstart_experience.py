@@ -74,7 +74,7 @@ def test_flat_profiles_author_explicit_solid_paint_and_small_labels():
   c=vi.Bars(small(),'month','value',design=name)
   assert c.option['series'][0]['itemStyle']['color']==vi.designs().get(name)['colors'][0]
   assert c.option['series'][0]['label']['show'] is True
-  assert c.option['series'][0]['label']['position']=='top'
+  assert c.option['series'][0]['label']['position']=='outside'
  assert vi.Bars(small(),'month','value',labels=False).option['series'][0]['label']['show'] is False
 
 

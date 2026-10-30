@@ -1,0 +1,49 @@
+import struct
+import polars as pl
+import pytest
+import visualization_intelligence as vi
+
+@pytest.mark.parametrize('theme',['studio','nocturne','editorial','aurora','copper','ink'])
+@pytest.mark.parametrize('count,expected',[(8,True),(48,True),(49,False),(120,False)])
+def test_automatic_marker_density_preserves_all_supplied_points(theme,count,expected,tmp_path):
+ d=pl.DataFrame({'x':list(range(count)),'y':[-0.,1.0000000000000002]+[None if i==47 else float(i)for i in range(2,count)]})
+ c=vi.Lines(data=d,x='x',y='y',theme=theme)
+ assert c.option['series'][0]['showSymbol'] is expected
+ assert c.option['series'][0].get('connectNulls',False) is False
+ assert c.data().equals(d)
+ c.save(tmp_path/'line.vi');q=vi.open_chart(tmp_path/'line.vi')
+ assert q.option==c.option and q.data().equals(d)
+ assert struct.pack('>d',q.data()['y'][0])==struct.pack('>d',-0.)
+ assert struct.pack('>d',q.data()['y'][1])==struct.pack('>d',1.0000000000000002)
+
+@pytest.mark.parametrize('flag',[False,True])
+def test_explicit_markers_and_named_layers_retain_priority(flag):
+ d=pl.DataFrame({'x':list(range(120)),'y':list(range(120)),'z':list(range(120))})
+ for c in [vi.Lines(data=d,x='x',y='y',show_symbol=flag),vi.Lines(data=d,x='x',y='y',native={'series':[{'showSymbol':flag}]})]:
+  assert c.option['series'][0]['showSymbol'] is flag
+ q=vi.Lines(data=d,x='x',y='y',layers=[vi.layer('z',show_symbol=flag)])
+ assert q.option['series'][1]['showSymbol'] is flag
+ assert q.option['series'][0]['showSymbol'] is False
+
+def test_endpoint_names_stay_on_short_comparisons_and_yield_to_explicit_choices():
+ d=pl.DataFrame({'x':[1,2,3],'a':[1.,2.,3.],'b':[-0.,4.,5.]})
+ c=vi.Lines(data=d,x='x',y=['a','b'],theme='nocturne')
+ assert all(s['endLabel']==dict(show=True,formatter='{a}',distance=8) for s in c.option['series'])
+ assert c.option['grid']['right']==120
+ assert any(rule['query']==dict(maxWidth=420) and rule['option']['series'][0]['endLabel']['show'] is False for rule in c.option['media'])
+ assert c.data().equals(d)
+ assert 'endLabel' not in vi.Lines(data=d,x='x',y='a').option['series'][0]
+ quiet=vi.Lines(data=d,x='x',y=['a','b'],labels=False)
+ assert all(s.get('endLabel',{}).get('show') is not True for s in quiet.option['series'])
+ native=vi.Lines(data=d,x='x',y=['a','b'],native={'series':[{'endLabel':{'show':False,'formatter':'{a}'}}]})
+ assert native.option['series'][0]['endLabel']['show'] is False
+ assert native.option['series'][1]['endLabel']['show'] is True
+
+def test_keyed_selection_and_group_local_density_are_preserved():
+ d=pl.DataFrame({'x':list(range(120)),'y':list(range(120))})
+ c=vi.Lines(data=d,x='x',y='y',keys='x',selection_group='shared')
+ assert c.option['series'][0]['showSymbol'] is True
+ assert c.option['series'][0]['viKeyDimension']
+ grouped=pl.DataFrame({'x':list(range(40))*2,'y':list(range(40))*2,'g':['a']*40+['b']*40})
+ q=vi.Lines(data=grouped,x='x',y='y',group='g')
+ assert all(s['showSymbol'] is True for s in q.option['series'])

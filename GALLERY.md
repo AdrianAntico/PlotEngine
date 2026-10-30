@@ -1,5 +1,27 @@
 # Visual gallery
 
+## Lines and bars
+
+Installed Chromium captures. The concept images are design references and are labeled as such in the [atlas](inst/examples/lines-bars-atlas).
+
+| Installed lines | Installed bars |
+|---|---|
+| ![Multiseries, endpoint names, gap intact](man/figures/lines-bars-atlas/observed-python/desktop/line-comparison.png) | ![Ranked horizontal bars, supplied order](man/figures/lines-bars-atlas/observed-python/desktop/bar-ranked.png) |
+
+| Sparklines | Supplied band | Two axes |
+|---|---|---|
+| ![](man/figures/lines-bars-atlas/observed-python/desktop/line-sparks.png) | ![](man/figures/lines-bars-atlas/observed-python/desktop/line-band.png) | ![](man/figures/lines-bars-atlas/observed-python/desktop/line-axes.png) |
+
+| Signed values | Waterfall | Progress, domain 0–100 |
+|---|---|---|
+| ![](man/figures/lines-bars-atlas/observed-python/desktop/bar-diverging.png) | ![](man/figures/lines-bars-atlas/observed-python/desktop/bar-waterfall.png) | ![](man/figures/lines-bars-atlas/observed-python/desktop/bar-progress.png) |
+
+The same fixtures at 390 pixels, Python multiseries: end labels hidden, gap kept, navigator available.
+
+![Narrow multiseries](man/figures/lines-bars-atlas/observed-python/narrow/line-comparison.png)
+
+R progress and the R two-axis line are in the atlas beside the Python captures. [Programs, interactions, and the concept-versus-installed notes](inst/examples/lines-bars-atlas).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

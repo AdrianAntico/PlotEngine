@@ -17,7 +17,9 @@ def test_named_and_native_overrides_remain_explicit():
  d=supplied();c=vi.Lines(d,'x',['y','other']);old=copy.deepcopy(c.option)
  q=c.customize(zoom=False,show_symbol=True)
  assert all(b['option']['dataZoom']==[] for b in q.option['media'])
- assert all(s['showSymbol'] for b in q.option['media']for s in b['option'].get('series',[]))
+ assert all(s['showSymbol'] for s in q.option['series'])
+ narrow=[b for b in q.option['media'] if b.get('query')=={'maxWidth':420}]
+ assert narrow and all(s['endLabel']['show'] is False and 'showSymbol' not in s for s in narrow[0]['option']['series'])
  q=c.customize(series='other',show_symbol=True)
  assert next(s for s in q.option['series']if s['name']=='other')['showSymbol'] is True
  assert c.option==old
