@@ -88,7 +88,11 @@ def design_option(value: dict | None) -> dict:
     if d['style'] == 'presentation': legend['itemGap'] = 22
     elif d['style'] == 'minimal': legend['itemGap'] = 8
     option = dict(color=d['colors'],backgroundColor=t['paper'],textStyle=face,
-                  title=dict(textStyle=face,subtextStyle=dict(color=t['subtext'],fontFamily=t['font_family'])),
+                  # Reset generated title effects explicitly: native incremental merges do not
+                  # remove a prior theme's glow merely because the next omits it.
+                  title=dict(textStyle=merge(dict(textShadowBlur=0,textShadowColor='transparent',
+                      textShadowOffsetX=0,textShadowOffsetY=0),face),
+                      subtextStyle=dict(color=t['subtext'],fontFamily=t['font_family'])),
                   legend=legend,tooltip=dict(backgroundColor=t['tooltip'],textStyle=face),
                   xAxis=deepcopy(axis),yAxis=deepcopy(axis))
     if d['spacing']!='normal':
