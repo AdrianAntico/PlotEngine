@@ -41,6 +41,30 @@ def layer(y: str, type: str = 'line', *, axis: int = 0, name: str | None = None,
     return value
 
 
+def _adaptive_media(option, groups, layers, settings, native, selected, horizontal, base):
+    """Native viewport navigation using prepared lengths and family mark spacing."""
+    native=native or {};ss=option['series']
+    if 'media' in native or (selected or {}).get('interaction')=='quiet' or settings.get('zoom') is not None or 'dataZoom' in native:return option
+    if not any(s['type'] in ('line','bar') for s in ss):return option
+    rows=max((g.height for g in groups),default=0)
+    spacing=24 if any(s['type']=='bar' for s in ss) else 4
+    threshold=rows*spacing+140
+    # No navigator allocation below the maintained 280px composition minimum.
+    if threshold<=280+spacing:return option
+    axis='yAxisIndex' if horizontal else 'xAxisIndex'
+    zoom=[dict(id='vi-adaptive-inside',type='inside',filterMode='none',disabled=True,**{axis:0}),dict(id='vi-adaptive-slider',type='slider',filterMode='none',disabled=True,show=False,height=22,bottom=12,**{axis:0})]
+    option['dataZoom']=zoom;media=[]
+    for active,query in [(True,dict(maxWidth=threshold)),(False,dict(minWidth=threshold+1))]:
+        patch=dict(dataZoom=[dict(z,disabled=not active,**({'show':active} if z['type']=='slider' else {})) for z in zoom])
+        if not native.get('grid') or isinstance(native.get('grid'),dict) and 'bottom' not in native['grid']:patch['grid']=dict(bottom=96 if active else base.get('grid',{}).get('bottom',65))
+        if 'legend' not in native and 'legend' not in settings:
+            old=base.get('legend',{});patch['legend']=dict(bottom=50 if active else old.get('bottom',12),top='auto' if active else old.get('top','auto'))
+        if 'dataZoom' not in (native.get('toolbox',{}).get('feature') or {}):patch['toolbox']=dict(feature=dict(dataZoom=dict(show=active,title=dict(zoom='Select range',back='Previous range'),**{('xAxisIndex' if horizontal else 'yAxisIndex'):'none'})))
+        media.append(dict(query=query,option=patch))
+    option['media']=list(option.get('media',[]))+media
+    return option
+
+
 def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                layers: list[dict] | None = None, group: str | None = None,
                stacked: bool = False, horizontal: bool = False, keys: str | list[str] | None = None,
@@ -134,16 +158,18 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         defaults['grid']=dict(bottom=96)
         defaults['toolbox']['feature']['dataZoom']=dict(title=dict(zoom='Select range',back='Previous range'),yAxisIndex='none')
     option=merge(defaults,option)
-    if dense and 'bottom' not in (base.get('grid') or {}):option.setdefault('grid',{})['bottom']=96
-    if dense:option.setdefault('legend',{}).update(bottom=50,top='auto')
+    if dense and option.get('dataZoom') and 'bottom' not in (base.get('grid') or {}):option.setdefault('grid',{})['bottom']=96
+    if dense and option.get('dataZoom'):option.setdefault('legend',{}).update(bottom=50,top='auto')
     for si,s in enumerate(series):
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
         if s['type']=='line':
-            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=not dense
+            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=not dense if axis_type=='value' else True
+            if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
         if s['type']=='bar':s.setdefault('label',dict(show=d.height<=24,position='top',color=base.get('textStyle',{}).get('color','#14253d')));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
     option.update(dataset=sources,series=series)
+    option=_adaptive_media(option,groups,ls,settings,native,selected,horizontal,base)
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
     if any(l.get('axis')==1 for l in ls):
         a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]

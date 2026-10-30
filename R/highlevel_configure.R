@@ -329,7 +329,9 @@
     ordinary$grid<-if(length(patches)==1L&&!is.null(names(base$grid)))patches[[1L]] else patches
   }
   ordinary$series<-shared
-  ordinary<-.vi_presentation_merge(.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom),ordinary)
+  actual_native<-chart$specification[["design_base_native"]];if(is.null(actual_native))actual_native<-config$native
+  quiet<-identical(config$native$tooltip$show,FALSE)&&identical(config$native$toolbox$show,FALSE)
+  ordinary<-.vi_presentation_merge(.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,identical(config$legend$position,"auto"),quiet),ordinary)
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
   resolved<-vi_resolve_config(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),

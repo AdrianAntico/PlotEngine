@@ -104,6 +104,10 @@
  if(any(s$type=="line")&&length(unique(sizes>240L))>1L)return(FALSE)
  types<-c(s$type,vapply(s$composition$series,function(x)if(is.character(x$type)&&length(x$type)==1L)x$type else "",""))
  if(any(types=="bar")&&is.null(s$configuration$labels$show)&&length(unique(sizes>24L))>1L)return(FALSE)
+ # Width queries depend on per-state source length even within the old density
+ # buckets. Reuse only when automatic navigation has the same input shape.
+ native<-s[["design_base_native"]];if(is.null(native))native<-s$configuration$native
+ if(any(types%in%c("line","bar"))&&is.null(s$configuration$zoom)&&is.null(native$media)&&is.null(native$dataZoom)&&length(unique(sizes))>1L)return(FALSE)
  if(!identical(s$kind,"cartesian")||!is.null(s$group)||!is.null(s$diagnostic)||!is.null(s$distribution)||!is.null(s$required_shape))return(FALSE)
  if(length(s$composition$intervals)||any(vapply(s$composition[setdiff(names(s$composition),c("series","intervals"))],length,integer(1))>0L))return(FALSE)
  if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(FALSE)

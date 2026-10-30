@@ -270,6 +270,8 @@ class Chart:
                 registry=DesignRegistry(payload)
             d=values['design'];d=registry.get(d) if isinstance(d,str) else d
             patch=design_option(d)
+            if self._recipe is None and d.get('interaction')!='quiet' and self._option.get('toolbox'):
+                patch['toolbox']=merge(patch.get('toolbox',{}),self._option['toolbox'])
             for axis,base in [('xAxis3D','xAxis'),('yAxis3D','yAxis'),('zAxis3D','yAxis')]:
                 if axis in self._option and isinstance(patch.get(base),dict):patch[axis]=deepcopy(patch[base])
             named=isinstance(values['design'],str)
@@ -368,6 +370,11 @@ class Chart:
         elif line_type is not _UNSET:
             # Global line dash is retained through existing native style patches.
             targeted=[{k:deepcopy(s[k]) for k in ('id','lineStyle') if k in s} for s in out.get('series',[]) if s.get('type')=='line']
+        # A named zoom switch also governs conditional presentation branches.
+        if zoom is not _UNSET:
+            out['media']=deepcopy(out.get('media',[]))
+            for branch in out['media']:
+                branch.setdefault('option',{})['dataZoom']=deepcopy(out.get('dataZoom',[]))
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})

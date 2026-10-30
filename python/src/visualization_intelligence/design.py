@@ -94,6 +94,8 @@ def design_option(value: dict | None) -> dict:
                       textShadowOffsetX=0,textShadowOffsetY=0),face),
                       subtextStyle=dict(color=t['subtext'],fontFamily=t['font_family'])),
                   legend=legend,tooltip=dict(backgroundColor=t['tooltip'],textStyle=face),
+                  toolbox=dict(show=True,right=20,top=18,itemSize=15,
+                      feature=dict(saveAsImage=dict(title='Save image',pixelRatio=2))),
                   xAxis=deepcopy(axis),yAxis=deepcopy(axis))
     if d['spacing']!='normal':
         gap=24 if d['spacing']=='compact' else 64

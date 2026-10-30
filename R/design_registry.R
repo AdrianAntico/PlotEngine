@@ -127,7 +127,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
  patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
   textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20,textShadowBlur=0,textShadowColor="transparent",textShadowOffsetX=0,textShadowOffsetY=0),subtextStyle=list(color=if(dark)"#e2e8f0" else "#52657a",overflow="break",lineHeight=16)),
-  legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)))
+  legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)),
+  toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
  if(!is.null(design$font_family)) {
   patch$textStyle$fontFamily<-design$font_family
   patch$title$textStyle$fontFamily<-design$font_family;patch$title$subtextStyle$fontFamily<-design$font_family
@@ -142,6 +143,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(is.null(palette))palette<-if(is.character(option$color))option$color else c("#1d4e89","#e07a2f","#0e8f7a")
   patch$color<-lapply(palette,.vi_bar_gradient)
  } else if(!is.null(palette))patch$color<-unname(palette)
+ if(!is.null(option$grid3D))patch$toolbox$show<-FALSE
+ if(inherits(chart,"vi_chart")&&length(option$toolbox))patch$toolbox<-.vi_object_merge(patch$toolbox,option$toolbox)
  patch$animation<-design$interaction=="interactive"
  patch$tooltip$show<-design$interaction=="interactive"
  if(design$interaction=="quiet"){patch$dataZoom<-vi_clear();patch$toolbox<-list(show=FALSE)}

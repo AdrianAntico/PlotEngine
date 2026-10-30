@@ -21,6 +21,9 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     selected=registry.get(d) if isinstance(d,str) and registry else d if isinstance(d,dict) else None
     base=design_option(selected);face=tokens(selected)
     if any(k in option for k in ('xAxis3D','grid3D')):
+        # Native ECharts image export omits the GL layer in the pinned engine.
+        # Keep explicit native opt-in, but do not advertise a blank default export.
+        base['toolbox']=merge(base.get('toolbox',{}),dict(show=False))
         base.pop('xAxis',None);base.pop('yAxis',None)
         axis=dict(axisLabel=dict(color=face['ink'],fontFamily=face['font_family'],fontSize=face['font_size']),
                   nameTextStyle=dict(color=face['ink'],fontFamily=face['font_family'],fontSize=face['font_size']))

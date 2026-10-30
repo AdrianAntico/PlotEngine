@@ -10,6 +10,48 @@ Create charts with `theme="nocturne"`, put them in `Display(...)`, then customiz
 
 These screenshots use explicit display fixtures. The linked scientific World uses existing public-producer states with its scope stated alongside the example. Native overrides retain precedence.
 
+## Equipped where it helps. Quiet where it matters.
+
+![Actual installed VI: Minimal, Fully Loaded and Adaptive on the same 120 supplied observations at390px](man/figures/fully-loaded/medium-line-narrow.png)
+
+**Good defaults should respond to the chart, not require a profile.** A short bar chart stays compact. Crowded Cartesian charts gain native range navigation as the available width demands it; widening reverses the control state. Semantic charts offer native image export where it produces a useful image. Explicit choices still win.
+
+[Compare15 families, three strategies and both widths](GALLERY.md#equipped-without-overloading-the-science) · [Run the installed R/Python experiments](inst/examples/fully-loaded). These are real browser screenshots, including remaining resize-after-hover overflow; they are evidence, not polished mockups. Native GL image export is withheld automatically because its downloaded PNG was observed to omit the3D scene.
+
+```python
+chart = vi.Lines(
+    data=prepared_signal,
+    x="timestamp",
+    y=["observed", "supplied_plan"],
+    theme="nocturne",
+)
+
+# Optional. Ordinary creation needs no interaction profile.
+tailored = chart.customize(
+    zoom=False,
+    show_symbol=True,
+)
+tailored.save("signal.vi")
+```
+
+```r
+chart <- Lines(
+  data = prepared_signal,
+  x = "timestamp",
+  y = c("observed", "supplied_plan"),
+  theme = "nocturne"
+)
+
+tailored <- vi_customize(
+  chart,
+  zoom = FALSE,
+  show_symbol = TRUE
+)
+vi_save(tailored, "signal.rds")
+```
+
+The examples consume your prepared columns; VI does not calculate a plan, fit a distribution or infer uncertainty. [Executable fixtures and scope](inst/examples/fully-loaded/README.md) accompany the comparison.
+
 ## Start with a finished chart
 
 **Python**

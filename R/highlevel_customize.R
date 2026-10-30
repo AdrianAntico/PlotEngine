@@ -135,6 +135,9 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
    if("tooltip_formatter"%in%provided)explicit$tooltip$formatter<-if(is.null(values$tooltip_formatter))vi_null() else vi_as_handler(values$tooltip_formatter)
    if("native"%in%provided)explicit<-.vi_presentation_merge(explicit,values$native)
    out$specification$design_base_native<-.vi_presentation_merge(chart$specification$design_base_native,explicit)
+   # Rebuild generated width branches from the retained scalar choice; do not
+   # preserve a stale automatic navigator above a later explicit zoom switch.
+   if("zoom"%in%provided)out<-.vi_design_refresh(out)
   }
   out
 }

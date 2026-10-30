@@ -1,5 +1,202 @@
 # Visual gallery
 
+## Equipped without overloading the science
+
+**Minimal / Fully Loaded / Adaptive** use identical prepared tables,900×720 viewports and390×844 narrow viewports. These names describe executable comparison recipes, not new public profiles. Adaptive is the ordinary VI constructor. The strips below assemble actual installed-package browser screenshots without redrawing their contents.
+
+All45 Python and45 R exports reached native `render_finished`; each retained its engine through resize. Public save/reopen preceded every export. Separate physical tasks cover native legend comparison, wheel navigation, representation changes, selected identity propagation and reversible supplied-state motion. The linked selection readback is correct, but its later paint stage was still `model_applied` in the bounded probe; no genuine completion is claimed for that operation.
+
+The interactive source programs are [Python](inst/examples/fully-loaded/comparison.py) and [R](inst/examples/fully-loaded/comparison.R). Run them to recreate the complete locally browsable output, archives and timing records. A static gallery can link those outputs without a server-side application or new framework.
+
+### Categorical Small
+
+Keep the short chart compact: native hover, useful small-bar labels and image export; no automatic navigator.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/categorical-small-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/categorical-small-narrow.png)
+
+</details>
+
+### Categorical Large
+
+Expose native range navigation when category spacing is crowded. Loaded labels compete with120 category names.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/categorical-large-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/categorical-large-narrow.png)
+
+</details>
+
+### Sparse Line
+
+Prefer native category marker spacing and concise legend. A forced slider is often unnecessary on the wide view.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/sparse-line-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/sparse-line-narrow.png)
+
+</details>
+
+### Medium Line
+
+Let width determine navigation. Keep value labels opt-in; Loaded labels and extra toolbox icons add competition.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/medium-line-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/medium-line-narrow.png)
+
+</details>
+
+### Dense Line
+
+Range navigation earns its space. Native category marker spacing avoids drawing a symbol on every sample.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/dense-line-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/dense-line-narrow.png)
+
+</details>
+
+### Area
+
+Keep native range controls where the supplied sequence is crowded; preserve exact ordinates and existing area styling.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/area-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/area-narrow.png)
+
+</details>
+
+### Scatter
+
+Retain identity-capable hover and selection. Arbitrary Cartesian zoom is optional rather than automatically universal.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/scatter-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/scatter-narrow.png)
+
+</details>
+
+### Distribution
+
+Keep the meaning of supplied ordinates explicit. These are illustrative density-shaped values, not a fitted distribution or histogram.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/distribution-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/distribution-narrow.png)
+
+</details>
+
+### Heatmap
+
+Use the existing intensity domain and hover; dense cell labels remain optional. Add native image export without inventing analytical controls.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/heatmap-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/heatmap-narrow.png)
+
+</details>
+
+### Mixed
+
+Preserve each supplied layer and its role. Representation switching is a deliberate native option, not an automatic conversion of scientific meaning.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/mixed-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/mixed-narrow.png)
+
+</details>
+
+### Network
+
+Retain native node/edge interactions and image export; Cartesian sliders do not belong on a network.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/network-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/network-narrow.png)
+
+</details>
+
+### Flow
+
+Keep flow meaning and native tooltips. Labels and data view can help inspection, but a time-range navigator is inappropriate.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/flow-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/flow-narrow.png)
+
+</details>
+
+### Scientific 3D
+
+Keep native3D exploration and supplied coordinates. Withhold automatic PNG export after the real blank-scene download; screenshots are separate.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/scientific-3d-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/scientific-3d-narrow.png)
+
+</details>
+
+### Linked
+
+Preserve explicit supplied identities across views. Physical clicks propagated the same root to both views; fresh genuine paint completion after these clicks remains unqualified.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/linked-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/linked-narrow.png)
+
+</details>
+
+### World
+
+Keep the existing supplied-state controls and reversible navigation. Shift is a parameter, not calendar time; no interpolated or invented mathematical result.
+
+![Same supplied data: Minimal, Fully Loaded, Adaptive](man/figures/fully-loaded/world-wide.png)
+
+<details><summary>Same cases at390px, after the interaction task</summary>
+
+![Actual narrow browser outputs](man/figures/fully-loaded/world-narrow.png)
+
+</details>
+
+### Measured tradeoffs and remaining limits
+
+One ordered local Python sample per case gave median page-ready wall times376ms Minimal,517ms Fully Loaded,494ms Adaptive; median HTML sizes1,270,307 /1,272,914 /1,273,792bytes. These include browser automation and native animation, use different interaction obligations, and are not randomized/repeated speed, memory or productivity evidence. Resize observations include a deliberate200ms settling wait. Native process peak memory and complete human/agent effort were not measured.
+
+More controls did not universally win. Loaded supports11 observed wheel-navigation cases versus3 Adaptive at the wide viewport; this records availability/use, not task completion speed. Six cases in each retained rich strategy produced native legend events. Sparse charts avoid unnecessary navigation. Loaded data labels visibly compete with some dense views. Minimal's requested quiet options do not prove every native tooltip is absent: some native tooltip DOM remained visible in this probe, so that outcome is disclosed rather than counted as a clean ablation.
+
+**Open:** several hover-then-resize cases retain horizontal overflow from native tooltip geometry. The actual narrow screenshots preserve it. Linked identity selection readback succeeds but the bounded post-click paint readback remained `model_applied`; no capture/paint guarantee is inferred. Variable-cardinality R frames preserve exact rows and native paint; both observed states retained navigation, so per-state width-triggered control changes are not established by that browser witness. Native GL export downloads a PNG that omits the scene; the automatic affordance is withheld. No universal visual, accessibility, compositor, production or readiness qualification is claimed.
+
+
 ## Complete experiences: six visual identities
 
 The same four supplied datasets and viewport (**1420 × 1000**) are used in each composition. The cards include an area with native range navigation, bars with a supplied Plan line, identity-capable unit scatter, and an intensity matrix. Themes carry through the surrounding canvas and navigation; the sequential intensity scale retains its supplied domain. Responsive layouts stack the same charts instead of shrinking their scientific content into unreadable thumbnails.
