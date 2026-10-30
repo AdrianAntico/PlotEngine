@@ -195,4 +195,4 @@ What these concepts ask for next, and what is not built here:
 - Horizontal R domains belong on `x_min` / `x_max`. High-level `Lines` and `Bars` still cannot host a second value axis. `vi_line` and `vi_bar` can, on the named-constructor theme set.
 - A physical click on a quiet line is a thin target even with `triggerLineEvent`. The linked bar panels are the reliable pointer target in this atlas.
 
-The next family to take through this same standard is scatter: `Points`, with supplied sizes and colors, and no fitted line.
+Points, scatter, and bubble now have the same kind of atlas: [points](../points-atlas).

@@ -331,7 +331,7 @@
   ordinary$series<-shared
   actual_native<-chart$specification[["design_base_native"]];if(is.null(actual_native))actual_native<-config$native
   quiet<-identical(config$native$tooltip$show,FALSE)&&identical(config$native$toolbox$show,FALSE)
-  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,config$legend$position%in%c("auto","bottom"),quiet,legend_bottom=identical(config$legend$position,"bottom"))
+  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,config$legend$position%in%c("auto","bottom"),quiet,legend_bottom=identical(config$legend$position,"bottom"),paper=bg)
   # Existing retained selection intent needs point targets before selection keys
   # are attached by the final compiler. Explicit series/native flags still win.
   if(length(chart$specification$selection$keys)&&!identical(chart$specification$selection$mode,"none"))
@@ -354,6 +354,15 @@
       }
       if(!hit)quick$media<-c(quick$media,list(list(query=list(maxWidth=420),option=list(series=hide))))
     }
+  }
+  pure_scatter<-length(series)&&all(vapply(series,function(s)identical(s$type,"scatter"),logical(1)))
+  if(pure_scatter&&!isTRUE(config$labels$show)&&is.null(actual_native$media)&&any(vapply(series,function(s)!is.null(s$encode$label),logical(1)))&&nrow(chart$prepared$data)>8L) {
+   hide<-lapply(series,function(s)if(!is.null(s$encode$label))list(label=list(show=FALSE)) else list())
+   hit<-FALSE
+   if(length(ordinary$media))for(i in seq_along(ordinary$media))if(identical(ordinary$media[[i]]$query$maxWidth,420)&&is.null(ordinary$media[[i]]$option$series)) {
+    ordinary$media[[i]]$option$series<-hide;hit<-TRUE
+   }
+   if(!hit)quick$media<-c(quick$media,list(list(query=list(maxWidth=420),option=list(series=hide))))
   }
   # Media entries are independent query rules, not positional components.
   # Merge presentation normally, then append navigation rules after responsive

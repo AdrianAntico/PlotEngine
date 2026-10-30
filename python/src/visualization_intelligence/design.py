@@ -235,6 +235,19 @@ def _area_paint(color: str, fill: str):
     return dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=color),dict(offset=1,color='rgba('+','.join(str(v) for v in rgb)+',0)')])
 
 
+def point_palette(colors, paper, kind, explicit: bool=False) -> list:
+    """Display colors for a supplied point channel. Domains stay with the column."""
+    colors=[c for c in list(colors or []) if isinstance(c,str) and c]
+    if not colors: colors=['#2458a6']
+    if explicit or kind=='piecewise': return colors
+    import re
+    color=colors[0]
+    if isinstance(paper,str) and re.fullmatch(r'#[0-9a-fA-F]{6}', paper) and re.fullmatch(r'#[0-9a-fA-F]{6}', color):
+        low='#'+''.join(f'{round(int(paper[i:i+2],16)*.82+int(color[i:i+2],16)*.18):02x}' for i in (1,3,5))
+        return [low, color]
+    return [color]
+
+
 def _intensity_palette(option: dict, colors: list, *, explicit: bool=False) -> dict:
     """Style the existing generated sequential scale without touching its domain."""
     if not isinstance(option.get('visualMap'),dict) or not colors:return option
@@ -253,6 +266,21 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
     if not isinstance(colors,(list,tuple)) or not colors:return option
     out=dict(option);out['series']=list(option.get('series',[]));recipe=recipe or {}
     if recipe.get('family')=='Heatmap':out=_intensity_palette(out,colors,explicit=intensity_explicit)
+    # A supplied color channel owns point color. Theme and palette edits repaint
+    # that ramp and leave its domain, categories, and size channel alone.
+    color_indexes=set();vm=out.get('visualMap')
+    map_list=[vm] if isinstance(vm,dict) else list(vm) if isinstance(vm,list) else []
+    if any(isinstance(m,dict) and m.get('id')=='vi-color' for m in map_list) and not (recipe.get('args') or {}).get('color_scale'):
+        out['visualMap']=deepcopy(vm)
+        map_list=[out['visualMap']] if isinstance(out['visualMap'],dict) else list(out['visualMap'])
+        for entry in map_list:
+            if isinstance(entry,dict) and entry.get('id')=='vi-color':
+                entry['inRange']=dict(color=point_palette(colors,out.get('backgroundColor','#ffffff'),entry.get('type'),explicit=intensity_explicit))
+    for entry in map_list:
+        if not isinstance(entry,dict) or entry.get('id')!='vi-color':continue
+        idx=entry.get('seriesIndex')
+        if isinstance(idx,int):color_indexes.add(idx)
+        elif isinstance(idx,list):color_indexes.update(i for i in idx if isinstance(i,int))
     mapped=recipe.get('mapping',{}).get('YVar',[]);base_count=1 if isinstance(mapped,str) else len(mapped)
     for i,old in enumerate(out['series']):
         kind=old.get('type')
@@ -267,13 +295,24 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
                 layer=layers[j];native=layer.get('options',layer.get('native',{})) or {}
                 area_authored='color' in (native.get('areaStyle') or {})
                 authored=bool(layer.get('color')) or bool((native.get('itemStyle') or {}).get('color')) or bool((native.get('lineStyle') or {}).get('color'))
-        if authored:continue
+        native_series=(recipe.get('native') or {}).get('series')
+        explicit_border=False
+        if isinstance(native_series, dict):
+            explicit_border='borderColor' in (native_series.get('itemStyle') or {})
+        elif isinstance(native_series, list) and i < len(native_series) and isinstance(native_series[i], dict):
+            explicit_border='borderColor' in (native_series[i].get('itemStyle') or {})
+        paper=out.get('backgroundColor')
+        stroke=kind=='scatter' and isinstance(paper, str) and paper and not explicit_border
+        if authored or i in color_indexes:
+            if stroke:out['series'][i]=merge(old, dict(itemStyle=dict(borderColor=paper)))
+            continue
         color=colors[i%len(colors)];paint=color
         if fill=='gradient' and kind=='bar' and isinstance(color,str) and len(color)==7 and color.startswith('#'):
             rgb=[int(color[k:k+2],16) for k in (1,3,5)]
             light='#'+''.join(f'{round(v+(255-v)*.28):02x}' for v in rgb)
             paint=dict(type='linear',x=0,y=0,x2=0,y2=1,colorStops=[dict(offset=0,color=light),dict(offset=1,color=color)])
         patch=dict(itemStyle=dict(color=paint))
+        if stroke:patch['itemStyle']['borderColor']=paper
         if kind in ('line','line3D'):patch['lineStyle']=dict(color=color)
         if kind=='line' and 'areaStyle' in old and not area_authored:patch['areaStyle']=dict(color=_area_paint(color,fill))
         out['series'][i]=merge(old,patch)

@@ -6,7 +6,7 @@ from typing import Any, Sequence
 import polars as pl
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
-from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint, _theme_design
+from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint, _theme_design, point_palette
 
 
 def _validate_layers(layers: Any) -> None:
@@ -66,6 +66,96 @@ def _adaptive_media(option, groups, layers, settings, native, selected, horizont
     return option
 
 
+def _channel_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value): return None
+    return float(value)
+
+
+def _ordered_bounds(value, field, *, nonnegative=False):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise VIError('VI_AESTHETICS: '+field+' requires two ordered finite display bounds')
+    out=[]
+    for item in value:
+        number=_channel_number(item)
+        if number is None or (nonnegative and number < 0):
+            raise VIError('VI_AESTHETICS: '+field+' requires two ordered finite display bounds')
+        out.append(number)
+    if out[0] > out[1]: raise VIError('VI_AESTHETICS: '+field+' requires two ordered finite display bounds')
+    return out
+
+
+def _read_channel(values, field, *, categorical=False):
+    """Split a supplied column into a numeric extent or ordered categories. Nulls stay null."""
+    numbers=[]; labels=[]; numeric=True; rejected=False
+    for value in values:
+        if value is None: continue
+        number=_channel_number(value)
+        if number is None:
+            numeric=False
+            if categorical and (isinstance(value, str) or value.__class__ is bool):
+                if value not in labels: labels.append(value)
+            else: rejected=True
+        else: numbers.append(number)
+    if rejected or (not numeric and numbers):
+        raise VIError('VI_AESTHETICS: '+('color_by requires numeric, categorical or logical data' if categorical else field+' requires a numeric column'))
+    if not numeric: return 'categories', labels
+    return 'numeric', numbers
+
+
+def _channel_extent(numbers, limits, field):
+    if limits is not None: return _ordered_bounds(limits, field+' limits')
+    if not numbers: return [0.0, 1.0]
+    return [min(numbers), max(numbers)]
+
+
+def _install_point_channels(option, table, *, color_by, size_by, color_limits, size_limits, size_range, color_scale, colors, paper, native):
+    """Native visualMap for supplied color and size. Values in the table are not rewritten."""
+    if color_by is None and size_by is None: return False
+    dimensions=option['dataset'][0]['dimensions']
+    def at(name):
+        if name not in dimensions: raise VIError('VI_AESTHETICS: transported display dimension missing')
+        return dimensions.index(name)
+    face=option.get('textStyle') or {}
+    text={key: face[key] for key in ('color', 'fontFamily', 'fontSize') if face.get(key) is not None}
+    series=option['series']; maps=[]; has_color=False
+    if color_by is not None:
+        kind, payload=_read_channel(table[color_by].to_list(), 'color_by', categorical=True)
+        vm=dict(id='vi-color', dimension=at(color_by), seriesIndex=list(range(len(series))), textStyle=text)
+        ramp=list(color_scale) if color_scale is not None else point_palette(colors, paper, 'piecewise' if kind=='categories' else 'continuous')
+        if kind=='numeric':
+            lo, hi=_channel_extent(payload, color_limits, 'color_by')
+            vm.update(type='continuous', min=lo, max=hi, orient='horizontal', left='center', right='auto', top='auto', bottom=16,
+                      itemWidth=12, itemHeight=168, calculable=True, inRange=dict(color=ramp))
+        else:
+            vm.update(type='piecewise', categories=payload, inRange=dict(color=ramp))
+            if len(payload)<=8: vm.update(orient='horizontal', left='center', right='auto', top='auto', bottom=12)
+            else: vm.update(orient='vertical', right=8, left='auto', top='middle', bottom='auto')
+        maps.append(vm); has_color=True
+    if size_by is not None:
+        scatter=[i for i, item in enumerate(series) if item.get('type')=='scatter']
+        if not scatter: raise VIError('VI_AESTHETICS: size_by requires a scatter layer')
+        _kind, payload=_read_channel(table[size_by].to_list(), 'size_by')
+        bounds=_ordered_bounds((6, 24) if size_range is None else size_range, 'size_range', nonnegative=True)
+        lo, hi=_channel_extent(payload, size_limits, 'size_by')
+        maps.append(dict(id='vi-size', type='continuous', dimension=at(size_by), seriesIndex=scatter, show=False,
+                         min=lo, max=hi, inRange=dict(symbolSize=bounds), textStyle=text))
+    option['visualMap']=maps
+    if has_color and isinstance(option.get('grid'), dict):
+        native_grid=(native or {}).get('grid') if isinstance((native or {}).get('grid'), dict) else {}
+        if maps[0].get('orient')=='vertical':
+            if 'right' not in native_grid:
+                current=option['grid'].get('right')
+                option['grid']['right']=max(current, 136) if isinstance(current, (int, float)) and not isinstance(current, bool) else 136
+        elif 'bottom' not in native_grid:
+            current=option['grid'].get('bottom')
+            room=128 if isinstance(option.get('legend'), dict) and option['legend'].get('show') else 112
+            option['grid']['bottom']=max(current, room) if isinstance(current, (int, float)) and not isinstance(current, bool) else room
+            legend=option.get('legend')
+            if isinstance(legend, dict) and legend.get('show') and 'bottom' not in ((native or {}).get('legend') or {}):
+                legend['bottom']=52; legend['top']='auto'
+    return has_color
+
+
 def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                layers: list[dict] | None = None, group: str | None = None,
                stacked: bool = False, horizontal: bool = False, keys: str | list[str] | None = None,
@@ -84,6 +174,15 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')
     symbol_size=settings.pop('symbol_size',None)
     if symbol_size is not None and (isinstance(symbol_size,bool) or not isinstance(symbol_size,(int,float)) or not math.isfinite(symbol_size) or symbol_size<0):raise VIError('VI_STYLE: symbol_size must be a finite nonnegative number')
+    color_by=settings.pop('color_by',None);size_by=settings.pop('size_by',None);label_by=settings.pop('label_by',None)
+    color_limits=settings.pop('color_limits',None);size_limits=settings.pop('size_limits',None)
+    size_range=settings.pop('size_range',None);color_scale=settings.pop('color_scale',None);symbol=settings.pop('symbol',None)
+    if symbol is not None and (not isinstance(symbol,str) or not symbol):raise VIError('VI_STYLE: symbol requires a nonempty name')
+    for name,value in (('color_by',color_by),('size_by',size_by),('label_by',label_by)):
+        if value is not None and (not isinstance(value,str) or not value):raise VIError('VI_AESTHETICS: '+name+' requires a nonempty column name')
+    if group and any(value is not None for value in (color_by,size_by,label_by)):raise VIError('VI_AESTHETICS: color_by, size_by and label_by require one table without a group')
+    if color_scale is not None and (not isinstance(color_scale,(list,tuple)) or not color_scale or any(not isinstance(item,str) or not item for item in color_scale)):
+        raise VIError('VI_AESTHETICS: color_scale requires colors')
     line_settings={k:settings.pop(k) for k in ('show_symbol','smooth','line_width') if k in settings}
     for name in ('show_symbol','smooth'):
         if name in line_settings and type(line_settings[name]) is not bool:raise VIError('VI_STYLE: '+name+' requires a boolean')
@@ -93,7 +192,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     d=frame(dt); ys=[YVar] if isinstance(YVar,str) else list(YVar)
     if not ys: raise VIError('VI_MAPPING: nonempty YVar required')
     ls=[dict(layer(y,kind,stack='total' if stacked else None),**line_settings) for y in ys]+deepcopy(layers or [])
-    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+([group] if group else [])+list(tooltip_fields or [])))
+    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     columns(d,cols+key_cols)
     original=d;key_dimension='.vi_selection_key'
@@ -122,6 +221,9 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                    datasetIndex=gi,encode=dict(x=l['y'] if horizontal else XVar,y=XVar if horizontal else l['y']),
                    yAxisIndex=l.get('axis',0),showSymbol=l['type']=='scatter')
             if tooltip_fields is not None:s['encode']['tooltip']=list(tooltip_fields)
+            elif color_by or size_by or label_by:s['encode']['tooltip']=list(dict.fromkeys([XVar,l['y']]+[n for n in (label_by,color_by,size_by) if n]))
+            if label_by:s['encode']['label']=label_by
+            if symbol:s['symbol']=symbol
             if horizontal: s.pop('yAxisIndex');s['xAxisIndex']=l.get('axis',0)
             if l.get('stack'):s['stack']=l['stack']
             for key in ('smooth','symbol'):
@@ -161,6 +263,8 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     option=merge(defaults,option)
     if dense and option.get('dataZoom') and 'bottom' not in (base.get('grid') or {}):option.setdefault('grid',{})['bottom']=96
     if dense and option.get('dataZoom'):option.setdefault('legend',{}).update(bottom=50,top='auto')
+    paper=option.get('backgroundColor')
+    if not isinstance(paper,str):paper='#0f172a' if isinstance(selected,dict) and selected.get('mode')=='dark' else '#ffffff'
     for si,s in enumerate(series):
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
@@ -169,6 +273,21 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
         if s['type']=='bar':s['label']=merge(dict(show=d.height<=24 and all(l['type']=='bar' for l in ls),position='outside',color=base.get('textStyle',{}).get('color','#14253d')),s.get('label',{}));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
+        if s['type']=='scatter':
+            # A paper-colored rim keeps overlapping supplied marks separable.
+            # Opacity yields only after the same 48-row density used for line markers.
+            if kind=='scatter' and 'symbolSize' not in s:s['symbolSize']=12
+            s.setdefault('symbol','circle')
+            style=s.setdefault('itemStyle',{})
+            style.setdefault('borderWidth',1);style.setdefault('borderColor',paper)
+            # ECharts paints an unset scatter opacity at 0.8. Small charts stay solid.
+            # The row count must not replace the chart height.
+            if kind=='scatter' and 'opacity' not in style:style['opacity']=0.8 if groups[s['datasetIndex']].height>48 else 1
+            emph=s.setdefault('emphasis',{});emph.setdefault('scale',1.45);emph.setdefault('itemStyle',{}).setdefault('borderWidth',1.5)
+            s.setdefault('labelLayout',dict(hideOverlap=True))
+            if label_by and s.get('encode',{}).get('label')==label_by:
+                choice=settings.get('labels');rows=groups[s['datasetIndex']].height
+                s['label']=merge(dict(show=True if choice is True else False if choice is False else rows<=24,position='top'),s.get('label') or {})
     # Series names at the last supplied point. Narrow viewports keep the legend
     # and drop the names so they do not cover the line. Explicit labels and
     # native endLabel still win.
@@ -183,12 +302,32 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         if 'media' not in (native or {}):
             option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=dict(grid=dict(right=28),series=[dict(endLabel=dict(show=False)) for _ in series]))]
     option.update(dataset=sources,series=series)
+    has_color=_install_point_channels(option,d,color_by=color_by,size_by=size_by,color_limits=color_limits,size_limits=size_limits,size_range=size_range,color_scale=color_scale,colors=(selected or {}).get('colors') or ['#2458a6'],paper=paper,native=native) if color_by or size_by else False
+    pure=bool(series) and all(item['type']=='scatter' for item in series)
+    if pure:
+        for axis_name in ('xAxis','yAxis'):
+            axis=option.get(axis_name)
+            if isinstance(axis,dict) and axis.get('type')=='value' and 'scale' not in axis and 'min' not in axis and 'max' not in axis:axis['scale']=True
+        native_tooltip=(native or {}).get('tooltip') if isinstance((native or {}).get('tooltip'),dict) else {}
+        if 'axisPointer' not in native_tooltip:option.setdefault('tooltip',{})['axisPointer']=dict(type='cross')
+    if not (native or {}).get('media') and settings.get('labels') is not True and (has_color or (label_by and d.height>8)):
+        narrow=[]
+        hide=False
+        for item in series:
+            if label_by and item.get('encode',{}).get('label') and d.height>8:
+                narrow.append(dict(label=dict(show=False)));hide=True
+            else:narrow.append({})
+        patch={}
+        if hide:patch['series']=narrow
+        if has_color and isinstance(option.get('visualMap'),list) and option['visualMap'] and option['visualMap'][0].get('orient')=='horizontal':
+            patch['visualMap']=[dict(itemHeight=112) if entry.get('id')=='vi-color' else {} for entry in option['visualMap']]
+        if patch:option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=patch)]
     option=_adaptive_media(option,groups,ls,settings,native,selected,horizontal,base)
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
     if any(l.get('axis')==1 for l in ls):
         a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',
-                mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**line_settings,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {}),**({'symbol_size':symbol_size} if symbol_size is not None else {}),**({'tooltip_fields':list(tooltip_fields)} if tooltip_fields is not None else {})),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
+                mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**line_settings,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {}),**({'symbol_size':symbol_size} if symbol_size is not None else {}),**({'symbol':symbol} if symbol else {}),**({'tooltip_fields':list(tooltip_fields)} if tooltip_fields is not None else {}),**{key:value for key,value in dict(color_by=color_by,size_by=size_by,label_by=label_by,color_limits=list(color_limits) if color_limits is not None else None,size_limits=list(size_limits) if size_limits is not None else None,size_range=list(size_range) if size_range is not None else None,color_scale=list(color_scale) if color_scale is not None else None).items() if value is not None}),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
     # Null optional constructor arguments remain explicit and portable.
     controls=dict(renderer='canvas',theme=theme_name(selected.get('mode') if isinstance(selected,dict) else None),update='replace',connect=False)
     if selection_group:controls['group']=selection_group
@@ -281,6 +420,9 @@ def Points(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False, symbol_size: float | None = None,
+    symbol: str | None = None, color_by: str | None = None, size_by: str | None = None, label_by: str | None = None,
+    color_limits: tuple | None = None, size_limits: tuple | None = None, size_range: tuple | None = None,
+    color_scale: list[str] | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
     legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,

@@ -22,6 +22,22 @@ The same fixtures at 390 pixels, Python multiseries: end labels hidden, gap kept
 
 R progress and the R two-axis line are in the atlas beside the Python captures. [Programs, interactions, and the concept-versus-installed notes](inst/examples/lines-bars-atlas).
 
+## Points, scatter, and bubble
+
+Installed Chromium captures. The concept image is a design reference and is labeled as such in the [atlas](inst/examples/points-atlas).
+
+| Installed cloud | Installed score and mass |
+|---|---|
+| ![Supplied cloud, one missing y](man/figures/points-atlas/observed-python/desktop/point-cloud.png) | ![Supplied score and mass](man/figures/points-atlas/observed-python/desktop/point-bubble.png) |
+
+Twelve supplied labels on desktop, and the same chart at 390 pixels with the labels hidden:
+
+| Desktop | 390px |
+|---|---|
+| ![Twelve labels](man/figures/points-atlas/observed-python/desktop/point-labels.png) | ![Twelve labels, narrow](man/figures/points-atlas/observed-python/narrow/point-labels.png) |
+
+[Programs, interactions, and the concept-versus-installed notes](inst/examples/points-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

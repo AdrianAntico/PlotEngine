@@ -134,6 +134,9 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20,textShadowBlur=0,textShadowColor="transparent",textShadowOffsetX=0,textShadowOffsetY=0),subtextStyle=list(color=if(dark)"#e2e8f0" else "#52657a",overflow="break",lineHeight=16)),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)),
   toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
+ paper<-if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff"
+ if(is.character(design$native$backgroundColor)&&length(design$native$backgroundColor)==1L&&!is.na(design$native$backgroundColor)&&nzchar(design$native$backgroundColor))paper<-design$native$backgroundColor
+ if(is.list(native)&&is.character(native$backgroundColor)&&length(native$backgroundColor)==1L&&!is.na(native$backgroundColor)&&nzchar(native$backgroundColor))paper<-native$backgroundColor
  if(!is.null(design$font_family)) {
   patch$textStyle$fontFamily<-design$font_family
   patch$title$textStyle$fontFamily<-design$font_family;patch$title$subtextStyle$fontFamily<-design$font_family
@@ -158,6 +161,12 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(option$grid)){
   top<-.vi_caption_room(if(is.list(option$title))option$title$subtext else NULL,size,gap+20)
   patch$grid<-list(left=gap,right=gap,top=top,bottom=gap,containLabel=FALSE,outerBoundsMode="same",outerBoundsContain="all")
+  cmap<-Filter(function(m)identical(m$id,"vi-color")&&!isFALSE(m$show),.vi_config_components(option$visualMap))
+  native_grid<-if(is.list(config))config$native$grid else NULL
+  if(length(cmap)) {
+   if(identical(cmap[[1L]]$orient,"vertical")) { if(is.null(native_grid$right))patch$grid$right<-max(patch$grid$right,136) }
+   else if(is.null(native_grid$bottom))patch$grid$bottom<-max(patch$grid$bottom,112)
+  }
  }
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
  axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
@@ -190,7 +199,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(!is.null(component$options$itemStyle$color))explicit_color<-component$options$itemStyle$color
    if(identical(item$type,"line")&&!is.null(config$native_series$lineStyle$color))explicit_color<-config$native_series$lineStyle$color
    if(!is.null(component$options$lineStyle$color))explicit_color<-component$options$lineStyle$color
-   if(item$type%in%c("bar","line","scatter")&&is.null(explicit_color)) {
+   on_color<-FALSE
+   if(!is.null(option$visualMap))for(m in .vi_config_components(option$visualMap))if(identical(m$id,"vi-color")){
+    idx<-unlist(m$seriesIndex);if(is.numeric(idx)&&(i-1L)%in%as.integer(idx))on_color<-TRUE
+   }
+   if(item$type%in%c("bar","line","scatter")&&is.null(explicit_color)&&!on_color) {
     col<-colors[[(i-1)%%length(colors)+1]]
     z$itemStyle<-list(color=if(design$fill=="gradient"&&item$type=="bar").vi_bar_gradient(col) else col)
     if(item$type=="line") {
@@ -224,6 +237,13 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     explicit_size<-!is.null(config$native_series$symbolSize)||(!is.null(component)&&!is.null(component$options$symbolSize))
     if(!explicit_size)z$symbolSize<-6
    }
+   if(identical(item$type,"scatter")) {
+    explicit_border<-!is.null(config$native_series$itemStyle$borderColor)||(!is.null(component)&&!is.null(component$options$itemStyle$borderColor))
+    if(!explicit_border&&is.character(paper)&&length(paper)==1L&&!is.na(paper)&&nzchar(paper)){
+     if(is.null(z$itemStyle))z$itemStyle<-list()
+     z$itemStyle$borderColor<-paper
+    }
+   }
    if(identical(item$type,"heatmap")) {
     if(design$style%in%c("scientific","minimal")) {
      font<-design$font_family
@@ -242,12 +262,35 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  # Only the existing default sequential heatmap ramp follows the visual identity.
  # Supplied domains, explicit ramps, and native overrides remain authoritative.
  if(!is.null(option$visualMap)) {
-  patch$visualMap<-list(textStyle=list(color=fg,fontFamily=design$font_family,fontSize=size))
-  generated_heatmap<-inherits(chart,"vi_visualization")&&identical(chart$specification$family,"heatmap")&&identical(unname(unlist(chart$specification$settings$colors)),c("#e7eef8","#1d4e89"))
-  if((generated_heatmap||identical(unname(unlist(option$visualMap$inRange$color)),c("#e7eef8","#1d4e89")))&&length(palette)) {
-   paper<-if(!is.null(design$native$backgroundColor))design$native$backgroundColor else if(dark)"#0f172a" else "#ffffff"
-   rgb<-as.numeric((grDevices::col2rgb(paper)*.88+grDevices::col2rgb(palette[[1L]])*.12)/255)
-   patch$visualMap$inRange<-list(color=c(grDevices::rgb(rgb[1L],rgb[2L],rgb[3L]),palette[[1L]]))
+  maps<-.vi_config_components(option$visualMap)
+  if(length(maps)) {
+   text<-list(color=fg,fontFamily=design$font_family,fontSize=size)
+   generated_heatmap<-inherits(chart,"vi_visualization")&&identical(chart$specification$family,"heatmap")&&identical(unname(unlist(chart$specification$settings$colors)),c("#e7eef8","#1d4e89"))
+   heat_default<-identical(unname(unlist(option$visualMap$inRange$color)),c("#e7eef8","#1d4e89"))
+   heat_ramp<-NULL
+   if((generated_heatmap||heat_default)&&length(palette)) {
+    heat_paper<-if(!is.null(design$native$backgroundColor))design$native$backgroundColor else if(dark)"#0f172a" else "#ffffff"
+    rgb<-as.numeric((grDevices::col2rgb(heat_paper)*.88+grDevices::col2rgb(palette[[1L]])*.12)/255)
+    heat_ramp<-c(grDevices::rgb(rgb[1L],rgb[2L],rgb[3L]),palette[[1L]])
+   }
+   point_ramp<-NULL
+   cmap<-Filter(function(m)identical(m$id,"vi-color"),maps)
+   if(length(cmap)&&is.null(cmap[[1L]]$inRange$color)&&length(palette)) {
+    if(identical(cmap[[1L]]$type,"piecewise")) point_ramp<-as.list(unname(palette))
+    else if(is.character(palette[[1L]])&&length(palette[[1L]])==1L&&grepl("^#[0-9A-Fa-f]{6}$",palette[[1L]])&&is.character(paper)&&length(paper)==1L&&grepl("^#[0-9A-Fa-f]{6}$",paper)) {
+     rgb<-as.numeric((grDevices::col2rgb(paper)*.82+grDevices::col2rgb(palette[[1L]])*.18)/255)
+     point_ramp<-c(grDevices::rgb(rgb[1L],rgb[2L],rgb[3L]),palette[[1L]])
+    } else point_ramp<-as.list(unname(palette))
+   }
+   pieces<-lapply(seq_along(maps),function(i){
+    z<-list(textStyle=text);m<-maps[[i]]
+    if(!is.null(heat_ramp)&&i==1L)z$inRange<-list(color=heat_ramp)
+    if(identical(m$id,"vi-color")&&!is.null(point_ramp))z$inRange<-list(color=point_ramp)
+    z
+   })
+   # A single named scale stays one object. A color scale plus a size scale stays a pair.
+   single<-length(maps)==1L&&is.list(option$visualMap)&&!is.null(names(option$visualMap))
+   patch$visualMap<-if(single)pieces[[1L]] else pieces
   }
  }
  # Generated responsive options already contain resolved axis styles. Carry the
@@ -274,6 +317,29 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  theme_native<-design$native
  for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_native[[key]]<-NULL
  explicit<-.vi_object_merge(.vi_object_merge(theme_native,if(is.null(prior))list() else prior),native)
+ # A generated point stroke matches the previous paper. Theme edits retint that
+ # stroke. An explicit border that differs from the paper stays put.
+ if(is.character(paper)&&length(paper)==1L&&!is.na(paper)&&nzchar(paper)) {
+  previous<-if(is.character(option$backgroundColor)&&length(option$backgroundColor)==1L) option$backgroundColor else NULL
+  retint_stroke<-function(series_native) {
+   if(!is.list(series_native)||!length(series_native))return(series_native)
+   single<-!is.null(names(series_native))
+   parts<-.vi_config_components(series_native)
+   types<-.vi_config_components(option$series)
+   for(i in seq_along(parts)) {
+    if(i>length(types)||!identical(types[[i]]$type,"scatter")||!is.list(parts[[i]]))next
+    current<-parts[[i]]$itemStyle$borderColor
+    if(is.null(current)||identical(current,previous)) {
+     if(is.null(parts[[i]]$itemStyle))parts[[i]]$itemStyle<-list()
+     parts[[i]]$itemStyle$borderColor<-paper
+    }
+   }
+   if(single&&length(parts)==1L)parts[[1L]] else parts
+  }
+  if(!is.null(explicit$series))explicit$series<-retint_stroke(explicit$series)
+  if(inherits(chart,"vi_visualization")&&is.list(chart$specification$configuration$native$series))
+   chart$specification$configuration$native$series<-retint_stroke(chart$specification$configuration$native$series)
+ }
  if(inherits(chart,"vi_visualization")) {
   controls<-chart$specification$controls
   if(is.null(controls))controls<-vi_controls()

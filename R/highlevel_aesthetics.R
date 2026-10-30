@@ -11,7 +11,12 @@
  series<-.vi_config_components(option$series);targets<-which(vapply(series,function(s)is.null(s$data)&&is.null(s$nodes)&&!is.null(s$encode),logical(1)))
  if(!length(targets))stop("VI_AESTHETICS: mapped dataset series required",call.=FALSE)
  for(i in targets){
-  if(!is.null(a$label_by)){series[[i]]$encode$label<-a$label_by;series[[i]]$label$show<-TRUE}
+  if(!is.null(a$label_by)){
+   series[[i]]$encode$label<-a$label_by
+   asked<-chart$specification$configuration$labels$show
+   series[[i]]$label$show<-if(identical(asked,FALSE))FALSE else isTRUE(asked)||nrow(d)<=24L
+   if(is.null(series[[i]]$labelLayout))series[[i]]$labelLayout<-list(hideOverlap=TRUE)
+  }
   if(!is.null(a$tooltip_fields))series[[i]]$encode$tooltip<-as.list(a$tooltip_fields)
  }
  maps<-list()
@@ -27,9 +32,17 @@
   v<-d[[a$color_by]];colors<-a$color_scale
   if(is.null(colors))colors<-chart$specification$configuration$palette
   if(!is.null(colors)&&(!is.character(colors)||!length(colors)||anyNA(colors)))stop("VI_AESTHETICS: color_scale requires colors",call.=FALSE)
-  m<-list(id="vi-color",dimension=match(a$color_by,names(d))-1L,seriesIndex=as.list(targets-1L),left=0,bottom=20)
-  if(is.numeric(v)&&is.null(attr(v,"class"))){z<-extent(a$color_by,a$color_limits,"color_by");m$type<-"continuous";m$min<-z[1];m$max<-z[2]}
-  else if(is.character(v)||is.factor(v)||is.logical(v)){m$type<-"piecewise";m$categories<-as.list(if(is.factor(v))levels(v) else unique(v[!is.na(v)]))}
+  m<-list(id="vi-color",dimension=match(a$color_by,names(d))-1L,seriesIndex=as.list(targets-1L))
+  if(is.numeric(v)&&is.null(attr(v,"class"))){
+   z<-extent(a$color_by,a$color_limits,"color_by");m$type<-"continuous";m$min<-z[1];m$max<-z[2]
+   m$orient<-"horizontal";m$left<-"center";m$right<-"auto";m$top<-"auto";m$bottom<-16
+   m$itemWidth<-12;m$itemHeight<-168;m$calculable<-TRUE
+  }
+  else if(is.character(v)||is.factor(v)||is.logical(v)){
+   m$type<-"piecewise";m$categories<-as.list(if(is.factor(v))levels(v) else unique(v[!is.na(v)]))
+   if(length(m$categories)<=8L){m$orient<-"horizontal";m$left<-"center";m$right<-"auto";m$top<-"auto";m$bottom<-12}
+   else {m$orient<-"vertical";m$right<-8;m$left<-"auto";m$top<-"middle";m$bottom<-"auto"}
+  }
   else stop("VI_AESTHETICS: color_by requires numeric, categorical or logical data",call.=FALSE)
   if(!is.null(colors))m$inRange<-list(color=colors)
   maps[[length(maps)+1L]]<-m
@@ -43,6 +56,13 @@
   maps[[length(maps)+1L]]<-list(id="vi-size",type="continuous",dimension=match(a$size_by,names(d))-1L,seriesIndex=as.list(scatter-1L),show=FALSE,min=z[1],max=z[2],inRange=list(symbolSize=as.list(sizes)))
  }
  option$series<-series;if(length(maps))option$visualMap<-maps
+ color_map<-Filter(function(m)identical(m$id,"vi-color"),maps)
+ if(length(color_map)&&is.list(option$grid)&&!is.null(names(option$grid))) {
+  native_grid<-chart$specification$configuration$native$grid
+  if(identical(color_map[[1L]]$orient,"vertical")) {
+   if(is.null(native_grid$right))option$grid$right<-max(if(is.numeric(option$grid$right))option$grid$right else 0,128)
+  } else if(is.null(native_grid$bottom))option$grid$bottom<-max(if(is.numeric(option$grid$bottom))option$grid$bottom else 0,112)
+ }
  option
 }
 

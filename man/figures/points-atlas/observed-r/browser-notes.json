@@ -1,0 +1,1192 @@
+[
+  {
+    "file": "point-bubble.html",
+    "stem": "point-bubble",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-5a773bfbe3cbc4a956a8",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#08242C",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": null,
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [
+          {
+            "id": "vi-color",
+            "type": "continuous",
+            "show": true,
+            "orient": "horizontal",
+            "min": 0,
+            "max": 10,
+            "categories": null,
+            "symbolSize": null
+          },
+          {
+            "id": "vi-size",
+            "type": "continuous",
+            "show": false,
+            "orient": "vertical",
+            "min": 0,
+            "max": 16,
+            "categories": null,
+            "symbolSize": [
+              6,
+              24
+            ]
+          }
+        ],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": {
+          "n": 60,
+          "missing": 1
+        },
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-bubble.html",
+    "stem": "point-bubble",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-5a773bfbe3cbc4a956a8",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#08242C",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#08242C",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": null,
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [
+          {
+            "id": "vi-color",
+            "type": "continuous",
+            "show": true,
+            "orient": "horizontal",
+            "min": 0,
+            "max": 10,
+            "categories": null,
+            "symbolSize": null
+          },
+          {
+            "id": "vi-size",
+            "type": "continuous",
+            "show": false,
+            "orient": "vertical",
+            "min": 0,
+            "max": 16,
+            "categories": null,
+            "symbolSize": [
+              6,
+              24
+            ]
+          }
+        ],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": {
+          "n": 60,
+          "missing": 1
+        },
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-cloud.html",
+    "stem": "point-cloud",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-fba1776b2d2ce9d17b9f",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#101A2E",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": "#63D5FF",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-cloud.html",
+    "stem": "point-cloud",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-fba1776b2d2ce9d17b9f",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#101A2E",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#101A2E",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": "#63D5FF",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-cohort.html",
+    "stem": "point-cohort",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-a7226baffbe7b9b9fe52",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": null,
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [
+          {
+            "id": "vi-color",
+            "type": "piecewise",
+            "show": true,
+            "orient": "horizontal",
+            "min": 0,
+            "max": 200,
+            "categories": [
+              "East",
+              "West",
+              "North"
+            ],
+            "symbolSize": null
+          }
+        ],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": {
+          "n": 60,
+          "missing": 1
+        },
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-cohort.html",
+    "stem": "point-cohort",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-a7226baffbe7b9b9fe52",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": null,
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [
+          {
+            "id": "vi-color",
+            "type": "piecewise",
+            "show": true,
+            "orient": "horizontal",
+            "min": 0,
+            "max": 200,
+            "categories": [
+              "East",
+              "West",
+              "North"
+            ],
+            "symbolSize": null
+          }
+        ],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": {
+          "n": 60,
+          "missing": 1
+        },
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-groups.html",
+    "stem": "point-groups",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": {
+      "legend": {
+        "target": "West",
+        "before": {},
+        "selected": {
+          "West": false,
+          "East": true,
+          "North": true
+        }
+      }
+    },
+    "charts": [
+      {
+        "id": "htmlwidget-fba5784357966c1a34ab",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "East",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#773F66",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          },
+          {
+            "name": "West",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#277A78",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          },
+          {
+            "name": "North",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#C68142",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": null,
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-groups.html",
+    "stem": "point-groups",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-fba5784357966c1a34ab",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "East",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#773F66",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          },
+          {
+            "name": "West",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#277A78",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          },
+          {
+            "name": "North",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#C68142",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": null,
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-labels.html",
+    "stem": "point-labels",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-122cf279f90cf873e5c5",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#251E1A",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#EAA76C",
+            "connectNulls": false,
+            "labelShow": true,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 12,
+          "missing": 0
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-labels.html",
+    "stem": "point-labels",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": {
+      "narrowLabel": {
+        "show": false
+      }
+    },
+    "charts": [
+      {
+        "id": "htmlwidget-122cf279f90cf873e5c5",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#251E1A",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#251E1A",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#EAA76C",
+            "connectNulls": false,
+            "labelShow": false,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 12,
+          "missing": 0
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-reference.html",
+    "stem": "point-reference",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-a76b2aa73e1b85859d9d",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": "#773F66",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": [
+              24
+            ]
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-reference.html",
+    "stem": "point-reference",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-a76b2aa73e1b85859d9d",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": "#773F66",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": [
+              24
+            ]
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-reopened.html",
+    "stem": "point-reopened",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-fcdd595a8b8b15a100af",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 18,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": "#773F66",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-reopened.html",
+    "stem": "point-reopened",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-fcdd595a8b8b15a100af",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FCF8F0",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 18,
+            "borderColor": "#FCF8F0",
+            "borderWidth": 1,
+            "opacity": 0.8,
+            "color": "#773F66",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 60,
+          "missing": 1
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-select.html",
+    "stem": "point-select",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": {
+      "click": {
+        "hit": true
+      },
+      "after": {
+        "flags": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "keyCount": 1,
+        "active": [
+          "node:19:character:character3:Vn3"
+        ]
+      }
+    },
+    "charts": [
+      {
+        "id": "htmlwidget-b7374fdf8314b7ddb069",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#2458A6",
+            "connectNulls": false,
+            "labelShow": false,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 12,
+          "missing": 0
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-select.html",
+    "stem": "point-select",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-b7374fdf8314b7ddb069",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#F5F8FC",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "circle",
+            "symbolSize": 12,
+            "borderColor": "#F5F8FC",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#2458A6",
+            "connectNulls": false,
+            "labelShow": false,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 12,
+          "missing": 0
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-symbol.html",
+    "stem": "point-symbol",
+    "viewport": "desktop",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-8040f982d0362bc0a790",
+        "width": 1440,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "diamond",
+            "symbolSize": 16,
+            "borderColor": "#FFFFFF",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#223047",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 12,
+          "missing": 0
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  },
+  {
+    "file": "point-symbol.html",
+    "stem": "point-symbol",
+    "viewport": "narrow",
+    "shot_height": 472,
+    "errors": [],
+    "interaction": null,
+    "charts": [
+      {
+        "id": "htmlwidget-8040f982d0362bc0a790",
+        "width": 390,
+        "height": 460,
+        "painted": true,
+        "background": "#FFFFFF",
+        "series": [
+          {
+            "name": "y",
+            "type": "scatter",
+            "symbol": "diamond",
+            "symbolSize": 16,
+            "borderColor": "#FFFFFF",
+            "borderWidth": 1,
+            "opacity": 1,
+            "color": "#223047",
+            "connectNulls": false,
+            "labelShow": null,
+            "scale": 1.45,
+            "markLine": null
+          }
+        ],
+        "xAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "yAxis": [
+          {
+            "type": "value",
+            "scale": true,
+            "min": null,
+            "max": null
+          }
+        ],
+        "visualMap": [],
+        "y": {
+          "n": 12,
+          "missing": 0
+        },
+        "mass": null,
+        "media": []
+      }
+    ]
+  }
+]

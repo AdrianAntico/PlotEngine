@@ -1,4 +1,4 @@
-.vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE,legend_bottom=FALSE) {
+.vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE,legend_bottom=FALSE,paper=NULL) {
  if(!length(option$xAxis)||!length(option$yAxis))return(list())
  ss<-.vi_config_components(option$series);cart<-vapply(ss,function(s)s$type%in%c("bar","line","scatter"),logical(1))
  if(!any(cart))return(list())
@@ -10,7 +10,10 @@
  }
  if(!length(option$dataset)&&length(ss)&&all(vapply(ss,function(s)!is.null(s$data),logical(1))))rows<-max(vapply(ss,function(s)length(s$data),integer(1)))
  dense<-rows>240L&&any(vapply(ss,function(s)identical(s$type,"line"),logical(1)))
+ pure_scatter<-length(ss)&&all(vapply(ss,function(s)identical(s$type,"scatter"),logical(1)))
+ if(!is.character(paper)||length(paper)!=1L||is.na(paper)||!nzchar(paper))paper<-"#ffffff"
  patch<-list(tooltip=list(confine=TRUE,borderWidth=0,padding=vi_array(c(12,16))),toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
+ if(pure_scatter&&is.null(native$tooltip$axisPointer))patch$tooltip$axisPointer<-list(type="cross")
  if(dense&&!identical(zoom,FALSE)) {
   patch$dataZoom<-list(list(type="inside",filterMode="none",xAxisIndex=0L),list(type="slider",filterMode="none",xAxisIndex=0L,height=22,bottom=12))
   patch$grid<-list(bottom=96)
@@ -21,9 +24,22 @@
   z<-list(type=s$type)
   if(s$type%in%c("line","scatter"))z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self")
   if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-if(!is.null(s$areaStyle))FALSE else !is.null(s$viKeyDimension)||rows<=48L;if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
+  if(identical(s$type,"scatter")) {
+   if(is.null(s$itemStyle$borderWidth))z$itemStyle$borderWidth<-1
+   if(is.null(s$itemStyle$borderColor))z$itemStyle$borderColor<-paper
+   # ECharts paints an unset scatter opacity at 0.8. Small pure scatters stay solid.
+   if(pure_scatter&&is.null(s$itemStyle$opacity))z$itemStyle$opacity<-if(rows>48L)0.8 else 1
+   z$emphasis$scale<-1.45
+   z$emphasis$itemStyle$borderWidth<-1.5
+   if(is.null(s$labelLayout))z$labelLayout<-list(hideOverlap=TRUE)
+  }
   if(s$type=="bar") {z$barMaxWidth<-52;z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self",itemStyle=list(shadowBlur=12,shadowColor="rgba(20,40,70,0.18)"))}
   z
  })
+ if(pure_scatter)for(key in c("xAxis","yAxis")) {
+  parts<-.vi_config_components(option[[key]])
+  if(length(parts)==1L&&identical(parts[[1L]]$type,"value")&&is.null(parts[[1L]]$scale)&&is.null(parts[[1L]]$min)&&is.null(parts[[1L]]$max))patch[[key]]<-list(scale=TRUE)
+ }
  # Native media queries are presentation only and explicitly reversible.
  if(!quiet&&is.null(native$media)&&is.null(zoom)&&is.null(native$dataZoom)&&any(vapply(ss,function(s)s$type%in%c("line","bar"),logical(1)))) {
   spacing<-if(any(vapply(ss,function(s)identical(s$type,"bar"),logical(1))))24 else 4

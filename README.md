@@ -12,6 +12,16 @@ Two to six lines can name themselves at the last point. Narrow widths keep the l
 
 [R and Python programs, concept references, screenshots, and limitations](inst/examples/lines-bars-atlas) · [Gallery](GALLERY.md#lines-and-bars).
 
+## Points — supplied coordinates, direct color and size
+
+![Installed supplied cloud, one missing y kept](man/figures/points-atlas/observed-python/desktop/point-cloud.png)
+
+![Installed score and mass on the supplied scales](man/figures/points-atlas/observed-python/desktop/point-bubble.png)
+
+Circles follow the theme paper, stay solid through 48 rows, and ease only after that. Color and size are supplied columns. A viewport under 420 pixels can hide point labels and keep the points. Missing coordinates stay missing.
+
+[R and Python programs, the concept reference, screenshots, and limitations](inst/examples/points-atlas) · [Gallery](GALLERY.md#points-scatter-and-bubble) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |
