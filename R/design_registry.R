@@ -168,7 +168,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
-  axis$nameGap<-if(startsWith(key,"x"))24 else 40
+  axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(startsWith(key,"x"))24 else 40
   patch[[key]]<-if(single).vi_object_merge(prior_axis,axis) else lapply(prior_axis,function(a).vi_object_merge(a,axis))
  }
  # Role patches are resolved by the existing configuration owner, without copying
@@ -200,7 +200,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    }
    z$label<-list(color=if(is.null(config$labels$color))fg else config$labels$color,fontFamily=design$font_family,fontSize=if(is.null(config$labels$size))size else config$labels$size)
    if(design$labels!="auto"&&is.null(config$labels$show))z$label$show<-design$labels=="all"
-   if(identical(item$type,"heatmap")){z$label$textBorderWidth<-3;z$label$textBorderColor<-if(dark)"#0f172a" else "#ffffff"}
+   if(identical(item$type,"heatmap")){
+    # Let the native heatmap choose ink against each supplied cell color.
+    if(is.null(config$labels$color))z$label$color<-vi_null()
+    z$label$textBorderWidth<-0
+   }
    if(identical(item$type,"bar")&&!identical(design$labels,"none")){
     z$label$textBorderWidth<-3
     z$label$textBorderColor<-if(dark)"#0f172a" else "#ffffff"

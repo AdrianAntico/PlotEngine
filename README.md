@@ -8,7 +8,7 @@
 |---|---|
 | ![Area: clear boundary, transparent fade, supplied missing-data gap](man/figures/visual-excellence-2/area-after.png) | ![Heatmap: supplied values, gaps and native color scale](man/figures/visual-excellence-2/heatmap-after.png) |
 
-Create → Customize → Save remains the workflow. Areas now keep a clear boundary without permanent marker clutter; named fill opacity/gradient edits are reusable and targeted. Heatmaps accept familiar data/x/y/value calls, explicit domains and cell borders, with readable sparse labels and native collision hiding. Supplied numbers and missingness stay intact.
+Create → Customize → Save remains the workflow. Areas now keep a clear boundary without permanent marker clutter; named fill opacity/gradient edits are reusable and targeted. Heatmaps accept familiar data/x/y/value calls, explicit domains and cell borders, with readable sparse labels and native collision hiding. Supplied numbers and missingness stay intact. R Heatmaps now use untextured continuous color cells and native contrast-aware labels; explicit pattern and label overrides remain available.
 
 [Actual atlases, conceptual targets, R/Python code and limitations](inst/examples/visual-excellence-2) · [Before/after and themed gallery](GALLERY.md#areas-and-heatmaps-visual-excellence-20).
 

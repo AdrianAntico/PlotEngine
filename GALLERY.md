@@ -20,6 +20,14 @@ Same supplied fixtures and desktop width. Permanent Area markers are quiet by de
 [Run the public R/Python programs; inspect the concepts and remaining gaps](inst/examples/visual-excellence-2). The finance-inspired compact card uses supplied reference/summary values and existing native formatting, without returns/sentiment inference. This is a qualitative visual improvement, not independently demonstrated superiority over AutoPlots or a readiness score.
 
 
+### R Heatmaps: clear color, native contrast
+
+| Earlier R default | Refined R default |
+|---|---|
+| ![Earlier installed R Heatmap](man/figures/visual-excellence-2/heatmap-r-before.png) | ![Installed R Heatmap with native contrast-aware labels](man/figures/visual-excellence-2/heatmap-r-after.png) |
+
+Identical supplied cells, diverging domain, palette and viewport. Continuous color cells no longer receive a decorative series-wide hatch by default; native per-cell label contrast replaces heavy text outlines. The category-axis title has more separation from row names. Native ARIA descriptions remain enabled. Explicit native patterns, ink, outlines and axis spacing retain priority. The original atlas above records the prior source-specific R render; this comparison shows the refinement. This is not an accessibility certification.
+
 ## Equipped without overloading the science
 
 **Minimal / Fully Loaded / Adaptive** use identical prepared tables,900×720 viewports and390×844 narrow viewports. These names describe executable comparison recipes, not new public profiles. Adaptive is the ordinary VI constructor. The strips below assemble actual installed-package browser screenshots without redrawing their contents.

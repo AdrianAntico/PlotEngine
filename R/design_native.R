@@ -7,7 +7,7 @@
  out$series<-lapply(seq_along(ss),function(i){
   s<-ss[[i]];pseries<-list(type=s$type);col<-colors[[(i-1L)%%length(colors)+1L]]
   if(design$labels!="auto")pseries$label<-list(show=design$labels=="all",color=fg,fontSize=size)
-  if(identical(s$type,"heatmap"))pseries$label<-.vi_object_merge(if(is.null(pseries$label))list() else pseries$label,list(color=fg,textBorderColor=if(dark)"#0f172a" else "#ffffff",textBorderWidth=3))
+  if(identical(s$type,"heatmap"))pseries$label<-.vi_object_merge(if(is.null(pseries$label))list() else pseries$label,list(color=vi_null(),textBorderWidth=0))
   if(identical(s$type,"bar")&&!identical(design$labels,"none"))pseries$labelLayout<-.vi_label_layout()
   if(identical(s$type,"graph"))pseries$labelLayout<-list(hideOverlap=TRUE)
   if(length(palette)&&is.null(option$visualMap)&&s$type%in%c("bar","line","scatter","lines","boxplot","scatter3D","line3D")) {
