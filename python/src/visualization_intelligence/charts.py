@@ -129,13 +129,13 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             if 'show_symbol' in l:s['showSymbol']=l['show_symbol']
             if 'line_width' in l:s['lineStyle']=dict(width=l['line_width'])
             if 'line_type' in l:s.setdefault('lineStyle',{})['type']=l['line_type']
-            if 'opacity' in l:s.setdefault('itemStyle',{})['opacity']=l['opacity']
+            if 'opacity' in l:s.setdefault('areaStyle' if l['type']=='area' else 'lineStyle' if l['type']=='line' else 'itemStyle',{})['opacity']=l['opacity']
             if symbol_size is not None:s['symbolSize']=symbol_size
             if 'symbol_size' in l:s['symbolSize']=l['symbol_size']
             if 'labels' in l:s['label']=dict(show=l['labels'])
             if l['type']=='area':
                 color=l.get('color') or (selected or {}).get('colors',['#2563eb'])[(gi*len(ls)+j)%len((selected or {}).get('colors',['#2563eb']))]
-                s['areaStyle']=dict(color=_area_paint(color,(selected or {}).get('fill','flat')))
+                s.setdefault('areaStyle',{})['color']=_area_paint(color,(selected or {}).get('fill','flat'))
                 s.setdefault('itemStyle',{})['color']=color
                 s.setdefault('lineStyle',{})['color']=color
             if l['type']=='bar' and selected and selected.get('fill')=='gradient':
@@ -165,7 +165,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
         if s['type']=='line':
-            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=not dense if axis_type=='value' else True
+            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=False if declared['type']=='area' else not dense if axis_type=='value' else True
             if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
         if s['type']=='bar':s.setdefault('label',dict(show=d.height<=24,position='top',color=base.get('textStyle',{}).get('color','#14253d')));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
@@ -214,6 +214,7 @@ def Lines(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    fill_opacity: float | None = None, area_gradient: bool | None = None,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
@@ -240,6 +241,7 @@ def Areas(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    fill_opacity: float | None = None, area_gradient: bool | None = None,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',

@@ -1,5 +1,25 @@
 # Visual gallery
 
+## Areas and Heatmaps: Visual Excellence 2.0
+
+Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.
+
+![Area atlas: actual installed VI](man/figures/visual-excellence-2/area-atlas.png)
+![Heatmap atlas: actual installed VI](man/figures/visual-excellence-2/heatmap-atlas.png)
+
+| Area before | Area after |
+|---|---|
+| ![](man/figures/visual-excellence-2/area-before.png) | ![](man/figures/visual-excellence-2/area-after.png) |
+
+| Heatmap before | Heatmap after |
+|---|---|
+| ![](man/figures/visual-excellence-2/heatmap-before.png) | ![](man/figures/visual-excellence-2/heatmap-after.png) |
+
+Same supplied fixtures and desktop width. Permanent Area markers are quiet by default, R uses a real transparent fade, and named fill edits preserve table values. Heatmaps use a clear horizontal key, optional cell borders, sparse value labels and native collision hiding. Native overrides remain authoritative; no clustering, imputation, normalization or uncertainty is calculated.
+
+[Run the public R/Python programs; inspect the concepts and remaining gaps](inst/examples/visual-excellence-2). The finance-inspired compact card uses supplied reference/summary values and existing native formatting, without returns/sentiment inference. This is a qualitative visual improvement, not independently demonstrated superiority over AutoPlots or a readiness score.
+
+
 ## Equipped without overloading the science
 
 **Minimal / Fully Loaded / Adaptive** use identical prepared tables,900×720 viewports and390×844 narrow viewports. These names describe executable comparison recipes, not new public profiles. Adaptive is the ordinary VI constructor. The strips below assemble actual installed-package browser screenshots without redrawing their contents.

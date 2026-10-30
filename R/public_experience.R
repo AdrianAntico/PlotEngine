@@ -63,7 +63,8 @@ Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line
  chart
 }
 
-Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.22,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL) {
+Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.55,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,fill_opacity=NULL,area_gradient=NULL) {
+ if(!is.null(fill_opacity)){if(!missing(opacity))stop("VI_ARGUMENT: supply opacity or fill_opacity, not both",call.=FALSE);.vi_parameter_number(fill_opacity,"fill_opacity",0,1);opacity<-fill_opacity}
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
@@ -86,6 +87,7 @@ Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,lin
  if(!is.null(on_hover))chart<-vi_customize(chart,on_hover=on_hover)
  extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
+ if(!is.null(area_gradient))chart<-vi_customize(chart,area_gradient=area_gradient,native=native)
  chart
 }
 

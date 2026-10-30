@@ -1,3 +1,8 @@
+.vi_area_gradient <- function(color) {
+ if(!is.character(color)||length(color)!=1L||!grepl("^#[0-9A-Fa-f]{6}$",color))return(color)
+ rgb<-grDevices::col2rgb(color)[,1]
+ list(type="linear",x=0,y=0,x2=0,y2=1,colorStops=list(list(offset=0,color=color),list(offset=1,color=paste0("rgba(",paste(rgb,collapse=","),",0)"))))
+}
 # Explicit immutable values; registries never live in a package/global environment.
 .vi_portable <- function(x,path="definition") {
  if(is.null(x))return(invisible(TRUE))
@@ -190,7 +195,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     z$itemStyle<-list(color=if(design$fill=="gradient"&&item$type=="bar").vi_bar_gradient(col) else col)
     if(item$type=="line") {
      z$lineStyle<-list(color=col)
-     if(!is.null(item$areaStyle))z$areaStyle<-list(color=if(design$fill=="gradient").vi_bar_gradient(col) else col)
+     if(!is.null(item$areaStyle))z$areaStyle<-list(color=if(design$fill=="gradient").vi_area_gradient(col) else col)
     }
    }
    z$label<-list(color=if(is.null(config$labels$color))fg else config$labels$color,fontFamily=design$font_family,fontSize=if(is.null(config$labels$size))size else config$labels$size)

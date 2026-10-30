@@ -20,8 +20,26 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
 }
 
 
-Heatmap <- function(dt,XVar,YVar,ZVar,title=NULL,domain=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
- chart<-vi_heatmap(dt,XVar,YVar,ZVar,title=title,domain=domain)
+#' Create a supplied-cell Heatmap with chart-aware presentation
+#' @param dt,data A supplied table; choose the traditional or familiar data name.
+#' @param XVar,YVar,ZVar,x,y,value Supplied categorical x/y and numeric value columns; choose one naming style.
+#' @param domain Optional ordered display bounds; no clustering, imputation or normalization is calculated.
+#' @param theme,design,registry Existing theme value or design; ordinary calls require no registration.
+#' @param cell_border_width,cell_border_color Optional native cell border presentation.
+#' @param labels Display supplied values. Omission uses sparse labels and native overlap hiding.
+#' @param native Explicit ECharts presentation overrides retain priority.
+#' @param title,palette,legend,zoom,font_size,font_family,padding,background,foreground,tooltip_digits,tooltip_formatter,description,on_click,on_hover,x_formatter,y_formatter,secondary_formatter,label_overlap,label_width,width,height Existing shared presentation options; see vi_customize.
+#' @return An editable retained VI chart; save with vi_save and reopen with vi_open.
+#' @export
+Heatmap <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,title=NULL,domain=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,value=NULL,theme=NULL,cell_border_width=.5,cell_border_color=NULL) {
+ mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
+ if(!is.null(value)){if(!is.null(ZVar))stop("VI_ARGUMENT: supply ZVar or value, not both",call.=FALSE);ZVar<-value}
+ if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
+ .vi_parameter_number(cell_border_width,"cell_border_width",0)
+ if(!is.null(cell_border_color)).vi_hl_text(cell_border_color,"cell_border_color",FALSE)
+ count<-if(inherits(dt,"vi_prepared_data"))nrow(dt$data) else nrow(dt)
+ chart<-vi_heatmap(dt,XVar,YVar,ZVar,title=title,domain=domain,labels=if(is.null(labels))count<=100L else isTRUE(labels),series_options=list(itemStyle=Filter(Negate(is.null),list(borderWidth=cell_border_width,borderColor=cell_border_color)),emphasis=list(itemStyle=list(borderWidth=2,borderColor="#94a3b8"))))
+ native<-.vi_presentation_merge(list(grid=list(top=85,bottom=110,left=70,right=35,containLabel=TRUE),tooltip=list(trigger="item",confine=TRUE),visualMap=list(orient="horizontal",left="center",bottom=18,itemWidth=14,itemHeight=150)),native)
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 

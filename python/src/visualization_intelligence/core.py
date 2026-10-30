@@ -242,7 +242,7 @@ class Chart:
                   secondary_label: Any = _UNSET, z_label: Any = _UNSET, legend: Any = _UNSET, tooltip: Any = _UNSET,
                   palette: Any = _UNSET, font_size: Any = _UNSET, font_family: Any = _UNSET,
                   background: Any = _UNSET, foreground: Any = _UNSET, padding: Any = _UNSET,
-                  labels: Any = _UNSET, symbol_size: Any = _UNSET, show_symbol: Any = _UNSET, line_width: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET, zlim: Any = _UNSET,
+                  labels: Any = _UNSET, fill_opacity: Any = _UNSET, area_gradient: Any = _UNSET, symbol_size: Any = _UNSET, show_symbol: Any = _UNSET, line_width: Any = _UNSET, zoom: Any = _UNSET, xlim: Any = _UNSET, ylim: Any = _UNSET, zlim: Any = _UNSET,
                   x_formatter: Any = _UNSET, y_formatter: Any = _UNSET, z_formatter: Any = _UNSET, secondary_formatter: Any = _UNSET, tooltip_formatter: Any = _UNSET, tooltip_digits: Any = _UNSET, description: Any = _UNSET,
                   design: Any = _UNSET, theme: Any = _UNSET, series: Any = _UNSET, line_type: Any = _UNSET, on_click: Any = _UNSET, on_hover: Any = _UNSET,
                   native: dict | None = None) -> 'Chart':
@@ -335,7 +335,7 @@ class Chart:
             if tooltip_digits is not None and (not isinstance(tooltip_digits,int) or not 0<=tooltip_digits<=17):raise VIError('VI_TOOLTIP: digits must be 0..17 or None')
             patch.setdefault('tooltip',{})['valueFormatter']=library_js("function(v){return typeof v==='number'&&isFinite(v)?v.toFixed("+str(tooltip_digits)+"):v;}") if tooltip_digits is not None else None
         if description is not _UNSET: patch['aria']=dict(enabled=True,label=dict(description=description or ''))
-        if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside'),dict(type='slider')] if zoom else []
+        if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)] if zoom else []
         out=_axes(self._option,patch)
         if palette is not _UNSET or 'design' in values:
             active=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
@@ -357,6 +357,21 @@ class Chart:
             for i in eligible:
                 style={'lineStyle':{('width' if field=='line_width' else 'type'):value}} if field in ('line_width','line_type') else {('showSymbol' if field=='show_symbol' else 'symbolSize'):value}
                 out['series'][i]=merge(out['series'][i],style)
+        if fill_opacity is not _UNSET or area_gradient is not _UNSET:
+            if fill_opacity is not _UNSET and (type(fill_opacity)not in (int,float) or not math.isfinite(fill_opacity) or not 0<=fill_opacity<=1):raise VIError('VI_STYLE: fill_opacity requires a number in [0,1]')
+            if area_gradient is not _UNSET and type(area_gradient)is not bool:raise VIError('VI_STYLE: area_gradient requires a boolean')
+            eligible=[i for i,s in enumerate(out.get('series',[]))if s.get('type')=='line'and 'areaStyle'in s and (target is None or target==i)]
+            if not eligible:raise VIError('VI_STYLE: fill settings require an existing area series')
+            from .design import _area_paint
+            out['series']=list(out['series'])
+            for i in eligible:
+                s=out['series'][i];style={}
+                if fill_opacity is not _UNSET:style['opacity']=fill_opacity
+                if area_gradient is not _UNSET:
+                    color=s.get('lineStyle',{}).get('color')or s.get('itemStyle',{}).get('color')or out.get('color',['#2563eb'])[i%len(out.get('color',['#2563eb']))]
+                    if not isinstance(color,str):raise VIError('VI_STYLE: gradient requires a solid series color; use native areaStyle for custom paints')
+                    style['color']=_area_paint(color,'gradient'if area_gradient else 'flat')
+                out['series'][i]=merge(s,dict(areaStyle=style))
         if secondary_label is not _UNSET:
             axes=out.get('yAxis',{});axes=axes if isinstance(axes,list) else [axes]
             if len(axes)<2: axes=[*axes,dict(type='value')]
@@ -373,8 +388,8 @@ class Chart:
                 if fn is not None: controls['on'].append(dict(event=event,handler=fn,query=None))
         targeted=None
         if target is not None:
-            s=out['series'][target];targeted={k:deepcopy(s[k]) for k in (target_identity,'lineStyle','symbolSize','showSymbol') if k in s}
-            for key in ('line_width','symbol_size','show_symbol'):values.pop(key,None)
+            s=out['series'][target];targeted={k:deepcopy(s[k]) for k in (target_identity,'lineStyle','areaStyle','symbolSize','showSymbol') if k in s}
+            for key in ('line_width','symbol_size','show_symbol','fill_opacity','area_gradient'):values.pop(key,None)
         elif line_type is not _UNSET:
             # Global line dash is retained through existing native style patches.
             targeted=[{k:deepcopy(s[k]) for k in ('id','lineStyle') if k in s} for s in out.get('series',[]) if s.get('type')=='line']
@@ -388,6 +403,9 @@ class Chart:
                 generated=isinstance(zooms,list) and any(isinstance(z,dict) and str(z.get('id','')).startswith('vi-adaptive-') for z in zooms)
                 if zoom is False and generated and 'media' not in authored:continue
                 branch.setdefault('option',{})['dataZoom']=deepcopy(out.get('dataZoom',[]))
+                if zoom is True and generated and 'media' not in authored and 'legend' not in authored:
+                    position=values.get('legend',self._recipe.get('args',{}).get('legend') if self._recipe else None)
+                    if position in (None,'auto','bottom',True):branch['option'].setdefault('legend',{}).update(top='auto',bottom=50)
                 branches.append(branch)
             out['media']=branches
             if self._recipe and 'xAxis' in out and 'yAxis' in out:
@@ -395,6 +413,11 @@ class Chart:
                 automatic=design_option(selected)
                 feature=automatic.get('toolbox',{}).get('feature',{}).get('dataZoom',dict(show=bool(zoom)))
                 out.setdefault('toolbox',{}).setdefault('feature',{})['dataZoom']=deepcopy(feature)
+            if zoom is True and self._recipe and 'xAxis' in out and 'yAxis' in out:
+                args=merge(self._recipe.get('args',{}),values)
+                if args.get('padding') is None and 'grid' not in authored:out.setdefault('grid',{})['bottom']=96
+                if args.get('legend') in (None,'auto','bottom',True) and 'legend' not in authored:
+                    out.setdefault('legend',{}).update(top='auto',bottom=50)
             if zoom is False and self._recipe and 'xAxis' in out and 'yAxis' in out:
                 args=merge(self._recipe.get('args',{}),values)
                 if args.get('padding') is None:out.setdefault('grid',{})['bottom']=automatic.get('grid',{}).get('bottom',65)
@@ -456,7 +479,7 @@ class Chart:
             result._frame_ops=prior
         result._selection_keys=self._selection_keys
         if 'design' in values and self._recipe:
-            persistent={k:v for k,v in self._recipe.get('args',{}).items() if k in ('palette','font_size','font_family','background','foreground','padding','legend','zoom','labels','tooltip','x_formatter','y_formatter','z_formatter','secondary_formatter','tooltip_formatter','tooltip_digits') and k not in values}
+            persistent={k:v for k,v in self._recipe.get('args',{}).items() if k in ('fill_opacity','area_gradient','palette','font_size','font_family','background','foreground','padding','legend','zoom','labels','tooltip','x_formatter','y_formatter','z_formatter','secondary_formatter','tooltip_formatter','tooltip_digits') and k not in values}
             if persistent:result=result.customize(**persistent)
         return result
     def to_spec(self) -> dict:

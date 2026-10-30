@@ -2,6 +2,16 @@
 
 **Prepared data. A visual identity. An experience you can keep editing.**
 
+## Areas and Heatmaps — richer visuals, simpler controls
+
+| Actual installed Area | Actual installed Heatmap |
+|---|---|
+| ![Area: clear boundary, transparent fade, supplied missing-data gap](man/figures/visual-excellence-2/area-after.png) | ![Heatmap: supplied values, gaps and native color scale](man/figures/visual-excellence-2/heatmap-after.png) |
+
+Create → Customize → Save remains the workflow. Areas now keep a clear boundary without permanent marker clutter; named fill opacity/gradient edits are reusable and targeted. Heatmaps accept familiar data/x/y/value calls, explicit domains and cell borders, with readable sparse labels and native collision hiding. Supplied numbers and missingness stay intact.
+
+[Actual atlases, conceptual targets, R/Python code and limitations](inst/examples/visual-excellence-2) · [Before/after and themed gallery](GALLERY.md#areas-and-heatmaps-visual-excellence-20).
+
 ![Actual installed VI: a complete Nocturne experience with coordinated navigation, native area zoom, supplied plan, unit trade-offs and intensity](man/figures/spectacular-defaults/nocturne.png)
 
 **A finished experience, not four disconnected charts.** The same visual identity now carries through the canvas, cards, tabs, legends, tooltips and supplied-state navigation. Chart-aware labels, native hover, useful dense-series zoom and image export remain available by default; scientific values are supplied, never inferred by VI.

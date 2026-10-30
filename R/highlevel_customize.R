@@ -14,6 +14,8 @@
 #' @param chart A retained VI chart.
 #' @param series One exact rendered series name or stable id; ambiguity refuses VI_SERIES.
 #' @param line_type solid, dashed or dotted for the targeted line.
+#' @param fill_opacity Area fill alpha from zero to one; optionally target one series.
+#' @param area_gradient Logical native vertical fade for existing area series; explicit native paint remains available.
 #' @param title,theme,palette Common display settings.
 #' @param x_label,y_label,secondary_label Axis titles.
 #' @param x_rotate Optional x tick-label rotation.
@@ -44,7 +46,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  secondary_label=NULL,x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
- color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL,series=NULL,line_type=NULL) {
+ color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL,series=NULL,line_type=NULL,fill_opacity=NULL,area_gradient=NULL) {
   provided<-names(match.call())
   if(inherits(chart,"vi_proxy")) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
@@ -72,6 +74,16 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("theme"%in%provided) {
     resolved<-.vi_public_theme(theme)
     if(!is.null(resolved$design)) {chart<-vi_design_apply(chart,resolved$design,resolved$registry);provided<-setdiff(provided,"theme")}
+  }
+  if(any(c("fill_opacity","area_gradient")%in%provided)) {
+    .vi_parameter_number(fill_opacity,"fill_opacity",0,1)
+    if("area_gradient"%in%provided).vi_parameter_flag(area_gradient,"area_gradient")
+    option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
+    hits<-which(vapply(option$series,function(s)identical(s$type,"line")&&!is.null(s$areaStyle),logical(1)))
+    if("series"%in%provided){target<-which(vapply(option$series,function(s)identical(s$id,series),logical(1)));if(!length(target))target<-which(vapply(option$series,function(s)identical(s$name,series),logical(1)));if(length(target)!=1L)stop("VI_SERIES: missing or ambiguous target",call.=FALSE);hits<-intersect(hits,target)}
+    if(!length(hits))stop("VI_STYLE: fill settings require an existing area series",call.=FALSE)
+    patches<-lapply(seq_along(option$series),function(i){s<-option$series[[i]];p<-Filter(Negate(is.null),list(id=s$id,name=s$name,type=s$type));if(i%in%hits){a<-list();if("fill_opacity"%in%provided)a$opacity<-fill_opacity;if("area_gradient"%in%provided){color<-s$lineStyle$color;if(is.null(color))color<-s$itemStyle$color;if(is.null(color))color<-option$color[[(i-1)%%length(option$color)+1L]];if(!is.character(color))stop("VI_STYLE: use native areaStyle for custom paint",call.=FALSE);a$color<-if(isTRUE(area_gradient)).vi_area_gradient(color) else color};p$areaStyle<-a};p})
+    native<-.vi_presentation_merge(list(series=patches),if(is.null(native))list() else native);provided<-union(setdiff(provided,c("fill_opacity","area_gradient")),"native")
   }
   if("series"%in%provided) {
     .vi_hl_text(series,"series",FALSE)

@@ -20,7 +20,7 @@
  patch$series<-lapply(ss,function(s){
   z<-list(type=s$type)
   if(s$type%in%c("line","scatter"))z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self")
-  if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-if(category)TRUE else !dense;if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
+  if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-if(!is.null(s$areaStyle))FALSE else if(category)TRUE else !dense;if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
   if(s$type=="bar") {z$barMaxWidth<-52;z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self",itemStyle=list(shadowBlur=12,shadowColor="rgba(20,40,70,0.18)"))}
   z
  })

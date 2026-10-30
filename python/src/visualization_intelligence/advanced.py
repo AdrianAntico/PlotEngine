@@ -128,11 +128,27 @@ def Distribution(dt: Any,x: str,y: str,*,kind: str = 'density',title=None,**sett
     return c
 
 
-def Heatmap(dt: Any,XVar: str,YVar: str,ZVar: str,*,title=None,**settings) -> Chart:
+def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=None,x=None,y=None,value=None,
+            title=None,domain=None,cell_border_width: float=.5,cell_border_color: str | None=None,**settings) -> Chart:
+    """Supplied matrix cells, native color scale and explicit ordering; no clustering/imputation."""
+    from .charts import _mapping_aliases
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
+    if value is not None:
+        if ZVar is not None:raise VIError('VI_ARGUMENT: supply ZVar or value, not both')
+        ZVar=value
+    import math
+    if type(cell_border_width) not in (int,float) or not math.isfinite(cell_border_width) or cell_border_width<0:raise VIError('VI_HEATMAP: cell_border_width must be finite and nonnegative')
+    if cell_border_color is not None and (not isinstance(cell_border_color,str) or not cell_border_color):raise VIError('VI_HEATMAP: cell_border_color requires a color string')
+    if domain is not None and (not isinstance(domain,(tuple,list)) or len(domain)!=2 or any(type(v)not in (int,float)or not math.isfinite(v)for v in domain)or domain[0]>=domain[1]):raise VIError('VI_HEATMAP: domain requires two finite increasing numbers')
     d=frame(dt);s,_=transport(d,[XVar,YVar,ZVar]);xs=list(dict.fromkeys(s[XVar]));ys=list(dict.fromkeys(s[YVar]));xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
     rows=[[xi[x],yi[y],v] for x,y,v in zip(s[XVar],s[YVar],s[ZVar])];values=[v for v in s[ZVar] if v is not None]
-    option=dict(xAxis=dict(type='category',data=xs),yAxis=dict(type='category',data=ys),visualMap=dict(min=min(values,default=0),max=max(values,default=1),calculable=True),series=[dict(type='heatmap',id='vi:heatmap',data=rows)])
-    return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),title=title,**settings)
+    option=dict(xAxis=dict(type='category',data=xs,splitArea=dict(show=False)),yAxis=dict(type='category',data=ys,splitArea=dict(show=False)),
+                grid=dict(top=85,bottom=110,left=70,right=35,containLabel=True),tooltip=dict(trigger='item',confine=True),
+                visualMap=dict(min=domain[0] if domain is not None else min(values,default=0),max=domain[1] if domain is not None else max(values,default=1),calculable=True,orient='horizontal',left='center',bottom=18,itemWidth=14,itemHeight=150),
+                series=[dict(type='heatmap',id='vi:heatmap',data=rows,label=dict(show=len(rows)<=100,formatter='{@[2]}'),labelLayout=dict(hideOverlap=True),
+                             itemStyle=dict(borderWidth=cell_border_width,**(dict(borderColor=cell_border_color)if cell_border_color else {})),
+                             emphasis=dict(itemStyle=dict(borderWidth=2,borderColor='#94a3b8'),focus='self'))])
+    return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color),title=title,**settings)
 
 
 def Candles(dt: Any,XVar: str,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,title=None,**settings) -> Chart:
