@@ -62,6 +62,16 @@ Networks draw the supplied nodes and directed links. Short names on a circular l
 
 [R and Python programs, screenshots, and limitations](inst/examples/relations-atlas) · [Gallery](GALLERY.md#networks-and-flows) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## States and transitions — supplied directions and weights
+
+![Installed Studio transition matrix, with the self-transition of 2 and Review to Hold at 0](man/figures/transitions-atlas/observed-r/desktop/states-studio/matrix.png)
+
+![Installed Aurora process, with the supplied returns route](man/figures/transitions-atlas/observed-r/desktop/scene-layered/scene.png)
+
+R transition boards keep every supplied cell in the matrix, including a self-transition and a zero, and draw the other weights on directed arcs. The focused state is the one named in `focus`. Holding lines leave a supplied gap open. Scene boards place the supplied process in groups, and an explicit relationship color stays on that route. Python draws the same state table as rounded chips, including the self-loop.
+
+[R and Python programs, screenshots, and limitations](inst/examples/transitions-atlas) · [Gallery](GALLERY.md#states-and-transitions) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |

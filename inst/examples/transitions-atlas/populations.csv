@@ -1,0 +1,10 @@
+state,time,value
+intake,0,12
+intake,1,9
+intake,2,7
+review,0,3
+review,1,5
+review,2,4
+hold,0,1
+hold,1,1
+hold,2,2

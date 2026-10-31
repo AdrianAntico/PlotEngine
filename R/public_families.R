@@ -169,7 +169,11 @@ Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=N
  views<-vi_transition_views(states,transitions,holding,populations,focus)
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  views<-lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings)))
- if(match.arg(display)=="tabs")vi_tabs(views,titles=names(views)) else vi_board(views,columns=columns)
+ if(match.arg(display)=="tabs")vi_tabs(views,titles=names(views)) else {
+  panels<-views
+  if(is.numeric(height)&&length(height)==1L&&is.finite(height)&&height>0) panels<-lapply(views,function(chart)vi_panel(chart,height=paste0(height,"px")))
+  vi_board(panels,columns=columns)
+ }
 }
 
 Evolution <- function(dt,XVar,YVar,time,keys,scenario=NULL,type=c("line","bar","area","scatter"),layers=list(),interval=1000,loop=FALSE,autoplay=FALSE,playback_group=NULL,frame_registry=NULL,index=1L,navigation="auto",frame_order="time",selection=TRUE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {

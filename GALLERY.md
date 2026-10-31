@@ -106,6 +106,24 @@ The same flows at 390 pixels keep Report visible and leave Hold as a hairline.
 
 [Programs, interactions, and limitations](inst/examples/relations-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## States and transitions
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/transitions-atlas).
+
+| Installed matrix | Installed directed transitions |
+|---|---|
+| ![Intake to Review is 6, and Intake to Intake is 2](man/figures/transitions-atlas/observed-r/desktop/states-studio/matrix.png) | ![Review to Hold stays 0](man/figures/transitions-atlas/observed-r/desktop/states-studio/network.png) |
+
+| Supplied process | Supplied returns color |
+|---|---|
+| ![Request through Archive, with the returns route](man/figures/transitions-atlas/observed-r/desktop/scene-layered/scene.png) | ![The returns route stays #aa3377](man/figures/transitions-atlas/observed-r/desktop/scene-marked/scene.png) |
+
+The same directed transitions at 390 pixels keep the four states and hide the arc numbers.
+
+![Narrow directed transitions](man/figures/transitions-atlas/observed-r/narrow/states-studio/network.png)
+
+[Programs, interactions, and limitations](inst/examples/transitions-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

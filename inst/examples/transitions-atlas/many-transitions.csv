@@ -1,0 +1,8 @@
+from,to,value
+intake,screen,8
+screen,review,5
+review,revise,3
+revise,review,2
+review,approve,0
+approve,archive,4
+intake,intake,6

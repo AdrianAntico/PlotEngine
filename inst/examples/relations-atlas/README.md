@@ -2,7 +2,7 @@
 
 Create, customize, save, and reopen through the installed public packages. These are chart experiences. The tables are illustrative relationship fixtures. A link prints the supplied endpoints and the supplied weight. The charts do not compute centrality, a community, a path length, a flow total, a conserved balance, or a transition probability.
 
-`Network` and `Sankey` exist in R and Python. Python `Network` calls `Scene`. R `vi_network` and `vi_sankey` are the lower-level constructors. Scene and the R transition matrix are a later pass.
+`Network` and `Sankey` exist in R and Python. Python `Network` calls `Scene`. R `vi_network` and `vi_sankey` are the lower-level constructors. State boards, self-transitions, and process scenes are in the [transitions atlas](../transitions-atlas).
 
 ## Reproduce
 
@@ -115,4 +115,4 @@ At 390 pixels the heading and the scientific subtitle wrap, and Report stays in 
 - A 390-pixel frame wraps long placed names against the nodes.
 - Python graph nodes use one theme color. R cycles the palette through 24 nodes.
 - Python symbol size stays 35. R steps the default size with the node count.
-- Scene and the R transition matrix are not given a separate visual treatment here.
+- State boards and process scenes are in the transitions atlas.

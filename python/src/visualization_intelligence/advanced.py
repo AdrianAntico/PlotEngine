@@ -391,8 +391,66 @@ def Network(nodes: Any,relationships: Any,**settings) -> Chart:
     return Scene(nodes,relationships,**settings)
 
 
-def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',source: str='source',target: str='target',**settings) -> Chart:
-    return Scene(states,transitions,id=id,label=label,source=source,target=target,**settings)
+def _state_size(n_nodes: int) -> list[int]:
+    """Display size of a state chip. It is not a supplied weight."""
+    if n_nodes<=6:return [36,22]
+    if n_nodes<=12:return [30,18]
+    return [22,14]
+
+
+def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',source: str='source',target: str='target',value: str | None=None,x: str | None=None,y: str | None=None,layout: str | None=None,title=None,selection_group: str | None=None,**settings) -> Chart:
+    """Directed state changes. Self-loops stay. Weights stay the supplied column."""
+    d=frame(states);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
+    supplied_ids=s[id]
+    if any(v is None for v in supplied_ids) or len(set(supplied_ids))!=len(supplied_ids):raise VIError('VI_IDENTITY: process nodes require distinct non-null supplied IDs')
+    node_ids=set(supplied_ids)
+    chip=_state_size(len(supplied_ids))
+    marks=[]
+    for i,n in enumerate(s[id]):
+        m=dict(id=str(n),name=s.get(label,s[id])[i],viKey=key[i],symbol='roundRect',symbolSize=chip)
+        if x and y:m.update(x=s[x][i],y=s[y][i])
+        marks.append(m)
+    edges=frame(transitions);columns(edges,[source,target]);src,_=transport(edges,[source,target]+([value] if value else []))
+    if any(v not in node_ids for c in (source,target) for v in src[c]):raise VIError('VI_RELATIONSHIP: endpoint missing from supplied nodes')
+    links=[]
+    for i,(a,b) in enumerate(zip(src[source],src[target])):
+        shown=src[value][i] if value else None
+        link=dict(source=str(a),target=str(b),lineStyle=dict(curveness=0.85 if a==b else 0.18))
+        if shown is not None:link['value']=shown
+        links.append(link)
+    n_nodes=len(marks)
+    chosen=layout or ('none' if x and y else 'circular')
+    if n_nodes<=8:force=dict(repulsion=480,edgeLength=150,gravity=0.06,friction=0.7)
+    elif n_nodes<=24:force=dict(repulsion=320,edgeLength=120,gravity=0.1,friction=0.65)
+    else:force=dict(repulsion=180,edgeLength=72,gravity=0.18,friction=0.6)
+    series=dict(type='graph',id='vi:transitions',layout=chosen,roam=True,draggable=True,selectedMode='single',
+                symbol='roundRect',symbolSize=chip,data=marks,links=links,edgeSymbol=['none','arrow'],edgeSymbolSize=11,
+                label=dict(show=True,position='right',distance=8,fontWeight=600,fontSize=12,width=96,overflow='break'),
+                labelLayout=dict(hideOverlap=False),force=force,
+                emphasis=dict(focus='adjacency',scale=True),
+                blur=dict(itemStyle=dict(opacity=0.28),lineStyle=dict(opacity=0.1)),
+                lineStyle=dict(width=1.6,opacity=0.72),left=28,right=128,top=88,bottom=36)
+    if value and len(links)<=12:
+        series['edgeLabel']=dict(show=True,formatter='{c}',fontSize=11,fontWeight=600)
+    longest=max((len(str(mark['name'])) for mark in marks), default=0)
+    if chosen=='circular' and longest<=16:
+        series['circular']=dict(rotateLabel=False)
+        series.update(left=72,right=72,top=104,bottom=88)
+    elif chosen=='none' and longest>16:
+        _place_graph_labels(marks, settings)
+        series['label']['width']=168
+        series['label']['overflow']='break'
+        series.update(left=36,right=36,top=128,bottom=72)
+    option=dict(tooltip=dict(trigger='item',confine=True,formatter=_RELATION_TIP),aria=dict(enabled=True,decal=dict(show=False)),series=[series])
+    if 'media' not in (settings.get('native') or {}):
+        option['media']=[dict(query=dict(maxWidth=420),option=dict(
+            title=dict(textStyle=dict(width=220,overflow='break'),subtextStyle=dict(width=220,overflow='break')),
+            series=[dict(left=28,right=28,top=112,bottom=72,label=dict(fontSize=11,width=84),edgeLabel=dict(show=False))]))]
+    args=dict(states={'data_ref':'states'},transitions={'data_ref':'transitions'},id=id,label=label,source=source,target=target,value=value,x=x,y=y,layout=layout,selection_group=selection_group)
+    if title is not None:args['title']=title
+    c=_chart(option,'Transitions',{'states':d,'transitions':edges},args=args,title=title,**settings)
+    if selection_group:c._controls['group']=selection_group
+    return c
 
 
 def _contrast_edge_labels(option: dict, ink: str) -> dict:

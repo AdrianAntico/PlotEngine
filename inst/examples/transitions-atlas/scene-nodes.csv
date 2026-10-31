@@ -1,0 +1,6 @@
+id,label,group
+request,Request,intake
+screen,Screen,intake
+revise,Revise,review
+approve,Approve,review
+archive,Archive,review

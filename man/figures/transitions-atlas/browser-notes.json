@@ -1,0 +1,1464 @@
+[
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-studio",
+    "panel": "matrix",
+    "file": "observed-r/desktop/states-studio/matrix.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Review",
+        "Review -> Hold",
+        "Hold -> Archive",
+        "Intake -> Intake",
+        "Archive -> Review"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 2
+        },
+        {
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": [],
+    "matrix_tip": {
+      "shown": [
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6"
+      ],
+      "sample": [
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6"
+      ]
+    }
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-studio",
+    "panel": "network",
+    "file": "observed-r/desktop/states-studio/network.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "source": "state-4",
+          "target": "state-2",
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": [],
+    "node_tip": {
+      "shown": [
+        "Intake -> Review: 6\nIntake",
+        "Intake -> Review: 6\nIntake",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake"
+      ],
+      "sample": [
+        "Intake -> Review: 6\nIntake",
+        "Intake -> Review: 6\nIntake",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake -> Review: 6",
+        "Intake",
+        "Intake",
+        "Intake"
+      ]
+    },
+    "edge_tip": {
+      "point": {
+        "x": 665.9878206318137,
+        "y": 642.2116579482135
+      },
+      "probed": "Review -> Hold: 0",
+      "text": [
+        "Review -> Hold: 0",
+        "Review -> Hold: 0",
+        "Review -> Hold: 0",
+        "Review -> Hold: 0",
+        "Review -> Hold: 0"
+      ]
+    }
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-long",
+    "panel": "matrix",
+    "file": "observed-r/desktop/states-long/matrix.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "North Atlantic winter station -> Coastal archive notebook",
+        "Coastal archive notebook -> Quarterly holding desk",
+        "Quarterly holding desk -> Published annual report",
+        "North Atlantic winter station -> North Atlantic winter station"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "North Atlantic winter station -> Coastal archive notebook",
+          "value": 6
+        },
+        {
+          "name": "Coastal archive notebook -> Quarterly holding desk",
+          "value": 0
+        },
+        {
+          "name": "Quarterly holding desk -> Published annual report",
+          "value": 3
+        },
+        {
+          "name": "North Atlantic winter station -> North Atlantic winter station",
+          "value": 2
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-long",
+    "panel": "network",
+    "file": "observed-r/desktop/states-long/network.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": true,
+      "names": [
+        "North Atlantic winter station",
+        "Coastal archive notebook",
+        "Quarterly holding desk",
+        "Published annual report"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "North Atlantic winter station -> Coastal archive notebook",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Coastal archive notebook -> Quarterly holding desk",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Quarterly holding desk -> Published annual report",
+          "value": 3
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-many",
+    "panel": "matrix",
+    "file": "observed-r/desktop/states-many/matrix.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Screen",
+        "Screen -> Review",
+        "Review -> Revise",
+        "Revise -> Review",
+        "Review -> Approve",
+        "Approve -> Archive",
+        "Intake -> Intake"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Screen",
+          "value": 8
+        },
+        {
+          "name": "Screen -> Review",
+          "value": 5
+        },
+        {
+          "name": "Review -> Revise",
+          "value": 3
+        },
+        {
+          "name": "Revise -> Review",
+          "value": 2
+        },
+        {
+          "name": "Review -> Approve",
+          "value": 0
+        },
+        {
+          "name": "Approve -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 6
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-many",
+    "panel": "network",
+    "file": "observed-r/desktop/states-many/network.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Screen",
+        "Review",
+        "Revise",
+        "Approve",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Screen",
+          "value": 8
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Screen -> Review",
+          "value": 5
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Review -> Revise",
+          "value": 3
+        },
+        {
+          "source": "state-4",
+          "target": "state-3",
+          "name": "Revise -> Review",
+          "value": 2
+        },
+        {
+          "source": "state-3",
+          "target": "state-5",
+          "name": "Review -> Approve",
+          "value": 0
+        },
+        {
+          "source": "state-5",
+          "target": "state-6",
+          "name": "Approve -> Archive",
+          "value": 4
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-curves",
+    "panel": "matrix",
+    "file": "observed-r/desktop/states-curves/matrix.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Review",
+        "Review -> Hold",
+        "Hold -> Archive",
+        "Intake -> Intake",
+        "Archive -> Review"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 2
+        },
+        {
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-curves",
+    "panel": "network",
+    "file": "observed-r/desktop/states-curves/network.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "source": "state-4",
+          "target": "state-2",
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-curves",
+    "panel": "holding",
+    "file": "observed-r/desktop/states-curves/holding.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "line",
+      "id": "holding-1",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": "circle",
+      "edgeLabel": false,
+      "names": [
+        null,
+        null,
+        null
+      ],
+      "links": [],
+      "cells": [],
+      "title": "Holding-time observations"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-curves",
+    "panel": "population",
+    "file": "observed-r/desktop/states-curves/population.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "line",
+      "id": "population-1",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": "circle",
+      "edgeLabel": false,
+      "names": [
+        null,
+        null,
+        null
+      ],
+      "links": [],
+      "cells": [],
+      "title": "Supplied state populations"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "scene-layered",
+    "panel": "scene",
+    "file": "observed-r/desktop/scene-layered/scene.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "custom",
+      "id": "vi-scene-groups",
+      "layout": null,
+      "selectedMode": "multiple",
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "group:intake",
+        "group:review"
+      ],
+      "links": [],
+      "cells": [],
+      "title": "Supplied process"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "scene-marked",
+    "panel": "scene",
+    "file": "observed-r/desktop/scene-marked/scene.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "custom",
+      "id": "vi-scene-groups",
+      "layout": null,
+      "selectedMode": "multiple",
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "group:intake",
+        "group:review"
+      ],
+      "links": [],
+      "cells": [],
+      "title": "Supplied marked route"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-reopened",
+    "panel": "matrix",
+    "file": "observed-r/desktop/states-reopened/matrix.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Review",
+        "Review -> Hold",
+        "Hold -> Archive",
+        "Intake -> Intake",
+        "Archive -> Review"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 2
+        },
+        {
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "page": "states-reopened",
+    "panel": "network",
+    "file": "observed-r/desktop/states-reopened/network.png",
+    "info": {
+      "width": 1398,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "source": "state-4",
+          "target": "state-2",
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "page": "states-circular",
+    "panel": "states",
+    "file": "observed-python/desktop/states-circular/states.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "id": "vi:transitions",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "roundRect",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "intake",
+          "target": "review",
+          "name": null,
+          "value": 6
+        },
+        {
+          "source": "review",
+          "target": "hold",
+          "name": null,
+          "value": 0
+        },
+        {
+          "source": "hold",
+          "target": "archive",
+          "name": null,
+          "value": 4
+        },
+        {
+          "source": "intake",
+          "target": "intake",
+          "name": null,
+          "value": 2
+        },
+        {
+          "source": "archive",
+          "target": "review",
+          "name": null,
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Supplied state changes"
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "page": "states-long",
+    "panel": "states",
+    "file": "observed-python/desktop/states-long/states.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "id": "vi:transitions",
+      "layout": "none",
+      "selectedMode": "single",
+      "symbol": "roundRect",
+      "edgeLabel": true,
+      "names": [
+        "North Atlantic winter station",
+        "Coastal archive notebook",
+        "Quarterly holding desk",
+        "Published annual report"
+      ],
+      "links": [
+        {
+          "source": "field",
+          "target": "report",
+          "name": null,
+          "value": 6
+        },
+        {
+          "source": "report",
+          "target": "hold",
+          "name": null,
+          "value": 0
+        },
+        {
+          "source": "hold",
+          "target": "done",
+          "name": null,
+          "value": 3
+        },
+        {
+          "source": "field",
+          "target": "field",
+          "name": null,
+          "value": 2
+        }
+      ],
+      "cells": [],
+      "title": "Supplied placed states"
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "page": "states-many",
+    "panel": "states",
+    "file": "observed-python/desktop/states-many/states.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "id": "vi:transitions",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "roundRect",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Screen",
+        "Review",
+        "Revise",
+        "Approve",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "intake",
+          "target": "screen",
+          "name": null,
+          "value": 8
+        },
+        {
+          "source": "screen",
+          "target": "review",
+          "name": null,
+          "value": 5
+        },
+        {
+          "source": "review",
+          "target": "revise",
+          "name": null,
+          "value": 3
+        },
+        {
+          "source": "revise",
+          "target": "review",
+          "name": null,
+          "value": 2
+        },
+        {
+          "source": "review",
+          "target": "approve",
+          "name": null,
+          "value": 0
+        },
+        {
+          "source": "approve",
+          "target": "archive",
+          "name": null,
+          "value": 4
+        },
+        {
+          "source": "intake",
+          "target": "intake",
+          "name": null,
+          "value": 6
+        }
+      ],
+      "cells": [],
+      "title": "Supplied state changes"
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "page": "states-native",
+    "panel": "states",
+    "file": "observed-python/desktop/states-native/states.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "id": "vi:transitions",
+      "layout": "circular",
+      "selectedMode": "multiple",
+      "symbol": "circle",
+      "edgeLabel": true,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "intake",
+          "target": "review",
+          "name": null,
+          "value": 6
+        },
+        {
+          "source": "review",
+          "target": "hold",
+          "name": null,
+          "value": 0
+        },
+        {
+          "source": "hold",
+          "target": "archive",
+          "name": null,
+          "value": 4
+        },
+        {
+          "source": "intake",
+          "target": "intake",
+          "name": null,
+          "value": 2
+        },
+        {
+          "source": "archive",
+          "target": "review",
+          "name": null,
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Native state symbol"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-studio",
+    "panel": "matrix",
+    "file": "observed-r/narrow/states-studio/matrix.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Review",
+        "Review -> Hold",
+        "Hold -> Archive",
+        "Intake -> Intake",
+        "Archive -> Review"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 2
+        },
+        {
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-studio",
+    "panel": "network",
+    "file": "observed-r/narrow/states-studio/network.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": false,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "source": "state-4",
+          "target": "state-2",
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-long",
+    "panel": "matrix",
+    "file": "observed-r/narrow/states-long/matrix.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "North Atlantic winter station -> Coastal archive notebook",
+        "Coastal archive notebook -> Quarterly holding desk",
+        "Quarterly holding desk -> Published annual report",
+        "North Atlantic winter station -> North Atlantic winter station"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "North Atlantic winter station -> Coastal archive notebook",
+          "value": 6
+        },
+        {
+          "name": "Coastal archive notebook -> Quarterly holding desk",
+          "value": 0
+        },
+        {
+          "name": "Quarterly holding desk -> Published annual report",
+          "value": 3
+        },
+        {
+          "name": "North Atlantic winter station -> North Atlantic winter station",
+          "value": 2
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-long",
+    "panel": "network",
+    "file": "observed-r/narrow/states-long/network.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": false,
+      "names": [
+        "North Atlantic winter station",
+        "Coastal archive notebook",
+        "Quarterly holding desk",
+        "Published annual report"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "North Atlantic winter station -> Coastal archive notebook",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Coastal archive notebook -> Quarterly holding desk",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Quarterly holding desk -> Published annual report",
+          "value": 3
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-many",
+    "panel": "matrix",
+    "file": "observed-r/narrow/states-many/matrix.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Screen",
+        "Screen -> Review",
+        "Review -> Revise",
+        "Revise -> Review",
+        "Review -> Approve",
+        "Approve -> Archive",
+        "Intake -> Intake"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Screen",
+          "value": 8
+        },
+        {
+          "name": "Screen -> Review",
+          "value": 5
+        },
+        {
+          "name": "Review -> Revise",
+          "value": 3
+        },
+        {
+          "name": "Revise -> Review",
+          "value": 2
+        },
+        {
+          "name": "Review -> Approve",
+          "value": 0
+        },
+        {
+          "name": "Approve -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 6
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-many",
+    "panel": "network",
+    "file": "observed-r/narrow/states-many/network.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": false,
+      "names": [
+        "Intake",
+        "Screen",
+        "Review",
+        "Revise",
+        "Approve",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Screen",
+          "value": 8
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Screen -> Review",
+          "value": 5
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Review -> Revise",
+          "value": 3
+        },
+        {
+          "source": "state-4",
+          "target": "state-3",
+          "name": "Revise -> Review",
+          "value": 2
+        },
+        {
+          "source": "state-3",
+          "target": "state-5",
+          "name": "Review -> Approve",
+          "value": 0
+        },
+        {
+          "source": "state-5",
+          "target": "state-6",
+          "name": "Approve -> Archive",
+          "value": 4
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "scene-layered",
+    "panel": "scene",
+    "file": "observed-r/narrow/scene-layered/scene.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "custom",
+      "id": "vi-scene-groups",
+      "layout": null,
+      "selectedMode": "multiple",
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "group:intake",
+        "group:review"
+      ],
+      "links": [],
+      "cells": [],
+      "title": "Supplied process"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-reopened",
+    "panel": "matrix",
+    "file": "observed-r/narrow/states-reopened/matrix.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "heatmap",
+      "id": "transitions",
+      "layout": null,
+      "selectedMode": null,
+      "symbol": null,
+      "edgeLabel": false,
+      "names": [
+        "Intake -> Review",
+        "Review -> Hold",
+        "Hold -> Archive",
+        "Intake -> Intake",
+        "Archive -> Review"
+      ],
+      "links": [],
+      "cells": [
+        {
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "name": "Intake -> Intake",
+          "value": 2
+        },
+        {
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "title": "Transition matrix"
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "page": "states-reopened",
+    "panel": "network",
+    "file": "observed-r/narrow/states-reopened/network.png",
+    "info": {
+      "width": 348,
+      "height": 560,
+      "type": "graph",
+      "id": "state-network",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "circle",
+      "edgeLabel": false,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "state-1",
+          "target": "state-2",
+          "name": "Intake -> Review",
+          "value": 6
+        },
+        {
+          "source": "state-2",
+          "target": "state-3",
+          "name": "Review -> Hold",
+          "value": 0
+        },
+        {
+          "source": "state-3",
+          "target": "state-4",
+          "name": "Hold -> Archive",
+          "value": 4
+        },
+        {
+          "source": "state-4",
+          "target": "state-2",
+          "name": "Archive -> Review",
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Directed transitions"
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "page": "states-circular",
+    "panel": "states",
+    "file": "observed-python/narrow/states-circular/states.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "graph",
+      "id": "vi:transitions",
+      "layout": "circular",
+      "selectedMode": "single",
+      "symbol": "roundRect",
+      "edgeLabel": false,
+      "names": [
+        "Intake",
+        "Review",
+        "Hold",
+        "Archive"
+      ],
+      "links": [
+        {
+          "source": "intake",
+          "target": "review",
+          "name": null,
+          "value": 6
+        },
+        {
+          "source": "review",
+          "target": "hold",
+          "name": null,
+          "value": 0
+        },
+        {
+          "source": "hold",
+          "target": "archive",
+          "name": null,
+          "value": 4
+        },
+        {
+          "source": "intake",
+          "target": "intake",
+          "name": null,
+          "value": 2
+        },
+        {
+          "source": "archive",
+          "target": "review",
+          "name": null,
+          "value": 1
+        }
+      ],
+      "cells": [],
+      "title": "Supplied state changes"
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "page": "states-long",
+    "panel": "states",
+    "file": "observed-python/narrow/states-long/states.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "graph",
+      "id": "vi:transitions",
+      "layout": "none",
+      "selectedMode": "single",
+      "symbol": "roundRect",
+      "edgeLabel": false,
+      "names": [
+        "North Atlantic winter station",
+        "Coastal archive notebook",
+        "Quarterly holding desk",
+        "Published annual report"
+      ],
+      "links": [
+        {
+          "source": "field",
+          "target": "report",
+          "name": null,
+          "value": 6
+        },
+        {
+          "source": "report",
+          "target": "hold",
+          "name": null,
+          "value": 0
+        },
+        {
+          "source": "hold",
+          "target": "done",
+          "name": null,
+          "value": 3
+        },
+        {
+          "source": "field",
+          "target": "field",
+          "name": null,
+          "value": 2
+        }
+      ],
+      "cells": [],
+      "title": "Supplied placed states"
+    },
+    "errors": []
+  }
+]

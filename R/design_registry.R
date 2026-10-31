@@ -169,6 +169,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(identical(cmap[[1L]]$orient,"vertical")) { if(is.null(native_grid$right))patch$grid$right<-max(patch$grid$right,136) }
    else if(is.null(native_grid$bottom))patch$grid$bottom<-max(patch$grid$bottom,112)
   }
+  transition_matrix<-any(vapply(.vi_config_components(option$series),function(s) is.list(s)&&identical(s$id,"transitions"),logical(1)))
+  if(isTRUE(transition_matrix)) {
+   for(key in c("left","right","bottom")) if(is.numeric(option$grid[[key]])&&length(option$grid[[key]])==1L) patch$grid[[key]]<-option$grid[[key]]
+   if(is.numeric(option$grid$top)&&length(option$grid$top)==1L&&is.numeric(patch$grid$top)&&length(patch$grid$top)==1L) patch$grid$top<-max(option$grid$top, patch$grid$top)
+  }
  }
  axis<-list(axisLabel=list(fontSize=size,hideOverlap=TRUE),splitLine=list(show=design$style!="minimal"))
  axis$axisLabel$color<-fg;axis$nameTextStyle<-list(color=fg,fontSize=size);axis$nameGap<-40
@@ -181,6 +186,15 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
   axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(startsWith(key,"x"))24 else 40
   patch[[key]]<-if(single).vi_object_merge(prior_axis,axis) else lapply(prior_axis,function(a).vi_object_merge(a,axis))
+ }
+ if(any(vapply(.vi_config_components(option$series),function(s) is.list(s)&&identical(s$id,"transitions"),logical(1)))) {
+  labels<-c(unlist(option$yAxis$data,use.names=FALSE),unlist(option$xAxis$data,use.names=FALSE))
+  longest<-if(length(labels)) max(nchar(as.character(labels))) else 0
+  if(is.finite(longest)&&longest>16) {
+   if(is.numeric(patch$grid$left)&&length(patch$grid$left)==1L&&patch$grid$left<=95) patch$grid$left<-168
+   if(is.list(patch$yAxis)) { patch$yAxis$axisLabel$width<-148; patch$yAxis$axisLabel$overflow<-"break" }
+   if(is.list(patch$xAxis)) { patch$xAxis$axisLabel$width<-96; patch$xAxis$axisLabel$overflow<-"break" }
+  }
  }
  # Role patches are resolved by the existing configuration owner, without copying
  # supplied series/data into a second native configuration representation.
