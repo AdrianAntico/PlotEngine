@@ -199,4 +199,113 @@ stopifnot(identical(unlist(desc$panels[[1]]$widget$x$option$xAxis$data, use.name
 stopifnot(isTRUE(desc$panels[[2]]$widget$x$option$xAxis$inverse))
 stopifnot(same_number(desc$panels[[1]]$widget$x$option$series[[1]]$data[[1]]$value[[3]], 0))
 
+# Same supplied rows and the same mappings. Only the theme changes.
+# The minimal call omits the theme; the resolver selects Studio.
+themes <- c("studio", "nocturne", "editorial", "aurora", "copper", "ink")
+theme_color <- function(name) vi_design_inspect(vi_designs(), name)$settings$colors[[1]]
+vector_minimal <- Vectors(sparse, "x", "y", "xend", "yend")
+save_open(vector_minimal, "vectors-minimal")
+stopifnot(identical(vector_minimal$option$title$text, "Supplied vectors"))
+stopifnot(vector_minimal$display$height == 720)
+stopifnot(identical(vector_minimal$option$grid$width, 620))
+stopifnot(identical(vector_minimal$option$series[[1]]$data[[1]]$name, "1"))
+stopifnot(identical(tolower(vector_minimal$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color("studio"))))
+for (theme in themes) {
+  opened <- save_open(Vectors(sparse, "x", "y", "xend", "yend", design = theme), paste0("vectors-theme-", theme))
+  stopifnot(identical(opened$option$series[[1]]$data[[1]]$coords, vector_minimal$option$series[[1]]$data[[1]]$coords))
+  stopifnot(identical(opened$option$series[[1]]$data[[6]]$coords[[1]], opened$option$series[[1]]$data[[6]]$coords[[2]]))
+  stopifnot(identical(tolower(opened$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color(theme))))
+  stopifnot(identical(opened$option$title$text, "Supplied vectors"))
+}
+vector_custom <- save_open(Vectors(sparse, "x", "y", "xend", "yend", id = "name", title = "Named vectors", height = 560, native = list(
+  xAxis = list(min = -1, max = 4), yAxis = list(min = -1, max = 2)
+)), "vectors-custom")
+stopifnot(identical(vector_custom$option$series[[1]]$data[[1]]$name, "east"))
+stopifnot(identical(tolower(vector_custom$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color("studio"))))
+stopifnot(is.null(vector_custom$option$grid$width))
+stopifnot(same_number(vector_custom$option$series[[1]]$data[[1]]$coords[[2]][[1]], 2))
+stopifnot(identical(vector_custom$display$height, 560))
+
+forest_minimal <- Forest(forest, "label", "estimate", "lower", "upper")
+save_open(forest_minimal, "forest-minimal")
+stopifnot(identical(forest_minimal$option$title$text, "Supplied effect intervals"))
+stopifnot(identical(forest_minimal$option$title$subtext, "supplied interval; level unspecified"))
+stopifnot(identical(forest_minimal$option$xAxis$name, "estimate"))
+stopifnot(forest_minimal$display$height == 472)
+stopifnot(is.null(forest_minimal$option$series[[2]]$markLine))
+stopifnot(same_number(forest_minimal$option$series[[2]]$data[[1]]$viEstimate, 1.25))
+stopifnot(is.infinite(1 / forest_minimal$option$series[[2]]$data[[2]]$viEstimate))
+stopifnot(1 / forest_minimal$option$series[[2]]$data[[2]]$viEstimate < 0)
+for (theme in themes) {
+  opened <- save_open(Forest(forest, "label", "estimate", "lower", "upper", design = theme), paste0("forest-theme-", theme))
+  stopifnot(same_number(opened$option$series[[2]]$data[[1]]$viEstimate, 1.25))
+  stopifnot(identical(opened$option$series[[2]]$data[[1]]$itemStyle$color, theme_color(theme)))
+  stopifnot(identical(opened$option$title$subtext, "supplied interval; level unspecified"))
+  stopifnot(is.null(opened$option$series[[2]]$markLine))
+}
+forest_custom <- save_open(Forest(forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied intervals", x_label = "effect, supplied units", color = "#7c3aed", point_size = 14, line_width = 5, height = 520), "forest-custom")
+stopifnot(identical(forest_custom$option$title$subtext, "supplied interval; level unspecified · Reference 0"))
+stopifnot(identical(forest_custom$option$xAxis$name, "effect, supplied units"))
+stopifnot(identical(forest_custom$option$series[[2]]$markLine$data[[1]]$xAxis, 0))
+stopifnot(identical(forest_custom$option$series[[2]]$itemStyle$color, "#7c3aed"))
+stopifnot(is.null(forest_custom$option$series[[2]]$data[[1]]$itemStyle$color))
+stopifnot(same_number(forest_custom$option$series[[2]]$data[[1]]$viEstimate, 1.25))
+stopifnot(identical(forest_custom$display$height, 520))
+
+ternary_minimal <- Ternary(ternary, "a", "b", "c")
+save_open(ternary_minimal, "ternary-minimal")
+stopifnot(identical(ternary_minimal$option$title$text, "Supplied compositions"))
+stopifnot(ternary_minimal$display$height == 720)
+stopifnot(identical(ternary_minimal$option$grid$width, 620))
+stopifnot(identical(ternary_minimal$option$series[[4]]$data[[4]]$name, "4"))
+stopifnot(same_number(ternary_minimal$option$series[[4]]$data[[4]]$value[[3]], 0.6))
+stopifnot(same_number(ternary_minimal$option$series[[4]]$data[[4]]$value[[4]], 0.3))
+stopifnot(same_number(ternary_minimal$option$series[[4]]$data[[4]]$value[[5]], 0.1))
+for (theme in themes) {
+  opened <- save_open(Ternary(ternary, "a", "b", "c", design = theme), paste0("ternary-theme-", theme))
+  stopifnot(same_number(opened$option$series[[4]]$data[[4]]$value[[3]], 0.6))
+  stopifnot(identical(opened$option$series[[4]]$data[[1]]$itemStyle$color, theme_color(theme)))
+  stopifnot(identical(opened$option$series[[4]]$data[[4]]$name, "4"))
+}
+ternary_custom <- save_open(Ternary(ternary, "a", "b", "c", id = "name", title = "Named fractions", color = "#aa0000", point_size = 20, height = 560), "ternary-custom")
+stopifnot(identical(ternary_custom$option$series[[4]]$data[[4]]$name, "interior"))
+stopifnot(same_number(ternary_custom$option$series[[4]]$data[[4]]$value[[1]], 0.3 + 0.05))
+stopifnot(identical(ternary_custom$option$series[[4]]$itemStyle$color, "#aa0000"))
+stopifnot(is.null(ternary_custom$option$series[[4]]$data[[4]]$itemStyle$color))
+stopifnot(identical(ternary_custom$option$grid$width, 520))
+stopifnot(identical(ternary_custom$display$height, 560))
+
+surface_cell <- function(board, index) board$panels[[1]]$widget$x$option$series[[1]]$data[[index]]$value[[3]]
+surface_minimal <- SurfaceViews(field, "x", "y", "v")
+save_open(surface_minimal, "surface-minimal")
+stopifnot(identical(surface_minimal$panels[[1]]$height, "562px"))
+stopifnot(identical(surface_minimal$panels[[2]]$height, "302px"))
+stopifnot(identical(surface_minimal$panels[[1]]$widget$x$option$grid$width, 372L))
+stopifnot(identical(surface_minimal$panels[[1]]$widget$x$option$grid$top, 112L))
+stopifnot(is.na(surface_cell(surface_minimal, 1)))
+stopifnot(same_number(surface_cell(surface_minimal, 2), 1 + 2^-52))
+stopifnot(same_number(surface_cell(surface_minimal, 3), 0))
+stopifnot(is.infinite(1 / surface_cell(surface_minimal, 4)))
+stopifnot(1 / surface_cell(surface_minimal, 4) < 0)
+surface_ramp <- function(board) {
+  scale <- board$panels[[1]]$widget$x$option$visualMap
+  if (is.null(names(scale))) scale <- scale[[1]]
+  unlist(scale$inRange$color)
+}
+surface_aurora <- NULL
+for (theme in themes) {
+  opened <- save_open(SurfaceViews(field, "x", "y", "v", design = theme), paste0("surface-theme-", theme))
+  if (identical(theme, "aurora")) surface_aurora <- opened
+  stopifnot(is.na(surface_cell(opened, 1)))
+  stopifnot(same_number(surface_cell(opened, 2), 1 + 2^-52))
+  stopifnot(identical(opened$panels[[1]]$widget$x$option$grid$width, 372L))
+  stopifnot(identical(opened$panels[[1]]$height, "562px"))
+}
+stopifnot(!identical(surface_ramp(surface_minimal), surface_ramp(surface_aurora)))
+surface_custom <- save_open(SurfaceViews(field, "x", "y", "v", height = 560), "surface-custom")
+stopifnot(identical(surface_custom$panels[[1]]$height, "437px"))
+stopifnot(identical(surface_custom$panels[[2]]$height, "235px"))
+stopifnot(identical(surface_custom$panels[[1]]$widget$x$option$grid$width, 240L))
+stopifnot(same_number(surface_cell(surface_custom, 2), 1 + 2^-52))
+
 cat("Public R geometry create/save/reopen/export; supplied coordinates exact\n")

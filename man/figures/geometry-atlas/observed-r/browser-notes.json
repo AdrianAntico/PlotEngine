@@ -619,6 +619,1644 @@
         }
       ],
       "png": "man/figures/geometry-atlas/observed-r/desktop/surface-editorial.png"
+    },
+    "r:vectors-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-minimal.png"
+    },
+    "r:vectors-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-theme-studio.png"
+    },
+    "r:vectors-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-theme-nocturne.png"
+    },
+    "r:vectors-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-theme-editorial.png"
+    },
+    "r:vectors-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-theme-aurora.png"
+    },
+    "r:vectors-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-theme-copper.png"
+    },
+    "r:vectors-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-theme-ink.png"
+    },
+    "r:vectors-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1,
+            "max": 4,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 2,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/vectors-custom.png"
+    },
+    "r:forest-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#2458A6"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-minimal.png"
+    },
+    "r:forest-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#2458A6"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-theme-studio.png"
+    },
+    "r:forest-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#63D5FF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-theme-nocturne.png"
+    },
+    "r:forest-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#773F66"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-theme-editorial.png"
+    },
+    "r:forest-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#57F2CF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-theme-aurora.png"
+    },
+    "r:forest-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#EAA76C"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-theme-copper.png"
+    },
+    "r:forest-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#223047"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-theme-ink.png"
+    },
+    "r:forest-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 5,
+              "color": "#7c3aed"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 14,
+              "width": null,
+              "color": "#7c3aed"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-custom.png"
+    },
+    "r:ternary-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-minimal.png"
+    },
+    "r:ternary-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-theme-studio.png"
+    },
+    "r:ternary-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#397796"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-theme-nocturne.png"
+    },
+    "r:ternary-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#B99BAB"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-theme-editorial.png"
+    },
+    "r:ternary-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#2F8B7D"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-theme-aurora.png"
+    },
+    "r:ternary-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#876242"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-theme-copper.png"
+    },
+    "r:ternary-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#9097A3"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-theme-ink.png"
+    },
+    "r:ternary-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 20,
+              "width": null,
+              "color": "#aa0000"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/ternary-custom.png"
+    },
+    "r:surface-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-minimal.png"
+    },
+    "r:surface-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-theme-studio.png"
+    },
+    "r:surface-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-theme-nocturne.png"
+    },
+    "r:surface-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-theme-editorial.png"
+    },
+    "r:surface-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-theme-aurora.png"
+    },
+    "r:surface-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-theme-copper.png"
+    },
+    "r:surface-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-theme-ink.png"
+    },
+    "r:surface-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/surface-custom.png"
+    },
+    "r:forest-minimal-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#223047"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/desktop/forest-minimal-reopened.png"
     }
   },
   "narrow": {
@@ -1241,6 +2879,1644 @@
         }
       ],
       "png": "man/figures/geometry-atlas/observed-r/narrow/surface-editorial.png"
+    },
+    "r:vectors-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-minimal.png"
+    },
+    "r:vectors-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-theme-studio.png"
+    },
+    "r:vectors-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-theme-nocturne.png"
+    },
+    "r:vectors-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-theme-editorial.png"
+    },
+    "r:vectors-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-theme-aurora.png"
+    },
+    "r:vectors-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-theme-copper.png"
+    },
+    "r:vectors-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 14,
+              "width": 2.2,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-theme-ink.png"
+    },
+    "r:vectors-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 22,
+              "width": 3.2,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1,
+            "max": 4,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 2,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/vectors-custom.png"
+    },
+    "r:forest-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#2458A6"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-minimal.png"
+    },
+    "r:forest-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#2458A6"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-theme-studio.png"
+    },
+    "r:forest-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#63D5FF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-theme-nocturne.png"
+    },
+    "r:forest-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#773F66"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-theme-editorial.png"
+    },
+    "r:forest-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#57F2CF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-theme-aurora.png"
+    },
+    "r:forest-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#EAA76C"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-theme-copper.png"
+    },
+    "r:forest-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#223047"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-theme-ink.png"
+    },
+    "r:forest-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 5,
+              "color": "#7c3aed"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 14,
+              "width": null,
+              "color": "#7c3aed"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-custom.png"
+    },
+    "r:ternary-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-minimal.png"
+    },
+    "r:ternary-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-theme-studio.png"
+    },
+    "r:ternary-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#397796"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-theme-nocturne.png"
+    },
+    "r:ternary-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#B99BAB"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-theme-editorial.png"
+    },
+    "r:ternary-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#2F8B7D"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-theme-aurora.png"
+    },
+    "r:ternary-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#876242"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-theme-copper.png"
+    },
+    "r:ternary-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#9097A3"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 18,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-theme-ink.png"
+    },
+    "r:ternary-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": null,
+              "width": 3,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": null,
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 20,
+              "width": null,
+              "color": "#aa0000"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/ternary-custom.png"
+    },
+    "r:surface-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-minimal.png"
+    },
+    "r:surface-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-theme-studio.png"
+    },
+    "r:surface-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-theme-nocturne.png"
+    },
+    "r:surface-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-theme-editorial.png"
+    },
+    "r:surface-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-theme-aurora.png"
+    },
+    "r:surface-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-theme-copper.png"
+    },
+    "r:surface-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-theme-ink.png"
+    },
+    "r:surface-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 14,
+              "width": 2.75,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/surface-custom.png"
+    },
+    "r:forest-minimal-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": null,
+              "width": 3.25,
+              "color": "#223047"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 16,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-r/narrow/forest-minimal-reopened.png"
     }
   },
   "interactions": {
@@ -1260,6 +4536,18 @@
       "errors": [],
       "tooltip": "interior",
       "tip": "man/figures/geometry-atlas/observed-r/desktop/ternary-studio-tip.png",
+      "selected": null
+    },
+    "r:vectors-minimal": {
+      "errors": [],
+      "tooltip": "1\nStart: (0, 0)\nEnd: (2, 0)",
+      "tip": "man/figures/geometry-atlas/observed-r/desktop/vectors-minimal-tip.png",
+      "selected": null
+    },
+    "r:forest-minimal": {
+      "errors": [],
+      "tooltip": "alpha\nsupplied interval; level unspecified\nEstimate: 1.25\nLower: 0.8\nUpper: 1.7",
+      "tip": "man/figures/geometry-atlas/observed-r/desktop/forest-minimal-tip.png",
       "selected": null
     }
   }

@@ -84,11 +84,11 @@ Each variable keeps the axis and the range it was given. A zero stays on that ax
 
 ## Scientific geometry — supplied vectors, intervals, compositions, and grids
 
-![Installed Studio vectors, with east from (0, 0) to (2, 0)](man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio.png)
+![First call: supplied vectors on Studio, with the first arrow from (0, 0) to (2, 0)](man/figures/geometry-atlas/observed-r/desktop/vectors-minimal.png)
 
-![Installed Aurora surface board, with the missing cell left open](man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png)
+![The same arrows on Nocturne. Only the theme changed.](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-nocturne.png)
 
-R draws supplied vector endpoints, supplied interval bounds, supplied ternary components, and a supplied grid with its cross-sections. A zero-length vector has no shaft. An interval with both endpoints empty is a point. A ternary point that does not sum to 1 stays at its supplied projection. A missing grid cell stays missing. Python draws the same interval table. There is no Python constructor for planar vectors, ternary coordinates, or this surface board. A two-column surface board shares one frame, with the grid across the top and the sections beneath it. Sparse charts add a supplied-value table and a theme color per mark. Reference words sit in the interval subtitle, and the subtitle does not invent a confidence level. An equal-aspect square is not stretched to fill a wide frame, a four-cell grid stays a small square beside its table, and a dispatched vector selection does not change the captured stroke.
+R draws supplied vector endpoints, supplied interval bounds, supplied ternary components, and a supplied grid with its cross-sections. A zero-length vector has no shaft. An interval with both endpoints empty is a point. A ternary point that does not sum to 1 stays at its supplied projection. A missing grid cell stays missing. The first call passes those columns and nothing else. Studio, a title, a height, the mark size, and a table of the supplied values come from the resolver. The six themes are Studio, Nocturne, Editorial, Aurora, Copper, and Ink. The same rows keep the same coordinates when only the theme changes. Python draws the same interval table and has no constructor for planar vectors, ternary coordinates, or this surface board. A two-column surface board shares one frame. An omitted height uses a 372-pixel square for these four cells. An explicit height of 560 keeps that square at 240. An equal-aspect square is not stretched across the page, and a dispatched vector selection does not change the captured stroke.
 
 [R and Python programs, screenshots, and limitations](inst/examples/geometry-atlas) · [Gallery](GALLERY.md#scientific-geometry) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 

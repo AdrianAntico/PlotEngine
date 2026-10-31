@@ -91,7 +91,7 @@ _RELATION_TIP=library_js("function(p){var d=p.data||{};var edge=p.dataType==='ed
 def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,
            keys: str | list[str] | None = None, selection_group: str | None = None,
            selection: str = 'multiple', selection_scope: str = 'row',
-           tooltip_fields: list[str] | None = None, width: str | int = '100%', height: str | int = 460, **settings) -> Chart:
+           tooltip_fields: list[str] | None = None, width: str | int = '100%', height: str | int | None = None, **settings) -> Chart:
     """Represent supplied intervals with the common identity/tooltip lifecycle.
 
     Estimates and bounds are supplied; no interval or confidence level is inferred.
@@ -105,7 +105,10 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
         raise VIError('VI_SELECTION: selection_group requires a nonempty name')
     if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
         raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')
-    d=frame(dt);key_cols=[keys] if isinstance(keys,str) else list(keys or [])
+    d=frame(dt)
+    if title is None:title='Supplied effect intervals'
+    if height is None:height=max(440, min(780, 160+d.height*52))
+    key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     mapped=[estimate,label,lower,upper];extras=[n for n in dict.fromkeys(tooltip_fields or []) if n not in mapped]
     columns(d,key_cols);source,schema=transport(d,mapped+extras)
     rows=[list(v) for v in zip(*(source[n] for n in mapped+extras))]
@@ -129,7 +132,7 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
             "var name=v.length>1&&v[1]!=null?v[1]:(p.name||'');"
             "return name+'<br>Estimate: '+shown(v[0])+'<br>Lower: '+shown(v[2])+'<br>Upper: '+shown(v[3]);}"
         )
-    option=dict(animation=False,tooltip=tooltip,xAxis=dict(type='value'),yAxis=dict(type='category',data=source[label],inverse=True),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),series=[series])
+    option=dict(animation=False,title=dict(text=title,subtext='supplied interval; level unspecified'),tooltip=tooltip,xAxis=dict(type='value',name=estimate,nameLocation='middle',nameGap=32),yAxis=dict(type='category',data=source[label],inverse=True),grid=dict(left=100,right=40,bottom=64,top=65,containLabel=True),series=[series])
     if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,symbol='none',data=[dict(xAxis=reference)],label=dict(formatter='Reference '+format(reference, 'g')),lineStyle=dict(type='dashed',color='#64748b'))))
     args=dict(reference=reference)
     if tooltip_fields is not None:args['tooltip_fields']=list(tooltip_fields)

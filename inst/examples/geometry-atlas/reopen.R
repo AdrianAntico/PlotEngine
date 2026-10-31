@@ -45,4 +45,15 @@ stopifnot(identical(night$option$series[[1]]$data[[2]]$lineStyle$color, nocturne
 stopifnot(grepl("^nocturne@", night$controls$theme))
 vi_save(night, file.path(out, "vectors-reopened.rds"))
 vi_save(vi_open(file.path(out, "vectors-reopened.rds")), file.path(out, "vectors-reopened.html"))
+
+minimal <- vi_open(file.path(src, "forest-minimal.rds"))
+minimal_estimate <- minimal$option$series[[2]]$data[[1]]$viEstimate
+minimal_subtitle <- minimal$option$title$subtext
+recolored <- vi_customize(minimal, theme = "ink")
+stopifnot(identical(recolored$option$series[[2]]$data[[1]]$viEstimate, minimal_estimate))
+stopifnot(identical(recolored$option$title$subtext, minimal_subtitle))
+stopifnot(is.null(recolored$option$series[[2]]$markLine))
+stopifnot(identical(recolored$option$series[[2]]$data[[1]]$itemStyle$color, vi_design_inspect(vi_designs(), "ink")$settings$colors[[1]]))
+vi_save(recolored, file.path(out, "forest-minimal-reopened.rds"))
+vi_save(vi_open(file.path(out, "forest-minimal-reopened.rds")), file.path(out, "forest-minimal-reopened.html"))
 cat("reopened geometry charts\n")

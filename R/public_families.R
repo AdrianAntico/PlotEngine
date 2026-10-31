@@ -257,9 +257,11 @@ Histogram <- function(dt,Lower,Upper,Count,closure="unspecified",ClosureVar=NULL
 
 SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  views<-vi_surface_views(dt,XVar,YVar,ZVar,at_x=at_x,at_y=at_y)
+ # Omitted height uses a taller instrument so a small grid can grow. An explicit height wins.
+ instrument<-is.numeric(columns)&&length(columns)==1L&&!is.na(columns)&&columns==2
+ if(is.null(height)&&isTRUE(instrument)) height<-720
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  finished<-lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings)))
- instrument<-is.numeric(columns)&&length(columns)==1L&&!is.na(columns)&&columns==2
  if(!isTRUE(instrument)) return(vi_board(finished,columns=columns))
  px<-function(fraction,floor_px,fallback) {
   n<-NA_real_
@@ -275,7 +277,7 @@ SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=
  ),columns=2L,gap="0px",frame="instrument")
 }
 
-Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title="Supplied vectors",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title,native=native)
  if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))&&nrow(dt)<=12L) height<-720
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))

@@ -22,4 +22,14 @@ edited.save(path)
 again = vi.open_chart(path)
 assert next(item for item in again.option["series"] if item.get("id") == "vi:interval")["data"] == before
 again.export(out / "forest-reopened.html")
+minimal = vi.open_chart(src / "forest-minimal.vi")
+before_minimal = next(item for item in minimal.option["series"] if item.get("id") == "vi:interval")["data"]
+recolored = minimal.customize(theme="ink")
+after_minimal = next(item for item in recolored.option["series"] if item.get("id") == "vi:interval")["data"]
+assert after_minimal == before_minimal
+assert recolored.option["title"]["subtext"] == "supplied interval; level unspecified"
+assert all(item.get("id") != "vi:reference" for item in recolored.option["series"])
+assert recolored.option["series"][0]["itemStyle"]["color"].lower() == vi.designs().get("ink")["colors"][0].lower()
+recolored.save(out / "forest-minimal-reopened.vi")
+vi.open_chart(out / "forest-minimal-reopened.vi").export(out / "forest-minimal-reopened.html")
 print("reopened python forest on aurora")

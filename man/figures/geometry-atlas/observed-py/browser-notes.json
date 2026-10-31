@@ -151,6 +151,284 @@
         }
       ],
       "png": "man/figures/geometry-atlas/observed-py/desktop/forest-reopened.png"
+    },
+    "py:forest-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-minimal.png"
+    },
+    "py:forest-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-theme-studio.png"
+    },
+    "py:forest-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-theme-nocturne.png"
+    },
+    "py:forest-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-theme-editorial.png"
+    },
+    "py:forest-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-theme-aurora.png"
+    },
+    "py:forest-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-theme-copper.png"
+    },
+    "py:forest-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-theme-ink.png"
+    },
+    "py:forest-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#aa0000"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#E58B42"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-custom.png"
+    },
+    "py:forest-minimal-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-minimal-reopened.png"
     }
   },
   "narrow": {
@@ -305,6 +583,284 @@
         }
       ],
       "png": "man/figures/geometry-atlas/observed-py/narrow/forest-reopened.png"
+    },
+    "py:forest-minimal": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-minimal.png"
+    },
+    "py:forest-theme-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-theme-studio.png"
+    },
+    "py:forest-theme-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-theme-nocturne.png"
+    },
+    "py:forest-theme-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-theme-editorial.png"
+    },
+    "py:forest-theme-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-theme-aurora.png"
+    },
+    "py:forest-theme-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-theme-copper.png"
+    },
+    "py:forest-theme-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-theme-ink.png"
+    },
+    "py:forest-custom": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#aa0000"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#E58B42"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-custom.png"
+    },
+    "py:forest-minimal-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-minimal-reopened.png"
     }
   },
   "interactions": {
@@ -312,6 +868,12 @@
       "errors": [],
       "tooltip": "alpha\nEstimate: 1.25\nLower: 0.8\nUpper: 1.7",
       "tip": "man/figures/geometry-atlas/observed-py/desktop/forest-sparse-studio-tip.png",
+      "selected": null
+    },
+    "py:forest-minimal": {
+      "errors": [],
+      "tooltip": "alpha\nEstimate: 1.25\nLower: 0.8\nUpper: 1.7",
+      "tip": "man/figures/geometry-atlas/observed-py/desktop/forest-minimal-tip.png",
       "selected": null
     }
   }

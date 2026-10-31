@@ -66,3 +66,39 @@ def test_forest_keeps_supplied_rows_and_adapts_ink():
     )
     assert len(_interval(many)["data"]) == 30
     assert _interval(many)["data"][29][0] == 29
+
+
+def test_omitted_forest_arguments_use_the_public_defaults():
+    rows = pl.DataFrame({
+        "label": [f"r{i}" for i in range(6)],
+        "estimate": [1.25, -0.0, 0.4, 0.2, 0.1, -0.3],
+        "lower": [0.8, -0.35, None, 0.0, -0.1, -0.5],
+        "upper": [1.7, 0.2, None, 0.4, 0.3, -0.1],
+    })
+    bare = vi.Forest(rows, "label", "estimate", "lower", "upper")
+    studio = vi.Forest(rows, "label", "estimate", "lower", "upper", theme="studio")
+    night = vi.Forest(rows, "label", "estimate", "lower", "upper", theme="nocturne")
+    assert bare.height == 472
+    assert bare.option["title"]["text"] == "Supplied effect intervals"
+    assert bare.option["title"]["subtext"] == "supplied interval; level unspecified"
+    assert bare.option["xAxis"]["name"] == "estimate"
+    assert _interval(bare)["data"][0][:4] == [1.25, "r0", 0.8, 1.7]
+    assert math.copysign(1.0, _interval(bare)["data"][1][0]) == -1
+    assert _interval(bare)["data"][2][2] is None
+    assert all(item.get("id") != "vi:reference" for item in bare.option["series"])
+    assert _interval(studio)["data"] == _interval(bare)["data"]
+    assert _interval(studio)["itemStyle"]["color"].lower() == _interval(bare)["itemStyle"]["color"].lower()
+    assert _interval(night)["data"] == _interval(bare)["data"]
+    assert _interval(night)["itemStyle"]["color"].lower() == "#63d5ff"
+    pinned = vi.Forest(
+        rows, "label", "estimate", "lower", "upper",
+        reference=0, title="Supplied intervals", height=520, x_label="effect, supplied units",
+        native={"series": [{"itemStyle": {"color": "#aa0000"}}]},
+    )
+    assert pinned.height == 520
+    assert pinned.option["title"]["text"] == "Supplied intervals"
+    assert pinned.option["title"]["subtext"] == "supplied interval; level unspecified · Reference 0"
+    assert pinned.option["xAxis"]["name"] == "effect, supplied units"
+    assert _interval(pinned)["itemStyle"]["color"] == "#aa0000"
+    assert "palette" not in str(_interval(pinned)["renderItem"])
+    assert _interval(pinned)["data"][0][0] == 1.25

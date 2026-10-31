@@ -146,15 +146,27 @@ The same long names at 390 pixels break under the axes. The stored labels stay w
 
 Installed Chromium captures of HTML exported by the [atlas](inst/examples/geometry-atlas).
 
-| Installed vectors | Installed intervals |
+These four are the first public call: required columns, no theme, no title, and no height. Studio is the omitted theme.
+
+| Supplied vectors | Supplied intervals |
 |---|---|
-| ![East runs from (0, 0) to (2, 0)](man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio.png) | ![Alpha is 1.25 on 0.8 to 1.7, and gamma is a point](man/figures/geometry-atlas/observed-r/desktop/forest-sparse-studio.png) |
+| ![First arrow from (0, 0) to (2, 0)](man/figures/geometry-atlas/observed-r/desktop/vectors-minimal.png) | ![Alpha is 1.25 on 0.8 to 1.7, and gamma is a point](man/figures/geometry-atlas/observed-r/desktop/forest-minimal.png) |
 
 | Supplied compositions | Supplied grid |
 |---|---|
-| ![Interior fractions 0.6, 0.3, and 0.1](man/figures/geometry-atlas/observed-r/desktop/ternary-studio.png) | ![The missing cell stays open](man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png) |
+| ![Interior fractions 0.6, 0.3, and 0.1](man/figures/geometry-atlas/observed-r/desktop/ternary-minimal.png) | ![The missing cell stays open](man/figures/geometry-atlas/observed-r/desktop/surface-minimal.png) |
 
-The same long interval labels at 390 pixels break, and the stored names stay whole. The reference words sit in the subtitle, so they do not cross an interval. Python draws the interval table and prints the estimate with both endpoints on hover. Planar vectors, ternary coordinates, and the surface board are R constructors. The surface grid and its two sections share one frame. A four-cell grid stays a 240-pixel square beside its cell table, and an equal-aspect square is not stretched across the page. A dispatched vector selection does not change the captured stroke. These shots are installed output, not a claim that the family matches the concept dashboard.
+The same vector rows on the other five themes. Coordinates stay the supplied endpoints.
+
+| Nocturne | Editorial | Aurora |
+|---|---|---|
+| ![Nocturne vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-nocturne.png) | ![Editorial vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-editorial.png) | ![Aurora vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-aurora.png) |
+
+| Copper | Ink | Python intervals |
+|---|---|---|
+| ![Copper vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-copper.png) | ![Ink vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-ink.png) | ![Python Forest, theme omitted](man/figures/geometry-atlas/observed-py/desktop/forest-minimal.png) |
+
+The same long interval labels at 390 pixels break, and the stored names stay whole. The reference words sit in the subtitle only when a reference was supplied, so they do not cross an interval. Python draws the interval table and prints the estimate with both endpoints on hover. Planar vectors, ternary coordinates, and the surface board are R constructors. The surface grid and its two sections share one frame. An omitted surface height draws these four cells as a 372-pixel square. An explicit height of 560 keeps the 240-pixel square. An equal-aspect square is not stretched across the page. A dispatched vector selection does not change the captured stroke. These shots are installed output, not a claim that the family matches the concept dashboard.
 
 ![Narrow long interval labels](man/figures/geometry-atlas/observed-r/narrow/forest-long-editorial.png)
 

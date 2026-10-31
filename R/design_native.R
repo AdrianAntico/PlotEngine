@@ -320,6 +320,8 @@
  .vi_inspector_card("Supplied rows", c("id","estimate","lower","upper"), rows, inks, fg, quiet, accent, dark, right=20, top=96)
 }
 .vi_ternary_plate <- function(series, colors, fg, quiet, accent, dark, left) {
+ # Without an identity column the constructor keeps a numeric matrix. Row numbers name those supplied points.
+ if(is.matrix(series$data)) series$data<-lapply(seq_len(nrow(series$data)), function(i) list(name=as.character(i), value=as.list(series$data[i,])))
  heads<-vapply(series$dimensions, function(d) if(is.list(d)&&is.character(d$displayName)&&length(d$displayName)==1L) d$displayName else "", "")
  heads<-heads[nzchar(heads)]
  if(length(heads)!=3L) heads<-c("a","b","c")
@@ -638,6 +640,9 @@
    pseries$itemStyle$borderWidth<-2.5
    pseries$itemStyle$shadowBlur<-if(ternary_n<=12&&isTRUE(dark)) 10 else 0
    pseries$itemStyle$shadowColor<-.vi_wash(accent, 0.3)
+   if(is.null(own)&&ternary_n<=12&&is.matrix(s$data)&&.vi_hex_is(s$itemStyle$color, "#2563eb")) {
+    pseries$data<-lapply(seq_len(nrow(s$data)), function(k) list(name=as.character(k), value=as.list(s$data[k,]), itemStyle=list(color=.vi_palette_ink(colors, k), borderColor=paper, borderWidth=2.5), viIdentityInk=TRUE))
+   }
    if(is.null(own)&&ternary_n<=12&&is.list(s$data)&&!is.matrix(s$data)&&(.vi_hex_is(s$itemStyle$color, "#2563eb")||.vi_data_identity(s$data))) {
     pseries$data<-lapply(seq_along(s$data), function(k) {
      item<-s$data[[k]]
@@ -813,7 +818,7 @@
   box<-function(width, top) list(left="center", right="auto", top=top, bottom="auto", width=width, height=as.integer(round(width/ratio)), containLabel=FALSE, outerBoundsMode="none")
   comp<-NULL
   for(s in ss) if(is.list(s)&&identical(s$id,"supplied-compositions")) comp<-s
-  plate<-ternary_n>0L && ternary_n<=12 && .vi_generated_plate(option$graphic) && is.list(comp$data) && !is.matrix(comp$data)
+  plate<-ternary_n>0L && ternary_n<=12 && .vi_generated_plate(option$graphic) && (is.matrix(comp$data)||(is.list(comp$data)&&!is.matrix(comp$data)))
   side<-.vi_stage_side(height, 520)
   stage_h<-as.integer(round(side/ratio))
   if(isTRUE(plate)) {
@@ -840,12 +845,22 @@
   ys<-.vi_axis_object(option$yAxis)$data
   nx<-length(xs); ny<-length(ys)
   small<-nx>0L && ny>0L && max(nx, ny)<=6L && nx*ny<=36L && .vi_generated_plate(option$graphic) && is.list(surface_series$data)
+  grown<-FALSE
   out$tooltip$confine<-TRUE
   out$title$textStyle<-list(fontSize=20, fontWeight="700")
   out$title$subtextStyle<-list(fontSize=12, width=420, overflow="break")
   if(isTRUE(small)) {
    side<-as.integer(min(420L, max(240L, 88L*max(nx, ny))))
-   out$grid<-list(left=72, right="auto", top=68, bottom="auto", width=side, height=side, containLabel=FALSE, outerBoundsMode="none")
+   # Height 560 and below keep the cell-count square. A taller chart grows it inside the hero,
+   # above the caption lift and the color bar.
+   grown<-FALSE
+   if(is.numeric(height)&&length(height)==1L&&is.finite(height)&&height>560) {
+    hero<-max(360L, as.integer(round(height*0.78)))
+    room<-hero-112L-78L
+    side<-as.integer(min(420L, max(240L, room)))
+    grown<-TRUE
+   }
+   out$grid<-list(left=72, right="auto", top=if(grown) 112L else 68, bottom="auto", width=side, height=side, containLabel=FALSE, outerBoundsMode="none")
    out$graphic<-list(.vi_surface_plate(surface_series, xs, ys, fg, geo_quiet, accent, dark, left=72+side+28))
   } else {
    out$grid$containLabel<-TRUE
@@ -855,8 +870,9 @@
    out$grid$right<-28
   }
   if(is.list(out$visualMap)) out$visualMap<-lapply(.vi_config_components(out$visualMap), function(v){
-   v$bottom<-16
+   v$bottom<-if(isTRUE(grown)) 8 else 16
    v$left<-if(isTRUE(small)) 72 else "center"
+   if(isTRUE(grown)) v$padding<-2
    if(is.null(v$orient)) v$orient<-"horizontal"
    if(is.null(v$itemWidth)) { v$itemWidth<-12; v$itemHeight<-if(isTRUE(small)) max(140L, side-48L) else 200L }
    v$textStyle<-.vi_object_merge(if(is.list(v$textStyle)) v$textStyle else list(), list(fontSize=12, fontWeight="600"))

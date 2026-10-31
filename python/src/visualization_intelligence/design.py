@@ -391,6 +391,16 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             label['fontSize']=12
             y['axisLabel']=label
         out['yAxis']=y
+    x_axis=out.get('xAxis') if isinstance(out.get('xAxis'), dict) else None
+    x_native=native.get('xAxis') if isinstance(native.get('xAxis'), dict) else {}
+    if isinstance(x_axis, dict) and x_axis.get('name') and 'nameTextStyle' not in x_native:
+        x=dict(x_axis)
+        face=dict(x.get('nameTextStyle') or {})
+        face.setdefault('color', '#f8fafc' if _paper_dark(paper) else '#172033')
+        face.setdefault('fontSize', 13)
+        face.setdefault('fontWeight', '600')
+        x['nameTextStyle']=face
+        out['xAxis']=x
     interval_index=next((i for i,s in enumerate(out['series']) if isinstance(s, dict) and s.get('id')=='vi:interval'), None)
     interval=out['series'][interval_index] if interval_index is not None else None
     interval_rows=list(interval.get('data') or []) if isinstance(interval, dict) else []
