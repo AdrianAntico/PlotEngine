@@ -22,13 +22,14 @@ Sankey <- function(dt,source="source",target="target",value="value",title=NULL,
 #' @param nodes,relationships Prepared node and edge tables. Nodes use id; edges use source/target.
 #' @param label Optional node label column.
 #' @param x,y Optional supplied position columns.
+#' @param weight Optional links-table numeric column. NULL draws topology only.
 #' @param layout Native graph layout. Supplied x/y default to none.
 #' @rdname Sankey
 #' @export
-Network <- function(nodes,relationships,label="label",x=NULL,y=NULL,
+Network <- function(nodes,relationships,label="label",x=NULL,y=NULL,weight=NULL,
  layout=if(is.null(x)&&is.null(y))"force" else "none",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,
  font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list()) {
- chart<-vi_network(vi_prepare_network(nodes,relationships),label=label,layout=layout,x=x,y=y,title=title)
+ chart<-vi_network(vi_prepare_network(nodes,relationships),label=label,weight=weight,layout=layout,x=x,y=y,title=title)
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design","registry","palette","legend","labels","font_size","font_family","padding","background","foreground","width","height","native"),envir=environment(),inherits=FALSE)))
 }

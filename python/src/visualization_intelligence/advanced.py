@@ -33,6 +33,13 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     if family=='Heatmap':out=_intensity_palette(out,(selected or {}).get('colors') or ['#2458a6'])
     if any(isinstance(s, dict) and s.get('type')=='pie' for s in out.get('series') or []):
         out=paint_pie(out,(selected or {}).get('colors'), native)
+    series_native=(native or {}).get('series')
+    series_native=series_native[0] if isinstance(series_native, list) and series_native else series_native
+    native_color=(series_native.get('itemStyle') or {}).get('color') if isinstance(series_native, dict) else None
+    if native_color is None and any(isinstance(s, dict) and s.get('type')=='sankey' for s in out.get('series') or []):
+        out=_paint_sankey(out,(selected or {}).get('colors'))
+    if any(isinstance(s, dict) and s.get('type')=='graph' for s in out.get('series') or []):
+        out=_contrast_edge_labels(out, face['ink'])
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True),**placement)
@@ -78,6 +85,7 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
     return c
 
 _INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb',c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:ink}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:ink}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:ink}}]};}""")
+_RELATION_TIP=library_js("function(p){var d=p.data||{};var edge=p.dataType==='edge'||(d.source!=null&&d.target!=null&&d.name==null);if(edge){var text=(d.source||'')+' -> '+(d.target||'');if(d.value!==undefined&&d.value!==null)text=text+': '+d.value;return text;}return d.name||p.name||'';}")
 
 def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,
            keys: str | list[str] | None = None, selection_group: str | None = None,
@@ -295,6 +303,33 @@ def Pie(dt: Any,LabelVar: str,ValueVar: str,*,hole=0,rose=False,title=None,**set
     return _chart(option,'Pie',{'data':d},dict(LabelVar=LabelVar,ValueVar=ValueVar),args=dict(hole=hole,rose=rose),title=title,**settings)
 
 
+def _place_graph_labels(marks, settings) -> None:
+    """Point a long name on the right-hand extreme back into the frame.
+
+    Layout none stretches the supplied extent to the series box. An explicit
+    series label position stays as the caller wrote it.
+    """
+    native = settings.get('native') or {}
+    series = native.get('series')
+    if isinstance(series, list):
+        series = series[0] if series else None
+    if isinstance(series, dict) and isinstance(series.get('label'), dict) and series['label'].get('position'):
+        return
+    xs = []
+    for mark in marks:
+        x = mark.get('x')
+        if isinstance(x, bool) or not isinstance(x, (int, float)):
+            return
+        xs.append(float(x))
+    span = max(xs) - min(xs) if xs else 0
+    if span <= 0:
+        return
+    hi = max(xs)
+    for mark, x in zip(marks, xs):
+        if hi - x <= span * 0.08:
+            mark['label'] = dict(position='left')
+
+
 def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
           x: str | None = None,y: str | None = None,value: str | None = None,layout: str | None = None,title=None,selection_group: str | None = None,**settings) -> Chart:
     d=frame(nodes);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
@@ -311,9 +346,40 @@ def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label'
         edges=frame(relationships);columns(edges,[source,target]);src,_=transport(edges,[source,target]+([value] if value else []));datasets['relationships']=edges
         # Structural endpoints only; supplied weights/estimates are not assessed.
         if any(v not in node_ids for c in (source,target) for v in src[c]):raise VIError('VI_RELATIONSHIP: endpoint missing from supplied nodes')
-        links=[dict(source=str(a),target=str(b),lineStyle=dict(curveness=.25 if a==b else .12),**({'value':src[value][i]} if value else {})) for i,(a,b) in enumerate(zip(src[source],src[target]))]
-    option=dict(series=[dict(type='graph',id='vi:process',layout=layout or ('none' if x and y else 'force'),roam=True,selectedMode='multiple',data=marks,links=links,
-                            edgeSymbol=['none','arrow'],label=dict(show=True),force=dict(repulsion=250,edgeLength=100))])
+        links=[]
+        for i,(a,b) in enumerate(zip(src[source],src[target])):
+            shown=src[value][i] if value else None
+            tip=f'{a} -> {b}' if shown is None else f'{a} -> {b}: {shown}'
+            link=dict(source=str(a),target=str(b),lineStyle=dict(curveness=.25 if a==b else .12),tooltip=dict(formatter=tip))
+            if shown is not None:link['value']=shown
+            links.append(link)
+    n_nodes=len(marks)
+    if n_nodes<=8:force=dict(repulsion=480,edgeLength=150,gravity=0.06,friction=0.7)
+    elif n_nodes<=24:force=dict(repulsion=320,edgeLength=120,gravity=0.1,friction=0.65)
+    else:force=dict(repulsion=180,edgeLength=72,gravity=0.18,friction=0.6)
+    series=dict(type='graph',id='vi:process',layout=layout or ('none' if x and y else 'force'),roam=True,draggable=True,
+                selectedMode='multiple',data=marks,links=links,edgeSymbol=['none','arrow'],edgeSymbolSize=12,
+                label=dict(show=True,position='right',distance=8,fontWeight=600,fontSize=12,width=96,overflow='break'),
+                labelLayout=dict(hideOverlap=True),force=force,
+                emphasis=dict(focus='adjacency',scale=True),
+                blur=dict(itemStyle=dict(opacity=0.28),lineStyle=dict(opacity=0.1)),
+                lineStyle=dict(opacity=0.62),left=24,right=128,top=78,bottom=28)
+    if value and len(links)<=12:
+        series['edgeLabel']=dict(show=True,formatter='{c}',fontSize=11,fontWeight=600)
+    longest=max((len(str(mark['name'])) for mark in marks), default=0)
+    if series['layout']=='circular' and longest<=16:
+        series['circular']=dict(rotateLabel=True)
+        series.update(left=64, right=64, top=104, bottom=104)
+    elif series['layout']=='none' and longest>16:
+        _place_graph_labels(marks, settings)
+        series['label']['width']=168
+        series['label']['overflow']='break'
+        series.update(left=36, right=36, top=128, bottom=72)
+    option=dict(tooltip=dict(trigger='item',confine=True,formatter=_RELATION_TIP),aria=dict(enabled=True,decal=dict(show=False)),series=[series])
+    if 'media' not in (settings.get('native') or {}):
+        option['media']=[dict(query=dict(maxWidth=420),option=dict(
+            title=dict(textStyle=dict(width=220,overflow='break'),subtextStyle=dict(width=220,overflow='break')),
+            series=[dict(left=36,right=36,top=118,bottom=96,label=dict(fontSize=11,width=88),edgeLabel=dict(show=False))]))]
     args=dict(nodes={'data_ref':'nodes'},id=id,label=label,source=source,target=target,x=x,y=y,value=value,layout=layout,selection_group=selection_group)
     if relationships is not None:args['relationships']={'data_ref':'relationships'}
     c=_chart(option,'Scene',datasets,args=args,title=title,**settings);
@@ -329,9 +395,57 @@ def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',s
     return Scene(states,transitions,id=id,label=label,source=source,target=target,**settings)
 
 
+def _contrast_edge_labels(option: dict, ink: str) -> dict:
+    """Color a supplied edge value with the theme ink. The number stays the supplied weight."""
+    painted=[]
+    for series in option.get('series') or []:
+        label=series.get('edgeLabel') if isinstance(series, dict) else None
+        if not isinstance(label, dict) or not label.get('show') or label.get('color'):
+            painted.append(series);continue
+        painted.append(dict(series, edgeLabel=dict(label, color=ink)))
+    return dict(option, series=painted)
+
+
+def _paint_sankey(option: dict, colors) -> dict:
+    """Color nodes from the theme palette. Link values stay the supplied weights."""
+    solids=[c for c in list(colors or []) if isinstance(c, str) and c.startswith('#')]
+    if not solids:return option
+    paper=option.get('backgroundColor') if isinstance(option.get('backgroundColor'), str) else '#ffffff'
+    painted=[]
+    for series in option.get('series') or []:
+        if not isinstance(series, dict) or series.get('type')!='sankey' or (series.get('itemStyle') or {}).get('color'):
+            painted.append(series);continue
+        nodes=[]
+        for i, node in enumerate(series.get('data') or []):
+            if not isinstance(node, dict) or (node.get('itemStyle') or {}).get('color'):
+                nodes.append(node);continue
+            style=dict(node.get('itemStyle') or {})
+            style['color']=solids[i%len(solids)]
+            if 'borderColor' not in style:style['borderColor']=paper
+            if 'borderWidth' not in style:style['borderWidth']=1
+            nodes.append(dict(node, itemStyle=style))
+        painted.append(dict(series, data=nodes))
+    return dict(option, series=painted)
+
+
 def Sankey(dt: Any,source: str,target: str,value: str,*,title=None,**settings) -> Chart:
-    d=frame(dt);s,_=transport(d,[source,target,value]);names=list(dict.fromkeys(s[source]+s[target]));links=[dict(source=a,target=b,value=v) for a,b,v in zip(s[source],s[target],s[value])]
-    return _chart(dict(series=[dict(id='vi:sankey',type='sankey',data=[dict(name=n) for n in names],links=links)]),'vi_sankey',{'data':d},dict(source=source,target=target,value=value),title=title,**settings)
+    d=frame(dt);s,_=transport(d,[source,target,value]);names=list(dict.fromkeys(s[source]+s[target]))
+    links=[dict(source=a,target=b,value=v,tooltip=dict(formatter=f'{a} -> {b}: {v}')) for a,b,v in zip(s[source],s[target],s[value])]
+    gap=18 if len(names)<=6 else 12 if len(names)<=16 else 8
+    native=settings.get('native') or {}
+    series=dict(id='vi:sankey',type='sankey',data=[dict(name=n) for n in names],links=links,
+                orient='horizontal',nodeAlign='left',nodeWidth=18,nodeGap=gap,draggable=True,selectedMode='single',
+                left=12,right=148,top=84,bottom=24,
+                lineStyle=dict(color='source',curveness=0.42,opacity=0.38),
+                label=dict(show=True,fontWeight=600,fontSize=12,width=120,overflow='break',distance=8),
+                emphasis=dict(focus='adjacency'),
+                blur=dict(itemStyle=dict(opacity=0.3),lineStyle=dict(opacity=0.08)))
+    option=dict(series=[series],tooltip=dict(trigger='item',confine=True,formatter=_RELATION_TIP),aria=dict(enabled=True,decal=dict(show=False)))
+    if 'media' not in native:
+        option['media']=[dict(query=dict(maxWidth=420),option=dict(
+            title=dict(textStyle=dict(width=210,overflow='break'),subtextStyle=dict(width=210,overflow='break')),
+            series=[dict(left=8,right=78,top=124,nodeGap=8,label=dict(fontSize=11,width=72))]))]
+    return _chart(option,'vi_sankey',{'data':d},dict(source=source,target=target,value=value),title=title,**settings)
 
 
 def _paint_box(chart: Chart) -> None:

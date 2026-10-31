@@ -160,10 +160,15 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
   }
   if (identical(type, "scatter") && is.null(a$symbolSize)) a$symbolSize <- 12
   if (identical(type, "sankey")) {
-    a$lineStyle <- .vi_object_merge(list(color = "gradient", curveness = 0.5, opacity = 0.62), if (is.null(a$lineStyle)) list() else a$lineStyle)
-    if (is.null(a$nodeWidth)) a$nodeWidth <- 16
+    a$lineStyle <- .vi_object_merge(list(color = "source", curveness = 0.42, opacity = 0.38), if (is.null(a$lineStyle)) list() else a$lineStyle)
+    if (is.null(a$nodeWidth)) a$nodeWidth <- 18
     if (is.null(a$nodeGap)) a$nodeGap <- 12
-    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, width = 108, overflow = "break"), if (is.null(a$label)) list() else a$label)
+    a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, width = 120, overflow = "break"), if (is.null(a$label)) list() else a$label)
+    if (is.null(a$itemStyle$borderColor)) {
+      if (is.null(a$itemStyle)) a$itemStyle <- list()
+      a$itemStyle$borderColor <- background
+      if (is.null(a$itemStyle$borderWidth)) a$itemStyle$borderWidth <- 1
+    }
   }
   if (identical(type, "graph")) {
     a$label <- .vi_object_merge(list(fontWeight = "600", fontSize = 12, position = "right", textBorderColor = background, textBorderWidth = 3, width = 96, overflow = "break"), if (is.null(a$label)) list() else a$label)
@@ -388,11 +393,17 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     comps <- lapply(seq_along(comps), function(i) {
       node <- comps[[i]]
       if (!is.list(node)) return(node)
-      if (is.list(node$label) && !.vi_native_color_set(native, "series", i, c("label", "color"))) {
+      if (is.list(node$label)) {
         before <- node$label$color
-        node$label$color <- text(before)
-        if (!identical(before, node$label$color) && is.character(node$label$textBorderColor) && tolower(node$label$textBorderColor) %in% c("#ffffff", "#fff")) {
-          if (!.vi_native_color_set(native, "series", i, c("label", "textBorderColor"))) node$label$textBorderColor <- "#0f172a"
+        graph <- is.character(node$type) && length(node$type) == 1L && identical(node$type, "graph")
+        if (!.vi_native_color_set(native, "series", i, c("label", "color"))) {
+          node$label$color <- text(before)
+          if (graph && (is.null(node$label$color) || isTRUE(.vi_color_dark(node$label$color)))) node$label$color <- ink
+        }
+        # A light halo from the previous paper hides the name on a dark theme.
+        white_border <- is.character(node$label$textBorderColor) && length(node$label$textBorderColor) == 1L && tolower(node$label$textBorderColor) %in% c("#ffffff", "#fff", "#f5f8fc")
+        if (white_border && !.vi_native_color_set(native, "series", i, c("label", "textBorderColor")) && (graph || !identical(before, node$label$color))) {
+          node$label$textBorderColor <- if (graph && is.character(option$backgroundColor) && length(option$backgroundColor) == 1L && !is.na(option$backgroundColor)) option$backgroundColor else "#0f172a"
         }
       }
       for (part in c("axisLabel", "title", "detail")) {

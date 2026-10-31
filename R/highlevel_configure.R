@@ -394,7 +394,7 @@ vi_plot_option <- function(x) .vi_chart_try({
   out<-.vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
   config<-x$specification$configuration
   out<-.vi_lift_dark_text(out, native=if(is.list(config)) config$native else NULL, foreground=if(is.list(config)) config$foreground else NULL)
-  .vi_sunburst_present(out)
+  .vi_relation_present(.vi_sunburst_present(out))
 })
 #' Apply or update reusable configuration on any retained chart
 #'

@@ -1,0 +1,10 @@
+source,target,value
+Intake,Design,18
+Intake,Measure,11
+Design,Draft,10
+Design,Hold,3
+Measure,Draft,6
+Measure,Review,5
+Draft,Report,14
+Review,Report,5
+Hold,Report,0

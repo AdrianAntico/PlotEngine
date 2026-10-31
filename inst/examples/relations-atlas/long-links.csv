@@ -1,0 +1,5 @@
+source,target,flow
+station,shelter,6
+station,archive,3
+shelter,notebook,4
+archive,notebook,1

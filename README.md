@@ -52,6 +52,16 @@ R treemaps name each parent and print the supplied value on each leaf. R sunburs
 
 [R programs, screenshots, and limitations](inst/examples/hierarchy-atlas) · [Gallery](GALLERY.md#hierarchies) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Networks and flows — supplied endpoints and weights
+
+![Installed Studio network, with the zero link and the 7.25 link](man/figures/relations-atlas/observed-r/desktop/network-circular.png)
+
+![Installed Editorial flows, including Hold at zero](man/figures/relations-atlas/observed-r/desktop/sankey-flows.png)
+
+Networks draw the supplied nodes and directed links. Short names on a circular layout rotate around the ring. A long placed name stays horizontal and points back into the frame. Up to twelve supplied weights print on the links, and a zero stays zero. Hover names the endpoints and that weight. Sankey ribbons use the same supplied weights. Node order is first-seen. The caption states that no aggregation, balancing, or conservation is inferred.
+
+[R and Python programs, screenshots, and limitations](inst/examples/relations-atlas) · [Gallery](GALLERY.md#networks-and-flows) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |

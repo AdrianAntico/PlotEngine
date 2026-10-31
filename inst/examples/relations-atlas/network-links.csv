@@ -1,0 +1,7 @@
+source,target,flow
+alpha,shared,7.25
+beta,shared,2
+alpha,beta,0
+shared,quiet,4
+north,shared,3
+south,quiet,1

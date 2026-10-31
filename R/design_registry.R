@@ -152,7 +152,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch$color<-lapply(palette,.vi_bar_gradient)
  } else if(!is.null(palette))patch$color<-unname(palette)
  part_types<-vapply(.vi_config_components(option$series),function(s) if(is.character(s$type)) s$type else "", "")
- if(length(palette)&&any(part_types %in% c("pie","funnel","gauge","treemap","sunburst"))) patch$color<-as.list(unname(palette))
+ if(length(palette)&&any(part_types %in% c("pie","funnel","gauge","treemap","sunburst","sankey","graph"))) patch$color<-as.list(unname(palette))
  if(!is.null(option$grid3D))patch$toolbox$show<-FALSE
  if(inherits(chart,"vi_chart")&&length(option$toolbox))patch$toolbox<-.vi_object_merge(patch$toolbox,option$toolbox)
  patch$animation<-design$interaction=="interactive"

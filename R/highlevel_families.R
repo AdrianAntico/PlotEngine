@@ -29,6 +29,20 @@
 .vi_family_intervals <- function(d,refs) {
   for(u in d$metadata$uncertainty)for(r in refs)if(identical(u$target$table,r$table)&&identical(u$target$column,r$column)) .vi_chart_stop("UNSUPPORTED_UNCERTAINTY","mapping","this family cannot omit mapped supplied intervals; use an explicit qualified interval view")
 }
+# Layout none stretches the supplied extent to the series box. A long name on
+# the right-hand extreme points back into the frame so the letters stay visible.
+.vi_graph_inward_labels <- function(nodes, series_options) {
+  authored <- is.list(series_options) && is.list(series_options$label) && !is.null(series_options$label$position)
+  if (authored || !length(nodes)) return(nodes)
+  xs <- vapply(nodes, function(z) if (is.numeric(z$x) && length(z$x) == 1L && is.finite(z$x)) z$x else NA_real_, numeric(1))
+  if (anyNA(xs) || diff(range(xs)) <= 0) return(nodes)
+  hi <- max(xs)
+  span <- hi - min(xs)
+  for (i in seq_along(nodes)) {
+    if ((hi - xs[[i]]) <= span * 0.08) nodes[[i]]$label <- list(position = "left")
+  }
+  nodes
+}
 # Edges that share a target fan apart. A single edge keeps the series curve.
 .vi_shared_target_curve <- function(links) {
   if (!length(links)) return(links)
@@ -322,6 +336,67 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   }
   list(list(query=list(maxWidth=420), option=list(title=title, series=series)))
 }
+.vi_relation_narrow <- function(option, kind) {
+  if(!is.list(option$media)) return(option)
+  hit<-which(vapply(option$media, function(m) is.list(m$query)&&identical(m$query$maxWidth, 420), logical(1)))
+  if(length(hit)!=1L) return(option)
+  title<-option$media[[hit]]$option$title
+  if(is.null(title$subtextStyle$width)) {
+    if(is.null(title)) title<-list()
+    if(is.null(title$subtextStyle)) title$subtextStyle<-list()
+    title$subtextStyle$width<-220
+    title$subtextStyle$overflow<-"break"
+    option$media[[hit]]$option$title<-title
+  }
+  if(!is.null(option$media[[hit]]$option$series)) return(option)
+  series<-if(identical(kind,"graph")) {
+    list(list(left=36, right=36, top=118, bottom=96, label=list(fontSize=11, width=88), edgeLabel=list(show=FALSE), lineStyle=list(width=1.25)))
+  } else {
+    list(list(left=8, right=78, top=124, nodeGap=8, label=list(fontSize=11, width=72)))
+  }
+  option$media[[hit]]$option$series<-series
+  option
+}
+# Node color distinguishes supplied identities. It is not a community,
+# a centrality, or a flow total. Link values stay the supplied weights.
+.vi_relation_present <- function(option) {
+  if(!is.list(option$series)||!length(option$series)) return(option)
+  single<-is.list(option$series)&&!is.null(names(option$series))&&any(names(option$series)%in%c("type","data"))
+  parts<-if(single) list(option$series) else option$series
+  palette<-.vi_sunburst_palette(option$color)
+  paper<-.vi_hierarchy_paper(option$backgroundColor)
+  ink<-if(is.list(option$textStyle)&&is.character(option$textStyle$color)&&length(option$textStyle$color)==1L) option$textStyle$color else "#172033"
+  if(!length(palette)) return(option)
+  for(i in seq_along(parts)) {
+    a<-parts[[i]]
+    if(!is.list(a)||!is.character(a$type)||length(a$type)!=1L||!a$type%in%c("graph","sankey")) next
+    if(isTRUE(a$edgeLabel$show)&&is.null(a$edgeLabel$color)) {
+      a$edgeLabel$color<-ink
+      a$edgeLabel$backgroundColor<-paper
+      a$edgeLabel$borderRadius<-4
+      a$edgeLabel$padding<-vi_array(c(2,5))
+    }
+    if(!is.null(a$itemStyle[["color"]])||!is.list(a$data)||!length(a$data)) { parts[[i]]<-a; next }
+    named<-!is.null(names(a$data))&&any(names(a$data)%in%c("id","name","value"))
+    nodes<-if(named) list(a$data) else a$data
+    # Supplied order picks the paint. A dense graph stays one color so the picture remains a topology.
+    cycle<-identical(a$type,"sankey")||length(nodes)<=24L
+    for(k in seq_along(nodes)) {
+      node<-nodes[[k]]
+      if(!is.list(node)||!is.null(node$itemStyle[["color"]])) next
+      col<-if(cycle) palette[[((k-1L)%%length(palette))+1L]] else palette[[1L]]
+      if(is.null(node$itemStyle)) node$itemStyle<-list()
+      node$itemStyle$color<-col
+      if(is.null(node$itemStyle$borderColor)&&is.null(a$itemStyle[["borderColor"]])) node$itemStyle$borderColor<-paper
+      if(is.null(node$itemStyle$borderWidth)&&is.null(a$itemStyle[["borderWidth"]])) node$itemStyle$borderWidth<-if(identical(a$type,"graph")) 2 else 1
+      nodes[[k]]<-node
+    }
+    a$data<-if(named) nodes[[1L]] else nodes
+    parts[[i]]<-a
+  }
+  option$series<-if(single) parts[[1L]] else parts
+  option
+}
 .vi_hierarchy_finish <- function(option, media, authored=FALSE) {
   if(is.null(option$tooltip$confine)) option$tooltip$confine <- TRUE
   if(is.null(option$tooltip$formatter)) option$tooltip$formatter <- "{b}: {c}"
@@ -354,14 +429,59 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
         .vi_family_intervals(d,list(vi_ref(m$x),vi_ref(m$y)))
       }
     }
-    nodes<-lapply(seq_len(nrow(n)),function(i){z<-list(id=n$id[[i]],name=labels[[i]]);if(f=="graph"){z$symbolSize<-p$node_size;if(p$layout=="none"){z$x<-n[[m$x]][[i]];z$y<-n[[m$y]][[i]]}};z})
-    links<-lapply(seq_len(nrow(l)),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
+    n_nodes<-nrow(n); n_links<-nrow(l)
+    node_size<-p$node_size
+    if(f=="graph"&&(identical(node_size,32)||identical(node_size,32L))) node_size<-if(n_nodes>60L) 14 else if(n_nodes>28L) 20 else if(n_nodes>12L) 26 else 34
+    nodes<-lapply(seq_len(n_nodes),function(i){z<-list(id=n$id[[i]],name=labels[[i]]);if(f=="graph"){z$symbolSize<-node_size;if(p$layout=="none"){z$x<-n[[m$x]][[i]];z$y<-n[[m$y]][[i]]}};z})
+    links<-lapply(seq_len(n_links),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
     if(f=="graph") links <- .vi_shared_target_curve(links)
-    base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=.vi_js("function(p) { return p.data.name; }")),top=78,bottom=28,left="4%",right="8%")
-    if(f=="graph"){base$layout<-p$layout;base$roam<-TRUE;base$label$position<-"right";base$edgeSymbol<-vi_array(c("none","arrow"));base$force<-list(repulsion=280,edgeLength=110);base$lineStyle<-list(curveness=.1,width=1.5,opacity=.75)}
-    else base$emphasis<-list(focus="adjacency")
+    base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=.vi_js("function(p) { return p.data.name; }")),top=88,bottom=28)
+    if(f=="graph"){
+      # Force numbers are display spacing. They are not path length or importance.
+      force<-if(n_nodes<=8L) list(repulsion=480,edgeLength=150,gravity=0.06,friction=0.7) else if(n_nodes<=24L) list(repulsion=320,edgeLength=120,gravity=0.1,friction=0.65) else list(repulsion=180,edgeLength=72,gravity=0.18,friction=0.6)
+      base$layout<-p$layout; base$roam<-TRUE; base$draggable<-TRUE; base$selectedMode<-"single"
+      base$label$position<-"right"; base$label$distance<-8
+      base$edgeSymbol<-vi_array(c("none","arrow")); base$edgeSymbolSize<-12
+      base$force<-force
+      base$lineStyle<-list(color="source",curveness=.1,width=1.75,opacity=.62)
+      base$itemStyle<-list(borderWidth=2)
+      base$emphasis<-list(focus="adjacency",scale=TRUE)
+      base$blur<-list(itemStyle=list(opacity=.28),lineStyle=list(opacity=.1))
+      base$select<-list(itemStyle=list(borderWidth=3))
+      base$left<-28; base$right<-136; base$bottom<-36
+      if(identical(p$layout,"circular")) {
+        # Long names stay horizontal. Rotating them stacks the letters.
+        # The ring needs room outside the series box for that rotation.
+        if(length(labels)&&max(nchar(labels))<=16L) base$circular<-list(rotateLabel=TRUE)
+        base$left<-64; base$right<-64; base$top<-104; base$bottom<-104
+      }
+      if(identical(p$layout,"none")&&length(labels)&&max(nchar(labels))>16L) {
+        nodes<-.vi_graph_inward_labels(nodes, p$series_options)
+        base$data<-nodes
+        base$label$width<-168
+        base$label$overflow<-"break"
+        base$top<-128; base$bottom<-72; base$left<-36; base$right<-36
+      }
+      if(!is.null(m$weight)&&n_links<=12L) base$edgeLabel<-list(show=TRUE,formatter="{c}",fontSize=11,fontWeight="600")
+    } else {
+      # Left alignment is reading order. It does not sort or balance the flows.
+      base$orient<-"horizontal"; base$nodeAlign<-"left"; base$nodeWidth<-18
+      base$nodeGap<-if(n_nodes<=6L) 18 else if(n_nodes<=16L) 12 else 8
+      base$draggable<-TRUE; base$selectedMode<-"single"
+      base$lineStyle<-list(color="source",curveness=.42,opacity=.38)
+      base$emphasis<-list(focus="adjacency")
+      base$blur<-list(itemStyle=list(opacity=.3),lineStyle=list(opacity=.08))
+      base$label$distance<-8
+      base$left<-12; base$right<-148
+    }
     series<-.vi_family_series(f,p$series_options,base)
-    return(.vi_family_root(d,s,list(series),detail=if(f=="sankey")"Supplied directed flows; no aggregation, balancing or conservation inferred" else "Stable supplied node/edge identities; layout distance is display-only"))
+    option<-.vi_family_root(d,s,list(series),detail=if(f=="sankey")"Supplied directed flows; no aggregation, balancing or conservation inferred" else "Stable supplied node/edge identities; layout distance is display-only")
+    if(is.null(option$tooltip$confine)) option$tooltip$confine<-TRUE
+    # Node hover names the supplied identity. Edge hover names the supplied value.
+    # A sankey node total is not supplied, so it is not printed.
+    if(is.null(option$tooltip$formatter)) option$tooltip$formatter<-.vi_js("function(p){var d=p.data||{};var edge=p.dataType==='edge'||(d.source!=null&&d.target!=null&&d.name==null);if(edge){var text=(d.source||'')+' -> '+(d.target||'');if(d.value!==undefined&&d.value!==null)text=text+': '+d.value;return text;}return d.name||p.name||'';}")
+    if(is.null(option$aria)) option$aria<-list(enabled=TRUE,decal=list(show=FALSE))
+    return(.vi_relation_narrow(option,f))
   }
   if(f%in%c("treemap","sunburst")) {
     .vi_known_shape(d,"hierarchy");n<-d$data

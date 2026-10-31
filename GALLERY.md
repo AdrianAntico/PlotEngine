@@ -88,6 +88,24 @@ The same shallow treemap at 390 pixels keeps the four supplied values.
 
 [Programs, interactions, and limitations](inst/examples/hierarchy-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Networks and flows
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/relations-atlas).
+
+| Installed circular network | Installed flows, including a zero |
+|---|---|
+| ![Alpha to Shared is 7.25, and Alpha to Beta is 0](man/figures/relations-atlas/observed-r/desktop/network-circular.png) | ![Methods, Field, Archive, Hold, and Report](man/figures/relations-atlas/observed-r/desktop/sankey-flows.png) |
+
+| Supplied coordinates | Supplied long names |
+|---|---|
+| ![Alpha, Beta, Shared, and Quiet](man/figures/relations-atlas/observed-r/desktop/network-placed.png) | ![Four supplied station names](man/figures/relations-atlas/observed-r/desktop/network-long.png) |
+
+The same flows at 390 pixels keep Report visible and leave Hold as a hairline.
+
+![Narrow supplied flows](man/figures/relations-atlas/observed-r/narrow/sankey-flows.png)
+
+[Programs, interactions, and limitations](inst/examples/relations-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

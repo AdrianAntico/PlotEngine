@@ -1,0 +1,1982 @@
+[
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/network-circular.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 64,
+      "right": 64,
+      "top": 104,
+      "bottom": 104,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet",
+        "North",
+        "South"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "shared",
+          "value": 2
+        },
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 0
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 4
+        },
+        {
+          "source": "north",
+          "target": "shared",
+          "value": 3
+        },
+        {
+          "source": "south",
+          "target": "quiet",
+          "value": 1
+        }
+      ]
+    },
+    "errors": [],
+    "node_tip": {
+      "shown": [
+        "Alpha",
+        "Alpha",
+        "Alpha"
+      ],
+      "sample": [
+        "Alpha",
+        "Alpha",
+        "Alpha"
+      ]
+    },
+    "edge_tip": {
+      "point": {
+        "x": 728.1524578434429,
+        "y": 391.69202691818157
+      },
+      "probed": "alpha -> shared: 7.25",
+      "text": [
+        "alpha -> shared: 7.25",
+        "alpha -> shared: 7.25",
+        "alpha -> shared: 7.25"
+      ]
+    },
+    "node_tip_file": "observed-r/desktop/network-circular-node-tip.png",
+    "edge_tip_file": "observed-r/desktop/network-circular-edge-tip.png",
+    "select_file": "observed-r/desktop/network-circular-select.png"
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/network-placed.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 28,
+      "right": 136,
+      "top": 88,
+      "bottom": 36,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 4
+        },
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "quiet",
+          "value": 2
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/network-long.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 36,
+      "right": 36,
+      "top": 128,
+      "bottom": 72,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "North Atlantic winter field station",
+        "High-desert instrument shelter",
+        "River delta archive box 14",
+        "Coastal pilot notebook 2019 season"
+      ],
+      "links": [
+        {
+          "source": "station",
+          "target": "shelter",
+          "value": 6
+        },
+        {
+          "source": "station",
+          "target": "archive",
+          "value": 3
+        },
+        {
+          "source": "shelter",
+          "target": "notebook",
+          "value": 4
+        },
+        {
+          "source": "archive",
+          "target": "notebook",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/network-dense.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 64,
+      "right": 64,
+      "top": 104,
+      "bottom": 104,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "n01",
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30"
+      ],
+      "links": [
+        {
+          "source": "n01",
+          "target": "n02",
+          "value": null
+        },
+        {
+          "source": "n02",
+          "target": "n03",
+          "value": null
+        },
+        {
+          "source": "n03",
+          "target": "n04",
+          "value": null
+        },
+        {
+          "source": "n04",
+          "target": "n05",
+          "value": null
+        },
+        {
+          "source": "n05",
+          "target": "n06",
+          "value": null
+        },
+        {
+          "source": "n06",
+          "target": "n07",
+          "value": null
+        },
+        {
+          "source": "n07",
+          "target": "n08",
+          "value": null
+        },
+        {
+          "source": "n08",
+          "target": "n09",
+          "value": null
+        },
+        {
+          "source": "n09",
+          "target": "n10",
+          "value": null
+        },
+        {
+          "source": "n10",
+          "target": "n11",
+          "value": null
+        },
+        {
+          "source": "n11",
+          "target": "n12",
+          "value": null
+        },
+        {
+          "source": "n12",
+          "target": "n13",
+          "value": null
+        },
+        {
+          "source": "n13",
+          "target": "n14",
+          "value": null
+        },
+        {
+          "source": "n14",
+          "target": "n15",
+          "value": null
+        },
+        {
+          "source": "n15",
+          "target": "n16",
+          "value": null
+        },
+        {
+          "source": "n16",
+          "target": "n17",
+          "value": null
+        },
+        {
+          "source": "n17",
+          "target": "n18",
+          "value": null
+        },
+        {
+          "source": "n18",
+          "target": "n19",
+          "value": null
+        },
+        {
+          "source": "n19",
+          "target": "n20",
+          "value": null
+        },
+        {
+          "source": "n20",
+          "target": "n21",
+          "value": null
+        },
+        {
+          "source": "n21",
+          "target": "n22",
+          "value": null
+        },
+        {
+          "source": "n22",
+          "target": "n23",
+          "value": null
+        },
+        {
+          "source": "n23",
+          "target": "n24",
+          "value": null
+        },
+        {
+          "source": "n24",
+          "target": "n25",
+          "value": null
+        },
+        {
+          "source": "n25",
+          "target": "n26",
+          "value": null
+        },
+        {
+          "source": "n26",
+          "target": "n27",
+          "value": null
+        },
+        {
+          "source": "n27",
+          "target": "n28",
+          "value": null
+        },
+        {
+          "source": "n28",
+          "target": "n29",
+          "value": null
+        },
+        {
+          "source": "n29",
+          "target": "n30",
+          "value": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/sankey-flows.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 12,
+      "right": 148,
+      "top": 88,
+      "bottom": 28,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": [],
+    "node_tip": {
+      "shown": [
+        "Methods",
+        "Methods",
+        "Methods"
+      ],
+      "sample": [
+        "Methods",
+        "Methods",
+        "Methods"
+      ]
+    },
+    "edge_tip": {
+      "point": {
+        "x": 336.5,
+        "y": 88
+      },
+      "probed": "Methods -> Field: 12",
+      "text": [
+        "Methods -> Field: 12",
+        "Methods -> Field: 12",
+        "Methods -> Field: 12"
+      ]
+    },
+    "node_tip_file": "observed-r/desktop/sankey-flows-node-tip.png",
+    "edge_tip_file": "observed-r/desktop/sankey-flows-edge-tip.png",
+    "select_file": "observed-r/desktop/sankey-flows-select.png"
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/sankey-stages.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 12,
+      "right": 148,
+      "top": 88,
+      "bottom": 28,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Intake",
+        "Design",
+        "Measure",
+        "Draft",
+        "Review",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Intake",
+          "target": "Design",
+          "value": 18
+        },
+        {
+          "source": "Intake",
+          "target": "Measure",
+          "value": 11
+        },
+        {
+          "source": "Design",
+          "target": "Draft",
+          "value": 10
+        },
+        {
+          "source": "Design",
+          "target": "Hold",
+          "value": 3
+        },
+        {
+          "source": "Measure",
+          "target": "Draft",
+          "value": 6
+        },
+        {
+          "source": "Measure",
+          "target": "Review",
+          "value": 5
+        },
+        {
+          "source": "Draft",
+          "target": "Report",
+          "value": 14
+        },
+        {
+          "source": "Review",
+          "target": "Report",
+          "value": 5
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/sankey-native.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 12,
+      "right": 148,
+      "top": 88,
+      "bottom": 28,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "desktop",
+    "file": "observed-r/desktop/network-reopened.png",
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 64,
+      "right": 64,
+      "top": 104,
+      "bottom": 104,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet",
+        "North",
+        "South"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "shared",
+          "value": 2
+        },
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 0
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 4
+        },
+        {
+          "source": "north",
+          "target": "shared",
+          "value": 3
+        },
+        {
+          "source": "south",
+          "target": "quiet",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/network-circular.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet",
+        "North",
+        "South"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "shared",
+          "value": 2
+        },
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 0
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 4
+        },
+        {
+          "source": "north",
+          "target": "shared",
+          "value": 3
+        },
+        {
+          "source": "south",
+          "target": "quiet",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/network-placed.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 4
+        },
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "quiet",
+          "value": 2
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/network-long.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "North Atlantic winter field station",
+        "High-desert instrument shelter",
+        "River delta archive box 14",
+        "Coastal pilot notebook 2019 season"
+      ],
+      "links": [
+        {
+          "source": "station",
+          "target": "shelter",
+          "value": 6
+        },
+        {
+          "source": "station",
+          "target": "archive",
+          "value": 3
+        },
+        {
+          "source": "shelter",
+          "target": "notebook",
+          "value": 4
+        },
+        {
+          "source": "archive",
+          "target": "notebook",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/network-dense.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "n01",
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30"
+      ],
+      "links": [
+        {
+          "source": "n01",
+          "target": "n02",
+          "value": null
+        },
+        {
+          "source": "n02",
+          "target": "n03",
+          "value": null
+        },
+        {
+          "source": "n03",
+          "target": "n04",
+          "value": null
+        },
+        {
+          "source": "n04",
+          "target": "n05",
+          "value": null
+        },
+        {
+          "source": "n05",
+          "target": "n06",
+          "value": null
+        },
+        {
+          "source": "n06",
+          "target": "n07",
+          "value": null
+        },
+        {
+          "source": "n07",
+          "target": "n08",
+          "value": null
+        },
+        {
+          "source": "n08",
+          "target": "n09",
+          "value": null
+        },
+        {
+          "source": "n09",
+          "target": "n10",
+          "value": null
+        },
+        {
+          "source": "n10",
+          "target": "n11",
+          "value": null
+        },
+        {
+          "source": "n11",
+          "target": "n12",
+          "value": null
+        },
+        {
+          "source": "n12",
+          "target": "n13",
+          "value": null
+        },
+        {
+          "source": "n13",
+          "target": "n14",
+          "value": null
+        },
+        {
+          "source": "n14",
+          "target": "n15",
+          "value": null
+        },
+        {
+          "source": "n15",
+          "target": "n16",
+          "value": null
+        },
+        {
+          "source": "n16",
+          "target": "n17",
+          "value": null
+        },
+        {
+          "source": "n17",
+          "target": "n18",
+          "value": null
+        },
+        {
+          "source": "n18",
+          "target": "n19",
+          "value": null
+        },
+        {
+          "source": "n19",
+          "target": "n20",
+          "value": null
+        },
+        {
+          "source": "n20",
+          "target": "n21",
+          "value": null
+        },
+        {
+          "source": "n21",
+          "target": "n22",
+          "value": null
+        },
+        {
+          "source": "n22",
+          "target": "n23",
+          "value": null
+        },
+        {
+          "source": "n23",
+          "target": "n24",
+          "value": null
+        },
+        {
+          "source": "n24",
+          "target": "n25",
+          "value": null
+        },
+        {
+          "source": "n25",
+          "target": "n26",
+          "value": null
+        },
+        {
+          "source": "n26",
+          "target": "n27",
+          "value": null
+        },
+        {
+          "source": "n27",
+          "target": "n28",
+          "value": null
+        },
+        {
+          "source": "n28",
+          "target": "n29",
+          "value": null
+        },
+        {
+          "source": "n29",
+          "target": "n30",
+          "value": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/sankey-flows.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 8,
+      "right": 78,
+      "top": 124,
+      "bottom": 28,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/sankey-stages.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 8,
+      "right": 78,
+      "top": 124,
+      "bottom": 28,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Intake",
+        "Design",
+        "Measure",
+        "Draft",
+        "Review",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Intake",
+          "target": "Design",
+          "value": 18
+        },
+        {
+          "source": "Intake",
+          "target": "Measure",
+          "value": 11
+        },
+        {
+          "source": "Design",
+          "target": "Draft",
+          "value": 10
+        },
+        {
+          "source": "Design",
+          "target": "Hold",
+          "value": 3
+        },
+        {
+          "source": "Measure",
+          "target": "Draft",
+          "value": 6
+        },
+        {
+          "source": "Measure",
+          "target": "Review",
+          "value": 5
+        },
+        {
+          "source": "Draft",
+          "target": "Report",
+          "value": 14
+        },
+        {
+          "source": "Review",
+          "target": "Report",
+          "value": 5
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/sankey-native.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 8,
+      "right": 78,
+      "top": 124,
+      "bottom": 28,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "r",
+    "view": "narrow",
+    "file": "observed-r/narrow/network-reopened.png",
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet",
+        "North",
+        "South"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "shared",
+          "value": 2
+        },
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 0
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 4
+        },
+        {
+          "source": "north",
+          "target": "shared",
+          "value": 3
+        },
+        {
+          "source": "south",
+          "target": "quiet",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "file": "observed-python/desktop/network-circular.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 64,
+      "right": 64,
+      "top": 104,
+      "bottom": 104,
+      "nodeAlign": null,
+      "selectedMode": "multiple",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet",
+        "North",
+        "South"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "shared",
+          "value": 2
+        },
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 0
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 4
+        },
+        {
+          "source": "north",
+          "target": "shared",
+          "value": 3
+        },
+        {
+          "source": "south",
+          "target": "quiet",
+          "value": 1
+        }
+      ]
+    },
+    "errors": [],
+    "node_tip": {
+      "shown": [
+        "Alpha",
+        "Alpha"
+      ],
+      "sample": [
+        "Alpha",
+        "Alpha"
+      ]
+    },
+    "edge_tip": {
+      "point": {
+        "x": 728.5864431324584,
+        "y": 372.2102684129547
+      },
+      "probed": "alpha -> shared: 7.25",
+      "text": [
+        "alpha -> shared: 7.25",
+        "alpha -> shared: 7.25"
+      ]
+    },
+    "node_tip_file": "observed-python/desktop/network-circular-node-tip.png",
+    "edge_tip_file": "observed-python/desktop/network-circular-edge-tip.png",
+    "select_file": "observed-python/desktop/network-circular-select.png"
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "file": "observed-python/desktop/network-placed.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 24,
+      "right": 128,
+      "top": 78,
+      "bottom": 28,
+      "nodeAlign": null,
+      "selectedMode": "multiple",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 4
+        },
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "quiet",
+          "value": 2
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "file": "observed-python/desktop/network-long.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 36,
+      "right": 36,
+      "top": 128,
+      "bottom": 72,
+      "nodeAlign": null,
+      "selectedMode": "multiple",
+      "edgeLabel": true,
+      "decal": false,
+      "names": [
+        "North Atlantic winter field station",
+        "High-desert instrument shelter",
+        "River delta archive box 14",
+        "Coastal pilot notebook 2019 season"
+      ],
+      "links": [
+        {
+          "source": "station",
+          "target": "shelter",
+          "value": 6
+        },
+        {
+          "source": "station",
+          "target": "archive",
+          "value": 3
+        },
+        {
+          "source": "shelter",
+          "target": "notebook",
+          "value": 4
+        },
+        {
+          "source": "archive",
+          "target": "notebook",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "file": "observed-python/desktop/sankey-flows.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 12,
+      "right": 148,
+      "top": 84,
+      "bottom": 24,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": [],
+    "node_tip": {
+      "shown": [
+        "Methods",
+        "Methods"
+      ],
+      "sample": [
+        "Methods",
+        "Methods"
+      ]
+    },
+    "edge_tip": {
+      "point": {
+        "x": 346.5,
+        "y": 104
+      },
+      "probed": "Methods -> Field: 12",
+      "text": [
+        "Methods -> Field: 12.0",
+        "Methods -> Field: 12.0"
+      ]
+    },
+    "node_tip_file": "observed-python/desktop/sankey-flows-node-tip.png",
+    "edge_tip_file": "observed-python/desktop/sankey-flows-edge-tip.png",
+    "select_file": "observed-python/desktop/sankey-flows-select.png"
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "file": "observed-python/desktop/sankey-stages.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 12,
+      "right": 148,
+      "top": 84,
+      "bottom": 24,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Intake",
+        "Design",
+        "Measure",
+        "Draft",
+        "Review",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Intake",
+          "target": "Design",
+          "value": 18
+        },
+        {
+          "source": "Intake",
+          "target": "Measure",
+          "value": 11
+        },
+        {
+          "source": "Design",
+          "target": "Draft",
+          "value": 10
+        },
+        {
+          "source": "Design",
+          "target": "Hold",
+          "value": 3
+        },
+        {
+          "source": "Measure",
+          "target": "Draft",
+          "value": 6
+        },
+        {
+          "source": "Measure",
+          "target": "Review",
+          "value": 5
+        },
+        {
+          "source": "Draft",
+          "target": "Report",
+          "value": 14
+        },
+        {
+          "source": "Review",
+          "target": "Report",
+          "value": 5
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "desktop",
+    "file": "observed-python/desktop/sankey-native.png",
+    "info": {
+      "width": 1400,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 12,
+      "right": 148,
+      "top": 84,
+      "bottom": 24,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "file": "observed-python/narrow/network-circular.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "graph",
+      "layout": "circular",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "multiple",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet",
+        "North",
+        "South"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "shared",
+          "value": 2
+        },
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 0
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 4
+        },
+        {
+          "source": "north",
+          "target": "shared",
+          "value": 3
+        },
+        {
+          "source": "south",
+          "target": "quiet",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "file": "observed-python/narrow/network-placed.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "multiple",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Alpha",
+        "Beta",
+        "Shared",
+        "Quiet"
+      ],
+      "links": [
+        {
+          "source": "alpha",
+          "target": "beta",
+          "value": 4
+        },
+        {
+          "source": "alpha",
+          "target": "shared",
+          "value": 7.25
+        },
+        {
+          "source": "beta",
+          "target": "quiet",
+          "value": 2
+        },
+        {
+          "source": "shared",
+          "target": "quiet",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "file": "observed-python/narrow/network-long.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "graph",
+      "layout": "none",
+      "left": 36,
+      "right": 36,
+      "top": 118,
+      "bottom": 96,
+      "nodeAlign": null,
+      "selectedMode": "multiple",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "North Atlantic winter field station",
+        "High-desert instrument shelter",
+        "River delta archive box 14",
+        "Coastal pilot notebook 2019 season"
+      ],
+      "links": [
+        {
+          "source": "station",
+          "target": "shelter",
+          "value": 6
+        },
+        {
+          "source": "station",
+          "target": "archive",
+          "value": 3
+        },
+        {
+          "source": "shelter",
+          "target": "notebook",
+          "value": 4
+        },
+        {
+          "source": "archive",
+          "target": "notebook",
+          "value": 1
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "file": "observed-python/narrow/sankey-flows.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 8,
+      "right": 78,
+      "top": 124,
+      "bottom": 24,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "file": "observed-python/narrow/sankey-stages.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 8,
+      "right": 78,
+      "top": 124,
+      "bottom": 24,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Intake",
+        "Design",
+        "Measure",
+        "Draft",
+        "Review",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Intake",
+          "target": "Design",
+          "value": 18
+        },
+        {
+          "source": "Intake",
+          "target": "Measure",
+          "value": 11
+        },
+        {
+          "source": "Design",
+          "target": "Draft",
+          "value": 10
+        },
+        {
+          "source": "Design",
+          "target": "Hold",
+          "value": 3
+        },
+        {
+          "source": "Measure",
+          "target": "Draft",
+          "value": 6
+        },
+        {
+          "source": "Measure",
+          "target": "Review",
+          "value": 5
+        },
+        {
+          "source": "Draft",
+          "target": "Report",
+          "value": 14
+        },
+        {
+          "source": "Review",
+          "target": "Report",
+          "value": 5
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "language": "python",
+    "view": "narrow",
+    "file": "observed-python/narrow/sankey-native.png",
+    "info": {
+      "width": 370,
+      "height": 560,
+      "type": "sankey",
+      "layout": null,
+      "left": 8,
+      "right": 78,
+      "top": 124,
+      "bottom": 24,
+      "nodeAlign": "left",
+      "selectedMode": "single",
+      "edgeLabel": false,
+      "decal": false,
+      "names": [
+        "Methods",
+        "Field",
+        "Archive",
+        "Hold",
+        "Report"
+      ],
+      "links": [
+        {
+          "source": "Methods",
+          "target": "Field",
+          "value": 12
+        },
+        {
+          "source": "Methods",
+          "target": "Archive",
+          "value": 9
+        },
+        {
+          "source": "Field",
+          "target": "Report",
+          "value": 7
+        },
+        {
+          "source": "Archive",
+          "target": "Report",
+          "value": 4
+        },
+        {
+          "source": "Hold",
+          "target": "Report",
+          "value": 0
+        }
+      ]
+    },
+    "errors": []
+  }
+]
