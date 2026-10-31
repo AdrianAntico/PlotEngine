@@ -154,7 +154,7 @@ Installed Chromium captures of HTML exported by the [atlas](inst/examples/geomet
 |---|---|
 | ![Interior fractions 0.6, 0.3, and 0.1](man/figures/geometry-atlas/observed-r/desktop/ternary-studio.png) | ![The missing cell stays open](man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png) |
 
-The same long interval labels at 390 pixels break, and the stored names stay whole. The reference words sit in the subtitle, so they do not cross an interval. Python draws the interval table. Planar vectors, ternary coordinates, and the surface board are R constructors. The surface grid and its two sections share one frame. On a wide short page, an equal-aspect square still leaves open paper beside the figure.
+The same long interval labels at 390 pixels break, and the stored names stay whole. The reference words sit in the subtitle, so they do not cross an interval. Python draws the interval table and prints the estimate with both endpoints on hover. Planar vectors, ternary coordinates, and the surface board are R constructors. The surface grid and its two sections share one frame. A four-cell grid stays a 240-pixel square beside its cell table, and an equal-aspect square is not stretched across the page. A dispatched vector selection does not change the captured stroke. These shots are installed output, not a claim that the family matches the concept dashboard.
 
 ![Narrow long interval labels](man/figures/geometry-atlas/observed-r/narrow/forest-long-editorial.png)
 

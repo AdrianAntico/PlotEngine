@@ -127,7 +127,9 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
  core<-values[intersect(names(values),names(formals(vi_forest)))]
  core$data<-dt
  chart<-do.call(vi_forest,core)
+ if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))) height<-max(440L, min(780L, as.integer(160+nrow(dt)*52)))
  settings<-values[intersect(names(values),.vi_public_settings)]
+ if(!is.null(height)) settings$height<-height
  do.call(.vi_public_finish,c(list(chart=chart),settings))
 }
 
@@ -139,7 +141,9 @@ Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
  core<-values[intersect(names(values),names(formals(vi_ternary)))]
  core$data<-dt
  chart<-do.call(vi_ternary,core)
+ if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))&&nrow(dt)<=12L) height<-720
  settings<-values[intersect(names(values),setdiff(.vi_public_settings,"labels"))]
+ if(!is.null(height)) settings$height<-height
  do.call(.vi_public_finish,c(list(chart=chart),settings))
 }
 

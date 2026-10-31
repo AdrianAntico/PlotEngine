@@ -310,7 +310,7 @@
   "interactions": {
     "py:forest-sparse-studio": {
       "errors": [],
-      "tooltip": "",
+      "tooltip": "alpha\nEstimate: 1.25\nLower: 0.8\nUpper: 1.7",
       "tip": "man/figures/geometry-atlas/observed-py/desktop/forest-sparse-studio-tip.png",
       "selected": null
     }

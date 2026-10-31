@@ -8,6 +8,8 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
  labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,z_formatter=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  if(is.null(design))design<-"studio"
+ if(!is.null(width))chart$display$width<-width
+ if(!is.null(height))chart$display$height<-height
  if(!is.null(design))chart<-vi_design_apply(chart,design,registry)
  fields<-setdiff(names(formals(.vi_public_finish)),c("chart","design","registry","width","height"))
  values<-mget(fields,envir=environment(),inherits=FALSE)
@@ -16,6 +18,7 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
  if(length(values))chart<-do.call(vi_customize,c(list(chart=chart),values))
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
+ chart$option<-.vi_clear_identity_ink(chart$option, drop_color=.vi_native_has_series_color(chart$presentation_native)||.vi_native_has_series_color(native))
  .vi_public_chart(chart)
 }
 
@@ -274,5 +277,6 @@ SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=
 
 Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title,native=native)
+ if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))&&nrow(dt)<=12L) height<-720
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }

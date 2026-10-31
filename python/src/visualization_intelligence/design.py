@@ -371,7 +371,7 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             title={}
         sub=title.get('subtext')
         if not isinstance(sub, str) or 'Reference' not in sub:
-            title['subtext']=(sub+' · '+ref_words) if isinstance(sub, str) and sub else ref_words
+            title['subtext']=(sub+' · '+ref_words) if isinstance(sub, str) and sub else 'supplied interval; level unspecified · '+ref_words
             style=dict(title.get('subtextStyle') or {})
             style.setdefault('fontSize', 13)
             style.setdefault('width', 560)
@@ -380,7 +380,7 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             out['title']=title
     if isinstance(out.get('yAxis'), dict):
         y=dict(out['yAxis'])
-        y['splitLine']=merge(y.get('splitLine') or {}, dict(show=False))
+        y['splitLine']=merge(y.get('splitLine') or {}, dict(show=True, lineStyle=dict(color='rgba(100,116,139,0.28)', type='dashed', width=1)))
         if 'inverse' not in y:
             y['inverse']=True
         if longest>16:
@@ -391,6 +391,26 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             label['fontSize']=12
             y['axisLabel']=label
         out['yAxis']=y
+    interval_index=next((i for i,s in enumerate(out['series']) if isinstance(s, dict) and s.get('id')=='vi:interval'), None)
+    interval=out['series'][interval_index] if interval_index is not None else None
+    interval_rows=list(interval.get('data') or []) if isinstance(interval, dict) else []
+    show_table=interval is not None and authored(interval_index) is None and 0<len(interval_rows)<=8 and 'graphic' not in native
+    if show_table:
+        from .core import library_js
+        palette=json.dumps(solids or [accent])
+        painter=(
+            "function(p,api){var palette=__PALETTE__;var ink=api.visual('color')||'#2563eb';var n=p.dataInsideLength;"
+            "if(typeof n!=='number'||!isFinite(n))n=1;if(palette.length&&n<=8)ink=palette[p.dataIndex%palette.length];"
+            "var w=3.1,cap=7,r=6.5;if(n>80){w=1.2;cap=3;r=3;}else if(n>24){w=1.7;cap=4;r=4;}else if(n>8){w=2.35;cap=5.5;r=5;}"
+            "var c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);"
+            "var shaft={stroke:ink,lineWidth:w,lineCap:'round'};"
+            "return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:shaft},"
+            "{type:'line',shape:{x1:a[0],y1:a[1]-cap,x2:a[0],y2:a[1]+cap},style:shaft},"
+            "{type:'line',shape:{x1:b[0],y1:b[1]-cap,x2:b[0],y2:b[1]+cap},style:shaft},"
+            "{type:'circle',shape:{cx:m[0],cy:m[1],r:r},style:{fill:ink}}]};}"
+        ).replace('__PALETTE__', palette)
+        interval['renderItem']=library_js(painter)
+        out['graphic']=_interval_inspector(interval_rows, solids or [accent], accent, paper)
     grid_native=native.get('grid') if isinstance(native.get('grid'), dict) else {}
     grid=dict(out.get('grid') or {})
     if 'left' not in grid_native and grid.get('left') in (None, 100):
@@ -401,18 +421,75 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         grid['top']=108 if ref_words else 88
     if 'bottom' not in grid_native and grid.get('bottom') in (None, 60):
         grid['bottom']=48
+    if show_table and 'right' not in grid_native and grid.get('right') in (None, 40):
+        grid['right']=360
     out['grid']=grid
     if not out.get('media') and 'media' not in native:
         narrow=dict(
             grid=dict(top=128 if ref_words else 96, bottom=44, left=8, right=12, containLabel=True),
             title=dict(subtextStyle=dict(width=240, overflow='break', fontSize=12)),
+            graphic=[],
         )
         if longest>16:
             narrow['yAxis']=dict(axisLabel=dict(
                 width=112 if longest>28 else 96, overflow='break', fontSize=12, lineHeight=15,
             ))
         out['media']=[dict(query=dict(maxWidth=420), option=narrow)]
+    if show_table and 'media' not in native:
+        existing=list(out.get('media') or [])
+        if not any(isinstance(item, dict) and (item.get('query') or {}).get('maxWidth')==980 for item in existing):
+            drop=dict(query=dict(maxWidth=980), option=dict(grid=dict(right=28, containLabel=True), graphic=[]))
+            out['media']=[drop]+existing
     return out
+
+
+def _paper_dark(paper: str) -> bool:
+    if not (isinstance(paper, str) and len(paper)==7 and paper.startswith('#')):
+        return False
+    channels=[int(paper[i:i+2], 16) for i in (1, 3, 5)]
+    return (0.2126*channels[0]+0.7152*channels[1]+0.0722*channels[2]) < 140
+
+
+def _interval_inspector(rows, colors, accent, paper='#ffffff'):
+    import math
+    def shown(value):
+        if value is None:
+            return 'missing'
+        if isinstance(value, float) and value==0.0 and math.copysign(1.0, value)<0:
+            return '-0'
+        if value==0:
+            return '0'
+        return format(value, '.6g')
+    parsed=[]
+    for item in rows:
+        value=item.get('value') if isinstance(item, dict) else item
+        if not isinstance(value, (list, tuple)) or len(value)<4:
+            continue
+        parsed.append(value)
+    if not parsed:
+        return []
+    dark=_paper_dark(paper)
+    quiet='#cbd5e1' if dark else '#5c6b80'
+    ink='#f8fafc' if dark else '#172033'
+    row_h=28
+    body=68
+    height=body+len(parsed)*row_h+16
+    width=430
+    wash=_rgba(accent, 0.16 if dark else 0.06)
+    stroke=_rgba(accent, 0.42 if dark else 0.24)
+    children=[
+        dict(type='rect', silent=True, z=1, shape=dict(x=0, y=0, width=width, height=height, r=16), style=dict(fill=wash, stroke=stroke, lineWidth=1.25)),
+        dict(type='text', silent=True, z=3, left=16, top=14, style=dict(text='Supplied rows', fill=ink, fontSize=14, fontWeight='700')),
+    ]
+    for text, x in (('id', 34), ('estimate', 168), ('lower', 268), ('upper', 348)):
+        children.append(dict(type='text', silent=True, z=3, left=x, top=44, style=dict(text=text, fill=quiet, fontSize=11, fontWeight='700')))
+    for i, value in enumerate(parsed):
+        y=body+(i*row_h)
+        color=(colors or [accent])[i % len(colors or [accent])]
+        children.append(dict(type='circle', silent=True, z=3, left=12, top=y, shape=dict(cx=5, cy=8, r=4.5), style=dict(fill=color)))
+        for text, x in ((str(value[1]), 34), (shown(value[0]), 168), (shown(value[2]), 268), (shown(value[3]), 348)):
+            children.append(dict(type='text', silent=True, z=3, left=x, top=y, style=dict(text=text, fill=ink if x==34 else quiet, fontSize=13, fontWeight='650' if x==34 else '560')))
+    return [dict(type='group', right=20, top=96, silent=True, z=2, children=children)]
 
 
 def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None, intensity_explicit: bool=False) -> dict:

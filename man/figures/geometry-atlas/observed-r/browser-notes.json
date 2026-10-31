@@ -631,8 +631,8 @@
               "id": "supplied-vectors",
               "type": "lines",
               "n": 6,
-              "symbolSize": 22,
-              "width": 3.2,
+              "symbolSize": 14,
+              "width": 2.2,
               "color": "#2458A6"
             }
           ],
@@ -661,8 +661,8 @@
               "id": "supplied-vectors",
               "type": "lines",
               "n": 140,
-              "symbolSize": 4.5,
-              "width": 1,
+              "symbolSize": 14,
+              "width": 2.2,
               "color": "#57F2CF"
             }
           ],
@@ -721,8 +721,8 @@
               "id": "supplied-vectors",
               "type": "lines",
               "n": 6,
-              "symbolSize": 22,
-              "width": 3.2,
+              "symbolSize": 14,
+              "width": 2.2,
               "color": "#63D5FF"
             }
           ],

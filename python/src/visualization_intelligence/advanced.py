@@ -120,7 +120,16 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
     if key_cols:
         series['data']=[dict(value=row,name=encoded[i],viKey=encoded[i]) for i,row in enumerate(rows)]
         series['selectedMode']=False if selection=='none' else selection
-    option=dict(animation=False,xAxis=dict(type='value'),yAxis=dict(type='category',data=source[label],inverse=True),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),series=[series])
+    tooltip=dict(trigger='item', confine=True)
+    if tooltip_fields is None:
+        tooltip['formatter']=library_js(
+            "function(p){var v=(p&&(p.value||p.data))||[];"
+            "function shown(x){if(x===null||x===undefined||x==='')return 'missing';"
+            "if(typeof x==='number'&&Object.is(x,-0))return '-0';return String(x);}"
+            "var name=v.length>1&&v[1]!=null?v[1]:(p.name||'');"
+            "return name+'<br>Estimate: '+shown(v[0])+'<br>Lower: '+shown(v[2])+'<br>Upper: '+shown(v[3]);}"
+        )
+    option=dict(animation=False,tooltip=tooltip,xAxis=dict(type='value'),yAxis=dict(type='category',data=source[label],inverse=True),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),series=[series])
     if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,symbol='none',data=[dict(xAxis=reference)],label=dict(formatter='Reference '+format(reference, 'g')),lineStyle=dict(type='dashed',color='#64748b'))))
     args=dict(reference=reference)
     if tooltip_fields is not None:args['tooltip_fields']=list(tooltip_fields)

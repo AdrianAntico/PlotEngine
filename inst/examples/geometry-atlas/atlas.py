@@ -32,11 +32,11 @@ many = pl.DataFrame({
 charts = {
     "forest-sparse-studio": vi.Forest(
         sparse, "label", "estimate", "lower", "upper", reference=0,
-        title="Supplied intervals", theme="studio", height=560,
+        title="Supplied intervals", theme="studio", height=520,
     ),
     "forest-long-editorial": vi.Forest(
         long, "label", "estimate", "lower", "upper", reference=0,
-        title="Supplied long labels", theme="editorial", height=560,
+        title="Supplied long labels", theme="editorial", height=520,
     ),
     "forest-dense-nocturne": vi.Forest(
         many, "label", "estimate", "lower", "upper", reference=0,

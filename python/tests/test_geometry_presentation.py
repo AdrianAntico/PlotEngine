@@ -24,13 +24,20 @@ def test_forest_keeps_supplied_rows_and_adapts_ink():
     assert series["itemStyle"]["color"].lower() == "#2458a6"
     assert "dataInsideLength" in str(series["renderItem"])
     assert "n>80" in str(series["renderItem"])
+    assert "palette" in str(series["renderItem"])
+    assert "Estimate:" in str(chart.option["tooltip"]["formatter"])
+    assert "Lower:" in str(chart.option["tooltip"]["formatter"])
+    assert "Upper:" in str(chart.option["tooltip"]["formatter"])
+    assert chart.option["graphic"][0]["children"][1]["style"]["text"] == "Supplied rows"
+    assert any(child.get("style", {}).get("text") == "-0" for child in chart.option["graphic"][0]["children"])
     reference = next(item for item in chart.option["series"] if item.get("id") == "vi:reference")
     assert reference["markLine"]["data"] == [{"xAxis": 0}]
     assert reference["markLine"]["lineStyle"]["type"] == "dashed"
     assert reference["markLine"]["label"]["show"] is False
-    assert chart.option["title"]["subtext"] == "Reference 0"
+    assert chart.option["title"]["subtext"] == "supplied interval; level unspecified · Reference 0"
     held = vi.Forest(rows, "label", "estimate", "lower", "upper", native={"series": [{"itemStyle": {"color": "#aa0000"}}], "yAxis": {"inverse": False}})
     assert _interval(held)["itemStyle"]["color"] == "#aa0000"
+    assert "palette" not in str(_interval(held)["renderItem"])
     assert held.option["yAxis"]["inverse"] is False
     assert _interval(held)["data"][0][0] == 1.25
     long = vi.Forest(
@@ -45,6 +52,14 @@ def test_forest_keeps_supplied_rows_and_adapts_ink():
     themed = chart.customize(theme="aurora")
     assert _interval(themed)["data"] == series["data"]
     assert _interval(themed)["itemStyle"]["color"].lower() == "#57f2cf"
+    assert "Estimate:" in str(themed.option["tooltip"]["formatter"])
+    painted = str(_interval(themed)["renderItem"]).lower()
+    assert "#57f2cf" in painted
+    assert "#2458a6" not in painted
+    widths = [item.get("query", {}).get("maxWidth") for item in chart.option.get("media") or []]
+    assert widths.count(980) == 1
+    text_fills = {str(child.get("style", {}).get("fill", "")).lower() for child in themed.option["graphic"][0]["children"] if child.get("type") == "text"}
+    assert "#f8fafc" in text_fills
     many = vi.Forest(
         pl.DataFrame({"label": [f"r{i}" for i in range(30)], "estimate": list(range(30)), "lower": list(range(30)), "upper": [i + 1 for i in range(30)]}),
         "label", "estimate", "lower", "upper",

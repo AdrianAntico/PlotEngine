@@ -221,45 +221,134 @@
 }
 .vi_geometry_tick <- function() .vi_js("function(v){if(v===null||v===undefined||!isFinite(v))return '';if(Object.is(v,-0))return '-0';if(v===0)return '0';var digits=Math.abs(v)>=1000||Math.abs(v)<0.01?4:6;var text=Number(v.toPrecision(digits));return Object.is(text,-0)?'-0':String(text);}")
 .vi_geometry_stage <- function(width, height, top, accent, dark, left="center") {
- list(list(type="rect", left=left, top=top, z=-1, silent=TRUE,
+ list(list(type="rect", left=left, top=top, z=-1, silent=TRUE, viGeometryPlate=TRUE,
   shape=list(width=width, height=height, r=18),
   style=list(fill=.vi_wash(accent, if(isTRUE(dark)) 0.16 else 0.05), stroke=.vi_wash(accent, if(isTRUE(dark)) 0.38 else 0.18), lineWidth=1.25)))
 }
 .vi_plain_number <- function(value) {
  if(!is.numeric(value)||length(value)!=1L||!is.finite(value)) return("")
- if(is.infinite(1/value)&&value<0) return("-0")
+ if(value==0&&is.infinite(1/value)&&1/value<0) return("-0")
  if(value==0) return("0")
  format(signif(value, 4), trim=TRUE, scientific=FALSE, drop0trailing=TRUE)
 }
-.vi_plate_text <- function(lines, fg, quiet, left=640, top=96) {
- children<-lapply(seq_along(lines), function(i) list(
-  type="text", top=(i-1L)*32, silent=TRUE,
-  style=list(text=lines[[i]], fill=if(i==1L) fg else quiet, fontSize=if(i==1L) 14 else 16, fontWeight=if(i==1L) "700" else "560")
- ))
- list(type="group", left=left, top=top, silent=TRUE, z=2, children=children)
+.vi_palette_ink <- function(colors, index) {
+ if(!length(colors)) return("#2458A6")
+ colors[[((index-1L)%%length(colors))+1L]]
 }
-.vi_vector_plate <- function(series, fg, quiet) {
- rows<-lapply(series$data, function(item) {
-  a<-item$coords[[1]]; b<-item$coords[[2]]
+.vi_series_authored_color <- function(explicit, index) {
+ parts<-.vi_config_components(explicit$series)
+ if(index>length(parts)||!is.list(parts[[index]])) return(NULL)
+ part<-parts[[index]]
+ line<-part$lineStyle$color; item<-part$itemStyle$color
+ if(is.character(line)&&length(line)==1L&&!is.na(line)&&nzchar(line)) return(line)
+ if(is.character(item)&&length(item)==1L&&!is.na(item)&&nzchar(item)) return(item)
+ NULL
+}
+# A later theme apply no longer sees the constructor hex. The flag marks ink we painted.
+.vi_data_identity <- function(data) {
+ if(!is.list(data)||is.matrix(data)) return(FALSE)
+ any(vapply(data, function(item) is.list(item)&&isTRUE(item$viIdentityInk), logical(1)))
+}
+.vi_generated_plate <- function(graphic) {
+ if(is.null(graphic)) return(TRUE)
+ parts<-.vi_config_components(graphic)
+ length(parts)>0L && all(vapply(parts, function(g) is.list(g)&&isTRUE(g$viGeometryPlate), logical(1)))
+}
+.vi_media_width <- function(media, width) {
+ if(!is.list(media)) return(FALSE)
+ any(vapply(.vi_config_components(media), function(m) is.list(m)&&is.list(m$query)&&identical(m$query$maxWidth, width), logical(1)))
+}
+.vi_stage_side <- function(height, base) {
+ if(!is.numeric(height)||length(height)!=1L||!is.finite(height)||height<=560) return(base)
+ as.numeric(min(640, max(base, height-100)))
+}
+.vi_bound_text <- function(value) {
+ if(length(value)!=1L||is.null(value)||(is.numeric(value)&&is.na(value))) return("missing")
+ .vi_plain_number(value)
+}
+.vi_inspector_card <- function(title, headers, rows, inks, fg, quiet, accent, dark, note=NULL, left=NULL, right=NULL, top=92) {
+ n<-length(rows)
+ if(!n) return(NULL)
+ name_long<-any(vapply(rows, function(r) is.character(r[[1L]])&&nchar(r[[1L]])>16L, logical(1)))
+ row_h<-if(name_long) 42L else 28L
+ xs<-c(34L, 168L, 252L, 336L, 420L)[seq_along(headers)]
+ width<-xs[[length(xs)]]+if(name_long) 28L else 56L
+ head_y<-44L
+ body<-head_y+24L
+ note_h<-if(is.character(note)&&length(note)==1L&&!is.na(note)&&nzchar(note)) 28L else 0L
+ height<-body+n*row_h+16L+note_h
+ fill<-if(isTRUE(dark)) .vi_wash("#f8fafc", 0.06) else .vi_wash(accent, 0.045)
+ stroke<-if(isTRUE(dark)) .vi_wash("#f8fafc", 0.18) else .vi_wash(accent, 0.24)
+ children<-list(
+  list(type="rect", silent=TRUE, z=1, shape=list(x=0, y=0, width=width, height=height, r=16), style=list(fill=fill, stroke=stroke, lineWidth=1.25)),
+  list(type="text", silent=TRUE, z=3, left=16, top=14, style=list(text=title, fill=fg, fontSize=14, fontWeight="700"))
+ )
+ for(j in seq_along(headers)) children[[length(children)+1L]]<-list(type="text", silent=TRUE, z=3, left=xs[[j]], top=head_y, style=list(text=headers[[j]], fill=quiet, fontSize=11, fontWeight="700"))
+ for(i in seq_along(rows)) {
+  y<-body+(i-1L)*row_h
+  ink<-if(!is.null(inks)&&length(inks)>=i) inks[[i]] else accent
+  children[[length(children)+1L]]<-list(type="circle", silent=TRUE, z=3, left=12, top=y, shape=list(cx=5, cy=8, r=4.5), style=list(fill=ink))
+  for(j in seq_along(rows[[i]])) {
+   style<-list(text=rows[[i]][[j]], fill=if(j==1L) fg else quiet, fontSize=13, fontWeight=if(j==1L) "650" else "560")
+   if(j==1L&&name_long) { style$width<-120; style$overflow<-"break" }
+   children[[length(children)+1L]]<-list(type="text", silent=TRUE, z=3, left=xs[[j]], top=y, style=style)
+  }
+ }
+ if(note_h) children[[length(children)+1L]]<-list(type="text", silent=TRUE, z=3, left=16, top=height-note_h-8, style=list(text=note, fill=quiet, fontSize=12, width=width-32, overflow="break"))
+ group<-list(type="group", top=top, silent=TRUE, z=2, viGeometryPlate=TRUE, children=children)
+ if(!is.null(right)) group$right<-right else group$left<-if(is.null(left)) 640 else left
+ group
+}
+.vi_vector_plate <- function(series, colors, fg, quiet, accent, dark, left=NULL, right=NULL) {
+ rows<-vector("list", length(series$data)); inks<-character(length(series$data))
+ for(i in seq_along(series$data)) {
+  item<-series$data[[i]]; a<-item$coords[[1]]; b<-item$coords[[2]]
   name<-if(is.character(item$name)&&length(item$name)==1L&&!is.na(item$name)&&nzchar(item$name)) item$name else "vector"
-  paste(name, "   ", .vi_plain_number(a[[1]]), ", ", .vi_plain_number(a[[2]]), "  \u2192  ", .vi_plain_number(b[[1]]), ", ", .vi_plain_number(b[[2]]), sep="")
- })
- .vi_plate_text(c("Supplied endpoints", rows), fg, quiet)
+  rows[[i]]<-c(name, .vi_plain_number(a[[1]]), .vi_plain_number(a[[2]]), .vi_plain_number(b[[1]]), .vi_plain_number(b[[2]]))
+  inks[[i]]<-.vi_palette_ink(colors, i)
+ }
+ .vi_inspector_card("Supplied endpoints", c("id","x0","y0","x1","y1"), rows, inks, fg, quiet, accent, dark, left=left, right=right, top=96)
 }
-.vi_ternary_plate <- function(series, fg, quiet) {
+.vi_forest_plate <- function(series, colors, fg, quiet, accent, dark) {
+ rows<-vector("list", length(series$data)); inks<-character(length(series$data))
+ for(i in seq_along(series$data)) {
+  item<-series$data[[i]]
+  name<-if(is.character(item$name)&&length(item$name)==1L&&!is.na(item$name)&&nzchar(item$name)) item$name else "row"
+  rows[[i]]<-c(name, .vi_bound_text(item$viEstimate), .vi_bound_text(item$viLower), .vi_bound_text(item$viUpper))
+  inks[[i]]<-.vi_palette_ink(colors, i)
+ }
+ .vi_inspector_card("Supplied rows", c("id","estimate","lower","upper"), rows, inks, fg, quiet, accent, dark, right=20, top=96)
+}
+.vi_ternary_plate <- function(series, colors, fg, quiet, accent, dark, left) {
  heads<-vapply(series$dimensions, function(d) if(is.list(d)&&is.character(d$displayName)&&length(d$displayName)==1L) d$displayName else "", "")
  heads<-heads[nzchar(heads)]
  if(length(heads)!=3L) heads<-c("a","b","c")
- rows<-lapply(series$data, function(item) {
-  v<-item$value
+ rows<-vector("list", length(series$data)); inks<-character(length(series$data)); off<-FALSE
+ for(i in seq_along(series$data)) {
+  item<-series$data[[i]]; v<-item$value
   name<-if(is.character(item$name)&&length(item$name)==1L&&!is.na(item$name)&&nzchar(item$name)) item$name else "point"
-  paste(name, "   ", .vi_plain_number(v[[3]]), "   ", .vi_plain_number(v[[4]]), "   ", .vi_plain_number(v[[5]]), sep="")
- })
- .vi_plate_text(c(paste(heads, collapse="   "), rows), fg, quiet, left=600, top=108)
+  rows[[i]]<-c(name, .vi_plain_number(v[[3]]), .vi_plain_number(v[[4]]), .vi_plain_number(v[[5]]))
+  inks[[i]]<-.vi_palette_ink(colors, i)
+  parts<-suppressWarnings(as.numeric(c(v[[3]], v[[4]], v[[5]])))
+  if(length(parts)==3L&&all(is.finite(parts))&&abs(sum(parts)-1)>1e-6) off<-TRUE
+ }
+ note<-if(isTRUE(off)) "Shown as supplied. These components do not sum to 1." else NULL
+ .vi_inspector_card("Supplied fractions", c("id", heads), rows, inks, fg, quiet, accent, dark, note=note, left=left, top=96)
+}
+.vi_surface_plate <- function(series, xs, ys, fg, quiet, accent, dark, left=NULL) {
+ rows<-list(); k<-0L
+ for(cell in series$data) {
+  if(!is.list(cell$value)||length(cell$value)<3L) next
+  xi<-cell$value[[1]]+1L; yi<-cell$value[[2]]+1L
+  if(!is.numeric(xi)||!is.numeric(yi)||xi<1||yi<1||xi>length(xs)||yi>length(ys)) next
+  k<-k+1L
+  rows[[k]]<-c(as.character(xs[[xi]]), as.character(ys[[yi]]), .vi_bound_text(cell$value[[3]]))
+ }
+ .vi_inspector_card("Supplied cells", c("x","y","value"), rows, NULL, fg, quiet, accent, dark, left=left, right=if(is.null(left)) 24 else NULL, top=72)
 }
 .vi_reference_text <- function(value) {
  if(!is.numeric(value)||length(value)!=1L||!is.finite(value)) return(NULL)
- if(is.infinite(1/value)&&value<0) return("-0")
+ if(value==0&&is.infinite(1/value)&&1/value<0) return("-0")
  if(value==0) return("0")
  format(value, trim=TRUE, scientific=FALSE)
 }
@@ -300,7 +389,7 @@
  if(!k) return(NULL)
  list(xmin=min(xs[seq_len(k)]), xmax=max(xs[seq_len(k)]), ymin=min(ys[seq_len(k)]), ymax=max(ys[seq_len(k)]))
 }
-.vi_design_native_patch <- function(option,design,palette,fg,size,explicit=NULL) {
+.vi_design_native_patch <- function(option,design,palette,fg,size,explicit=NULL,height=NULL) {
  out<-list();dark<-design$mode=="dark"
  colors<-if(length(palette))palette else if(is.character(option$color))option$color else c("#2563eb","#e07a2f")
  paper<-if(is.character(design$native$backgroundColor)&&length(design$native$backgroundColor)==1L&&nzchar(design$native$backgroundColor)) design$native$backgroundColor else if(isTRUE(dark)) "#0f172a" else "#ffffff"
@@ -451,35 +540,67 @@
   }
   # Scientific geometry ink. Coordinates, endpoints, and cell values stay on the series.
   if(identical(s$id,"supplied-vectors")) {
-   pseries$lineStyle$color<-accent
+   own<-.vi_series_authored_color(explicit, i)
+   pseries$lineStyle$color<-if(!is.null(own)) own else accent
    pseries$lineStyle$cap<-"round"
+   if(identical(s$symbol, list("none","arrow"))) pseries$symbol<-list("circle","arrow")
    if(.vi_same_number(s$symbolSize, 8)&&.vi_same_number(s$lineStyle$width, 1.5)) {
     pseries$symbolSize<-vector_ink$symbol
     pseries$lineStyle$width<-vector_ink$width
-    if(vector_n<=12) { pseries$lineStyle$shadowBlur<-12; pseries$lineStyle$shadowColor<-.vi_wash(accent, 0.32) }
+    if(vector_n<=12&&isTRUE(dark)) { pseries$lineStyle$shadowBlur<-8; pseries$lineStyle$shadowColor<-.vi_wash(accent, 0.28) }
    }
    if(.vi_same_number(s$lineStyle$opacity, 0.9)) pseries$lineStyle$opacity<-vector_ink$opacity
-   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+1.8, opacity=1))
+   shaft<-if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width
+   if(is.null(own)&&vector_n<=12&&is.list(s$data)&&(.vi_hex_is(s$lineStyle$color, "#1d4e89")||.vi_data_identity(s$data))) {
+    pseries$data<-lapply(seq_along(s$data), function(k) {
+     item<-s$data[[k]]
+     item$lineStyle<-.vi_object_merge(if(is.list(item$lineStyle)) item$lineStyle else list(), list(color=.vi_palette_ink(colors, k)))
+     item$viIdentityInk<-TRUE
+     item
+    })
+   }
+   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=shaft+2.4, opacity=1))
    if(is.null(s$selectedMode)) {
     pseries$selectedMode<-"single"
-    pseries$select<-list(lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+2.4, opacity=1, shadowBlur=0))
+    pseries$select<-list(lineStyle=list(width=shaft+6, opacity=1, color=if(length(colors)>1L) colors[[2L]] else accent, shadowBlur=0))
    }
   }
   if(identical(s$id,"supplied-effect-intervals")) {
-   pseries$lineStyle$color<-accent
+   own<-.vi_series_authored_color(explicit, i)
+   pseries$lineStyle$color<-if(!is.null(own)) own else accent
    pseries$lineStyle$cap<-"round"
    if(.vi_same_number(s$lineStyle$width, 2)) pseries$lineStyle$width<-forest_ink$width
-   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+1.1, opacity=1))
+   if(is.null(own)&&forest_n<=8L&&is.list(s$data)&&(.vi_hex_is(s$lineStyle$color, "#2563eb")||.vi_data_identity(s$data))) {
+    pseries$data<-lapply(seq_along(s$data), function(k) {
+     item<-s$data[[k]]
+     y<-item$coords[[1]][[2]]
+     row<-if(is.numeric(y)&&length(y)==1L&&is.finite(y)) as.integer(round(y))+1L else k
+     item$lineStyle<-.vi_object_merge(if(is.list(item$lineStyle)) item$lineStyle else list(), list(color=.vi_palette_ink(colors, row)))
+     item$viIdentityInk<-TRUE
+     item
+    })
+   }
+   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+1.4, opacity=1))
   }
   if(identical(s$id,"supplied-effect-estimates")) {
-   pseries$itemStyle$color<-accent
+   own<-.vi_series_authored_color(explicit, i)
+   pseries$itemStyle$color<-if(!is.null(own)) own else accent
    pseries$itemStyle$borderColor<-paper
    pseries$itemStyle$borderWidth<-if(.vi_same_number(s$symbolSize, 9)) 2.5 else 1.5
-   pseries$itemStyle$shadowBlur<-if(.vi_same_number(s$symbolSize, 9)) 10 else 0
+   pseries$itemStyle$shadowBlur<-if(.vi_same_number(s$symbolSize, 9)&&isTRUE(dark)) 8 else 0
    pseries$itemStyle$shadowColor<-.vi_wash(accent, 0.28)
    if(.vi_same_number(s$symbolSize, 9)) pseries$symbolSize<-forest_ink$symbol
+   if(is.null(own)&&forest_n<=8L&&is.list(s$data)&&(.vi_hex_is(s$itemStyle$color, "#2563eb")||.vi_data_identity(s$data))) {
+    pseries$data<-lapply(seq_along(s$data), function(k) {
+     item<-s$data[[k]]
+     item$itemStyle<-.vi_object_merge(if(is.list(item$itemStyle)) item$itemStyle else list(), list(color=.vi_palette_ink(colors, k), borderColor=paper, borderWidth=2.5))
+     item$viIdentityInk<-TRUE
+     item
+    })
+   }
    if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", scale=TRUE)
    if(is.null(s$selectedMode)) pseries$selectedMode<-"single"
+   if(is.null(s$select)) pseries$select<-list(itemStyle=list(borderWidth=4, borderColor=if(length(colors)>1L) colors[[2L]] else accent))
    if(is.list(s$markLine)&&.vi_hex_is(s$markLine$lineStyle$color, "#64748b")) {
     pseries$markLine<-list(lineStyle=list(color=geo_quiet, width=1.35, type="dashed"), label=list(show=FALSE))
    }
@@ -509,15 +630,26 @@
    })
   }
   if(identical(s$id,"supplied-compositions")) {
-   pseries$itemStyle$color<-accent
+   own<-.vi_series_authored_color(explicit, i)
+   pseries$itemStyle$color<-if(!is.null(own)) own else accent
    if(.vi_same_number(s$itemStyle$opacity, 0.9)) pseries$itemStyle$opacity<-ternary_ink$opacity
    if(.vi_same_number(s$symbolSize, 11)) pseries$symbolSize<-ternary_ink$symbol
    pseries$itemStyle$borderColor<-paper
    pseries$itemStyle$borderWidth<-2.5
-   pseries$itemStyle$shadowBlur<-if(ternary_n<=12) 12 else 0
+   pseries$itemStyle$shadowBlur<-if(ternary_n<=12&&isTRUE(dark)) 10 else 0
    pseries$itemStyle$shadowColor<-.vi_wash(accent, 0.3)
+   if(is.null(own)&&ternary_n<=12&&is.list(s$data)&&!is.matrix(s$data)&&(.vi_hex_is(s$itemStyle$color, "#2563eb")||.vi_data_identity(s$data))) {
+    pseries$data<-lapply(seq_along(s$data), function(k) {
+     item<-s$data[[k]]
+     if(!is.list(item)) return(item)
+     item$itemStyle<-.vi_object_merge(if(is.list(item$itemStyle)) item$itemStyle else list(), list(color=.vi_palette_ink(colors, k), borderColor=paper, borderWidth=2.5))
+     item$viIdentityInk<-TRUE
+     item
+    })
+   }
    if(is.null(s$emphasis$scale)) pseries$emphasis<-list(focus=if(is.null(s$emphasis$focus)) "none" else s$emphasis$focus, scale=TRUE)
    if(is.null(s$selectedMode)) pseries$selectedMode<-"single"
+   if(is.null(s$select)) pseries$select<-list(itemStyle=list(borderWidth=4, borderColor=if(length(colors)>1L) colors[[2L]] else fg))
   }
   if(identical(s$id,"supplied-surface")&&is.list(s$data)) {
    pseries$data<-lapply(s$data, function(cell) {
@@ -600,28 +732,36 @@
    span_y<-if(caller_y&&!is.null(held_y$max)&&!is.null(held_y$min)) held_y$max-held_y$min else ay$max-ay$min
   }
   # Equal data spans stay square on the page. Unequal caller limits stay rectangular.
+  room<-.vi_generated_plate(option$graphic)
   if(.vi_same_number(span_x, span_y)&&is.numeric(span_x)&&length(span_x)==1L&&is.finite(span_x)&&span_x>0) {
    box<-function(width, top) list(left="center", right="auto", top=top, bottom=52, width=width, height=width, containLabel=FALSE, outerBoundsMode="none")
-   plate<-vector_n<=12 && is.null(option$graphic)
+   plate<-vector_n<=12 && room
+   side<-.vi_stage_side(height, 460)
+   stage_left<-if(side<=460) 140 else 72
+   plate_left<-if(side<=460) 640 else stage_left+side+32L
    if(isTRUE(plate)) {
-    out$grid<-list(left=140, right="auto", top=68, bottom=36, width=460, height=460, containLabel=FALSE, outerBoundsMode="none")
-    out$graphic<-c(.vi_geometry_stage(460, 460, 68, accent, dark, left=140), list(.vi_vector_plate(vector_series, fg, geo_quiet)))
+    out$grid<-list(left=stage_left, right="auto", top=68, bottom=36, width=side, height=side, containLabel=FALSE, outerBoundsMode="none")
+    out$graphic<-c(.vi_geometry_stage(side, side, 68, accent, dark, left=stage_left), list(.vi_vector_plate(vector_series, colors, fg, geo_quiet, accent, dark, left=plate_left)))
    } else {
-    out$grid<-box(460, 78)
-    if(is.null(option$graphic)) out$graphic<-.vi_geometry_stage(460, 460, 78, accent, dark)
+    out$grid<-box(side, 78)
+    if(room) out$graphic<-.vi_geometry_stage(side, side, 78, accent, dark)
    }
    if(is.null(option$media)&&is.null(out$media)) out$media<-list(
     list(query=list(maxWidth=980), option=list(grid=box(420, 64), graphic=.vi_geometry_stage(420, 420, 64, accent, dark))),
     list(query=list(maxWidth=700), option=list(grid=box(360, 60), graphic=.vi_geometry_stage(360, 360, 60, accent, dark))),
-    list(query=list(maxWidth=420), option=list(grid=box(300, 56), graphic=.vi_geometry_stage(300, 300, 56, accent, dark)))
+    list(query=list(maxWidth=420), option=list(grid=box(300, 56), graphic=.vi_geometry_stage(300, 300, 56, accent, dark), series=list(list(symbolSize=14, lineStyle=list(width=2.2)))))
    )
   } else {
    out$grid$containLabel<-TRUE
    out$grid$outerBoundsMode<-"none"
    out$grid$left<-48
-   out$grid$right<-36
+   out$grid$right<-if(vector_n<=12 && room) 430 else 36
    out$grid$top<-78
    out$grid$bottom<-58
+   if(vector_n<=12 && room) {
+    out$graphic<-list(.vi_vector_plate(vector_series, colors, fg, geo_quiet, accent, dark, right=20))
+    if(is.null(option$media)&&is.null(out$media)) out$media<-list(list(query=list(maxWidth=980), option=list(grid=list(left=48, right=36, top=78, bottom=58, containLabel=TRUE), graphic=list())))
+   }
   }
   tick<-.vi_geometry_tick()
   if(is.null(.vi_axis_object(option$xAxis)$axisLabel$formatter)) out$xAxis$axisLabel$formatter<-tick
@@ -638,11 +778,14 @@
   out$grid$containLabel<-TRUE
   out$grid$outerBoundsMode<-"same"
   out$grid$outerBoundsContain<-"all"
+  forest_series<-NULL
+  for(s in ss) if(is.list(s)&&identical(s$id,"supplied-effect-estimates")) forest_series<-s
+  plate<-forest_n<=8L && .vi_generated_plate(option$graphic) && is.list(forest_series$data)
   out$grid$top<-108
   out$grid$left<-16
-  out$grid$right<-36
+  out$grid$right<-if(isTRUE(plate)) 430 else 36
   out$grid$bottom<-56
-  out$yAxis$splitLine$show<-FALSE
+  if(isTRUE(plate)) out$graphic<-list(.vi_forest_plate(forest_series, colors, fg, geo_quiet, accent, dark))
   out$yAxis$axisLabel$fontSize<-if(longest>16) 12 else 14
   out$yAxis$axisLabel$fontWeight<-"560"
   out$yAxis$axisLabel$margin<-12
@@ -657,25 +800,28 @@
    media$option$legend<-.vi_object_merge(if(is.list(media$option$legend)) media$option$legend else list(), list(show=FALSE))
    if(identical(media$query$maxWidth, 420)) {
     media$option$grid<-.vi_object_merge(if(is.list(media$option$grid)) media$option$grid else list(), list(top=132, bottom=52, left=14, right=18, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"))
+    media$option$graphic<-list()
     if(longest>16) media$option$yAxis$axisLabel<-.vi_object_merge(if(is.list(media$option$yAxis$axisLabel)) media$option$yAxis$axisLabel else list(), list(width=if(longest>28) 108 else 96, overflow="break", fontSize=12, lineHeight=15, fontWeight="560"))
     media$option$title<-.vi_object_merge(if(is.list(media$option$title)) media$option$title else list(), list(subtextStyle=list(width=250, overflow="break", fontSize=12)))
    }
    media
   })
+  if(isTRUE(plate)&&!.vi_media_width(out$media, 980)) out$media<-c(list(list(query=list(maxWidth=980), option=list(grid=list(right=28, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"), graphic=list()))), if(is.list(out$media)) out$media else list())
  }
  if(ternary_n>0L || any(vapply(ss,function(s) is.list(s)&&identical(s$id,"ternary-boundary"), logical(1)))) {
   ratio<-1.24/(sqrt(3)/2+0.18)
   box<-function(width, top) list(left="center", right="auto", top=top, bottom="auto", width=width, height=as.integer(round(width/ratio)), containLabel=FALSE, outerBoundsMode="none")
   comp<-NULL
   for(s in ss) if(is.list(s)&&identical(s$id,"supplied-compositions")) comp<-s
-  plate<-ternary_n>0L && ternary_n<=12 && is.null(option$graphic) && is.list(comp$data) && !is.matrix(comp$data)
-  stage_h<-as.integer(round(520/ratio))
+  plate<-ternary_n>0L && ternary_n<=12 && .vi_generated_plate(option$graphic) && is.list(comp$data) && !is.matrix(comp$data)
+  side<-.vi_stage_side(height, 520)
+  stage_h<-as.integer(round(side/ratio))
   if(isTRUE(plate)) {
-   out$grid<-list(left=48, right="auto", top=64, bottom="auto", width=520, height=stage_h, containLabel=FALSE, outerBoundsMode="none")
-   out$graphic<-c(.vi_geometry_stage(520, stage_h, 64, accent, dark, left=48), list(.vi_ternary_plate(comp, fg, geo_quiet)))
+   out$grid<-list(left=48, right="auto", top=64, bottom="auto", width=side, height=stage_h, containLabel=FALSE, outerBoundsMode="none")
+   out$graphic<-c(.vi_geometry_stage(side, stage_h, 64, accent, dark, left=48), list(.vi_ternary_plate(comp, colors, fg, geo_quiet, accent, dark, left=48+side+32)))
   } else {
-   out$grid<-box(520, 72)
-   if(is.null(option$graphic)) out$graphic<-.vi_geometry_stage(520, stage_h, 72, accent, dark)
+   out$grid<-box(side, 72)
+   if(.vi_generated_plate(option$graphic)) out$graphic<-.vi_geometry_stage(side, stage_h, 72, accent, dark)
   }
   out$xAxis<-list(show=FALSE, axisLine=list(show=FALSE), axisTick=list(show=FALSE), axisLabel=list(show=FALSE), splitLine=list(show=FALSE))
   out$yAxis<-list(show=FALSE, axisLine=list(show=FALSE), axisTick=list(show=FALSE), axisLabel=list(show=FALSE), splitLine=list(show=FALSE))
@@ -688,21 +834,43 @@
   )
  }
  if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) {
-  out$grid$containLabel<-TRUE
-  out$grid$top<-78
-  out$grid$bottom<-96
-  out$grid$left<-64
-  out$grid$right<-28
+  surface_series<-NULL
+  for(s in ss) if(is.list(s)&&identical(s$id,"supplied-surface")) surface_series<-s
+  xs<-.vi_axis_object(option$xAxis)$data
+  ys<-.vi_axis_object(option$yAxis)$data
+  nx<-length(xs); ny<-length(ys)
+  small<-nx>0L && ny>0L && max(nx, ny)<=6L && nx*ny<=36L && .vi_generated_plate(option$graphic) && is.list(surface_series$data)
   out$tooltip$confine<-TRUE
   out$title$textStyle<-list(fontSize=20, fontWeight="700")
   out$title$subtextStyle<-list(fontSize=12, width=420, overflow="break")
+  if(isTRUE(small)) {
+   side<-as.integer(min(420L, max(240L, 88L*max(nx, ny))))
+   out$grid<-list(left=72, right="auto", top=68, bottom="auto", width=side, height=side, containLabel=FALSE, outerBoundsMode="none")
+   out$graphic<-list(.vi_surface_plate(surface_series, xs, ys, fg, geo_quiet, accent, dark, left=72+side+28))
+  } else {
+   out$grid$containLabel<-TRUE
+   out$grid$top<-78
+   out$grid$bottom<-96
+   out$grid$left<-64
+   out$grid$right<-28
+  }
   if(is.list(out$visualMap)) out$visualMap<-lapply(.vi_config_components(out$visualMap), function(v){
-   v$bottom<-18
-   v$left<-"center"
+   v$bottom<-16
+   v$left<-if(isTRUE(small)) 72 else "center"
    if(is.null(v$orient)) v$orient<-"horizontal"
-   if(is.null(v$itemWidth)) { v$itemWidth<-14; v$itemHeight<-200 }
+   if(is.null(v$itemWidth)) { v$itemWidth<-12; v$itemHeight<-if(isTRUE(small)) max(140L, side-48L) else 200L }
    v$textStyle<-.vi_object_merge(if(is.list(v$textStyle)) v$textStyle else list(), list(fontSize=12, fontWeight="600"))
    v
+  })
+  if(isTRUE(small)&&is.list(option$media)) out$media<-lapply(option$media, function(media) {
+   if(!is.list(media$option)) media$option<-list()
+   if(identical(media$query$maxWidth, 700)||identical(media$query$maxWidth, 420)) {
+    narrow_side<-if(identical(media$query$maxWidth, 420)) 210L else 250L
+    media$option$grid<-list(left="center", right="auto", top=64, bottom="auto", width=narrow_side, height=narrow_side, containLabel=FALSE, outerBoundsMode="none")
+    media$option$graphic<-list()
+    media$option$visualMap<-list(left="center", bottom=12, orient="horizontal")
+   }
+   media
   })
  }
  if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-section"), logical(1)))) {
@@ -722,4 +890,56 @@
  }
  if(length(palette)&&any(vapply(ss,function(s) identical(s$type,"pie"),logical(1)))) out$color<-as.list(unname(colors))
  out
+}
+.vi_axis_field_set <- function(source, axis, field) {
+ if(!is.list(source)||is.null(source[[axis]])||!is.list(source[[axis]])) return(FALSE)
+ ax<-source[[axis]]
+ if(!is.null(names(ax))) return(!is.null(ax[[field]]))
+ any(vapply(ax, function(a) is.list(a)&&!is.null(a[[field]]), logical(1)))
+}
+# Theme axis chrome hides the coordinate grid. Geometry restores a quiet grid
+# unless the caller already set that axis field.
+.vi_geometry_guides <- function(option, prior, native) {
+ if(!is.list(option)||!is.list(option$series)) return(option)
+ ids<-vapply(.vi_config_components(option$series), function(s) if(is.list(s)&&is.character(s$id)&&length(s$id)==1L) s$id else "", "")
+ guide<-list(show=TRUE, lineStyle=list(color="rgba(100,116,139,0.28)", type="dashed", width=1))
+ tick<-list(show=TRUE, length=5, lineStyle=list(color="rgba(100,116,139,0.55)", width=1))
+ line<-list(show=TRUE, lineStyle=list(color="rgba(100,116,139,0.45)", width=1))
+ apply_axis<-function(option, axis_name, fields) {
+  ax<-.vi_axis_object(option[[axis_name]])
+  if(!is.list(ax)||isFALSE(ax$show)) return(option)
+  if("split" %in% fields && !.vi_axis_field_set(prior, axis_name, "splitLine") && !.vi_axis_field_set(native, axis_name, "splitLine")) option[[axis_name]]$splitLine<-guide
+  if("tick" %in% fields && !.vi_axis_field_set(prior, axis_name, "axisTick") && !.vi_axis_field_set(native, axis_name, "axisTick")) option[[axis_name]]$axisTick<-tick
+  if("line" %in% fields && !.vi_axis_field_set(prior, axis_name, "axisLine") && !.vi_axis_field_set(native, axis_name, "axisLine")) option[[axis_name]]$axisLine<-line
+  option
+ }
+ if("supplied-vectors" %in% ids) { option<-apply_axis(option, "xAxis", c("split","tick","line")); option<-apply_axis(option, "yAxis", c("split","tick","line")) }
+ if("supplied-effect-estimates" %in% ids) option<-apply_axis(option, "yAxis", "split")
+ if("supplied-surface" %in% ids) { option<-apply_axis(option, "xAxis", c("split","tick")); option<-apply_axis(option, "yAxis", c("split","tick")) }
+ option
+}
+.vi_native_has_series_color <- function(native) {
+ if(!is.list(native)) return(FALSE)
+ any(vapply(.vi_config_components(native$series), function(part) {
+  is.list(part) && ((is.character(part$lineStyle$color)&&length(part$lineStyle$color)==1L&&nzchar(part$lineStyle$color)) || (is.character(part$itemStyle$color)&&length(part$itemStyle$color)==1L&&nzchar(part$itemStyle$color)))
+ }, logical(1)))
+}
+.vi_clear_identity_ink <- function(option, drop_color=FALSE) {
+ if(!isTRUE(drop_color)||!is.list(option$series)) return(option)
+ single<-!is.null(names(option$series))
+ parts<-lapply(.vi_config_components(option$series), function(s) {
+  if(!is.list(s$data)) return(s)
+  s$data<-lapply(s$data, function(item) {
+   if(!is.list(item)||!isTRUE(item$viIdentityInk)) return(item)
+   item$viIdentityInk<-NULL
+   if(isTRUE(drop_color)) {
+    if(is.list(item$lineStyle)) item$lineStyle$color<-NULL
+    if(is.list(item$itemStyle)) item$itemStyle$color<-NULL
+   }
+   item
+  })
+  s
+ })
+ option$series<-if(isTRUE(single)&&length(parts)==1L) parts[[1L]] else parts
+ option
 }

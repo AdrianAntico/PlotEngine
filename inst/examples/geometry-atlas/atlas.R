@@ -64,21 +64,21 @@ descending <- data.table::data.table(
 )
 
 charts <- list(
-  "vectors-sparse-studio" = Vectors(sparse, "x", "y", "xend", "yend", id = "name", title = "Supplied vectors", design = "studio", height = 560),
+  "vectors-sparse-studio" = Vectors(sparse, "x", "y", "xend", "yend", id = "name", title = "Supplied vectors", design = "studio", height = 720),
   "vectors-dense-aurora" = Vectors(dense_vectors, "x", "y", "xend", "yend", id = "name", title = "Supplied dense vectors", design = "aurora", height = 560),
   "vectors-wide-ink" = Vectors(wide, "x", "y", "xend", "yend", id = "name", title = "Supplied wide limits", design = "ink", height = 560, native = list(xAxis = list(min = -1, max = 8), yAxis = list(min = -1, max = 1))),
-  "forest-sparse-studio" = Forest(forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied intervals", x_label = "effect, supplied units", design = "studio", height = 560),
-  "forest-long-editorial" = Forest(long_forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied long labels", x_label = "effect, supplied units", design = "editorial", height = 560),
+  "forest-sparse-studio" = Forest(forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied intervals", x_label = "effect, supplied units", design = "studio", height = 520),
+  "forest-long-editorial" = Forest(long_forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied long labels", x_label = "effect, supplied units", design = "editorial", height = 520),
   "forest-dense-nocturne" = Forest(many_forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied dense intervals", design = "nocturne", height = 560),
-  "ternary-studio" = Ternary(ternary, "a", "b", "c", id = "name", title = "Supplied compositions", design = "studio", height = 560),
-  "ternary-raw-copper" = Ternary(raw_parts, "a", "b", "c", id = "name", title = "Supplied coordinates, not rescaled", design = "copper", height = 560),
+  "ternary-studio" = Ternary(ternary, "a", "b", "c", id = "name", title = "Supplied compositions", design = "studio", height = 720),
+  "ternary-raw-copper" = Ternary(raw_parts, "a", "b", "c", id = "name", title = "Supplied coordinates, not rescaled", design = "copper", height = 720),
   "ternary-dense-ink" = Ternary(dense_parts, "a", "b", "c", id = "name", title = "Supplied dense compositions", design = "ink", height = 560)
 )
 opened <- lapply(names(charts), function(name) save_open(charts[[name]], name))
 names(opened) <- names(charts)
 
 vectors <- opened[["vectors-sparse-studio"]]
-stopifnot(identical(vectors$display$height, 560))
+stopifnot(identical(vectors$display$height, 720))
 stopifnot(identical(vectors$option$series[[1]]$data[[1]]$name, "east"))
 stopifnot(same_number(vectors$option$series[[1]]$data[[1]]$coords[[2]][[1]], 2))
 stopifnot(same_number(vectors$option$series[[1]]$data[[2]]$coords[[2]][[2]], 1.5))
@@ -87,8 +87,8 @@ stopifnot(same_number(vectors$option$series[[1]]$symbolSize, 22))
 stopifnot(same_number(vectors$option$series[[1]]$lineStyle$width, 3.2))
 stopifnot(same_number(vectors$option$xAxis$max - vectors$option$xAxis$min, vectors$option$yAxis$max - vectors$option$yAxis$min))
 stopifnot(vectors$option$xAxis$max - vectors$option$xAxis$min > 2.5)
-stopifnot(identical(vectors$option$grid$width, 460))
-stopifnot(identical(vectors$option$grid$height, 460))
+stopifnot(identical(vectors$option$grid$width, 620))
+stopifnot(identical(vectors$option$grid$height, 620))
 stopifnot(!isTRUE(vectors$option$animation))
 stopifnot(grepl("no analytical", vectors$metadata$geometry$interpolation, fixed = TRUE))
 
@@ -149,7 +149,7 @@ stopifnot(same_number(interior[[5]], 0.1))
 stopifnot(identical(composition$option$series[[4]]$data[[4]]$name, "interior"))
 stopifnot(identical(composition$option$xAxis$min, -0.12))
 stopifnot(identical(composition$option$xAxis$max, 1.12))
-stopifnot(identical(composition$option$grid$width, 520))
+stopifnot(identical(composition$option$grid$width, 620))
 stopifnot(!isTRUE(composition$option$xAxis$axisLine$show))
 stopifnot(same_number(composition$option$series[[4]]$symbolSize, 18))
 

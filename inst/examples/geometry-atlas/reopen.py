@@ -14,6 +14,7 @@ after = next(item for item in edited.option["series"] if item.get("id") == "vi:i
 assert after == before
 assert math.copysign(1.0, after[1][0]) == -1.0
 assert edited.option["series"][0]["itemStyle"]["color"].lower() == "#57f2cf"
+assert "#57f2cf" in str(next(item for item in edited.option["series"] if item.get("id") == "vi:interval")["renderItem"]).lower()
 reference = next(item for item in edited.option["series"] if item.get("id") == "vi:reference")
 assert reference["markLine"]["data"] == [{"xAxis": 0}]
 path = out / "forest-reopened.vi"
