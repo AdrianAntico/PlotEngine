@@ -172,6 +172,42 @@ The same long interval labels at 390 pixels break, and the stored names stay who
 
 [Programs, interactions, and limitations](inst/examples/geometry-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Scientific 3D
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/spatial3d-atlas). These PNGs are captured rendered views of the WebGL scene. They are not a native image export. The native GL PNG stays withheld because it omits the scene.
+
+The first public call passes the required columns, no theme, and no camera. Studio is the omitted theme. The saddle is the supplied grid. Twelve points stay twelve points. Two paths keep the supplied vertex order. Six vectors keep the supplied endpoints.
+
+| Supplied surface | Supplied points |
+|---|---|
+| ![Studio saddle, color scale on the right](man/figures/spatial3d-atlas/observed-r/desktop/surface-minimal.png) | ![Twelve observations, first x is signed zero](man/figures/spatial3d-atlas/observed-r/desktop/points-minimal.png) |
+
+| Supplied paths | Supplied vectors |
+|---|---|
+| ![East and north, with starts and ends](man/figures/spatial3d-atlas/observed-r/desktop/path-minimal.png) | ![Endpoint diamonds on the supplied ends](man/figures/spatial3d-atlas/observed-r/desktop/vectors-minimal.png) |
+
+The same surface on the other five themes. The grid values stay the supplied numbers. Ink is the low-contrast theme, not a missing scale.
+
+| Nocturne | Editorial | Aurora |
+|---|---|---|
+| ![Nocturne surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-nocturne.png) | ![Editorial surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-editorial.png) | ![Aurora surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-aurora.png) |
+
+| Copper | Ink | Python surface |
+|---|---|---|
+| ![Copper surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-copper.png) | ![Ink surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-ink.png) | ![Python Studio surface, distance 236](man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png) |
+
+An explicit camera, axis names, and a mass column are the customized call. The purple vectors are an authored color on Aurora. The point sizes are the supplied mass column.
+
+| Custom points | Custom vectors |
+|---|---|
+| ![Editorial points sized and colored by mass](man/figures/spatial3d-atlas/observed-r/desktop/points-custom.png) | ![Aurora paper, authored purple shafts](man/figures/spatial3d-atlas/observed-r/desktop/vectors-custom.png) |
+
+At 390 pixels the surface stays in frame and the color bar moves to the top. The chart is still 640 pixels tall.
+
+![Narrow Studio surface](man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
+
+[Programs, cameras, and limitations](inst/examples/spatial3d-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

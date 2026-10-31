@@ -184,7 +184,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
-  axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(startsWith(key,"x"))24 else 40
+  axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(endsWith(key,"3D"))18 else if(startsWith(key,"x"))24 else 40
   patch[[key]]<-if(single).vi_object_merge(prior_axis,axis) else lapply(prior_axis,function(a).vi_object_merge(a,axis))
  }
  if(any(vapply(.vi_config_components(option$series),function(s) is.list(s)&&identical(s$id,"transitions"),logical(1)))) {

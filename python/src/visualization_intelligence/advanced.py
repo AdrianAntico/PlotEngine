@@ -5,7 +5,7 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals, paint_cartesian3d
 from .charts import Bars, Lines, layer
 
 
@@ -41,6 +41,19 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
         out=_paint_sankey(out,(selected or {}).get('colors'))
     if any(isinstance(s, dict) and s.get('type')=='graph' for s in out.get('series') or []):
         out=_contrast_edge_labels(out, face['ink'])
+    if 'grid3D' in out:
+        solids=[c for c in ((selected or {}).get('colors') or []) if isinstance(c, str) and c.startswith('#')]
+        out=paint_cartesian3d(out, solids, out.get('backgroundColor') or face['paper'], face.get('mode')=='dark', family)
+        if not (out.get('tooltip') or {}).get('formatter'):
+            out.setdefault('tooltip', {})['formatter']=library_js(
+                "function(p){var raw=p&&p.data;var v=(raw&&raw.value)||(Array.isArray(raw)?raw:(p&&p.value))||[];"
+                "function shown(x){if(x===null||x===undefined||x==='')return 'missing';"
+                "if(typeof x==='number'&&Object.is(x,-0))return '-0';return String(x);}"
+                "var name=(p&&(p.name||p.seriesName))||'';var lines=[];if(name)lines.push(String(name));"
+                "if(v.length>=3){lines.push('x '+shown(v[0]));lines.push('y '+shown(v[1]));lines.push('z '+shown(v[2]));}"
+                "if(v.length>=6){lines.push('end x '+shown(v[3]));lines.push('end y '+shown(v[4]));lines.push('end z '+shown(v[5]));}"
+                "return lines.join('<br>');}"
+            )
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True),**placement)
@@ -48,14 +61,45 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     return c.customize(native=native,**settings)
 
 
+def _grid_shape(rows):
+    """Row-major [y, x] shape when every supplied pair is present once. Missing cells are not filled."""
+    pairs=[]
+    for row in rows:
+        if not isinstance(row,(list,tuple)) or len(row)<2 or row[0] is None or row[1] is None:
+            return None
+        pairs.append((row[1], row[0]))
+    if len(pairs)<4 or len(pairs)!=len(set(pairs)):
+        return None
+    xs=sorted({p[1] for p in pairs}); ys=sorted({p[0] for p in pairs})
+    if len(xs)*len(ys)!=len(pairs):
+        return None
+    if pairs!=[(y,x) for y in ys for x in xs]:
+        return None
+    return [len(ys), len(xs)]
+
+
 def _geometry(dt,x,y,z,kind,*,name,symbol_size: int = 7,**settings):
     d=frame(dt);mesh=d.select([x,y,z]).sort([y,x],nulls_last=True) if kind=='surface' else d
     s,sch=transport(mesh,[x,y,z]);rows=[list(v) for v in zip(s[x],s[y],s[z])]
     axes={k:dict(type='value',name=n) for k,n in [('xAxis3D',x),('yAxis3D',y),('zAxis3D',z)]}
-    option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,
-                series=[dict(id='vi:geometry',type=kind,data=rows,shading='color',symbolSize=symbol_size)])
+    series=dict(id='vi:geometry',type=kind,coordinateSystem='cartesian3D',data=rows,animation=False)
+    if kind=='scatter3D':
+        series['symbolSize']=symbol_size
+    elif kind=='surface':
+        series['shading']='lambert'
+        series['wireframe']=dict(show=True,lineStyle=dict(width=0.6,color='rgba(71,85,105,0.28)'))
+        shape=_grid_shape(rows)
+        if shape: series['dataShape']=shape
+    elif kind=='line3D':
+        series['lineStyle']=dict(width=3)
+    settings.setdefault('height', 640)
+    option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,series=[series])
     args=dict(point_size=symbol_size) if kind=='scatter3D' else None
-    c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),args=args,**settings);c._metadata['schema']=sch;return c
+    c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),args=args,**settings)
+    c._metadata['schema']=sch
+    view=c._option.get('grid3D',{}).get('viewControl',{})
+    c._metadata['display']=dict(projection=view.get('projection'),alpha=view.get('alpha'),beta=view.get('beta'),distance=view.get('distance'),rule='display box and camera only; supplied coordinates are not rescaled, interpolated, or normalized')
+    return c
 
 def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: dict | str | None = None,
               registry: DesignRegistry | None = None,native: dict | None = None,**settings) -> Chart:
@@ -78,11 +122,19 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
     ids=d[id].to_list() if id else list(range(1,d.height+1))
     if len(set(ids))!=len(ids):raise VIError('VI_GEOMETRY: supplied vector IDs must be unique')
     rows=[list(v) for v in zip(*(s[n] for n in names))]
-    series=[dict(id='vector:'+str(ids[i]) if id else 'vector-'+str(i+1),name=str(ids[i]),type='line3D',coordinateSystem='cartesian3D',data=[r[:3],r[3:]],lineStyle=dict(width=2),animation=False) for i,r in enumerate(rows)]
-    if rows:series.append(dict(id='supplied-vector-ends',name='Endpoints',type='scatter3D',data=[r[3:] for r in rows],symbolSize=8,animation=False))
-    option=dict(grid3D={},xAxis3D=dict(type='value'),yAxis3D=dict(type='value'),zAxis3D=dict(type='value'),series=series)
+    n=len(rows)
+    width=2.4 if n<=12 else 1.6 if n<=80 else 1.05
+    head=11 if n<=12 else 8 if n<=80 else 5
+    series=[dict(id='vector:'+str(ids[i]) if id else 'vector-'+str(i+1),name=str(ids[i]),type='line3D',coordinateSystem='cartesian3D',data=[r[:3],r[3:]],lineStyle=dict(width=width),animation=False) for i,r in enumerate(rows)]
+    if rows:
+        series.append(dict(id='supplied-vector-ends',name='Endpoints',type='scatter3D',coordinateSystem='cartesian3D',symbol='diamond',data=[r[3:] for r in rows],symbolSize=head,animation=False))
+        series.append(dict(id='supplied-vector-origins',name='Origins',type='scatter3D',coordinateSystem='cartesian3D',symbol='circle',data=[r[:3] for r in rows],symbolSize=max(4, head-5),animation=False))
+    settings.setdefault('height', 640)
+    option=dict(grid3D={},legend=dict(show=False),xAxis3D=dict(type='value',name=x),yAxis3D=dict(type='value',name=y),zAxis3D=dict(type='value',name=z),series=series)
     c=_chart(option,'vi_vectors_3d',{'data':d},dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend),args=dict(id=id),title=title,**settings)
-    c._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),interpolation='visual segments; no analytical intermediate states')
+    c._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),interpolation='visual segments; no analytical intermediate states',magnitude='supplied endpoint difference; not normalized')
+    view=c._option.get('grid3D',{}).get('viewControl',{})
+    c._metadata['display']=dict(projection=view.get('projection'),alpha=view.get('alpha'),beta=view.get('beta'),distance=view.get('distance'),rule='display box and camera only; supplied coordinates are not rescaled, interpolated, or normalized')
     return c
 
 _INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb';var n=p.dataInsideLength;if(typeof n!=='number'||!isFinite(n))n=1;var w=3.1,cap=7,r=6.5;if(n>80){w=1.2;cap=3;r=3;}else if(n>24){w=1.7;cap=4;r=4;}else if(n>8){w=2.35;cap=5.5;r=5;}var c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);var shaft={stroke:ink,lineWidth:w,lineCap:'round'};return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:shaft},{type:'line',shape:{x1:a[0],y1:a[1]-cap,x2:a[0],y2:a[1]+cap},style:shaft},{type:'line',shape:{x1:b[0],y1:b[1]-cap,x2:b[0],y2:b[1]+cap},style:shaft},{type:'circle',shape:{cx:m[0],cy:m[1],r:r},style:{fill:ink}}]};}""")

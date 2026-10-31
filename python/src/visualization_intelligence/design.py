@@ -502,6 +502,183 @@ def _interval_inspector(rows, colors, accent, paper='#ffffff'):
     return [dict(type='group', right=20, top=96, silent=True, z=2, children=children)]
 
 
+def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str | None=None) -> dict:
+    """Theme a supplied Cartesian GL scene. Coordinates, order, and magnitudes stay put."""
+    if not isinstance(option, dict) or 'grid3D' not in option:
+        return option
+    import math
+    solids=[c for c in list(colors or []) if isinstance(c, str) and c.startswith('#')]
+    accent=solids[0] if solids else '#2458A6'
+    second=solids[1] if len(solids)>1 else accent
+    if not isinstance(paper, str) or not paper:
+        paper='#0f172a' if dark else '#F5F8FC'
+    out=dict(option)
+    series=[dict(s) if isinstance(s, dict) else s for s in (option.get('series') or [])]
+    def points_of(row):
+        if isinstance(row, dict):
+            row=row.get('value')
+        if isinstance(row, (list, tuple)) and row and isinstance(row[0], (list, tuple)):
+            return [p for p in row if isinstance(p, (list, tuple))]
+        if isinstance(row, (list, tuple)) and len(row)>=3 and not isinstance(row[0], (list, tuple)):
+            return [row]
+        return []
+    xs=[]; ys=[]; zs=[]
+    for s in series:
+        if not isinstance(s, dict) or not isinstance(s.get('data'), list):
+            continue
+        for row in s['data']:
+            for pt in points_of(row):
+                if len(pt)>=3:
+                    xs.append(pt[0]); ys.append(pt[1]); zs.append(pt[2])
+    def span(vals):
+        finite=[v for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)]
+        if len(finite)<2: return None
+        return max(finite)-min(finite)
+    spans=(span(xs), span(ys), span(zs))
+    grid=dict(option.get('grid3D') or {})
+    if all(item is not None for item in spans):
+        longest=max(spans) or 1e-12
+        def side(item):
+            return int(max(48, min(140, round(max(item, longest*0.34)/longest*120))))
+        grid.setdefault('boxWidth', side(spans[0]))
+        grid.setdefault('boxDepth', side(spans[1]))
+        grid.setdefault('boxHeight', side(spans[2]))
+    else:
+        grid.setdefault('boxWidth', 120); grid.setdefault('boxDepth', 120); grid.setdefault('boxHeight', 84)
+    kinds={s.get('type') for s in series if isinstance(s, dict)}
+    view=dict(grid.get('viewControl') or {})
+    for key,value in dict(projection='perspective', autoRotate=False, damping=0.82,
+            rotateSensitivity=1, zoomSensitivity=1, panSensitivity=1,
+            alpha=24, beta=40, minDistance=40, maxDistance=480).items():
+        view.setdefault(key, value)
+    view.setdefault('distance', 236 if 'surface' in kinds else 188)
+    grid['viewControl']=view
+    shadow=any(isinstance(s, dict) and s.get('type')=='surface' for s in series)
+    grid['environment']=paper
+    grid['light']=dict(
+        main=dict(intensity=1.32 if dark else 1.12, shadow=shadow, shadowQuality='medium', alpha=46, beta=30, color='#f8fafc' if dark else '#fffdf8'),
+        ambient=dict(intensity=0.64 if dark else 0.5, color='#8ea4bd' if dark else '#f7f1e8'))
+    pointer=dict(grid.get('axisPointer') or {})
+    pointer.setdefault('show', True)
+    pointer['lineStyle']=dict(pointer.get('lineStyle') or {})
+    pointer['lineStyle'].setdefault('color', accent)
+    pointer['lineStyle'].setdefault('width', 1.15)
+    grid['axisPointer']=pointer
+    grid.setdefault('top', 72); grid.setdefault('bottom', 46); grid.setdefault('left', 88)
+    grid.setdefault('right', 112 if 'surface' in kinds else 56)
+    out['grid3D']=grid
+    out['backgroundColor']=out.get('backgroundColor') or paper
+    out['animation']=False
+    tip=dict(out.get('tooltip') or {})
+    tip.setdefault('show', True); tip.setdefault('trigger', 'item'); tip.setdefault('confine', True)
+    out['tooltip']=tip
+    ink='#f1f5f9' if dark else '#172D4A'
+    for key in ('xAxis3D', 'yAxis3D', 'zAxis3D'):
+        if not isinstance(out.get(key), dict):
+            continue
+        ax=dict(out[key])
+        ax.setdefault('type', 'value'); ax.setdefault('scale', True); ax.setdefault('nameGap', 18); ax.setdefault('nameLocation', 'middle')
+        label=dict(ax.get('axisLabel') or {}); label.setdefault('margin', 10); label.setdefault('hideOverlap', True)
+        ax['axisLabel']=label
+        face=dict(ax.get('nameTextStyle') or {}); face.setdefault('fontWeight', '600'); face.setdefault('color', ink)
+        ax['nameTextStyle']=face
+        line=dict(ax.get('axisLine') or {}); style=dict(line.get('lineStyle') or {}); style.setdefault('color', '#94a3b8'); style.setdefault('width', 1.15)
+        line['lineStyle']=style; ax['axisLine']=line
+        split=dict(ax.get('splitLine') or {}); split.setdefault('show', True)
+        split_style=dict(split.get('lineStyle') or {})
+        split_style.setdefault('color', 'rgba(148,163,184,0.35)' if dark else 'rgba(92,107,128,0.28)')
+        split['lineStyle']=split_style; ax['splitLine']=split
+        out[key]=ax
+    def generated_line(s):
+        sid=s.get('id') or ''
+        return isinstance(sid, str) and (sid=='vi:geometry' or sid.startswith('vector-') or sid.startswith('vector:'))
+    for s in series:
+        if not isinstance(s, dict):
+            continue
+        kind=s.get('type')
+        if kind=='surface':
+            s['shading']='lambert' if s.get('shading') in (None, 'color', 'lambert') else s.get('shading')
+            wire=dict(s.get('wireframe') or {})
+            wire.setdefault('show', True)
+            wire_line=dict((wire.get('lineStyle') or {}))
+            if wire_line.get('color') in (None, 'rgba(71,85,105,0.28)'):
+                wire_line['color']='rgba(226,232,240,0.30)' if dark else 'rgba(23,45,74,0.22)'
+                wire_line.setdefault('width', 0.65)
+            wire['lineStyle']=wire_line
+            s['wireframe']=wire
+        elif kind=='scatter3D' and s.get('id')=='vi:geometry':
+            count=len(s.get('data') or [])
+            item=dict(s.get('itemStyle') or {})
+            item['color']=accent
+            item.setdefault('opacity', 0.9 if count<=80 else 0.55 if count<=2000 else 0.32)
+            item.setdefault('borderWidth', 0.6)
+            item.setdefault('borderColor', paper)
+            s['itemStyle']=item
+            s.setdefault('selectedMode', 'single')
+        elif kind=='line3D' and generated_line(s):
+            line=dict(s.get('lineStyle') or {})
+            line['color']=accent
+            count=len(s.get('data') or [])
+            if s.get('id')=='vi:geometry' and 'width' not in line:
+                line['width']=3.2 if count<=40 else 2.2 if count<=200 else 1.3
+            s['lineStyle']=line
+        elif s.get('id')=='supplied-vector-ends':
+            s['itemStyle']=dict(color=second, opacity=1)
+            s['symbol']='diamond'
+        elif s.get('id')=='supplied-vector-origins':
+            s['itemStyle']=dict(color=accent, opacity=0.72)
+            s['symbol']='circle'
+        elif s.get('id')=='supplied-path-starts':
+            s['itemStyle']=dict(color=accent, borderColor=paper, borderWidth=1.4, opacity=1)
+            s['symbol']='circle'
+        elif s.get('id')=='supplied-path-ends':
+            s['itemStyle']=dict(color=second, opacity=1)
+            s['symbol']='diamond'
+    ids={s.get('id') for s in series if isinstance(s, dict)}
+    if family in ('vi_path_3d', 'Path3D') or any(isinstance(s, dict) and s.get('type')=='line3D' and s.get('id')=='vi:geometry' for s in series):
+        path=next((s for s in series if isinstance(s, dict) and s.get('type')=='line3D' and s.get('id')=='vi:geometry'), None)
+        rows=list(path.get('data') or []) if isinstance(path, dict) else []
+        if rows and 'supplied-path-ends' not in ids:
+            def vertex(row):
+                if isinstance(row, (list, tuple)) and len(row)>=3:
+                    return [row[0], row[1], row[2]]
+                return None
+            start=vertex(rows[0]); end=vertex(rows[-1])
+            mark=10 if len(rows)<=40 else 6
+            if start is not None:
+                series.append(dict(id='supplied-path-starts', name='Starts', type='scatter3D', coordinateSystem='cartesian3D', symbol='circle', symbolSize=mark, data=[start], itemStyle=dict(color=accent, borderColor=paper, borderWidth=1.4, opacity=1), animation=False))
+            if end is not None:
+                series.append(dict(id='supplied-path-ends', name='Ends', type='scatter3D', coordinateSystem='cartesian3D', symbol='diamond', symbolSize=mark+2, data=[end], itemStyle=dict(color=second, opacity=1), animation=False))
+    if 'surface' in kinds and not isinstance(out.get('visualMap'), (dict, list)):
+        surface=next(s for s in series if isinstance(s, dict) and s.get('type')=='surface')
+        finite=[]
+        for row in surface.get('data') or []:
+            if isinstance(row, (list, tuple)) and len(row)>=3 and isinstance(row[2], (int, float)) and not isinstance(row[2], bool) and math.isfinite(row[2]):
+                finite.append(row[2])
+        if len(finite)>=2 and min(finite)!=max(finite):
+            def scale_text(v):
+                if isinstance(v, float) and v.is_integer():
+                    return str(int(v))
+                return format(v, '.6g')
+            out['visualMap']=dict(show=True, dimension=2, seriesIndex=0, min=min(finite), max=max(finite),
+                calculable=False, orient='vertical', right=18, top='middle', itemWidth=14, itemHeight=168,
+                text=[scale_text(max(finite)), scale_text(min(finite))],
+                inRange=dict(color=[_mix_hex(paper, accent, t) for t in (0.22, 0.42, 0.62, 0.82, 1)]),
+                textStyle=dict(color=ink, fontWeight='600'))
+            grid['right']=112
+            out['grid3D']=grid
+    elif isinstance(out.get('visualMap'), dict):
+        scale=dict(out['visualMap'])
+        ramp=dict(scale.get('inRange') or {})
+        ramp['color']=[_mix_hex(paper, accent, t) for t in (0.22, 0.42, 0.62, 0.82, 1)]
+        scale['inRange']=ramp
+        scale['textStyle']=dict(scale.get('textStyle') or {})
+        scale['textStyle']['color']=ink
+        out['visualMap']=scale
+    out['series']=series
+    return out
+
+
 def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None, intensity_explicit: bool=False) -> dict:
     """Repaint generated presentation only; authored native overrides merge later."""
     if not isinstance(colors,(list,tuple)) or not colors:return option
@@ -562,7 +739,12 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
                 density=recipe.get('family')=='Distribution' and (recipe.get('args') or {}).get('kind')=='density'
                 patch['areaStyle']=dict(color=color if density else _area_paint(color,fill))
         out['series'][i]=merge(old,patch)
-    return paint_intervals(out, colors, (recipe or {}).get('native') or {})
+    out=paint_intervals(out, colors, (recipe or {}).get('native') or {})
+    if isinstance(out, dict) and 'grid3D' in out:
+        paper=out.get('backgroundColor') if isinstance(out.get('backgroundColor'), str) else '#ffffff'
+        family=(recipe or {}).get('family')
+        out=paint_cartesian3d(out, colors, paper, _paper_dark(paper), family)
+    return out
 
 
 def native_overlay(option: dict, patch: dict) -> dict:

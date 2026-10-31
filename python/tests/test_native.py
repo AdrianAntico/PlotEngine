@@ -294,8 +294,10 @@ def test_surface_uses_echarts_mesh_order_without_mutating_input():
 def test_cartesian_vectors_use_supported_line3d_and_supplied_endpoints():
     d=pl.DataFrame({'x':[0.],'y':[1.],'z':[2.],'xe':[3.],'ye':[4.],'ze':[5.]})
     c=vi.Vectors3D(d,'x','y','z','xe','ye','ze')
-    assert [s['type'] for s in c.option['series']]==['line3D','scatter3D']
+    assert [s['type'] for s in c.option['series']]==['line3D','scatter3D','scatter3D']
     assert c.option['series'][0]['data']==[[0.,1.,2.],[3.,4.,5.]]
+    assert c.option['series'][1]['data']==[[3.,4.,5.]]
+    assert c.option['series'][2]['data']==[[0.,1.,2.]]
 
 
 def test_closing_python_session_wakes_pending_callers_and_releases_data(df):

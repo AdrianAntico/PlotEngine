@@ -23,7 +23,7 @@
 .vi_spatial_axis <- function(label,limits,readings=NULL) {
   # nameGap is in the same world units as the box, not pixels. A large
   # gap projects the title outside the view. Axis labels rotate with the camera.
-  ax <- list(type="value",name=if(is.null(label))"" else label,scale=TRUE,nameGap=18,
+  ax <- list(type="value",name=if(is.null(label))"" else label,scale=TRUE,nameGap=18,nameLocation="middle",
     axisLabel=list(margin=10,hideOverlap=TRUE),
     nameTextStyle=list(fontSize=13,fontWeight="600"))
   if(!is.null(readings)) {
@@ -49,6 +49,43 @@
   chars <- max(nchar(labels), 1L, na.rm = TRUE)
   as.integer(max(as.integer(floor), min(176L, 56L + chars * 10L)))
 }
+# Display box only. A flat supplied span keeps a floor so the axis stays visible.
+# The coordinates themselves are not rescaled.
+.vi_spatial_box <- function(x, y, z) {
+  span <- function(v) {
+    v <- v[is.finite(v)]
+    if(length(v) < 2L) return(NA_real_)
+    diff(range(v))
+  }
+  sx <- span(x); sy <- span(y); sz <- span(z)
+  fallback <- list(boxWidth=120, boxDepth=120, boxHeight=84)
+  if(!all(is.finite(c(sx, sy, sz)))) return(fallback)
+  longest <- max(sx, sy, sz)
+  if(!is.finite(longest) || longest <= 0) return(fallback)
+  side <- function(s) as.integer(max(48L, min(140L, round(max(s, longest * 0.34) / longest * 120))))
+  list(boxWidth=side(sx), boxDepth=side(sy), boxHeight=side(sz))
+}
+.vi_spatial_count_size <- function(n, sparse, mid, dense, heavy) {
+  n <- suppressWarnings(as.integer(n))
+  if(!length(n) || is.na(n) || n <= 16L) sparse else if(n <= 80L) mid else if(n <= 500L) dense else heavy
+}
+.vi_spatial_tip <- function() {
+  .vi_js("function(p){var raw=p&&p.data;var v=(raw&&raw.value)||(Array.isArray(raw)?raw:(p&&p.value))||[];function shown(x){if(x===null||x===undefined||x==='')return 'missing';if(typeof x==='number'&&Object.is(x,-0))return '-0';return String(x);}var name=(p&&(p.name||p.seriesName))||'';var lines=[];if(name)lines.push(String(name));if(v.length>=3){lines.push('x '+shown(v[0]));lines.push('y '+shown(v[1]));lines.push('z '+shown(v[2]));}if(v.length>=6){lines.push('end x '+shown(v[3]));lines.push('end y '+shown(v[4]));lines.push('end z '+shown(v[5]));}return lines.join('<br>');}")
+}
+.vi_spatial_display <- function(option) {
+  view <- option$grid3D$viewControl
+  list(
+    projection=if(is.null(view$projection)) "perspective" else view$projection,
+    alpha=view$alpha, beta=view$beta, distance=view$distance,
+    box=list(width=option$grid3D$boxWidth, depth=option$grid3D$boxDepth, height=option$grid3D$boxHeight),
+    rule="display box and camera only; supplied coordinates are not rescaled, interpolated, or normalized"
+  )
+}
+.vi_spatial_present <- function(chart, design=NULL) {
+  if(is.null(chart$display$width)) chart$display$width <- "100%"
+  if(is.null(chart$display$height)) chart$display$height <- 640
+  vi_design_apply(chart, if(is.null(design)) "studio" else design)
+}
 .vi_spatial_matrix <- function(...) {
   m <- cbind(...)
   dimnames(m) <- NULL
@@ -62,19 +99,22 @@
   ink <- if(dark)"#e8eef6" else "#5c6b80"
   font <- "600 13px \"Segoe UI\", system-ui, sans-serif"
   z_room <- .vi_spatial_label_room(z_readings, 88L)
+  box <- .vi_spatial_box(x_readings, y_readings, z_readings)
+  quiet_axis <- list(lineStyle=list(color="#94a3b8", width=1.15))
+  quiet_split <- list(show=TRUE, lineStyle=list(color="rgba(92,107,128,0.28)"))
   option <- list(
     animation=FALSE,
-    tooltip=list(trigger="item"),
+    tooltip=list(trigger="item", confine=TRUE, formatter=.vi_spatial_tip()),
     xAxis3D=.vi_spatial_axis(NULL,xlim,x_readings),
     yAxis3D=.vi_spatial_axis(NULL,ylim,y_readings),
     zAxis3D=.vi_spatial_axis(z_label,zlim,z_readings),
     grid3D=list(
       top=72,bottom=46,left=z_room,right=if(is.null(visual))48 else 112,
-      boxWidth=120,boxDepth=120,boxHeight=84,
-      axisPointer=list(show=TRUE,lineStyle=list(color="#1d4e89")),
+      boxWidth=box$boxWidth,boxDepth=box$boxDepth,boxHeight=box$boxHeight,
+      axisPointer=list(show=TRUE,lineStyle=list(color="#2458A6", width=1.15)),
       light=list(
-        main=list(intensity=1.15,shadow=shadow,shadowQuality="medium",alpha=40,beta=35),
-        ambient=list(intensity=0.5)
+        main=list(intensity=1.22,shadow=shadow,shadowQuality="medium",alpha=42,beta=32),
+        ambient=list(intensity=0.46)
       ),
       viewControl=list(
         projection="perspective",autoRotate=FALSE,damping=0.82,
@@ -84,6 +124,10 @@
     ),
     series=series
   )
+  for(key in c("xAxis3D","yAxis3D","zAxis3D")) {
+    if(is.null(option[[key]]$axisLine)) option[[key]]$axisLine <- quiet_axis
+    if(is.null(option[[key]]$splitLine)) option[[key]]$splitLine <- quiet_split
+  }
   if(dark) {
     option$backgroundColor <- "#0f172a"
     option$grid3D$environment <- "#0f172a"
@@ -114,7 +158,7 @@
   list(show=TRUE,calculable=precision<=2L,dimension=as.integer(dimension),seriesIndex=series_index,
     min=min(values),max=max(values),text=.vi_endpoint_text(min(values),max(values)),
     precision=precision,
-    orient="vertical",right=12,top="middle",
+    orient="vertical",right=18,top="middle",itemWidth=14L,itemHeight=168L,
     inRange=list(color=.vi_spatial_ramp))
 }
 .vi_spatial_pixels <- function(values,size_range) {
@@ -129,11 +173,12 @@
 }
 vi_points_3d <- function(data,x,y,z,color=NULL,size=NULL,id=NULL,title=NULL,
                          x_label=x,y_label=y,z_label=z,point_size=10,size_range=c(6,22),
-                         xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list()) {
+                         xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL) {
   zcol <- .vi_scientific_input(data,c(x,y,z),metadata);d <- zcol$data
   color_values <- .vi_spatial_column(d,color,"color")
   size_values <- .vi_spatial_column(d,size,"size")
   if(!is.null(id)){.vi_columns(d,id);if(length(id)!=1L).vi_data_stop("GEOMETRY_ID","id","select one supplied identity column")}
+  if(missing(point_size)) point_size <- .vi_spatial_count_size(nrow(d), 16, 11, 7, 4)
   if(!is.numeric(point_size)||length(point_size)!=1L||is.na(point_size)||!is.finite(point_size)||point_size<=0)
     .vi_data_stop("GEOMETRY_STYLE","point_size","supply one positive point size in pixels")
   pixels <- if(is.null(size_values))NULL else .vi_spatial_pixels(size_values,size_range)
@@ -155,8 +200,8 @@ vi_points_3d <- function(data,x,y,z,color=NULL,size=NULL,id=NULL,title=NULL,
   series <- list(list(
     id="supplied-points",name=if(is.null(color))z else color,type="scatter3D",coordinateSystem="cartesian3D",
     symbolSize=point_size,selectedMode="single",
-    itemStyle=if(is.null(color_values))list(color="#1d4e89",opacity=.9) else list(opacity=.9),
-    emphasis=list(itemStyle=list(opacity=1),label=list(show=FALSE)),
+    itemStyle=if(is.null(color_values))list(color="#1d4e89",opacity=.92,borderWidth=.8) else list(opacity=.92),
+    emphasis=list(itemStyle=list(opacity=1),scale=1.12,label=list(show=FALSE)),
     animation=FALSE,animationDurationUpdate=0,data=items
   ))
   visual <- if(is.null(color_values)||!length(color_values))NULL else .vi_spatial_visual(color_values,3L,0L)
@@ -164,11 +209,14 @@ vi_points_3d <- function(data,x,y,z,color=NULL,size=NULL,id=NULL,title=NULL,
   m$geometry <- list(type="supplied_points",mapping=list(x=x,y=y,z=z,color=color,size=size,id=id),
     input_rows=seq_len(nrow(d)),identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
     size=if(is.null(size_values))"constant" else if(is.null(size_range))"supplied pixel size" else "linear visual scale of the supplied column",
+    mark=if(is.null(size_values)) point_size else "column",
     interpolation="none; points are the supplied rows",
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
-  .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
+  option <- .vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
-    legend=FALSE,visual=visual,shadow=FALSE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv),native,controls,m)
+    legend=FALSE,visual=visual,shadow=FALSE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv)
+  m$geometry$display <- .vi_spatial_display(option)
+  .vi_spatial_present(.vi_scientific_finish(option,native,controls,m), design)
 }
 vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
                           xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list()) {
@@ -210,20 +258,26 @@ vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z
     data_shape=shape,input_rows=rows,
     interpolation="none; each quad joins four supplied grid nodes",
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
-  .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
+  option <- .vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
-    legend=FALSE,visual=visual,shadow=TRUE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv),native,controls,m)
+    legend=FALSE,visual=visual,shadow=TRUE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv)
+  m$geometry$display <- .vi_spatial_display(option)
+  chart <- .vi_scientific_finish(option,native,controls,m)
+  if(is.null(chart$display$height)) chart$display$height <- 640
+  chart
 }
 vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
                        colors=.vi_spatial_palette,width=3,xlim=NULL,ylim=NULL,zlim=NULL,
-                       native=list(),controls=NULL,metadata=list()) {
+                       native=list(),controls=NULL,metadata=list(),design=NULL) {
   zcol <- .vi_scientific_input(data,c(x,y,z),metadata);d <- zcol$data
   .vi_columns(d,path)
   if(!length(path)||any(path %in% c(x,y,z)))
     .vi_data_stop("GEOMETRY_MAPPING","path","select path keys separate from the coordinates")
   color_values <- .vi_spatial_column(d,color,"color")
+  authored_colors <- !missing(colors)
   if(!is.character(colors)||!length(colors)||anyNA(colors))
     .vi_data_stop("GEOMETRY_STYLE","colors","supply at least one display color")
+  if(missing(width)) width <- .vi_spatial_count_size(nrow(d), 3.4, 2.6, 1.8, 1.2)
   if(!is.numeric(width)||length(width)!=1L||is.na(width)||!is.finite(width)||width<=0)
     .vi_data_stop("GEOMETRY_STYLE","width","supply one positive line width")
   series <- list();rowsets <- list();keys <- NULL
@@ -242,30 +296,58 @@ vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y
       item <- list(id=paste0("path:", groups[[i]]),name=paste(as.character(unlist(keys[i])),collapse=" / "),
         type="line3D",coordinateSystem="cartesian3D",data=pts,
         lineStyle=list(width=width),animation=FALSE,animationDurationUpdate=0)
+      if(isTRUE(authored_colors)) item$viAuthoredInk <- TRUE
       if(is.null(color_values))item$lineStyle$color <- colors[(i-1L)%%length(colors)+1L]
       item
     })
+    starts <- lapply(seq_along(rowsets), function(i) {
+      r <- rowsets[[i]][[1L]]
+      list(name=series[[i]]$name, value=list(d[[x]][r], d[[y]][r], d[[z]][r]))
+    })
+    ends <- lapply(seq_along(rowsets), function(i) {
+      r <- rowsets[[i]][[length(rowsets[[i]])]]
+      list(name=series[[i]]$name, value=list(d[[x]][r], d[[y]][r], d[[z]][r]))
+    })
+    series[[length(series)+1L]] <- list(
+      id="supplied-path-starts", name="Starts", type="scatter3D", coordinateSystem="cartesian3D",
+      symbol="circle", symbolSize=if(nrow(d)<=40L) 10 else 6, data=starts,
+      itemStyle=list(color="#1d4e89", opacity=1, borderWidth=1.2),
+      animation=FALSE, animationDurationUpdate=0
+    )
+    series[[length(series)+1L]] <- list(
+      id="supplied-path-ends", name="Ends", type="scatter3D", coordinateSystem="cartesian3D",
+      symbol="diamond", symbolSize=if(nrow(d)<=40L) 12 else 7, data=ends,
+      itemStyle=list(color="#e07a2f", opacity=1),
+      animation=FALSE, animationDurationUpdate=0
+    )
   }
-  visual <- if(is.null(color_values)||!nrow(d))NULL else .vi_spatial_visual(color_values,3L,as.list(seq_along(series)-1L))
+  path_n <- sum(vapply(series, function(s) isTRUE(startsWith(s$id, "path:")), logical(1)))
+  visual <- if(is.null(color_values)||path_n<1L)NULL else .vi_spatial_visual(color_values,3L,as.list(seq_len(path_n)-1L))
   m <- zcol$metadata
   m$geometry <- list(type="supplied_paths",mapping=list(x=x,y=y,z=z,path=path,color=color),
     paths=list(keys=if(is.null(keys))data.table::data.table() else data.table::copy(keys),input_rows=rowsets),
     interpolation="visual connections only; vertex order is supplied",
-    motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
-  .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
+    motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied",
+    ends="start and end marks repeat the first and last supplied vertices")
+  option <- .vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(d[[x]],xlim,"xlim"),.vi_spatial_limits(d[[y]],ylim,"ylim"),.vi_spatial_limits(d[[z]],zlim,"zlim"),
-    legend=length(series)>1L,visual=visual,shadow=FALSE,controls=controls,
-    x_readings=d[[x]],y_readings=d[[y]],z_readings=d[[z]]),native,controls,m)
+    legend=path_n>1L,visual=visual,shadow=FALSE,controls=controls,
+    x_readings=d[[x]],y_readings=d[[y]],z_readings=d[[z]])
+  m$geometry$display <- .vi_spatial_display(option)
+  .vi_spatial_present(.vi_scientific_finish(option,native,controls,m), design)
 }
 vi_vectors_3d <- function(data,x,y,z,xend,yend,zend,id=NULL,title=NULL,
                           x_label=x,y_label=y,z_label=z,color="#1d4e89",width=2,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list()) {
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL) {
   zcol <- .vi_scientific_input(data,c(x,y,z,xend,yend,zend),metadata);d <- zcol$data
   if(!is.null(id)){.vi_columns(d,id);if(length(id)!=1L).vi_data_stop("GEOMETRY_ID","id","select one supplied identity column")}
+  authored_color <- !missing(color)
   if(!is.character(color)||length(color)!=1L||is.na(color)||!nzchar(color))
     .vi_data_stop("GEOMETRY_STYLE","color","supply one display color")
+  if(missing(width)) width <- if(nrow(d)<=12L) 2.4 else if(nrow(d)<=80L) 1.6 else 1.05
   if(!is.numeric(width)||length(width)!=1L||is.na(width)||!is.finite(width)||width<=0)
     .vi_data_stop("GEOMETRY_STYLE","width","supply one positive line width")
+  head <- if(nrow(d)<=12L) 11 else if(nrow(d)<=80L) 8 else 5
   # echarts-gl lines3D lays out globe and geo3D only. Each cartesian vector is
   # its own line3D of the two supplied endpoints, with a mark on the end.
   # A supplied id is the series identity, so a later frame can glide that vector.
@@ -280,20 +362,30 @@ vi_vectors_3d <- function(data,x,y,z,xend,yend,zend,id=NULL,title=NULL,
   ))
   if(nrow(d))series[[length(series)+1L]] <- list(
     id="supplied-vector-ends",name="Endpoints",type="scatter3D",coordinateSystem="cartesian3D",
-    symbolSize=8,itemStyle=list(color=color,opacity=1),
+    symbol="diamond",symbolSize=head,itemStyle=list(color=color,opacity=1),
     data=.vi_spatial_matrix(d[[xend]],d[[yend]],d[[zend]]),
     animation=FALSE,animationDurationUpdate=0
   )
+  if(nrow(d))series[[length(series)+1L]] <- list(
+    id="supplied-vector-origins",name="Origins",type="scatter3D",coordinateSystem="cartesian3D",
+    symbol="circle",symbolSize=max(4, head-5),itemStyle=list(color=color,opacity=.72),
+    data=.vi_spatial_matrix(d[[x]],d[[y]],d[[z]]),
+    animation=FALSE,animationDurationUpdate=0
+  )
+  if(isTRUE(authored_color)) for(i in seq_along(series)) if(is.list(series[[i]])) series[[i]]$viAuthoredInk <- TRUE
   m <- zcol$metadata
   m$geometry <- list(type="supplied_vector_endpoints",
     mapping=list(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),
     input_rows=seq_len(nrow(d)),identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
     interpolation="visual segment only; no analytical intermediate states",
+    magnitude="supplied endpoint difference; not normalized",
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
-  .vi_scientific_finish(.vi_spatial_scene(series,title,x_label,y_label,z_label,
+  option <- .vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(c(d[[x]],d[[xend]]),xlim,"xlim"),
     .vi_spatial_limits(c(d[[y]],d[[yend]]),ylim,"ylim"),
     .vi_spatial_limits(c(d[[z]],d[[zend]]),zlim,"zlim"),
     legend=FALSE,visual=NULL,shadow=FALSE,controls=controls,
-    x_readings=c(d[[x]],d[[xend]]),y_readings=c(d[[y]],d[[yend]]),z_readings=c(d[[z]],d[[zend]])),native,controls,m)
+    x_readings=c(d[[x]],d[[xend]]),y_readings=c(d[[y]],d[[yend]]),z_readings=c(d[[z]],d[[zend]]))
+  m$geometry$display <- .vi_spatial_display(option)
+  .vi_spatial_present(.vi_scientific_finish(option,native,controls,m), design)
 }

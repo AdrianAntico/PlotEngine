@@ -400,6 +400,7 @@
   ramp<-colors
   if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"transitions"), logical(1)))) ramp<-.vi_transition_ramp(colors[[1]], paper)
   else if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) ramp<-.vi_surface_ramp(colors[[1]], paper)
+  else if(!is.null(option$grid3D)) ramp<-.vi_surface_ramp(if(length(colors)) colors[[1]] else "#2458A6", paper)
   out$visualMap<-lapply(.vi_config_components(option$visualMap),function(v){v$inRange$color<-ramp;v$textStyle$color<-fg;v})
  }
  vector_n<-0L;forest_n<-0L;ternary_n<-0L;forest_labels<-character();vector_series<-NULL
@@ -678,6 +679,56 @@
    pseries$itemStyle$borderWidth<-2.5
    if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", scale=TRUE, lineStyle=list(width=width+0.8))
   }
+  # Cartesian 3D ink. Coordinates, path order, and vector magnitudes stay on the series.
+  if(!is.null(option$grid3D)&&is.list(s)) {
+   accent<-if(length(colors)) colors[[1L]] else "#2458A6"
+   if(identical(s$type,"surface")&&is.matrix(s$data)) {
+    wire<-if(is.list(s$wireframe)&&is.list(s$wireframe$lineStyle)) s$wireframe$lineStyle$color else NULL
+    if(is.null(wire)||(is.character(wire)&&length(wire)==1L&&grepl("71,85,105", wire, fixed=TRUE))) {
+     pseries$wireframe<-list(show=is.null(s$wireframe$show)||isTRUE(s$wireframe$show), lineStyle=list(width=.65, color=if(isTRUE(dark)) "rgba(226,232,240,0.30)" else "rgba(23,45,74,0.22)"))
+    }
+    if(is.null(s$shading)||identical(s$shading,"lambert")) pseries$shading<-"lambert"
+   }
+   if(identical(s$id,"supplied-points")&&is.null(option$visualMap)&&!isTRUE(s$viAuthoredInk)) {
+    if(is.null(pseries$itemStyle)) pseries$itemStyle<-list()
+    pseries$itemStyle$color<-accent
+    pseries$itemStyle$borderColor<-paper
+    pseries$itemStyle$borderWidth<-.8
+    if(is.numeric(s$itemStyle$opacity)&&length(s$itemStyle$opacity)==1L) pseries$itemStyle$opacity<-s$itemStyle$opacity
+   }
+   if(identical(s$id,"supplied-path-starts")) {
+    pseries$itemStyle<-list(color=accent, borderColor=paper, borderWidth=1.4, opacity=1)
+    pseries$symbol<-"circle"
+   }
+   if(identical(s$id,"supplied-path-ends")) {
+    pseries$itemStyle<-list(color=if(length(colors)>1L) colors[[2L]] else accent, opacity=1)
+    pseries$symbol<-"diamond"
+   }
+   vector_line<-is.character(s$id)&&length(s$id)==1L&&(startsWith(s$id,"vector-")||startsWith(s$id,"vector:"))
+   if(isTRUE(vector_line)&&!isTRUE(s$viAuthoredInk)) {
+    if(is.null(pseries$lineStyle)) pseries$lineStyle<-list()
+    pseries$lineStyle$color<-accent
+   }
+   if(identical(s$id,"supplied-vector-ends")&&!isTRUE(s$viAuthoredInk)) {
+    pseries$itemStyle<-list(color=if(length(colors)>1L) colors[[2L]] else accent, opacity=1)
+    pseries$symbol<-"diamond"
+   }
+   if(identical(s$id,"supplied-vector-origins")) {
+    pseries$itemStyle<-list(color=accent, opacity=.72)
+    pseries$symbol<-"circle"
+   }
+   if(isTRUE(s$viAuthoredInk)) {
+    pseries$viAuthoredInk<-TRUE
+    if(is.character(s$lineStyle$color)&&length(s$lineStyle$color)==1L) {
+     if(is.null(pseries$lineStyle)) pseries$lineStyle<-list()
+     pseries$lineStyle$color<-s$lineStyle$color
+    }
+    if(is.character(s$itemStyle$color)&&length(s$itemStyle$color)==1L) {
+     if(is.null(pseries$itemStyle)) pseries$itemStyle<-list()
+     pseries$itemStyle$color<-s$itemStyle$color
+    }
+   }
+  }
   pseries
  })
  for(s in ss) {
@@ -721,6 +772,17 @@
  }
  geometry<-any(vapply(ss,function(s) is.list(s)&&.vi_geometry_hold(s$id)||(is.list(s)&&identical(s$id,"supplied-surface"))||(is.list(s)&&identical(s$id,"supplied-section")), logical(1)))
  if(isTRUE(geometry)) out$animation<-FALSE
+ if(!is.null(option$grid3D)) {
+  out$animation<-FALSE
+  out$grid3D<-list(
+   environment=paper,
+   axisPointer=list(show=TRUE, lineStyle=list(color=if(length(colors)) colors[[1L]] else "#2458A6", width=1.15)),
+   light=list(
+    main=list(intensity=if(isTRUE(dark)) 1.32 else 1.12, shadow=isTRUE(option$grid3D$light$main$shadow), shadowQuality="medium", alpha=46, beta=30, color=if(isTRUE(dark)) "#f8fafc" else "#fffdf8"),
+    ambient=list(intensity=if(isTRUE(dark)) 0.64 else 0.5, color=if(isTRUE(dark)) "#8ea4bd" else "#f7f1e8")
+   )
+  )
+ }
  if(!is.null(vector_series)) {
   bounds<-.vi_vector_bounds(vector_series)
   ax<-.vi_axis_object(option$xAxis); ay<-.vi_axis_object(option$yAxis)
@@ -838,7 +900,7 @@
    list(query=list(maxWidth=420), option=list(grid=box(300, 64), graphic=.vi_geometry_stage(300, as.integer(round(300/ratio)), 64, accent, dark), title=.vi_title_wrap(250, 16)))
   )
  }
- if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) {
+ if(is.null(option$grid3D)&&any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) {
   surface_series<-NULL
   for(s in ss) if(is.list(s)&&identical(s$id,"supplied-surface")) surface_series<-s
   xs<-.vi_axis_object(option$xAxis)$data

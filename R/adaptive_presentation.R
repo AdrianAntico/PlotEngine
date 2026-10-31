@@ -452,7 +452,7 @@
     list(
       query = list(maxWidth = 420),
       option = list(
-        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48),
+        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48, viewControl = list(distance = 420)),
         xAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
         yAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
         zAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),

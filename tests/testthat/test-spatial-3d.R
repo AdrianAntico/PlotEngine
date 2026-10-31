@@ -10,8 +10,10 @@ test_that("points keep supplied coordinates, identities and a visual size scale"
  expect_false(c$option$viVisualMotion)
  expect_equal(c$option$series[[1]]$data[[1]]$symbolSize,4)
  expect_equal(c$option$series[[1]]$data[[2]]$symbolSize,10)
- expect_identical(c$option$visualMap$dimension,3L)
- expect_identical(c$option$visualMap$min,1)
+ scale <- c$option$visualMap
+ if(is.null(names(scale))) scale <- scale[[1L]]
+ expect_identical(scale$dimension,3L)
+ expect_identical(scale$min,1)
  expect_false(c$option$grid3D$viewControl$autoRotate)
  expect_null(c$option$dataZoom)
  expect_identical(c$metadata$geometry$identities,d$id)
@@ -21,7 +23,7 @@ test_that("points keep supplied coordinates, identities and a visual size scale"
  c$option$series[[1]]$data[[1]]$value[[1]] <- 99
  expect_equal(d,before)
  plain <- vi_points_3d(d,"x","y","z")
- expect_identical(plain$option$series[[1]]$itemStyle$color,"#1d4e89")
+ expect_identical(plain$option$series[[1]]$itemStyle$color,"#2458A6")
  expect_null(plain$option$visualMap)
  expect_equal(vi_points_3d(d[0],"x","y","z")$option$xAxis3D$min,0)
  d$x[1] <- NA_real_
@@ -64,7 +66,11 @@ test_that("a surface is the supplied rectangular grid in row-major y, x order", 
 test_that("paths keep vertex order and vectors are only the supplied endpoints", {
  d <- data.table::data.table(path=c("b","a","b","a"),x=c(0,1,2,3),y=c(0,1,0,2),z=c(1,2,3,4))
  c <- vi_path_3d(d,"x","y","z","path")
- expect_length(c$option$series,2)
+ expect_length(c$option$series,4)
+ expect_identical(c$option$series[[3]]$id,"supplied-path-starts")
+ expect_identical(c$option$series[[3]]$data[[1]]$value,list(0,0,1))
+ expect_identical(c$option$series[[4]]$id,"supplied-path-ends")
+ expect_identical(c$option$series[[4]]$data[[1]]$value,list(2,0,3))
  expect_identical(c$option$series[[1]]$name,"b")
  expect_identical(c$option$series[[1]]$id,"path:b")
  expect_identical(c$option$series[[2]]$id,"path:a")

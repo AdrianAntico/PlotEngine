@@ -92,6 +92,16 @@ R draws supplied vector endpoints, supplied interval bounds, supplied ternary co
 
 [R and Python programs, screenshots, and limitations](inst/examples/geometry-atlas) · [Gallery](GALLERY.md#scientific-geometry) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Scientific 3D — supplied surfaces, points, paths, and vectors
+
+![First call: a supplied saddle on Studio. The color scale sits beside the surface.](man/figures/spatial3d-atlas/observed-r/desktop/surface-minimal.png)
+
+![The same grid on Nocturne. Only the theme changed.](man/figures/spatial3d-atlas/observed-r/desktop/surface-nocturne.png)
+
+R and Python draw a supplied surface, a supplied point cloud, a supplied path, and supplied vector endpoints on the vendored ECharts-GL scene. The first call passes those columns and nothing else. Studio, a perspective camera, Lambert shading on a surface, and a 640-pixel stage come from the resolver. The six themes are Studio, Nocturne, Editorial, Aurora, Copper, and Ink. The same rows keep the same coordinates when only the theme changes. A missing surface cell stays missing. R refuses an incomplete grid. Python does not add cells. A vector magnitude is the supplied endpoint difference and is not normalized. The direction mark is an origin dot and an endpoint diamond at those coordinates. These pictures are captured rendered views. A native GL image export is still withheld because that PNG omits the scene.
+
+[R and Python programs, screenshots, and limitations](inst/examples/spatial3d-atlas) · [Gallery](GALLERY.md#scientific-3d) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |
