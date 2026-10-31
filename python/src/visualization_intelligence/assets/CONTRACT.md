@@ -98,7 +98,7 @@ vi_controls(
 vi_chart(option, controls = NULL)
 vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
 vi_panel(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L, height = "400px")
-vi_board(panels, columns = NULL, link = NULL, min_column = "280px", gap = "16px")
+vi_board(panels, columns = NULL, link = NULL, min_column = "280px", gap = "16px", frame = NULL)
 vi_board_html(x)
 vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL)
 vi_tabs_html(x)

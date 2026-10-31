@@ -202,22 +202,66 @@
 .vi_geometry_hold <- function(id) is.character(id)&&length(id)==1L&&!is.na(id)&&id%in%c("ternary-boundary","ternary-grid","ternary-corners","supplied-vectors","supplied-effect-intervals","supplied-effect-estimates","supplied-compositions")
 # Display weight only. Endpoint coordinates stay on the series.
 .vi_vector_ink <- function(n) {
- if(!is.numeric(n)||length(n)!=1L||!is.finite(n)||n<=12) list(symbol=16, width=2.6, opacity=0.95)
- else if(n<=40) list(symbol=11, width=1.8, opacity=0.9)
+ if(!is.numeric(n)||length(n)!=1L||!is.finite(n)||n<=12) list(symbol=22, width=3.2, opacity=0.96)
+ else if(n<=40) list(symbol=12, width=1.9, opacity=0.9)
  else if(n<=120) list(symbol=7, width=1.25, opacity=0.72)
  else list(symbol=4.5, width=1, opacity=0.55)
 }
 .vi_forest_ink <- function(n) {
- if(!is.numeric(n)||length(n)!=1L||!is.finite(n)||n<=8) list(symbol=13, width=2.75)
- else if(n<=24) list(symbol=10, width=2.15)
+ if(!is.numeric(n)||length(n)!=1L||!is.finite(n)||n<=8) list(symbol=16, width=3.25)
+ else if(n<=24) list(symbol=11, width=2.3, opacity=1)
  else if(n<=80) list(symbol=7, width=1.5)
  else list(symbol=5, width=1.1)
 }
 .vi_ternary_ink <- function(n) {
- if(!is.numeric(n)||length(n)!=1L||!is.finite(n)||n<=12) list(symbol=15, opacity=0.92)
- else if(n<=40) list(symbol=11, opacity=0.88)
+ if(!is.numeric(n)||length(n)!=1L||!is.finite(n)||n<=12) list(symbol=18, opacity=0.94)
+ else if(n<=40) list(symbol=11, opacity=0.86)
  else if(n<=120) list(symbol=7, opacity=0.7)
  else list(symbol=5, opacity=0.48)
+}
+.vi_geometry_tick <- function() .vi_js("function(v){if(v===null||v===undefined||!isFinite(v))return '';if(Object.is(v,-0))return '-0';if(v===0)return '0';var digits=Math.abs(v)>=1000||Math.abs(v)<0.01?4:6;var text=Number(v.toPrecision(digits));return Object.is(text,-0)?'-0':String(text);}")
+.vi_geometry_stage <- function(width, height, top, accent, dark, left="center") {
+ list(list(type="rect", left=left, top=top, z=-1, silent=TRUE,
+  shape=list(width=width, height=height, r=18),
+  style=list(fill=.vi_wash(accent, if(isTRUE(dark)) 0.16 else 0.05), stroke=.vi_wash(accent, if(isTRUE(dark)) 0.38 else 0.18), lineWidth=1.25)))
+}
+.vi_plain_number <- function(value) {
+ if(!is.numeric(value)||length(value)!=1L||!is.finite(value)) return("")
+ if(is.infinite(1/value)&&value<0) return("-0")
+ if(value==0) return("0")
+ format(signif(value, 4), trim=TRUE, scientific=FALSE, drop0trailing=TRUE)
+}
+.vi_plate_text <- function(lines, fg, quiet, left=640, top=96) {
+ children<-lapply(seq_along(lines), function(i) list(
+  type="text", top=(i-1L)*32, silent=TRUE,
+  style=list(text=lines[[i]], fill=if(i==1L) fg else quiet, fontSize=if(i==1L) 14 else 16, fontWeight=if(i==1L) "700" else "560")
+ ))
+ list(type="group", left=left, top=top, silent=TRUE, z=2, children=children)
+}
+.vi_vector_plate <- function(series, fg, quiet) {
+ rows<-lapply(series$data, function(item) {
+  a<-item$coords[[1]]; b<-item$coords[[2]]
+  name<-if(is.character(item$name)&&length(item$name)==1L&&!is.na(item$name)&&nzchar(item$name)) item$name else "vector"
+  paste(name, "   ", .vi_plain_number(a[[1]]), ", ", .vi_plain_number(a[[2]]), "  \u2192  ", .vi_plain_number(b[[1]]), ", ", .vi_plain_number(b[[2]]), sep="")
+ })
+ .vi_plate_text(c("Supplied endpoints", rows), fg, quiet)
+}
+.vi_ternary_plate <- function(series, fg, quiet) {
+ heads<-vapply(series$dimensions, function(d) if(is.list(d)&&is.character(d$displayName)&&length(d$displayName)==1L) d$displayName else "", "")
+ heads<-heads[nzchar(heads)]
+ if(length(heads)!=3L) heads<-c("a","b","c")
+ rows<-lapply(series$data, function(item) {
+  v<-item$value
+  name<-if(is.character(item$name)&&length(item$name)==1L&&!is.na(item$name)&&nzchar(item$name)) item$name else "point"
+  paste(name, "   ", .vi_plain_number(v[[3]]), "   ", .vi_plain_number(v[[4]]), "   ", .vi_plain_number(v[[5]]), sep="")
+ })
+ .vi_plate_text(c(paste(heads, collapse="   "), rows), fg, quiet, left=600, top=108)
+}
+.vi_reference_text <- function(value) {
+ if(!is.numeric(value)||length(value)!=1L||!is.finite(value)) return(NULL)
+ if(is.infinite(1/value)&&value<0) return("-0")
+ if(value==0) return("0")
+ format(value, trim=TRUE, scientific=FALSE)
 }
 .vi_surface_ramp <- function(color, paper) {
  if(!.vi_hex(color)) return(c("#f1f5f9","#2563eb","#172554"))
@@ -408,47 +452,59 @@
   # Scientific geometry ink. Coordinates, endpoints, and cell values stay on the series.
   if(identical(s$id,"supplied-vectors")) {
    pseries$lineStyle$color<-accent
+   pseries$lineStyle$cap<-"round"
    if(.vi_same_number(s$symbolSize, 8)&&.vi_same_number(s$lineStyle$width, 1.5)) {
     pseries$symbolSize<-vector_ink$symbol
     pseries$lineStyle$width<-vector_ink$width
+    if(vector_n<=12) { pseries$lineStyle$shadowBlur<-12; pseries$lineStyle$shadowColor<-.vi_wash(accent, 0.32) }
    }
    if(.vi_same_number(s$lineStyle$opacity, 0.9)) pseries$lineStyle$opacity<-vector_ink$opacity
-   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+1.4, opacity=1))
-   if(is.null(s$selectedMode)) pseries$selectedMode<-"single"
+   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+1.8, opacity=1))
+   if(is.null(s$selectedMode)) {
+    pseries$selectedMode<-"single"
+    pseries$select<-list(lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+2.4, opacity=1, shadowBlur=0))
+   }
   }
   if(identical(s$id,"supplied-effect-intervals")) {
    pseries$lineStyle$color<-accent
+   pseries$lineStyle$cap<-"round"
    if(.vi_same_number(s$lineStyle$width, 2)) pseries$lineStyle$width<-forest_ink$width
-   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+0.8, opacity=1))
+   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=(if(is.null(pseries$lineStyle$width)) s$lineStyle$width else pseries$lineStyle$width)+1.1, opacity=1))
   }
   if(identical(s$id,"supplied-effect-estimates")) {
    pseries$itemStyle$color<-accent
    pseries$itemStyle$borderColor<-paper
-   pseries$itemStyle$borderWidth<-if(.vi_same_number(s$symbolSize, 9)) 2 else 1.5
+   pseries$itemStyle$borderWidth<-if(.vi_same_number(s$symbolSize, 9)) 2.5 else 1.5
+   pseries$itemStyle$shadowBlur<-if(.vi_same_number(s$symbolSize, 9)) 10 else 0
+   pseries$itemStyle$shadowColor<-.vi_wash(accent, 0.28)
    if(.vi_same_number(s$symbolSize, 9)) pseries$symbolSize<-forest_ink$symbol
    if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", scale=TRUE)
    if(is.null(s$selectedMode)) pseries$selectedMode<-"single"
    if(is.list(s$markLine)&&.vi_hex_is(s$markLine$lineStyle$color, "#64748b")) {
-    pseries$markLine<-list(lineStyle=list(color=geo_quiet, width=1.25, type="dashed"), label=list(color=fg, fontSize=12, fontWeight="600", position="insideMiddleTop"))
+    pseries$markLine<-list(lineStyle=list(color=geo_quiet, width=1.35, type="dashed"), label=list(show=FALSE))
    }
   }
-  if(identical(s$id,"ternary-boundary")) pseries$lineStyle<-list(color=fg, width=2.25, opacity=1)
+  if(identical(s$id,"ternary-boundary")) pseries$lineStyle<-list(color=fg, width=3, opacity=1, shadowBlur=8, shadowColor=.vi_wash(accent, 0.22))
   if(identical(s$id,"ternary-grid")&&is.list(s$data)) {
    pseries$lineStyle<-list(color=geo_quiet, width=1, opacity=1, type="dashed")
    if(length(s$data)==9L) {
-    ticks<-c("0.25","0.25","0.25","0.50","0.50","0.50","0.75","0.75","0.75")
-    places<-c("end","start","start","end","start","start","end","start","start")
+    ticks<-c("0.25","0.50","0.75")
     pseries$data<-lapply(seq_along(s$data), function(k) {
      item<-s$data[[k]]
-     if(k==4L) return(item)
-     item$label<-list(show=TRUE, formatter=ticks[[k]], position=places[[k]], color=geo_quiet, fontSize=11, distance=4)
+     if(k%%3L!=0L) return(item)
+     item$label<-list(show=TRUE, formatter=ticks[[as.integer(k/3L)]], position="start", color=geo_quiet, fontSize=13, fontWeight="600", distance=14)
      item
     })
    }
   }
   if(identical(s$id,"ternary-corners")&&is.list(s$data)) {
    pseries$data<-lapply(s$data, function(item) {
-    if(is.list(item$label)&&(.vi_hex_is(item$label$color, "#334155")||is.null(item$label$color))) item$label$color<-fg
+    if(is.list(item$label)&&(.vi_hex_is(item$label$color, "#334155")||is.null(item$label$color)||.vi_hex_is(item$label$color, fg))) {
+     item$label$color<-fg
+     item$label$fontSize<-16
+     item$label$fontWeight<-"700"
+     item$label$distance<-12
+    }
     item
    })
   }
@@ -457,7 +513,9 @@
    if(.vi_same_number(s$itemStyle$opacity, 0.9)) pseries$itemStyle$opacity<-ternary_ink$opacity
    if(.vi_same_number(s$symbolSize, 11)) pseries$symbolSize<-ternary_ink$symbol
    pseries$itemStyle$borderColor<-paper
-   pseries$itemStyle$borderWidth<-1.5
+   pseries$itemStyle$borderWidth<-2.5
+   pseries$itemStyle$shadowBlur<-if(ternary_n<=12) 12 else 0
+   pseries$itemStyle$shadowColor<-.vi_wash(accent, 0.3)
    if(is.null(s$emphasis$scale)) pseries$emphasis<-list(focus=if(is.null(s$emphasis$focus)) "none" else s$emphasis$focus, scale=TRUE)
    if(is.null(s$selectedMode)) pseries$selectedMode<-"single"
   }
@@ -472,14 +530,29 @@
   }
   if(identical(s$id,"supplied-section")) {
    n<-length(s$data)
-   width<-if(!is.numeric(n)||n<=12) 2.6 else if(n<=40) 2 else 1.35
+   width<-if(!is.numeric(n)||n<=12) 2.75 else if(n<=40) 2 else 1.35
+   point<-if(!is.numeric(n)||n<=12) 14 else if(n<=40) 8 else 5
    if(is.null(s$lineStyle$color)) pseries$lineStyle$color<-accent
    if(is.null(s$lineStyle$width)) pseries$lineStyle$width<-width
-   if(is.null(s$symbolSize)||.vi_same_number(s$symbolSize, 7)) pseries$symbolSize<-if(!is.numeric(n)||n<=12) 9 else if(n<=40) 7 else 5
-   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", lineStyle=list(width=width+0.8))
+   pseries$lineStyle$cap<-"round"
+   if(is.null(s$symbolSize)||.vi_same_number(s$symbolSize, 7)) pseries$symbolSize<-point
+   pseries$itemStyle$color<-accent
+   pseries$itemStyle$borderColor<-paper
+   pseries$itemStyle$borderWidth<-2.5
+   if(is.null(s$emphasis)) pseries$emphasis<-list(focus="none", scale=TRUE, lineStyle=list(width=width+0.8))
   }
   pseries
  })
+ for(s in ss) {
+  if(!is.list(s)||!identical(s$id,"supplied-effect-estimates")||!is.list(s$markLine)) next
+  if(!.vi_hex_is(s$markLine$lineStyle$color, "#64748b")) next
+  ref_text<-.vi_reference_text(s$markLine$data[[1]]$xAxis)
+  sub<-if(is.list(option$title)) option$title$subtext else NULL
+  if(!is.null(ref_text)&&is.character(sub)&&length(sub)==1L&&!is.na(sub)&&!grepl("Reference", sub, fixed=TRUE)) {
+   out$title$subtext<-paste0(sub, " · Reference ", ref_text)
+   out$title$subtextStyle<-list(fontSize=13, fontWeight="500", color=geo_quiet, width=560, overflow="break")
+  }
+ }
  if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"state-network"), logical(1)))&&is.null(option$media)) {
   out$media<-list(list(query=list(maxWidth=420),option=list(
    title=list(textStyle=list(width=220,overflow="break"),subtextStyle=list(width=220,overflow="break")),
@@ -528,62 +601,123 @@
   }
   # Equal data spans stay square on the page. Unequal caller limits stay rectangular.
   if(.vi_same_number(span_x, span_y)&&is.numeric(span_x)&&length(span_x)==1L&&is.finite(span_x)&&span_x>0) {
-   box<-function(width, top) list(left="center", right="auto", top=top, bottom=64, width=width, height=width, containLabel=FALSE, outerBoundsMode="none")
-   out$grid<-box(460, 92)
+   box<-function(width, top) list(left="center", right="auto", top=top, bottom=52, width=width, height=width, containLabel=FALSE, outerBoundsMode="none")
+   plate<-vector_n<=12 && is.null(option$graphic)
+   if(isTRUE(plate)) {
+    out$grid<-list(left=140, right="auto", top=68, bottom=36, width=460, height=460, containLabel=FALSE, outerBoundsMode="none")
+    out$graphic<-c(.vi_geometry_stage(460, 460, 68, accent, dark, left=140), list(.vi_vector_plate(vector_series, fg, geo_quiet)))
+   } else {
+    out$grid<-box(460, 78)
+    if(is.null(option$graphic)) out$graphic<-.vi_geometry_stage(460, 460, 78, accent, dark)
+   }
    if(is.null(option$media)&&is.null(out$media)) out$media<-list(
-    list(query=list(maxWidth=700), option=list(grid=box(360, 78))),
-    list(query=list(maxWidth=420), option=list(grid=box(280, 64)))
+    list(query=list(maxWidth=980), option=list(grid=box(420, 64), graphic=.vi_geometry_stage(420, 420, 64, accent, dark))),
+    list(query=list(maxWidth=700), option=list(grid=box(360, 60), graphic=.vi_geometry_stage(360, 360, 60, accent, dark))),
+    list(query=list(maxWidth=420), option=list(grid=box(300, 56), graphic=.vi_geometry_stage(300, 300, 56, accent, dark)))
    )
   } else {
    out$grid$containLabel<-TRUE
    out$grid$outerBoundsMode<-"none"
+   out$grid$left<-48
+   out$grid$right<-36
+   out$grid$top<-78
+   out$grid$bottom<-58
   }
-  if(is.null(.vi_axis_object(option$xAxis)$axisLabel$formatter)) out$xAxis$axisLabel$formatter<-.vi_js("function(v){if(v===null||v===undefined||!isFinite(v))return '';if(Object.is(v,-0))return '-0';if(v===0)return '0';var digits=Math.abs(v)>=1000||Math.abs(v)<0.01?4:6;var text=Number(v.toPrecision(digits));return Object.is(text,-0)?'-0':String(text);}")
-  if(is.null(.vi_axis_object(option$yAxis)$axisLabel$formatter)) out$yAxis$axisLabel$formatter<-.vi_js("function(v){if(v===null||v===undefined||!isFinite(v))return '';if(Object.is(v,-0))return '-0';if(v===0)return '0';var digits=Math.abs(v)>=1000||Math.abs(v)<0.01?4:6;var text=Number(v.toPrecision(digits));return Object.is(text,-0)?'-0':String(text);}")
+  tick<-.vi_geometry_tick()
+  if(is.null(.vi_axis_object(option$xAxis)$axisLabel$formatter)) out$xAxis$axisLabel$formatter<-tick
+  if(is.null(.vi_axis_object(option$yAxis)$axisLabel$formatter)) out$yAxis$axisLabel$formatter<-tick
+  out$xAxis$axisLabel$fontSize<-13
+  out$yAxis$axisLabel$fontSize<-13
+  out$xAxis$nameTextStyle<-list(color=fg, fontSize=13, fontWeight="600")
+  out$yAxis$nameTextStyle<-list(color=fg, fontSize=13, fontWeight="600")
   out$legend$show<-FALSE
   out$tooltip$confine<-TRUE
  }
  if(forest_n>0L) {
   longest<-if(length(forest_labels)) max(nchar(forest_labels)) else 0L
   out$grid$containLabel<-TRUE
-  out$grid$outerBoundsMode<-"none"
-  out$grid$left<-if(longest>28) 24 else if(longest>16) 18 else 12
-  out$grid$right<-28
-  out$grid$bottom<-58
+  out$grid$outerBoundsMode<-"same"
+  out$grid$outerBoundsContain<-"all"
+  out$grid$top<-108
+  out$grid$left<-16
+  out$grid$right<-36
+  out$grid$bottom<-56
   out$yAxis$splitLine$show<-FALSE
-  if(longest>16) { out$yAxis$axisLabel$overflow<-"break"; out$yAxis$axisLabel$width<-if(longest>28) 148 else 108 }
-  out$xAxis$nameGap<-36
+  out$yAxis$axisLabel$fontSize<-if(longest>16) 12 else 14
+  out$yAxis$axisLabel$fontWeight<-"560"
+  out$yAxis$axisLabel$margin<-12
+  if(longest>16) { out$yAxis$axisLabel$overflow<-"break"; out$yAxis$axisLabel$width<-if(longest>28) 132 else 108; out$yAxis$axisLabel$lineHeight<-16 }
+  out$xAxis$nameGap<-32
+  out$xAxis$nameTextStyle<-list(color=fg, fontSize=13, fontWeight="600")
+  out$xAxis$axisLabel$fontSize<-12
   out$legend$show<-FALSE
   out$tooltip$confine<-TRUE
   if(is.list(option$media)) out$media<-lapply(option$media, function(media) {
    if(!is.list(media$option)) media$option<-list()
    media$option$legend<-.vi_object_merge(if(is.list(media$option$legend)) media$option$legend else list(), list(show=FALSE))
-   if(identical(media$query$maxWidth, 420)&&is.list(media$option$grid)) media$option$grid$bottom<-78
+   if(identical(media$query$maxWidth, 420)) {
+    media$option$grid<-.vi_object_merge(if(is.list(media$option$grid)) media$option$grid else list(), list(top=132, bottom=52, left=14, right=18, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"))
+    if(longest>16) media$option$yAxis$axisLabel<-.vi_object_merge(if(is.list(media$option$yAxis$axisLabel)) media$option$yAxis$axisLabel else list(), list(width=if(longest>28) 108 else 96, overflow="break", fontSize=12, lineHeight=15, fontWeight="560"))
+    media$option$title<-.vi_object_merge(if(is.list(media$option$title)) media$option$title else list(), list(subtextStyle=list(width=250, overflow="break", fontSize=12)))
+   }
    media
   })
  }
  if(ternary_n>0L || any(vapply(ss,function(s) is.list(s)&&identical(s$id,"ternary-boundary"), logical(1)))) {
   ratio<-1.24/(sqrt(3)/2+0.18)
   box<-function(width, top) list(left="center", right="auto", top=top, bottom="auto", width=width, height=as.integer(round(width/ratio)), containLabel=FALSE, outerBoundsMode="none")
-  out$grid<-box(500, 92)
+  comp<-NULL
+  for(s in ss) if(is.list(s)&&identical(s$id,"supplied-compositions")) comp<-s
+  plate<-ternary_n>0L && ternary_n<=12 && is.null(option$graphic) && is.list(comp$data) && !is.matrix(comp$data)
+  stage_h<-as.integer(round(520/ratio))
+  if(isTRUE(plate)) {
+   out$grid<-list(left=48, right="auto", top=64, bottom="auto", width=520, height=stage_h, containLabel=FALSE, outerBoundsMode="none")
+   out$graphic<-c(.vi_geometry_stage(520, stage_h, 64, accent, dark, left=48), list(.vi_ternary_plate(comp, fg, geo_quiet)))
+  } else {
+   out$grid<-box(520, 72)
+   if(is.null(option$graphic)) out$graphic<-.vi_geometry_stage(520, stage_h, 72, accent, dark)
+  }
   out$xAxis<-list(show=FALSE, axisLine=list(show=FALSE), axisTick=list(show=FALSE), axisLabel=list(show=FALSE), splitLine=list(show=FALSE))
   out$yAxis<-list(show=FALSE, axisLine=list(show=FALSE), axisTick=list(show=FALSE), axisLabel=list(show=FALSE), splitLine=list(show=FALSE))
   out$legend$show<-FALSE
   out$tooltip$confine<-TRUE
   if(is.null(option$media)&&is.null(out$media)) out$media<-list(
-   list(query=list(maxWidth=700), option=list(grid=box(420, 84), title=.vi_title_wrap(360, 18))),
-   list(query=list(maxWidth=420), option=list(grid=box(292, 72), title=.vi_title_wrap(250, 16)))
+   list(query=list(maxWidth=1100), option=list(grid=box(480, 64), graphic=.vi_geometry_stage(480, as.integer(round(480/ratio)), 64, accent, dark), title=.vi_title_wrap(420, 18))),
+   list(query=list(maxWidth=700), option=list(grid=box(420, 68), graphic=.vi_geometry_stage(420, as.integer(round(420/ratio)), 68, accent, dark), title=.vi_title_wrap(360, 18))),
+   list(query=list(maxWidth=420), option=list(grid=box(300, 64), graphic=.vi_geometry_stage(300, as.integer(round(300/ratio)), 64, accent, dark), title=.vi_title_wrap(250, 16)))
   )
  }
  if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) {
   out$grid$containLabel<-TRUE
-  out$grid$bottom<-128
+  out$grid$top<-78
+  out$grid$bottom<-96
+  out$grid$left<-64
+  out$grid$right<-28
   out$tooltip$confine<-TRUE
-  if(is.list(out$visualMap)) out$visualMap<-lapply(.vi_config_components(out$visualMap), function(v){v$bottom<-10;v})
+  out$title$textStyle<-list(fontSize=20, fontWeight="700")
+  out$title$subtextStyle<-list(fontSize=12, width=420, overflow="break")
+  if(is.list(out$visualMap)) out$visualMap<-lapply(.vi_config_components(out$visualMap), function(v){
+   v$bottom<-18
+   v$left<-"center"
+   if(is.null(v$orient)) v$orient<-"horizontal"
+   if(is.null(v$itemWidth)) { v$itemWidth<-14; v$itemHeight<-200 }
+   v$textStyle<-.vi_object_merge(if(is.list(v$textStyle)) v$textStyle else list(), list(fontSize=12, fontWeight="600"))
+   v
+  })
  }
  if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-section"), logical(1)))) {
   out$grid$containLabel<-TRUE
+  out$grid$top<-64
+  out$grid$bottom<-46
+  out$grid$left<-56
+  out$grid$right<-22
   out$tooltip$confine<-TRUE
+  out$title$textStyle<-list(fontSize=16, fontWeight="700")
+  out$title$subtextStyle<-list(fontSize=12, width=280, overflow="break")
+  out$yAxis$nameGap<-40
+  if(is.null(.vi_axis_object(option$yAxis)$axisLabel$formatter)) out$yAxis$axisLabel$formatter<-.vi_geometry_tick()
+  out$xAxis$axisLabel$fontSize<-12
+  out$yAxis$axisLabel$fontSize<-12
   if(is.null(option$media)&&is.null(out$media)) out$media<-.vi_responsive_media(contain_labels=TRUE)
  }
  if(length(palette)&&any(vapply(ss,function(s) identical(s$type,"pie"),logical(1)))) out$color<-as.list(unname(colors))

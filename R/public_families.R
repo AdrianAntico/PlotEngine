@@ -255,7 +255,21 @@ Histogram <- function(dt,Lower,Upper,Count,closure="unspecified",ClosureVar=NULL
 SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  views<-vi_surface_views(dt,XVar,YVar,ZVar,at_x=at_x,at_y=at_y)
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
- vi_board(lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings))),columns=columns)
+ finished<-lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings)))
+ instrument<-is.numeric(columns)&&length(columns)==1L&&!is.na(columns)&&columns==2
+ if(!isTRUE(instrument)) return(vi_board(finished,columns=columns))
+ px<-function(fraction,floor_px,fallback) {
+  n<-NA_real_
+  if(is.numeric(height)&&length(height)==1L&&is.finite(height)) n<-height
+  else if(is.character(height)&&length(height)==1L) n<-suppressWarnings(as.numeric(sub("px$","",height)))
+  if(!is.finite(n)) return(paste0(fallback,"px"))
+  paste0(max(floor_px,as.integer(round(n*fraction))),"px")
+ }
+ vi_board(list(
+  vi_panel(finished[["surface"]],row=1L,col=1L,colspan=2L,height=px(0.78,360L,480L)),
+  vi_panel(finished[["x_section"]],row=2L,col=1L,height=px(0.42,200L,230L)),
+  vi_panel(finished[["y_section"]],row=2L,col=2L,height=px(0.42,200L,230L))
+ ),columns=2L,gap="0px",frame="instrument")
 }
 
 Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {

@@ -165,11 +165,15 @@ vi_panel <- function(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L,
 #' @param link_mode all shares native positional actions and supplied-identity selection; selection shares only supplied identities. Use selection for differently ordered or differently coordinated tables.
 #' @param min_column Minimum column size for a flowing board.
 #' @param gap CSS gap between cells.
+#' @param frame \code{NULL} keeps separate cells. \code{"instrument"} draws one shared frame with no gap.
 #' @return A \code{vi_board} of version \code{"0.2.0"}.
 #' @export
 vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
-                     gap = "16px", link_mode = c("all","selection")) {
+                     gap = "16px", link_mode = c("all","selection"), frame = NULL) {
   link_mode <- match.arg(link_mode)
+  if (!is.null(frame) && !identical(frame, "instrument")) {
+    stop("`frame` must be NULL or \"instrument\".", call. = FALSE)
+  }
   if (!is.list(panels) || is.data.frame(panels) || !length(panels)) {
     stop("`panels` must be a nonempty list of vi_panel() cells or charts.", call. = FALSE)
   }
@@ -247,7 +251,8 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
       link_mode = link_mode,
       min_column = min_column,
       gap = gap,
-      mode = mode
+      mode = mode,
+      frame = frame
     ),
     class = c("vi_board", "list")
   )
@@ -287,6 +292,14 @@ vi_board_html <- function(x) {
     ".vi-board-frame.vi-board-dark{background:var(--vi-surface,#0f172a);color:var(--vi-ink,#e8eef6);}",
     ".vi-board-frame.vi-board-dark .vi-board-cell{background:var(--vi-surface,#0f172a);border-color:var(--vi-border,#4b6078);box-shadow:none;}"
   )
+  if (identical(x$frame, "instrument")) rules <- paste0(rules,
+    ".vi-board-frame.vi-board-instrument{padding:0;overflow:hidden;border:1px solid var(--vi-border,#e5edf5);}",
+    ".vi-board-frame.vi-board-instrument .vi-board{gap:0 !important;}",
+    ".vi-board-frame.vi-board-instrument .vi-board-cell{border:0;border-radius:0;box-shadow:none;background:transparent;}",
+    ".vi-board-frame.vi-board-instrument .vi-board-cell + .vi-board-cell{border-top:1px solid var(--vi-border,#e5edf5);}",
+    ".vi-board-frame.vi-board-instrument .vi-board-cell:nth-child(3){border-left:1px solid var(--vi-border,#e5edf5);}",
+    "@container vi-board (max-width:720px){.vi-board-frame.vi-board-instrument .vi-board-cell:nth-child(3){border-left:0;}}"
+  )
   cells <- lapply(x$panels, function(panel) {
     style <- paste0("height:", panel$height, ";--vi-cell-height:", panel$height, ";")
     if (identical(x$mode, "placed")) {
@@ -309,10 +322,13 @@ vi_board_html <- function(x) {
   if (!is.null(x$columns)) {
     board_style <- paste0(board_style, "--vi-board-columns:", x$columns, ";")
   }
+  frame_class <- "vi-board-frame"
+  if (isTRUE(dark)) frame_class <- paste(frame_class, "vi-board-dark")
+  if (identical(x$frame, "instrument")) frame_class <- paste(frame_class, "vi-board-instrument")
   htmltools::browsable(htmltools::tagList(
     htmltools::tags$style(htmltools::HTML(rules)),
     htmltools::tags$div(
-      class = if (isTRUE(dark)) "vi-board-frame vi-board-dark" else "vi-board-frame",
+      class = frame_class,
       style = .vi_composition_style(lapply(x$panels,`[[`,"widget")),
       `data-vi-board` = x$version,
       `data-vi-board-mode` = x$mode,

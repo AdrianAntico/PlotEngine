@@ -73,8 +73,12 @@ assert studio.option["series"][0]["itemStyle"]["color"].lower() == "#2458a6"
 editorial = vi.open_chart(OUT / "forest-long-editorial.vi")
 assert editorial.option["yAxis"]["data"][0] == "North Atlantic winter station"
 assert "\n" not in editorial.option["yAxis"]["data"][0]
-assert editorial.option["grid"]["left"] >= 156
+assert editorial.option["grid"]["left"] <= 24
+assert editorial.option["grid"]["containLabel"] is True
 assert editorial.option["yAxis"]["axisLabel"]["overflow"] == "break"
+assert editorial.option["yAxis"]["axisLabel"]["width"] == 132
+assert editorial.option["series"][1]["markLine"]["label"]["show"] is False
+assert "Reference" in str(editorial.option.get("title", {}).get("subtext", ""))
 
 dense = vi.open_chart(OUT / "forest-dense-nocturne.vi")
 assert len(rows(dense)) == 100

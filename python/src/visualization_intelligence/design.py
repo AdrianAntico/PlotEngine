@@ -338,6 +338,7 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
     y_axis=out.get('yAxis') if isinstance(out.get('yAxis'), dict) else {}
     labels=list(y_axis.get('data') or [])
     longest=max((len(str(value)) for value in labels), default=0)
+    ref_words=None
     for index, old in enumerate(out['series']):
         if not isinstance(old, dict) or authored(index) is not None:
             continue
@@ -350,12 +351,33 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         elif old.get('id')=='vi:reference':
             mark=dict(old.get('markLine') or {})
             style=dict(mark.get('lineStyle') or {})
+            label=dict(mark.get('label') or {})
+            formatter=label.get('formatter')
             if style.get('color') in (None, '#64748b'):
                 style['color']=_mix_hex(paper, accent, 0.55)
                 style['type']='dashed'
                 style['width']=1.25
                 mark['lineStyle']=style
+                if isinstance(formatter, str) and formatter.startswith('Reference '):
+                    label['show']=False
+                    mark['label']=label
+                    ref_words=formatter
                 out['series'][index]=merge(old, dict(markLine=mark))
+    if ref_words:
+        title=out.get('title')
+        if isinstance(title, str):
+            title=dict(text=title)
+        if not isinstance(title, dict):
+            title={}
+        sub=title.get('subtext')
+        if not isinstance(sub, str) or 'Reference' not in sub:
+            title['subtext']=(sub+' · '+ref_words) if isinstance(sub, str) and sub else ref_words
+            style=dict(title.get('subtextStyle') or {})
+            style.setdefault('fontSize', 13)
+            style.setdefault('width', 560)
+            style['overflow']='break'
+            title['subtextStyle']=style
+            out['title']=title
     if isinstance(out.get('yAxis'), dict):
         y=dict(out['yAxis'])
         y['splitLine']=merge(y.get('splitLine') or {}, dict(show=False))
@@ -364,18 +386,32 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         if longest>16:
             label=dict(y.get('axisLabel') or {})
             label['overflow']='break'
-            label['width']=148 if longest>28 else 108
+            label['width']=132 if longest>28 else 108
+            label['lineHeight']=16
+            label['fontSize']=12
             y['axisLabel']=label
         out['yAxis']=y
     grid_native=native.get('grid') if isinstance(native.get('grid'), dict) else {}
-    if 'left' not in grid_native:
-        needed=72 if longest<=10 else 112 if longest<=18 else 156 if longest<=28 else 196
-        grid=dict(out.get('grid') or {})
-        current=grid.get('left')
-        if current in (None, 100) or (isinstance(current, (int, float)) and not isinstance(current, bool) and current<needed):
-            grid['left']=needed
+    grid=dict(out.get('grid') or {})
+    if 'left' not in grid_native and grid.get('left') in (None, 100):
+        grid['left']=16 if longest>16 else 12
+    if 'containLabel' not in grid_native:
         grid['containLabel']=True
-        out['grid']=grid
+    if 'top' not in grid_native and grid.get('top') in (None, 65):
+        grid['top']=108 if ref_words else 88
+    if 'bottom' not in grid_native and grid.get('bottom') in (None, 60):
+        grid['bottom']=48
+    out['grid']=grid
+    if not out.get('media') and 'media' not in native:
+        narrow=dict(
+            grid=dict(top=128 if ref_words else 96, bottom=44, left=8, right=12, containLabel=True),
+            title=dict(subtextStyle=dict(width=240, overflow='break', fontSize=12)),
+        )
+        if longest>16:
+            narrow['yAxis']=dict(axisLabel=dict(
+                width=112 if longest>28 else 96, overflow='break', fontSize=12, lineHeight=15,
+            ))
+        out['media']=[dict(query=dict(maxWidth=420), option=narrow)]
     return out
 
 

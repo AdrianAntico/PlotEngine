@@ -55,7 +55,7 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
     name=paste0(x_label,"=",d[[x]][i],", ",y_label,"=",d[[y]][i]),
     value=list(xi[i]-1L,yi[i]-1L,d[[value]][i]),
     itemStyle=list(borderWidth=if(xi[i]==fx||yi[i]==fy)2 else 0,borderColor="#334155")))
-  surface <- vi_chart(list(animation=FALSE,title=list(text=value_label,subtext="Supplied grid; outlined row/column are selected cross-sections"),
+  surface <- vi_chart(list(animation=FALSE,title=list(text=value_label,subtext="Supplied cells. The outline marks the sections below."),
     grid=list(left=80,right=35,top=85,bottom=105),tooltip=list(trigger="item",formatter=.vi_js("function(p){return p.name+': '+(p.value[2]===null?'missing':String(p.value[2]));}")),
     xAxis=list(type="category",data=as.list(as.character(xs)),name=x_label,nameLocation="middle",nameGap=30),
     yAxis=list(type="category",data=as.list(as.character(ys)),name=y_label,nameLocation="middle",nameGap=55),
@@ -72,7 +72,7 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
     fixed <- if(horizontal)paste0(y_label," = ",ys[fy]) else paste0(x_label," = ",xs[fx])
     m <- meta(if(horizontal)"x_section" else "y_section",rows)
     m$surface$supplied_missing <- !is.na(rows)&is.na(vals)
-    vi_chart(list(animation=FALSE,title=list(text=paste0(label," cross-section"),subtext=paste0(fixed,"; supplied grid values")),
+    vi_chart(list(animation=FALSE,title=list(text=fixed,subtext=paste0("Supplied values along ",label)),
       grid=list(left=80,right=35,top=85,bottom=65,containLabel=TRUE),tooltip=list(trigger="axis"),
       xAxis=list(type="value",name=label,nameLocation="middle",nameGap=30,min=min(axis),max=max(axis),inverse=length(axis)>1L&&axis[1]>axis[length(axis)]),
       yAxis=list(type="value",name=value_label,nameLocation="middle",nameGap=55,min=domain[1],max=domain[2]),

@@ -27,6 +27,8 @@ def test_forest_keeps_supplied_rows_and_adapts_ink():
     reference = next(item for item in chart.option["series"] if item.get("id") == "vi:reference")
     assert reference["markLine"]["data"] == [{"xAxis": 0}]
     assert reference["markLine"]["lineStyle"]["type"] == "dashed"
+    assert reference["markLine"]["label"]["show"] is False
+    assert chart.option["title"]["subtext"] == "Reference 0"
     held = vi.Forest(rows, "label", "estimate", "lower", "upper", native={"series": [{"itemStyle": {"color": "#aa0000"}}], "yAxis": {"inverse": False}})
     assert _interval(held)["itemStyle"]["color"] == "#aa0000"
     assert held.option["yAxis"]["inverse"] is False
@@ -35,7 +37,9 @@ def test_forest_keeps_supplied_rows_and_adapts_ink():
         pl.DataFrame({"label": ["North Atlantic winter station"], "estimate": [1.0], "lower": [0.5], "upper": [1.5]}),
         "label", "estimate", "lower", "upper", theme="editorial",
     )
-    assert long.option["grid"]["left"] >= 156
+    assert long.option["grid"]["left"] <= 24
+    assert long.option["grid"]["containLabel"] is True
+    assert long.option["yAxis"]["axisLabel"]["width"] == 132
     assert long.option["yAxis"]["data"] == ["North Atlantic winter station"]
     assert "\n" not in long.option["yAxis"]["data"][0]
     themed = chart.customize(theme="aurora")

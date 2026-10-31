@@ -36,7 +36,7 @@
           "background": "#F5F8FC"
         }
       ],
-      "png": "desktop/forest-sparse-studio.png"
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-sparse-studio.png"
     },
     "py:forest-long-editorial": {
       "errors": [],
@@ -74,7 +74,7 @@
           "background": "#FCF8F0"
         }
       ],
-      "png": "desktop/forest-long-editorial.png"
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-long-editorial.png"
     },
     "py:forest-dense-nocturne": {
       "errors": [],
@@ -112,7 +112,7 @@
           "background": "#101A2E"
         }
       ],
-      "png": "desktop/forest-dense-nocturne.png"
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-dense-nocturne.png"
     },
     "py:forest-reopened": {
       "errors": [],
@@ -150,7 +150,7 @@
           "background": "#08242C"
         }
       ],
-      "png": "desktop/forest-reopened.png"
+      "png": "man/figures/geometry-atlas/observed-py/desktop/forest-reopened.png"
     }
   },
   "narrow": {
@@ -190,7 +190,7 @@
           "background": "#F5F8FC"
         }
       ],
-      "png": "narrow/forest-sparse-studio.png"
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-sparse-studio.png"
     },
     "py:forest-long-editorial": {
       "errors": [],
@@ -228,7 +228,7 @@
           "background": "#FCF8F0"
         }
       ],
-      "png": "narrow/forest-long-editorial.png"
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-long-editorial.png"
     },
     "py:forest-dense-nocturne": {
       "errors": [],
@@ -266,7 +266,7 @@
           "background": "#101A2E"
         }
       ],
-      "png": "narrow/forest-dense-nocturne.png"
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-dense-nocturne.png"
     },
     "py:forest-reopened": {
       "errors": [],
@@ -304,14 +304,14 @@
           "background": "#08242C"
         }
       ],
-      "png": "narrow/forest-reopened.png"
+      "png": "man/figures/geometry-atlas/observed-py/narrow/forest-reopened.png"
     }
   },
   "interactions": {
     "py:forest-sparse-studio": {
       "errors": [],
       "tooltip": "",
-      "tip": "desktop/forest-sparse-studio-tip.png",
+      "tip": "man/figures/geometry-atlas/observed-py/desktop/forest-sparse-studio-tip.png",
       "selected": null
     }
   }

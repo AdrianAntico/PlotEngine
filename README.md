@@ -88,7 +88,7 @@ Each variable keeps the axis and the range it was given. A zero stays on that ax
 
 ![Installed Aurora surface board, with the missing cell left open](man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png)
 
-R draws supplied vector endpoints, supplied interval bounds, supplied ternary components, and a supplied grid with its cross-sections. A zero-length vector has no shaft. An interval with both endpoints empty is a point. A ternary point that does not sum to 1 stays at its supplied projection. A missing grid cell stays missing. Python draws the same interval table. There is no Python constructor for planar vectors, ternary coordinates, or this surface board.
+R draws supplied vector endpoints, supplied interval bounds, supplied ternary components, and a supplied grid with its cross-sections. A zero-length vector has no shaft. An interval with both endpoints empty is a point. A ternary point that does not sum to 1 stays at its supplied projection. A missing grid cell stays missing. Python draws the same interval table. There is no Python constructor for planar vectors, ternary coordinates, or this surface board. A two-column surface board shares one frame, with the grid across the top and the sections beneath it. Reference words sit in the interval subtitle. An equal-aspect figure on a wide short frame still leaves open paper beside the square, and a dispatched vector selection does not change the captured stroke.
 
 [R and Python programs, screenshots, and limitations](inst/examples/geometry-atlas) · [Gallery](GALLERY.md#scientific-geometry) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
