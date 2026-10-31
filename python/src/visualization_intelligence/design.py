@@ -308,6 +308,77 @@ def paint_pie(option: dict, colors, native: dict | None=None) -> dict:
     return out
 
 
+def _mix_hex(paper: str, color: str, amount: float) -> str:
+    def ok(value):
+        return isinstance(value, str) and len(value)==7 and value.startswith('#')
+    if not ok(paper) or not ok(color):
+        return '#64748b'
+    def channel(value, index):
+        return int(value[index:index+2], 16)
+    return '#'+''.join(f'{round(channel(paper, i)*(1-amount)+channel(color, i)*amount):02x}' for i in (1, 3, 5))
+
+
+def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
+    """Theme the supplied-interval painter. Estimates and endpoints stay on the rows."""
+    series=option.get('series') if isinstance(option, dict) else None
+    if not isinstance(series, list) or not any(isinstance(s, dict) and s.get('id')=='vi:interval' for s in series):
+        return option
+    solids=[c for c in list(colors or []) if isinstance(c, str) and len(c)==7 and c.startswith('#')]
+    accent=solids[0] if solids else '#2458A6'
+    paper=option.get('backgroundColor') if isinstance(option.get('backgroundColor'), str) else '#ffffff'
+    native=native or {}
+    native_series=native.get('series')
+    def authored(index):
+        part=native_series if isinstance(native_series, dict) else native_series[index] if isinstance(native_series, list) and index < len(native_series) and isinstance(native_series[index], dict) else {}
+        if not isinstance(part, dict):
+            return None
+        return (part.get('itemStyle') or {}).get('color') or (part.get('lineStyle') or {}).get('color')
+    out=dict(option)
+    out['series']=[dict(s) if isinstance(s, dict) else s for s in series]
+    y_axis=out.get('yAxis') if isinstance(out.get('yAxis'), dict) else {}
+    labels=list(y_axis.get('data') or [])
+    longest=max((len(str(value)) for value in labels), default=0)
+    for index, old in enumerate(out['series']):
+        if not isinstance(old, dict) or authored(index) is not None:
+            continue
+        if old.get('id')=='vi:interval':
+            item=dict(old.get('itemStyle') or {})
+            item['color']=accent
+            item.setdefault('borderColor', paper if isinstance(paper, str) else '#ffffff')
+            item['borderWidth']=2
+            out['series'][index]=merge(old, dict(itemStyle=item))
+        elif old.get('id')=='vi:reference':
+            mark=dict(old.get('markLine') or {})
+            style=dict(mark.get('lineStyle') or {})
+            if style.get('color') in (None, '#64748b'):
+                style['color']=_mix_hex(paper, accent, 0.55)
+                style['type']='dashed'
+                style['width']=1.25
+                mark['lineStyle']=style
+                out['series'][index]=merge(old, dict(markLine=mark))
+    if isinstance(out.get('yAxis'), dict):
+        y=dict(out['yAxis'])
+        y['splitLine']=merge(y.get('splitLine') or {}, dict(show=False))
+        if 'inverse' not in y:
+            y['inverse']=True
+        if longest>16:
+            label=dict(y.get('axisLabel') or {})
+            label['overflow']='break'
+            label['width']=148 if longest>28 else 108
+            y['axisLabel']=label
+        out['yAxis']=y
+    grid_native=native.get('grid') if isinstance(native.get('grid'), dict) else {}
+    if 'left' not in grid_native:
+        needed=72 if longest<=10 else 112 if longest<=18 else 156 if longest<=28 else 196
+        grid=dict(out.get('grid') or {})
+        current=grid.get('left')
+        if current in (None, 100) or (isinstance(current, (int, float)) and not isinstance(current, bool) and current<needed):
+            grid['left']=needed
+        grid['containLabel']=True
+        out['grid']=grid
+    return out
+
+
 def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None, intensity_explicit: bool=False) -> dict:
     """Repaint generated presentation only; authored native overrides merge later."""
     if not isinstance(colors,(list,tuple)) or not colors:return option
@@ -368,7 +439,7 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
                 density=recipe.get('family')=='Distribution' and (recipe.get('args') or {}).get('kind')=='density'
                 patch['areaStyle']=dict(color=color if density else _area_paint(color,fill))
         out['series'][i]=merge(old,patch)
-    return out
+    return paint_intervals(out, colors, (recipe or {}).get('native') or {})
 
 
 def native_overlay(option: dict, patch: dict) -> dict:

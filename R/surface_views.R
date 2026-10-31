@@ -60,7 +60,7 @@ vi_surface_views <- function(data,x,y,value,x_values=NULL,
     xAxis=list(type="category",data=as.list(as.character(xs)),name=x_label,nameLocation="middle",nameGap=30),
     yAxis=list(type="category",data=as.list(as.character(ys)),name=y_label,nameLocation="middle",nameGap=55),
     visualMap=list(min=domain[1],max=domain[2],dimension=2L,text=.vi_endpoint_text(domain[1],domain[2]),precision=bar_precision,calculable=bar_precision<=2L,orient="horizontal",left="center",bottom=0,inRange=list(color=as.list(palette))),
-    media=.vi_responsive_media(),
+    media=.vi_responsive_media(contain_labels=TRUE),
     series=list(list(id="supplied-surface",type="heatmap",data=cells))),controls,metadata=meta("surface",seq_len(nrow(d))))
   section <- function(horizontal) {
     axis <- if(horizontal)xs else ys

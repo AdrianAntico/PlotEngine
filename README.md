@@ -82,6 +82,16 @@ Each variable keeps the axis and the range it was given. A zero stays on that ax
 
 [R program, screenshots, and limitations](inst/examples/parallel-atlas) · [Gallery](GALLERY.md#parallel-coordinates) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Scientific geometry — supplied vectors, intervals, compositions, and grids
+
+![Installed Studio vectors, with east from (0, 0) to (2, 0)](man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio.png)
+
+![Installed Aurora surface board, with the missing cell left open](man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png)
+
+R draws supplied vector endpoints, supplied interval bounds, supplied ternary components, and a supplied grid with its cross-sections. A zero-length vector has no shaft. An interval with both endpoints empty is a point. A ternary point that does not sum to 1 stays at its supplied projection. A missing grid cell stays missing. Python draws the same interval table. There is no Python constructor for planar vectors, ternary coordinates, or this surface board.
+
+[R and Python programs, screenshots, and limitations](inst/examples/geometry-atlas) · [Gallery](GALLERY.md#scientific-geometry) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |

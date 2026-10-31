@@ -259,6 +259,6 @@ SurfaceViews <- function(dt,XVar,YVar,ZVar,at_x=NULL,at_y=NULL,columns=2,design=
 }
 
 Vectors <- function(dt,XVar,YVar,XEnd,YEnd,id=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
- chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title)
+ chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title,native=native)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }

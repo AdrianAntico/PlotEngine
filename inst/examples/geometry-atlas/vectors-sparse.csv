@@ -1,0 +1,7 @@
+name,x,y,xend,yend
+east,0,0,2,0
+north,0,0,0,1.5
+west,1,1,-0.5,1
+down,2,1.2,2,-0.4
+short,0.4,0.6,0.55,0.7
+still,1,0.2,1,0.2

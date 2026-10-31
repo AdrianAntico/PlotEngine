@@ -59,8 +59,12 @@ vi_forest <- function(data,label,estimate,lower,upper,id=NULL,
  x_axis<-list(type="value",min=xlim[1],max=xlim[2],name=x_label,nameLocation="middle",nameGap=35,scale=TRUE,
   axisLabel=list(margin=12,hideOverlap=TRUE,formatter=.vi_reading_formatter(reading)))
  option<-list(animation=FALSE,title=list(text=title,subtext=desc),grid=list(left=25,right=55,top=85,bottom=55,containLabel=TRUE),
-  xAxis=x_axis,media=.vi_responsive_media(),
+  xAxis=x_axis,media=.vi_responsive_media(contain_labels=TRUE),
   yAxis=list(type="value",min=-1,max=max(1,n),inverse=TRUE,interval=1,axisLabel=list(formatter=axis_label),splitLine=list(show=FALSE)),
   tooltip=list(trigger="item"),series=series)
- .vi_scientific_finish(option,native,controls,m)
+ chart<-.vi_scientific_finish(option,native,controls,m)
+ if(!missing(color)) chart$presentation_native<-.vi_object_merge(list(series=list(
+  list(type="lines",lineStyle=list(color=color)),
+  list(type="scatter",itemStyle=list(color=color)))),chart$presentation_native)
+ chart
 }

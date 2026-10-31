@@ -1,0 +1,176 @@
+# Scientific geometry
+
+Create, customize, save, and reopen through the installed public packages. These are chart experiences. The tables are illustrative geometry fixtures. A mark prints the coordinates, endpoints, or grid value it was given.
+
+`Vectors`, `Forest`, `Ternary`, and `SurfaceViews` are the public R charts. `vi_vector_field`, `vi_forest`, `vi_ternary`, and `vi_surface_views` remain the lower-level constructors. Python has `Forest`. There is no Python constructor for planar vectors, ternary coordinates, or this surface board. `Surface3D`, `Points3D`, `Path3D`, and `Vectors3D` are the later 3D families.
+
+## Reproduce
+
+From the repository root, with VisualizationIntelligence installed:
+
+```sh
+Rscript inst/examples/geometry-atlas/atlas.R output-r inst/examples/geometry-atlas
+Rscript inst/examples/geometry-atlas/reopen.R output-r output-r
+python inst/examples/geometry-atlas/atlas.py output-py
+python inst/examples/geometry-atlas/reopen.py output-py output-py
+```
+
+`atlas.R` reads the CSV fixtures with data.table, draws with the four public constructors, applies one of the six designs, saves an `.rds` archive, reopens it, checks the supplied coordinates, and exports HTML. A second process opens the Studio interval chart and the Studio vector chart, applies Aurora and Nocturne, and saves those results. The saved R charts contain the package tooltip, so that theme change calls `vi_config(trust = TRUE)`. `atlas.py` reads the same interval tables with Polars, draws `Forest`, and writes `.vi` archives. A text table cannot store a signed zero, so both programs assign the beta estimate after the CSV is read.
+
+Desktop captures use a 1440×900 viewport. Narrow captures use a 390-pixel-wide viewport. Each chart is asked for 560 pixels of height. A surface board cell stays 400 pixels tall. The browser run reported no page errors. Compact records of series, domains, and interactions are in `browser-notes.json` beside the screenshots.
+
+```r
+obs <- data.table::fread("inst/examples/geometry-atlas/vectors-sparse.csv")
+chart <- Vectors(
+  obs, "x", "y", "xend", "yend", id = "name",
+  title = "Supplied vectors", design = "studio", height = 560
+)
+vi_save(chart, "vectors.rds")
+```
+
+```python
+import polars as pl
+import visualization_intelligence as vi
+
+intervals = pl.read_csv("inst/examples/geometry-atlas/forest-sparse.csv")
+chart = vi.Forest(
+    intervals, "label", "estimate", "lower", "upper",
+    reference=0, title="Supplied intervals", theme="studio", height=560,
+)
+chart.save("forest.vi")
+```
+
+`design` in R and `theme` in Python name the same six identities. A native axis `min` or `max` merges after the theme. `Forest` has no group argument. The interval kind stays "supplied interval". A level is printed only when the caller supplies one.
+
+## What the defaults do
+
+Vector arrows use the supplied start and end. Magnitude is that endpoint difference. The arrow length in data units stays that difference. Arrowhead size and stroke width are pixel ink, and they step with the arrow count: up to 12 arrows use size 16 and width 2.6, up to 40 use 11 and 1.8, up to 120 use 7 and 1.25, and a denser field uses 4.5 and 1. A caller size or width replaces that rule. When both axes already match the endpoint range and the caller has not set a minimum or maximum, each axis is padded around its midpoint so the two display spans match, and the drawing box is square. Unequal caller limits stay rectangular. Hover prints the name, the start, and the end.
+
+An interval is the supplied estimate and the supplied lower and upper. Six complete intervals use a point of size 13 and a stroke of 2.75. One hundred use a point of 5 and a stroke of 1.1. Both endpoints empty means the estimate is drawn and the segment is omitted. The subtitle reads "supplied interval; level unspecified" unless a level was supplied. A reference is drawn only when one is supplied, and its label reads "Reference" plus that value. Hover prints the estimate and both endpoints. Category labels stay the supplied strings. Below 420 pixels a long label breaks, and the stored label stays whole.
+
+A ternary point uses the supplied components. The drawing position is `x = b + c/2` and `y = sqrt(3) * c/2`. A point whose components do not sum to 1 stays at that projection. Guides at 0.25, 0.50, and 0.75 are labels on the existing triangle grid. Cartesian tick marks stay off. Up to 12 points use size 15. Forty points keep size 11. Hover prints the three supplied components.
+
+A surface board is the supplied grid as a heatmap plus the two supplied cross-sections. Color runs from the theme paper to the theme accent. The color domain is the finite supplied range. A missing cell stays missing, and a section line does not bridge it. The heatmap axis order is the supplied category order. A descending numeric section axis is reversed. Renaming the surface chart leaves the section values unchanged.
+
+## Supplied vectors
+
+`vectors-sparse.csv` has six arrows. East runs from (0, 0) to (2, 0). North runs to (0, 1.5). West runs from (1, 1) to (−0.5, 1). Down runs from (2, 1.2) to (2, −0.4). Short runs from (0.4, 0.6) to (0.55, 0.7). Still starts and ends at (1, 0.2), so it has no shaft. Studio. The display spans match, the box is 460 by 460 pixels, and the upper tick prints 1.9.
+
+![Installed Studio vectors](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio.png)
+
+Hover on east reads `east`, then start (0, 0) and end (2, 0).
+
+![East tooltip](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio-tip.png)
+
+The atlas dispatched a selection on the north arrow. In the captured frame the stroke and color stay the same, so that selection is not a visible emphasis.
+
+![Selection dispatched on the north arrow](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio-selected.png)
+
+At 390 pixels the same six endpoints stay inside a square box. The upper tick still reads 1.9, and the west and down arrowheads stay on the frame.
+
+![Narrow Studio vectors](../../../man/figures/geometry-atlas/observed-r/narrow/vectors-sparse-studio.png)
+
+A fresh process reopens the chart, applies Nocturne, and keeps the six endpoints, including the zero-length still arrow. The display span stays the padded Studio span.
+
+![Reopened vectors on Nocturne](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-reopened.png)
+
+## Dense field and caller limits
+
+The dense chart is 140 supplied arrows on a 14 by 10 lattice. Each arrow ends 0.35 to the right of its start, and 0.15 up or down according to the column. Aurora. The last arrow still starts at x = 13 and ends at x = 13.35. Arrow size is 4.5 and the stroke width is 1.
+
+![One hundred forty Aurora arrows](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-dense-aurora.png)
+
+![Narrow Aurora arrows](../../../man/figures/geometry-atlas/observed-r/narrow/vectors-dense-aurora.png)
+
+`vectors-wide.csv` is three arrows. The caller sets x from −1 to 8 and y from −1 to 1. Ink. Those limits stay, the box stays rectangular, and the long arrow still ends at x = 6.
+
+![Caller limits on Ink](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-wide-ink.png)
+
+![Narrow caller limits](../../../man/figures/geometry-atlas/observed-r/narrow/vectors-wide-ink.png)
+
+## Supplied intervals
+
+`forest-sparse.csv` is six rows. Alpha is 1.25 on [0.8, 1.7]. Beta's estimate is assigned as signed zero after the CSV is read, on [−0.35, 0.2]. Gamma's estimate is 0.4 and both endpoints are empty, so gamma is a point. Delta, epsilon, and zeta keep their supplied bounds. The reference is 0. Studio. The axis name is "effect, supplied units".
+
+![Installed Studio intervals](../../../man/figures/geometry-atlas/observed-r/desktop/forest-sparse-studio.png)
+
+Hover on alpha reads the supplied interval, then estimate 1.25, lower 0.8, and upper 1.7.
+
+![Alpha tooltip](../../../man/figures/geometry-atlas/observed-r/desktop/forest-sparse-studio-tip.png)
+
+A fresh process reopens the chart, applies Aurora, and keeps the estimate, both endpoints, the signed zero, the empty gamma segment, and the reference at 0.
+
+![Reopened intervals on Aurora](../../../man/figures/geometry-atlas/observed-r/desktop/forest-reopened.png)
+
+`forest-long.csv` uses "North Atlantic winter station", "Coastal archive notebook", and "Quarterly holding desk". Editorial. On a wide frame the three names sit in full. At 390 pixels they break onto more than one line, the axis title stays visible, and the stored names stay the supplied strings. The reference label sits inside the plot and can touch the middle interval.
+
+![Narrow long interval labels](../../../man/figures/geometry-atlas/observed-r/narrow/forest-long-editorial.png)
+
+The dense chart is 100 supplied intervals. Row 00 has estimate 0. The last estimate is 9.9. Nocturne. Point size is 5 and the stroke width is 1.1.
+
+![One hundred Nocturne intervals](../../../man/figures/geometry-atlas/observed-r/desktop/forest-dense-nocturne.png)
+
+## Python intervals
+
+Python `Forest` uses the same three CSV stories. Studio paints the intervals in the Studio accent. Gamma remains a point. The reference label reads "Reference 0" and sits on the zero tick. Hover on alpha reads `alpha` and `1.7`, the upper endpoint, through the custom series tip.
+
+![Installed Python Studio intervals](../../../man/figures/geometry-atlas/observed-py/desktop/forest-sparse-studio.png)
+
+![Python alpha tooltip](../../../man/figures/geometry-atlas/observed-py/desktop/forest-sparse-studio-tip.png)
+
+The long Editorial labels keep a left margin wide enough for "North Atlantic winter station". A fresh process applies Aurora, keeps every row including the signed zero, and paints the interval `#57F2CF`.
+
+![Reopened Python intervals on Aurora](../../../man/figures/geometry-atlas/observed-py/desktop/forest-reopened.png)
+
+![Narrow Python long labels](../../../man/figures/geometry-atlas/observed-py/narrow/forest-long-editorial.png)
+
+## Supplied compositions
+
+The Studio triangle places a only, b only, and c only on the corners, the center at one third, and the interior point at a = 0.6, b = 0.3, c = 0.1. That interior point is drawn at x = 0.35 and y = sqrt(3) / 2 × 0.1. Hover names the point and prints the three supplied fractions. The guide labels read 0.25, 0.50, and 0.75.
+
+![Installed Studio compositions](../../../man/figures/geometry-atlas/observed-r/desktop/ternary-studio.png)
+
+![Interior tooltip](../../../man/figures/geometry-atlas/observed-r/desktop/ternary-studio-tip.png)
+
+The Copper chart supplies a = b = c = 0.2 beside the a corner. The stored components stay 0.2. The point is drawn at x = 0.3 and y = sqrt(3) / 2 × 0.2, in the lower-left of the triangle.
+
+![Unscaled Copper composition](../../../man/figures/geometry-atlas/observed-r/desktop/ternary-raw-copper.png)
+
+Forty Ink points are supplied fractions that each sum to 1. The first point's components still sum to 1, and the point size stays 11.
+
+![Forty Ink compositions](../../../man/figures/geometry-atlas/observed-r/desktop/ternary-dense-ink.png)
+
+At 390 pixels the triangle, the corner names, and the interior point stay inside the frame.
+
+![Narrow Studio compositions](../../../man/figures/geometry-atlas/observed-r/narrow/ternary-studio.png)
+
+## Supplied grid and cross-sections
+
+The Aurora board is four cells. (0, 0) is missing. (1, 0) is 1 + 2^−52. (0, 1) is 0. (1, 1) is signed zero. The missing cell stays a hole. The high cell is the bright end of the Aurora ramp. The two zeros share the low end. The color bar prints 0 and 1. The x section at y = 0 has a gap at the missing cell and the high value at x = 1. The y section at x = 0 has a gap at the missing cell and the zero at y = 1. White borders mark the selected row and column. The board is two columns, with the third view under the heatmap.
+
+![Installed Aurora surface board](../../../man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png)
+
+At 390 pixels the three views stack. The section axis can print the stored high value as 1.0000000000000002. The cell value remains 1 + 2^−52.
+
+![Narrow Aurora surface board](../../../man/figures/geometry-atlas/observed-r/narrow/surface-aurora.png)
+
+The Editorial board supplies x in the order 2, 1, 0. The heatmap categories stay "2", "1", "0". The x section axis is reversed. The first heatmap cell stays 0. A title edit on the surface chart leaves the section series unchanged.
+
+![Editorial descending grid](../../../man/figures/geometry-atlas/observed-r/desktop/surface-editorial.png)
+
+## Limits
+
+- Planar vectors, ternary coordinates, and surface boards are R constructors. Python in this atlas is `Forest` only.
+- A vector magnitude is the supplied endpoint difference. Arrow size and stroke width are pixel ink. Equal aspect pads the display domain and uses a square box when the spans match. Caller axis limits stay rectangular, and the endpoints stay the supplied numbers.
+- A zero-length vector has identical endpoints and no shaft. The drawing engine can still place an arrow mark on that shared point. A dispatched selection on the north arrow does not change the captured stroke or color.
+- Padded vector ticks print through a display formatter, so the upper Studio tick reads 1.9. The stored axis maximum keeps the padded value.
+- An interval is the supplied estimate and the supplied bounds. The chart does not choose a confidence level. The subtitle says "level unspecified" unless a level was supplied. Both endpoints empty omits the segment. A reference appears only when one is supplied.
+- The R interval hover prints the estimate and both endpoints. The Python custom hover prints the row and one endpoint. On the Studio alpha row that endpoint reads 1.7.
+- The R reference label sits inside the plot and can touch a nearby interval. The Python reference label sits on the zero tick.
+- Below 420 pixels a long interval label breaks. The stored label stays the supplied string.
+- Ternary placement is `x = b + c/2` and `y = sqrt(3) * c/2`. Components that do not sum to 1 stay at that projection. Guide labels annotate 0.25, 0.50, and 0.75. Cartesian tick marks stay off, and a base label can sit against the triangle edge.
+- A surface board is a heatmap plus the supplied cross-sections. It is not a 3D mesh. A missing cell stays missing. The section line does not bridge it. The color domain is the finite supplied range, and the color bar can print 0 and 1 while the stored maximum is 1 + 2^−52. A narrow section axis can print that maximum in full.
+- `SurfaceViews(height = 560)` sets the chart display height. Each board cell stays 400 pixels tall. Below 720 pixels the board stacks to one column.
+- Studio theme chrome can hide axis ticks and can restore a faint horizontal grid after the interval patch. The geometry and the labels remain readable.
+- A saved R chart contains the package tooltip. Changing its theme later calls `vi_config(trust = TRUE)`.
+- Renaming one surface chart does not rewrite the other view's values. A board-level customize still visits every panel.

@@ -1,0 +1,318 @@
+{
+  "desktop": {
+    "py:forest-sparse-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#2458A6"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#E58B42"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "desktop/forest-sparse-studio.png"
+    },
+    "py:forest-long-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 3,
+              "symbolSize": null,
+              "width": null,
+              "color": "#773F66"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#277A78"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "desktop/forest-long-editorial.png"
+    },
+    "py:forest-dense-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 100,
+              "symbolSize": null,
+              "width": null,
+              "color": "#63D5FF"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#BB9AFF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "desktop/forest-dense-nocturne.png"
+    },
+    "py:forest-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#57F2CF"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#9AA8FF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "desktop/forest-reopened.png"
+    }
+  },
+  "narrow": {
+    "py:forest-sparse-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#2458A6"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#E58B42"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "narrow/forest-sparse-studio.png"
+    },
+    "py:forest-long-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 3,
+              "symbolSize": null,
+              "width": null,
+              "color": "#773F66"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#277A78"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "narrow/forest-long-editorial.png"
+    },
+    "py:forest-dense-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 100,
+              "symbolSize": null,
+              "width": null,
+              "color": "#63D5FF"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#BB9AFF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "narrow/forest-dense-nocturne.png"
+    },
+    "py:forest-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "vi:interval",
+              "type": "custom",
+              "n": 6,
+              "symbolSize": null,
+              "width": null,
+              "color": "#57F2CF"
+            },
+            {
+              "id": "vi:reference",
+              "type": "line",
+              "n": 0,
+              "symbolSize": 7,
+              "width": 3,
+              "color": "#9AA8FF"
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "narrow/forest-reopened.png"
+    }
+  },
+  "interactions": {
+    "py:forest-sparse-studio": {
+      "errors": [],
+      "tooltip": "",
+      "tip": "desktop/forest-sparse-studio-tip.png",
+      "selected": null
+    }
+  }
+}

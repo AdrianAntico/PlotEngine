@@ -42,5 +42,9 @@ vi_ternary <- function(data,a,b,c,id=NULL,labels=c(a,b,c),
  option<-list(animation=FALSE,title=list(text=title),grid=list(left="16%",right="16%",top=85,bottom=55),
   xAxis=list(type="value",min=-.12,max=1.12,show=FALSE),yAxis=list(type="value",min=-.08,max=h+.1,show=FALSE),
   tooltip=list(trigger="item"),series=series)
- .vi_scientific_finish(option,native,controls,m)
+ chart<-.vi_scientific_finish(option,native,controls,m)
+ if(!missing(color)) chart$presentation_native<-.vi_object_merge(list(series=list(
+  list(type="lines"),list(type="lines"),list(type="scatter"),
+  list(type="scatter",itemStyle=list(color=color)))),chart$presentation_native)
+ chart
 }

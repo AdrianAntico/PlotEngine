@@ -142,6 +142,24 @@ The same long names at 390 pixels break under the axes. The stored labels stay w
 
 [Program, interactions, and limitations](inst/examples/parallel-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Scientific geometry
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/geometry-atlas).
+
+| Installed vectors | Installed intervals |
+|---|---|
+| ![East runs from (0, 0) to (2, 0)](man/figures/geometry-atlas/observed-r/desktop/vectors-sparse-studio.png) | ![Alpha is 1.25 on 0.8 to 1.7, and gamma is a point](man/figures/geometry-atlas/observed-r/desktop/forest-sparse-studio.png) |
+
+| Supplied compositions | Supplied grid |
+|---|---|
+| ![Interior fractions 0.6, 0.3, and 0.1](man/figures/geometry-atlas/observed-r/desktop/ternary-studio.png) | ![The missing cell stays open](man/figures/geometry-atlas/observed-r/desktop/surface-aurora.png) |
+
+The same long interval labels at 390 pixels break, and the stored names stay whole. Python draws the interval table. Planar vectors, ternary coordinates, and the surface board are R constructors.
+
+![Narrow long interval labels](man/figures/geometry-atlas/observed-r/narrow/forest-long-editorial.png)
+
+[Programs, interactions, and limitations](inst/examples/geometry-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

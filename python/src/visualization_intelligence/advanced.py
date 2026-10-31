@@ -5,7 +5,7 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals
 from .charts import Bars, Lines, layer
 
 
@@ -30,6 +30,7 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
         for k in ('xAxis3D','yAxis3D','zAxis3D'):option[k]=merge(axis,option.get(k,{}))
     elif not any(k in option for k in ('xAxis','yAxis')):base.pop('xAxis',None);base.pop('yAxis',None)
     out=merge(base,option)
+    if family=='Forest':out=paint_intervals(out,(selected or {}).get('colors') or ['#2458A6'],native)
     if family=='Heatmap':out=_intensity_palette(out,(selected or {}).get('colors') or ['#2458a6'])
     if any(isinstance(s, dict) and s.get('type')=='pie' for s in out.get('series') or []):
         out=paint_pie(out,(selected or {}).get('colors'), native)
@@ -84,7 +85,7 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
     c._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),interpolation='visual segments; no analytical intermediate states')
     return c
 
-_INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb',c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:2}},{type:'line',shape:{x1:a[0],y1:a[1]-5,x2:a[0],y2:a[1]+5},style:{stroke:ink}},{type:'line',shape:{x1:b[0],y1:b[1]-5,x2:b[0],y2:b[1]+5},style:{stroke:ink}},{type:'circle',shape:{cx:m[0],cy:m[1],r:4},style:{fill:ink}}]};}""")
+_INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb';var n=p.dataInsideLength;if(typeof n!=='number'||!isFinite(n))n=1;var w=2.4,cap=6,r=5;if(n>80){w=1.2;cap=3;r=3;}else if(n>24){w=1.6;cap=4;r=3.5;}var c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:ink,lineWidth:w}},{type:'line',shape:{x1:a[0],y1:a[1]-cap,x2:a[0],y2:a[1]+cap},style:{stroke:ink,lineWidth:w}},{type:'line',shape:{x1:b[0],y1:b[1]-cap,x2:b[0],y2:b[1]+cap},style:{stroke:ink,lineWidth:w}},{type:'circle',shape:{cx:m[0],cy:m[1],r:r},style:{fill:ink}}]};}""")
 _RELATION_TIP=library_js("function(p){var d=p.data||{};var edge=p.dataType==='edge'||(d.source!=null&&d.target!=null&&d.name==null);if(edge){var text=(d.source||'')+' -> '+(d.target||'');if(d.value!==undefined&&d.value!==null)text=text+': '+d.value;return text;}return d.name||p.name||'';}")
 
 def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,
@@ -119,8 +120,8 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
     if key_cols:
         series['data']=[dict(value=row,name=encoded[i],viKey=encoded[i]) for i,row in enumerate(rows)]
         series['selectedMode']=False if selection=='none' else selection
-    option=dict(xAxis=dict(type='value'),yAxis=dict(type='category',data=source[label]),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),series=[series])
-    if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,data=[dict(xAxis=reference)])))
+    option=dict(animation=False,xAxis=dict(type='value'),yAxis=dict(type='category',data=source[label],inverse=True),grid=dict(left=100,right=40,bottom=60,top=65,containLabel=True),series=[series])
+    if reference is not None:option['series'].append(dict(id='vi:reference',type='line',data=[],markLine=dict(silent=True,symbol='none',data=[dict(xAxis=reference)],label=dict(formatter='Reference '+format(reference, 'g')),lineStyle=dict(type='dashed',color='#64748b'))))
     args=dict(reference=reference)
     if tooltip_fields is not None:args['tooltip_fields']=list(tooltip_fields)
     c=_chart(option,'Forest',{'data':d},dict(label=label,estimate=estimate,lower=lower,upper=upper),args=args,title=title,width=width,height=height,**settings)

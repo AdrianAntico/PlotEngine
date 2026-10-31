@@ -1,0 +1,1266 @@
+{
+  "desktop": {
+    "r:vectors-sparse-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 16,
+              "width": 2.6,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "desktop/vectors-sparse-studio.png"
+    },
+    "r:vectors-dense-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 140,
+              "symbolSize": 4.5,
+              "width": 1,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -0.5340000000000007,
+            "max": 13.884,
+            "inverse": false
+          },
+          "y": {
+            "min": -2.7090000000000005,
+            "max": 11.709,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "desktop/vectors-dense-aurora.png"
+    },
+    "r:vectors-wide-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 3,
+              "symbolSize": 16,
+              "width": 2.6,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -1,
+            "max": 8,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 1,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "desktop/vectors-wide-ink.png"
+    },
+    "r:vectors-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 16,
+              "width": 2.6,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "desktop/vectors-reopened.png"
+    },
+    "r:forest-sparse-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.75,
+              "color": "#2458A6"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 13,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "desktop/forest-sparse-studio.png"
+    },
+    "r:forest-long-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.75,
+              "color": "#773F66"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 13,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -0.8,
+            "max": 1.6,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 3,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "desktop/forest-long-editorial.png"
+    },
+    "r:forest-dense-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 300,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1.1,
+              "color": "#63D5FF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 100,
+              "symbolSize": 5,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.15,
+            "max": 10.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 100,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "desktop/forest-dense-nocturne.png"
+    },
+    "r:forest-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.75,
+              "color": "#57F2CF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 13,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "desktop/forest-reopened.png"
+    },
+    "r:ternary-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.25,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 15,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "desktop/ternary-studio.png"
+    },
+    "r:ternary-raw-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.25,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1,
+              "color": "#876242"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 2,
+              "symbolSize": 15,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "desktop/ternary-raw-copper.png"
+    },
+    "r:ternary-dense-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.25,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1,
+              "color": "#9097A3"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 40,
+              "symbolSize": 11,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "desktop/ternary-dense-ink.png"
+    },
+    "r:surface-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "desktop/surface-aurora.png"
+    },
+    "r:surface-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 9,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 3,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 2,
+            "inverse": true
+          },
+          "y": {
+            "min": 0,
+            "max": 6,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 3,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 2,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 6,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "desktop/surface-editorial.png"
+    }
+  },
+  "narrow": {
+    "r:vectors-sparse-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 16,
+              "width": 2.6,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "narrow/vectors-sparse-studio.png"
+    },
+    "r:vectors-dense-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 140,
+              "symbolSize": 4.5,
+              "width": 1,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -0.5340000000000007,
+            "max": 13.884,
+            "inverse": false
+          },
+          "y": {
+            "min": -2.7090000000000005,
+            "max": 11.709,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "narrow/vectors-dense-aurora.png"
+    },
+    "r:vectors-wide-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 3,
+              "symbolSize": 16,
+              "width": 2.6,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -1,
+            "max": 8,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 1,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "narrow/vectors-wide-ink.png"
+    },
+    "r:vectors-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-vectors",
+              "type": "lines",
+              "n": 6,
+              "symbolSize": 16,
+              "width": 2.6,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.6000000000000001,
+            "max": 2.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.8,
+            "max": 1.9000000000000001,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "narrow/vectors-reopened.png"
+    },
+    "r:forest-sparse-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.75,
+              "color": "#2458A6"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 13,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "narrow/forest-sparse-studio.png"
+    },
+    "r:forest-long-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.75,
+              "color": "#773F66"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 13,
+              "width": null,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": -0.8,
+            "max": 1.6,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 3,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "narrow/forest-long-editorial.png"
+    },
+    "r:forest-dense-nocturne": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 300,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1.1,
+              "color": "#63D5FF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 100,
+              "symbolSize": 5,
+              "width": null,
+              "color": "#63D5FF"
+            }
+          ],
+          "x": {
+            "min": -0.15,
+            "max": 10.1,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 100,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#101A2E"
+        }
+      ],
+      "png": "narrow/forest-dense-nocturne.png"
+    },
+    "r:forest-reopened": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-effect-intervals",
+              "type": "lines",
+              "n": 15,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.75,
+              "color": "#57F2CF"
+            },
+            {
+              "id": "supplied-effect-estimates",
+              "type": "scatter",
+              "n": 6,
+              "symbolSize": 13,
+              "width": null,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": -1.6,
+            "max": 2.9,
+            "inverse": false
+          },
+          "y": {
+            "min": -1,
+            "max": 6,
+            "inverse": true
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "narrow/forest-reopened.png"
+    },
+    "r:ternary-studio": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.25,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1,
+              "color": "#8CA8D1"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 5,
+              "symbolSize": 15,
+              "width": null,
+              "color": "#2458A6"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#F5F8FC"
+        }
+      ],
+      "png": "narrow/ternary-studio.png"
+    },
+    "r:ternary-raw-copper": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.25,
+              "color": "#f1f5f9"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1,
+              "color": "#876242"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 2,
+              "symbolSize": 15,
+              "width": null,
+              "color": "#EAA76C"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#251E1A"
+        }
+      ],
+      "png": "narrow/ternary-raw-copper.png"
+    },
+    "r:ternary-dense-ink": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "ternary-boundary",
+              "type": "lines",
+              "n": 1,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 2.25,
+              "color": "#14253d"
+            },
+            {
+              "id": "ternary-grid",
+              "type": "lines",
+              "n": 9,
+              "symbolSize": [
+                10,
+                10
+              ],
+              "width": 1,
+              "color": "#9097A3"
+            },
+            {
+              "id": "ternary-corners",
+              "type": "scatter",
+              "n": 3,
+              "symbolSize": 1,
+              "width": null,
+              "color": "transparent"
+            },
+            {
+              "id": "supplied-compositions",
+              "type": "scatter",
+              "n": 40,
+              "symbolSize": 11,
+              "width": null,
+              "color": "#223047"
+            }
+          ],
+          "x": {
+            "min": -0.12,
+            "max": 1.12,
+            "inverse": false
+          },
+          "y": {
+            "min": -0.08,
+            "max": 0.9660254037844386,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FFFFFF"
+        }
+      ],
+      "png": "narrow/ternary-dense-ink.png"
+    },
+    "r:surface-aurora": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 4,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 2,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#57F2CF"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 1,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0000000000000002,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#08242C"
+        }
+      ],
+      "png": "narrow/surface-aurora.png"
+    },
+    "r:surface-editorial": {
+      "errors": [],
+      "views": [
+        {
+          "series": [
+            {
+              "id": "supplied-surface",
+              "type": "heatmap",
+              "n": 9,
+              "symbolSize": null,
+              "width": null,
+              "color": null
+            }
+          ],
+          "x": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "y": {
+            "min": null,
+            "max": null,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 3,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 2,
+            "inverse": true
+          },
+          "y": {
+            "min": 0,
+            "max": 6,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        },
+        {
+          "series": [
+            {
+              "id": "supplied-section",
+              "type": "line",
+              "n": 3,
+              "symbolSize": 9,
+              "width": 2.6,
+              "color": "#773F66"
+            }
+          ],
+          "x": {
+            "min": 0,
+            "max": 2,
+            "inverse": false
+          },
+          "y": {
+            "min": 0,
+            "max": 6,
+            "inverse": false
+          },
+          "animation": false,
+          "background": "#FCF8F0"
+        }
+      ],
+      "png": "narrow/surface-editorial.png"
+    }
+  },
+  "interactions": {
+    "r:vectors-sparse-studio": {
+      "errors": [],
+      "tooltip": "east\nStart: (0, 0)\nEnd: (2, 0)",
+      "tip": "desktop/vectors-sparse-studio-tip.png",
+      "selected": "desktop/vectors-sparse-studio-selected.png"
+    },
+    "r:forest-sparse-studio": {
+      "errors": [],
+      "tooltip": "alpha\nsupplied interval; level unspecified\nEstimate: 1.25\nLower: 0.8\nUpper: 1.7",
+      "tip": "desktop/forest-sparse-studio-tip.png",
+      "selected": null
+    },
+    "r:ternary-studio": {
+      "errors": [],
+      "tooltip": "interior",
+      "tip": "desktop/ternary-studio-tip.png",
+      "selected": null
+    }
+  }
+}

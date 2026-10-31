@@ -434,7 +434,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   # must recompute display patches, never reuse old series names or axis data.
   chart$specification$design_recipe<-list(design=reference,registry=registry)
  } else {
-  patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size))
+  patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size,explicit))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
    theme_options<-.vi_design_theme_options(entry$native)

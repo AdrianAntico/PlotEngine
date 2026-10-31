@@ -342,9 +342,15 @@
     subtextStyle = list(overflow = "break", lineHeight = max(14L, line - 2L))
   )
 }
-.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL, axes = TRUE, color_bar = FALSE) {
+.vi_responsive_media <- function(caption_top = NULL, title_wrap = TRUE, native_grid=list(), has_native=FALSE, category_layout = NULL, axes = TRUE, color_bar = FALSE, contain_labels = FALSE) {
   grid_mid <- list(left = 8, right = 12, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
   grid_narrow <- list(left = 4, right = 8, containLabel = FALSE, outerBoundsMode="same", outerBoundsContain="all")
+  if (isTRUE(contain_labels)) {
+    grid_mid$containLabel <- TRUE
+    grid_narrow$containLabel <- TRUE
+    grid_mid$left <- 12
+    grid_narrow$left <- 8
+  }
   if (is.numeric(caption_top) && length(caption_top) == 1L && is.finite(caption_top)) {
     grid_narrow$top <- caption_top + 18
   }

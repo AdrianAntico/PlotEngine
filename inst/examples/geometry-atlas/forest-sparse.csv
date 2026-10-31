@@ -1,0 +1,7 @@
+label,estimate,lower,upper
+alpha,1.25,0.8,1.7
+beta,0,-0.35,0.2
+gamma,0.4,,
+delta,-1.1,-1.6,-0.4
+epsilon,0.15,-0.45,0.7
+zeta,2.4,2.05,2.9
