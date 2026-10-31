@@ -100,6 +100,9 @@
   font <- "600 13px \"Segoe UI\", system-ui, sans-serif"
   z_room <- .vi_spatial_label_room(z_readings, 88L)
   box <- .vi_spatial_box(x_readings, y_readings, z_readings)
+  # Perspective looks down on the front edge, so the box sits low. The shift is
+  # a fraction of the display depth. Supplied coordinates are not moved.
+  look <- c(0, as.numeric(-round(0.34 * box$boxDepth)), 0)
   quiet_axis <- list(lineStyle=list(color="#94a3b8", width=1.15))
   quiet_split <- list(show=TRUE, lineStyle=list(color="rgba(92,107,128,0.28)"))
   option <- list(
@@ -109,7 +112,7 @@
     yAxis3D=.vi_spatial_axis(NULL,ylim,y_readings),
     zAxis3D=.vi_spatial_axis(z_label,zlim,z_readings),
     grid3D=list(
-      top=72,bottom=46,left=z_room,right=if(is.null(visual))48 else 112,
+      top=48,bottom=40,left=z_room,right=if(is.null(visual))48 else 112,
       boxWidth=box$boxWidth,boxDepth=box$boxDepth,boxHeight=box$boxHeight,
       axisPointer=list(show=TRUE,lineStyle=list(color="#2458A6", width=1.15)),
       light=list(
@@ -119,7 +122,7 @@
       viewControl=list(
         projection="perspective",autoRotate=FALSE,damping=0.82,
         rotateSensitivity=1,zoomSensitivity=1,panSensitivity=1,
-        alpha=24,beta=40,distance=180,minDistance=40,maxDistance=480
+        alpha=24,beta=40,distance=180,minDistance=40,maxDistance=480,center=look
       )
     ),
     series=series
@@ -142,12 +145,12 @@
   option$legend <- list(show=legend,top=36)
   margin_title <- function(text,position) if(is.null(text)||!nzchar(text))NULL else c(position,list(type="text",style=list(text=text,fill=ink,font=font)))
   graphic <- Filter(Negate(is.null),list(
-    margin_title(x_label,list(left="center",bottom=8)),
+    margin_title(x_label,list(left="22%",bottom=12)),
     margin_title(y_label,list(right=if(is.null(visual))16 else 120,bottom=28))
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
-  if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label, ink = ink, font = font, label_room = z_room)
+  if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label, ink = ink, font = font, label_room = z_room, legend = legend, scale = !is.null(visual))
   # Explicit native opt-in enables matched-vertex paint. Ordinary updates keep
   # supplied coordinates in native readback until the public motion boundary is qualified.
   option$viVisualMotion <- FALSE

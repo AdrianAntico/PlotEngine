@@ -11,7 +11,7 @@ surface <- vi_open(file.path(src, "surface-minimal.rds"))
 before <- surface$option$series[[1]]$data
 before_distance <- surface$option$grid3D$viewControl$distance
 before_alpha <- surface$option$grid3D$viewControl$alpha
-stopifnot(before_distance == 320)
+stopifnot(before_distance == 180)
 stopifnot(before_alpha == 24)
 night <- vi_customize(surface, theme = "nocturne")
 stopifnot(identical(night$option$series[[1]]$data, before))
@@ -21,7 +21,7 @@ stopifnot(!identical(night$option$grid3D$environment, surface$option$grid3D$envi
 vi_save(night, file.path(out, "surface-reopened.rds"))
 again <- vi_open(file.path(out, "surface-reopened.rds"))
 stopifnot(identical(again$option$series[[1]]$data, before))
-stopifnot(again$option$grid3D$viewControl$distance == 320)
+stopifnot(again$option$grid3D$viewControl$distance == 180)
 vi_save(again, file.path(out, "surface-reopened.html"))
 
 points <- vi_open(file.path(src, "points-minimal.rds"))

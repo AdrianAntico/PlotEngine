@@ -24,7 +24,7 @@ def test_points_path_and_vectors_keep_coordinates_across_themes():
     assert minimal.option["toolbox"]["show"] is False
     assert minimal.option["grid3D"]["viewControl"]["projection"] == "perspective"
     assert minimal.option["grid3D"]["viewControl"]["alpha"] == 24
-    assert minimal.option["grid3D"]["viewControl"]["distance"] == 188
+    assert minimal.option["grid3D"]["viewControl"]["distance"] == 180
     assert "not rescaled" in minimal.metadata["display"]["rule"]
     studio = vi.Points3D(pts, "x", "y", "z", theme="studio")
     assert studio.option["series"][0]["data"] == minimal.option["series"][0]["data"]
@@ -88,7 +88,7 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
     plain = vi.Surface3D(d, "x", "y", "z")
     assert plain.option["series"][0]["dataShape"] == [2, 2]
     assert plain.option["series"][0]["shading"] == "lambert"
-    assert plain.option["grid3D"]["viewControl"]["distance"] == 236
+    assert plain.option["grid3D"]["viewControl"]["distance"] == 180
     assert plain.option["animation"] is False
     assert plain.option["toolbox"]["show"] is False
     assert _scale(plain.option)["min"] == 0.0
@@ -98,7 +98,7 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
         themed = vi.Surface3D(d, "x", "y", "z", theme=theme)
         assert themed.option["series"][0]["data"] == plain.option["series"][0]["data"]
         assert themed.option["series"][0]["dataShape"] == [2, 2]
-        assert themed.option["grid3D"]["viewControl"]["distance"] == 236
+        assert themed.option["grid3D"]["viewControl"]["distance"] == 180
         assert _scale(themed.option)["min"] == 0.0 and _scale(themed.option)["max"] == 1.0
     night = vi.Surface3D(d, "x", "y", "z", theme="nocturne")
     assert night.option["grid3D"]["environment"] != plain.option["grid3D"]["environment"]

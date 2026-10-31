@@ -103,7 +103,7 @@ stopifnot(identical(opened[["path-minimal"]]$option$series[[1]]$data, opened[["p
 stopifnot(identical(opened[["vectors-minimal"]]$option$series[[1]]$data, opened[["vectors-aurora"]]$option$series[[1]]$data))
 stopifnot(identical(opened[["vectors-custom"]]$option$series[[1]]$lineStyle$color, "#7c3aed"))
 stopifnot(identical(opened[["path-custom"]]$option$series[[1]]$lineStyle$color, "#aa0000"))
-stopifnot(opened[["surface-minimal"]]$option$grid3D$viewControl$distance == 320)
+stopifnot(opened[["surface-minimal"]]$option$grid3D$viewControl$distance == 180)
 stopifnot(opened[["surface-custom"]]$option$grid3D$viewControl$distance == 260)
 stopifnot(opened[["surface-custom"]]$option$grid3D$viewControl$alpha == 32)
 held <- opened[["points-minimal"]]$option$series[[1]]$data[1, 1]

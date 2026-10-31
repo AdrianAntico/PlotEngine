@@ -194,7 +194,7 @@ The same surface on the other five themes. The grid values stay the supplied num
 
 | Copper | Ink | Python surface |
 |---|---|---|
-| ![Copper surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-copper.png) | ![Ink surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-ink.png) | ![Python Studio surface, distance 236](man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png) |
+| ![Copper surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-copper.png) | ![Ink surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-ink.png) | ![Python Studio surface, distance 180](man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png) |
 
 An explicit camera, axis names, and a mass column are the customized call. The purple vectors are an authored color on Aurora. The point sizes are the supplied mass column.
 

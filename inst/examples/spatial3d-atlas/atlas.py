@@ -112,7 +112,7 @@ assert opened["surface-minimal"].option["series"][0]["data"] == opened["surface-
 for theme in themes:
     assert opened["surface-minimal"].option["series"][0]["data"] == opened[f"surface-{theme}"].option["series"][0]["data"]
 assert opened["surface-custom"].option["series"][0]["data"] == opened["surface-minimal"].option["series"][0]["data"]
-assert opened["surface-minimal"].option["grid3D"]["viewControl"]["distance"] == 236
+assert opened["surface-minimal"].option["grid3D"]["viewControl"]["distance"] == 180
 assert opened["surface-custom"].option["grid3D"]["viewControl"]["distance"] == 260
 assert opened["surface-custom"].option["grid3D"]["viewControl"]["alpha"] == 32
 assert math.copysign(1.0, opened["points-minimal"].option["series"][0]["data"][0][0]) == -1.0

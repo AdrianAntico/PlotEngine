@@ -551,7 +551,9 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
             rotateSensitivity=1, zoomSensitivity=1, panSensitivity=1,
             alpha=24, beta=40, minDistance=40, maxDistance=480).items():
         view.setdefault(key, value)
-    view.setdefault('distance', 236 if 'surface' in kinds else 188)
+    view.setdefault('distance', 180)
+    depth = grid.get('boxDepth') or 120
+    view.setdefault('center', [0, -round(0.34 * depth), 0])
     grid['viewControl']=view
     shadow=any(isinstance(s, dict) and s.get('type')=='surface' for s in series)
     grid['environment']=paper
@@ -564,7 +566,7 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
     pointer['lineStyle'].setdefault('color', accent)
     pointer['lineStyle'].setdefault('width', 1.15)
     grid['axisPointer']=pointer
-    grid.setdefault('top', 72); grid.setdefault('bottom', 46); grid.setdefault('left', 88)
+    grid.setdefault('top', 48); grid.setdefault('bottom', 40); grid.setdefault('left', 88)
     grid.setdefault('right', 112 if 'surface' in kinds else 56)
     out['grid3D']=grid
     out['backgroundColor']=out.get('backgroundColor') or paper
@@ -675,6 +677,22 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
         scale['textStyle']=dict(scale.get('textStyle') or {})
         scale['textStyle']['color']=ink
         out['visualMap']=scale
+    if not isinstance(out.get('media'), list):
+        phone_option = dict(grid3D=dict(
+            boxWidth=72, boxDepth=72, boxHeight=50, left=100, right=36, top=58, bottom=48,
+            viewControl=dict(distance=220)))
+        # A media visualMap creates a color bar. Restyle one that already exists.
+        if isinstance(out.get('visualMap'), (dict, list)):
+            phone_option['visualMap'] = dict(
+                orient='horizontal', left='center', right='auto', top=42, bottom='auto',
+                itemWidth=8, itemHeight=120)
+        out['media'] = [
+            dict(query=dict(maxWidth=1100), option=dict(grid3D=dict(viewControl=dict(distance=230)))),
+            dict(query=dict(maxWidth=700), option=dict(grid3D=dict(
+                boxWidth=90, boxDepth=90, boxHeight=64, left=72, right=108, top=56, bottom=48,
+                viewControl=dict(distance=280)))),
+            dict(query=dict(maxWidth=420), option=phone_option),
+        ]
     out['series']=series
     return out
 

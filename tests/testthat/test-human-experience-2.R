@@ -141,7 +141,7 @@ test_that("styled 3D surfaces preserve native matrix geometry and domains",{
  expect_identical(styled$option$visualMap[[1]]$min,plain$option$visualMap$min)
  expect_identical(styled$option$visualMap[[1]]$max,plain$option$visualMap$max)
  expect_s3_class(vi_render(styled),"htmlwidget")
- expect_equal(styled$option$grid3D$viewControl$distance,320)
+ expect_equal(styled$option$grid3D$viewControl$distance,180)
  explicit<-Surface3D(d,"x","y","z",camera_distance=280,native=list(grid3D=list(viewControl=list(distance=300))))
  expect_equal(explicit$option$grid3D$viewControl$distance,300)
 })

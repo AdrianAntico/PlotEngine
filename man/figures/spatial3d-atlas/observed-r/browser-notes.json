@@ -54,7 +54,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#08242C",
           "background": "#08242C",
@@ -132,7 +137,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#251E1A",
           "background": "#251E1A",
@@ -210,7 +220,12 @@
             "alpha": 36,
             "beta": 24,
             "distance": 220,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#251E1A",
           "background": "#251E1A",
@@ -288,7 +303,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#FCF8F0",
           "background": "#FCF8F0",
@@ -366,7 +386,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#FFFFFF",
           "background": "#FFFFFF",
@@ -444,7 +469,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -522,7 +552,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#101A2E",
           "background": "#101A2E",
@@ -600,7 +635,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -645,7 +685,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#08242C",
           "background": "#08242C",
@@ -690,7 +735,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#251E1A",
           "background": "#251E1A",
@@ -735,7 +785,12 @@
             "alpha": 28,
             "beta": 46,
             "distance": 210,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#FCF8F0",
           "background": "#FCF8F0",
@@ -792,7 +847,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -837,7 +897,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#FCF8F0",
           "background": "#FCF8F0",
@@ -882,7 +947,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#FFFFFF",
           "background": "#FFFFFF",
@@ -927,7 +997,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -972,7 +1047,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#101A2E",
           "background": "#101A2E",
@@ -1017,7 +1097,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -1064,8 +1149,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#08242C",
           "background": "#08242C",
@@ -1112,8 +1202,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#251E1A",
           "background": "#251E1A",
@@ -1161,7 +1256,12 @@
             "alpha": 32,
             "beta": 50,
             "distance": 260,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -1208,8 +1308,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#FCF8F0",
           "background": "#FCF8F0",
@@ -1256,8 +1361,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#FFFFFF",
           "background": "#FFFFFF",
@@ -1304,8 +1414,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -1352,8 +1467,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#101A2E",
           "background": "#101A2E",
@@ -1400,8 +1520,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#101A2E",
           "background": "#101A2E",
@@ -1448,8 +1573,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 320,
-            "projection": "perspective"
+            "distance": 180,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -1571,7 +1701,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#08242C",
           "background": "#08242C",
@@ -1693,7 +1828,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#251E1A",
           "background": "#251E1A",
@@ -1815,7 +1955,12 @@
             "alpha": 20,
             "beta": 55.00000000000001,
             "distance": 200,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#08242C",
           "background": "#08242C",
@@ -4511,7 +4656,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#101A2E",
           "background": "#101A2E",
@@ -4633,7 +4783,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#FCF8F0",
           "background": "#FCF8F0",
@@ -4755,7 +4910,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#FFFFFF",
           "background": "#FFFFFF",
@@ -4877,7 +5037,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -4999,7 +5164,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#101A2E",
           "background": "#101A2E",
@@ -5121,7 +5291,12 @@
             "alpha": 24,
             "beta": 40,
             "distance": 180,
-            "projection": "perspective"
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "environment": "#F5F8FC",
           "background": "#F5F8FC",
@@ -5200,8 +5375,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5264,8 +5444,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5328,8 +5513,13 @@
           "view": {
             "alpha": 36,
             "beta": 24,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5392,8 +5582,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5456,8 +5651,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5518,10 +5718,15 @@
             }
           ],
           "view": {
-            "alpha": 17.202929945466177,
-            "beta": 12.471866279137863,
-            "distance": 419.9749195642987,
-            "projection": "perspective"
+            "alpha": 24,
+            "beta": 40,
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5584,8 +5789,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5648,8 +5858,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -27,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5679,8 +5894,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5710,8 +5930,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5741,8 +5966,13 @@
           "view": {
             "alpha": 28,
             "beta": 46,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5772,8 +6002,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5803,8 +6038,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5834,8 +6074,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5863,10 +6108,15 @@
             }
           ],
           "view": {
-            "alpha": 17.21239575517497,
-            "beta": 12.510202808458631,
-            "distance": 419.97837893474025,
-            "projection": "perspective"
+            "alpha": 24,
+            "beta": 40,
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5896,8 +6146,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5927,8 +6182,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -25,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5961,8 +6221,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -5995,8 +6260,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6029,8 +6299,13 @@
           "view": {
             "alpha": 32,
             "beta": 50,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6063,8 +6338,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6097,8 +6377,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6129,10 +6414,15 @@
             }
           ],
           "view": {
-            "alpha": 14.220470731233569,
-            "beta": 0.39290646149587655,
-            "distance": 419.97589563105146,
-            "projection": "perspective"
+            "alpha": 24,
+            "beta": 40,
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6165,8 +6455,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6199,8 +6494,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6233,8 +6533,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -31,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6341,8 +6646,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6449,8 +6759,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -6557,8 +6872,13 @@
           "view": {
             "alpha": 20,
             "beta": 55.00000000000001,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9239,8 +9559,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9347,8 +9672,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9455,8 +9785,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9561,10 +9896,15 @@
             }
           ],
           "view": {
-            "alpha": 17.689100498384658,
-            "beta": 14.44085701845778,
-            "distance": 419.97059535124674,
-            "projection": "perspective"
+            "alpha": 24,
+            "beta": 40,
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9671,8 +10011,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9779,8 +10124,13 @@
           "view": {
             "alpha": 24,
             "beta": 40,
-            "distance": 420,
-            "projection": "perspective"
+            "distance": 220,
+            "projection": "perspective",
+            "center": [
+              0,
+              -19,
+              0
+            ]
           },
           "canvas": [
             390,
@@ -9800,14 +10150,20 @@
         "projection": "perspective"
       },
       "after_drag_and_wheel": {
-        "alpha": 17.202929945466177,
-        "beta": 12.471866279137863,
-        "distance": 148.8253492970364,
+        "alpha": 16.16882061542742,
+        "beta": 8.283723492481126,
+        "distance": 148.86427124044417,
         "projection": "perspective"
       },
       "view_option_changed": true,
       "rotated_png": "man/figures/spatial3d-atlas/observed-r/desktop/path-minimal-rotated.png",
-      "hover_text": ["north\nx 0.2\ny 2.8\nz 2"],
+      "hover_pixel": [
+        750,
+        160
+      ],
+      "hover_text": [
+        "north\nx 0.2\ny 2.8\nz 2"
+      ],
       "note": "Left drag rotates, wheel zooms, and middle drag pans. getOption then reports the moved camera. That movement is transient: the saved chart keeps the authored camera. showTip did not paint a DOM tooltip. The hover string is from a pointer over the mark and does not change supplied coordinates."
     },
     "r:points-minimal": {
@@ -9818,32 +10174,44 @@
         "projection": "perspective"
       },
       "after_drag_and_wheel": {
-        "alpha": 17.21239575517497,
-        "beta": 12.510202808458631,
-        "distance": 148.83052818110963,
+        "alpha": 17.193144285735183,
+        "beta": 12.432234357227406,
+        "distance": 148.83852456125237,
         "projection": "perspective"
       },
       "view_option_changed": true,
       "rotated_png": "man/figures/spatial3d-atlas/observed-r/desktop/points-minimal-rotated.png",
-      "hover_text": ["z\nx 3\ny 1.8\nz 2.8"],
+      "hover_pixel": [
+        872,
+        180
+      ],
+      "hover_text": [
+        "z\nx 3\ny 1.8\nz 2.8"
+      ],
       "note": "Left drag rotates, wheel zooms, and middle drag pans. getOption then reports the moved camera. That movement is transient: the saved chart keeps the authored camera. showTip did not paint a DOM tooltip. The hover string is from a pointer over the mark and does not change supplied coordinates."
     },
     "r:surface-minimal": {
       "authored_view": {
         "alpha": 24,
         "beta": 40,
-        "distance": 320,
+        "distance": 180,
         "projection": "perspective"
       },
       "after_drag_and_wheel": {
-        "alpha": 14.220470731233569,
-        "beta": 0.39290646149587655,
-        "distance": 284.1708064388633,
+        "alpha": 13.747765786968527,
+        "beta": -1.521548562777509,
+        "distance": 148.17948025564436,
         "projection": "perspective"
       },
       "view_option_changed": true,
       "rotated_png": "man/figures/spatial3d-atlas/observed-r/desktop/surface-minimal-rotated.png",
-      "hover_text": ["z\nx 4\ny 3\nz 1"],
+      "hover_pixel": [
+        1124,
+        138
+      ],
+      "hover_text": [
+        "z\nx 4\ny 3\nz 1"
+      ],
       "note": "Left drag rotates, wheel zooms, and middle drag pans. getOption then reports the moved camera. That movement is transient: the saved chart keeps the authored camera. showTip did not paint a DOM tooltip. The hover string is from a pointer over the mark and does not change supplied coordinates."
     },
     "r:vectors-minimal": {
@@ -9854,53 +10222,59 @@
         "projection": "perspective"
       },
       "after_drag_and_wheel": {
-        "alpha": 17.689100498384658,
-        "beta": 14.44085701845778,
-        "distance": 148.81583978112477,
+        "alpha": 15.1617093087766,
+        "beta": 4.204922700545269,
+        "distance": 148.82921990150192,
         "projection": "perspective"
       },
       "view_option_changed": true,
       "rotated_png": "man/figures/spatial3d-atlas/observed-r/desktop/vectors-minimal-rotated.png",
-      "hover_text": ["4\nx 4.2\ny 1.8\nz 1.6"],
+      "hover_pixel": [
+        970,
+        348
+      ],
+      "hover_text": [
+        "4\nx 4.2\ny 1.8\nz 1.6"
+      ],
       "note": "Left drag rotates, wheel zooms, and middle drag pans. getOption then reports the moved camera. That movement is transient: the saved chart keeps the authored camera. showTip did not paint a DOM tooltip. The hover string is from a pointer over the mark and does not change supplied coordinates."
     }
   },
   "timing_ms": {
-    "r:path-aurora": 1130,
-    "r:path-copper": 1088,
-    "r:path-custom": 1079,
-    "r:path-editorial": 1093,
-    "r:path-ink": 1097,
-    "r:path-minimal": 1094,
-    "r:path-nocturne": 1080,
-    "r:path-studio": 1079,
-    "r:points-aurora": 1076,
-    "r:points-copper": 1066,
-    "r:points-custom": 1060,
-    "r:points-dense": 1063,
-    "r:points-editorial": 1047,
+    "r:path-aurora": 1321,
+    "r:path-copper": 1084,
+    "r:path-custom": 1081,
+    "r:path-editorial": 1089,
+    "r:path-ink": 1108,
+    "r:path-minimal": 1090,
+    "r:path-nocturne": 1089,
+    "r:path-studio": 1097,
+    "r:points-aurora": 1074,
+    "r:points-copper": 1052,
+    "r:points-custom": 1063,
+    "r:points-dense": 1082,
+    "r:points-editorial": 1059,
     "r:points-ink": 1061,
-    "r:points-minimal": 1065,
-    "r:points-nocturne": 1066,
-    "r:points-studio": 1065,
-    "r:surface-aurora": 1164,
-    "r:surface-copper": 1150,
-    "r:surface-custom": 1131,
-    "r:surface-editorial": 1129,
-    "r:surface-ink": 1147,
-    "r:surface-minimal": 1139,
-    "r:surface-nocturne": 1168,
-    "r:surface-reopened": 1144,
+    "r:points-minimal": 1042,
+    "r:points-nocturne": 1067,
+    "r:points-studio": 1091,
+    "r:surface-aurora": 1173,
+    "r:surface-copper": 1137,
+    "r:surface-custom": 1145,
+    "r:surface-editorial": 1146,
+    "r:surface-ink": 1151,
+    "r:surface-minimal": 1154,
+    "r:surface-nocturne": 1154,
+    "r:surface-reopened": 1142,
     "r:surface-studio": 1128,
-    "r:vectors-aurora": 1097,
-    "r:vectors-copper": 1085,
-    "r:vectors-custom": 1112,
-    "r:vectors-dense": 1215,
-    "r:vectors-editorial": 1081,
-    "r:vectors-ink": 1081,
-    "r:vectors-minimal": 1113,
-    "r:vectors-nocturne": 1082,
-    "r:vectors-studio": 1077
+    "r:vectors-aurora": 1093,
+    "r:vectors-copper": 1093,
+    "r:vectors-custom": 1087,
+    "r:vectors-dense": 1234,
+    "r:vectors-editorial": 1084,
+    "r:vectors-ink": 1082,
+    "r:vectors-minimal": 1091,
+    "r:vectors-nocturne": 1099,
+    "r:vectors-studio": 1082
   },
   "webgl": {
     "vendor": "Google Inc. (Google)",

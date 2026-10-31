@@ -420,7 +420,7 @@
 }
 .vi_spatial_media <- function(x_label = NULL, y_label = NULL, ink = "#5c6b80",
                               font = "600 13px \"Segoe UI\", system-ui, sans-serif",
-                              label_room = NULL) {
+                              label_room = NULL, legend = FALSE, scale = FALSE) {
   text_label <- function(text) is.character(text) && length(text) == 1L && !is.na(text) && nzchar(text)
   # Media replaces the graphic array. A position-only element drops the title.
   placed <- function(text, position) {
@@ -437,30 +437,32 @@
     mid_left <- as.integer(max(72L, min(150L, label_room)))
     narrow_left <- as.integer(max(100L, min(128L, label_room)))
   }
+  mid <- list(
+    grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = mid_left, right = 108, top = 68, bottom = 48, viewControl = list(distance = 280)),
+    xAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
+    yAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
+    zAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
+    title = .vi_title_wrap(620, 18)
+  )
+  phone <- list(
+    grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48, viewControl = list(distance = 220)),
+    xAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
+    yAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
+    zAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
+    graphic = if (length(narrow_graphic)) narrow_graphic else NULL,
+    title = .vi_title_wrap(268, 16)
+  )
+  if (isTRUE(legend)) {
+    mid$legend <- list(type = "scroll")
+    phone$legend <- list(type = "scroll")
+  }
+  # A media visualMap creates a color bar. Restyle one that already exists.
+  if (isTRUE(scale)) {
+    phone$visualMap <- list(orient = "horizontal", left = "center", right = "auto", top = 42, bottom = "auto", itemWidth = 8, itemHeight = 120, textStyle = list(fontSize = 10))
+  }
   list(
-    list(
-      query = list(maxWidth = 700),
-      option = list(
-        grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = mid_left, right = 108, top = 68, bottom = 48),
-        xAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
-        yAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
-        zAxis3D = list(axisLabel = list(fontSize = 11, margin = 8, hideOverlap = TRUE)),
-        legend = list(type = "scroll"),
-        title = .vi_title_wrap(620, 18)
-      )
-    ),
-    list(
-      query = list(maxWidth = 420),
-      option = list(
-        grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48, viewControl = list(distance = 420)),
-        xAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
-        yAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
-        zAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
-        legend = list(type = "scroll"),
-        visualMap = list(orient = "horizontal", left = "center", right = "auto", top = 42, bottom = "auto", itemWidth = 8, itemHeight = 120, textStyle = list(fontSize = 10)),
-        graphic = if (length(narrow_graphic)) narrow_graphic else NULL,
-        title = .vi_title_wrap(268, 16)
-      )
-    )
+    list(query = list(maxWidth = 1100), option = list(grid3D = list(viewControl = list(distance = 230)))),
+    list(query = list(maxWidth = 700), option = mid),
+    list(query = list(maxWidth = 420), option = phone)
   )
 }

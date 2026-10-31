@@ -80,7 +80,7 @@ test_that("point, path, and vector defaults follow the theme without moving coor
 test_that("a surface theme and an explicit camera leave the supplied grid alone", {
   d <- data.table::data.table(x = c(0, 1, 0, 1), y = c(0, 0, 1, 1), z = c(0, 0.25, 0.5, 1))
   plain <- Surface3D(d, "x", "y", "z")
-  expect_equal(plain$option$grid3D$viewControl$distance, 320)
+  expect_equal(plain$option$grid3D$viewControl$distance, 180)
   expect_equal(plain$option$grid3D$viewControl$alpha, 24)
   expect_false(plain$option$animation)
   expect_false(plain$option$toolbox$show)
@@ -92,7 +92,7 @@ test_that("a surface theme and an explicit camera leave the supplied grid alone"
   for(theme in themes) {
     themed <- Surface3D(d, "x", "y", "z", design = theme)
     expect_identical(themed$option$series[[1]]$data, plain$option$series[[1]]$data)
-    expect_equal(themed$option$grid3D$viewControl$distance, 320)
+    expect_equal(themed$option$grid3D$viewControl$distance, 180)
     expect_equal(themed$option$grid3D$viewControl$alpha, 24)
     themed_scale <- scale_of(themed$option)
     expect_equal(themed_scale$min, base_scale$min)

@@ -12,7 +12,7 @@ surface = vi.open_chart(src / "surface-minimal.vi", trust_javascript=True)
 before = surface.option["series"][0]["data"]
 before_distance = surface.option["grid3D"]["viewControl"]["distance"]
 before_alpha = surface.option["grid3D"]["viewControl"]["alpha"]
-assert before_distance == 236
+assert before_distance == 180
 assert before_alpha == 24
 night = surface.customize(theme="nocturne")
 assert night.option["series"][0]["data"] == before
@@ -22,7 +22,7 @@ assert night.option["grid3D"]["environment"] != surface.option["grid3D"]["enviro
 night.save(out / "surface-reopened.vi")
 again = vi.open_chart(out / "surface-reopened.vi", trust_javascript=True)
 assert again.option["series"][0]["data"] == before
-assert again.option["grid3D"]["viewControl"]["distance"] == 236
+assert again.option["grid3D"]["viewControl"]["distance"] == 180
 (out / "surface-reopened.html").write_text(again.to_html(), encoding="utf-8")
 
 points = vi.open_chart(src / "points-minimal.vi", trust_javascript=True)
