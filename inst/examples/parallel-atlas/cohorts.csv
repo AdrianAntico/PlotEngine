@@ -1,0 +1,9 @@
+id,cohort,mass,speed,cost
+n1,North,10,2,5
+n2,North,12,2.5,7
+n3,North,8,1,4
+s1,South,30,8,1
+s2,South,28,9,0
+s3,South,35,7,2
+s4,South,22,6,3
+s5,South,31,8.5,1

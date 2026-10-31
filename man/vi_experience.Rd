@@ -27,6 +27,7 @@
 \alias{Boxes}
 \alias{Scene}
 \alias{Transitions}
+\alias{Parallel}
 \alias{Evolution}
 \alias{vi_design_modify}
 \alias{vi_design_update}

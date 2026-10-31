@@ -228,7 +228,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
     if(n=="tooltip_formatter")patch$tooltip$formatter<-if(is.null(v))vi_null() else vi_as_handler(v)
   }
   axis_intent<-list()
-  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
+  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D","parallelAxis"),names(option))) {
     dimension<-substr(key,1,1)
     changes<-list()
     if(paste0(dimension,"_label")%in%provided)changes$name<-values[[paste0(dimension,"_label")]]

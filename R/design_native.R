@@ -19,6 +19,182 @@
  base <- if(.vi_hex(paper)) paper else "#ffffff"
  grDevices::colorRampPalette(c(base, color))(6)[c(2,6)]
 }
+.vi_js_array <- function(values) {
+ parts <- vapply(as.character(values), function(x) {
+  x <- gsub("\\", "\\\\", x, fixed=TRUE)
+  x <- gsub("'", "\\'", x, fixed=TRUE)
+  x <- gsub("\r", "", x, fixed=TRUE)
+  x <- gsub("\n", "\\n", x, fixed=TRUE)
+  x <- gsub("&", "\\u0026", x, fixed=TRUE)
+  x <- gsub("<", "\\u003c", x, fixed=TRUE)
+  paste0("'", x, "'")
+ }, "")
+ paste0("[", paste(parts, collapse=","), "]")
+}
+.vi_parallel_default_line <- function(style) {
+ is.list(style) && is.numeric(style$width) && length(style$width)==1L && identical(style$width, 1.5) &&
+  is.numeric(style$opacity) && length(style$opacity)==1L && identical(style$opacity, 0.45)
+}
+# Display weight only. The dataset coordinates stay on their own axes.
+.vi_parallel_ink <- function(rows) {
+ if(!is.numeric(rows)||length(rows)!=1L||!is.finite(rows)||rows<=0) return(NULL)
+ rows <- as.integer(rows)
+ if(rows<=8L) list(width=2.25, opacity=0.9)
+ else if(rows<=24L) list(width=1.7, opacity=0.62)
+ else if(rows<=80L) list(width=1.2, opacity=0.4)
+ else list(width=1, opacity=0.22)
+}
+.vi_parallel_rows <- function(option, series) {
+ datasets <- .vi_config_components(option$dataset)
+ if(!length(datasets)) return(0L)
+ src <- datasets[[1L]]$source
+ if(!is.list(src)||!length(src)) return(0L)
+ total <- length(src[[1L]])
+ index <- series$datasetIndex
+ if(is.null(index)||!is.numeric(index)||length(index)!=1L||!is.finite(index)||index<=0) return(as.integer(total))
+ slot <- as.integer(index)+1L
+ if(slot<1L||slot>length(datasets)) return(as.integer(total))
+ config <- datasets[[slot]]$transform$config
+ column <- src[[config$dimension]]
+ val <- config[["="]]
+ if(is.null(column)||is.null(val)) return(as.integer(total))
+ as.integer(sum(column==val, na.rm=TRUE))
+}
+.vi_parallel_names <- function(axes) {
+ vapply(axes, function(a) if(is.character(a$name)&&length(a$name)==1L&&!is.na(a$name)) a$name else "", "")
+}
+.vi_parallel_axes <- function(option, fg, quiet, accent, size) {
+ axes <- .vi_config_components(option$parallelAxis)
+ if(!length(axes)) return(list())
+ labels <- .vi_parallel_names(axes)
+ longest <- if(length(labels)) max(nchar(labels)) else 0L
+ n <- length(axes)
+ name_size <- if(n>=10L) 11 else if(n>=6L) 12 else max(12, size)
+ name_width <- if(n>=8L) 72 else if(longest>18L) 108 else if(longest>12L) 96 else 140
+ gap <- if(longest>16L) 16 else 12
+ lapply(axes, function(a) list(
+  scale=TRUE,
+  nameGap=gap,
+  nameTextStyle=list(color=fg, fontWeight="600", fontSize=name_size, width=name_width, overflow=if(longest>12L) "break" else "none"),
+  axisLine=list(lineStyle=list(color=quiet, width=1.25)),
+  axisTick=list(show=TRUE, lineStyle=list(color=quiet)),
+  axisLabel=list(color=fg, fontSize=11, hideOverlap=TRUE, margin=10),
+  splitLine=list(show=FALSE),
+  areaSelectStyle=list(width=14, borderWidth=0, color=accent, opacity=1)
+ ))
+}
+.vi_parallel_frame <- function(option, axes) {
+ labels <- .vi_parallel_names(axes)
+ longest <- if(length(labels)) max(nchar(labels)) else 0L
+ n <- length(axes)
+ text <- option$title$text
+ titled <- is.character(text)&&length(text)==1L&&!is.na(text)&&nzchar(text)
+ grouped <- length(.vi_config_components(option$series))>1L
+ top <- if(titled) 104 else 72
+ if(grouped) top <- top+28
+ if(longest>16L) top <- top+22
+ side <- if(longest>22L) 168 else if(longest>16L) 132 else if(longest>12L) 104 else NULL
+ list(
+  parallel=list(left=if(!is.null(side)) side else if(n>=8L) 44 else 68, right=if(!is.null(side)) side else if(n>=8L) 24 else 48, top=top, bottom=46),
+  legend=if(grouped) list(show=TRUE, type="scroll", top=if(titled) 58 else 28) else list(show=FALSE),
+  subtext=is.null(option$title$subtext)||identical(option$title$subtext, "Each axis keeps its supplied range")
+ )
+}
+.vi_parallel_wrap_name <- function(label, width) {
+ label <- if(is.character(label)&&length(label)==1L&&!is.na(label)) label else ""
+ if(!nzchar(label)||nchar(label)<=width) return(label)
+ words <- strsplit(label, " ", fixed=TRUE)[[1L]]
+ if(length(words)<=1L) return(label)
+ lines <- character()
+ current <- words[[1L]]
+ for(word in words[-1L]) {
+  candidate <- paste(current, word)
+  if(nchar(candidate)<=width) current <- candidate else {
+   lines <- c(lines, current)
+   current <- word
+  }
+ }
+ paste(c(lines, current), collapse="\n")
+}
+# Narrow axis titles. The base name stays the supplied label; only the media string breaks.
+.vi_parallel_narrow_names <- function(labels, axes_n, viewport=360) {
+ best <- NULL
+ for(width in c(18L, 16L, 14L, 12L, 10L, 8L)) {
+  wrapped <- vapply(labels, .vi_parallel_wrap_name, "", width=width)
+  pieces <- unlist(strsplit(wrapped, "\n", fixed=TRUE))
+  longest <- max(c(nchar(pieces), 1L))
+  line_px <- longest*7.2
+  side <- max(44L, as.integer(ceiling(line_px/2)+8))
+  gap <- if(axes_n<=1L) Inf else ((viewport-2*side)/max(axes_n-1L, 1L))-line_px
+  best <- list(wrapped=wrapped, side=side, lines=max(lengths(strsplit(wrapped, "\n", fixed=TRUE))))
+  if(side*2<viewport-48&&gap>=12) break
+ }
+ best
+}
+.vi_parallel_media <- function(axes, grouped, title=NULL) {
+ labels <- .vi_parallel_names(axes)
+ longest <- if(length(labels)) max(nchar(labels)) else 0L
+ long_names <- longest>14L
+ title_n <- if(is.character(title)&&length(title)==1L&&!is.na(title)) nchar(title) else 0L
+ title_extra <- if(title_n>=28L) 22L else 0L
+ fit <- if(long_names) .vi_parallel_narrow_names(labels, length(axes)) else NULL
+ side <- if(long_names) fit$side else 32L
+ list(list(query=list(maxWidth=420), option=list(
+  title=list(textStyle=list(width=300, overflow="break"), subtextStyle=list(width=300, overflow="break")),
+  legend=list(show=isTRUE(grouped), type="scroll", top=58L+title_extra),
+  parallel=list(
+   left=side,
+   right=if(long_names) side else 46L,
+   top=(if(isTRUE(grouped)) 112L else 96L)+title_extra,
+   bottom=if(long_names) max(44L, 12L+fit$lines*14L) else 40L
+  ),
+  parallelAxis=lapply(seq_along(axes), function(i) {
+   axis <- list(
+    nameLocation=if(long_names) "start" else "end",
+    nameRotate=0,
+    nameGap=if(long_names) 6 else 8,
+    nameTextStyle=list(fontSize=10, align="center", lineHeight=14),
+    axisLabel=list(fontSize=9, hideOverlap=TRUE, margin=6)
+   )
+   if(long_names) axis$name <- fit$wrapped[[i]]
+   axis
+  })
+ )))
+}
+.vi_parallel_sync_narrow_names <- function(chart) {
+ media <- chart$option$media
+ if(!is.list(media)||!length(media)||!identical(media[[1L]]$query$maxWidth, 420)) return(chart)
+ axes <- .vi_config_components(chart$option$parallelAxis)
+ if(!length(axes)) return(chart)
+ labels <- .vi_parallel_names(axes)
+ if(!length(labels)||max(nchar(labels))<=14L) return(chart)
+ fit <- .vi_parallel_narrow_names(labels, length(axes))
+ slots <- media[[1L]]$option$parallelAxis
+ if(!is.list(slots)||length(slots)<length(labels)) return(chart)
+ for(i in seq_along(labels)) slots[[i]]$name <- fit$wrapped[[i]]
+ media[[1L]]$option$parallelAxis <- slots
+ media[[1L]]$option$parallel$left <- fit$side
+ media[[1L]]$option$parallel$right <- fit$side
+ media[[1L]]$option$parallel$bottom <- max(44L, 12L+fit$lines*14L)
+ chart$option$media <- media
+ chart
+}
+.vi_parallel_columns <- function(series, axes) {
+ enc <- series$encode
+ n <- length(axes)
+ cols <- character(n)
+ labels <- character(n)
+ for(i in seq_len(n)) {
+  value <- enc[[paste0("dim", i-1L)]]
+  cols[[i]] <- if(is.character(value)&&length(value)==1L&&!is.na(value)) value else paste0("dim", i-1L)
+  name <- axes[[i]]$name
+  labels[[i]] <- if(is.character(name)&&length(name)==1L&&!is.na(name)&&nzchar(name)) name else cols[[i]]
+ }
+ list(columns=cols, labels=labels)
+}
+.vi_parallel_tooltip <- function(columns, labels) {
+ .vi_js(sprintf("function(p){var columns=%s;var labels=%s;var row=p.data;var lines=[];var head='';if(p.seriesName)head=String(p.seriesName);if(p.name)head=head?(head+' \\u00b7 '+p.name):String(p.name);if(head)lines.push(head);for(var i=0;i<columns.length;i++){var value;if(row&&Object.prototype.toString.call(row)==='[object Object]')value=row[columns[i]];else if(Object.prototype.toString.call(row)==='[object Array]'){var enc=p.encode||{};var idx=enc['dim'+i];if(Object.prototype.toString.call(idx)==='[object Array]')idx=idx[0];if(typeof idx!=='number')idx=i;value=row[idx];}if(value===undefined||value===null)continue;lines.push(labels[i]+': '+value);}return lines.join('<br/>');}", .vi_js_array(columns), .vi_js_array(labels)))
+}
 .vi_scene_default_edge <- function(color) is.character(color)&&length(color)==1L&&!is.na(color)&&tolower(color)%in%c("#5b6d82","#cbd5e1","#52657a")
 .vi_scene_default_group <- function(color) is.character(color)&&length(color)==1L&&!is.na(color)&&color%in%c("rgba(29,78,137,0.07)","rgba(56,189,248,0.10)","rgba(37,99,235,0.06)")
 .vi_design_native_patch <- function(option,design,palette,fg,size) {
@@ -149,6 +325,13 @@
    if(is.null(s$blur)) pseries$blur<-list(itemStyle=list(opacity=0.35),lineStyle=list(opacity=0.12))
    if(is.numeric(s$top)&&length(s$top)==1L&&s$top==78) { pseries$top<-96;pseries$bottom<-56;pseries$left<-36;pseries$right<-36 }
   }
+  if(identical(s$type,"parallel")) {
+   if(.vi_parallel_default_line(s$lineStyle)) {
+    ink<-.vi_parallel_ink(.vi_parallel_rows(option,s))
+    if(!is.null(ink)) pseries$lineStyle<-list(width=ink$width, opacity=ink$opacity)
+   }
+   if(is.null(s$emphasis)) pseries$emphasis<-list(lineStyle=list(width=3.2, opacity=1))
+  }
   pseries
  })
  if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"state-network"), logical(1)))&&is.null(option$media)) {
@@ -162,6 +345,22 @@
    out$tooltip$formatter<-.vi_js("function(p){var d=p.data||{};var edge=p.dataType==='edge'||(d.source!=null&&d.target!=null&&d.name==null);if(edge){var text=d.name||((d.source||'')+' -> '+(d.target||''));if(d.value!==undefined&&d.value!==null)text=text+': '+d.value;return text;}return d.name||p.name||'';}")
   } else if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"transitions"),logical(1)))) {
    out$tooltip$formatter<-.vi_js("function(p){var d=p.data||{};var v=d.value;var shown=(v&&v.length>2)?v[2]:null;var name=d.name||p.name||'';if(shown===undefined||shown===null)return name;return name+': '+shown;}")
+  }
+ }
+ parallel_series<-Filter(function(s) is.list(s)&&identical(s$type,"parallel"), ss)
+ if(length(parallel_series)) {
+  axes<-.vi_config_components(option$parallelAxis)
+  quiet<-if(isTRUE(dark)) "#d6dee8" else "#5c6b80"
+  accent<-.vi_wash(if(length(colors)) colors[[1]] else "#2563eb", if(isTRUE(dark)) 0.34 else 0.2)
+  frame<-.vi_parallel_frame(option, axes)
+  out$parallel<-frame$parallel
+  out$parallelAxis<-.vi_parallel_axes(option, fg, quiet, accent, size)
+  out$legend<-frame$legend
+  if(isTRUE(frame$subtext)) out$title<-.vi_object_merge(if(is.null(out$title)) list() else out$title, list(subtext="Each axis keeps its supplied range", subtextStyle=list(color=quiet, fontSize=12, width=560, overflow="break")))
+  if(is.null(option$media)&&is.null(out$media)) out$media<-.vi_parallel_media(axes, length(parallel_series)>1L, option$title$text)
+  if(is.null(option$tooltip$formatter)&&is.null(out$tooltip$formatter)) {
+   spec<-.vi_parallel_columns(parallel_series[[1L]], axes)
+   out$tooltip<-list(formatter=.vi_parallel_tooltip(spec$columns, spec$labels), confine=TRUE)
   }
  }
  if(length(palette)&&any(vapply(ss,function(s) identical(s$type,"pie"),logical(1)))) out$color<-as.list(unname(colors))

@@ -165,6 +165,29 @@ Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NU
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
+#' Supplied coordinates on parallel axes
+#'
+#' Each selected variable keeps its own axis and its supplied range. No shared scale,
+#' normalization, or summary is computed. A missing coordinate is refused because the
+#' native lines would otherwise bridge the gap.
+#' @param data A table of supplied observations.
+#' @param variables Two or more numeric columns, in axis order.
+#' @param id Optional identity column. Hover names it. It is not an axis.
+#' @param group Optional cohort column. Each supplied label becomes one series.
+#' @param labels One display name per variable. Defaults to the column names.
+#' @param line_width,opacity Line presentation. Defaults adapt to how many lines share the axes. An explicit value stays.
+#' @param native Explicit ECharts fields merge after the theme. `vi_parallel()` still replaces an unnamed axis array.
+#' @return An editable chart. Save with vi_save and reopen with vi_open.
+#' @export
+Parallel <- function(data,variables,id=NULL,group=NULL,title=NULL,labels=variables,line_width=1.5,opacity=0.45,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ chart<-vi_parallel(data,variables,id=id,group=group,title=title,labels=labels,line_width=line_width,opacity=opacity)
+ settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
+ settings$labels<-NULL
+ chart<-do.call(.vi_public_finish,c(list(chart=chart),settings))
+ if(is.null(native$media)) chart<-.vi_parallel_sync_narrow_names(chart)
+ chart
+}
+
 Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=NULL,display=c("board","tabs"),columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
  views<-vi_transition_views(states,transitions,holding,populations,focus)
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)

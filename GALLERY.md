@@ -124,6 +124,24 @@ The same directed transitions at 390 pixels keep the four states and hide the ar
 
 [Programs, interactions, and limitations](inst/examples/transitions-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Parallel coordinates
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/parallel-atlas).
+
+| Installed coordinates | Installed long axis names |
+|---|---|
+| ![Alpha 0, beta 0, and gamma from 8 to 40](man/figures/parallel-atlas/observed-r/desktop/small-studio.png) | ![Three supplied station names](man/figures/parallel-atlas/observed-r/desktop/long-editorial.png) |
+
+| Supplied cohorts | Supplied independent ranges |
+|---|---|
+| ![South cost includes 0](man/figures/parallel-atlas/observed-r/desktop/cohorts-copper.png) | ![Count runs from 10 to 2500](man/figures/parallel-atlas/observed-r/desktop/ranges-aurora.png) |
+
+The same long names at 390 pixels break under the axes. The stored labels stay whole.
+
+![Narrow long axis names](man/figures/parallel-atlas/observed-r/narrow/long-editorial.png)
+
+[Program, interactions, and limitations](inst/examples/parallel-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.

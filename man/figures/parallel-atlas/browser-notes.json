@@ -1,0 +1,931 @@
+{
+  "pages": [
+    {
+      "name": "small-studio",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "alpha",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "beta",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "gamma",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "alpha": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "beta": [
+            2.5,
+            1.5,
+            3,
+            0
+          ],
+          "gamma": [
+            12,
+            40,
+            8,
+            20
+          ],
+          "id": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "legend": false,
+        "background": "#F5F8FC"
+      },
+      "tooltip": "Supplied ensemble \u00b7 C\nalpha: 0.5\nbeta: 3\ngamma: 8",
+      "hover_point": {
+        "x": 692,
+        "y": 116
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "alpha",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "beta",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "gamma",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "alpha": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "beta": [
+            2.5,
+            1.5,
+            3,
+            0
+          ],
+          "gamma": [
+            12,
+            40,
+            8,
+            20
+          ],
+          "id": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "legend": false,
+        "background": "#F5F8FC"
+      }
+    },
+    {
+      "name": "cohorts-copper",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "North",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          },
+          {
+            "name": "South",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "mass",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "speed",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "cost",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "mass": [
+            10,
+            12,
+            8,
+            30,
+            28,
+            35
+          ],
+          "speed": [
+            2,
+            2.5,
+            1,
+            8,
+            9,
+            7
+          ],
+          "cost": [
+            5,
+            7,
+            4,
+            1,
+            0,
+            2
+          ],
+          "id": [
+            "n1",
+            "n2",
+            "n3",
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "cohort": [
+            "North",
+            "North",
+            "North",
+            "South",
+            "South",
+            "South"
+          ]
+        },
+        "legend": true,
+        "background": "#251E1A"
+      },
+      "legend": {
+        "South": false,
+        "North": true
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "North",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          },
+          {
+            "name": "South",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "mass",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "speed",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "cost",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "mass": [
+            10,
+            12,
+            8,
+            30,
+            28,
+            35
+          ],
+          "speed": [
+            2,
+            2.5,
+            1,
+            8,
+            9,
+            7
+          ],
+          "cost": [
+            5,
+            7,
+            4,
+            1,
+            0,
+            2
+          ],
+          "id": [
+            "n1",
+            "n2",
+            "n3",
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "cohort": [
+            "North",
+            "North",
+            "North",
+            "South",
+            "South",
+            "South"
+          ]
+        },
+        "legend": true,
+        "background": "#251E1A"
+      }
+    },
+    {
+      "name": "long-editorial",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "North Atlantic winter station",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "Coastal archive notebook",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "Quarterly holding desk",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "pressure": [
+            1012,
+            1004,
+            1020,
+            998
+          ],
+          "notes": [
+            4,
+            0,
+            7,
+            3
+          ],
+          "desk": [
+            2,
+            5,
+            1,
+            6
+          ],
+          "id": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        "legend": false,
+        "background": "#FCF8F0"
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "North Atlantic\nwinter station",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "Coastal\narchive\nnotebook",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "Quarterly\nholding desk",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "pressure": [
+            1012,
+            1004,
+            1020,
+            998
+          ],
+          "notes": [
+            4,
+            0,
+            7,
+            3
+          ],
+          "desk": [
+            2,
+            5,
+            1,
+            6
+          ],
+          "id": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        "legend": false,
+        "background": "#FCF8F0"
+      }
+    },
+    {
+      "name": "ranges-aurora",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "share",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "count",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "delta",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "share": [
+            0,
+            0.05,
+            1,
+            0.2
+          ],
+          "count": [
+            10,
+            250,
+            2500,
+            80
+          ],
+          "delta": [
+            -2,
+            0,
+            4.5,
+            -0.5
+          ],
+          "id": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        "legend": false,
+        "background": "#08242C"
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "share",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "count",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "delta",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "share": [
+            0,
+            0.05,
+            1,
+            0.2
+          ],
+          "count": [
+            10,
+            250,
+            2500,
+            80
+          ],
+          "delta": [
+            -2,
+            0,
+            4.5,
+            -0.5
+          ],
+          "id": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        "legend": false,
+        "background": "#08242C"
+      }
+    },
+    {
+      "name": "many-ink",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 1.2,
+            "opacity": 0.4,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "a",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "b",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "c",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "d",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "e",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "a": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "c": [
+            2,
+            4,
+            6,
+            0,
+            10,
+            12
+          ],
+          "d": [
+            1010,
+            1020,
+            1030,
+            1040,
+            1000,
+            1010
+          ],
+          "e": [
+            0,
+            1,
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "id": [
+            "r01",
+            "r02",
+            "r03",
+            "r04",
+            "r05",
+            "r06"
+          ]
+        },
+        "legend": false,
+        "background": "#FFFFFF"
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 1.2,
+            "opacity": 0.4,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "a",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "b",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "c",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "d",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "e",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "a": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "c": [
+            2,
+            4,
+            6,
+            0,
+            10,
+            12
+          ],
+          "d": [
+            1010,
+            1020,
+            1030,
+            1040,
+            1000,
+            1010
+          ],
+          "e": [
+            0,
+            1,
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "id": [
+            "r01",
+            "r02",
+            "r03",
+            "r04",
+            "r05",
+            "r06"
+          ]
+        },
+        "legend": false,
+        "background": "#FFFFFF"
+      }
+    },
+    {
+      "name": "flat-nocturne",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "level",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "score",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "level": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "score": [
+            1,
+            4,
+            0,
+            3
+          ],
+          "id": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "legend": false,
+        "background": "#101A2E"
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "level",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "score",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "level": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "score": [
+            1,
+            4,
+            0,
+            3
+          ],
+          "id": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "legend": false,
+        "background": "#101A2E"
+      }
+    },
+    {
+      "name": "small-reopened",
+      "errors": [],
+      "desktop": {
+        "width": 1440,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "alpha",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "beta",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "gamma",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "alpha": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "beta": [
+            2.5,
+            1.5,
+            3,
+            0
+          ],
+          "gamma": [
+            12,
+            40,
+            8,
+            20
+          ],
+          "id": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "legend": false,
+        "background": "#08242C"
+      },
+      "narrow": {
+        "width": 390,
+        "height": 560,
+        "series": [
+          {
+            "name": "Supplied ensemble",
+            "width": 2.25,
+            "opacity": 0.9,
+            "smooth": false
+          }
+        ],
+        "axes": [
+          {
+            "name": "alpha",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "beta",
+            "min": null,
+            "max": null
+          },
+          {
+            "name": "gamma",
+            "min": null,
+            "max": null
+          }
+        ],
+        "columns": {
+          "alpha": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "beta": [
+            2.5,
+            1.5,
+            3,
+            0
+          ],
+          "gamma": [
+            12,
+            40,
+            8,
+            20
+          ],
+          "id": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "legend": false,
+        "background": "#08242C"
+      }
+    }
+  ],
+  "problems": [],
+  "problem_count": 0
+}

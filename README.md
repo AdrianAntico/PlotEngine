@@ -72,6 +72,16 @@ R transition boards keep every supplied cell in the matrix, including a self-tra
 
 [R and Python programs, screenshots, and limitations](inst/examples/transitions-atlas) · [Gallery](GALLERY.md#states-and-transitions) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Parallel coordinates — supplied axes and their own ranges
+
+![Installed Studio coordinates, with alpha 0 and beta 0](man/figures/parallel-atlas/observed-r/desktop/small-studio.png)
+
+![Installed Editorial axis names](man/figures/parallel-atlas/observed-r/desktop/long-editorial.png)
+
+Each variable keeps the axis and the range it was given. A zero stays on that axis. A missing coordinate is refused, because the lines would otherwise bridge it. Hover names the row and prints the supplied coordinates. Below 420 pixels a long axis name breaks under the axis, and the stored name stays the supplied label. There is no matching Python constructor.
+
+[R program, screenshots, and limitations](inst/examples/parallel-atlas) · [Gallery](GALLERY.md#parallel-coordinates) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |
