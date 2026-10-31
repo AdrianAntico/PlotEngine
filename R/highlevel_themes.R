@@ -234,14 +234,14 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
   palette <- p$theme$options$color
   option$series <- lapply(seq_along(option$series),function(i) {
     a <- option$series[[i]]
-    # A supplied single root otherwise inherits one color through every partition.
-    # Native level colors distinguish branches; explicit user levels still win.
-    if(identical(a$type,"treemap")&&is.null(a$levels)) {
-      level_colors<-if(is.null(p$options$color))p$theme$options$color else p$options$color
-      a$levels<-list(list(itemStyle=list(borderWidth=0,gapWidth=3)),list(itemStyle=list(borderWidth=3,gapWidth=3,borderColor=p$theme$options$backgroundColor)),list(color=level_colors,itemStyle=list(borderWidth=3,gapWidth=3,borderColor=p$theme$options$backgroundColor)),list(colorSaturation=vi_array(c(.35,.65)),itemStyle=list(borderWidth=1,gapWidth=1,borderColor=p$theme$options$backgroundColor)))
-    }
     a<-.vi_object_merge(.vi_object_merge(a,p$theme$series),p$series)
-    if(a$type%in%c("treemap","sunburst","heatmap")) {
+    if(is.character(a$type)&&length(a$type)==1L&&a$type%in%c("treemap","sunburst")) {
+      user_size<-if(is.list(s$settings$series_options$label)) s$settings$series_options$label$fontSize else NULL
+      style_size<-if(is.list(p$series$label)) p$series$label$fontSize else NULL
+      preset_size<-if(identical(p$theme$preset,"presentation")) 16 else 13
+      level_colors<-if(is.null(p$options$color)) p$theme$options$color else p$options$color
+      a<-.vi_hierarchy_present_series(a, p$theme$options$backgroundColor, p$theme$options$textStyle$color, level_colors, user_size, style_size, preset_size)
+    } else if(is.character(a$type)&&length(a$type)==1L&&identical(a$type,"heatmap")) {
       a$label<-.vi_object_merge(list(textBorderColor=p$theme$options$backgroundColor,textBorderWidth=3),a$label)
     }
     if(identical(a$type,"gauge")) {

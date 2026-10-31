@@ -1,0 +1,13 @@
+id,parent,label,value
+portfolio,,Portfolio,100
+research,portfolio,Research,60
+delivery,portfolio,Delivery,40
+design,research,Design,24
+measure,research,Measure,22
+notes,research,Notes,14
+draft,delivery,Draft,25
+review,delivery,Review,15
+protocol,design,Protocol,14
+sample,design,Sample,10
+visit,draft,Visit,16
+report,draft,Report,9

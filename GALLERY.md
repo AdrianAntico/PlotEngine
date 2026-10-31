@@ -70,6 +70,24 @@ The same channel pie at 390 pixels puts the supplied values inside the slices an
 
 [Programs, interactions, and limitations](inst/examples/part-whole-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Hierarchies
+
+Installed Chromium captures of HTML exported by the [atlas](inst/examples/hierarchy-atlas). These are R constructors. The earlier native-option pictures later in this gallery are a different route.
+
+| Installed treemap | Installed sunburst |
+|---|---|
+| ![Methods 46, Field 28, Archive 18, Hold 8](man/figures/hierarchy-atlas/observed-r/desktop/treemap-shallow.png) | ![Portfolio 100 and the same four branches](man/figures/hierarchy-atlas/observed-r/desktop/sunburst-shallow.png) |
+
+| Four levels | Parent above the child sum |
+|---|---|
+| ![Research and Delivery, supplied leaf values](man/figures/hierarchy-atlas/observed-r/desktop/treemap-deep.png) | ![Methods 12 and Field 9 fill Portfolio](man/figures/hierarchy-atlas/observed-r/desktop/treemap-remainder.png) |
+
+The same shallow treemap at 390 pixels keeps the four supplied values.
+
+![Narrow supplied portfolio](man/figures/hierarchy-atlas/observed-r/narrow/treemap-shallow.png)
+
+[Programs, interactions, and limitations](inst/examples/hierarchy-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps: Visual Excellence 2.0
 
 Actual installed R/Python renders, using explicitly illustrative fixtures. These are separate from the aspirational concepts below.
@@ -1854,6 +1872,8 @@ vi_save(chart, "vectors3d.rds")
 ```
 
 ## Hierarchical treemaps
+
+The installed R `vi_treemap` and `vi_sunburst` atlas is [Hierarchies](#hierarchies). The picture below is the earlier native-option gallery.
 
 ![Hierarchical treemaps](man/figures/product-gallery/python-treemap.png)
 

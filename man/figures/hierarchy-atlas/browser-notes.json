@@ -1,0 +1,2270 @@
+[
+  {
+    "file": "observed-r/desktop/treemap-shallow.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#F5F8FC",
+      "paper": "#F5F8FC",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/treemap-shallow-tip.png",
+    "drill": "observed-r/desktop/treemap-shallow-drill.png",
+    "after_drill": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#F5F8FC",
+      "paper": "#F5F8FC",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "select": "observed-r/desktop/treemap-shallow-select.png"
+  },
+  {
+    "file": "observed-r/desktop/sunburst-shallow.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": 6,
+      "decal": false,
+      "levels": 4,
+      "border": "#101A2E",
+      "paper": "#101A2E",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": "#22435C"
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": "#63D5FF"
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": "#BB9AFF"
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": "#FFBC70"
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": "#5DE4C7"
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/sunburst-shallow-tip.png",
+    "drill": "observed-r/desktop/sunburst-shallow-drill.png",
+    "after_drill": {
+      "width": 1440,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": 6,
+      "decal": false,
+      "levels": 4,
+      "border": "#101A2E",
+      "paper": "#101A2E",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": "#22435C"
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": "#63D5FF"
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": "#BB9AFF"
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": "#FFBC70"
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": "#5DE4C7"
+        }
+      ]
+    }
+  },
+  {
+    "file": "observed-r/desktop/treemap-deep.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "value": 60,
+          "color": null
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "value": 24,
+          "color": null
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol",
+          "value": 14,
+          "color": null
+        },
+        {
+          "id": "sample",
+          "name": "Sample",
+          "value": 10,
+          "color": null
+        },
+        {
+          "id": "measure",
+          "name": "Measure",
+          "value": 22,
+          "color": null
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "value": 14,
+          "color": null
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "draft",
+          "name": "Draft",
+          "value": 25,
+          "color": null
+        },
+        {
+          "id": "visit",
+          "name": "Visit",
+          "value": 16,
+          "color": null
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "value": 9,
+          "color": null
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "value": 15,
+          "color": null
+        }
+      ]
+    },
+    "errors": [],
+    "drill": "observed-r/desktop/treemap-deep-drill.png",
+    "after_drill": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "value": 60,
+          "color": null
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "value": 24,
+          "color": null
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol",
+          "value": 14,
+          "color": null
+        },
+        {
+          "id": "sample",
+          "name": "Sample",
+          "value": 10,
+          "color": null
+        },
+        {
+          "id": "measure",
+          "name": "Measure",
+          "value": 22,
+          "color": null
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "value": 14,
+          "color": null
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "draft",
+          "name": "Draft",
+          "value": 25,
+          "color": null
+        },
+        {
+          "id": "visit",
+          "name": "Visit",
+          "value": 16,
+          "color": null
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "value": 9,
+          "color": null
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "value": 15,
+          "color": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "observed-r/desktop/sunburst-deep.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": 6,
+      "decal": false,
+      "levels": 4,
+      "border": "#08242C",
+      "paper": "#08242C",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": "#195150"
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "value": 60,
+          "color": "#57F2CF"
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "value": 24,
+          "color": "#5BD3A8"
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol",
+          "value": 14,
+          "color": "#5AB488"
+        },
+        {
+          "id": "sample",
+          "name": "Sample",
+          "value": 10,
+          "color": "#5AB4A0"
+        },
+        {
+          "id": "measure",
+          "name": "Measure",
+          "value": 22,
+          "color": "#5BD3B8"
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "value": 14,
+          "color": "#5BD3C8"
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "value": 40,
+          "color": "#9AA8FF"
+        },
+        {
+          "id": "draft",
+          "name": "Draft",
+          "value": 25,
+          "color": "#8BA2E0"
+        },
+        {
+          "id": "visit",
+          "name": "Visit",
+          "value": 16,
+          "color": "#7896C1"
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "value": 9,
+          "color": "#7882C1"
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "value": 15,
+          "color": "#8B8BE0"
+        }
+      ]
+    },
+    "errors": [],
+    "drill": "observed-r/desktop/sunburst-deep-drill.png",
+    "after_drill": {
+      "width": 1440,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": 6,
+      "decal": false,
+      "levels": 4,
+      "border": "#08242C",
+      "paper": "#08242C",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": "#195150"
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "value": 60,
+          "color": "#57F2CF"
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "value": 24,
+          "color": "#5BD3A8"
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol",
+          "value": 14,
+          "color": "#5AB488"
+        },
+        {
+          "id": "sample",
+          "name": "Sample",
+          "value": 10,
+          "color": "#5AB4A0"
+        },
+        {
+          "id": "measure",
+          "name": "Measure",
+          "value": 22,
+          "color": "#5BD3B8"
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "value": 14,
+          "color": "#5BD3C8"
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "value": 40,
+          "color": "#9AA8FF"
+        },
+        {
+          "id": "draft",
+          "name": "Draft",
+          "value": 25,
+          "color": "#8BA2E0"
+        },
+        {
+          "id": "visit",
+          "name": "Visit",
+          "value": 16,
+          "color": "#7896C1"
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "value": 9,
+          "color": "#7882C1"
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "value": 15,
+          "color": "#8B8BE0"
+        }
+      ]
+    }
+  },
+  {
+    "file": "observed-r/desktop/treemap-unbalanced.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#251E1A",
+      "paper": "#251E1A",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 80,
+          "color": null
+        },
+        {
+          "id": "primary",
+          "name": "Primary",
+          "value": 62,
+          "color": null
+        },
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "value": 22,
+          "color": null
+        },
+        {
+          "id": "spare",
+          "name": "Spare",
+          "value": 0,
+          "color": null
+        },
+        {
+          "id": "other",
+          "name": "Other",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "tiny",
+          "name": "Tiny",
+          "value": 3,
+          "color": null
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "value": 15,
+          "color": null
+        }
+      ]
+    },
+    "errors": [],
+    "tip": "observed-r/desktop/treemap-unbalanced-tip.png"
+  },
+  {
+    "file": "observed-r/desktop/sunburst-dense.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 11,
+      "minAngle": 10,
+      "decal": false,
+      "levels": 4,
+      "border": "#FFFFFF",
+      "paper": "#FFFFFF",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 48,
+          "color": "#CED1D7"
+        },
+        {
+          "id": "group-A",
+          "name": "group-A",
+          "value": 6,
+          "color": "#223047"
+        },
+        {
+          "id": "group-A-1",
+          "name": "group-A-1",
+          "value": 1,
+          "color": "#3B576B"
+        },
+        {
+          "id": "group-A-2",
+          "name": "group-A-2",
+          "value": 1,
+          "color": "#3B536B"
+        },
+        {
+          "id": "group-A-3",
+          "name": "group-A-3",
+          "value": 1,
+          "color": "#3B4F6B"
+        },
+        {
+          "id": "group-A-4",
+          "name": "group-A-4",
+          "value": 1,
+          "color": "#3B4B6B"
+        },
+        {
+          "id": "group-A-5",
+          "name": "group-A-5",
+          "value": 1,
+          "color": "#3B476B"
+        },
+        {
+          "id": "group-A-6",
+          "name": "group-A-6",
+          "value": 1,
+          "color": "#3B436B"
+        },
+        {
+          "id": "group-B",
+          "name": "group-B",
+          "value": 6,
+          "color": "#64748B"
+        },
+        {
+          "id": "group-B-1",
+          "name": "group-B-1",
+          "value": 1,
+          "color": "#6C95AF"
+        },
+        {
+          "id": "group-B-2",
+          "name": "group-B-2",
+          "value": 1,
+          "color": "#6C90AF"
+        },
+        {
+          "id": "group-B-3",
+          "name": "group-B-3",
+          "value": 1,
+          "color": "#6C8AAF"
+        },
+        {
+          "id": "group-B-4",
+          "name": "group-B-4",
+          "value": 1,
+          "color": "#6C85AF"
+        },
+        {
+          "id": "group-B-5",
+          "name": "group-B-5",
+          "value": 1,
+          "color": "#6C7FAF"
+        },
+        {
+          "id": "group-B-6",
+          "name": "group-B-6",
+          "value": 1,
+          "color": "#6C7AAF"
+        },
+        {
+          "id": "group-C",
+          "name": "group-C",
+          "value": 6,
+          "color": "#94A3B8"
+        },
+        {
+          "id": "group-C-1",
+          "name": "group-C-1",
+          "value": 1,
+          "color": "#88BDDC"
+        },
+        {
+          "id": "group-C-2",
+          "name": "group-C-2",
+          "value": 1,
+          "color": "#88B6DC"
+        },
+        {
+          "id": "group-C-3",
+          "name": "group-C-3",
+          "value": 1,
+          "color": "#88AFDC"
+        },
+        {
+          "id": "group-C-4",
+          "name": "group-C-4",
+          "value": 1,
+          "color": "#88A7DC"
+        },
+        {
+          "id": "group-C-5",
+          "name": "group-C-5",
+          "value": 1,
+          "color": "#88A0DC"
+        },
+        {
+          "id": "group-C-6",
+          "name": "group-C-6",
+          "value": 1,
+          "color": "#8899DC"
+        },
+        {
+          "id": "group-D",
+          "name": "group-D",
+          "value": 6,
+          "color": "#475569"
+        },
+        {
+          "id": "group-D-1",
+          "name": "group-D-1",
+          "value": 1,
+          "color": "#57788D"
+        },
+        {
+          "id": "group-D-2",
+          "name": "group-D-2",
+          "value": 1,
+          "color": "#57748D"
+        },
+        {
+          "id": "group-D-3",
+          "name": "group-D-3",
+          "value": 1,
+          "color": "#576F8D"
+        },
+        {
+          "id": "group-D-4",
+          "name": "group-D-4",
+          "value": 1,
+          "color": "#576B8D"
+        },
+        {
+          "id": "group-D-5",
+          "name": "group-D-5",
+          "value": 1,
+          "color": "#57678D"
+        },
+        {
+          "id": "group-D-6",
+          "name": "group-D-6",
+          "value": 1,
+          "color": "#57628D"
+        },
+        {
+          "id": "group-E",
+          "name": "group-E",
+          "value": 6,
+          "color": "#223047"
+        },
+        {
+          "id": "group-E-1",
+          "name": "group-E-1",
+          "value": 1,
+          "color": "#3B576B"
+        },
+        {
+          "id": "group-E-2",
+          "name": "group-E-2",
+          "value": 1,
+          "color": "#3B536B"
+        },
+        {
+          "id": "group-E-3",
+          "name": "group-E-3",
+          "value": 1,
+          "color": "#3B4F6B"
+        },
+        {
+          "id": "group-E-4",
+          "name": "group-E-4",
+          "value": 1,
+          "color": "#3B4B6B"
+        },
+        {
+          "id": "group-E-5",
+          "name": "group-E-5",
+          "value": 1,
+          "color": "#3B476B"
+        },
+        {
+          "id": "group-E-6",
+          "name": "group-E-6",
+          "value": 1,
+          "color": "#3B436B"
+        },
+        {
+          "id": "group-F",
+          "name": "group-F",
+          "value": 6,
+          "color": "#64748B"
+        },
+        {
+          "id": "group-F-1",
+          "name": "group-F-1",
+          "value": 1,
+          "color": "#6C95AF"
+        },
+        {
+          "id": "group-F-2",
+          "name": "group-F-2",
+          "value": 1,
+          "color": "#6C90AF"
+        },
+        {
+          "id": "group-F-3",
+          "name": "group-F-3",
+          "value": 1,
+          "color": "#6C8AAF"
+        },
+        {
+          "id": "group-F-4",
+          "name": "group-F-4",
+          "value": 1,
+          "color": "#6C85AF"
+        },
+        {
+          "id": "group-F-5",
+          "name": "group-F-5",
+          "value": 1,
+          "color": "#6C7FAF"
+        },
+        {
+          "id": "group-F-6",
+          "name": "group-F-6",
+          "value": 1,
+          "color": "#6C7AAF"
+        },
+        {
+          "id": "group-G",
+          "name": "group-G",
+          "value": 6,
+          "color": "#94A3B8"
+        },
+        {
+          "id": "group-G-1",
+          "name": "group-G-1",
+          "value": 1,
+          "color": "#88BDDC"
+        },
+        {
+          "id": "group-G-2",
+          "name": "group-G-2",
+          "value": 1,
+          "color": "#88B6DC"
+        },
+        {
+          "id": "group-G-3",
+          "name": "group-G-3",
+          "value": 1,
+          "color": "#88AFDC"
+        },
+        {
+          "id": "group-G-4",
+          "name": "group-G-4",
+          "value": 1,
+          "color": "#88A7DC"
+        },
+        {
+          "id": "group-G-5",
+          "name": "group-G-5",
+          "value": 1,
+          "color": "#88A0DC"
+        },
+        {
+          "id": "group-G-6",
+          "name": "group-G-6",
+          "value": 1,
+          "color": "#8899DC"
+        },
+        {
+          "id": "group-H",
+          "name": "group-H",
+          "value": 6,
+          "color": "#475569"
+        },
+        {
+          "id": "group-H-1",
+          "name": "group-H-1",
+          "value": 1,
+          "color": "#57788D"
+        },
+        {
+          "id": "group-H-2",
+          "name": "group-H-2",
+          "value": 1,
+          "color": "#57748D"
+        },
+        {
+          "id": "group-H-3",
+          "name": "group-H-3",
+          "value": 1,
+          "color": "#576F8D"
+        },
+        {
+          "id": "group-H-4",
+          "name": "group-H-4",
+          "value": 1,
+          "color": "#576B8D"
+        },
+        {
+          "id": "group-H-5",
+          "name": "group-H-5",
+          "value": 1,
+          "color": "#57678D"
+        },
+        {
+          "id": "group-H-6",
+          "name": "group-H-6",
+          "value": 1,
+          "color": "#57628D"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/treemap-long.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#F5F8FC",
+      "paper": "#F5F8FC",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio record",
+          "value": 90,
+          "color": null
+        },
+        {
+          "id": "north",
+          "name": "North Atlantic winter field station",
+          "value": 34,
+          "color": null
+        },
+        {
+          "id": "desert",
+          "name": "High-desert instrument shelter",
+          "value": 26,
+          "color": null
+        },
+        {
+          "id": "delta",
+          "name": "River delta archive, box 14",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "coast",
+          "name": "Coastal pilot notebook, 2019 season",
+          "value": 12,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/treemap-remainder.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 12,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 9,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/sunburst-roots.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": 6,
+      "decal": false,
+      "levels": 4,
+      "border": "#251E1A",
+      "paper": "#251E1A",
+      "nodes": [
+        {
+          "id": "east",
+          "name": "East",
+          "value": 30,
+          "color": "#EAA76C"
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "value": 18,
+          "color": "#CB8C6C"
+        },
+        {
+          "id": "ridge",
+          "name": "Ridge",
+          "value": 12,
+          "color": "#CBA66C"
+        },
+        {
+          "id": "west",
+          "name": "West",
+          "value": 18,
+          "color": "#8FD3CD"
+        },
+        {
+          "id": "plain",
+          "name": "Plain",
+          "value": 18,
+          "color": "#70B4AE"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/treemap-native.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 2,
+      "border": null,
+      "paper": "#FFFFFF",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/desktop/treemap-reopened.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "info": {
+      "width": 1440,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 13,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-shallow.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#F5F8FC",
+      "paper": "#F5F8FC",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/sunburst-shallow.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": 12,
+      "decal": false,
+      "levels": 4,
+      "border": "#101A2E",
+      "paper": "#101A2E",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": "#22435C"
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": "#63D5FF"
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": "#BB9AFF"
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": "#FFBC70"
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": "#5DE4C7"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-deep.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "value": 60,
+          "color": null
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "value": 24,
+          "color": null
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol",
+          "value": 14,
+          "color": null
+        },
+        {
+          "id": "sample",
+          "name": "Sample",
+          "value": 10,
+          "color": null
+        },
+        {
+          "id": "measure",
+          "name": "Measure",
+          "value": 22,
+          "color": null
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "value": 14,
+          "color": null
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "draft",
+          "name": "Draft",
+          "value": 25,
+          "color": null
+        },
+        {
+          "id": "visit",
+          "name": "Visit",
+          "value": 16,
+          "color": null
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "value": 9,
+          "color": null
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "value": 15,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/sunburst-deep.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": 12,
+      "decal": false,
+      "levels": 4,
+      "border": "#08242C",
+      "paper": "#08242C",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": "#195150"
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "value": 60,
+          "color": "#57F2CF"
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "value": 24,
+          "color": "#5BD3A8"
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol",
+          "value": 14,
+          "color": "#5AB488"
+        },
+        {
+          "id": "sample",
+          "name": "Sample",
+          "value": 10,
+          "color": "#5AB4A0"
+        },
+        {
+          "id": "measure",
+          "name": "Measure",
+          "value": 22,
+          "color": "#5BD3B8"
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "value": 14,
+          "color": "#5BD3C8"
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery",
+          "value": 40,
+          "color": "#9AA8FF"
+        },
+        {
+          "id": "draft",
+          "name": "Draft",
+          "value": 25,
+          "color": "#8BA2E0"
+        },
+        {
+          "id": "visit",
+          "name": "Visit",
+          "value": 16,
+          "color": "#7896C1"
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "value": 9,
+          "color": "#7882C1"
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "value": 15,
+          "color": "#8B8BE0"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-unbalanced.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#251E1A",
+      "paper": "#251E1A",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 80,
+          "color": null
+        },
+        {
+          "id": "primary",
+          "name": "Primary",
+          "value": 62,
+          "color": null
+        },
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "value": 22,
+          "color": null
+        },
+        {
+          "id": "spare",
+          "name": "Spare",
+          "value": 0,
+          "color": null
+        },
+        {
+          "id": "other",
+          "name": "Other",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "tiny",
+          "name": "Tiny",
+          "value": 3,
+          "color": null
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "value": 15,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/sunburst-dense.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": 12,
+      "decal": false,
+      "levels": 4,
+      "border": "#FFFFFF",
+      "paper": "#FFFFFF",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 48,
+          "color": "#CED1D7"
+        },
+        {
+          "id": "group-A",
+          "name": "group-A",
+          "value": 6,
+          "color": "#223047"
+        },
+        {
+          "id": "group-A-1",
+          "name": "group-A-1",
+          "value": 1,
+          "color": "#3B576B"
+        },
+        {
+          "id": "group-A-2",
+          "name": "group-A-2",
+          "value": 1,
+          "color": "#3B536B"
+        },
+        {
+          "id": "group-A-3",
+          "name": "group-A-3",
+          "value": 1,
+          "color": "#3B4F6B"
+        },
+        {
+          "id": "group-A-4",
+          "name": "group-A-4",
+          "value": 1,
+          "color": "#3B4B6B"
+        },
+        {
+          "id": "group-A-5",
+          "name": "group-A-5",
+          "value": 1,
+          "color": "#3B476B"
+        },
+        {
+          "id": "group-A-6",
+          "name": "group-A-6",
+          "value": 1,
+          "color": "#3B436B"
+        },
+        {
+          "id": "group-B",
+          "name": "group-B",
+          "value": 6,
+          "color": "#64748B"
+        },
+        {
+          "id": "group-B-1",
+          "name": "group-B-1",
+          "value": 1,
+          "color": "#6C95AF"
+        },
+        {
+          "id": "group-B-2",
+          "name": "group-B-2",
+          "value": 1,
+          "color": "#6C90AF"
+        },
+        {
+          "id": "group-B-3",
+          "name": "group-B-3",
+          "value": 1,
+          "color": "#6C8AAF"
+        },
+        {
+          "id": "group-B-4",
+          "name": "group-B-4",
+          "value": 1,
+          "color": "#6C85AF"
+        },
+        {
+          "id": "group-B-5",
+          "name": "group-B-5",
+          "value": 1,
+          "color": "#6C7FAF"
+        },
+        {
+          "id": "group-B-6",
+          "name": "group-B-6",
+          "value": 1,
+          "color": "#6C7AAF"
+        },
+        {
+          "id": "group-C",
+          "name": "group-C",
+          "value": 6,
+          "color": "#94A3B8"
+        },
+        {
+          "id": "group-C-1",
+          "name": "group-C-1",
+          "value": 1,
+          "color": "#88BDDC"
+        },
+        {
+          "id": "group-C-2",
+          "name": "group-C-2",
+          "value": 1,
+          "color": "#88B6DC"
+        },
+        {
+          "id": "group-C-3",
+          "name": "group-C-3",
+          "value": 1,
+          "color": "#88AFDC"
+        },
+        {
+          "id": "group-C-4",
+          "name": "group-C-4",
+          "value": 1,
+          "color": "#88A7DC"
+        },
+        {
+          "id": "group-C-5",
+          "name": "group-C-5",
+          "value": 1,
+          "color": "#88A0DC"
+        },
+        {
+          "id": "group-C-6",
+          "name": "group-C-6",
+          "value": 1,
+          "color": "#8899DC"
+        },
+        {
+          "id": "group-D",
+          "name": "group-D",
+          "value": 6,
+          "color": "#475569"
+        },
+        {
+          "id": "group-D-1",
+          "name": "group-D-1",
+          "value": 1,
+          "color": "#57788D"
+        },
+        {
+          "id": "group-D-2",
+          "name": "group-D-2",
+          "value": 1,
+          "color": "#57748D"
+        },
+        {
+          "id": "group-D-3",
+          "name": "group-D-3",
+          "value": 1,
+          "color": "#576F8D"
+        },
+        {
+          "id": "group-D-4",
+          "name": "group-D-4",
+          "value": 1,
+          "color": "#576B8D"
+        },
+        {
+          "id": "group-D-5",
+          "name": "group-D-5",
+          "value": 1,
+          "color": "#57678D"
+        },
+        {
+          "id": "group-D-6",
+          "name": "group-D-6",
+          "value": 1,
+          "color": "#57628D"
+        },
+        {
+          "id": "group-E",
+          "name": "group-E",
+          "value": 6,
+          "color": "#223047"
+        },
+        {
+          "id": "group-E-1",
+          "name": "group-E-1",
+          "value": 1,
+          "color": "#3B576B"
+        },
+        {
+          "id": "group-E-2",
+          "name": "group-E-2",
+          "value": 1,
+          "color": "#3B536B"
+        },
+        {
+          "id": "group-E-3",
+          "name": "group-E-3",
+          "value": 1,
+          "color": "#3B4F6B"
+        },
+        {
+          "id": "group-E-4",
+          "name": "group-E-4",
+          "value": 1,
+          "color": "#3B4B6B"
+        },
+        {
+          "id": "group-E-5",
+          "name": "group-E-5",
+          "value": 1,
+          "color": "#3B476B"
+        },
+        {
+          "id": "group-E-6",
+          "name": "group-E-6",
+          "value": 1,
+          "color": "#3B436B"
+        },
+        {
+          "id": "group-F",
+          "name": "group-F",
+          "value": 6,
+          "color": "#64748B"
+        },
+        {
+          "id": "group-F-1",
+          "name": "group-F-1",
+          "value": 1,
+          "color": "#6C95AF"
+        },
+        {
+          "id": "group-F-2",
+          "name": "group-F-2",
+          "value": 1,
+          "color": "#6C90AF"
+        },
+        {
+          "id": "group-F-3",
+          "name": "group-F-3",
+          "value": 1,
+          "color": "#6C8AAF"
+        },
+        {
+          "id": "group-F-4",
+          "name": "group-F-4",
+          "value": 1,
+          "color": "#6C85AF"
+        },
+        {
+          "id": "group-F-5",
+          "name": "group-F-5",
+          "value": 1,
+          "color": "#6C7FAF"
+        },
+        {
+          "id": "group-F-6",
+          "name": "group-F-6",
+          "value": 1,
+          "color": "#6C7AAF"
+        },
+        {
+          "id": "group-G",
+          "name": "group-G",
+          "value": 6,
+          "color": "#94A3B8"
+        },
+        {
+          "id": "group-G-1",
+          "name": "group-G-1",
+          "value": 1,
+          "color": "#88BDDC"
+        },
+        {
+          "id": "group-G-2",
+          "name": "group-G-2",
+          "value": 1,
+          "color": "#88B6DC"
+        },
+        {
+          "id": "group-G-3",
+          "name": "group-G-3",
+          "value": 1,
+          "color": "#88AFDC"
+        },
+        {
+          "id": "group-G-4",
+          "name": "group-G-4",
+          "value": 1,
+          "color": "#88A7DC"
+        },
+        {
+          "id": "group-G-5",
+          "name": "group-G-5",
+          "value": 1,
+          "color": "#88A0DC"
+        },
+        {
+          "id": "group-G-6",
+          "name": "group-G-6",
+          "value": 1,
+          "color": "#8899DC"
+        },
+        {
+          "id": "group-H",
+          "name": "group-H",
+          "value": 6,
+          "color": "#475569"
+        },
+        {
+          "id": "group-H-1",
+          "name": "group-H-1",
+          "value": 1,
+          "color": "#57788D"
+        },
+        {
+          "id": "group-H-2",
+          "name": "group-H-2",
+          "value": 1,
+          "color": "#57748D"
+        },
+        {
+          "id": "group-H-3",
+          "name": "group-H-3",
+          "value": 1,
+          "color": "#576F8D"
+        },
+        {
+          "id": "group-H-4",
+          "name": "group-H-4",
+          "value": 1,
+          "color": "#576B8D"
+        },
+        {
+          "id": "group-H-5",
+          "name": "group-H-5",
+          "value": 1,
+          "color": "#57678D"
+        },
+        {
+          "id": "group-H-6",
+          "name": "group-H-6",
+          "value": 1,
+          "color": "#57628D"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-long.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#F5F8FC",
+      "paper": "#F5F8FC",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio record",
+          "value": 90,
+          "color": null
+        },
+        {
+          "id": "north",
+          "name": "North Atlantic winter field station",
+          "value": 34,
+          "color": null
+        },
+        {
+          "id": "desert",
+          "name": "High-desert instrument shelter",
+          "value": 26,
+          "color": null
+        },
+        {
+          "id": "delta",
+          "name": "River delta archive, box 14",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "coast",
+          "name": "Coastal pilot notebook, 2019 season",
+          "value": 12,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-remainder.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 40,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 12,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 9,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/sunburst-roots.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "sunburst",
+      "nodeClick": "rootToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": 12,
+      "decal": false,
+      "levels": 4,
+      "border": "#251E1A",
+      "paper": "#251E1A",
+      "nodes": [
+        {
+          "id": "east",
+          "name": "East",
+          "value": 30,
+          "color": "#EAA76C"
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "value": 18,
+          "color": "#CB8C6C"
+        },
+        {
+          "id": "ridge",
+          "name": "Ridge",
+          "value": 12,
+          "color": "#CBA66C"
+        },
+        {
+          "id": "west",
+          "name": "West",
+          "value": 18,
+          "color": "#8FD3CD"
+        },
+        {
+          "id": "plain",
+          "name": "Plain",
+          "value": 18,
+          "color": "#70B4AE"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-native.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 2,
+      "border": null,
+      "paper": "#FFFFFF",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "file": "observed-r/narrow/treemap-reopened.png",
+    "viewport": [
+      390,
+      1200
+    ],
+    "info": {
+      "width": 390,
+      "height": 560,
+      "type": "treemap",
+      "nodeClick": "zoomToNode",
+      "sort": null,
+      "formatter": "{b}\n{c}",
+      "fontSize": 10,
+      "minAngle": null,
+      "decal": false,
+      "levels": 4,
+      "border": "#FCF8F0",
+      "paper": "#FCF8F0",
+      "nodes": [
+        {
+          "id": "portfolio",
+          "name": "Portfolio",
+          "value": 100,
+          "color": null
+        },
+        {
+          "id": "methods",
+          "name": "Methods",
+          "value": 46,
+          "color": null
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "value": 28,
+          "color": null
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "value": 18,
+          "color": null
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "value": 8,
+          "color": null
+        }
+      ]
+    },
+    "errors": []
+  }
+]

@@ -246,11 +246,10 @@
       if(is.null(prior$label$textBorderColor))patch$label$textBorderColor<-bg
       if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-3
     }
-    if(item$type=="treemap"&&is.null(prior$levels))patch$levels<-list(
-      list(itemStyle=list(borderWidth=0,gapWidth=3)),
-      list(itemStyle=list(borderWidth=3,gapWidth=3,borderColor=bg)),
-      list(color=preview$color,itemStyle=list(borderWidth=3,gapWidth=3,borderColor=bg)),
-      list(colorSaturation=c(.35,.65),itemStyle=list(borderWidth=1,gapWidth=1,borderColor=bg)))
+    if(item$type%in%c("treemap","sunburst")&&is.null(prior$levels)) {
+      roots<-if(is.list(item$data)) length(item$data) else 1L
+      patch$levels<-if(item$type=="treemap") .vi_treemap_levels(preview$color, bg) else .vi_sunburst_levels(preview$color, bg, .vi_hierarchy_min_angle(item$data), roots)
+    }
     if(item$type=="gauge") {
       for(n in c("title","detail"))if(is.null(prior[[n]]$color))patch[[n]]<-list(color=fg)
       if(is.null(prior$axisLabel$color))patch$axisLabel$color<-fg
@@ -394,7 +393,8 @@ vi_plot_option <- function(x) .vi_chart_try({
   out<-if(is.null(x$specification$configuration)).vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
   out<-.vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
   config<-x$specification$configuration
-  .vi_lift_dark_text(out, native=if(is.list(config)) config$native else NULL, foreground=if(is.list(config)) config$foreground else NULL)
+  out<-.vi_lift_dark_text(out, native=if(is.list(config)) config$native else NULL, foreground=if(is.list(config)) config$foreground else NULL)
+  .vi_sunburst_present(out)
 })
 #' Apply or update reusable configuration on any retained chart
 #'

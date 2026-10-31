@@ -42,6 +42,16 @@ Up to six slices name themselves and hide the extra legend. A hole is a donut. A
 
 [R and Python programs, screenshots, and limitations](inst/examples/part-whole-atlas) · [Gallery](GALLERY.md#part-to-whole) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 
+## Hierarchies — supplied containment and radial depth
+
+![Installed Studio treemap, Methods 46, Field 28, Archive 18, Hold 8](man/figures/hierarchy-atlas/observed-r/desktop/treemap-shallow.png)
+
+![Installed Nocturne sunburst, Portfolio 100 and the same four branches](man/figures/hierarchy-atlas/observed-r/desktop/sunburst-shallow.png)
+
+R treemaps name each parent and print the supplied value on each leaf. R sunbursts keep that value as the angle and use ring radius for depth. Sibling color distinguishes branches. A zero has no area. A missing value is refused. There is no Python treemap or sunburst constructor.
+
+[R programs, screenshots, and limitations](inst/examples/hierarchy-atlas) · [Gallery](GALLERY.md#hierarchies) · [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
+
 ## Areas and Heatmaps — richer visuals, simpler controls
 
 | Actual installed Area | Actual installed Heatmap |

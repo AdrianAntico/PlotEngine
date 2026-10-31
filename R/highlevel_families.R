@@ -135,6 +135,200 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   if(!isTRUE(authored)) option$media <- c(option$media, media)
   option
 }
+# Area is the supplied value. Color distinguishes siblings. Ring radius and
+# containment are depth. A zero stays zero area. Deeper sunburst rings keep
+# the parent hue. That shift is paint, not a second measurement.
+.vi_hierarchy_paper <- function(paper) {
+  if(is.character(paper)&&length(paper)==1L&&!is.na(paper)&&nzchar(paper)) paper else "#ffffff"
+}
+.vi_hierarchy_count <- function(nodes) {
+  if(!is.list(nodes)||!length(nodes)) return(0L)
+  named<-!is.null(names(nodes))&&any(names(nodes)%in%c("id","name","value","children"))
+  if(named) {
+    kids<-if(is.list(nodes$children)).vi_hierarchy_count(nodes$children) else 0L
+    return(1L+kids)
+  }
+  total<-0L
+  for(node in nodes) total<-total+.vi_hierarchy_count(node)
+  total
+}
+.vi_hierarchy_label_size_n <- function(n) if(n>60L) 10 else if(n>24L) 11 else NULL
+.vi_hierarchy_min_angle_n <- function(n) if(n>60L) 14 else if(n>24L) 10 else 6
+.vi_hierarchy_label_size <- function(nodes) .vi_hierarchy_label_size_n(.vi_hierarchy_count(nodes))
+.vi_hierarchy_min_angle <- function(nodes) .vi_hierarchy_min_angle_n(.vi_hierarchy_count(nodes))
+.vi_hierarchy_depth_table <- function(ids, parents) {
+  parent<-match(parents, ids); depth<-ifelse(is.na(parent), 1L, NA_integer_); guard<-0L
+  while(anyNA(depth)&&guard<=length(ids)) {
+    guard<-guard+1L
+    for(i in which(is.na(depth))) {
+      p<-parent[[i]]
+      if(!is.na(p)&&!is.na(depth[[p]])) depth[[i]]<-depth[[p]]+1L
+    }
+  }
+  if(anyNA(depth)) 1L else max(depth)
+}
+.vi_treemap_levels <- function(colors, paper) {
+  paper<-.vi_hierarchy_paper(paper)
+  frame<-function(width, gap) list(borderWidth=width, gapWidth=gap, borderColor=paper)
+  # The third element keeps the palette vector. Callers read that element.
+  root<-list(itemStyle=frame(0, 3))
+  branch<-list(itemStyle=frame(2, 2))
+  leaf<-list(itemStyle=frame(1, 2))
+  if(!is.null(colors)) { root$color<-colors; branch$color<-colors; leaf$color<-colors }
+  list(root, branch, leaf, list(colorSaturation=vi_array(c(.35, .65)), itemStyle=frame(1, 1)))
+}
+.vi_sunburst_levels <- function(colors, paper, min_angle, roots=1L) {
+  paper<-.vi_hierarchy_paper(paper)
+  ring<-function(width) list(borderWidth=width, borderColor=paper)
+  branch<-function(rotate, angle=min_angle) list(rotate=rotate, minAngle=angle, overflow="truncate")
+  inherit<-function(rotate, sat) list(colorSaturation=vi_array(sat), itemStyle=ring(1), label=branch(rotate))
+  if(roots>1L) {
+    list(
+      list(color=colors, itemStyle=ring(2), label=branch("tangential")),
+      inherit("tangential", c(.45, .78)),
+      inherit("radial", c(.35, .68)),
+      inherit("radial", c(.28, .58)))
+  } else {
+    list(
+      list(itemStyle=ring(2), label=list(rotate=0, minAngle=0, fontWeight="700", overflow="truncate")),
+      list(color=colors, itemStyle=ring(2), label=branch("tangential")),
+      inherit("radial", c(.4, .72)),
+      inherit("radial", c(.3, .58)))
+  }
+}
+# Sunburst does not read a level color array. Treemap does. Node itemStyle is
+# the sunburst paint, applied only when the caller did not supply levels or a
+# series color. Identities and values stay on the node.
+.vi_sunburst_hex <- function(color) {
+  if(!is.character(color)||length(color)!=1L||is.na(color)||!nzchar(color)) return(NA_character_)
+  rgb<-tryCatch(grDevices::col2rgb(color), error=function(e) NULL)
+  if(is.null(rgb)) return(NA_character_)
+  grDevices::rgb(rgb[1L], rgb[2L], rgb[3L], maxColorValue=255)
+}
+.vi_sunburst_palette <- function(color) {
+  if(is.character(color)) return(unname(color[!is.na(color)&nzchar(color)]))
+  if(!is.list(color)||!length(color)) return(character())
+  out<-character()
+  for(item in color) if(is.character(item)&&length(item)==1L&&!is.na(item)&&nzchar(item)) out<-c(out, item)
+  out
+}
+.vi_sunburst_mix <- function(paper, accent, t) {
+  a<-.vi_sunburst_hex(paper); b<-.vi_sunburst_hex(accent)
+  if(is.na(a)||is.na(b)) return(if(!is.na(b)) b else paper)
+  v<-(grDevices::col2rgb(a)*(1-t)+grDevices::col2rgb(b)*t)/255
+  grDevices::rgb(v[1L], v[2L], v[3L])
+}
+.vi_sunburst_sibling <- function(parent, index, n) {
+  hex<-.vi_sunburst_hex(parent)
+  if(is.na(hex)) return(parent)
+  hsv<-grDevices::rgb2hsv(grDevices::col2rgb(hex), maxColorValue=255)
+  span<-if(n<=1L) 0 else if(n<=4L) 0.045 else if(n<=8L) 0.07 else 0.1
+  offset<-if(n<=1L) 0 else (index-(n+1)/2)/(n-1)*span
+  s<-max(0.38, hsv[2L]-0.07)
+  v<-if(hsv[3L]>=0.8) max(0.46, hsv[3L]-0.12) else min(0.94, hsv[3L]+0.14)
+  grDevices::hsv((hsv[1L]+offset)%%1, s, v)
+}
+.vi_sunburst_paint_level <- function(nodes, palette, paper, mode, parent=NULL) {
+  if(!is.list(nodes)||!length(nodes)) return(nodes)
+  named<-!is.null(names(nodes))&&any(names(nodes)%in%c("id","name","value","children"))
+  if(named) return(.vi_sunburst_paint_level(list(nodes), palette, paper, mode, parent)[[1L]])
+  n<-length(nodes)
+  out<-vector("list", n)
+  for(i in seq_len(n)) {
+    node<-nodes[[i]]
+    if(!is.list(node)) { out[[i]]<-node; next }
+    current<-node$itemStyle[["color"]]
+    explicit<-!is.null(current)
+    if(explicit) col<-if(is.character(current)&&length(current)==1L) current else palette[[1L]]
+    else if(identical(mode,"quiet")) col<-.vi_sunburst_mix(paper, palette[[1L]], 0.22)
+    else if(identical(mode,"palette")) col<-palette[[((i-1L)%%length(palette))+1L]]
+    else col<-.vi_sunburst_sibling(parent, i, n)
+    if(!explicit) {
+      if(is.null(node$itemStyle)) node$itemStyle<-list()
+      node$itemStyle$color<-col
+      if(is.null(node$itemStyle$borderColor)) node$itemStyle$borderColor<-paper
+      if(is.null(node$itemStyle$borderWidth)) node$itemStyle$borderWidth<-if(identical(mode,"inherit")) 1 else 2
+    }
+    if(is.list(node$children)&&length(node$children)) {
+      child<-if(identical(mode,"quiet")) "palette" else "inherit"
+      node$children<-.vi_sunburst_paint_level(node$children, palette, paper, child, col)
+    }
+    out[[i]]<-node
+  }
+  out
+}
+.vi_sunburst_present <- function(option) {
+  if(!is.list(option$series)||!length(option$series)) return(option)
+  single<-is.list(option$series)&&!is.null(names(option$series))&&any(names(option$series)%in%c("type","data"))
+  parts<-if(single) list(option$series) else option$series
+  palette<-.vi_sunburst_palette(option$color)
+  paper<-.vi_hierarchy_paper(option$backgroundColor)
+  if(!length(palette)) return(option)
+  for(i in seq_along(parts)) {
+    a<-parts[[i]]
+    if(!is.list(a)||!identical(a$type,"sunburst")||!is.null(a$itemStyle[["color"]])) next
+    if(!is.null(a$levels)&&!.vi_hierarchy_generated_levels(a$levels)) next
+    if(!is.list(a$data)||!length(a$data)) next
+    mode<-if(length(a$data)>1L) "palette" else if(is.list(a$data[[1L]]$children)&&length(a$data[[1L]]$children)) "quiet" else "palette"
+    a$data<-.vi_sunburst_paint_level(a$data, palette, paper, mode, NULL)
+    parts[[i]]<-a
+  }
+  option$series<-if(single) parts[[1L]] else parts
+  option
+}
+.vi_hierarchy_generated_levels <- function(levels) {
+  if(!is.list(levels)||length(levels)!=4L||!is.null(names(levels))) return(FALSE)
+  is.list(levels[[4L]])&&!is.null(levels[[4L]]$colorSaturation)
+}
+.vi_hierarchy_present_series <- function(a, paper, fg, colors, user_size, style_size, preset_size) {
+  if(!is.character(a$type)||length(a$type)!=1L||!a$type%in%c("treemap","sunburst")) return(a)
+  if(is.null(a$levels)) {
+    roots<-if(is.list(a$data)) length(a$data) else 1L
+    a$levels<-if(identical(a$type,"treemap")) .vi_treemap_levels(colors, paper) else .vi_sunburst_levels(colors, paper, .vi_hierarchy_min_angle(a$data), roots)
+  }
+  a$label<-.vi_object_merge(list(textBorderColor=paper, textBorderWidth=3), if(is.null(a$label)) list() else a$label)
+  stepped<-.vi_hierarchy_label_size(a$data)
+  if(!is.null(user_size)) a$label$fontSize<-user_size
+  else if(is.null(style_size)&&!is.null(stepped)&&(is.null(a$label$fontSize)||identical(a$label$fontSize, preset_size))) a$label$fontSize<-stepped
+  if(is.null(a$itemStyle$borderColor)) {
+    if(is.null(a$itemStyle)) a$itemStyle<-list()
+    a$itemStyle$borderColor<-paper
+    if(is.null(a$itemStyle$borderWidth)) a$itemStyle$borderWidth<-1
+  }
+  if(is.null(a$emphasis$itemStyle$borderColor)) {
+    if(is.null(a$emphasis)) a$emphasis<-list()
+    if(is.null(a$emphasis$itemStyle)) a$emphasis$itemStyle<-list()
+    a$emphasis$itemStyle$borderColor<-fg
+    if(is.null(a$emphasis$itemStyle$borderWidth)) a$emphasis$itemStyle$borderWidth<-1.5
+  }
+  if(identical(a$type,"treemap")) {
+    if(is.null(a$upperLabel$color)) a$upperLabel$color<-fg
+    if(is.null(a$upperLabel$textBorderColor)) a$upperLabel$textBorderColor<-paper
+    if(is.null(a$upperLabel$textBorderWidth)) a$upperLabel$textBorderWidth<-3
+    if(is.null(a$breadcrumb$itemStyle$textStyle$color)) {
+      if(is.null(a$breadcrumb$itemStyle)) a$breadcrumb$itemStyle<-list()
+      if(is.null(a$breadcrumb$itemStyle$textStyle)) a$breadcrumb$itemStyle$textStyle<-list()
+      a$breadcrumb$itemStyle$textStyle$color<-fg
+    }
+  }
+  a
+}
+.vi_hierarchy_narrow <- function(kind) {
+  title<-list(textStyle=list(width=240, overflow="break"), subtextStyle=list(width=240, overflow="break"))
+  series<-if(identical(kind,"treemap")) {
+    list(list(top=108, bottom=36, label=list(fontSize=10), upperLabel=list(fontSize=10), breadcrumb=list(height=18, bottom=2)))
+  } else {
+    list(list(top=100, radius=vi_array(c("8%","70%")), center=vi_array(c("50%","56%")), label=list(fontSize=10, minAngle=12)))
+  }
+  list(list(query=list(maxWidth=420), option=list(title=title, series=series)))
+}
+.vi_hierarchy_finish <- function(option, media, authored=FALSE) {
+  if(is.null(option$tooltip$confine)) option$tooltip$confine <- TRUE
+  if(is.null(option$tooltip$formatter)) option$tooltip$formatter <- "{b}: {c}"
+  if(is.null(option$aria)) option$aria <- list(enabled=TRUE, decal=list(show=FALSE))
+  if(!isTRUE(authored)) option$media <- c(option$media, media)
+  option
+}
 .vi_family_option <- function(d,s) {
   f<-s$family;m<-s$mapping;p<-s$settings
   if(!is.character(f)||length(f)!=1L||!f%in%c("graph","sankey","treemap","sunburst","candlestick","funnel","gauge","heatmap")||!is.list(m)||!is.list(p)) .vi_chart_stop("INVALID_FAMILY","specification","unsupported/mutated family specification")
@@ -176,11 +370,33 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     .vi_family_intervals(d,list(vi_ref("value")))
     labels<-n$id;if(!is.null(m$label)){.vi_one_column(d,m$label);.vi_category_levels(n[[m$label]],"label");labels<-as.character(n[[m$label]])}
     for(id in n$id){children<-n$value[!is.na(n$parent)&n$parent==id];if(length(children)&&sum(children)>n$value[match(id,n$id)]) .vi_chart_stop("PARENT_MASS","value","child sum exceeds supplied parent; refusing native parent expansion, never rebalancing")}
-    node<-function(i){z<-list(id=n$id[[i]],name=labels[[i]],value=n$value[[i]]);ix<-which(!is.na(n$parent)&n$parent==n$id[[i]]);if(length(ix))z$children<-lapply(ix,node);z}
-    roots<-match(d$metadata$hierarchy$roots,n$id);base<-list(data=lapply(roots,node),label=list(show=TRUE,fontWeight="600"),top=78,bottom=24)
-    if(f=="treemap"){base["sort"]<-list(NULL);base$visibleMin<-0;base$childrenVisibleMin<-0;base$breadcrumb<-list(show=TRUE,bottom=5);base$upperLabel<-list(show=TRUE,height=24);base$roam<-FALSE}
-    else{base$radius<-vi_array(c("14%","76%"));base$center<-vi_array(c("50%","54%"));base["sort"]<-list(NULL); base$nodeClick<-"rootToNode"}
-    return(.vi_family_root(d,s,list(.vi_family_series(f,p$series_options,base)),detail="Declared additive supplied hierarchy; explicit parent values, roots and sibling order retained; zero values have zero area"))
+    node<-function(i){z<-list(id=n$id[[i]],name=labels[[i]],value=n$value[[i]]);ix<-which(!is.na(n$parent)&n$parent==n$id[[i]]);if(length(ix)){z$children<-lapply(ix,node);if(f=="treemap")z$label<-list(show=FALSE)};z}
+    roots<-match(d$metadata$hierarchy$roots,n$id)
+    n_nodes<-nrow(n)
+    depth<-.vi_hierarchy_depth_table(n$id, n$parent)
+    formatter<-if(f=="sunburst"&&n_nodes>60L) "{b}" else "{b}\n{c}"
+    label<-list(show=TRUE, fontWeight="600", formatter=formatter, overflow="truncate")
+    stepped<-.vi_hierarchy_label_size_n(n_nodes)
+    if(!is.null(stepped)) label$fontSize<-stepped
+    if(f=="sunburst") label$minAngle<-.vi_hierarchy_min_angle_n(n_nodes)
+    base<-list(data=lapply(roots,node), label=label, labelLayout=list(hideOverlap=TRUE), top=92, bottom=28,
+      emphasis=list(focus=if(f=="treemap") "descendant" else "ancestor"),
+      blur=list(itemStyle=list(opacity=.4)), selectedMode="single")
+    if(f=="treemap") {
+      base["sort"]<-list(NULL); base$visibleMin<-0; base$childrenVisibleMin<-0; base$squareRatio<-1.15
+      base$roam<-FALSE; base$nodeClick<-"zoomToNode"; base$bottom<-40
+      base$breadcrumb<-list(show=TRUE, bottom=6, height=22, emptyItemWidth=8, itemStyle=list(borderWidth=0, textStyle=list(fontWeight="600", fontSize=12)))
+      upper<-list(show=TRUE, height=22, fontWeight="600", formatter="{b}", overflow="truncate")
+      if(!is.null(stepped)) upper$fontSize<-stepped
+      base$upperLabel<-upper
+    } else {
+      inner<-if(depth>=6L) "4%" else if(depth>=4L) "8%" else "12%"
+      outer<-if(depth>=6L) "86%" else if(depth>=4L) "82%" else "78%"
+      base$radius<-vi_array(c(inner, outer)); base$center<-vi_array(c("50%","54%"))
+      base["sort"]<-list(NULL); base$nodeClick<-"rootToNode"
+    }
+    option<-.vi_family_root(d,s,list(.vi_family_series(f,p$series_options,base)),detail="Declared additive supplied hierarchy; explicit parent values, roots and sibling order retained; zero values have zero area")
+    return(.vi_hierarchy_finish(option, .vi_hierarchy_narrow(f), !is.null(s$options$media)))
   }
   if(f=="candlestick") {
     cols<-unlist(m[c("open","close","low","high")],use.names=FALSE);if(length(cols)!=4L||anyDuplicated(cols)) .vi_chart_stop("OHLC_MAPPING","columns","select four distinct supplied OHLC columns")

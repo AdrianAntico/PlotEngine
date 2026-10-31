@@ -1,0 +1,9 @@
+id,parent,label,value
+portfolio,,Portfolio,80
+primary,portfolio,Primary,62
+other,portfolio,Other,18
+alpha,primary,Alpha,40
+beta,primary,Beta,22
+spare,primary,Spare,0
+tiny,other,Tiny,3
+rest,other,Rest,15

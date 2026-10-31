@@ -152,7 +152,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch$color<-lapply(palette,.vi_bar_gradient)
  } else if(!is.null(palette))patch$color<-unname(palette)
  part_types<-vapply(.vi_config_components(option$series),function(s) if(is.character(s$type)) s$type else "", "")
- if(length(palette)&&any(part_types %in% c("pie","funnel","gauge"))) patch$color<-as.list(unname(palette))
+ if(length(palette)&&any(part_types %in% c("pie","funnel","gauge","treemap","sunburst"))) patch$color<-as.list(unname(palette))
  if(!is.null(option$grid3D))patch$toolbox$show<-FALSE
  if(inherits(chart,"vi_chart")&&length(option$toolbox))patch$toolbox<-.vi_object_merge(patch$toolbox,option$toolbox)
  patch$animation<-design$interaction=="interactive"
@@ -274,6 +274,33 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     if(is.null(z$itemStyle))z$itemStyle<-list()
     z$itemStyle$borderColor<-paper
     if(is.null(item$itemStyle$borderWidth))z$itemStyle$borderWidth<-2
+   }
+   if(item$type%in%c("treemap","sunburst")) {
+    previous_fg<-if(is.character(option$textStyle$color)&&length(option$textStyle$color)==1L) option$textStyle$color else NULL
+    previous_paper<-if(is.character(option$backgroundColor)&&length(option$backgroundColor)==1L) option$backgroundColor else NULL
+    z$label$textBorderWidth<-3
+    z$label$textBorderColor<-paper
+    # Dense hierarchies step the leaf type down to 10 or 11. Keep that step.
+    if(is.null(config$labels$size)&&is.numeric(item$label$fontSize)&&length(item$label$fontSize)==1L&&item$label$fontSize%in%c(10,11))
+      z$label$fontSize<-item$label$fontSize
+    if(is.null(item$levels)||.vi_hierarchy_generated_levels(item$levels)) {
+     cols<-if(is.character(colors)) unname(colors) else unname(unlist(colors,use.names=FALSE))
+     roots<-if(is.list(item$data)) length(item$data) else 1L
+     z$levels<-if(identical(item$type,"treemap")) .vi_treemap_levels(cols, paper) else .vi_sunburst_levels(cols, paper, .vi_hierarchy_min_angle(item$data), roots)
+    }
+    if(is.null(item$itemStyle$borderColor)||identical(item$itemStyle$borderColor, previous_paper))
+      z$itemStyle$borderColor<-paper
+    border_now<-item$emphasis$itemStyle$borderColor
+    if(is.null(border_now)||identical(border_now, previous_fg))
+      z$emphasis$itemStyle<-list(borderColor=fg, borderWidth=if(is.null(item$emphasis$itemStyle$borderWidth)) 1.5 else item$emphasis$itemStyle$borderWidth)
+    if(identical(item$type,"treemap")) {
+     crumb<-item$breadcrumb$itemStyle$textStyle$color
+     if(is.null(crumb)||identical(crumb, previous_fg))
+       z$breadcrumb<-list(itemStyle=list(textStyle=list(color=fg), borderWidth=0))
+     upper_now<-item$upperLabel$color
+     if(is.null(upper_now)||identical(upper_now, previous_fg))
+       z$upperLabel<-list(color=fg, textBorderColor=paper, textBorderWidth=3)
+    }
    }
    if(identical(item$type,"gauge")&&length(colors)) {
     col<-colors[[1L]]

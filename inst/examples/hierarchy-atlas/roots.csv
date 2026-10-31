@@ -1,0 +1,6 @@
+id,parent,label,value
+east,,East,30
+west,,West,18
+harbor,east,Harbor,18
+ridge,east,Ridge,12
+plain,west,Plain,18

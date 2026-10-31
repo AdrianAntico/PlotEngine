@@ -1,0 +1,6 @@
+id,parent,label,value
+portfolio,,Portfolio record,90
+north,portfolio,"North Atlantic winter field station",34
+desert,portfolio,"High-desert instrument shelter",26
+delta,portfolio,"River delta archive, box 14",18
+coast,portfolio,"Coastal pilot notebook, 2019 season",12
