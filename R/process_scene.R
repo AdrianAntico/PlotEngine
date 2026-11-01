@@ -106,7 +106,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
   style<-Filter(Negate(is.null),style);if(!length(style))style<-NULL
   chart<-vi_scene(nodes,edges,groups,args$annotations,args$x_range,args$y_range,
     style,args$title,args$transition,layout=args$layout,selection=if(is.null(args$selection))"multiple" else args$selection)
-  if(length(args$native))chart$option<-vi_resolve_config(user=args$native,defaults=chart$option,allow_unknown=TRUE)$option
+  if(length(args$native))chart$option<-.vi_basis_resolve(user=args$native,defaults=chart$option,allow_unknown=TRUE,validate=TRUE)$option
   if(!is.null(args$controls)) {
     ct<-vi_as_controls(args$controls)
     ct$register_series<-c(chart$controls$register_series,ct$register_series)

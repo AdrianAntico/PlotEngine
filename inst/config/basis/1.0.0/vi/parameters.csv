@@ -1,0 +1,33 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+vi:title,title,,always,,,,true,adaptive,title.text,false,Chart title. TRUE composes one from the supplied fields. FALSE or NULL clears the main title text.,"Pass TRUE, or one title string.",TRUE
+vi:theme,theme,,always,,,vi:theme,true,theme,backgroundColor,false,Presentation theme. A preset name or a reusable theme object. Qualified theme definitions are trusted and are not schema-walked on each construction.,"Use report, midnight, paper, presentation, or a theme object.",report
+vi:palette,palette,array,always,,,,true,authored,color,false,Explicit display colors. Heatmaps need at least two when a palette is supplied.,Pass a character vector of colors such as #1763b1.,#1763b1
+vi:font_size,font_size,number,always,8,72,,true,theme,textStyle.fontSize,false,Type size in points.,Use a number from 8 through 72.,13
+vi:background,background,string,always,,,,true,authored,backgroundColor,false,Explicit background color.,Pass one color string.,#ffffff
+vi:foreground,foreground,string,always,,,,true,authored,textStyle.color,false,Explicit foreground color.,Pass one color string.,#18263b
+vi:x_axis.label,x_axis.label,string,always,,,,true,authored,xAxis.name,false,X axis title.,Pass one string.,Week
+vi:x_axis.rotate,x_axis.rotate,number,always,,,,true,authored,xAxis.axisLabel.rotate,false,X tick-label rotation in degrees.,Pass one finite number.,0
+vi:x_axis.grid,x_axis.grid,boolean,always,,,,true,authored,xAxis.splitLine.show,false,X split-line visibility.,Pass TRUE or FALSE.,true
+vi:x_axis.min,x_axis.min,number,always,,,,true,authored,xAxis.min,false,Explicit X lower limit.,Pass one finite number.,0
+vi:x_axis.max,x_axis.max,number,always,,,,true,authored,xAxis.max,false,Explicit X upper limit.,Pass one finite number.,1
+vi:x_axis.name_gap,x_axis.name_gap,number,always,,,,true,authored,xAxis.nameGap,false,Gap between the X axis name and the axis line.,Pass one finite number.,26
+vi:y_axis.label,y_axis.label,string,always,,,,true,authored,yAxis.name,false,Y axis title.,Pass one string.,Value
+vi:y_axis.rotate,y_axis.rotate,number,always,,,,true,authored,yAxis.axisLabel.rotate,false,Y tick-label rotation in degrees.,Pass one finite number.,0
+vi:y_axis.grid,y_axis.grid,boolean,always,,,,true,authored,yAxis.splitLine.show,false,Y split-line visibility.,Pass TRUE or FALSE.,true
+vi:y_axis.min,y_axis.min,number,always,,,,true,authored,yAxis.min,false,Explicit Y lower limit.,Pass one finite number. It cannot exceed y_axis.max when both are set.,0
+vi:y_axis.max,y_axis.max,number,always,,,,true,authored,yAxis.max,false,Explicit Y upper limit.,Pass one finite number.,1
+vi:y_axis.name_gap,y_axis.name_gap,number,always,,,,true,authored,yAxis.nameGap,false,Gap between the Y axis name and the axis line.,Pass one finite number.,64
+vi:secondary_axis.label,secondary_axis.label,string,always,,,,true,authored,yAxis.name,false,Secondary Y axis title.,Pass one string.,Rate
+vi:secondary_axis.min,secondary_axis.min,number,always,,,,true,authored,yAxis.min,false,Secondary Y lower limit.,Pass one finite number.,0
+vi:secondary_axis.max,secondary_axis.max,number,always,,,,true,authored,yAxis.max,false,Secondary Y upper limit.,Pass one finite number.,1
+vi:legend.position,legend.position,string,always,,,vi:legend.position,true,adaptive,legend.top,false,Legend placement.,"Use auto, none, top, bottom, left, or right.",auto
+vi:tooltip.show,tooltip.show,boolean,always,,,,true,vi_default,tooltip.show,false,Tooltip visibility.,Pass TRUE or FALSE.,true
+vi:tooltip.trigger,tooltip.trigger,string,always,,,vi:tooltip.trigger,true,adaptive,tooltip.trigger,false,Tooltip trigger.,"Use auto, item, or axis.",auto
+vi:tooltip.digits,tooltip.digits,number,always,0,15,,true,authored,tooltip.valueFormatter,false,Maximum fraction digits in the standard tooltip.,Pass one nonnegative integer.,2
+vi:labels.show,labels.show,boolean,always,,,,true,adaptive,series.label.show,false,Series label visibility.,Pass TRUE or FALSE.,false
+vi:labels.position,labels.position,string,always,,,,true,authored,series.label.position,false,Series label position.,Pass one position token such as top or outside.,top
+vi:labels.color,labels.color,string,always,,,,true,authored,series.label.color,false,Series label color.,Pass one color string.,#18263b
+vi:labels.size,labels.size,number,always,8,72,,true,authored,series.label.fontSize,false,Series label size.,Pass one number from 8 through 72.,13
+vi:zoom,zoom,,always,,,vi:zoom,true,adaptive,dataZoom,false,Navigator. NULL adapts. TRUE or x navigates horizontally. y is vertical. both requests both axes. FALSE or none clears dataZoom.,"Use NULL, TRUE, FALSE, x, y, both, or none.",x
+vi:native,native,object,always,,,,true,native,,false,Explicit native ECharts root fields. Arbitrary paths remain supported.,Pass a named list of ECharts options.,
+vi:native_series,native_series,object,always,,,,true,native,series,false,Explicit native fields merged onto each series before a named series style.,Pass a named list of series fields.,

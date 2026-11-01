@@ -1,0 +1,3 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+heatmap:cell_border_width,cell_border_width,number,family,0,,,true,authored,series.itemStyle.borderWidth,false,Heatmap cell border width.,Pass a number of at least 0.,0.5
+heatmap:cell_border_color,cell_border_color,string,family,,,,true,authored,series.itemStyle.borderColor,false,Heatmap cell border color.,Pass one color string.,#ffffff

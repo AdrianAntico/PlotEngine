@@ -1,0 +1,5 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+points:symbol,symbol,string,family,,,,true,authored,series.symbol,false,Point symbol.,Pass one symbol name.,circle
+points:symbol_size,symbol_size,number,family,0,1000,,true,authored,series.symbolSize,false,Point size.,Pass a number from 0 through 1000.,12
+points:color_by,color_by,string,family,,,,true,authored,visualMap,false,Column mapped to point color.,Pass one prepared column name.,group
+points:size_by,size_by,string,family,,,,true,authored,series.symbolSize,false,Column mapped to point size.,Pass one prepared column name.,weight

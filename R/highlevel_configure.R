@@ -113,12 +113,14 @@
     base$title$subtextStyle$fontSize<-NULL
     if(!length(base$title$subtextStyle))base$title$subtextStyle<-NULL
   }
-  # Scratch merge for theme metrics. The returned chart option is validated below.
-  .vi_cfg_env$preview_merge <- TRUE
-  preview <- tryCatch(
-    vi_resolve_config(reusable=vi_config_reuse("admitted-preview",base),theme=theme,allow_unknown=TRUE)$option,
-    finally = { .vi_cfg_env$preview_merge <- NULL }
-  )
+  # Theme metrics from the basis merge. Scientific rows stay leaves, and this
+  # scratch option is not the chart. The following resolve checks supplied fields.
+  preview <- .vi_basis_resolve(
+    reusable = vi_config_reuse("admitted-preview", base),
+    theme = theme,
+    allow_unknown = TRUE,
+    validate = FALSE
+  )$option
   series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
   targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
   config<-.vi_config_targets(config,unique(targets[nzchar(targets)]))
@@ -384,8 +386,8 @@
   if(length(quick$media))ordinary$media<-media
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
-  resolved<-vi_resolve_config(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
-    theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE)
+  resolved<-.vi_basis_resolve(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
+    theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE,validate=TRUE)
   # Query arrays have whole-rule identity: never zip an authored/generated
   # query onto an unrelated responsive rule during component resolution.
   authored_media<-config$native$media
@@ -532,12 +534,9 @@
 .vi_validate_partial <- function(option, keys) {
   keep <- intersect(keys, names(option))
   if (!length(keep)) return(invisible(TRUE))
-  report <- .vi_cfg_report_new()
-  .vi_cfg_validate_root(option[keep], .vi_cfg_schema(), report, TRUE)
-  if (length(report$invalid)) {
-    item <- report$invalid[[1L]]
-    .vi_cfg_stop("CONFIG_INVALID", paste(item$path, item$reason))
-  }
+  findings <- vi_config_diagnose(option[keep], allow_unknown = TRUE)
+  bad <- findings[nzchar(findings$reason), , drop = FALSE]
+  if (nrow(bad)) .vi_cfg_stop("CONFIG_INVALID", paste(bad$path[[1L]], bad$reason[[1L]]))
   invisible(TRUE)
 }
 

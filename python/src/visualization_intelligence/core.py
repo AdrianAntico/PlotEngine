@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 import polars as pl
 from ._data import VIError, encode_frame, decode_frame
 from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay, _theme_design
+from .basis import refuse as _refuse_native
 
 # Session authorization. A copied context or a closed scope keeps its own value.
 _trust: contextvars.ContextVar[bool] = contextvars.ContextVar('visualizationintelligence_trust', default=False)
@@ -246,6 +247,8 @@ class Chart:
                   x_formatter: Any = _UNSET, y_formatter: Any = _UNSET, z_formatter: Any = _UNSET, secondary_formatter: Any = _UNSET, tooltip_formatter: Any = _UNSET, tooltip_digits: Any = _UNSET, description: Any = _UNSET,
                   design: Any = _UNSET, theme: Any = _UNSET, series: Any = _UNSET, line_type: Any = _UNSET, on_click: Any = _UNSET, on_hover: Any = _UNSET,
                   native: dict | None = None) -> 'Chart':
+        if native:
+            _refuse_native(native)
         values={k:v for k,v in locals().items() if k not in ('self','native') and v is not _UNSET}
         active_registry=self._designs
         if theme is not _UNSET:

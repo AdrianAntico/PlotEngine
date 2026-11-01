@@ -64,7 +64,7 @@
  })
  option$media <- .vi_orient_media(option$media)
  if(length(native)) {
-  after<-vi_resolve_config(defaults=option,user=native,allow_unknown=TRUE)$option
+  after<-.vi_basis_resolve(defaults=option,user=native,allow_unknown=TRUE,validate=TRUE)$option
   .vi_config_mapping_check(option,after);option<-after
  }
  option

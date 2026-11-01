@@ -1,0 +1,5 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+forest:label,label,string,family,,,,false,authored,,false,Forest row label column.,Pass one column name.,study
+forest:estimate,estimate,string,family,,,,false,authored,,false,Forest estimate column.,Pass one column name.,estimate
+forest:lower,lower,string,family,,,,false,authored,,false,Forest lower-bound column.,Pass one column name.,lower
+forest:upper,upper,string,family,,,,false,authored,,false,Forest upper-bound column.,Pass one column name.,upper

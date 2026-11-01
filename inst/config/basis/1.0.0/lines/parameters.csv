@@ -1,0 +1,4 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+lines:smooth,smooth,boolean,family,,,,true,authored,series.smooth,false,Line smoothing.,Pass TRUE or FALSE.,false
+lines:show_symbol,show_symbol,boolean,family,,,,true,adaptive,series.showSymbol,false,Line point symbols.,Pass TRUE or FALSE.,true
+lines:line_width,line_width,number,family,0,100,,true,authored,series.lineStyle.width,false,Line width in pixels.,Pass a number from 0 through 100.,2

@@ -1,0 +1,2 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+areas:opacity,opacity,number,family,0,1,,true,authored,series.areaStyle.opacity,false,Area fill opacity.,Pass a number from 0 through 1.,0.55

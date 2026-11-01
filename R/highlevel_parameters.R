@@ -117,7 +117,12 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
     if(inherits(theme,"vi_theme_spec")) .vi_theme_check(theme) else if(inherits(theme,"vi_config_theme"))
       theme<-.vi_parameter_component(theme,vi_config_theme,"vi_config_theme","theme") else
       .vi_parameter_error("theme","requires a preset or reusable theme","Use vi_theme(), vi_config_theme(), a preset string, or NULL for renderer defaults")
-    vi_resolve_config(theme=theme,defaults=FALSE,allow_unknown=TRUE)
+    # Role patches are checked as axis and series fields. This does not walk
+    # the ECharts schema. vi_resolve_config() remains available on demand.
+    normalized <- .vi_cfg_as_theme(theme)
+    if (length(normalized$option)) .vi_basis_refuse(vi_config_diagnose(normalized$option, allow_unknown = TRUE))
+    if (length(normalized$axis)) .vi_basis_refuse(vi_config_diagnose(list(xAxis = list(normalized$axis)), allow_unknown = TRUE))
+    if (length(normalized$series)) .vi_basis_refuse(vi_config_diagnose(list(series = list(normalized$series)), allow_unknown = TRUE))
     theme
   },error=function(e) {
     if(inherits(e,"vi_parameter_error"))stop(e)

@@ -1,0 +1,4 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+bars:bar_width,bar_width,,family,,,,true,authored,series.barWidth,false,Bar width.,Pass a number or a percent string.,40%
+bars:stack,stack,string,family,,,,true,authored,series.stack,false,Bar stack group.,Pass one stack name.,total
+bars:orientation,orientation,string,family,,,bars:orientation,true,authored,xAxis.type,false,Bar orientation. Horizontal keeps the R navigator on the value axis.,Use vertical or horizontal.,vertical

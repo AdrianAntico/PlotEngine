@@ -1,0 +1,5 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+candles:open,open,string,family,,,,false,authored,,false,Open-price column. The column is scientific data and is not stored in this table.,Pass one column name.,open
+candles:close,close,string,family,,,,false,authored,,false,Close-price column.,Pass one column name.,close
+candles:low,low,string,family,,,,false,authored,,false,Low-price column.,Pass one column name.,low
+candles:high,high,string,family,,,,false,authored,,false,High-price column.,Pass one column name.,high

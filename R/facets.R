@@ -89,8 +89,8 @@
  # Resolve only the tiny axis trees. Full data/callback options are not walked
  # a second time; native NULL/clear/replace intent is reapplied at top priority.
  user<-native[intersect(names(native),names(axes))]
- resolved<-vi_resolve_config(user=user,family=vi_config_family(option=axes),
-  reusable=vi_config_reuse("facet-shared-display",bounds),defaults=FALSE,allow_unknown=TRUE)$option
+ resolved<-.vi_basis_resolve(user=user,family=vi_config_family(option=axes),
+  reusable=vi_config_reuse("facet-shared-display",bounds),defaults=FALSE,allow_unknown=TRUE,validate=TRUE)$option
  for(n in names(axes))option[n]<-list(resolved[[n]])
  option
 }

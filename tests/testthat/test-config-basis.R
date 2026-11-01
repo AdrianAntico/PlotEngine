@@ -1,0 +1,96 @@
+# The configuration basis is the ordinary validation path.
+# vi_resolve_config() remains the on-demand schema diagnostic.
+
+test_that("basis cells are atomic and parameter ids are unique", {
+  params <- vi_config_parameters()
+  expect_gt(nrow(params), 1000)
+  expect_equal(anyDuplicated(params$parameter_id), 0L)
+  for (column in names(params)) {
+    values <- params[[column]]
+    values <- values[!is.na(values) & nzchar(values)]
+    expect_false(any(startsWith(values, "{") | startsWith(values, "[")), label = column)
+  }
+  release <- data.table::fread(
+    system.file("config", "basis", "1.0.0", "release.csv", package = "VisualizationIntelligence"),
+    colClasses = "character"
+  )
+  expect_identical(release$basis_version[[1L]], "1.0.0")
+  expect_identical(release$echarts[[1L]], "6.1.0")
+})
+
+test_that("a family view keeps that family plus the shared tables", {
+  candles <- vi_config_parameters("candles")
+  expect_true(all(candles$family %in% c("candles", "common", "vi")))
+  expect_true(any(candles$family == "candles"))
+  expect_false(any(candles$family == "lines"))
+  zoom <- vi_config_parameter("vi:zoom")
+  expect_true(all(c("boolean", "string") %in% zoom$accepted_types))
+  expect_true(all(c("x", "y", "both", "none") %in% zoom$allowed_values))
+})
+
+test_that("diagnosis refuses known bad values and keeps unknown native fields", {
+  title <- vi_config_diagnose(list(title = list(text = c("a", "b"))))
+  expect_true(any(title$path == "title.text" & title$reason == "expected a single value"))
+  xmin <- vi_config_diagnose(list(xAxis = list(min = Inf)))
+  expect_true(any(xmin$path == "xAxis.min" & xmin$reason == "non-finite numbers are refused"))
+  grid <- vi_config_diagnose(list(grid = list(left = list(1, 2))))
+  expect_true(any(grid$path == "grid.left" & grid$reason == "expected an option object"))
+  item <- vi_config_diagnose(list(series = list(list(itemStyle = "nope"))))
+  expect_equal(sum(nzchar(item$reason)), 0L)
+  data <- vi_config_diagnose(list(series = list(list(data = c(1, Inf)))))
+  expect_true(any(data$path == "series[0].data" & data$reason == "non-finite numbers are refused"))
+  kept <- vi_config_diagnose(list(customFutureOption = 1), allow_unknown = TRUE)
+  expect_true(any(kept$path == "customFutureOption" & !nzchar(kept$reason)))
+  refused <- vi_config_diagnose(list(customFutureOption = 1), allow_unknown = FALSE)
+  expect_true(any(refused$path == "customFutureOption" & refused$reason == "unknown option"))
+  span <- vi_config_diagnose(list(yAxis = list(min = 5, max = 1)))
+  expect_true(any(grepl("cannot exceed", span$reason)))
+})
+
+test_that("an invalid native edit is refused and the chart stays unchanged", {
+  dt <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
+  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  before <- vi_plot_option(chart)
+  expect_error(
+    vi_customize(chart, native = list(title = list(text = c("a", "b")))),
+    "CONFIG_INVALID"
+  )
+  expect_identical(vi_plot_option(chart), before)
+})
+
+test_that("inspection reports resolved fields without copying observations", {
+  dt <- data.table::data.table(x = 1:6, y = 1:6)
+  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  fields <- vi_config_inspect(chart)
+  expect_true("title" %in% fields$path)
+  expect_identical(vi_config_inspect(chart, "title.text")$resolved, "Line")
+  expect_false(any(grepl("1, 2, 3, 4, 5, 6", fields$resolved)))
+  cand <- data.table::data.table(
+    day = as.Date("2026-03-02") + 0:5,
+    open = c(10, 11, 12, 13, 14, 15),
+    close = c(11, 12, 11, 14, 13, 16),
+    low = c(9, 10, 10, 12, 12, 14),
+    high = c(12, 13, 13, 15, 15, 17)
+  )
+  candles <- Candles(cand, "day", title = "Candle")
+  one <- vi_config_inspect(candles, "series[0].data")
+  expect_match(one$resolved, "^array\\(")
+  expect_false(grepl("10", one$resolved))
+})
+
+test_that("ordinary charts match the schema resolver and clear a heatmap label sentinel", {
+  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env$basis_oracle <- TRUE
+  env$basis_oracle_stop <- TRUE
+  on.exit({
+    env$basis_oracle <- NULL
+    env$basis_oracle_stop <- NULL
+  }, add = TRUE)
+  dt <- data.table::data.table(x = 1:6, y = seq(2, 4, length.out = 6), g = rep(c("a", "b"), 3))
+  expect_s3_class(Lines(dt, x = "x", y = "y", title = "Line"), "vi_visualization")
+  expect_s3_class(Bars(dt, x = "g", y = "y", title = "Bar"), "vi_visualization")
+  heat <- data.table::data.table(x = rep(letters[1:4], each = 4), y = rep(letters[1:4], 4), z = 1:16)
+  option <- vi_plot_option(Heatmap(heat, XVar = "x", YVar = "y", ZVar = "z", title = "Heat"))
+  expect_null(option$series[[1L]]$label$color)
+  expect_false(inherits(option$series[[1L]]$label$color, "vi_null"))
+})

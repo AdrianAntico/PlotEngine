@@ -1,0 +1,886 @@
+# Configuration basis 1.0.0.
+# Ordinary construction validates the parameters the caller supplied by joining
+# atomic family and common tables. Trusted defaults, themes, and generated
+# presentation are applied by a structural merge. Scientific arrays stay leaves.
+# vi_resolve_config() remains the on-demand schema diagnostic.
+
+.vi_basis_version <- "1.0.0"
+
+.vi_basis_root <- function() {
+  path <- system.file("config", "basis", .vi_basis_version, package = "VisualizationIntelligence")
+  if (!nzchar(path)) {
+    dev <- Sys.getenv("VI_SOURCE_ROOT", unset = "")
+    if (nzchar(dev)) path <- file.path(dev, "inst", "config", "basis", .vi_basis_version)
+  }
+  if (!nzchar(path) || !dir.exists(path)) {
+    stop("CONFIG_BASIS: the configuration basis is not installed.", call. = FALSE)
+  }
+  path
+}
+
+.vi_basis_read <- function(path) {
+  data.table::fread(path, colClasses = "character", na.strings = NULL, showProgress = FALSE, data.table = TRUE)
+}
+
+.vi_basis_load <- function() {
+  cached <- .vi_cfg_env$basis
+  if (is.list(cached) && identical(cached$version, .vi_basis_version)) return(cached)
+  root <- .vi_basis_root()
+  files <- sort(list.files(root, pattern = "^parameters\\.csv$", recursive = TRUE, full.names = TRUE))
+  if (!length(files)) stop("CONFIG_BASIS: parameter tables are missing.", call. = FALSE)
+  parts <- lapply(files, function(file) {
+    table <- .vi_basis_read(file)
+    table[, family := basename(dirname(file))]
+    table
+  })
+  parameters <- data.table::rbindlist(parts, use.names = TRUE, fill = TRUE)
+  types <- .vi_basis_read(file.path(root, "types.csv"))
+  allowed <- .vi_basis_read(file.path(root, "allowed_values.csv"))
+  constraints <- .vi_basis_read(file.path(root, "constraints.csv"))
+  applicability <- .vi_basis_read(file.path(root, "applicability.csv"))
+  release <- .vi_basis_read(file.path(root, "release.csv"))
+  flags <- types[, .(
+    accepts_any = any(accepted_type == "any"),
+    accepts_object = any(accepted_type == "object"),
+    accepts_array = any(accepted_type == "array"),
+    accepts_string = any(accepted_type == "string"),
+    accepts_number = any(accepted_type == "number"),
+    accepts_boolean = any(accepted_type == "boolean"),
+    accepts_function = any(accepted_type == "function")
+  ), by = parameter_id]
+  native <- parameters[default_source == "native"]
+  native <- native[!duplicated(property_path)]
+  data.table::setkey(native, property_path)
+  data.table::setkey(parameters, parameter_id)
+  data.table::setkey(flags, parameter_id)
+  cached <- list(
+    version = .vi_basis_version,
+    release = release,
+    parameters = parameters,
+    types = types,
+    allowed = allowed,
+    constraints = constraints,
+    applicability = applicability,
+    flags = flags,
+    native = native
+  )
+  .vi_cfg_env$basis <- cached
+  cached
+}
+
+.vi_basis_family_ids <- function(basis, family) {
+  if (is.null(family) || !nzchar(family)) return(basis$parameters$parameter_id)
+  requested <- family
+  extra <- basis$applicability[family == requested]$parameter_id
+  basis$parameters[family %in% c("common", "vi", requested) | parameter_id %in% extra]$parameter_id
+}
+
+#' List configuration parameters.
+#'
+#' The result is a read-only copy of the atomic basis. \code{family} keeps the
+#' common table, the shared VI arguments, that family's table, and parameters
+#' explicitly applicable to the family.
+#' @param family Optional chart family such as \code{"candles"} or \code{"lines"}.
+#' @return A data frame. Cells are atomic. Scientific observations are not rows.
+#' @export
+vi_config_parameters <- function(family = NULL) {
+  if (!is.null(family) && (!is.character(family) || length(family) != 1L || is.na(family) || !nzchar(family))) {
+    stop("CONFIG_BASIS: family must be one chart family name.", call. = FALSE)
+  }
+  basis <- .vi_basis_load()
+  if (is.null(family)) {
+    out <- data.table::copy(basis$parameters)
+  } else {
+    requested <- family
+    extra <- basis$applicability[family == requested]$parameter_id
+    out <- data.table::copy(basis$parameters[family %in% c("common", "vi", requested) | parameter_id %in% extra])
+  }
+  data.table::setorderv(out, c("family", "property_path"))
+  data.table::setDF(out)
+  out
+}
+
+#' Describe one configuration parameter.
+#'
+#' @param id Parameter id such as \code{"common:title.text"} or \code{"vi:zoom"}.
+#' @return A list with the parameter, accepted types, allowed values, constraints,
+#'   description, example, and diagnostic guidance.
+#' @export
+vi_config_parameter <- function(id) {
+  if (!is.character(id) || length(id) != 1L || is.na(id) || !nzchar(id)) {
+    stop("CONFIG_BASIS: id must be one parameter id.", call. = FALSE)
+  }
+  basis <- .vi_basis_load()
+  row <- basis$parameters[parameter_id == id]
+  if (!nrow(row)) stop("CONFIG_BASIS: unknown parameter.", call. = FALSE)
+  record <- as.list(row[1L])
+  record$accepted_types <- basis$types[parameter_id == id]$accepted_type
+  rule <- record$allowed_rule_id
+  record$allowed_values <- if (nzchar(rule)) basis$allowed[parameter_id == rule]$value else character()
+  related <- basis$constraints[left_parameter_id == id | right_parameter_id == id]
+  record$constraints <- if (nrow(related)) data.table::setDF(data.table::copy(related)) else NULL
+  record
+}
+
+.vi_basis_option_of <- function(chart) {
+  if (inherits(chart, "vi_visualization")) return(vi_plot_option(chart))
+  if (inherits(chart, "vi_chart") && is.list(chart$option)) return(chart$option)
+  stop("CONFIG_BASIS: inspect a vi_visualization or vi_chart.", call. = FALSE)
+}
+
+.vi_basis_at <- function(option, path) {
+  if (!nzchar(path)) return(option)
+  steps <- .vi_cfg_parse_path(path)
+  node <- option
+  for (step in steps) {
+    if (!is.list(node)) return(NULL)
+    node <- node[[step$key]]
+    if (is.null(node)) return(NULL)
+    if (!is.na(step$index)) {
+      elements <- if (.vi_cfg_is_object(node)) list(node) else node
+      at <- step$index + 1L
+      if (at < 1L || at > length(elements)) return(NULL)
+      node <- elements[[at]]
+    }
+  }
+  node
+}
+
+.vi_basis_summarize <- function(value) {
+  if (is.null(value)) return("null")
+  if (inherits(value, "JS_EVAL")) return("function")
+  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
+    return(paste0("array(", length(value), ")"))
+  }
+  if (is.atomic(value) && length(value) > 8L) return(paste0(typeof(value), "[", length(value), "]"))
+  if (.vi_cfg_is_object(value)) return(paste0("object(", paste(names(value), collapse = ", "), ")"))
+  if (is.list(value)) return(paste0("array(", length(value), ")"))
+  paste(as.character(value), collapse = ", ")
+}
+
+#' Inspect resolved configuration for an existing chart.
+#'
+#' Scalar presentation values are returned as stored. Scientific arrays are
+#' described by length so inspection does not copy the observations.
+#' @param chart A vi_visualization or vi_chart.
+#' @param path Optional ECharts path such as \code{"title.text"} or \code{"yAxis.min"}.
+#'   NULL lists the resolved root fields.
+#' @return A data frame of resolved fields, or one row when \code{path} is set.
+#' @export
+vi_config_inspect <- function(chart, path = NULL) {
+  option <- .vi_basis_option_of(chart)
+  basis <- .vi_basis_load()
+  family <- if (is.list(chart$specification)) chart$specification$family else NULL
+  if (!is.null(path)) {
+    if (!is.character(path) || length(path) != 1L || is.na(path) || !nzchar(path)) {
+      stop("CONFIG_BASIS: path must be one option path.", call. = FALSE)
+    }
+    .vi_cfg_parse_path(path)
+    property <- gsub("\\[[0-9]+\\]", "", path, perl = TRUE)
+    known <- basis$native[property_path == property]
+    value <- .vi_basis_at(option, path)
+    out <- data.frame(
+      path = path,
+      property_path = property,
+      parameter_id = if (nrow(known)) known$parameter_id[[1L]] else NA_character_,
+      family = if (!is.null(family)) as.character(family)[[1L]] else NA_character_,
+      resolved = .vi_basis_summarize(value),
+      description = if (nrow(known)) known$description[[1L]] else NA_character_,
+      stringsAsFactors = FALSE
+    )
+    return(out)
+  }
+  keys <- names(option)
+  if (!length(keys)) {
+    return(data.frame(path = character(), resolved = character(), parameter_id = character(), stringsAsFactors = FALSE))
+  }
+  rows <- lapply(keys, function(key) {
+    known <- basis$native[property_path == key]
+    data.frame(
+      path = key,
+      property_path = key,
+      parameter_id = if (nrow(known)) known$parameter_id[[1L]] else NA_character_,
+      family = if (!is.null(family)) as.character(family)[[1L]] else NA_character_,
+      resolved = .vi_basis_summarize(option[[key]]),
+      description = if (nrow(known)) known$description[[1L]] else NA_character_,
+      stringsAsFactors = FALSE
+    )
+  })
+  do.call(rbind, rows)
+}
+
+.vi_basis_finite <- function(value) {
+  raw <- value
+  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) raw <- unlist(value, use.names = FALSE)
+  if (!is.numeric(raw)) return(NA)
+  !any(is.infinite(raw) | is.nan(raw))
+}
+
+.vi_basis_kind <- function(value) {
+  if (inherits(value, "JS_EVAL")) return("function")
+  if (inherits(value, c("Date", "POSIXt", "difftime"))) return("string")
+  if (is.character(value)) return("string")
+  if (is.numeric(value)) return("number")
+  if (is.logical(value)) return("boolean")
+  NA_character_
+}
+
+.vi_basis_push <- function(rows, path, value_type, element_type, value_length, value_text, value_number, finite, hostile) {
+  rows[[length(rows) + 1L]] <- list(
+    path = path,
+    value_type = value_type,
+    element_type = element_type,
+    value_length = value_length,
+    value_text = value_text,
+    value_number = value_number,
+    finite = finite,
+    hostile = if (is.null(hostile)) "" else hostile
+  )
+  rows
+}
+
+# Classify this node only. Flatten visits children, so a recursive hostile
+# search here would walk every descendant once per ancestor.
+.vi_basis_hostile_here <- function(value) {
+  if (is.null(value) || inherits(value, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime"))) {
+    return(NULL)
+  }
+  if (is.data.frame(value)) return("tabular values are not ECharts options")
+  if (is.factor(value)) return("factors are not ECharts values")
+  if (inherits(value, "integer64")) return("integer64 is not an ECharts value")
+  if (!is.null(dim(value))) return("matrices and arrays are not flattened into options")
+  if (is.function(value) || is.language(value) || is.environment(value) || is.raw(value) || is.complex(value)) {
+    return("this R value cannot be an ECharts option")
+  }
+  NULL
+}
+
+.vi_basis_flatten <- function(value, path, rows) {
+  if (inherits(value, c("vi_clear", "vi_null")) || is.null(value)) {
+    return(.vi_basis_push(rows, path, "sentinel", "", 0L, "", NA_real_, NA, ""))
+  }
+  if (inherits(value, "vi_replace")) return(.vi_basis_flatten(value$value, path, rows))
+  hostile <- .vi_basis_hostile_here(value)
+  if (!is.null(hostile)) {
+    return(.vi_basis_push(rows, path, "hostile", "", 0L, "", NA_real_, NA, hostile))
+  }
+  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
+    sample <- if (.vi_cfg_is_tuple_grid(value)) unlist(value, use.names = FALSE) else value[[1L]]
+    element <- .vi_basis_kind(sample)
+    if (is.na(element)) element <- "object"
+    return(.vi_basis_push(rows, path, "array", element, length(value), paste0("array(", length(value), ")"), NA_real_, .vi_basis_finite(value), ""))
+  }
+  if (.vi_cfg_is_object(value)) {
+    rows <- .vi_basis_push(rows, path, "object", "", length(value), "object", NA_real_, NA, "")
+    for (nm in names(value)) {
+      child <- if (nzchar(path)) paste0(path, ".", nm) else nm
+      rows <- .vi_basis_flatten(value[[nm]], child, rows)
+    }
+    return(rows)
+  }
+  if (is.list(value)) {
+    objects <- length(value) && all(vapply(value, function(el) {
+      is.null(el) || .vi_cfg_is_object(el) || inherits(el, c("vi_clear", "vi_null", "vi_replace"))
+    }, logical(1)))
+    if (objects) {
+      rows <- .vi_basis_push(rows, path, "array", "object", length(value), paste0("array(", length(value), ")"), NA_real_, NA, "")
+      for (i in seq_along(value)) rows <- .vi_basis_flatten(value[[i]], paste0(path, "[", i - 1L, "]"), rows)
+      return(rows)
+    }
+    kind <- if (length(value)) .vi_basis_kind(value[[1L]]) else "array"
+    return(.vi_basis_push(rows, path, "array", if (is.na(kind)) "object" else kind, length(value), paste0("array(", length(value), ")"), NA_real_, .vi_basis_finite(value), ""))
+  }
+  kind <- .vi_basis_kind(value)
+  if (is.na(kind)) {
+    return(.vi_basis_push(rows, path, "hostile", "", length(value), "", NA_real_, NA, "this R value cannot be an ECharts option"))
+  }
+  text <- if (length(value) == 1L) as.character(value) else paste0(kind, "[", length(value), "]")
+  number <- if (identical(kind, "number") && length(value) == 1L) as.numeric(value) else NA_real_
+  .vi_basis_push(rows, path, kind, kind, length(value), text, number, .vi_basis_finite(value), "")
+}
+
+.vi_basis_parent_path <- function(path) {
+  property <- gsub("\\[[0-9]+\\]", "", path, perl = TRUE)
+  dot <- regexpr("\\.[^.]*$", property)
+  parent <- property
+  parent[is.na(dot) | dot < 1L] <- ""
+  hit <- !is.na(dot) & dot > 0L
+  if (any(hit)) parent[hit] <- substr(property[hit], 1L, dot[hit] - 1L)
+  parent
+}
+
+#' Diagnose explicit configuration without building a chart.
+#'
+#' Only the supplied option is checked. The check joins those paths to the
+#' basis and does not walk trusted defaults or scientific cells as rules.
+#' @param option A named native option list, or NULL.
+#' @param allow_unknown Keep paths the basis does not list. Known paths still
+#'   use their declared type.
+#' @return A data frame of refusals. An empty frame means the supplied option
+#'   satisfies the basis. Unknown paths are included with an empty reason when
+#'   they are kept.
+#' @export
+vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
+  if (!is.logical(allow_unknown) || length(allow_unknown) != 1L || is.na(allow_unknown)) {
+    stop("CONFIG_BASIS: allow_unknown must be TRUE or FALSE.", call. = FALSE)
+  }
+  if (is.null(option)) option <- list()
+  if (!.vi_cfg_is_object(option) && !(is.list(option) && !length(option))) {
+    stop("CONFIG_BASIS: option must be a named list.", call. = FALSE)
+  }
+  basis <- .vi_basis_load()
+  rows <- list()
+  if (length(option)) {
+    for (nm in names(option)) rows <- .vi_basis_flatten(option[[nm]], nm, rows)
+  }
+  empty <- data.frame(
+    path = character(), supplied_type = character(), supplied_value = character(),
+    expected = character(), family = character(), reason = character(),
+    suggestion = character(), parameter_id = character(), stringsAsFactors = FALSE
+  )
+  if (!length(rows)) return(empty)
+  supplied <- data.table::rbindlist(rows, use.names = TRUE, fill = TRUE)
+  supplied <- supplied[nzchar(path) & value_type != "sentinel"]
+  if (!nrow(supplied)) return(empty)
+  data.table::set(supplied, j = "property_path", value = gsub("\\[[0-9]+\\]", "", supplied$path, perl = TRUE))
+  data.table::set(supplied, j = "index_key", value = sub("\\.[^.]+$", "", supplied$path))
+  known <- basis$native[supplied, on = "property_path", nomatch = NA]
+  flags <- basis$flags[known, on = "parameter_id"]
+  filled <- function(column) {
+    value <- flags[[column]]
+    value[is.na(value)] <- FALSE
+    value
+  }
+  accepts_any <- filled("accepts_any")
+  accepts_object <- filled("accepts_object")
+  accepts_array <- filled("accepts_array")
+  accepts_string <- filled("accepts_string")
+  accepts_number <- filled("accepts_number")
+  accepts_boolean <- filled("accepts_boolean")
+  accepts_function <- filled("accepts_function")
+  path <- flags$path
+  value_type <- flags$value_type
+  element_type <- flags$element_type
+  value_length <- flags$value_length
+  value_text <- flags$value_text
+  value_number <- flags$value_number
+  finite <- flags$finite
+  hostile <- flags$hostile
+  parameter_id <- flags$parameter_id
+  family <- flags$family
+  accepted_type <- flags$accepted_type
+  minimum <- flags$minimum
+  maximum <- flags$maximum
+  allowed_rule_id <- flags$allowed_rule_id
+  index_key <- flags$index_key
+  known_id <- !is.na(parameter_id)
+  parent_path <- .vi_basis_parent_path(path)
+  parent_rows <- basis$native[data.table::data.table(property_path = parent_path), on = "property_path", nomatch = NA]
+  parent_open <- !is.na(parent_rows$node_open) & parent_rows$node_open == "true"
+  type_match <- accepts_any |
+    (value_type == "string" & accepts_string) |
+    (value_type == "number" & accepts_number) |
+    (value_type == "boolean" & accepts_boolean) |
+    (value_type == "function" & accepts_function) |
+    (value_type == "object" & accepts_object) |
+    (value_type == "array" & (accepts_array | accepts_any))
+  type_match[is.na(type_match)] <- FALSE
+  element_match <- accepts_any | !nzchar(element_type) |
+    (element_type == "number" & (accepts_number | accepts_any)) |
+    (element_type == "string" & (accepts_string | accepts_any)) |
+    (element_type == "boolean" & (accepts_boolean | accepts_any)) |
+    (element_type == "object" & (accepts_object | accepts_any)) |
+    (element_type == "function" & (accepts_function | accepts_any))
+  element_match[is.na(element_match)] <- FALSE
+  keep <- function(hit) {
+    hit[is.na(hit)] <- FALSE
+    hit
+  }
+  reason <- rep(NA_character_, nrow(flags))
+  hostile_hit <- !is.na(hostile) & nzchar(hostile)
+  reason[hostile_hit] <- hostile[hostile_hit]
+  open <- is.na(reason)
+  finite_hit <- keep(open & !is.na(finite) & !finite)
+  reason[finite_hit] <- "non-finite numbers are refused"
+  open <- is.na(reason)
+  unknown_hit <- keep(open & !known_id & !allow_unknown & !parent_open)
+  reason[unknown_hit] <- "unknown option"
+  open <- is.na(reason)
+  single <- value_type %in% c("string", "number", "boolean")
+  reason[keep(open & known_id & single & value_length > 1 & !accepts_array & !accepts_any)] <- "expected a single value"
+  open <- is.na(reason)
+  reason[keep(open & known_id & value_type == "array" & element_type != "object" & !accepts_array & !accepts_any)] <- "expected an option object"
+  open <- is.na(reason)
+  reason[keep(open & known_id & value_type == "array" & element_type == "object" & !accepts_array & !accepts_object & !accepts_any)] <- "expected an option object"
+  open <- is.na(reason)
+  reason[keep(open & known_id & value_type == "object" & !accepts_object & !accepts_any)] <- "value does not match the option schema"
+  open <- is.na(reason)
+  primitive <- value_type %in% c("string", "number", "boolean", "function")
+  reason[keep(open & known_id & primitive & value_length <= 1 & !type_match)] <- "value does not match the option schema"
+  open <- is.na(reason)
+  reason[keep(open & known_id & value_type == "array" & (accepts_array | accepts_any) & !element_match & !accepts_any)] <- "value does not match the option schema"
+  open <- is.na(reason)
+  min_ok <- !is.na(minimum) & nzchar(minimum)
+  min_hit <- open & known_id & value_type == "number" & value_length == 1 & min_ok & value_number < as.numeric(minimum)
+  min_hit[is.na(min_hit)] <- FALSE
+  if (any(min_hit)) reason[min_hit] <- paste0("is below ", minimum[min_hit])
+  open <- is.na(reason)
+  max_ok <- !is.na(maximum) & nzchar(maximum)
+  max_hit <- open & known_id & value_type == "number" & value_length == 1 & max_ok & value_number > as.numeric(maximum)
+  max_hit[is.na(max_hit)] <- FALSE
+  if (any(max_hit)) reason[max_hit] <- paste0("is above ", maximum[max_hit])
+  open <- is.na(reason)
+  ruled <- open & known_id & !is.na(allowed_rule_id) & nzchar(allowed_rule_id) & value_type == "string"
+  if (any(ruled)) {
+    ruled_rows <- data.table::data.table(allowed_rule_id = allowed_rule_id[ruled], value_text = value_text[ruled], path = path[ruled])
+    bad <- ruled_rows[!basis$allowed, on = .(allowed_rule_id = parameter_id, value_text = value)]
+    if (nrow(bad)) reason[path %in% bad$path & is.na(reason)] <- "is not an allowed value"
+  }
+  reason <- .vi_basis_apply_constraints(reason, parameter_id, value_number, value_length, index_key, basis)
+  suggestion <- rep("", length(reason))
+  named <- !is.na(reason)
+  suggestion[named & reason == "non-finite numbers are refused"] <- "Replace the non-finite number with a finite value."
+  suggestion[named & reason == "expected a single value"] <- "Supply one value."
+  suggestion[named & reason == "expected an option object"] <- "Supply one declared scalar or a named option object."
+  suggestion[named & reason == "unknown option"] <- "Remove the field, or construct the chart with unknown native fields kept."
+  suggestion[named & reason == "value does not match the option schema"] <- "Supply one of the accepted types for this property."
+  suggestion[named & reason == "is not an allowed value"] <- "Use one of the listed allowed values."
+  below <- named & startsWith(reason, "is below")
+  above <- named & startsWith(reason, "is above")
+  if (any(below)) suggestion[below] <- paste0("Use a value of at least ", minimum[below], ".")
+  if (any(above)) suggestion[above] <- paste0("Use a value of at most ", maximum[above], ".")
+  unknown_keep <- is.na(parameter_id) & (allow_unknown | parent_open)
+  refused_keep <- !is.na(reason)
+  if (!any(unknown_keep) && !any(refused_keep)) return(empty)
+  expected <- ifelse(!is.na(accepted_type) & nzchar(accepted_type), accepted_type, "see types")
+  family_out <- ifelse(is.na(family), "common", family)
+  parts <- list()
+  if (any(refused_keep)) {
+    parts[[length(parts) + 1L]] <- data.frame(
+      path = path[refused_keep], supplied_type = value_type[refused_keep], supplied_value = value_text[refused_keep],
+      expected = expected[refused_keep], family = family_out[refused_keep], reason = reason[refused_keep],
+      suggestion = suggestion[refused_keep], parameter_id = parameter_id[refused_keep], stringsAsFactors = FALSE
+    )
+  }
+  if (any(unknown_keep)) {
+    parts[[length(parts) + 1L]] <- data.frame(
+      path = path[unknown_keep], supplied_type = value_type[unknown_keep], supplied_value = value_text[unknown_keep],
+      expected = "", family = rep("common", sum(unknown_keep)), reason = "", suggestion = "",
+      parameter_id = rep(NA_character_, sum(unknown_keep)), stringsAsFactors = FALSE
+    )
+  }
+  do.call(rbind, parts)
+}
+
+.vi_basis_apply_constraints <- function(reason, parameter_id, value_number, value_length, index_key, basis) {
+  rules <- basis$constraints
+  if (!nrow(rules) || !length(reason)) return(reason)
+  open <- is.na(reason) & !is.na(parameter_id)
+  if (!any(open)) return(reason)
+  for (i in seq_len(nrow(rules))) {
+    left_id <- rules$left_parameter_id[[i]]
+    left <- which(open & !is.na(parameter_id) & parameter_id == left_id)
+    if (!length(left)) next
+    operator <- rules$operator[[i]]
+    if (identical(operator, "count_gte")) {
+      limit <- as.numeric(rules$right_literal[[i]])
+      shorter <- value_length[left] < limit
+      shorter[is.na(shorter)] <- FALSE
+      hit <- left[shorter]
+      if (length(hit)) {
+        reason[hit] <- rules$diagnostic[[i]]
+        open[hit] <- FALSE
+      }
+      next
+    }
+    right_id <- rules$right_parameter_id[[i]]
+    if (!is.character(right_id) || !nzchar(right_id) || !operator %in% c("lte", "gte", "lt", "gt")) next
+    right <- which(open & !is.na(parameter_id) & parameter_id == right_id)
+    if (!length(right)) next
+    right_key <- index_key[right]
+    for (j in left) {
+      match_at <- match(index_key[[j]], right_key)
+      if (is.na(match_at)) next
+      left_value <- value_number[[j]]
+      right_value <- value_number[[right[[match_at]]]]
+      if (is.na(left_value) || is.na(right_value)) next
+      bad <- if (operator == "lte") left_value > right_value else if (operator == "lt") left_value >= right_value else if (operator == "gte") left_value < right_value else left_value <= right_value
+      if (isTRUE(bad)) {
+        reason[[j]] <- rules$diagnostic[[i]]
+        open[[j]] <- FALSE
+      }
+    }
+  }
+  reason
+}
+
+.vi_basis_refuse <- function(findings) {
+  bad <- findings[nzchar(findings$reason), , drop = FALSE]
+  if (!nrow(bad)) return(invisible(findings))
+  detail <- paste(bad$path, bad$reason)
+  .vi_cfg_stop("CONFIG_INVALID", paste(detail, collapse = "; "))
+}
+
+.vi_basis_copy <- function(x) {
+  if (inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "Date", "POSIXt", "difftime")) || !is.list(x)) return(x)
+  if (inherits(x, "vi_replace")) {
+    return(structure(list(value = .vi_basis_copy(x$value)), class = c("vi_replace", "list")))
+  }
+  if (.vi_cfg_is_tuple_grid(x) || .vi_cfg_is_scalar_array(x)) return(x[seq_along(x)])
+  y <- lapply(x, .vi_basis_copy)
+  if (!is.null(names(x))) names(y) <- names(x)
+  y
+}
+
+# Plant a trusted defaults tree. The schema resolver merges that tree from an
+# empty list, so nested vi_null becomes JSON null and vi_clear drops its key.
+# A structural copy would keep those sentinels. Tuple grids and category
+# arrays stay leaves; this walk does not visit scientific observations.
+.vi_basis_materialize <- function(x) {
+  if (is.null(x) || inherits(x, "vi_null")) return(NULL)
+  if (inherits(x, "vi_replace")) return(.vi_basis_materialize(x$value))
+  if (inherits(x, c("JS_EVAL", "vi_clear", "Date", "POSIXt", "difftime")) || !is.list(x)) return(x)
+  if (.vi_cfg_is_tuple_grid(x) || .vi_cfg_is_scalar_array(x)) return(x[seq_along(x)])
+  if (.vi_cfg_is_object(x)) {
+    y <- list()
+    for (nm in names(x)) {
+      item <- x[[nm]]
+      if (inherits(item, "vi_clear")) next
+      if (is.null(item) || inherits(item, "vi_null")) {
+        y[nm] <- list(NULL)
+        next
+      }
+      if (inherits(item, "vi_replace")) {
+        y[[nm]] <- .vi_basis_materialize(item$value)
+        next
+      }
+      y[[nm]] <- .vi_basis_materialize(item)
+    }
+    return(y)
+  }
+  if (.vi_cfg_components_of(x)) {
+    out <- vector("list", length(x))
+    for (i in seq_along(x)) {
+      el <- x[[i]]
+      if (inherits(el, "vi_clear")) {
+        .vi_cfg_stop("CONFIG_LAYER", "clear a component with a path or omit it; array holes are not shifted")
+      }
+      if (is.null(el) || inherits(el, "vi_null")) {
+        out[i] <- list(NULL)
+      } else if (inherits(el, "vi_replace")) {
+        out[[i]] <- .vi_basis_materialize(el$value)
+      } else {
+        out[[i]] <- .vi_basis_materialize(el)
+      }
+    }
+    return(out)
+  }
+  .vi_basis_copy(x)
+}
+
+.vi_basis_note <- function(own, path, mode) {
+  if (is.null(own) || !nzchar(path)) return(invisible(NULL))
+  own[[path]] <- mode
+  parent <- path
+  repeat {
+    parent <- .vi_cfg_path_parent(parent)
+    if (!nzchar(parent)) break
+    current <- own[[parent]]
+    if (identical(current, "tree") || identical(current, "branch")) break
+    if (is.null(current)) own[[parent]] <- "branch"
+  }
+  invisible(NULL)
+}
+
+.vi_basis_blocked <- function(own, path, merging_object) {
+  if (is.null(own) || !nzchar(path)) return(FALSE)
+  mode <- own[[path]]
+  if (identical(mode, "leaf") || identical(mode, "tree")) return(TRUE)
+  if (!merging_object && identical(mode, "branch")) return(TRUE)
+  parent <- path
+  repeat {
+    parent <- .vi_cfg_path_parent(parent)
+    if (!nzchar(parent)) return(FALSE)
+    if (identical(own[[parent]], "tree")) return(TRUE)
+  }
+}
+
+.vi_basis_merge_components <- function(base, patch, layer_path, components, seeds, role, own, record, respect, state) {
+  patch_object <- .vi_cfg_is_object(patch)
+  base_elems <- if (.vi_cfg_is_object(base)) list(base) else if (.vi_cfg_components_of(base)) base else list()
+  patch_elems <- if (patch_object) list(patch) else patch
+  out <- vector("list", length(patch_elems))
+  seed <- if (identical(role, "axis")) seeds$axis else if (identical(role, "series")) seeds$series else NULL
+  for (i in seq_along(patch_elems)) {
+    el_path <- paste0(layer_path, "[", i - 1L, "]")
+    el <- patch_elems[[i]]
+    if (is.null(el) || inherits(el, "vi_null")) {
+      if (respect && .vi_basis_blocked(own, el_path, FALSE)) {
+        if (i <= length(base_elems)) out[[i]] <- base_elems[[i]]
+        if (!is.null(state)) state$displaced <- unique(c(state$displaced, el_path))
+        next
+      }
+      out[i] <- list(NULL)
+      if (record) .vi_basis_note(own, el_path, "tree")
+      next
+    }
+    if (inherits(el, "vi_clear")) {
+      .vi_cfg_stop("CONFIG_LAYER", "clear a component with a path or omit it; array holes are not shifted")
+    }
+    replacing <- inherits(el, "vi_replace")
+    if (replacing) el <- el$value
+    lower <- if (i <= length(base_elems)) base_elems[[i]] else NULL
+    if (replacing || is.null(lower) || !.vi_cfg_is_object(lower) || !.vi_cfg_is_object(el)) {
+      if (respect && .vi_basis_blocked(own, el_path, FALSE)) {
+        if (i <= length(base_elems)) out[[i]] <- base_elems[[i]]
+        if (!is.null(state)) state$displaced <- unique(c(state$displaced, el_path))
+        next
+      }
+      if (!replacing && (is.null(lower) || !.vi_cfg_is_object(lower)) && .vi_cfg_is_object(el)) {
+        lower <- if (is.null(seed) || !length(seed)) list() else .vi_basis_copy(seed)
+        out[[i]] <- .vi_basis_merge(lower, el, components, seeds, own, record, respect, state, el_path)
+      } else {
+        out[[i]] <- .vi_basis_copy(el)
+        if (record) .vi_basis_note(own, el_path, "tree")
+      }
+      next
+    }
+    out[[i]] <- .vi_basis_merge(lower, el, components, seeds, own, record, respect, state, el_path)
+  }
+  if (patch_object && length(out) == 1L) out[[1L]] else out
+}
+
+.vi_basis_merge <- function(base, patch, components, seeds, own, record, respect, state, path = "") {
+  if (inherits(patch, "vi_replace")) patch <- patch$value
+  if (is.null(patch) && !nzchar(path)) return(base)
+  if (is.list(patch) && !is.data.frame(patch) && !length(patch) && !inherits(patch, c("vi_clear", "vi_null", "vi_replace"))) {
+    return(base)
+  }
+  if (!.vi_cfg_is_object(patch)) .vi_cfg_stop("CONFIG_LAYER", "an option layer must be a named list")
+  if (!.vi_cfg_is_object(base)) base <- list()
+  axis_keys <- if (is.null(seeds$axis_keys)) character() else seeds$axis_keys
+  for (nm in names(patch)) {
+    child <- if (nzchar(path)) paste0(path, ".", nm) else nm
+    item <- patch[[nm]]
+    if (inherits(item, "vi_clear")) {
+      if (respect && .vi_basis_blocked(own, child, FALSE)) {
+        if (!is.null(state)) state$displaced <- unique(c(state$displaced, child))
+        next
+      }
+      base[[nm]] <- NULL
+      if (!is.null(state)) state$cleared <- unique(c(state$cleared, child))
+      if (record) .vi_basis_note(own, child, "tree")
+      next
+    }
+    if (is.null(item) || inherits(item, "vi_null")) {
+      if (respect && .vi_basis_blocked(own, child, FALSE)) {
+        if (!is.null(state)) state$displaced <- unique(c(state$displaced, child))
+        next
+      }
+      base[nm] <- list(NULL)
+      if (record) .vi_basis_note(own, child, "tree")
+      next
+    }
+    replacing <- inherits(item, "vi_replace")
+    if (replacing) item <- item$value
+    merging_object <- !replacing && .vi_cfg_is_object(item) && (is.null(base[[nm]]) || .vi_cfg_is_object(base[[nm]]))
+    component <- !replacing && nm %in% components && (.vi_cfg_is_object(item) || .vi_cfg_components_of(item))
+    if (respect && .vi_basis_blocked(own, child, merging_object || component)) {
+      if (!is.null(state)) state$displaced <- unique(c(state$displaced, child))
+      next
+    }
+    if (component) {
+      role <- if (nm %in% axis_keys) "axis" else if (identical(nm, "series")) "series" else NULL
+      base[nm] <- list(.vi_basis_merge_components(base[[nm]], item, child, components, seeds, role, own, record, respect, state))
+      next
+    }
+    if (merging_object) {
+      if (is.null(base[[nm]])) base[[nm]] <- list()
+      base[[nm]] <- .vi_basis_merge(base[[nm]], item, components, seeds, own, record, respect, state, child)
+      next
+    }
+    base[nm] <- list(.vi_basis_copy(item))
+    if (record) .vi_basis_note(own, child, "tree")
+  }
+  base
+}
+
+.vi_basis_theme_option <- function(option, theme, components, seeds, state, stack = character(), depth = 0L) {
+  if (is.null(theme)) return(option)
+  if (depth > 12L) .vi_cfg_stop("CONFIG_THEME", "theme inheritance is deeper than 12")
+  theme <- .vi_cfg_as_theme(theme)
+  if (!is.null(theme$name)) {
+    if (theme$name %in% stack) .vi_cfg_stop("CONFIG_THEME", paste("theme cycle at", theme$name))
+    stack <- c(stack, theme$name)
+  }
+  for (parent in .vi_cfg_theme_parents(theme$extends)) {
+    option <- .vi_basis_theme_option(option, parent, components, seeds, state, stack, depth + 1L)
+  }
+  if (length(theme$option)) {
+    option <- .vi_basis_merge(option, theme$option, components, seeds, NULL, FALSE, FALSE, state, "")
+  }
+  option
+}
+
+.vi_basis_roles <- function(defaults, theme, depth = 0L, stack = character()) {
+  axis <- if (length(defaults$axis)) .vi_basis_materialize(defaults$axis) else list()
+  series <- if (length(defaults$series)) .vi_basis_materialize(defaults$series) else list()
+  if (is.null(theme)) return(list(axis = axis, series = series))
+  if (depth > 12L) .vi_cfg_stop("CONFIG_THEME", "theme inheritance is deeper than 12")
+  theme <- .vi_cfg_as_theme(theme)
+  if (!is.null(theme$name)) {
+    if (theme$name %in% stack) .vi_cfg_stop("CONFIG_THEME", paste("theme cycle at", theme$name))
+    stack <- c(stack, theme$name)
+  }
+  for (parent in .vi_cfg_theme_parents(theme$extends)) {
+    parent_roles <- .vi_basis_roles(list(axis = axis, series = series), parent, depth + 1L, stack)
+    axis <- parent_roles$axis
+    series <- parent_roles$series
+  }
+  if (length(theme$axis)) axis <- .vi_basis_merge(axis, theme$axis, character(), list(), NULL, FALSE, FALSE, NULL, "")
+  if (length(theme$series)) series <- .vi_basis_merge(series, theme$series, character(), list(), NULL, FALSE, FALSE, NULL, "")
+  list(axis = axis, series = series)
+}
+
+.vi_basis_family <- function(option, family, components, seeds, state, depth = 0L) {
+  if (is.null(family)) return(option)
+  if (is.character(family) && length(family) == 1L) family <- vi_config_family(family)
+  if (!inherits(family, "vi_config_family")) .vi_cfg_stop("CONFIG_FAMILY", "family must be a family name or vi_config_family()")
+  if (depth > 12L) .vi_cfg_stop("CONFIG_FAMILY", "family inheritance is deeper than 12")
+  if (!is.null(family$extends)) option <- .vi_basis_family(option, family$extends, components, seeds, state, depth + 1L)
+  if (!is.null(family$preset)) option <- .vi_basis_merge(option, family$preset, components, seeds, NULL, FALSE, FALSE, state, "")
+  if (!is.null(family$option)) option <- .vi_basis_merge(option, family$option, components, seeds, NULL, FALSE, FALSE, state, "")
+  option
+}
+
+.vi_basis_series <- function(option, overrides, components, seeds, own, state) {
+  if (!length(overrides)) return(option)
+  found <- option[["series"]]
+  if (is.null(found)) {
+    for (override in overrides) {
+      state$invalid <- c(state$invalid, list(list(path = "series", reason = "series override has no series to modify")))
+    }
+    return(option)
+  }
+  boxed <- .vi_cfg_series_elements(found)
+  elements <- boxed$elements
+  for (override in overrides) {
+    at <- .vi_cfg_match_series(elements, override$target, override$by)
+    label <- if (is.numeric(override$target)) as.character(override$target) else override$target
+    if (length(at) != 1L || is.na(at[[1L]])) {
+      reason <- if (length(at) > 1L) "series override target is ambiguous" else "series override target was not found"
+      state$invalid <- c(state$invalid, list(list(path = paste0("series:", label), reason = reason)))
+      next
+    }
+    el_path <- paste0("series[", at - 1L, "]")
+    elements[[at]] <- .vi_basis_merge(elements[[at]], override$option, components, seeds, own, FALSE, TRUE, state, el_path)
+  }
+  option[c("series")] <- list(if (boxed$object && length(elements) == 1L) elements[[1L]] else elements)
+  option
+}
+
+.vi_basis_mismatch <- function(oracle, basis, path = "") {
+  if (identical(oracle, basis)) return("")
+  if (.vi_cfg_is_tuple_grid(oracle) || .vi_cfg_is_tuple_grid(basis) || .vi_cfg_is_scalar_array(oracle) || .vi_cfg_is_scalar_array(basis)) {
+    return(paste0(if (nzchar(path)) path else "(root)", " data differs"))
+  }
+  if (.vi_cfg_is_object(oracle) && .vi_cfg_is_object(basis)) {
+    only_oracle <- setdiff(names(oracle), names(basis))
+    only_basis <- setdiff(names(basis), names(oracle))
+    if (length(only_oracle) || length(only_basis)) {
+      return(paste0(if (nzchar(path)) path else "(root)", " keys +", paste(only_basis, collapse = ","), " -", paste(only_oracle, collapse = ",")))
+    }
+    for (key in names(oracle)) {
+      child <- if (nzchar(path)) paste0(path, ".", key) else key
+      if (!identical(oracle[[key]], basis[[key]])) {
+        hit <- .vi_basis_mismatch(oracle[[key]], basis[[key]], child)
+        if (nzchar(hit)) return(hit)
+      }
+    }
+    return(paste0(if (nzchar(path)) path else "(root)", " differs"))
+  }
+  if (is.list(oracle) && is.list(basis) && length(oracle) == length(basis) && length(oracle)) {
+    for (i in seq_along(oracle)) {
+      hit <- .vi_basis_mismatch(oracle[[i]], basis[[i]], paste0(path, "[", i - 1L, "]"))
+      if (nzchar(hit)) return(hit)
+    }
+  }
+  if (is.list(oracle) && is.list(basis) && length(oracle) != length(basis)) {
+    return(paste0(path, " length ", length(oracle), " vs ", length(basis)))
+  }
+  paste0(if (nzchar(path)) path else "(root)", " differs")
+}
+
+.vi_basis_resolve <- function(user = list(),
+                              series = NULL,
+                              family = NULL,
+                              reusable = NULL,
+                              theme = NULL,
+                              defaults = NULL,
+                              allow_unknown = TRUE,
+                              validate = TRUE) {
+  if (is.null(user)) user <- list()
+  vi_reject_foreign(user)
+  .vi_cfg_check_object(user, "user option")
+  defs <- .vi_cfg_normalize_defaults(defaults)
+  components <- .vi_cfg_component_keys()
+  roles <- .vi_basis_roles(defs, theme)
+  seeds <- list(axis = roles$axis, series = roles$series, axis_keys = .vi_cfg_chr(.vi_cfg_schema()$axis_components))
+  state <- new.env(parent = emptyenv())
+  state$cleared <- character()
+  state$displaced <- character()
+  state$invalid <- list()
+  option <- if (length(defs$option)) .vi_basis_materialize(defs$option) else list()
+  option <- .vi_basis_theme_option(option, theme, components, seeds, state)
+  fragments <- .vi_cfg_box(reusable, "vi_config_reuse", "reusable")
+  for (fragment in fragments) {
+    option <- .vi_basis_merge(option, fragment$option, components, seeds, NULL, FALSE, FALSE, state, "")
+  }
+  option <- .vi_basis_family(option, family, components, seeds, state)
+  user_findings <- if (isTRUE(validate) && length(user)) vi_config_diagnose(user, allow_unknown = allow_unknown) else NULL
+  if (!is.null(user_findings)) .vi_basis_refuse(user_findings)
+  overrides <- .vi_cfg_box(series, "vi_series_override", "series")
+  if (isTRUE(validate) && length(overrides)) {
+    for (override in overrides) .vi_basis_refuse(vi_config_diagnose(override$option, allow_unknown = allow_unknown))
+  }
+  own <- new.env(parent = emptyenv())
+  option <- .vi_basis_merge(option, user, components, seeds, own, TRUE, FALSE, state, "")
+  option <- .vi_basis_series(option, overrides, components, seeds, own, state)
+  if (!is.null(option[["dataset"]])) option["dataset"] <- list(.vi_cfg_seal_datasets(option[["dataset"]]))
+  if (length(state$invalid)) {
+    .vi_cfg_stop("CONFIG_INVALID", paste(vapply(state$invalid, function(item) paste(item$path, item$reason), character(1)), collapse = "; "))
+  }
+  if (isTRUE(.vi_cfg_env$basis_oracle)) {
+    if (!isTRUE(validate)) .vi_cfg_env$preview_merge <- TRUE
+    oracle <- tryCatch(
+      vi_resolve_config(
+        user = user, series = series, family = family, reusable = reusable,
+        theme = theme, defaults = defaults, allow_unknown = allow_unknown
+      ),
+      finally = if (!isTRUE(validate)) .vi_cfg_env$preview_merge <- NULL
+    )
+    if (!identical(oracle$option, option)) {
+      .vi_cfg_env$basis_mismatch <- .vi_basis_mismatch(oracle$option, option)
+      if (isTRUE(.vi_cfg_env$basis_oracle_stop)) .vi_cfg_stop("BASIS_MISMATCH", .vi_cfg_env$basis_mismatch)
+    }
+  }
+  findings <- if (!is.null(user_findings)) user_findings else data.frame(reason = character(), path = character())
+  unknown <- if (nrow(findings)) findings$path[!nzchar(findings$reason) & is.na(findings$parameter_id)] else character()
+  explicit_null <- .vi_cfg_scan_null(option, "", character())
+  winners <- list()
+  report <- structure(list(
+    conflicts = list(),
+    invalid = state$invalid,
+    cleared = sort(unique(state$cleared)),
+    explicit_null = sort(unique(explicit_null)),
+    unknown = sort(unique(unknown)),
+    displaced = lapply(state$displaced, function(path) list(path = path, from = "user", to = "series")),
+    winners = winners
+  ), class = c("vi_config_report", "list"))
+  structure(list(
+    contract = "visualizationintelligence.config",
+    version = "0.3.0",
+    option = option,
+    report = report
+  ), class = c("vi_resolved_config", "list"))
+}

@@ -8,7 +8,7 @@
  for(key in intersect(c("xAxis3D","yAxis3D","zAxis3D","grid3D"),intersect(names(base),names(user)))) {
   if(is.null(user[[key]])||inherits(user[[key]],c("vi_null","vi_clear","vi_replace")))next
   alias<-if(key=="grid3D")"grid" else "xAxis"
-  resolved<-vi_resolve_config(defaults=stats::setNames(list(base[[key]]),alias),user=stats::setNames(list(user[[key]]),alias),allow_unknown=TRUE)$option[[alias]]
+  resolved<-.vi_basis_resolve(defaults=stats::setNames(list(base[[key]]),alias),user=stats::setNames(list(user[[key]]),alias),allow_unknown=TRUE,validate=FALSE)$option[[alias]]
   base[key]<-list(resolved);user[[key]]<-NULL
  }
  saved<-list();series<-.vi_config_components(base$series)
@@ -36,7 +36,7 @@
  }
  if(length(saved))base$series<-series
  if(length(patches))user$series<-patches
- result<-vi_resolve_config(defaults=base,user=user,theme=theme,allow_unknown=TRUE)$option
+ result<-.vi_basis_resolve(defaults=base,user=user,theme=theme,allow_unknown=TRUE,validate=FALSE)$option
  for(n in names(saved)) {
   i<-as.integer(n);source<-saved[[n]]
   if(length(result$series)<i||!identical(result$series[[i]]$id,source$id))next

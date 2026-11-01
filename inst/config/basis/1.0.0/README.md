@@ -1,0 +1,16 @@
+# Configuration basis 1.0.0
+
+Atomic configuration rules for VisualizationIntelligence. R reads these tables with data.table. Python reads the same files with Polars. Regenerate them with `tools/build_config_basis.py` from `inst/schema/echarts-option-6.1.0.json`. Do not hand-edit the generated rows.
+
+Each chart family has its own `parameters.csv`. `common/parameters.csv` holds the ECharts option surface. `vi/parameters.csv` holds shared high-level arguments. A parameter that applies to more than one family is listed once and linked from `applicability.csv`.
+
+Cells are atomic. A parameter with several accepted types has one row per type in `types.csv`. A parameter with several allowed values has one row per value in `allowed_values.csv`. A comparison between two parameters is one row in `constraints.csv`. Scientific observations are not stored here.
+
+Public discovery:
+
+- R: `vi_config_parameters()`, `vi_config_parameter()`, `vi_config_inspect()`, `vi_config_diagnose()`
+- Python: `config_parameters()`, `config_parameter()`, `config_inspect()`, `config_diagnose()`
+
+Ordinary construction joins the parameters the caller supplied. Trusted defaults and generated presentation are merged without a schema walk. A supplied theme object is diagnosed the same way: its option, and its axis and series roles wrapped as one axis and one series. `vi_resolve_config()` remains the on-demand full schema diagnostic.
+
+Two checks happen before the join, because they classify the supplied value rather than a rule row: hostile host values, and one finite scan of a supplied numeric array. Children of an ECharts `any` node that has no referenced properties, such as `tooltip.textStyle.color`, are not expanded. The chart path keeps those unknown fields. High-level constraints such as heatmap palette length stay with the argument checks that already refuse them. Native minimum/maximum comparisons run in the relational diagnose.

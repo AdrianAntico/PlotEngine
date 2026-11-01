@@ -1,0 +1,11 @@
+parameter_id,property_path,accepted_type,applicability,minimum,maximum,allowed_rule_id,nullable,default_source,echarts_path,node_open,description,diagnostic,example
+surface3d:camera_distance,camera_distance,number,family,,,,true,authored,grid3D.viewControl.distance,false,"3D camera distance. This is presentation, not a change to the surface values.",Pass one finite number.,180
+surface3d:grid3D.viewControl.alpha,grid3D.viewControl.alpha,number,family,,,,true,native,grid3D.viewControl.alpha,false,3D camera alpha.,Pass one finite number.,20
+surface3d:grid3D.viewControl.beta,grid3D.viewControl.beta,number,family,,,,true,native,grid3D.viewControl.beta,false,3D camera beta.,Pass one finite number.,40
+surface3d:grid3D.viewControl.distance,grid3D.viewControl.distance,number,family,,,,true,native,grid3D.viewControl.distance,false,Native 3D camera distance.,Pass one finite number.,180
+surface3d:grid3D.boxWidth,grid3D.boxWidth,number,family,0,,,true,native,grid3D.boxWidth,false,3D box width.,Pass one positive number.,100
+surface3d:grid3D.boxHeight,grid3D.boxHeight,number,family,0,,,true,native,grid3D.boxHeight,false,3D box height.,Pass one positive number.,100
+surface3d:grid3D.boxDepth,grid3D.boxDepth,number,family,0,,,true,native,grid3D.boxDepth,false,3D box depth.,Pass one positive number.,100
+surface3d:xAxis3D.type,xAxis3D.type,string,family,,,surface3d:xAxis3D.type,true,native,xAxis3D.type,false,3D X axis type.,"Use value, category, or time.",value
+surface3d:yAxis3D.type,yAxis3D.type,string,family,,,surface3d:yAxis3D.type,true,native,yAxis3D.type,false,3D Y axis type.,"Use value, category, or time.",value
+surface3d:zAxis3D.type,zAxis3D.type,string,family,,,surface3d:zAxis3D.type,true,native,zAxis3D.type,false,3D Z axis type.,"Use value, category, or time.",value

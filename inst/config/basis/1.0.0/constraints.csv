@@ -1,0 +1,7 @@
+constraint_id,left_parameter_id,operator,right_parameter_id,right_literal,family,diagnostic
+common.x_min_lte_max,common:xAxis.min,lte,common:xAxis.max,,common,xAxis.min cannot exceed xAxis.max.
+common.y_min_lte_max,common:yAxis.min,lte,common:yAxis.max,,common,yAxis.min cannot exceed yAxis.max.
+vi.x_min_lte_max,vi:x_axis.min,lte,vi:x_axis.max,,common,x_axis.min cannot exceed x_axis.max.
+vi.y_min_lte_max,vi:y_axis.min,lte,vi:y_axis.max,,common,y_axis.min cannot exceed y_axis.max.
+vi.secondary_min_lte_max,vi:secondary_axis.min,lte,vi:secondary_axis.max,,common,secondary_axis.min cannot exceed secondary_axis.max.
+heatmap.palette_span,vi:palette,count_gte,,2,heatmap,Heatmap color mapping requires at least two colors.
