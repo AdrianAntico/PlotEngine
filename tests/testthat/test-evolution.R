@@ -43,9 +43,17 @@ test_that("shared frame presentation equals uncached compilation without data ca
  build<-VisualizationIntelligence:::.vi_evolution_spec
  args<-list(c,f,1L,NULL,1000,FALSE,FALSE,FALSE,NULL,"columns")
  fast<-do.call(build,c(args,list(reuse=TRUE)));slow<-do.call(build,c(args,list(reuse=FALSE)))
- expect_identical(fast$compilation,"shared-presentation");expect_identical(slow$compilation,"per-frame")
+ # An empty registered state changes the source length. Width queries stay on each frame.
+ expect_identical(fast$compilation,"per-frame");expect_identical(slow$compilation,"per-frame")
  expect_identical(fast$frames,slow$frames);expect_identical(fast$keys,slow$keys)
  expect_identical(fast$frames[[3]]$metadata$frame$index,2L)
+ same<-data.frame(t=rep(1:3,each=2),id=rep(c("A","B"),3),x=1,y=1:6)
+ fs<-vi_prepare_frames(same,"t","id")
+ cs<-vi_selection(vi_line(vi_frame_data(fs,1),"x","y",label_by="id",tooltip_fields=c("id","y")),"id")
+ same_args<-list(cs,fs,1L,NULL,1000,FALSE,FALSE,FALSE,NULL,"columns")
+ fast<-do.call(build,c(same_args,list(reuse=TRUE)));slow<-do.call(build,c(same_args,list(reuse=FALSE)))
+ expect_identical(fast$compilation,"shared-presentation");expect_identical(slow$compilation,"per-frame")
+ expect_identical(fast$frames,slow$frames)
  mapped<-vi_scatter(vi_frame_data(f,1),"x","y",color_by="y")
  args[[1]]<-mapped;expect_identical(do.call(build,args)$compilation,"per-frame")
 })
