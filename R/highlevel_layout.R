@@ -68,7 +68,9 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
   if(!supported)stop("VI_SAVE: requires a VI chart, player or display",call.=FALSE)
   parent<-dirname(file);if(!dir.exists(parent)&&!dir.create(parent,recursive=TRUE,showWarnings=FALSE))stop("VI_SAVE: cannot create output parent: ",parent,call.=FALSE)
   if(format=="rds") {
-   saveRDS(list(contract="visualizationintelligence.saved",version="1.0",visualization=x),file=file,version=3)
+   # The derived option is a cache. The saved chart keeps data and the authored
+   # specification; reopening resolves from those inputs.
+   saveRDS(list(contract="visualizationintelligence.saved",version="1.0",visualization=.vi_resolution_strip(x)),file=file,version=3)
   } else if(inherits(x,"vi_chart_layout"))htmltools::save_html(vi_layout_widget(x),file=file)
   else if(inherits(x,"vi_board"))htmltools::save_html(vi_board_html(x),file=file)
   else if(inherits(x,"vi_tabs"))htmltools::save_html(vi_tabs_html(x),file=file)
@@ -85,7 +87,31 @@ vi_open <- function(file) {
  if(!file.exists(file)||dir.exists(file))stop("VI_OPEN: saved file not found; supply an editable RDS created with vi_save()",call.=FALSE)
  saved<-tryCatch(readRDS(file),error=function(e)stop("VI_OPEN: cannot read editable RDS; use vi_save(format='rds') for editable output. HTML exports are browser snapshots. Details: ",conditionMessage(e),call.=FALSE))
  if(!is.list(saved)||!identical(saved$contract,"visualizationintelligence.saved")||!identical(saved$version,"1.0"))stop("VI_OPEN: unsupported saved visualization",call.=FALSE)
- x<-saved$visualization
+ x<-.vi_resolution_strip(saved$visualization)
  if(!inherits(x,c("vi_visualization","vi_chart","vi_chart_layout","visualizationintelligence","vi_board","vi_tabs","vi_sections")))stop("VI_OPEN: invalid visualization",call.=FALSE)
  x
+}
+
+# Drop derived renderer options before they can be treated as authored state.
+.vi_resolution_strip <- function(x) {
+  if (!is.list(x) || is.data.frame(x)) return(x)
+  if (inherits(x, "vi_visualization")) {
+    x$resolution <- NULL
+    return(x)
+  }
+  if (inherits(x, "vi_chart_layout") && is.list(x$plots)) {
+    x$plots <- lapply(x$plots, .vi_resolution_strip)
+    return(x)
+  }
+  for (nm in intersect(names(x), c("plots", "chart", "visualization", "frames", "widgets", "panels"))) {
+    item <- x[[nm]]
+    if (inherits(item, c("vi_visualization", "vi_chart_layout"))) {
+      x[[nm]] <- .vi_resolution_strip(item)
+    } else if (is.list(item) && !is.data.frame(item) && is.null(names(item))) {
+      x[[nm]] <- lapply(item, function(el) {
+        if (inherits(el, c("vi_visualization", "vi_chart_layout"))) .vi_resolution_strip(el) else el
+      })
+    }
+  }
+  x
 }

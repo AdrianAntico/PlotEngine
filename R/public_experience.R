@@ -1,6 +1,8 @@
 # One-call names share the retained hybrid chart and printing lifecycle.
 
 Bars <- function(dt=NULL,XVar=NULL,YVar=NULL,bar_width=NULL,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,orientation=c("vertical","horizontal"),description=NULL,data=NULL,x=NULL,y=NULL,viewport=NULL) {
+ .vi_repeat<-.vi_public_recall("Bars")
+ if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
@@ -35,10 +37,12 @@ Bars <- function(dt=NULL,XVar=NULL,YVar=NULL,bar_width=NULL,stack=NULL,group=NUL
  extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  if(!is.null(viewport))chart<-.vi_public_viewport(chart,viewport)
- chart
+ .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
 Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,viewport=NULL) {
+ .vi_repeat<-.vi_public_recall("Lines")
+ if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
@@ -62,10 +66,12 @@ Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line
  extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  if(!is.null(viewport))chart<-.vi_public_viewport(chart,viewport)
- chart
+ .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
 Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.55,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,fill_opacity=NULL,area_gradient=NULL,viewport=NULL) {
+ .vi_repeat<-.vi_public_recall("Areas")
+ if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  if(!is.null(fill_opacity)){if(!missing(opacity))stop("VI_ARGUMENT: supply opacity or fill_opacity, not both",call.=FALSE);.vi_parameter_number(fill_opacity,"fill_opacity",0,1);opacity<-fill_opacity}
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
@@ -91,10 +97,12 @@ Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,lin
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  if(!is.null(area_gradient))chart<-vi_customize(chart,area_gradient=area_gradient,native=native)
  if(!is.null(viewport))chart<-.vi_public_viewport(chart,viewport)
- chart
+ .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
 Points <- function(dt=NULL,XVar=NULL,YVar=NULL,symbol_size=12,symbol="circle",group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,color_by=NULL,size_by=NULL,color_limits=NULL,size_limits=NULL,size_range=c(6,24),color_scale=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,viewport=NULL) {
+ .vi_repeat<-.vi_public_recall("Points")
+ if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
@@ -118,7 +126,7 @@ Points <- function(dt=NULL,XVar=NULL,YVar=NULL,symbol_size=12,symbol="circle",gr
  extra<-Filter(Negate(is.null),mget(c("font_family","x_formatter","y_formatter","secondary_formatter","label_overlap","label_width","description"),envir=environment(),inherits=FALSE))
  if(length(extra)){if(length(native))extra$native<-native;chart<-do.call(vi_customize,c(list(chart=chart),extra))}
  if(!is.null(viewport))chart<-.vi_public_viewport(chart,viewport)
- chart
+ .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
 Forest <- function(dt,label,estimate,lower,upper,id=NULL,
@@ -126,6 +134,8 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
                       title="Supplied effect intervals",x_label=estimate,
                       color="#2563eb",point_size=9,line_width=2,xlim=NULL,
                       metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL) {
+ .vi_repeat<-.vi_public_recall("Forest")
+ if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  supplied<-setdiff(names(match.call()),c("","dt"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_forest)))]
@@ -134,7 +144,8 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
  if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))) height<-max(440L, min(780L, as.integer(160+nrow(dt)*52)))
  settings<-values[intersect(names(values),.vi_public_settings)]
  if(!is.null(height)) settings$height<-height
- do.call(.vi_public_finish,c(list(chart=chart),settings))
+ chart<-do.call(.vi_public_finish,c(list(chart=chart),settings))
+ .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
 Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),

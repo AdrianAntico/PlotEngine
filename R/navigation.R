@@ -413,10 +413,17 @@ vi_navigate <- function(chart, x = NULL, y = NULL) {
     window$y <- .vi_nav_bounds(y, "y")
     force <- union(force, "y")
   }
+  prior <- chart$resolution
+  current <- if (!isTRUE(.vi_cfg_env$force_resolve) && is.list(prior)) .vi_option_stamp(chart) else NULL
   nav$window <- window
   nav$force <- force
   chart$specification$navigation <- nav
-  chart
+  if (is.list(prior) && identical(prior$revision, current)) {
+    opt <- .vi_nav_apply_window(.vi_resolution_copy(prior$option), chart$specification$navigation)
+    .vi_validate_partial(opt, c("dataZoom", "grid", "media", "toolbox"))
+    return(.vi_resolution_store(chart, option = opt))
+  }
+  .vi_resolution_store(chart)
 }
 
 .vi_public_viewport <- function(chart, viewport) {

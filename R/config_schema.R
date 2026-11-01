@@ -113,7 +113,13 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   report$cleared <- character()
   report$unknown <- character()
   report$displaced <- list()
-  report$winners <- new.env(parent = new.env(parent = emptyenv()))
+  # The parent env records leaf arrays. Branch and family envs say which
+  # paths already have descendants, so a childless assignment does not scan
+  # every winner. A missing attribute keeps the full scan.
+  winners <- new.env(parent = new.env(parent = emptyenv()))
+  attr(winners, "branches") <- new.env(parent = emptyenv())
+  attr(winners, "families") <- new.env(parent = emptyenv())
+  report$winners <- winners
   report$axis_seed <- NULL
   report$series_seed <- NULL
   report

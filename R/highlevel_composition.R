@@ -127,7 +127,8 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
 vi_reference <- function(chart,values,axis=c("y","x"),series=NULL,labels=NULL,options=list()) .vi_chart_try({
   note <- list(kind="reference",values=values,axis=match.arg(axis),series=series,labels=labels,options=options)
   out<-chart;out$prepared<-.vi_chart_snapshot(chart$prepared)
-  out$specification$notes<-c(out$specification$notes,list(note));vi_plot_option(out);out
+  out$specification$notes<-c(out$specification$notes,list(note))
+  .vi_resolution_store(out)
 })
 #' @rdname vi_reference
 #' @param x,y One explicit coordinate, matching the chart's declared axis meaning.
@@ -139,7 +140,8 @@ vi_annotation <- function(chart,x,y,label,series=NULL,options=list()) .vi_chart_
   if((is.numeric(x)||inherits(x,c("Date","POSIXct")))&&!is.finite(as.numeric(x))) .vi_chart_stop("ANNOTATION_COORDINATE","x","must be finite")
   if(!is.numeric(y)||length(y)!=1L||!is.finite(y)) .vi_chart_stop("ANNOTATION_COORDINATE","y","requires one finite supplied value")
   out<-chart;out$prepared<-.vi_chart_snapshot(chart$prepared)
-  out$specification$notes<-c(out$specification$notes,list(list(kind="annotation",x=x,y=y,label=label,series=series,options=options)));vi_plot_option(out);out
+  out$specification$notes<-c(out$specification$notes,list(list(kind="annotation",x=x,y=y,label=label,series=series,options=options)))
+  .vi_resolution_store(out)
 })
 .vi_notes_option <- function(option,s,d) {
   if(is.null(s$notes))return(option)

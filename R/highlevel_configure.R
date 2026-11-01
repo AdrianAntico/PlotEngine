@@ -113,7 +113,12 @@
     base$title$subtextStyle$fontSize<-NULL
     if(!length(base$title$subtextStyle))base$title$subtextStyle<-NULL
   }
-  preview<-vi_resolve_config(reusable=vi_config_reuse("admitted-preview",base),theme=theme,allow_unknown=TRUE)$option
+  # Scratch merge for theme metrics. The returned chart option is validated below.
+  .vi_cfg_env$preview_merge <- TRUE
+  preview <- tryCatch(
+    vi_resolve_config(reusable=vi_config_reuse("admitted-preview",base),theme=theme,allow_unknown=TRUE)$option,
+    finally = { .vi_cfg_env$preview_merge <- NULL }
+  )
   series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
   targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
   config<-.vi_config_targets(config,unique(targets[nzchar(targets)]))
@@ -391,21 +396,200 @@
   .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics))
   resolved
 }
+# Position-dependent fingerprint of the inputs that determine a derived option.
+# The derived option itself is not an input. design_recipe is a refresh handle.
+.vi_cfg_fingerprint <- function(x) {
+  raw <- serialize(x, NULL, version = 2)
+  n <- length(raw)
+  if (!n) return("0")
+  pad <- (4L - (n %% 4L)) %% 4L
+  if (pad) raw <- c(raw, raw(pad))
+  ints <- readBin(raw, what = "integer", n = length(raw) %/% 4L, endian = "little")
+  # Four independent 32-bit lanes. A false cache hit has to collide on every lane.
+  # Salts stay inside R's signed integers so the fold never becomes NA.
+  fold <- function(lane) {
+    while (length(lane) > 1L) {
+      if (length(lane) %% 2L) lane <- c(lane, 0L)
+      half <- length(lane) %/% 2L
+      lane <- bitwXor(lane[seq_len(half)], lane[seq.int(half + 1L, length(lane))])
+    }
+    format(lane[[1L]], scientific = FALSE, trim = TRUE)
+  }
+  seqs <- seq_along(ints)
+  salts <- c(1L, -1640531527L, 1013904223L, -2048144777L)
+  lanes <- vapply(salts, function(salt) fold(bitwXor(ints, bitwXor(seqs, salt))), character(1))
+  paste0(n, ":", paste(lanes, collapse = "."))
+}
+
+.vi_option_stamp <- function(x) {
+  spec <- x$specification
+  if (is.list(spec)) spec$design_recipe <- NULL
+  .vi_cfg_fingerprint(list(prepared = x$prepared, specification = spec))
+}
+
+# A returned option must not share list spines with the stored option.
+# Tuple rows are copied one level so a cell replacement cannot poison the cache.
+# Atomic cells stay copy-on-write.
+.vi_resolution_copy <- function(x) {
+  if (inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime")) || !is.list(x)) {
+    return(x)
+  }
+  if (.vi_cfg_is_tuple_grid(x)) {
+    return(lapply(x, function(row) if (is.list(row)) row[seq_along(row)] else row))
+  }
+  if (.vi_cfg_is_scalar_array(x)) return(x[seq_along(x)])
+  y <- lapply(x, .vi_resolution_copy)
+  if (!is.null(names(x))) names(y) <- names(x)
+  y
+}
+
+.vi_plot_option_compute <- function(x) {
+  out <- if (is.null(x$specification$configuration)) .vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
+  out <- .vi_orient_option(out, x$specification[["orientation"]], if (is.null(x$specification$orientation_native)) list() else x$specification$orientation_native)
+  out <- .vi_nav_apply_window(out, x$specification$navigation)
+  out <- .vi_nav_strip(out)
+  config <- x$specification$configuration
+  out <- .vi_nav_room(out, if (is.list(config)) config$native else NULL)
+  out <- .vi_nav_ensure_restore(out)
+  out <- .vi_lift_dark_text(out, native = if (is.list(config)) config$native else NULL, foreground = if (is.list(config)) config$foreground else NULL)
+  .vi_relation_present(.vi_sunburst_present(out))
+}
+
+# Attach the option just derived from this chart. Call only after the
+# specification and prepared data that produced `option` are final.
+# A returned chart must own its data table. The derived option stays shared
+# until vi_plot_option copies it; callers do not receive that stored list.
+.vi_design_cache_copy <- function(chart) {
+  prepared <- chart$prepared
+  if (is.list(prepared) && data.table::is.data.table(prepared$data)) {
+    prepared$data <- data.table::copy(prepared$data)
+  }
+  spec <- chart$specification[seq_along(chart$specification)]
+  names(spec) <- names(chart$specification)
+  resolution <- NULL
+  if (is.list(chart$resolution)) {
+    resolution <- list(revision = chart$resolution$revision, option = chart$resolution$option)
+  }
+  extra <- setdiff(names(chart), c("prepared", "specification", "resolution"))
+  out <- c(
+    list(prepared = prepared, specification = spec, resolution = resolution),
+    if (length(extra)) chart[extra]
+  )
+  class(out) <- class(chart)
+  out
+}
+
+# A native chart has no prepared table. Copy the option spine so a caller
+# edit cannot change the chart kept for the next repeated construction.
+.vi_public_chart_copy <- function(chart) {
+  if (inherits(chart, "vi_visualization")) return(.vi_design_cache_copy(chart))
+  out <- chart[seq_along(chart)]
+  names(out) <- names(chart)
+  if (is.list(out$option)) out$option <- .vi_resolution_copy(out$option)
+  class(out) <- class(chart)
+  out
+}
+
+# One finished chart for the last repeated public construction.
+# A different family, table, or argument misses. Custom registries do not use it.
+.vi_design_cache_get <- function(key) {
+  if (is.null(key) || isTRUE(.vi_cfg_env$force_resolve)) return(NULL)
+  hit <- .vi_cfg_env$design_slot
+  if (is.list(hit) && identical(hit$key, key) && inherits(hit$chart, c("vi_visualization", "vi_chart"))) {
+    return(.vi_public_chart_copy(hit$chart))
+  }
+  NULL
+}
+
+.vi_design_cache_put <- function(key, chart) {
+  if (is.null(key) || isTRUE(.vi_cfg_env$force_resolve) || !inherits(chart, c("vi_visualization", "vi_chart"))) return(chart)
+  .vi_cfg_env$design_slot <- list(key = key, chart = chart)
+  .vi_public_chart_copy(chart)
+}
+
+# Named Cartesian constructors finish themselves, so the key is the call
+# rather than the pre-design chart. The caller stores that key and passes
+# the finished chart back through .vi_design_cache_put.
+.vi_public_recall <- function(family) {
+  empty <- list(key = NULL, chart = NULL)
+  if (isTRUE(.vi_cfg_env$force_resolve)) return(empty)
+  frame <- parent.frame()
+  if (!is.null(frame$registry)) return(empty)
+  caller <- sys.function(-1L)
+  key <- tryCatch(
+    .vi_cfg_fingerprint(list(
+      family = family,
+      supplied = sort(names(match.call(definition = caller, call = sys.call(-1L)))),
+      args = mget(names(formals(caller)), envir = frame)
+    )),
+    error = function(e) NULL
+  )
+  list(key = key, chart = .vi_design_cache_get(key))
+}
+
+# Validate the named branches of an already-resolved option. Series rows are
+# included only when `series` is one of the branches.
+.vi_validate_partial <- function(option, keys) {
+  keep <- intersect(keys, names(option))
+  if (!length(keep)) return(invisible(TRUE))
+  report <- .vi_cfg_report_new()
+  .vi_cfg_validate_root(option[keep], .vi_cfg_schema(), report, TRUE)
+  if (length(report$invalid)) {
+    item <- report$invalid[[1L]]
+    .vi_cfg_stop("CONFIG_INVALID", paste(item$path, item$reason))
+  }
+  invisible(TRUE)
+}
+
+.vi_resolution_store <- function(chart, option = NULL) {
+  if (!inherits(chart, "vi_visualization")) return(chart)
+  if (isTRUE(.vi_cfg_env$force_resolve)) option <- NULL
+  revision <- .vi_option_stamp(chart)
+  hit <- chart$resolution
+  if (is.null(option) && is.list(hit) && identical(hit$revision, revision)) return(chart)
+  if (is.null(option)) {
+    slot <- .vi_cfg_env$option_slot
+    if (is.list(slot) && identical(slot$revision, revision)) {
+      chart$resolution <- list(revision = revision, option = slot$option)
+      return(chart)
+    }
+    option <- .vi_plot_option_compute(chart)
+  }
+  .vi_cfg_env$option_slot <- list(revision = revision, option = option)
+  chart$resolution <- list(revision = revision, option = option)
+  chart
+}
+
+.vi_configure_assign <- function(chart, config) {
+  out <- chart
+  out$prepared <- .vi_chart_snapshot(chart$prepared)
+  out$specification$configuration <- config
+  out$specification$presentation <- NULL
+  out$resolution <- NULL
+  out
+}
+
 #' Inspect freshly validated native options for a retained chart
 #' @param x A vi_visualization, including one created by vi_create()/vi_configure().
 #' @return A native option list. Scientific metadata stay on x$prepared.
+#'   A stored resolution is reused only when its revision still matches the
+#'   prepared data and authored specification. The copy does not share list spines
+#'   with that stored option.
 #' @export
 vi_plot_option <- function(x) .vi_chart_try({
-  if(!inherits(x,"vi_visualization"))stop("Requires vi_visualization.",call.=FALSE)
-  out<-if(is.null(x$specification$configuration)).vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
-  out<-.vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
-  out<-.vi_nav_apply_window(out,x$specification$navigation)
-  out<-.vi_nav_strip(out)
-  config<-x$specification$configuration
-  out<-.vi_nav_room(out, if(is.list(config)) config$native else NULL)
-  out<-.vi_nav_ensure_restore(out)
-  out<-.vi_lift_dark_text(out, native=if(is.list(config)) config$native else NULL, foreground=if(is.list(config)) config$foreground else NULL)
-  .vi_relation_present(.vi_sunburst_present(out))
+  if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
+  # An unconfigured chart has no stored resolution. Skip the fingerprint.
+  configured <- !is.null(x$specification$configuration)
+  revision <- if (configured) .vi_option_stamp(x) else NULL
+  if (configured) {
+    hit <- x$resolution
+    if (is.list(hit) && identical(hit$revision, revision)) return(.vi_resolution_copy(hit$option))
+    slot <- .vi_cfg_env$option_slot
+    if (is.list(slot) && identical(slot$revision, revision)) return(.vi_resolution_copy(slot$option))
+  }
+  out <- .vi_plot_option_compute(x)
+  if (configured) .vi_cfg_env$option_slot <- list(revision = revision, option = out)
+  out
 })
 #' Apply or update reusable configuration on any retained chart
 #'
@@ -434,9 +618,7 @@ vi_configure <- function(chart,config=NULL,title=TRUE,theme=NULL,palette=NULL,la
     }
   }
   config<-.vi_config_common(config,provided,title,theme,palette,labels)
-  out<-chart;out$prepared<-.vi_chart_snapshot(chart$prepared)
-  out$specification$configuration<-config;out$specification$presentation<-NULL
-  vi_plot_option(out);out
+  .vi_resolution_store(.vi_configure_assign(chart, config))
   })
 }
 #' Inspect the applied configuration's native diagnostics

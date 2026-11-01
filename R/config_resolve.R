@@ -118,7 +118,20 @@
   y
 }
 
-.vi_cfg_layer_family <- function(layer) sub(":.*$", "", layer)
+.vi_cfg_layer_family <- function(layer) {
+  cache <- .vi_cfg_env$family
+  if (is.environment(cache) && exists(layer, envir = cache, inherits = FALSE)) {
+    return(cache[[layer]])
+  }
+  colon <- regexpr(":", layer, fixed = TRUE)
+  family <- if (colon > 0L) substr(layer, 1L, colon - 1L) else layer
+  if (!is.environment(cache)) {
+    cache <- new.env(parent = emptyenv())
+    .vi_cfg_env$family <- cache
+  }
+  cache[[layer]] <- family
+  family
+}
 
 .vi_cfg_same_peer <- function(previous, layer) {
   !is.null(previous) &&
@@ -127,7 +140,7 @@
 }
 
 # A single stored component uses the same path with and without [0].
-.vi_cfg_zero_alias <- function(path) {
+.vi_cfg_zero_alias_compute <- function(path) {
   if (!nzchar(path)) return(path)
   components <- .vi_cfg_component_keys()
   parts <- strsplit(path, ".", fixed = TRUE)[[1]]
@@ -148,6 +161,101 @@
   }
   if (!changed) return(path)
   paste(out, collapse = ".")
+}
+
+.vi_cfg_zero_alias <- function(path) {
+  cache <- .vi_cfg_env$alias
+  if (is.environment(cache) && exists(path, envir = cache, inherits = FALSE)) {
+    return(cache[[path]])
+  }
+  alias <- .vi_cfg_zero_alias_compute(path)
+  if (!is.environment(cache)) {
+    cache <- new.env(parent = emptyenv())
+    .vi_cfg_env$alias <- cache
+  }
+  cache[[path]] <- alias
+  alias
+}
+
+# One structural parent. series[0].data[3] belongs under series[0].data,
+# and series[0].itemStyle.color belongs under series[0].itemStyle.
+.vi_cfg_path_parent <- function(path) {
+  if (!nzchar(path)) return("")
+  idx <- regexpr("\\[[0-9]+\\]$", path)
+  if (idx > 0L) return(substr(path, 1L, idx - 1L))
+  dot <- regexpr("\\.[^.]+$", path)
+  if (dot > 0L) return(substr(path, 1L, dot - 1L))
+  ""
+}
+
+.vi_cfg_family_key <- function(family, path) paste0(family, "\r", path)
+
+# TRUE when a descendant winner may exist. A missing index is the slow path.
+.vi_cfg_has_branch <- function(winners, path) {
+  branches <- attr(winners, "branches", exact = TRUE)
+  if (!is.environment(branches)) return(TRUE)
+  if (isTRUE(branches[[path]])) return(TRUE)
+  alt <- .vi_cfg_zero_alias(path)
+  !identical(alt, path) && isTRUE(branches[[alt]])
+}
+
+.vi_cfg_family_under <- function(winners, path, family) {
+  families <- attr(winners, "families", exact = TRUE)
+  if (!is.environment(families)) return(TRUE)
+  if (isTRUE(families[[.vi_cfg_family_key(family, path)]])) return(TRUE)
+  alt <- .vi_cfg_zero_alias(path)
+  !identical(alt, path) && isTRUE(families[[.vi_cfg_family_key(family, alt)]])
+}
+
+# Record that `path` is a winner, so its ancestors know a descendant exists.
+# The path itself is not a branch until something is stored beneath it.
+.vi_cfg_mark_branches <- function(winners, path, family) {
+  branches <- attr(winners, "branches", exact = TRUE)
+  if (!is.environment(branches) || !nzchar(path)) return(invisible(NULL))
+  families <- attr(winners, "families", exact = TRUE)
+  node <- path
+  repeat {
+    parent <- .vi_cfg_path_parent(node)
+    if (!nzchar(parent)) break
+    alt <- .vi_cfg_zero_alias(parent)
+    marked <- isTRUE(branches[[parent]]) && (identical(alt, parent) || isTRUE(branches[[alt]]))
+    if (!is.null(family) && is.environment(families)) {
+      marked <- marked &&
+        isTRUE(families[[.vi_cfg_family_key(family, parent)]]) &&
+        (identical(alt, parent) || isTRUE(families[[.vi_cfg_family_key(family, alt)]]))
+    }
+    if (marked) break
+    branches[[parent]] <- TRUE
+    if (!identical(alt, parent)) branches[[alt]] <- TRUE
+    if (!is.null(family) && is.environment(families)) {
+      families[[.vi_cfg_family_key(family, parent)]] <- TRUE
+      if (!identical(alt, parent)) families[[.vi_cfg_family_key(family, alt)]] <- TRUE
+    }
+    node <- parent
+  }
+  invisible(NULL)
+}
+
+.vi_cfg_bind_winner <- function(winners, path, layer) {
+  if (!nzchar(path)) return(invisible(NULL))
+  winners[[path]] <- layer
+  .vi_cfg_mark_branches(winners, path, .vi_cfg_layer_family(layer))
+  invisible(NULL)
+}
+
+.vi_cfg_drop_exact <- function(winners, path) {
+  alt <- .vi_cfg_zero_alias(path)
+  keys <- unique(c(path, alt))
+  for (key in keys) {
+    if (exists(key, envir = winners, inherits = FALSE)) rm(list = key, envir = winners)
+  }
+  leaves <- parent.env(winners)
+  if (is.environment(leaves) && !identical(leaves, emptyenv())) {
+    for (key in keys) {
+      if (exists(key, envir = leaves, inherits = FALSE)) rm(list = key, envir = leaves)
+    }
+  }
+  invisible(NULL)
 }
 
 # Vectorize descendant matching so zero-alias resolution runs once per path,
@@ -185,16 +293,22 @@
 .vi_cfg_peer_under <- function(winners, path, layer) {
   # Only these two layer families can ever be peers by .vi_cfg_same_peer.
   # Avoid a descendant scan whose answer is necessarily NULL for other layers.
-  if (!.vi_cfg_layer_family(layer) %in% c("reusable", "series")) return(NULL)
+  family <- .vi_cfg_layer_family(layer)
+  if (!family %in% c("reusable", "series")) return(NULL)
   exact <- .vi_cfg_winner_at(winners, path)
   if (.vi_cfg_same_peer(exact, layer)) return(exact)
-  keys <- ls(winners, sorted = FALSE)
-  if (!length(keys)) return(NULL)
-  hits <- sort(keys[.vi_cfg_keys_match(keys, path)])
-  if (length(hits)) {
-    for (key in hits) {
-      owner <- winners[[key]]
-      if (.vi_cfg_same_peer(owner, layer)) return(owner)
+  # A same-family descendant cannot exist until an earlier write recorded one.
+  # Theme and default children do not make a reusable path a peer.
+  if (.vi_cfg_family_under(winners, path, family)) {
+    keys <- ls(winners, sorted = FALSE)
+    if (length(keys)) {
+      hits <- sort(keys[.vi_cfg_keys_match(keys, path)])
+      if (length(hits)) {
+        for (key in hits) {
+          owner <- winners[[key]]
+          if (.vi_cfg_same_peer(owner, layer)) return(owner)
+        }
+      }
     }
   }
   owner <- .vi_cfg_leaf_owner(winners, path)
@@ -204,6 +318,12 @@
 
 .vi_cfg_drop_winners <- function(winners, path) {
   if (!nzchar(path)) return(invisible(NULL))
+  # Childless paths have no descendant winner. Remove only the path and its
+  # [0] alias. Stale TRUE branch flags take the scan; a missing index does too.
+  if (!.vi_cfg_has_branch(winners, path)) {
+    .vi_cfg_drop_exact(winners, path)
+    return(invisible(NULL))
+  }
   keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(invisible(NULL))
   drop <- .vi_cfg_keys_match(keys, path)
@@ -240,7 +360,7 @@
   if (!length(hits)) return(invisible(NULL))
   hits <- hits[order(vapply(hits, function(hit) hit$idx, integer(1)))]
   for (hit in hits) {
-    winners[[hit$new]] <- winners[[hit$old]]
+    .vi_cfg_bind_winner(winners, hit$new, winners[[hit$old]])
     rm(list = hit$old, envir = winners)
   }
   invisible(NULL)
@@ -252,7 +372,7 @@
   for (i in seq_along(source)) {
     rel <- nms[[i]]
     if (!nzchar(rel)) next
-    dest[[paste0(prefix, ".", rel)]] <- source[[i]]
+    .vi_cfg_bind_winner(dest, paste0(prefix, ".", rel), source[[i]])
   }
   invisible(dest)
 }
@@ -280,7 +400,7 @@
 }
 
 .vi_cfg_mark_tree <- function(winners, value, path, layer) {
-  if (nzchar(path)) winners[[path]] <- layer
+  if (nzchar(path)) .vi_cfg_bind_winner(winners, path, layer)
   if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
     .vi_cfg_mark_leaf(winners, path)
     return(invisible(NULL))
@@ -352,7 +472,7 @@
       if (respect_user && .vi_cfg_skip_user(report, child, layer)) next
       .vi_cfg_drop_winners(report$winners, child)
       base[[nm]] <- NULL
-      report$winners[[child]] <- layer
+      .vi_cfg_bind_winner(report$winners, child, layer)
       report$cleared <- unique(c(report$cleared, child))
       next
     }
@@ -369,7 +489,7 @@
       .vi_cfg_drop_winners(report$winners, child)
       .vi_cfg_uncleared(report, child)
       base[nm] <- list(NULL)
-      report$winners[[child]] <- layer
+      .vi_cfg_bind_winner(report$winners, child, layer)
       .vi_cfg_note_displacement(report, child, previous, layer)
       next
     }
@@ -451,7 +571,7 @@
       .vi_cfg_drop_winners(report$winners, el_path)
       .vi_cfg_uncleared(report, el_path)
       out[i] <- list(NULL)
-      report$winners[[el_path]] <- layer
+      .vi_cfg_bind_winner(report$winners, el_path, layer)
       next
     }
     if (inherits(el, "vi_clear")) {
@@ -488,7 +608,7 @@
     out[[i]] <- .vi_cfg_merge_into(
       if (.vi_cfg_is_object(lower)) lower else list(), el, layer, report, el_path, respect_user
     )
-    report$winners[[el_path]] <- layer
+    .vi_cfg_bind_winner(report$winners, el_path, layer)
   }
   if (keep_n > patch_n) {
     for (i in (patch_n + 1L):keep_n) out[[i]] <- base_elems[[i]]
@@ -592,11 +712,17 @@
 }
 
 .vi_cfg_user_owns <- function(winners, path) {
-  keys <- ls(winners, sorted = FALSE)
-  if (!length(keys)) return(FALSE)
-  hits <- .vi_cfg_keys_match(keys, path)
-  if (any(hits) && any(vapply(keys[hits], function(key) identical(.vi_cfg_layer_family(winners[[key]]), "user"), logical(1)))) {
-    return(TRUE)
+  if (.vi_cfg_family_under(winners, path, "user")) {
+    keys <- ls(winners, sorted = FALSE)
+    if (length(keys)) {
+      hits <- .vi_cfg_keys_match(keys, path)
+      if (any(hits) && any(vapply(keys[hits], function(key) identical(.vi_cfg_layer_family(winners[[key]]), "user"), logical(1)))) {
+        return(TRUE)
+      }
+    }
+  } else {
+    exact <- .vi_cfg_winner_at(winners, path)
+    if (!is.null(exact) && identical(.vi_cfg_layer_family(exact), "user")) return(TRUE)
   }
   owner <- .vi_cfg_leaf_owner(winners, path)
   !is.null(owner) && identical(.vi_cfg_layer_family(owner), "user")
@@ -661,7 +787,7 @@
     if (!isTRUE(state$changed)) next
     if (owned) .vi_cfg_conflict(report, path, "user", "clear", "clear", "user")
     .vi_cfg_drop_winners(report$winners, path)
-    report$winners[[path]] <- "clear"
+    .vi_cfg_bind_winner(report$winners, path, "clear")
     report$cleared <- unique(c(report$cleared, path))
     last <- steps[[length(steps)]]
     if (isTRUE(state$removed) && !is.na(last$index)) {
@@ -899,7 +1025,12 @@ vi_resolve_config <- function(user = list(),
   option <- .vi_cfg_merge_into(option, user, "user", report, "")
   option <- .vi_cfg_apply_series(option, overrides, report)
   if (length(clear)) option <- .vi_cfg_apply_clear(option, clear, report)
-  .vi_cfg_validate_root(option, .vi_cfg_schema(), report, allow_unknown)
+  # The chart preview reads theme tokens from a scratch merge. It is not the
+  # option returned to the caller. The following resolve validates that option.
+  # Direct vi_resolve_config() calls always validate.
+  if (!isTRUE(.vi_cfg_env$preview_merge)) {
+    .vi_cfg_validate_root(option, .vi_cfg_schema(), report, allow_unknown)
+  }
   if (!is.null(option[["dataset"]])) {
     option["dataset"] <- list(.vi_cfg_seal_datasets(option[["dataset"]]))
   }

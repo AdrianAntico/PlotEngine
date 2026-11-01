@@ -69,7 +69,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     if("native"%in%supplied){chart$specification$orientation_native<-.vi_object_merge(if(is.null(chart$specification$orientation_native))list() else chart$specification$orientation_native,native);args$native<-NULL}
     swap<-c(x_formatter="y_formatter",y_formatter="x_formatter",x_label="y_label",y_label="x_label",x_min="y_min",y_min="x_min",x_max="y_max",y_max="x_max")
     at<-match(names(args),names(swap));names(args)[!is.na(at)]<-unname(swap[at[!is.na(at)]])
-    out<-do.call(vi_customize,c(list(chart=chart),args));out$specification$orientation<-"horizontal";return(out)
+    out<-do.call(vi_customize,c(list(chart=chart),args));out$specification$orientation<-"horizontal";return(.vi_resolution_store(out))
   }
   if(!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_CUSTOMIZE: use a retained VI chart, widget or display",call.=FALSE)
   if("theme"%in%provided) {
@@ -134,9 +134,16 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     native<-.vi_presentation_merge(if(is.null(native))list() else native,list(visualMap=list(inRange=list(color=palette))))
     values$native<-native;provided<-union(provided,"native")
   }
-  out<-vi_configure(chart,config=.vi_customize_config(chart,values,provided))
-  if(!is.null(chart$specification[["design_base_native"]])) {
-   explicit<-.vi_presentation_patch(vi_plot_option(chart),values,provided)
+  config<-.vi_customize_config(chart,values,provided)
+  out<-.vi_configure_assign(chart,config)
+  # design_apply installs the final authored base before this call and asks
+  # not to merge it again. A later customize merges the new explicit patch
+  # into that base before the single validation, so the stored option matches
+  # the chart that is returned.
+  base_fields<-c("font_family","padding","description","tooltip_formatter","native","zoom","legend","x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width","symbol_size","show_symbol","line_width")
+  if(!is.null(chart$specification[["design_base_native"]])&&!isTRUE(attr(chart,"vi_design_hold"))&&any(base_fields%in%provided)) {
+   patch_fields<-c("x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width","symbol_size","show_symbol","line_width")
+   explicit<-if(any(patch_fields%in%provided)).vi_presentation_patch(vi_plot_option(chart),values,provided) else list()
    if("font_family"%in%provided){
     font<-if(is.null(values$font_family))vi_null() else values$font_family
     fields<-list(textStyle=list(fontFamily=font))
@@ -151,7 +158,12 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
    # Rebuild generated width branches when their retained inputs change.
    # Later authored header/grid intent must outrank old responsive defaults,
    # just as a later explicit zoom switch outranks an automatic navigator.
-   layout_native<-"native"%in%provided&&any(c("title","grid")%in%names(values$native))
+   # Typography inside an existing title does not move the responsive layout.
+   # Width, placement and grid edits still rebuild those generated branches.
+   title_node<-values$native$title
+   title_layout<-is.list(title_node)&&any(c("top","bottom","left","right","width","height","overflow","padding","itemGap")%in%names(title_node))
+   style_layout<-is.list(title_node$textStyle)&&any(c("width","height","overflow")%in%names(title_node$textStyle))
+   layout_native<-"native"%in%provided&&(title_layout||style_layout||"grid"%in%names(values$native))
    if(any(c("zoom","padding","legend")%in%provided)||layout_native)out<-.vi_design_refresh(out)
   }
   if("zoom"%in%provided&&is.list(out$specification$navigation)) {
@@ -165,7 +177,96 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     }
    }
   }
-  out
+  # A one-branch edit reuses the previous resolved option. Every other edit
+  # still runs the full schema merge, and the changed branch is validated.
+  edited<-.vi_customize_patch(chart$resolution, out, provided, values)
+  if(is.list(edited))return(.vi_resolution_store(out, option=edited))
+  .vi_resolution_store(out)
+}
+
+.vi_axis_write <- function(option, key, field, value) {
+  axis <- option[[key]]
+  if (!is.list(axis)) return(NULL)
+  if (is.null(names(axis))) {
+    if (!length(axis) || !is.list(axis[[1L]]) || is.null(names(axis[[1L]]))) return(NULL)
+    axis[[1L]][[field]] <- value
+    option[[key]] <- axis
+  } else {
+    axis[[field]] <- value
+    option[[key]] <- axis
+  }
+  option
+}
+
+# NULL means this edit is not a one-branch change. The caller resolves fully.
+.vi_customize_patch <- function(prior, chart, provided, values) {
+  if (isTRUE(.vi_cfg_env$force_resolve) || !is.list(prior) || !is.list(prior$option)) return(NULL)
+  fields <- setdiff(provided, c("", "chart"))
+  opt <- .vi_resolution_copy(prior$option)
+  if (identical(fields, "title")) {
+    text <- values$title
+    if (is.null(text) || identical(text, FALSE)) text <- ""
+    else if (!(is.character(text) && length(text) == 1L && !is.na(text))) return(NULL)
+    opt$title$text <- text
+    .vi_validate_partial(opt, "title")
+    return(opt)
+  }
+  axis_fields <- c(x_min = "xAxis", x_max = "xAxis", y_min = "yAxis", y_max = "yAxis")
+  if (length(fields) && all(fields %in% names(axis_fields))) {
+    for (field in fields) {
+      value <- values[[field]]
+      if (!is.numeric(value) || length(value) != 1L || !is.finite(value)) return(NULL)
+      key <- unname(axis_fields[[field]])
+      slot <- if (endsWith(field, "min")) "min" else "max"
+      opt <- .vi_axis_write(opt, key, slot, value)
+      if (is.null(opt)) return(NULL)
+    }
+    .vi_validate_partial(opt, unique(unname(axis_fields[fields])))
+    return(opt)
+  }
+  if (identical(fields, "tooltip_digits")) {
+    digits <- values$tooltip_digits
+    if (!is.numeric(digits) || length(digits) != 1L || !is.finite(digits) || digits < 0) return(NULL)
+    opt$tooltip$valueFormatter <- .vi_columns_safe(.vi_js(sprintf(
+      "function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",
+      digits
+    )))
+    .vi_validate_partial(opt, "tooltip")
+    return(opt)
+  }
+  if (!identical(fields, "native") || !is.list(values$native)) return(NULL)
+  native <- values$native
+  if (identical(names(native), "series") && is.list(native$series) && is.null(names(native$series)) && length(native$series) == 1L) {
+    item <- native$series[[1L]]
+    color <- item$itemStyle$color
+    if (is.list(item) && identical(names(item), "itemStyle") && is.list(item$itemStyle) && identical(names(item$itemStyle), "color") &&
+        is.character(color) && length(color) == 1L && !is.na(color) && nzchar(color)) {
+      series <- opt$series
+      if (is.null(names(series))) {
+        if (!length(series) || !is.list(series[[1L]])) return(NULL)
+        if (is.null(series[[1L]]$itemStyle)) series[[1L]]$itemStyle <- list()
+        series[[1L]]$itemStyle$color <- color
+        leaf <- list(series = list(list(type = series[[1L]]$type, itemStyle = series[[1L]]$itemStyle)))
+      } else {
+        if (is.null(series$itemStyle)) series$itemStyle <- list()
+        series$itemStyle$color <- color
+        leaf <- list(series = list(type = series$type, itemStyle = series$itemStyle))
+      }
+      opt$series <- series
+      .vi_validate_partial(leaf, "series")
+      return(opt)
+    }
+  }
+  if (identical(names(native), "title") && is.list(native$title) && identical(names(native$title), "textStyle") &&
+      is.list(native$title$textStyle) && identical(names(native$title$textStyle), "fontSize")) {
+    size <- native$title$textStyle$fontSize
+    if (!is.numeric(size) || length(size) != 1L || !is.finite(size)) return(NULL)
+    if (!is.list(opt$title$textStyle)) opt$title$textStyle <- list()
+    opt$title$textStyle$fontSize <- size
+    .vi_validate_partial(opt, "title")
+    return(opt)
+  }
+  NULL
 }
 
 .vi_customize_config <- function(chart,values,provided) {
@@ -197,7 +298,11 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   if("secondary_label"%in%provided)changes$secondary_axis<-axis(config$secondary_axis,c(secondary_label="label"))
   if("tooltip_digits"%in%provided){args<-unclass(config$tooltip);args["digits"]<-list(tooltip_digits);changes$tooltip<-do.call(vi_tooltip,args)}
   if("tooltip_formatter"%in%provided&&!is.null(tooltip_formatter)&&identical(config$tooltip$trigger,"auto")) {args<-unclass(if(is.null(changes$tooltip))config$tooltip else changes$tooltip);args$trigger<-"item";changes$tooltip<-do.call(vi_tooltip,args)}
-  patch<-.vi_presentation_merge(config$native,.vi_presentation_patch(vi_plot_option(chart),values,provided))
+  # Formatters and label geometry need the current option. A title, theme,
+  # palette, or native edit does not, and must not resolve the chart to find that out.
+  needs_presented<-any(c("x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width","symbol_size","show_symbol","line_width")%in%provided)
+  presented<-if(needs_presented) vi_plot_option(chart) else list()
+  patch<-.vi_presentation_merge(config$native,.vi_presentation_patch(presented,values,provided))
   if("padding"%in%provided&&!is.null(values$padding))patch<-.vi_object_merge(patch,list(grid=.vi_display_grid(values$padding,config$legend$position=="bottom")))
   if("font_family"%in%provided){.vi_hl_text(values$font_family,"font_family");patch<-.vi_object_merge(patch,list(textStyle=list(fontFamily=if(is.null(values$font_family))vi_null() else values$font_family)))}
   if("font_family"%in%provided) {

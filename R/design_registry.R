@@ -94,7 +94,7 @@ vi_design <- function(mode=c("light","dark"),colors=NULL,
 vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()) {
  if(inherits(chart,"vi_visualization")&&identical(chart$specification[["orientation"]],"horizontal")) {
   chart$specification$orientation<-NULL
-  out<-vi_design_apply(chart,design,registry,native);out$specification$orientation<-"horizontal";return(out)
+  out<-vi_design_apply(chart,design,registry,native);out$specification$orientation<-"horizontal";return(.vi_resolution_store(out))
  }
  if(inherits(chart,"vi_proxy"))return(.vi_proxy_restyle(chart,design=design,registry=registry,native=native))
  reference<-design
@@ -465,9 +465,13 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    controls$register_theme<-list(name=controls$theme,theme=entry$native)
   }
   chart$specification$controls<-controls
-  chart$specification$design_base_native<-NULL
-  chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_presentation_merge(patch,explicit))
+  # Install the authored base before validation. The hold flag keeps customize
+  # from merging that base a second time. The resolved option then matches the
+  # chart design_apply returns, instead of an intermediate spec.
   chart$specification$design_base_native<-.vi_object_merge(if(is.null(prior))list() else prior,native)
+  attr(chart,"vi_design_hold")<-TRUE
+  chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_presentation_merge(patch,explicit))
+  attr(chart,"vi_design_hold")<-NULL
   # Keep the small authored design recipe; changing supplied groups/categories
   # must recompute display patches, never reuse old series names or axis data.
   chart$specification$design_recipe<-list(design=reference,registry=registry)

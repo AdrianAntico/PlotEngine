@@ -7,6 +7,25 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
 .vi_public_finish <- function(chart,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,
  labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,z_formatter=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ # Repeated construction of the same supplied data and the same arguments
+ # reuses the finished chart. The key is the pre-design chart plus every
+ # argument this finish applies, so a different title or native edit misses.
+ cache_key<-NULL
+ if(inherits(chart,"vi_visualization")&&is.null(registry)&&!isTRUE(.vi_cfg_env$force_resolve)) {
+  cache_key<-.vi_cfg_fingerprint(list(
+    prepared=chart$prepared, specification=chart$specification,
+    design=design, palette=palette, legend=legend, zoom=zoom, labels=labels,
+    font_size=font_size, font_family=font_family, padding=padding,
+    background=background, foreground=foreground, tooltip_digits=tooltip_digits,
+    tooltip_formatter=tooltip_formatter, description=description, native=native,
+    width=width, height=height, x_formatter=x_formatter, y_formatter=y_formatter,
+    secondary_formatter=secondary_formatter, z_formatter=z_formatter,
+    label_overlap=label_overlap, label_width=label_width,
+    on_click=on_click, on_hover=on_hover
+  ))
+  hit<-.vi_design_cache_get(cache_key)
+  if(!is.null(hit))return(hit)
+ }
  if(is.null(design))design<-"studio"
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
@@ -19,7 +38,9 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
  chart$option<-.vi_clear_identity_ink(chart$option, drop_color=.vi_native_has_series_color(chart$presentation_native)||.vi_native_has_series_color(native))
- .vi_public_chart(chart)
+ chart<-.vi_public_chart(chart)
+ if(!is.null(cache_key))chart<-.vi_design_cache_put(cache_key,chart)
+ chart
 }
 
 
