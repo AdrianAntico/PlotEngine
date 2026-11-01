@@ -63,6 +63,9 @@
  ".vi-layout-cell{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--vi-border,#e5edf5);border-radius:14px;background:var(--vi-surface,#fff);}",
  ".vi-layout-viewport{position:relative;width:100%;min-width:0;}.vi-layout-viewport>.html-widget{position:absolute!important;inset:0;width:100%!important;height:100%!important;}",
  ".vi-layout-cell>.html-widget{position:absolute!important;inset:0;width:100%!important;height:100%!important;}",
+ ".vi-layout-cell:has(>.vi-frame-controls),.vi-layout-viewport:has(>.vi-frame-controls){display:flex;flex-direction:column;min-height:0;}",
+ ".vi-layout-cell:has(>.vi-frame-controls)>.vi-frame-controls,.vi-layout-viewport:has(>.vi-frame-controls)>.vi-frame-controls{position:relative;z-index:2;flex:0 0 auto;}",
+ ".vi-layout-cell:has(>.vi-frame-controls)>.html-widget,.vi-layout-viewport:has(>.vi-frame-controls)>.html-widget{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;width:100%!important;height:auto!important;}",
  .vi_layout_rules(paste0("#",key),container,opt,x$columns,heights))
  cells<-lapply(seq_along(x$panels),function(i){p<-x$panels[[i]]
   attrs<-list(class="vi-layout-cell");attrs[["data-vi-panel"]]<-opt$ids[i];attrs[["aria-label"]]<-opt$ids[i]

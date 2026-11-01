@@ -112,7 +112,11 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
 @media(max-width:650px){body{padding:10px}.vi-board{grid-template-columns:1fr;gap:12px}[role=tablist]{margin-bottom:12px}[role=tab]{padding:8px 12px}.vi-board>section{border-radius:12px}}
 @media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}@media(prefers-reduced-motion:reduce){.vi-frame-controls button{transition:none}}
 """
-    css+='\n.vi-layout>section{position:relative}.vi-layout-viewport{position:relative;width:100%;min-width:0}.vi-layout-viewport>.visualizationintelligence{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.visualizationintelligence{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.vi-layout-frame{height:auto;min-height:100%}\n'+''.join(layout_css)
+    css+='\n.vi-layout>section{position:relative}.vi-layout-viewport{position:relative;width:100%;min-width:0}.vi-layout-viewport>.visualizationintelligence{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.visualizationintelligence{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.vi-layout-frame{height:auto;min-height:100%}'
+    # Player controls are inserted before the chart. Absolute fill would cover them.
+    css+='\n.vi-layout>section:has(>.vi-frame-controls),.vi-layout-viewport:has(>.vi-frame-controls){display:flex;flex-direction:column;min-height:0}'
+    css+='\n.vi-layout>section:has(>.vi-frame-controls)>.vi-frame-controls,.vi-layout-viewport:has(>.vi-frame-controls)>.vi-frame-controls{position:relative;z-index:2;flex:0 0 auto}'
+    css+='\n.vi-layout>section:has(>.vi-frame-controls)>.visualizationintelligence,.vi-layout-viewport:has(>.vi-frame-controls)>.visualizationintelligence{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;width:100%!important;height:auto!important}\n'+''.join(layout_css)
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'">'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
 
 def html_document(chart: Chart, *, inline: bool=True) -> str:
