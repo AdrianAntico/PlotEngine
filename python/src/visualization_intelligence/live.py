@@ -23,7 +23,7 @@ def _flatten_charts(chart):
 def _layout_signature(chart):
     from .experience import Composition
     if isinstance(chart,Composition):
-        return (chart.kind,chart.columns,tuple(chart.titles),chart.width,chart.height,chart.label,tuple(_layout_signature(c) for c in chart.charts))
+        return (chart.kind,chart.columns,tuple(chart.titles),chart.width,chart.height,chart.label,json.dumps(chart._placement_args,sort_keys=True),tuple(_layout_signature(c) for c in chart.charts))
     return ('chart',chart.width,chart.height)
 
 def _retained_display(layout,leaves):
@@ -32,7 +32,7 @@ def _retained_display(layout,leaves):
     def replace(node):
         if not isinstance(node,Composition):return next(iterator)
         return Composition([replace(c) for c in node.charts],kind=node.kind,columns=node.columns,titles=node.titles,
-                           width=node.width,height=node.height,label=node.label)
+                           width=node.width,height=node.height,label=node.label,**node._placement_args)
     return replace(layout)
 
 class LiveSession:

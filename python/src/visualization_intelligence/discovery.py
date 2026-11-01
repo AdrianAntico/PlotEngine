@@ -200,7 +200,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
         available=bool(routes) and row.get('implementation',{}).get('status','').startswith('IMPLEMENTED')
         if executable and not available:continue
         card=dict(id=row['id'],label=row['label'],available=available,routes=routes,
-                  workflow=dict(data="chart.data() or chart.data(name); chart.data_refs",modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
+                  workflow=dict(layout="Display(main=a, side=b, layout=[\'main main side\']); display.relayout(...); display.edit_view(\'side\', ...); Facet(chart, by=...)",data="chart.data() or chart.data(name); chart.data_refs",modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
                   limits=deepcopy(row.get('implementation',{}).get('remaining_gaps',[])))
         if not compact:card['catalog']=deepcopy(row)
         ranked.append((max(scores),order,card))

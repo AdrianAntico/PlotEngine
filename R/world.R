@@ -52,6 +52,8 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
 #' @return The same existing display class with only the targeted member edited.
 #' @export
 vi_edit_view <- function(display,view,...,frames=NULL) {
+ if(inherits(display,"vi_board")&&!is.null(display$layout_options))
+  return(.vi_layout_edit_view(display,view,...,frames=frames))
  if(!inherits(display,c("vi_board","vi_tabs","vi_sections","vi_chart_layout")))
   stop("VI_VIEW: use an existing display",call.=FALSE)
  settings<-list(...)

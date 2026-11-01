@@ -1,0 +1,140 @@
+{
+  "runtime_commit": "fd057eab5503e453c28bc300df87dcf9da0fd50f",
+  "runtime_tree": "3d044313c744a8a2b9ee028ebc9667a99fa6bf46",
+  "base_commit": "c9e6ca3fe34945311722aaa6177e1460753f0789",
+  "branch": "codex/vi-milestone-3",
+  "main_integration": "NOT_AUTHORIZED_NOT_PERFORMED",
+  "tests": {
+    "installed_python_cases": 49,
+    "installed_R_expectations": 227,
+    "R_files": [
+      "layout-milestone3",
+      "composition",
+      "composition-appearance",
+      "facets",
+      "facet-partition"
+    ]
+  },
+  "bindings": {
+    "Python_wheel_installed_files": 55,
+    "R_archive_source_files": 80,
+    "R_affected_body_formals": 21,
+    "Python_shared_basis_source": "inst/config/basis/1.0.0",
+    "text_normalization": "Explicit Python/shared-basis CRLF-to-LF Git-wheel comparison; wheel-install bytes exact; raw assets exact. R source/archive text CRLF normalized."
+  },
+  "packages": {
+    "python_wheel_sha256": "933734b146e2d1419b821b33f73d2ecde8ce1e9b3199355fbc8632a77637c2f2",
+    "R_source_archive_sha256": "9a3decc90d85a028bc55fe3d989cd968adf0f35ac3c47d96b7157439d55c261f",
+    "dependencies": "Existing dependencies reused, isolated own packages; Windows R4.5.2/Python3.12 only; not new closed dependency qualification"
+  },
+  "browser": {
+    "main_installed_cases": 36,
+    "scientific_installed_cases": 6,
+    "other_layout_variants": 8,
+    "standalone_aspect_checks": 2,
+    "main_native_typed_values": 4320,
+    "scientific_component_witnesses": 414,
+    "engine_retention": "same engines through each resize sequence; target-only edits preserve other revisions"
+  },
+  "live": {
+    "runtime": "fd057eab5503e453c28bc300df87dcf9da0fd50f",
+    "Python_nested_edit_painted": true,
+    "Python_saved_layout_and_selected_unit_reopened_painted": true,
+    "R_nested_edit_painted": true,
+    "R_data_and_all_engines_preserved": true,
+    "unaffected_revisions_preserved": true,
+    "selection_only_origin_stage": "model_applied",
+    "selection_only_is_not_claimed_painted": true
+  },
+  "measurements": {
+    "python": {
+      "samples_per_operation": 5,
+      "scope": "warm local construction/retained edits, not native paint or peak memory",
+      "measurements": [
+        {
+          "charts": 4,
+          "construction_median_seconds": 0.003879199968650937,
+          "retained_relayout_median_seconds": 0.0035523998085409403,
+          "retained_target_edit_median_seconds": 0.003560400102287531
+        },
+        {
+          "charts": 16,
+          "construction_median_seconds": 0.0038358999881893396,
+          "retained_relayout_median_seconds": 0.0038188998587429523,
+          "retained_target_edit_median_seconds": 0.003941799979656935
+        },
+        {
+          "charts": 64,
+          "construction_median_seconds": 0.005535000003874302,
+          "retained_relayout_median_seconds": 0.005643599899485707,
+          "retained_target_edit_median_seconds": 0.0056507999543100595
+        }
+      ]
+    },
+    "R": {
+      "samples_per_operation": 5,
+      "scope": "Warm local R4.5.2 construction/retained edits; relayout uses100-operation batches to exceed timer granularity; not native paint or peak memory",
+      "measurements": [
+        {
+          "charts": 4,
+          "construction_median_seconds": 0.050000000000000044,
+          "retained_relayout_median_seconds": 0,
+          "retained_target_edit_median_seconds": 0.020000000000000018
+        },
+        {
+          "charts": 16,
+          "construction_median_seconds": 0.20999999999999996,
+          "retained_relayout_median_seconds": 0,
+          "retained_target_edit_median_seconds": 0.020000000000000018
+        },
+        {
+          "charts": 64,
+          "construction_median_seconds": 0.8100000000000005,
+          "retained_relayout_median_seconds": 0,
+          "retained_target_edit_median_seconds": 0.019999999999999574
+        }
+      ]
+    },
+    "one_Python_target_native_paint_wall_seconds": 0.022000900004059076
+  },
+  "screenshots": {
+    "desktop.png": {
+      "source": "candidate-python-nocturne-1420.png",
+      "sha256": "cd843710ab5c35e41d96f0f1a2e02c8ffbb4f47f1c889445ff7ae7027b1ff95f"
+    },
+    "phone.png": {
+      "source": "candidate-python-nocturne-390.png",
+      "sha256": "616b273a64e4016ec300787c0ee7bf96747c64ed350d9e255b41611ce36d42fd"
+    },
+    "r-tablet.png": {
+      "source": "candidate-r-editorial-820.png",
+      "sha256": "541d9eb35a54b7685fdfd9fefcd44b3c944579249a681d0641118056c32bc1f1"
+    },
+    "scientific.png": {
+      "source": "candidate-r-science-1420.png",
+      "sha256": "f9386d3c584d9940df1fb46116ff6e8e101cf8507df3e3dbf6d8509612d2622d"
+    },
+    "linked-live.png": {
+      "source": "candidate-live/r-live-targeted.png",
+      "sha256": "a7975af2dce85606c1e995aed44822dd49d93998cb1ee2ab7240447395999bb2"
+    },
+    "six-themes.jpg": {
+      "source": "labeled/resized actual installed candidate screenshots; no plotted marks redrawn",
+      "sha256": "952a38abc01243e6cb8b568c0d6b87a96691a4b16e4f09fcfec4d8b04406a696"
+    }
+  },
+  "limits": [
+    "Retained relayout only: export/remount, no live DOM restructuring",
+    "No merged legend/master playback controller",
+    "Python facets expose free scales only; explicit native bounds remain authoritative",
+    "Facet ordinal ids do not promise changed-registry identity stability",
+    "R/Python scientific family availability differs; R Ternary consumes existing owner math only",
+    "Explicit viewport aspect is not universal native-axis/equal-aspect qualification",
+    "Selection propagation observed, but origin selection-only stage can remain model_applied until later genuine presentation paint",
+    "No automatic R static-browser state capture; use existing acknowledged player snapshot contracts",
+    "No independent score, broad a11y/RSS/compositor/production/performance superiority claim"
+  ],
+  "published_runtime_commit": "e87bc9fa29c13fc35db58b2248c9ce7d18019287",
+  "published_runtime_tree": "3d044313c744a8a2b9ee028ebc9667a99fa6bf46",
+  "publication_method": "Authenticated GitHub connector exact-tree publication; CLI transport stalled; main unchanged"
+}

@@ -48,6 +48,14 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
  legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,
  tooltip_digits=NULL,tooltip_formatter=NULL,native=NULL,color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,
  color_limits=NULL,size_limits=NULL,size_range=NULL,color_scale=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL,series=NULL,line_type=NULL,fill_opacity=NULL,area_gradient=NULL) {
+ if(inherits(chart,"vi_board")) {
+  settings<-as.list(match.call(expand.dots=FALSE))[-1L];settings$chart<-NULL
+  values<-lapply(settings,eval,envir=parent.frame())
+  out<-chart
+  for(i in seq_along(chart$panels))out<-do.call(vi_edit_view,c(list(display=out,view=if(is.null(chart$layout_options))list(i) else chart$layout_options$ids[i]),values))
+  return(out)
+ }
+
   provided<-names(match.call())
   if(inherits(chart,"vi_proxy")) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))

@@ -132,7 +132,7 @@ vi_panel <- function(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L,
   if (is.null(row) != is.null(col)) {
     stop("Supply both `row` and `col`, or leave both empty.", call. = FALSE)
   }
-  height <- .vi_css_length(height, "height")
+  if(!identical(height,"auto"))height <- .vi_css_length(height, "height")
   structure(
     list(
       chart = chart,
@@ -169,7 +169,8 @@ vi_panel <- function(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L,
 #' @return A \code{vi_board} of version \code{"0.2.0"}.
 #' @export
 vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
-                     gap = "16px", link_mode = c("all","selection"), frame = NULL) {
+                     gap = "16px", link_mode = c("all","selection"), frame = NULL,
+                     layout=NULL,widths=NULL,breakpoints=list(),ids=NULL,row_height=220,adaptive=FALSE,aspects=list()) {
   link_mode <- match.arg(link_mode)
   if (!is.null(frame) && !identical(frame, "instrument")) {
     stop("`frame` must be NULL or \"instrument\".", call. = FALSE)
@@ -217,22 +218,25 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
       stop("A panel extends past `columns`.", call. = FALSE)
     }
   }
+  placement_options <- if(adaptive||length(aspects)||!is.null(layout)||length(breakpoints)||!is.null(widths)||!is.null(ids)) .vi_layout_options(length(panels),ids,layout,widths,breakpoints,as.numeric(sub("px$","",gap)),as.numeric(sub("px$","",min_column)),row_height,aspects) else NULL
   resolved <- lapply(panels, function(panel) {
-    widget <- .vi_board_link_widget(.vi_board_materialize(panel$chart), link, link_mode)
+    widget <- if(inherits(panel$chart,c("vi_board","vi_tabs","vi_sections"))) .vi_display_map(panel$chart,function(w).vi_board_link_widget(w,link,link_mode)) else .vi_board_link_widget(.vi_board_materialize(panel$chart), link, link_mode)
+    if(inherits(widget,"htmlwidget")&&is.null(widget$elementId))widget$elementId<-.vi_composition_id("vi-component-")
     list(
       widget = widget,
+      chart = panel$chart,
       row = panel$row,
       col = panel$col,
       rowspan = panel$rowspan,
       colspan = panel$colspan,
-      height = panel$height
+      height = if(identical(panel$height,"auto"))paste0(.vi_layout_height(panel$chart,.vi_layout_widget_height(widget)),"px") else panel$height
     )
   })
-  ids <- vapply(resolved, function(panel) {
+  widget_ids <- vapply(resolved, function(panel) {
     id <- panel$widget$elementId
     if (is.null(id) || !nzchar(id)) "" else as.character(id)
   }, character(1))
-  repeated <- unique(ids[nzchar(ids) & duplicated(ids)])
+  repeated <- unique(widget_ids[nzchar(widget_ids) & duplicated(widget_ids)])
   if (length(repeated)) {
     for (i in seq_along(resolved)) {
       id <- resolved[[i]]$widget$elementId
@@ -252,7 +256,8 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
       min_column = min_column,
       gap = gap,
       mode = mode,
-      frame = frame
+      frame = frame,
+      layout_options = placement_options
     ),
     class = c("vi_board", "list")
   )
@@ -273,6 +278,7 @@ vi_board_html <- function(x) {
   if (!inherits(x, "vi_board")) {
     stop("`x` must be a vi_board().", call. = FALSE)
   }
+  if(!is.null(x$layout_options))return(.vi_layout_board_html(x))
   dark <- .vi_board_dark(x)
   rules <- paste0(
     ".vi-board-frame{container-type:inline-size;container-name:vi-board;width:100%;background:var(--vi-canvas,#f4f7fb);border-radius:16px;padding:12px;box-sizing:border-box;}",

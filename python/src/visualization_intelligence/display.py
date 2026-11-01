@@ -55,8 +55,8 @@ def _page_ink(chart: Chart) -> tuple[str,str]:
     return values['--vi-canvas'],values['--vi-ink']
 
 def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None) -> tuple[str,list[str]]:
-    records=[];count=0;groups=0
-    def node(c):
+    records=[];count=0;groups=0;layout_css=[]
+    def node(c,fill=False):
         nonlocal count,groups
         if isinstance(c,Composition):
             # Allocate the existing DOM composition identity before recursion.
@@ -64,21 +64,29 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
             group=groups;groups+=1
             children=[]
             for i,(title,child) in enumerate(zip(c.titles,c.charts)):
-                body=node(child);panel=f'vi-panel-{group}-{i}'
+                body=node(child,fill=c.kind=='board');panel=f'vi-panel-{group}-{i}'
+                ratio=c._placement_args['aspects'].get(c.ids[i])
+                if ratio is not None:body='<div class="vi-layout-viewport" style="aspect-ratio:'+str(ratio)+'">'+body+'</div>'
                 if c.kind=='sections':children.append('<details open><summary>'+escape(title)+'</summary>'+body+'</details>')
                 elif c.kind=='tabs':children.append((panel,title,body))
-                else:children.append('<section aria-label="'+escape(title,quote=True)+'">'+body+'</section>')
+                else:children.append('<section data-vi-panel="'+c.ids[i]+'" aria-label="'+escape(title,quote=True)+'">'+body+'</section>')
             if c.kind=='tabs':
                 tabid='vi-tabs-'+str(group)
                 buttons=''.join('<button role="tab" id="'+tabid+'-'+str(i)+'" aria-controls="'+pid+'" aria-selected="'+str(i==0).lower()+'" tabindex="'+('0' if i==0 else '-1')+'">'+escape(t)+'</button>' for i,(pid,t,_) in enumerate(children))
                 panels=''.join('<section role="tabpanel" aria-labelledby="'+tabid+'-'+str(i)+'" id="'+pid+'"'+(' hidden' if i else '')+'>'+body+'</section>' for i,(pid,_,body) in enumerate(children))
                 return '<div data-vi-tabs style="'+escape(_page_style(c),quote=True)+'"><div role="tablist" aria-label="'+escape(c.label,quote=True)+'">'+buttons+'</div>'+panels+'</div>'
-            return '<div class="vi-board" style="'+escape(_page_style(c),quote=True)+';--vi-columns:'+str(c.columns)+'">'+''.join(children)+'</div>' if c.kind=='board' else ''.join(children)
+            if c.kind=='board':
+                from ._layout import board_css,height_hint
+                key='vi-layout-'+str(group);container='viContainer'+str(group)
+                heights=[c.height if type(c.height) in (int,float) else height_hint(x) for x in c.charts]
+                layout_css.append(board_css('#'+key,container,c._placement_args,c.columns,heights))
+                return '<div class="vi-layout-frame" style="container-type:inline-size;container-name:'+container+';'+escape(_page_style(c),quote=True)+'"><div id="'+key+'" class="vi-board vi-layout">'+''.join(children)+'</div></div>'
+            return ''.join(children)
         if leaf_overrides is not None:
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
         ident='vi-python-'+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
-        h=str(c.height)+'px' if isinstance(c.height,(int,float)) else str(c.height)
+        h='100%' if fill else str(c.height)+'px' if isinstance(c.height,(int,float)) else str(c.height)
         w=str(c.width)+'px' if isinstance(c.width,(int,float)) else str(c.width)
         return '<div class="visualizationintelligence" id="'+ident+'" style="width:'+escape(w,quote=True)+';height:'+escape(h,quote=True)+';min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
     body=node(chart)
@@ -104,6 +112,7 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
 @media(max-width:650px){body{padding:10px}.vi-board{grid-template-columns:1fr;gap:12px}[role=tablist]{margin-bottom:12px}[role=tab]{padding:8px 12px}.vi-board>section{border-radius:12px}}
 @media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}@media(prefers-reduced-motion:reduce){.vi-frame-controls button{transition:none}}
 """
+    css+='\n.vi-layout>section{position:relative}.vi-layout-viewport{position:relative;width:100%;min-width:0}.vi-layout-viewport>.visualizationintelligence{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.visualizationintelligence{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.vi-layout-frame{height:auto;min-height:100%}\n'+''.join(layout_css)
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'">'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
 
 def html_document(chart: Chart, *, inline: bool=True) -> str:

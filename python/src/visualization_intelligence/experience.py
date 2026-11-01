@@ -14,11 +14,15 @@ def _rename(s, names):
     return s
 
 class Composition(Chart):
-    def __init__(self, charts: list[Chart], *, kind='board',columns: int=2,titles: list[str] | None=None,height=460,width='100%',label='Analytical views'):
+    def __init__(self, charts: list[Chart], *, kind='board',columns: int=2,titles: list[str] | None=None,height=460,width='100%',label='Analytical views',ids=None,layout=None,widths=None,breakpoints=None,gap=18,min_column=280,row_height=220,aspects=None):
         if not charts or any(not isinstance(c,Chart) for c in charts):raise VIError('VI_DISPLAY: nonempty VI charts required')
-        if kind not in ('board','tabs','sections') or columns<1:raise VIError('VI_DISPLAY: invalid kind/columns')
+        if kind not in ('board','tabs','sections') or (columns is not None and (type(columns) is not int or columns<1)):raise VIError('VI_DISPLAY: invalid kind/columns')
         super().__init__({},width=width,height=height);self.charts=tuple(charts);self.kind=kind;self.columns=columns
         self.titles=list(titles or [f'View {i+1}' for i in range(len(charts))]);self.label=label
+        from ._layout import placement
+        self._placement_args=placement(len(charts),ids=ids,layout=layout,widths=widths,breakpoints=breakpoints,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects)
+        self.ids=self._placement_args['ids']
+        if any(isinstance(c,Composition) and self.ids[i] in self._placement_args['aspects'] for i,c in enumerate(charts)):raise VIError('VI_LAYOUT: apply aspect to a leaf chart, not a nested composition')
         if len(self.titles)!=len(charts):raise VIError('VI_DISPLAY: one title per chart required')
         children=[];datasets={};entries={}
         # Namespace only collisions. Reopening an already-disjoint shared spec
@@ -39,9 +43,9 @@ class Composition(Chart):
                 if name in entries and entries[name]!=value:raise VIError('VI_DESIGN: conflicting registered designs in composition')
                 entries[name]=value
         self._datasets=datasets;self._designs=DesignRegistry(dict(contract='visualizationintelligence.designs',version='1.0',entries=entries))
-        self._recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label),children=children)
+        self._recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label,**self._placement_args),children=children)
     def customize(self,**settings):
-        return Composition([c.customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label)
+        return Composition([c.customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label,**self._placement_args)
     def update(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, **settings) -> 'Composition':
         """Return an edited retained display; no browser update is implied.
 
@@ -61,7 +65,7 @@ class Composition(Chart):
         if data is None:return self.customize(**settings)
         supplied=frame(data)
         return Composition([c.update(supplied,**settings) for c in self.charts],kind=self.kind,columns=self.columns,
-                           titles=self.titles,height=self.height,width=self.width,label=self.label)
+                           titles=self.titles,height=self.height,width=self.width,label=self.label,**self._placement_args)
     def evolve(self, data: Any = None, *, interval: Any = _UNSET, loop: Any = _UNSET,
                autoplay: Any = _UNSET, playback_group: Any = _UNSET,
                frame_order: Any = _UNSET, show_controls: Any = _UNSET,
@@ -80,7 +84,7 @@ class Composition(Chart):
             nonlocal found
             if isinstance(node,Composition):
                 return Composition([visit(c) for c in node.charts],kind=node.kind,columns=node.columns,
-                                   titles=node.titles,height=node.height,width=node.width,label=node.label)
+                                   titles=node.titles,height=node.height,width=node.width,label=node.label,**node._placement_args)
             if node._frames:
                 found+=1;return node.evolve(**settings)
             return node
@@ -94,7 +98,8 @@ class Composition(Chart):
             raise VIError('VI_VIEW: use a nonempty path of zero-based indices or unique display titles')
         view=path[0]
         if isinstance(view,str):
-            matches=[i for i,title in enumerate(self.titles) if title==view]
+            matches=[i for i,key in enumerate(self.ids) if key==view]
+            if not matches:matches=[i for i,title in enumerate(self.titles) if title==view]
             if len(matches)!=1:raise VIError('VI_VIEW: supply a unique display title or zero-based index')
             at=matches[0]
         elif type(view) is int and 0<=view<len(self.charts):at=view
@@ -117,11 +122,31 @@ class Composition(Chart):
                 charts[at]=charts[at].update(data,layers=layers,**settings)
             else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
         return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
-                           height=self.height,width=self.width,label=self.label)
-    def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',titles=list(self.titles),children=[c.inspect() for c in self.charts])
+                           height=self.height,width=self.width,label=self.label,**self._placement_args)
+    def relayout(self, *, columns=_UNSET, **placement):
+        """Edit only retained placement; leaves/tables/frames keep their objects.
+        Live DOM restructuring is not implied; export or mount this result.
+        """
+        unknown=set(placement)-set(self._placement_args)
+        if unknown:raise VIError('VI_LAYOUT: unknown placement fields '+str(unknown))
+        args=dict(self._placement_args);args.update(placement)
+        return Composition(list(self.charts),kind=self.kind,columns=self.columns if columns is _UNSET else columns,
+            titles=self.titles,height=self.height,width=self.width,label=self.label,**args)
+    def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',ids=list(self.ids),layout=deepcopy(self._placement_args),titles=list(self.titles),children=[c.inspect() for c in self.charts])
 
-def Display(*charts: Chart, columns: int=2, titles: list[str] | None=None,height=460,width='100%') -> Composition:
-    return Composition(list(charts),columns=columns,titles=titles,height=height,width=width)
+def Display(*charts: Chart, columns: int | None=2, titles: list[str] | None=None,height='auto',width='100%',
+            layout=None,widths=None,breakpoints=None,ids=None,gap=18,min_column=280,row_height=220,aspects=None,**panels) -> Composition:
+    """Compose charts. Named panels enable rectangular diagrams and stable selectors.
+    Display(main=a, side=b, layout=['main main side'], widths=[1,1,1]).
+    Breakpoints map maximum container pixels to complete diagrams; phones stack.
+    Nested Display/Tabs/Sections remain ordinary children. No data is transformed.
+    """
+    if panels:
+        if charts or ids is not None:raise VIError('VI_LAYOUT: use positional charts plus ids, or named panels')
+        charts=tuple(panels.values());ids=list(panels)
+        if titles is None:titles=list(panels)
+    return Composition(list(charts),columns=columns,titles=titles,height=height,width=width,
+        layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects)
 
 def Tabs(*charts: Chart,titles: list[str] | None=None,height=460,label='Analytical views') -> Composition:
     return Composition(list(charts),kind='tabs',titles=titles,height=height,label=label)
@@ -360,3 +385,21 @@ def World(data: Any, *views: Chart, time: str, keys: str | list[str],
         player._recipe.setdefault("args",{})["height"]=height
         result.append(player)
     return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)
+
+def Facet(chart: Chart, by: str | list[str], *, columns=None, **placement) -> Composition:
+    """Partition supplied primary data into existing charts; independent scales.
+    No estimation/aggregation. Existing explicit native scales stay authoritative.
+    Stateful players and compositions require explicit per-view partitioning.
+    """
+    if not isinstance(chart,Chart) or isinstance(chart,Composition) or chart._frames:
+        raise VIError('VI_FACET: supply one static retained chart')
+    names=[by] if isinstance(by,str) else by
+    if not isinstance(names,list) or not names or any(not isinstance(k,str) for k in names):
+        raise VIError('VI_FACET: explicit facet columns required')
+    data=chart.data();missing=set(names)-set(data.columns)
+    if missing:raise VIError('VI_FACET: unknown columns '+str(missing))
+    parts=data.partition_by(names,maintain_order=True)
+    if not parts:raise VIError('VI_FACET: empty input has no observed facets')
+    labels=[', '.join(k+'='+repr(p[k][0]) for k in names) for p in parts]
+    children=[chart.update(p).customize(title=label) for p,label in zip(parts,labels)]
+    return Display(*children,columns=columns,titles=labels,ids=['facet_'+str(i+1) for i in range(len(parts))],**placement)
