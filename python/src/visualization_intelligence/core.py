@@ -107,7 +107,13 @@ def dumps(value: Any, *, host_trust: bool = False) -> str:
             if host_trust: payload['trust']='host'
             return payload
         raise TypeError(f'VI_JSON: unsupported {type(v).__name__}')
-    return json.dumps(value,default=default,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\u003c').replace('\u2028','\u2028').replace('\u2029','\u2029')
+    try:
+        text = json.dumps(value, default=default, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+    except ValueError as error:
+        if "Out of range float" in str(error):
+            raise VIError("VI_NONFINITE: NaN/Infinity cannot be transported losslessly; supply explicit nulls") from error
+        raise
+    return text.replace('<', '\u003c').replace('\u2028', '\u2028').replace('\u2029', '\u2029')
 
 def eval_paths(value: Any, path: list | None = None) -> list[list]:
     path=[] if path is None else path

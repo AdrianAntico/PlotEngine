@@ -87,7 +87,7 @@ vi_validate_data <- function(x) {
       if(any(vapply(cols,function(v)any(is.nan(v)|is.infinite(v)),logical(1)))) .vi_data_stop("NONFINITE_VALUE",u$id,"interval columns contain NaN or infinity")
       if(any(cols$lower>cols$upper,na.rm=TRUE)) .vi_data_stop("INVALID_INTERVAL",u$id,"lower exceeds upper")
       if(!.vi_scalar_text(u$kind)||!u$kind %in% c("confidence","prediction","credible","owner_supplied")) .vi_data_stop("INVALID_INTERVAL_KIND",u$id,"declare interval meaning")
-      if(!is.null(u$level)&&(!.vi_plain_numeric(u$level)||length(u$level)!=1L||!is.finite(u$level)||u$level<=0||u$level>=1)) .vi_data_stop("INVALID_LEVEL",u$id,"level must be a finite scalar strictly between zero and one")
+      if(!is.null(u$level)&&(! .vi_plain_numeric(u$level)||length(u$level)!=1L||!is.finite(u$level))) .vi_data_stop("INVALID_LEVEL",u$id,"level must be one finite number; its statistical meaning belongs to the owner")
       if(!is.null(u$estimand)&&!is.null(u$uncertainty_target)&&!identical(u$estimand,u$uncertainty_target)) .vi_data_stop("UNCERTAINTY_TARGET",u$id,"uncertainty targets another estimand; keep it detached")
       if(!is.null(u$source_ref)&&is.list(m$source)&&!is.null(m$source$id)&&!identical(u$source_ref,m$source$id)) .vi_data_stop("SOURCE_MISMATCH",u$id,"interval source differs from declared result source")
       unit_values <- lapply(refs,function(r){hits <- Filter(function(v).vi_same_ref(v$ref,r),units);if(length(hits))hits[[1]]$unit else NULL})

@@ -71,6 +71,16 @@ def _load() -> dict[str, pl.DataFrame]:
     }
 
 
+def representation_policy() -> pl.DataFrame:
+    """Shared scientific representation limits. Cells are text, not observations."""
+    return _read(_root() / "representation.csv")
+
+
+def data_checks() -> pl.DataFrame:
+    """Ownership of the data checks. Removed rows stay visible."""
+    return _read(_root() / "data_checks.csv")
+
+
 def config_parameters(family: str | None = None) -> pl.DataFrame:
     """Read-only parameter catalog. Cells are atomic strings."""
     if family is not None and (not isinstance(family, str) or not family):
@@ -125,6 +135,13 @@ def _kind(value: Any) -> str | None:
     return None
 
 
+_DATA_LEAVES = {"series.data", "dataset.source"}
+
+
+def _is_data_leaf(path: str) -> bool:
+    return bool(path) and _property(path) in _DATA_LEAVES
+
+
 def _finite(value: Any) -> bool | None:
     if isinstance(value, bool):
         return None
@@ -155,6 +172,16 @@ def _flatten(value: Any, path: str, rows: list[dict[str, Any]]) -> None:
     hostile = _hostile(value)
     if hostile:
         rows.append(_row(path, "hostile", "", 0, "", None, None, hostile))
+        return
+    if _is_data_leaf(path):
+        if isinstance(value, dict):
+            rows.append(_row(path, "object", "", len(value), "object", None, None, ""))
+        elif isinstance(value, (list, tuple)):
+            rows.append(_row(path, "array", "any", len(value), f"array({len(value)})", None, None, ""))
+        else:
+            kind = _kind(value) or "array"
+            text = "" if value is None else str(value)
+            rows.append(_row(path, kind, kind, 1, text, None, None, ""))
         return
     kind = _kind(value)
     if kind is not None:

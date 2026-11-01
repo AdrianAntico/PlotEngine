@@ -159,6 +159,12 @@ def _child_specs(nodes, spec, stack):
 
 def _describe(path, types, array):
     shown = ", ".join(types)
+    if path in {"series.data", "dataset.source"}:
+        return (
+            f"ECharts property {path}. The array is one opaque configuration leaf.",
+            "Scientific observations are one value. Cell-by-cell schema checks do not apply. Non-finite numbers are refused at the representation boundary.",
+            "",
+        )
     if "any" in types:
         return (
             f"ECharts property {path}. Scientific or nested observations are one value, not one rule per cell.",
@@ -474,7 +480,7 @@ def build():
     # Drop a previous tree so removed families do not linger.
     if OUT.exists():
         for old in OUT.rglob("*"):
-            if old.is_file() and old.suffix != ".md":
+            if old.is_file() and old.suffix != ".md" and old.name not in {"representation.csv", "data_checks.csv"}:
                 old.unlink()
     common = [row for row in rows if row["parameter_id"].startswith("common:")]
     _write(OUT / "common" / "parameters.csv", PARAM_FIELDS, common)

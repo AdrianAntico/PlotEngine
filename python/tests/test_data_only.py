@@ -61,7 +61,7 @@ def test_null_endpoint_is_omitted_and_duplicates_are_refused():
         raise AssertionError("duplicate labels were accepted")
 
 
-def test_diagnostic_pairs_stay_in_order_and_unit_interval_is_required():
+def test_diagnostic_pairs_stay_in_order_and_outside_the_unit_interval():
     data = pl.DataFrame({"x": [0.0, 1.0, -0.0], "y": [0.04, 1.0, 0.5]})
     residuals = vi.data_only_option(data, kind="residuals", x="x", y="y")
     assert residuals["series"][0]["type"] == "scatter"
@@ -72,12 +72,8 @@ def test_diagnostic_pairs_stay_in_order_and_unit_interval_is_required():
     roc = vi.data_only_option(inside, kind="roc", x="x", y="y")
     assert roc["series"][0]["data"] == [[0.0, 0.25], [1.0, 0.75]]
     outside = pl.DataFrame({"x": [0.0, 1.2], "y": [0.25, 0.5]})
-    try:
-        vi.data_only_option(outside, kind="calibration", x="x", y="y")
-    except vi.VIError as error:
-        assert "inside 0 to 1" in str(error)
-    else:
-        raise AssertionError("a coordinate outside 0 to 1 was accepted as calibration")
+    calibration = vi.data_only_option(outside, kind="calibration", x="x", y="y")
+    assert calibration["series"][0]["data"] == [[0.0, 0.25], [1.2, 0.5]]
     try:
         vi.data_only_option(inside, kind="roc", x="x", y="y", reference=0.5)
     except vi.VIError as error:

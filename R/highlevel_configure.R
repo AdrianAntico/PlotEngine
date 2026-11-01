@@ -492,20 +492,34 @@
   out
 }
 
-# One finished chart for the last repeated public construction.
-# A different family, table, or argument misses. Custom registries do not use it.
+# Eight recent public constructions. A repeated chart is copied out of the
+# slot. A different chart keeps its own slot, so moving among a few charts
+# does not rebuild the one just left. Custom registries do not use it.
+.vi_design_cache_limit <- 8L
+
 .vi_design_cache_get <- function(key) {
   if (is.null(key) || isTRUE(.vi_cfg_env$force_resolve)) return(NULL)
-  hit <- .vi_cfg_env$design_slot
-  if (is.list(hit) && identical(hit$key, key) && inherits(hit$chart, c("vi_visualization", "vi_chart"))) {
-    return(.vi_public_chart_copy(hit$chart))
+  slots <- .vi_cfg_env$design_slots
+  if (!is.list(slots)) return(NULL)
+  for (i in seq_along(slots)) {
+    hit <- slots[[i]]
+    if (is.list(hit) && identical(hit$key, key) && inherits(hit$chart, c("vi_visualization", "vi_chart"))) {
+      if (i != 1L) .vi_cfg_env$design_slots <- c(list(hit), slots[-i])
+      return(.vi_public_chart_copy(hit$chart))
+    }
   }
   NULL
 }
 
 .vi_design_cache_put <- function(key, chart) {
   if (is.null(key) || isTRUE(.vi_cfg_env$force_resolve) || !inherits(chart, c("vi_visualization", "vi_chart"))) return(chart)
-  .vi_cfg_env$design_slot <- list(key = key, chart = chart)
+  slots <- .vi_cfg_env$design_slots
+  if (!is.list(slots)) slots <- list()
+  slots <- Filter(function(hit) is.list(hit) && !identical(hit$key, key), slots)
+  slots <- c(list(list(key = key, chart = chart)), slots)
+  if (length(slots) > .vi_design_cache_limit) slots <- slots[seq_len(.vi_design_cache_limit)]
+  .vi_cfg_env$design_slots <- slots
+  .vi_cfg_env$design_slot <- slots[[1L]]
   .vi_public_chart_copy(chart)
 }
 

@@ -30,8 +30,15 @@ def test_diagnose_matches_the_chart_contract():
     assert grid.filter(pl.col("path") == "grid.left").get_column("reason").to_list() == ["expected an option object"]
     item = config_diagnose({"series": [{"itemStyle": "nope"}]})
     assert item.filter(pl.col("reason") != "").height == 0
-    data = config_diagnose({"series": [{"data": [1, math.inf]}]})
-    assert "non-finite numbers are refused" in data.filter(pl.col("path") == "series[0].data").get_column("reason").to_list()
+    data = config_diagnose({"series": [{"data": [1, math.inf, None]}]})
+    assert data.filter(pl.col("reason") != "").height == 0
+    assert not any(path.startswith("series[0].data[") for path in data.get_column("path").to_list())
+    source = config_diagnose({"dataset": {"source": [{"y": math.inf}, {"y": 1}]}})
+    assert source.filter(pl.col("reason") != "").height == 0
+    zoom = config_diagnose({"dataZoom": [{"xAxisIndex": [0, math.inf]}]})
+    assert zoom.filter(pl.col("path") == "dataZoom[0].xAxisIndex").get_column("reason").to_list() == ["non-finite numbers are refused"]
+    from visualization_intelligence import config_parameter
+    assert "representation boundary" in config_parameter("common:series.data")["diagnostic"]
     kept = config_diagnose({"customFutureOption": 1}, allow_unknown=True)
     row = kept.filter(pl.col("path") == "customFutureOption")
     assert row.get_column("status").to_list() == ["unverified"]

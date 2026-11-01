@@ -1,0 +1,28 @@
+check_id,class,action,where,note
+column_names,mapping,keep,vi_validate_data,A table needs unique nonempty column names.
+required_columns,mapping,keep,vi_data_payload and Python columns,A mapped column that is absent cannot be drawn.
+role_references,mapping,keep,vi_validate_data,A role must name a real table and column.
+interval_same_table,mapping,keep,vi_validate_data,Interval columns that do not share a table have no common row.
+interval_kind,mapping,keep,vi_validate_data,The glyph needs a declared kind. VI does not infer one.
+interval_bounds,fidelity,keep,vi_validate_data,lower above upper is refused. The endpoints are not swapped.
+interval_level_range,upstream,removed,vi_validate_data,A level outside 0 to 1 is the owner's claim and is stored.
+interval_level_finite,renderer,keep,vi_validate_data,A supplied level must be one finite number so it can travel.
+nonfinite_payload,fidelity,keep,vi_data_payload,NaN and infinity cannot silently become gaps.
+nonfinite_transport,renderer,keep,Python scalar and dumps,The same refusal at the Python representation boundary.
+nonfinite_render,renderer,keep,vi_reject_nonfinite,Inf -Inf and NaN stop vi_render. The caller data is unchanged. NA is JSON null.
+nonfinite_config_scalar,renderer,keep,vi_config_diagnose,Configuration numbers and configuration arrays still refuse non-finite values.
+nonfinite_series_data_diagnose,redundant,removed,vi_config_diagnose,series.data and dataset.source are opaque. The representation boundary already refuses non-finite transmission.
+integer64,fidelity,keep,vi_data_payload,integer64 is refused. It is not cast to double.
+python_large_int,fidelity,keep,scalar,A Python int beyond 2^53-1 is refused unless the caller asks for text.
+decimal_exactness,fidelity,keep,Python scalar,A Decimal that is not exactly binary64 is refused.
+unit_mismatch,fidelity,keep,vi_validate_data,An interval whose declared units disagree is refused.
+calibration_unit_interval,upstream,removed,data_only_option,Calibration and ROC coordinates are drawn as supplied. They are not forced into 0 to 1.
+missing_gap,fidelity,keep,vi_data_payload na=gap,The default keeps missing values and transmits them as null.
+missing_reject,fidelity,keep,vi_data_payload na=reject,An explicit reject policy still refuses missing values.
+unsupported_type,renderer,keep,vi_data_payload,An unsupported column type is refused. It is not coerced.
+sparse_expansion,redundant,removed,none,Sparse structures are not densified. An unsupported type is the whole check.
+summary_nonfinite,fidelity,keep,vi_group_summary,A summary refuses non-finite input rather than dropping it silently.
+display_digits,fidelity,keep,adaptive presentation,Display rounding does not replace the stored value.
+unknown_native,mapping,keep,vi_config_diagnose,An unregistered native property is unverified and is kept.
+unknown_high_level,mapping,keep,Lines and Bars signatures,An unknown high-level argument is refused.
+upstream_refusal,fidelity,keep,vi_data_payload,A refusal recorded by the owner is preserved and not drawn.

@@ -172,6 +172,7 @@ test_that("repeated line, bar, and point charts reuse the option without sharing
   }
   check <- function(build, column) {
     env$design_slot <- NULL
+    env$design_slots <- NULL
     first <- build()
     second <- build()
     renamed <- build(title = "Other title")
@@ -198,6 +199,7 @@ test_that("a repeated forest reuses the option and does not share that option", 
     upper = c(1.5, 2.5, 3.5, 4.5)
   )
   env$design_slot <- NULL
+  env$design_slots <- NULL
   env$force_resolve <- TRUE
   on.exit(env$force_resolve <- NULL, add = TRUE)
   forced <- Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
@@ -209,4 +211,22 @@ test_that("a repeated forest reuses the option and does not share that option", 
   first$option$title$text <- "poison"
   expect_false(identical(second$option$title$text, "poison"))
   expect_identical(second$option$series[[1]]$data, forced$option$series[[1]]$data)
+})
+
+test_that("several distinct charts stay cached together", {
+  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env$design_slot <- NULL
+  env$design_slots <- NULL
+  env$force_resolve <- NULL
+  lines <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
+  bars <- data.table::data.table(x = c("a", "b", "c"), y = c(1, 2, 3))
+  first <- Lines(lines, x = "x", y = "y", title = "Held line")
+  expect_true(length(env$design_slots) >= 1L)
+  env$design_slots[[1L]]$chart$cache_mark <- "from-cache"
+  Bars(bars, x = "x", y = "y", title = "Held bar")
+  expect_length(env$design_slots, 2L)
+  second <- Lines(lines, x = "x", y = "y", title = "Held line")
+  expect_identical(second$cache_mark, "from-cache")
+  expect_null(first$cache_mark)
+  expect_false(identical(data.table::address(first$prepared$data), data.table::address(second$prepared$data)))
 })

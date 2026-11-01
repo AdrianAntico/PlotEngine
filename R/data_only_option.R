@@ -31,7 +31,7 @@
 #' Native option for supplied intervals or diagnostic coordinates.
 #'
 #' The returned list has no formatter and no renderItem. A missing interval
-#' endpoint is omitted. Calibration and ROC coordinates must be inside 0 to 1.
+#' endpoint is omitted. Calibration and ROC coordinates are drawn as supplied.
 #' @param data A data.frame of supplied values.
 #' @param kind interval, residuals, calibration, or roc.
 #' @param reference A supplied interval reference, or NULL.
@@ -115,8 +115,6 @@ data_only_option <- function(data, kind = "interval", label = NULL, estimate = N
       vy <- .vi_data_only_number(ys[[i]], "y")
       if (is.na(vx) || is.na(vy))
         .vi_data_only_stop("VI_DATA_ONLY: diagnostic coordinates must both be numbers")
-      if (kind %in% c("calibration", "roc") && (vx < 0 || vx > 1 || vy < 0 || vy > 1))
-        .vi_data_only_stop(paste0("VI_DATA_ONLY: ", kind, " coordinates must be inside 0 to 1"))
       pairs[[i]] <- list(vx, vy)
     }
     option <- list(

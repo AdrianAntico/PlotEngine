@@ -75,6 +75,31 @@
   basis$parameters[family %in% c("common", "vi", requested) | parameter_id %in% extra]$parameter_id
 }
 
+#' Scientific representation limits.
+#'
+#' Three layers stay separate: the authoritative prepared value, the value
+#' transmitted to the renderer, and display text. The table is the shared
+#' basis file \code{representation.csv}.
+#' @return A data frame with topic, layer, language, and policy.
+#' @export
+vi_representation_policy <- function() {
+  path <- system.file("config", "basis", "1.0.0", "representation.csv", package = "VisualizationIntelligence")
+  if (!nzchar(path)) stop("CONFIG_BASIS: the representation policy is not installed.", call. = FALSE)
+  data.table::setDF(data.table::fread(path, colClasses = "character"))
+}
+
+#' Ownership of the data checks VI still applies.
+#'
+#' Upstream estimation is not in this table. Removed checks are listed so a
+#' caller can see that VI no longer owns them.
+#' @return A data frame with check_id, class, action, where, and note.
+#' @export
+vi_data_checks <- function() {
+  path <- system.file("config", "basis", "1.0.0", "data_checks.csv", package = "VisualizationIntelligence")
+  if (!nzchar(path)) stop("CONFIG_BASIS: the data-check table is not installed.", call. = FALSE)
+  data.table::setDF(data.table::fread(path, colClasses = "character"))
+}
+
 #' List configuration parameters.
 #'
 #' The result is a read-only copy of the atomic basis. \code{family} keeps the
@@ -216,6 +241,13 @@ vi_config_inspect <- function(chart, path = NULL) {
   !any(is.infinite(raw) | is.nan(raw))
 }
 
+# series.data and dataset.source are scientific values, not parameter cells.
+.vi_basis_data_leaf <- function(path) {
+  if (!is.character(path) || length(path) != 1L || !nzchar(path)) return(FALSE)
+  property <- gsub("\\[[0-9]+\\]", "", path, perl = TRUE)
+  property %in% c("series.data", "dataset.source")
+}
+
 .vi_basis_kind <- function(value) {
   if (inherits(value, "JS_EVAL")) return("function")
   if (inherits(value, c("Date", "POSIXt", "difftime"))) return("string")
@@ -264,6 +296,11 @@ vi_config_inspect <- function(chart, path = NULL) {
   if (!is.null(hostile)) {
     return(.vi_basis_push(rows, path, "hostile", "", 0L, "", NA_real_, NA, hostile))
   }
+  if (.vi_basis_data_leaf(path)) {
+    kind <- if (is.list(value) || (is.atomic(value) && length(value) != 1L)) "array" else .vi_basis_kind(value)
+    if (is.na(kind)) kind <- "array"
+    return(.vi_basis_push(rows, path, kind, "any", length(value), paste0("array(", length(value), ")"), NA_real_, NA, ""))
+  }
   if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
     sample <- if (.vi_cfg_is_tuple_grid(value)) unlist(value, use.names = FALSE) else value[[1L]]
     element <- .vi_basis_kind(sample)
@@ -302,7 +339,10 @@ vi_config_inspect <- function(chart, path = NULL) {
 #' Diagnose explicit configuration without building a chart.
 #'
 #' Only the supplied option is checked. The check joins those paths to the
-#' basis and does not walk trusted defaults or scientific cells as rules.
+#' basis and does not walk trusted defaults. \code{series.data} and
+#' \code{dataset.source} are one opaque leaf each: cells are not schema
+#' rules, and a finite-number rule is not applied to them. Configuration
+#' scalars and configuration arrays still refuse non-finite numbers.
 #' A path absent from the registry is \code{unverified}. It is passed through
 #' and is not invalid. \code{allow_unknown} is retained for callers and does
 #' not reject a native omission. Strict schema refusal of unknown keys remains

@@ -19,7 +19,9 @@ test_that('supplied intervals retain noncontained estimates, missingness and pro
   interval_error(vi_prepare_interval(bad,'estimate','lo','hi','prediction'),'INVALID_INTERVAL')
   bad$lo[1]<-Inf
   interval_error(vi_prepare_interval(bad,'estimate','lo','hi','prediction'),'NONFINITE_VALUE')
-  interval_error(vi_prepare_interval(original,'estimate','lo','hi','prediction',level=1),'INVALID_LEVEL')
+  kept_level <- vi_prepare_interval(original,'estimate','lo','hi','prediction',level=1)
+  expect_identical(kept_level$metadata$uncertainty[[1]]$level, 1)
+  interval_error(vi_prepare_interval(original,'estimate','lo','hi','prediction',level=Inf),'INVALID_LEVEL')
   interval_error(vi_prepare_interval(original,'estimate','lo','hi','prediction',by='estimate'),'GROUP_MISMATCH')
   interval_error(vi_prepare_interval(p,'estimate','lo','hi','prediction'),'ANALYTICAL_TRANSFORM')
 })

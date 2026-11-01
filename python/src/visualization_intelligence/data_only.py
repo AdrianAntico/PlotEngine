@@ -31,11 +31,6 @@ def _label(value: Any) -> str:
     return str(value)
 
 
-def _unit_interval(value: int | float, what: str) -> None:
-    if value < 0 or value > 1:
-        raise VIError(f"VI_DATA_ONLY: {what} coordinates must be inside 0 to 1")
-
-
 def data_only_option(data: Any, *, kind: str = "interval", label: str | None = None,
                      estimate: str | None = None, lower: str | None = None, upper: str | None = None,
                      x: str | None = None, y: str | None = None, reference: int | float | None = None,
@@ -48,8 +43,8 @@ def data_only_option(data: Any, *, kind: str = "interval", label: str | None = N
     without sorting or inferring their statistical interpretation. All rendered
     endpoints, estimates and supplied reference participate in the x-axis domain.
     ``residuals``, ``calibration``, and ``roc`` draw the supplied coordinate
-    pairs in the supplied order. Calibration and ROC coordinates must be inside
-    0 to 1. ``reference``, when supplied, is an interval line at that number.
+    pairs in the supplied order. Calibration and ROC coordinates are not
+    forced into 0 to 1. ``reference``, when supplied, is an interval line at that number.
     """
     if kind not in _KINDS:
         raise VIError("VI_DATA_ONLY: kind must be interval, residuals, calibration, or roc")
@@ -120,9 +115,6 @@ def data_only_option(data: Any, *, kind: str = "interval", label: str | None = N
             vy = _number(vy, "y")
             if vx is None or vy is None:
                 raise VIError("VI_DATA_ONLY: diagnostic coordinates must both be numbers")
-            if kind in ("calibration", "roc"):
-                _unit_interval(vx, kind)
-                _unit_interval(vy, kind)
             pairs.append([vx, vy])
         option = dict(
             grid=dict(left=70, right=40, bottom=48, top=72, containLabel=True),
