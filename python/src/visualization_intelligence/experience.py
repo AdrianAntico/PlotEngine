@@ -130,13 +130,45 @@ def Sections(*charts: Chart,titles: list[str] | None=None,height=460,label='Anal
     return Composition(list(charts),kind='sections',titles=titles,height=height,label=label)
 
 
+def _same_supplied(a, b) -> bool:
+    import math
+    if a is None and b is None:return True
+    if isinstance(a,float) and isinstance(b,float) and math.isnan(a) and math.isnan(b):return True
+    if a is None or b is None:return False
+    return a==b
+
+
+def _change_mark(option: dict, points: list) -> dict:
+    colors=option.get('color') or []
+    ink=next((c for c in colors if isinstance(c,str) and c), '#b45309')
+    return dict(id='vi:change',name='Changed since previous state',type='scatter',symbol='circle',symbolSize=18,z=10,
+                itemStyle=dict(color='transparent',borderWidth=2,borderColor=ink),data=points,
+                tooltip=dict(formatter='Changed since the previous supplied state in this scenario. Display mark only; the supplied value is unchanged.'),
+                emphasis=dict(focus='self'))
+
+
 def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | list[str],scenario: str | list[str] | None=None,
-              type: str='line',interval: int=1000,loop: bool=False,autoplay: bool=False,playback_group: str | None=None,title=None,**settings) -> Chart:
+              type: str='line',interval: int=1000,loop: bool=False,autoplay: bool=False,playback_group: str | None=None,
+              navigation: str='auto',frame_order: str='time',index: int=1,show_controls: bool=True,guide: dict | None=None,
+              holding: str | None=None,emphasize: str='none',title=None,**settings) -> Chart:
+    """Play supplied states. `holding` names one dwell column. It is not elapsed time.
+
+    `emphasize='change'` rings entities whose supplied values differ from the
+    previous state in the same scenario. The ring is display-only.
+    """
     from .spec import spec,from_spec
     family={'bar':'Bars','line':'Lines','area':'Areas','scatter':'Points'}.get(type)
     if family is None:raise VIError('VI_EVOLUTION: bar/line/area/scatter supplied frames supported')
+    if navigation not in ('auto','frames'):raise VIError('VI_EVOLUTION: navigation is auto or frames')
+    if emphasize not in ('none','change'):raise VIError('VI_EMPHASIS: emphasize is none or change')
+    if holding is not None and (not isinstance(holding,str) or not holding):raise VIError('VI_HOLDING: name one supplied duration column')
+    key_name=keys if isinstance(keys,str) else (keys[0] if isinstance(keys,(list,tuple)) and len(keys)==1 and isinstance(keys[0],str) else None)
+    if type=='scatter' and key_name and 'label_by' not in settings and settings.get('labels') is not False:
+        table=frame(dt)
+        if key_name in table.columns and table[key_name].n_unique()<=24:
+            settings['label_by']=key_name
     native=settings.pop('native',None);layers=settings.pop('layers',None);design=settings.pop('design',None);registry=settings.pop('registry',None);selection_group=settings.pop('selection_group',None)
-    s=spec(family,'data',mapping=dict(XVar=XVar,YVar=YVar),args=dict(title=title,**settings),native=native,layers=layers,style=design if isinstance(design,dict) else None,design=design if isinstance(design,str) else None,interactions=dict(selection=dict(keys=[keys] if isinstance(keys,str) else keys),**({'group':selection_group} if selection_group else {})),frames=dict(data_ref='data',time=time,keys=[keys] if isinstance(keys,str) else keys,scenario=[scenario] if isinstance(scenario,str) else scenario or [],interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group))
+    s=spec(family,'data',mapping=dict(XVar=XVar,YVar=YVar),args=dict(title=title,**settings),native=native,layers=layers,style=design if isinstance(design,dict) else None,design=design if isinstance(design,str) else None,interactions=dict(selection=dict(keys=[keys] if isinstance(keys,str) else keys, scope='entity'),**({'group':selection_group} if selection_group else {})),frames=dict(data_ref='data',time=time,keys=[keys] if isinstance(keys,str) else keys,scenario=[scenario] if isinstance(scenario,str) else scenario or [],interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group,navigation=navigation,frame_order=frame_order,index=index,show_controls=show_controls,guide=guide,holding=holding,emphasize=emphasize))
     return from_spec(s,{'data':dt},designs=registry)
 
 
@@ -168,10 +200,22 @@ def _evolve(s,data,designs,trust_javascript=False):
             registry=registry.join(scenarios,on=scenario,how='left',nulls_equal=True).sort([rank,time],nulls_last=True)
         else:registry=registry.sort(time,nulls_last=True)
         groups=[groups[i] for i in registry[position].to_list()]
-    options=[];frame_keys=[];labels=[];scenario_keys=[];time_keys=[];scenario_labels={}
+    options=[];frame_keys=[];labels=[];scenario_keys=[];time_keys=[];scenario_labels={};holdings=[]
+    emphasize=fr.get('emphasize') or 'none'
+    if emphasize not in ('none','change'):raise VIError('VI_EMPHASIS: emphasize is none or change')
+    navigation=fr.get('navigation') or 'auto'
+    if navigation not in ('auto','frames'):raise VIError('VI_EVOLUTION: navigation is auto or frames')
+    holding_name=fr.get('holding')
+    if holding_name is not None and (not isinstance(holding_name,str) or not holding_name):raise VIError('VI_HOLDING: name one supplied duration column')
+    if holding_name:columns(d,[holding_name])
     recipe=deepcopy(s);recipe['frames']=None
     original=None
+    import math
+    previous_by_scenario={}
     for i,g in enumerate(groups):
+        # The same identity cannot occupy two rows of one supplied state.
+        if g.select(keys).unique().height != g.height:
+            raise VIError('VI_FRAMES: an entity tuple must identify at most one row within each frame')
         dataset=dict(data);dataset[target]=g
         chart=from_spec(recipe,dataset,designs=designs,trust_javascript=trust_javascript)
         if original is None:original=chart
@@ -179,20 +223,79 @@ def _evolve(s,data,designs,trust_javascript=False):
         tk=str(g[time].cast(pl.String)[0]);fk=str((sk,str(g[time].dtype),tk))
         if fk in frame_keys:raise VIError('VI_FRAMES: duplicate supplied frame identity')
         frame_keys.append(fk);labels.append(tk);scenario_keys.append(sk);time_keys.append(tk);scenario_labels[sk]=', '.join(f'{n}={g[n].cast(pl.String)[0]}' for n in scenario) or 'All supplied states'
+        if holding_name:
+            vals=g[holding_name].to_list()
+            if not vals or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in vals) or len(set(vals))!=1 or vals[0]<16:
+                raise VIError('VI_HOLDING: one finite holding of at least 16 ms on every row of the state; it is not shortened or averaged')
+            holdings.append(float(vals[0]))
         from ._data import transport
         coordinates,types=transport(g.head(1),scenario+[time])
         chart._metadata['frame']=dict(key={n:v[0] for n,v in coordinates.items()},key_types=types,index=i+1)
+        if emphasize=='change':
+            mapping=chart._recipe.get('mapping') or {}
+            xname=mapping.get('XVar') or mapping.get('x')
+            ynames=mapping.get('YVar') or mapping.get('y')
+            if isinstance(ynames,str):ynames=[ynames]
+            ynames=list(ynames or [])
+            skip=set(scenario+[time]+keys+([holding_name] if holding_name else []))
+            comparable=[n for n in g.columns if n not in skip and n in g.columns and not g[n].dtype.is_temporal() and g[n].dtype!=pl.Boolean and (g[n].dtype.is_numeric() or g[n].dtype in (pl.Utf8, pl.String, pl.Categorical))]
+            rows=g.to_dicts()
+            ids=[tuple(row[k] for k in keys) for row in rows]
+            if len(ids)!=len(set(ids)):raise VIError('VI_EMPHASIS: an entity key repeats inside a supplied state; no row pairing is inferred')
+            prior_pack=previous_by_scenario.get(sk)
+            changed=[];appeared=[];departed=[];points=[]
+            if prior_pack is None:
+                chart._metadata['display_change']=dict(meaning='Display comparison with the previous supplied state in this scenario. Not a measurement, forecast, or transition probability.',previous=None,changed=[],appeared=[],departed=[])
+            else:
+                prior_index,prior=prior_pack
+                old=prior.to_dicts();old_ids=[tuple(row[k] for k in keys) for row in old]
+                if len(old_ids)!=len(set(old_ids)):raise VIError('VI_EMPHASIS: an entity key repeats inside a supplied state; no row pairing is inferred')
+                old_at={key:row for key,row in zip(old_ids,old)}
+                new_at={key:row for key,row in zip(ids,rows)}
+                for key,row in new_at.items():
+                    label=' | '.join(str(row[k]) for k in keys)
+                    if key not in old_at:appeared.append(label);mark=True
+                    else:
+                        mark=any(not _same_supplied(row.get(n),old_at[key].get(n)) for n in comparable)
+                        if mark:changed.append(label)
+                    if mark and xname and ynames and xname in g.columns:
+                        at=ids.index(key)
+                        coords,_=transport(g.slice(at,1),[xname]+[n for n in ynames if n in g.columns])
+                        enc=((chart._option.get('series') or [{}])[0].get('encode') or {})
+                        horizontal=enc.get('y')==xname and enc.get('x') in ynames
+                        for yname in ynames:
+                            if yname not in coords:continue
+                            xv,yv=coords[xname][0],coords[yname][0]
+                            if xv is None or yv is None:continue
+                            if isinstance(yv,(int,float)) and not isinstance(yv,bool) and not math.isfinite(yv):continue
+                            points.append([yv,xv] if horizontal else [xv,yv])
+                for key,row in old_at.items():
+                    if key not in new_at:departed.append(' | '.join(str(row[k]) for k in keys))
+                chart._metadata['display_change']=dict(meaning='Display comparison with the previous supplied state in this scenario. Not a measurement, forecast, or transition probability.',previous=prior_index,changed=changed,appeared=appeared,departed=departed)
+            previous_by_scenario[sk]=(i+1,g)
+            if points:
+                chart._option.setdefault('series',[]).append(_change_mark(chart._option,points))
+                legend=dict(chart._option.get('legend') or {})
+                if legend.get('show') is not False:
+                    legend['show']=True
+                    legend.setdefault('type','scroll')
+                    legend.setdefault('top',36)
+                    legend.setdefault('right',12)
+                    legend.setdefault('left','auto')
+                    chart._option['legend']=legend
         from .guide import guide_option
         chart._option=guide_option(chart._option,g,fr.get('guide'))
         options.append(dict(widget=dict(option=chart._option,controls=chart._controls),metadata=chart._metadata))
     scenarios=list(scenario_labels)
-    nav=dict(scenarios=scenarios,scenario_keys=scenario_keys,scenario_labels=list(scenario_labels.values()),scenario_names=scenario,time_name=time,time_labels=labels,time_keys=time_keys,
+    nav=None if navigation=='frames' else dict(scenarios=scenarios,scenario_keys=scenario_keys,scenario_labels=list(scenario_labels.values()),scenario_names=scenario,time_name=time,time_labels=labels,time_keys=time_keys,
              positions=[[i+1 for i,k in enumerate(scenario_keys) if k==sc] for sc in scenarios],order=fr.get('frame_order','time'))
     index=fr.get('index',1)
     if not isinstance(index,int) or not 1<=index<=len(options):raise VIError('VI_FRAME_INDEX: one-based supplied frame index required')
     selected=options[index-1]
-    original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
+    payload=dict(id='vi-python-supplied',frames=options,keys=frame_keys,labels=labels,index=index,
               navigation=nav,interval=fr.get('interval',1000),loop=fr.get('loop',False),autoplay=fr.get('autoplay',False),group=fr.get('playback_group'),show_controls=fr.get('show_controls',True))
+    if holding_name:payload['holdings']=holdings
+    original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=payload
     original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s.get('data')};original._datasets={k:frame(data[k]) for k in used if k in data};return original
 
 def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
@@ -201,7 +304,7 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
           loop: bool = False, autoplay: bool = False, show_controls: bool = True,
           index: int = 1, frame_order: str = 'time',
           playback_group: str | None = None, selection_group: str | None = None,
-          linked_selection: bool = True, guide: dict | None = None, description: str | None = None, caption: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
+          linked_selection: bool = True, guide: dict | None = None, holding: str | None = None, emphasize: str = 'none', description: str | None = None, caption: str | None = None, height: int = 460, width: str | int = '100%') -> Composition:
     """Bind supplied states to ordinary chart templates in one linked display.
 
     Returns the existing Composition/shared spec, not another world model.
@@ -248,7 +351,8 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
         template=copy(view);template._recipe=s;template._datasets=datasets
         player=template.evolve(supplied,time=time,keys=keys,scenario=scenario,
             interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,
-            index=index,frame_order=frame_order,playback_group=group,guide=guide)
+            index=index,frame_order=frame_order,playback_group=group,guide=guide,
+            holding=holding,emphasize=emphasize)
         player.height=height
         player._recipe.setdefault("args",{})["height"]=height
         result.append(player)

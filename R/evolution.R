@@ -108,6 +108,7 @@
  # buckets. Reuse only when automatic navigation has the same input shape.
  native<-s[["design_base_native"]];if(is.null(native))native<-s$configuration$native
  if(any(types%in%c("line","bar"))&&is.null(s$configuration$zoom)&&is.null(native$media)&&is.null(native$dataZoom)&&length(unique(sizes))>1L)return(FALSE)
+ if(identical(attr(frames,"vi_emphasize"),"change"))return(FALSE)
  if(!identical(s$kind,"cartesian")||!is.null(s$group)||!is.null(s$diagnostic)||!is.null(s$distribution)||!is.null(s$required_shape))return(FALSE)
  if(length(s$composition$intervals)||any(vapply(s$composition[setdiff(names(s$composition),c("series","intervals"))],length,integer(1))>0L))return(FALSE)
  if(!is.null(s$aesthetics$color_by)||!is.null(s$aesthetics$size_by))return(FALSE)
@@ -126,16 +127,22 @@
   series<-.vi_config_components(o$series)
   if(is.null(o$dataset)&&all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))o else NULL
  } else NULL
+ changes<-attr(frames,"vi_change")
  messages<-lapply(seq_len(count),function(i){
   c<-if(i==index&&!is.null(initial_chart))initial_chart else .vi_frame_chart(chart,frames,i)
+  if(!is.null(changes)) c<-.vi_attach_change(c,changes[[i]])
   m<-.vi_chart_message(c,FALSE,TRUE,transport,widget=if(i==index)initial_widget else NULL,option=cached)
   if(!is.null(attr(frames,"vi_guide"))&&!(i==index&&!is.null(initial_widget)))m$widget$option<-.vi_guide_option(m$widget$option,c$prepared$data,attr(frames,"vi_guide"))
+  if(!is.null(changes)&&!is.null(m$widget$option)) m$widget$option<-.vi_option_add_series(m$widget$option,.vi_change_series(c,changes[[i]],m$widget$option))
   m
  })
  common<-messages[[1]]$widget$controls
  if(all(vapply(messages,function(m)identical(m$widget$controls,common),logical(1))))for(i in seq_along(messages))messages[[i]]$widget$controls<-NULL else common<-NULL
  if(!is.null(initial_widget))messages[[index]]$widget<-NULL
- list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group,compilation=if(is.null(cached))"per-frame" else "shared-presentation",navigation=.vi_frame_navigation(frames,navigation,frame_order),guide=attr(frames,"vi_guide"))
+ spec<-list(id=basename(tempfile("vi-frames-")),keys=as.list(.vi_frame_keys(frames)),labels=as.list(labels),frames=messages,controls=common,index=as.integer(index),interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,group=playback_group,compilation=if(is.null(cached))"per-frame" else "shared-presentation",navigation=.vi_frame_navigation(frames,navigation,frame_order),guide=attr(frames,"vi_guide"))
+ holdings<-attr(frames,"vi_holdings")
+ if(!is.null(holdings)) spec$holdings<-as.list(holdings)
+ spec
 }
 #' Navigate and play supplied analytical states through the common chart lifecycle
 #' @param chart An existing player/display for editing, or a retained chart/process scene, or a deterministic function receiving one existing supplied frame and returning a normal retained/native VI chart. Scientific states are supplied.
@@ -155,29 +162,41 @@
 #' @param frame_registry Optional explicit supplied registry for a raw table, including empty states.
 #' @param metadata Optional supplied raw-table metadata. Omit role arguments for existing frame containers.
 #' @param guide Optional presentation roles: heading/text name columns; xlim/ylim name two columns. First supplied observation per state supplies the cue; no mathematical results calculated.
+#' @param holding Optional column of one supplied dwell, in milliseconds, identical on every row of a state. It is not derived from timestamps.
+#' @param emphasize none, or change. Change draws a display ring where a supplied entity differs from the previous state in the same scenario.
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
 #' @export
 # Replacing a retained player's frames without index preserves its existing typed
 # frame key; an absent key requires explicit caller selection. Declared empty
 # registry states remain supplied states, not estimated observations.
-vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),guide=NULL) {
+vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),guide=NULL,holding=NULL,emphasize=c("none","change")) {
  provided<-names(match.call())
  if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections","vi_chart_layout")))
   return(.vi_evolution_edit(chart,frames,provided,mget(names(formals(vi_evolution)),envir=environment(),inherits=FALSE)))
  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,provided)
  attr(frames,"vi_guide")<-guide
+ emphasize<-match.arg(emphasize)
  if(!is.null(guide)&&!inherits(chart,"vi_visualization"))stop("VI_GUIDE: use a retained mapped chart for supplied presentation roles",call.=FALSE)
+ attr(frames,"vi_holdings")<-.vi_frame_holdings(frames,holding)
+ if(identical(emphasize,"change")) {
+  changes<-.vi_frame_changes(frames,holding)
+  if(is.null(changes)) stop("VI_EMPHASIS: change emphasis needs supplied frames with entity keys",call.=FALSE)
+  attr(frames,"vi_change")<-changes
+  attr(frames,"vi_emphasize")<-"change"
+ }
  first<-.vi_frame_chart(chart,frames,index)
+ if(!is.null(attr(frames,"vi_change"))) first<-.vi_attach_change(first,attr(frames,"vi_change")[[index]])
  option<-if(inherits(first,"vi_visualization"))vi_plot_option(first) else NULL
  if(!is.null(guide))option<-.vi_guide_option(option,first$prepared$data,guide)
  widget<-if(is.null(option))vi_widget(first,width=width,height=height,transport=transport,elementId=elementId) else .vi_widget_option(first,option,width,height,transport,elementId)
  if(is.numeric(height)&&length(height)==1L&&is.finite(height)&&height>0)widget$sizingPolicy$defaultHeight<-height
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option,navigation=navigation,frame_order=frame_order,initial_chart=first)
+ if(!is.null(attr(frames,"vi_change"))) widget$x$option<-.vi_option_add_series(widget$x$option,.vi_change_series(first,attr(frames,"vi_change")[[index]],widget$x$option))
  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
  widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_uniform_shape")<-all(vapply(spec$frames,function(m)is.null(m$widget)||identical(.vi_style_shape(m$widget$option),.vi_style_shape(widget$x$option)),logical(1)))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_frame_presentation")<-lapply(spec$frames,function(m)attr(m$widget,"vi_presentation_native"))
- settings<-mget(c("index","labels","interval","loop","autoplay","show_controls","playback_group","transport","width","height","elementId","navigation","frame_order","guide"),envir=environment(),inherits=FALSE)
+ settings<-mget(c("index","labels","interval","loop","autoplay","show_controls","playback_group","transport","width","height","elementId","navigation","frame_order","guide","holding","emphasize"),envir=environment(),inherits=FALSE)
  attr(widget,"vi_evolution_recipe")<-.vi_evolution_recipe(first,chart,frames,settings)
  # Reuse the sparse admitted inventory, not trust inferred from widget text.
  attr(widget,"vi_message_callbacks")<-.vi_message_callbacks(.vi_message_widget(widget,first))
@@ -192,9 +211,17 @@ vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,lo
 #' admission. This uses observed readback, not an atomic browser capture.
 #' @return Proxy invisibly; vi_state reports actual browser application and playback state.
 #' @export
-vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),guide=NULL) {
+vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),guide=NULL,holding=NULL,emphasize=c("none","change")) {
  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
  attr(frames,"vi_guide")<-guide
+ emphasize<-match.arg(emphasize)
+ attr(frames,"vi_holdings")<-.vi_frame_holdings(frames,holding)
+ if(identical(emphasize,"change")) {
+  changes<-.vi_frame_changes(frames,holding)
+  if(is.null(changes)) stop("VI_EMPHASIS: change emphasis needs supplied frames with entity keys",call.=FALSE)
+  attr(frames,"vi_change")<-changes
+  attr(frames,"vi_emphasize")<-"change"
+ }
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);if(is.null(chart))chart<-if(is.function(proxy$frame_template))proxy$frame_template else proxy$chart
  if(!is.null(guide)&&!inherits(chart,"vi_visualization"))stop("VI_GUIDE: use a retained mapped chart for supplied presentation roles",call.=FALSE)
  if(is.null(index)) {
@@ -210,7 +237,7 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,navigation=navigation,frame_order=frame_order)
  if(is.null(proxy$frame_pending_sequence))proxy$frame_applied_binding<-.vi_frame_binding(proxy)
  .vi_send(proxy,"frames",spec=spec)
- proxy$frame_settings<-mget(c("labels","interval","loop","autoplay","show_controls","playback_group","transport","navigation","frame_order","guide"),envir=environment(),inherits=FALSE)
+ proxy$frame_settings<-mget(c("labels","interval","loop","autoplay","show_controls","playback_group","transport","navigation","frame_order","guide","holding","emphasize"),envir=environment(),inherits=FALSE)
  proxy$frame_widget<-.vi_capture_bound_widget(spec,chart,frames,proxy$frame_widget)
  proxy$frame_source<-frames;proxy$frame_template<-chart;proxy$frame_keys<-.vi_frame_keys(frames);proxy$frame_collection<-spec$id;proxy$frame_position<-NULL;proxy$frame_dirty<-FALSE
  proxy$frame_uniform_shape<-all(vapply(spec$frames,function(m)identical(.vi_style_shape(m$widget$option),.vi_style_shape(spec$frames[[1]]$widget$option)),logical(1)))

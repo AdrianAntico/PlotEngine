@@ -195,7 +195,7 @@ local({
   shoot("vi-paths-3d", pages$paths, file.path(fig, "vi-paths-3d.png"))
   shoot("vi-vectors-3d", pages$vectors, file.path(fig, "vi-vectors-3d.png"))
   shoot("vi-evolution-3d", pages[["evolution-3d"]], file.path(fig, "vi-evolution-3d.png"))
-  b$Runtime$evaluate("document.querySelectorAll('.vi-frame-controls button')[2].click()")
+  b$Runtime$evaluate("document.querySelector('.vi-frame-controls button[aria-label=\"Next supplied frame\"]').click()")
   Sys.sleep(1.2)
   b$screenshot(file.path(fig, "vi-evolution-3d-next.png"), selector = c(".vi-frame-controls", ".visualizationintelligence"))
   held <- b$Runtime$evaluate("
@@ -203,7 +203,7 @@ local({
     var chart = HTMLWidgets.getInstance(el).getChart();
     var grid = chart.getModel().getComponent('grid3D', 0);
     grid.option.viewControl.alpha = 61;
-    document.querySelectorAll('.vi-frame-controls button')[0].click();
+    document.querySelector('.vi-frame-controls button[aria-label=\"Previous supplied frame\"]').click();
     'armed';
   ")
   Sys.sleep(1.2)

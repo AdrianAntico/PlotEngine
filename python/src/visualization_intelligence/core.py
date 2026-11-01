@@ -637,7 +637,8 @@ class Chart:
                scenario: Any = _UNSET, data_ref: str | None = None,
                interval: Any = _UNSET, loop: Any = _UNSET, autoplay: Any = _UNSET,
                playback_group: Any = _UNSET, frame_order: Any = _UNSET,
-               show_controls: Any = _UNSET, index: Any = _UNSET, guide: Any = _UNSET) -> 'Chart':
+               show_controls: Any = _UNSET, index: Any = _UNSET, guide: Any = _UNSET,
+               holding: Any = _UNSET, emphasize: Any = _UNSET, navigation: Any = _UNSET) -> 'Chart':
         """Create or revise a retained supplied-frame experience.
 
         Reopened players inherit roles and unchanged settings. Timing-only edits
@@ -666,19 +667,25 @@ class Chart:
         else:fr.setdefault('scenario',[])
         for name,value,default in [('interval',interval,1000),('loop',loop,False),('autoplay',autoplay,False),
                                    ('playback_group',playback_group,None),('frame_order',frame_order,'time'),
-                                   ('show_controls',show_controls,True),('index',index,1)]:
+                                   ('show_controls',show_controls,True),('index',index,1),
+                                   ('holding',holding,None),('emphasize',emphasize,'none'),('navigation',navigation,'auto')]:
             if value is not _UNSET:fr[name]=value
-            else:fr.setdefault(name,default)
+            else:fr.setdefault(name,old.get(name,default) if name in ('holding','emphasize','navigation') else default)
         if type(fr['interval']) not in (int,float) or not math.isfinite(fr['interval']) or fr['interval']<=0:
             raise VIError('VI_FRAMES: positive finite interval required')
         if any(type(fr[n]) is not bool for n in ('loop','autoplay','show_controls')):
             raise VIError('VI_FRAMES: loop, autoplay and show_controls require booleans')
+        if fr.get('emphasize') not in ('none','change'):raise VIError('VI_EMPHASIS: emphasize is none or change')
+        if fr.get('navigation') not in ('auto','frames'):raise VIError('VI_EVOLUTION: navigation is auto or frames')
+        if fr.get('holding') is not None and (not isinstance(fr.get('holding'),str) or not fr.get('holding')):
+            raise VIError('VI_HOLDING: name one supplied duration column')
         if fr['playback_group'] is not None and (not isinstance(fr['playback_group'],str) or not fr['playback_group']):
             raise VIError('VI_FRAMES: playback_group requires a nonempty name or None')
         if type(fr['index']) is not int or fr['index']<1:raise VIError('VI_FRAME_INDEX: one-based supplied index required')
         if guide is not _UNSET:fr['guide']=deepcopy(guide)
         s['frames']=fr
-        unchanged_roles=all(fr.get(n)==old.get(n,'time' if n=='frame_order' else None) for n in ('data_ref','time','keys','scenario','frame_order','guide'))
+        role_default={'frame_order':'time','emphasize':'none','holding':None,'navigation':'auto'}
+        unchanged_roles=all(fr.get(n)==old.get(n, role_default.get(n)) for n in ('data_ref','time','keys','scenario','frame_order','guide','holding','emphasize','navigation'))
         selected=None
         if self._frames and data is None and unchanged_roles:
             if fr['index']>len(self._frames['frames']):raise VIError('VI_FRAME_INDEX: supplied index exceeds registered frames')

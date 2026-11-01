@@ -253,6 +253,8 @@ export(Display)
 
 export(Pie)
 export(Histogram)
+export(Treemap)
+export(Sunburst)
 
 export(SurfaceViews)
 export(Vectors)

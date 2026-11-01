@@ -89,10 +89,12 @@ def test_hole_and_rose_validation_and_missing_value():
 
 def test_narrow_media_is_a_default_and_an_explicit_legend_wins():
     chart = vi.Pie(slices(), 'name', 'value')
-    assert chart.option['media'][0]['query'] == {'maxWidth': 420}
-    assert chart.option['media'][0]['option']['series'][0]['label']['formatter'] == '{c}'
-    assert chart.option['media'][0]['option']['title']['subtextStyle']['width'] == 240
-    assert '{d}' not in chart.option['media'][0]['option']['series'][0]['label']['formatter']
+    narrow = next(branch for branch in chart.option['media'] if branch['query'] == {'maxWidth': 420})
+    assert narrow['option']['series'][0]['label']['formatter'] == '{c}'
+    assert narrow['option']['title']['subtextStyle']['width'] == 240
+    assert '{d}' not in narrow['option']['series'][0]['label']['formatter']
+    mid = next(branch for branch in chart.option['media'] if branch['query'] == {'maxWidth': 640})
+    assert mid['option']['series'][0]['radius'] == ['0%', '54%']
     quiet = vi.Pie(slices(), 'name', 'value', labels=False, legend='none')
     assert 'media' not in quiet.option or not any(
         branch.get('option', {}).get('series', [{}])[0].get('label', {}).get('formatter') == '{c}'

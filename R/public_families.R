@@ -229,11 +229,14 @@ Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=N
  }
 }
 
-Evolution <- function(dt,XVar,YVar,time,keys,scenario=NULL,type=c("line","bar","area","scatter"),layers=list(),interval=1000,loop=FALSE,autoplay=FALSE,playback_group=NULL,frame_registry=NULL,index=1L,navigation="auto",frame_order="time",selection=TRUE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
- type<-match.arg(type);settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
- builder<-local({xx<-XVar;yy<-YVar;tt<-type;ll<-layers;ss<-settings;ids<-keys;select<-selection;heading<-title
-  function(frame){fn<-switch(tt,line=vi_line,bar=vi_bar,area=vi_area,scatter=vi_scatter);chart<-fn(frame,xx,yy,layers=ll,title=heading);chart<-do.call(.vi_public_finish,c(list(chart=chart),ss));if(isTRUE(select))chart<-vi_selection(chart,ids,scope="entity");chart}})
- vi_evolution(builder,dt,time=time,keys=keys,scenario=scenario,interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group,frame_registry=frame_registry,index=index,navigation=navigation,frame_order=frame_order)
+Evolution <- function(dt,XVar,YVar,time,keys,scenario=NULL,type=c("line","bar","area","scatter"),layers=list(),interval=1000,loop=FALSE,autoplay=FALSE,playback_group=NULL,frame_registry=NULL,index=1L,navigation="auto",frame_order="time",selection=TRUE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),holding=NULL,emphasize=c("none","change")) {
+ type<-match.arg(type);emphasize<-match.arg(emphasize);settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
+ # A short scatter ensemble is unreadable without the supplied identity on each mark.
+ label_key<-if(identical(type,"scatter")&&is.character(keys)&&length(keys)==1L&&!isFALSE(labels)&&is.data.frame(dt)&&keys%in%names(dt)) keys else NULL
+ if(!is.null(label_key)&&length(unique(dt[[label_key]]))>24L) label_key<-NULL
+ builder<-local({xx<-XVar;yy<-YVar;tt<-type;ll<-layers;ss<-settings;ids<-keys;select<-selection;heading<-title;mark<-label_key
+  function(frame){fn<-switch(tt,line=vi_line,bar=vi_bar,area=vi_area,scatter=vi_scatter);chart<-if(is.null(mark)) fn(frame,xx,yy,layers=ll,title=heading) else fn(frame,xx,yy,layers=ll,title=heading,label_by=mark);chart<-do.call(.vi_public_finish,c(list(chart=chart),ss));if(isTRUE(select))chart<-vi_selection(chart,ids,scope="entity");chart}})
+ vi_evolution(builder,dt,time=time,keys=keys,scenario=scenario,interval=interval,loop=loop,autoplay=autoplay,playback_group=playback_group,frame_registry=frame_registry,index=index,navigation=navigation,frame_order=frame_order,holding=holding,emphasize=emphasize)
 }
 
 .vi_public_settings <- c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native")
@@ -258,13 +261,47 @@ Pie <- function(dt,LabelVar,ValueVar,hole=0,rose=FALSE,title=NULL,design=NULL,re
   emphasis=list(focus="self",scale=TRUE,scaleSize=6),
   data=lapply(seq_len(nrow(z$data)),function(i)list(name=as.character(z$data[[LabelVar]][i]),value=z$data[[ValueVar]][i])))
  if(!identical(rose,FALSE))series$roseType<-rose
- root<-list(title=list(text=title),legend=list(type="scroll",bottom=8,left="center",show=!outside),tooltip=list(trigger="item",confine=TRUE),aria=list(enabled=TRUE,decal=list(show=FALSE)),series=list(series))
+ root<-list(title=list(text=title),legend=list(type="scroll",bottom=8,left="center",show=!outside),tooltip=list(trigger="item",confine=TRUE,formatter="{b}: {c}"),aria=list(enabled=TRUE,decal=list(show=FALSE)),series=list(series))
  if(is.null(native$media)&&!isFALSE(labels)&&!identical(legend,"none")&&!isFALSE(legend)) {
   narrow_label<-if(!identical(rose,FALSE)) list(show=TRUE,position="outside",formatter="{b}\n{c}",fontSize=11) else list(show=TRUE,position="inside",formatter="{c}")
   narrow_line<-if(!identical(rose,FALSE)) list(show=TRUE,length=8,length2=6) else list(show=FALSE)
-  root$media<-list(list(query=list(maxWidth=420),option=list(title=list(textStyle=list(width=240,overflow="break"),subtextStyle=list(width=240,overflow="break")),series=list(list(label=narrow_label,labelLine=narrow_line)),legend=list(show=TRUE,type="scroll"))))
+  # The 420 query stays last so a phone-width card uses inside values.
+  # A wider card keeps the supplied name outside a smaller pie.
+  queries<-list()
+  if(identical(rose,FALSE)) queries[[length(queries)+1L]]<-list(query=list(maxWidth=640),option=list(series=list(list(radius=c(paste0(hole,"%"),"54%"),center=c("50%","50%"),label=list(fontSize=12,width=84,overflow="break"),labelLine=list(length=6,length2=6)))))
+  queries[[length(queries)+1L]]<-list(query=list(maxWidth=420),option=list(title=list(textStyle=list(width=240,overflow="break"),subtextStyle=list(width=240,overflow="break")),series=list(list(label=narrow_label,labelLine=narrow_line)),legend=list(show=TRUE,type="scroll")))
+  root$media<-queries
  }
  chart<-vi_chart(root,metadata=z$metadata)
+ do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
+}
+
+#' Supplied additive hierarchy
+#'
+#' `roots` must name every parentless id. `additive=TRUE` keeps explicit parent
+#' values. Child mass may not exceed the supplied parent. Sibling order is the
+#' supplied row order.
+#' @param nodes A table with id, parent and value, or an existing prepared hierarchy.
+#' @param roots Explicit parentless ids. Required unless `nodes` is already prepared.
+#' @param label Optional display-name column. The id remains the identity.
+#' @return An editable chart. Save with vi_save and reopen with vi_open.
+#' @export
+Treemap <- function(nodes,roots=NULL,label=NULL,title=NULL,additive=TRUE,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ if(!inherits(nodes,"vi_prepared_data")) {
+  if(is.null(roots)) stop("VI_HIERARCHY: supply explicit roots equal to the parentless ids",call.=FALSE)
+  nodes<-vi_prepare_hierarchy(nodes,roots=roots,additive=additive)
+ }
+ chart<-vi_treemap(nodes,label=label,title=title)
+ do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
+}
+#' @rdname Treemap
+#' @export
+Sunburst <- function(nodes,roots=NULL,label=NULL,title=NULL,additive=TRUE,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ if(!inherits(nodes,"vi_prepared_data")) {
+  if(is.null(roots)) stop("VI_HIERARCHY: supply explicit roots equal to the parentless ids",call.=FALSE)
+  nodes<-vi_prepare_hierarchy(nodes,roots=roots,additive=additive)
+ }
+ chart<-vi_sunburst(nodes,label=label,title=title)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 

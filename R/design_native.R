@@ -95,7 +95,7 @@
  if(longest>16L) top <- top+22
  side <- if(longest>22L) 168 else if(longest>16L) 132 else if(longest>12L) 104 else NULL
  list(
-  parallel=list(left=if(!is.null(side)) side else if(n>=8L) 44 else 68, right=if(!is.null(side)) side else if(n>=8L) 24 else 48, top=top, bottom=46),
+  parallel=list(left=if(!is.null(side)) side else if(n>=8L) 44 else 68, right=if(!is.null(side)) side else if(n>=8L) 24 else 72, top=top, bottom=46),
   legend=if(grouped) list(show=TRUE, type="scroll", top=if(titled) 58 else 28) else list(show=FALSE),
   subtext=is.null(option$title$subtext)||identical(option$title$subtext, "Each axis keeps its supplied range")
  )
@@ -144,7 +144,7 @@
   legend=list(show=isTRUE(grouped), type="scroll", top=58L+title_extra),
   parallel=list(
    left=side,
-   right=if(long_names) side else 46L,
+   right=if(long_names) side else 72L,
    top=(if(isTRUE(grouped)) 112L else 96L)+title_extra,
    bottom=if(long_names) max(44L, 12L+fit$lines*14L) else 40L
   ),
@@ -153,7 +153,7 @@
     nameLocation=if(long_names) "start" else "end",
     nameRotate=0,
     nameGap=if(long_names) 6 else 8,
-    nameTextStyle=list(fontSize=10, align="center", lineHeight=14),
+    nameTextStyle=list(fontSize=10, align="center", width=72, overflow="truncate", lineHeight=14),
     axisLabel=list(fontSize=9, hideOverlap=TRUE, margin=6)
    )
    if(long_names) axis$name <- fit$wrapped[[i]]

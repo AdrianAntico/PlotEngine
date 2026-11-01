@@ -21,7 +21,7 @@
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
-      "sha256": "7c00e04baf5b4bba8634f7ada7bc272471811af82578f4cb6f5b97666d90b524"
+      "sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081"
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
@@ -29,7 +29,7 @@
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "c5532fb329e465f12b35230b1b8ae38b240f105cad2508f4907ded6cd9a336c1"
+      "sha256": "bd31e2cd24e86c937fbaed64e29b0e8d672c3db634f7e450fa1564e72aff1e33"
     },
     "spec.schema.json": {
       "source": "inst/schema/visualization-spec-1.0.json",

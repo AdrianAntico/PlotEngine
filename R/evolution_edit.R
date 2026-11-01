@@ -58,8 +58,8 @@
    for(n in c("group","connect"))if(n%in%names(node$x$controls))out$x$controls[n]<-node$x$controls[n]
    return(out)
   }
-  if(any(c("time","keys","scenario","frame_registry","metadata","navigation","frame_order","guide")%in%changed))
-   stop("VI_EVOLUTION_EDIT: supply replacement frames to change roles, metadata or frame ordering",call.=FALSE)
+  if(any(c("time","keys","scenario","frame_registry","metadata","navigation","frame_order","guide","holding","emphasize")%in%changed))
+   stop("VI_EVOLUTION_EDIT: supply replacement frames to change roles, metadata, holding, emphasis or frame ordering",call.=FALSE)
   message<-.vi_wire_read(node$jsHooks$render[[hook]]$data$wire);spec<-message$spec
   if("interval"%in%changed).vi_parameter_number(values$interval,"interval",16)
   for(n in intersect(changed,c("loop","autoplay","show_controls"))).vi_parameter_flag(values[[n]],n)

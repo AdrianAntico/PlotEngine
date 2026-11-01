@@ -9204,7 +9204,7 @@
         ],
         "remaining_gaps": [
           "Bounded precompiled states; large or unbounded streams use server-driven updates.",
-          "Playback interval is uniform across supplied states, not proportional to elapsed scientific time. No interpolation or nearest-state inference."
+          "The default playback interval is uniform. A named holding column supplies one finite dwell per state and is not derived from elapsed time. No interpolation or nearest-state inference."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -11532,7 +11532,7 @@
         ],
         "remaining_gaps": [
           "Bounded precompiled states; large or unbounded streams use server-driven updates.",
-          "Playback interval is uniform across supplied states, not proportional to elapsed scientific time. No interpolation or nearest-state inference."
+          "The default playback interval is uniform. A named holding column supplies one finite dwell per state and is not derived from elapsed time. No interpolation or nearest-state inference."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {

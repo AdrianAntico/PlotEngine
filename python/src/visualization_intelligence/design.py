@@ -830,6 +830,225 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
     return out
 
 
+def _solid_colors(colors) -> list:
+    solids=[]
+    for color in colors or []:
+        if isinstance(color, str) and color.startswith('#') and len(color) in (4, 7):
+            solids.append(color)
+        elif isinstance(color, dict):
+            stops=color.get('colorStops') or []
+            if stops and isinstance(stops[0], dict) and isinstance(stops[0].get('color'), str):
+                solids.append(stops[0]['color'])
+    return solids or ['#2458A6']
+
+
+def _native_series_at(native, index):
+    series=(native or {}).get('series') if isinstance(native, dict) else None
+    if isinstance(series, dict):
+        return series if index==0 else {}
+    if isinstance(series, list) and index < len(series) and isinstance(series[index], dict):
+        return series[index]
+    return {}
+
+
+def _hex_rgb(color):
+    if not isinstance(color, str):
+        return None
+    text=color.strip()
+    if len(text)==4 and text.startswith('#'):
+        text='#'+''.join(ch*2 for ch in text[1:])
+    if len(text)!=7 or not text.startswith('#'):
+        return None
+    try:
+        return tuple(int(text[i:i+2], 16) for i in (1, 3, 5))
+    except ValueError:
+        return None
+
+
+def _rgb_hex(rgb) -> str:
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(v))) for v in rgb)
+
+
+def _mix_hex(paper, accent, t):
+    a, b=_hex_rgb(paper), _hex_rgb(accent)
+    if not a or not b:
+        return accent or paper
+    return _rgb_hex(tuple(a[i]*(1-t)+b[i]*t for i in range(3)))
+
+
+def _sibling_hex(parent, index, n):
+    rgb=_hex_rgb(parent)
+    if not rgb:
+        return parent
+    h, s, v=colorsys.rgb_to_hsv(*(c/255 for c in rgb))
+    span=0 if n<=1 else 0.045 if n<=4 else 0.07 if n<=8 else 0.1
+    offset=0 if n<=1 else (index-(n+1)/2)/(n-1)*span
+    sat=max(0.38, s-0.07)
+    val=max(0.46, v-0.12) if v>=0.8 else min(0.94, v+0.14)
+    return _rgb_hex(tuple(c*255 for c in colorsys.hsv_to_rgb((h+offset)%1, sat, val)))
+
+
+def _paint_sunburst_nodes(nodes, palette, paper, mode, parent=None):
+    if isinstance(nodes, dict):
+        return _paint_sunburst_nodes([nodes], palette, paper, mode, parent)[0]
+    out=[]
+    n=len(nodes)
+    for i, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            out.append(node)
+            continue
+        style=dict(node.get('itemStyle') or {})
+        explicit=style.get('color') is not None and not style.get('viGenerated')
+        if explicit:
+            col=style.get('color')
+        elif mode=='quiet':
+            col=_mix_hex(paper, palette[0], 0.22)
+        elif mode=='palette':
+            col=palette[(i)%len(palette)]
+        else:
+            col=_sibling_hex(parent, i+1, n)
+        if not explicit:
+            style['color']=col
+            style.setdefault('borderColor', paper)
+            style['borderWidth']=1 if mode=='inherit' else 2
+            style['viGenerated']=True
+            node=dict(node, itemStyle=style)
+        children=node.get('children')
+        if isinstance(children, list) and children:
+            child='palette' if mode=='quiet' else 'inherit'
+            node=dict(node, children=_paint_sunburst_nodes(children, palette, paper, child, col))
+        out.append(node)
+    return out
+
+
+def _partition_levels(kind, colors, paper, min_angle, roots):
+    def ring(width, gap=None):
+        style=dict(borderWidth=width, borderColor=paper)
+        if gap is not None:
+            style['gapWidth']=gap
+        return style
+    if kind=='treemap':
+        return [
+            dict(itemStyle=ring(0, 3), color=list(colors)),
+            dict(itemStyle=ring(2, 2), color=list(colors)),
+            dict(itemStyle=ring(1, 2), color=list(colors)),
+            dict(colorSaturation=[0.35, 0.65], itemStyle=ring(1, 1)),
+        ]
+    # Upright names stay readable. Tangential rotation turned short labels into marks.
+    branch=lambda rotate, angle: dict(rotate=0, align='center', minAngle=angle, overflow='truncate', color='#ffffff', textBorderColor=paper, textBorderWidth=3)
+    inherit=lambda rotate, sat: dict(colorSaturation=sat, itemStyle=ring(1), label=branch(rotate, min_angle))
+    if roots>1:
+        return [
+            dict(color=list(colors), itemStyle=ring(2), label=branch('tangential', min_angle)),
+            inherit('tangential', [0.45, 0.78]),
+            inherit('radial', [0.35, 0.68]),
+            inherit('radial', [0.28, 0.58]),
+        ]
+    return [
+        dict(itemStyle=ring(2), label=dict(rotate=0, minAngle=0, fontWeight='700', overflow='truncate')),
+        dict(color=list(colors), itemStyle=ring(2), label=branch('tangential', min_angle)),
+        inherit('radial', [0.4, 0.72]),
+        inherit('radial', [0.3, 0.58]),
+    ]
+
+
+def paint_supplied_families(option: dict, colors, paper, ink, native=None) -> dict:
+    """Theme paint for supplied funnel, gauge, histogram, and hierarchy charts.
+
+    Node values, stage values, and bin counts stay on the series. Color is display.
+    """
+    if not isinstance(option, dict):
+        return option
+    palette=_solid_colors(colors)
+    ink=ink if isinstance(ink, str) and ink else '#172033'
+    paper=paper if isinstance(paper, str) and paper else '#ffffff'
+    series=option.get('series')
+    if not isinstance(series, list):
+        return option
+    painted=[]
+    changed=False
+    for i, item in enumerate(series):
+        if not isinstance(item, dict):
+            painted.append(item)
+            continue
+        kind=item.get('type')
+        authored=_native_series_at(native, i)
+        if kind=='funnel':
+            style=dict(item.get('itemStyle') or {})
+            if 'borderColor' not in (authored.get('itemStyle') or {}):
+                style['borderColor']=paper
+                item=dict(item, itemStyle=style)
+                changed=True
+        elif kind=='gauge':
+            if 'color' not in ((authored.get('progress') or {}).get('itemStyle') or {}):
+                progress=dict(item.get('progress') or {})
+                progress['itemStyle']=dict(progress.get('itemStyle') or {}, color=palette[0])
+                axis=dict(item.get('axisLine') or {})
+                line=dict(axis.get('lineStyle') or {})
+                if 'color' not in ((authored.get('axisLine') or {}).get('lineStyle') or {}):
+                    # Gauge axis color is a fraction stop. A plain string does not draw the domain.
+                    line['color']=[[1, _mix_hex(paper, palette[0], 0.28)]]
+                axis['lineStyle']=line
+                detail=dict(item.get('detail') or {})
+                if 'color' not in (authored.get('detail') or {}):
+                    detail['color']=ink
+                anchor=dict(item.get('anchor') or {})
+                anchor_style=dict(anchor.get('itemStyle') or {})
+                anchor_authored=((authored.get('anchor') or {}).get('itemStyle') or {})
+                if 'color' not in anchor_authored:
+                    anchor_style['color']=paper
+                    anchor_style['borderColor']=palette[0]
+                    anchor_style.setdefault('borderWidth', 2)
+                anchor['itemStyle']=anchor_style
+                pointer=dict(item.get('pointer') or {})
+                if 'color' not in ((authored.get('pointer') or {}).get('itemStyle') or {}):
+                    pointer['itemStyle']=dict(pointer.get('itemStyle') or {}, color=ink)
+                axis_label=dict(item.get('axisLabel') or {})
+                if 'color' not in (authored.get('axisLabel') or {}):
+                    axis_label['color']=ink
+                item=dict(item, progress=progress, axisLine=axis, detail=detail, anchor=anchor, pointer=pointer, axisLabel=axis_label)
+                changed=True
+        elif kind=='custom' and item.get('id')=='vi:histogram':
+            if 'color' not in (authored.get('itemStyle') or {}):
+                item=dict(item, itemStyle=dict(item.get('itemStyle') or {}, color=palette[0], borderColor=palette[0]))
+                changed=True
+        elif kind in ('treemap', 'sunburst') and item.get('id') in ('vi:treemap', 'vi:sunburst'):
+            if 'levels' not in authored:
+                roots=len(item.get('data') or []) if isinstance(item.get('data'), list) else 1
+                angle=item.get('minAngle') or (item.get('label') or {}).get('minAngle') or 6
+                item=dict(item, levels=_partition_levels(kind, palette, paper, angle, roots))
+                changed=True
+            label=dict(item.get('label') or {})
+            if 'textBorderColor' not in (authored.get('label') or {}):
+                label['textBorderColor']=paper
+                label.setdefault('textBorderWidth', 3)
+                item=dict(item, label=label)
+                changed=True
+            if kind=='treemap':
+                upper=dict(item.get('upperLabel') or {})
+                if 'color' not in (authored.get('upperLabel') or {}):
+                    upper['color']=ink
+                    upper.setdefault('textBorderColor', paper)
+                    upper.setdefault('textBorderWidth', 3)
+                crumb=dict(item.get('breadcrumb') or {})
+                crumb_item=dict(crumb.get('itemStyle') or {})
+                text=dict(crumb_item.get('textStyle') or {})
+                if 'color' not in text:
+                    text['color']=ink
+                    crumb_item['textStyle']=text
+                    crumb['itemStyle']=crumb_item
+                item=dict(item, upperLabel=upper, breadcrumb=crumb)
+                changed=True
+            elif 'color' not in (authored.get('itemStyle') or {}) and isinstance(item.get('data'), list):
+                mode='palette' if len(item['data'])>1 else 'quiet' if item['data'] and item['data'][0].get('children') else 'palette'
+                item=dict(item, data=_paint_sunburst_nodes(item['data'], palette, paper, mode, None))
+                changed=True
+        painted.append(item)
+    if not changed:
+        return option
+    return dict(option, series=painted)
+
+
 def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict | None=None, intensity_explicit: bool=False) -> dict:
     """Repaint generated presentation only; authored native overrides merge later."""
     if not isinstance(colors,(list,tuple)) or not colors:return option
@@ -897,6 +1116,8 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
         paper=out.get('backgroundColor') if isinstance(out.get('backgroundColor'), str) else '#ffffff'
         family=(recipe or {}).get('family')
         out=paint_cartesian3d(out, colors, paper, _paper_dark(paper), family)
+    face=out.get('textStyle') if isinstance(out.get('textStyle'), dict) else {}
+    out=paint_supplied_families(out, colors, out.get('backgroundColor'), face.get('color'), (recipe or {}).get('native') or {})
     return out
 
 

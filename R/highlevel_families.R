@@ -161,6 +161,8 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
 .vi_part_finish <- function(option, media, authored=FALSE) {
   if(is.null(option$legend$show)) option$legend$show <- FALSE
   if(is.null(option$tooltip$confine)) option$tooltip$confine <- TRUE
+  # The native funnel percent is a share of the sum. It is not a supplied value.
+  if(is.null(option$tooltip$formatter)) option$tooltip$formatter <- "{b}: {c}"
   if(is.null(option$aria)) option$aria <- list(enabled=TRUE, decal=list(show=FALSE))
   if(!isTRUE(authored)) option$media <- c(option$media, media)
   option
@@ -210,7 +212,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
 .vi_sunburst_levels <- function(colors, paper, min_angle, roots=1L) {
   paper<-.vi_hierarchy_paper(paper)
   ring<-function(width) list(borderWidth=width, borderColor=paper)
-  branch<-function(rotate, angle=min_angle) list(rotate=rotate, minAngle=angle, overflow="truncate")
+  branch<-function(rotate, angle=min_angle) list(rotate=0, align="center", minAngle=angle, overflow="truncate", color="#ffffff", textBorderColor=paper, textBorderWidth=3)
   inherit<-function(rotate, sat) list(colorSaturation=vi_array(sat), itemStyle=ring(1), label=branch(rotate))
   if(roots>1L) {
     list(
@@ -346,7 +348,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
 .vi_hierarchy_narrow <- function(kind) {
   title<-list(textStyle=list(width=240, overflow="break"), subtextStyle=list(width=240, overflow="break"))
   series<-if(identical(kind,"treemap")) {
-    list(list(top=108, bottom=36, label=list(fontSize=10), upperLabel=list(fontSize=10), breadcrumb=list(height=18, bottom=2)))
+    list(list(top=108, bottom=36, label=list(fontSize=11, formatter="{b}", overflow="truncate"), upperLabel=list(fontSize=10), breadcrumb=list(height=18, bottom=2)))
   } else {
     list(list(top=100, radius=vi_array(c("8%","70%")), center=vi_array(c("50%","56%")), label=list(fontSize=10, minAngle=12)))
   }
@@ -578,7 +580,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     if(anyDuplicated(d$data[[m$label]])) .vi_chart_stop("STAGE_IDENTITY","label","funnel stages require unique supplied labels")
     if(length(p$sort)!=1L||!p$sort%in%c("none","descending","ascending")) .vi_chart_stop("FUNNEL_ORDER","sort","unknown stage-order policy")
     rows<-lapply(seq_along(v),function(i)list(name=as.character(d$data[[m$label]][i]),value=v[[i]]))
-    q<-.vi_family_series("funnel",p$series_options,list(data=rows,sort=p$sort,gap=8,minSize="8%",maxSize="78%",top=84,bottom=28,left="8%",width="62%",
+    q<-.vi_family_series("funnel",p$series_options,list(data=rows,sort=p$sort,gap=8,minSize="8%",maxSize="76%",top=76,bottom=24,left="18%",width="64%",
       itemStyle=list(borderWidth=2,borderRadius=6),emphasis=list(focus="self"),
       label=list(show=TRUE,position="right",fontWeight="600",formatter="{b}\n{c}"),labelLayout=list(hideOverlap=TRUE)))
     option<-.vi_family_root(d,s,list(q),detail=paste("Supplied stage values; ordering:",p$sort,"; no conversion rates inferred"))

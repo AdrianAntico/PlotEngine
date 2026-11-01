@@ -62,9 +62,12 @@ test_that("donut, rose, many slices, and native presentation keep the supplied v
 
 test_that("narrow pie media is a default and an explicit legend still shows the slices", {
   chart <- Pie(slices(), "name", "value")
-  expect_identical(chart$option$media[[1]]$query$maxWidth, 420)
-  expect_identical(chart$option$media[[1]]$option$series[[1]]$label$formatter, "{c}")
-  expect_identical(chart$option$media[[1]]$option$title$subtextStyle$width, 240)
+  narrow <- Filter(function(m) identical(m$query$maxWidth, 420), chart$option$media)
+  expect_length(narrow, 1)
+  expect_identical(narrow[[1]]$option$series[[1]]$label$formatter, "{c}")
+  expect_identical(narrow[[1]]$option$title$subtextStyle$width, 240)
+  mid <- Filter(function(m) identical(m$query$maxWidth, 640), chart$option$media)
+  expect_identical(mid[[1]]$option$series[[1]]$radius, c("0%", "54%"))
   quiet <- Pie(slices(), "name", "value", labels = FALSE, legend = "none")
   expect_true(is.null(quiet$option$media) || !identical(quiet$option$media[[1]]$option$series[[1]]$label$formatter, "{c}"))
   shown <- vi_customize(chart, legend = "bottom")

@@ -7,7 +7,7 @@ from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals, paint_cartesian3d, paint_candles
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals, paint_cartesian3d, paint_candles, paint_supplied_families
 from .charts import Bars, Lines, layer
 
 
@@ -60,6 +60,7 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
                 "if(v.length>=6){lines.push('end x '+shown(v[3]));lines.push('end y '+shown(v[4]));lines.push('end z '+shown(v[5]));}"
                 "return lines.join('<br>');}"
             )
+    out=paint_supplied_families(out, (selected or {}).get('colors') or [], out.get('backgroundColor') or face['paper'], face.get('ink'), native)
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=family,data='data' if 'data' in datasets else None,
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',supplied=True),**placement)
@@ -443,14 +444,21 @@ def Pie(dt: Any,LabelVar: str,ValueVar: str,*,hole=0,rose=False,title=None,**set
                 data=[dict(name=n,value=v) for n,v in zip(labels,values)])
     if rose:series['roseType']=rose
     option=dict(series=[series],legend=dict(type='scroll',bottom=8,left='center',show=not outside),
-                tooltip=dict(trigger='item',confine=True),aria=dict(enabled=True,decal=dict(show=False)))
+                tooltip=dict(trigger='item',confine=True,formatter='{b}: {c}'),aria=dict(enabled=True,decal=dict(show=False)))
     if 'media' not in native and settings.get('labels') is not False and settings.get('legend') not in ('none', False):
         narrow_label=dict(show=True,position='outside',formatter='{b}\n{c}',fontSize=11) if rose else dict(show=True,position='inside',formatter='{c}')
         narrow_line=dict(show=True,length=8,length2=6) if rose else dict(show=False)
-        option['media']=[dict(query=dict(maxWidth=420),option=dict(
+        queries=[]
+        if rose is False:
+            queries.append(dict(query=dict(maxWidth=640),option=dict(series=[dict(
+                radius=[f'{hole}%','54%'], center=['50%','50%'],
+                label=dict(fontSize=12, width=84, overflow='break'),
+                labelLine=dict(length=6, length2=6))])))
+        queries.append(dict(query=dict(maxWidth=420),option=dict(
             title=dict(textStyle=dict(width=240,overflow='break'),subtextStyle=dict(width=240,overflow='break')),
             series=[dict(label=narrow_label,labelLine=narrow_line)],
-            legend=dict(show=True,type='scroll')))]
+            legend=dict(show=True,type='scroll'))))
+        option['media']=queries
     return _chart(option,'Pie',{'data':d},dict(LabelVar=LabelVar,ValueVar=ValueVar),args=dict(hole=hole,rose=rose),title=title,**settings)
 
 
