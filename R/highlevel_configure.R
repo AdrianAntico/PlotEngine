@@ -198,10 +198,14 @@
   ordinary$tooltip<-list(show=config$tooltip$show)
   if(config$tooltip$trigger!="auto")ordinary$tooltip$trigger<-config$tooltip$trigger
   if(!is.null(config$tooltip$digits))ordinary$tooltip$valueFormatter<-.vi_columns_safe(.vi_js(sprintf("function(v){return typeof v==='number'&&isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:%d}):v;}",config$tooltip$digits)))
-  if(isTRUE(config$zoom)) {
+  if(isTRUE(config$zoom)||identical(config$zoom,"x")) {
     if(!length(base$xAxis)).vi_parameter_error("zoom","requires a Cartesian chart","Use the specialized family's native interactions")
     ordinary$dataZoom<-vi_zoom_options()$dataZoom
-  } else if(identical(config$zoom,FALSE))ordinary$dataZoom<-vi_clear()
+    for(i in seq_along(ordinary$dataZoom)) {
+      if(is.null(ordinary$dataZoom[[i]]$filterMode))ordinary$dataZoom[[i]]$filterMode<-"none"
+      if(identical(config$zoom,"x"))ordinary$dataZoom[[i]]$viNavLiteral<-TRUE
+    }
+  } else if(.vi_zoom_off(config$zoom))ordinary$dataZoom<-vi_clear()
   shared<-list();native_shared<-list();overrides<-list()
   bg<-preview$backgroundColor;fg<-preview$textStyle$color;size<-preview$textStyle$fontSize
   sub <- before$title$subtext
@@ -330,7 +334,8 @@
   ordinary$series<-shared
   actual_native<-chart$specification[["design_base_native"]];if(is.null(actual_native))actual_native<-config$native
   quiet<-identical(config$native$tooltip$show,FALSE)&&identical(config$native$toolbox$show,FALSE)
-  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,config$legend$position%in%c("auto","bottom"),quiet,legend_bottom=identical(config$legend$position,"bottom"),paper=bg)
+  y_locked<-!is.null(config$y_axis$min)||!is.null(config$y_axis$max)||.vi_axis_limit_locked(actual_native$yAxis)||.vi_axis_limit_locked(before$yAxis)
+  quick<-.vi_quickstart_defaults(before,nrow(chart$prepared$data),config$zoom,actual_native,config$legend$position%in%c("auto","bottom"),quiet,legend_bottom=identical(config$legend$position,"bottom"),paper=bg,table=if(is.data.frame(chart$prepared$data))chart$prepared$data else NULL,y_locked=y_locked)
   # Existing retained selection intent needs point targets before selection keys
   # are attached by the final compiler. Explicit series/native flags still win.
   if(length(chart$specification$selection$keys)&&!identical(chart$specification$selection$mode,"none"))
@@ -381,6 +386,8 @@
   authored_media<-config$native$media
   if(is.list(authored_media)&&!inherits(authored_media,c("vi_clear","vi_replace","vi_null")))resolved$option$media<-authored_media
   else if(is.null(authored_media)&&length(quick$media))resolved$option$media<-ordinary$media
+  resolved$option<-.vi_nav_paint_option(resolved$option,.vi_nav_tone(resolved$option))
+  resolved$option<-.vi_nav_overlay_zoom(resolved$option,config$native)
   .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics))
   resolved
 }
@@ -392,7 +399,11 @@ vi_plot_option <- function(x) .vi_chart_try({
   if(!inherits(x,"vi_visualization"))stop("Requires vi_visualization.",call.=FALSE)
   out<-if(is.null(x$specification$configuration)).vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
   out<-.vi_orient_option(out,x$specification[["orientation"]],if(is.null(x$specification$orientation_native))list() else x$specification$orientation_native)
+  out<-.vi_nav_apply_window(out,x$specification$navigation)
+  out<-.vi_nav_strip(out)
   config<-x$specification$configuration
+  out<-.vi_nav_room(out, if(is.list(config)) config$native else NULL)
+  out<-.vi_nav_ensure_restore(out)
   out<-.vi_lift_dark_text(out, native=if(is.list(config)) config$native else NULL, foreground=if(is.list(config)) config$foreground else NULL)
   .vi_relation_present(.vi_sunburst_present(out))
 })

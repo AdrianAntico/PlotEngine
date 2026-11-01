@@ -21,7 +21,8 @@
 #' @param x_rotate Optional x tick-label rotation.
 #' @param x_min,x_max,y_min,y_max Optional explicit display bounds.
 #' @param legend auto, top, bottom, left, right or none.
-#' @param zoom Optional Cartesian zoom switch.
+#' @param zoom NULL adapts, TRUE or "x" requests horizontal navigation, "y" vertical,
+#'   "both" or c("x","y") both directions, FALSE or "none" removes it.
 #' @param labels Logical display switch or vi_labels().
 #' @param font_size,background,foreground Base typography and colors.
 #' @param tooltip_digits Optional displayed decimal precision (does not round supplied values).
@@ -152,6 +153,17 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
    # just as a later explicit zoom switch outranks an automatic navigator.
    layout_native<-"native"%in%provided&&any(c("title","grid")%in%names(values$native))
    if(any(c("zoom","padding","legend")%in%provided)||layout_native)out<-.vi_design_refresh(out)
+  }
+  if("zoom"%in%provided&&is.list(out$specification$navigation)) {
+   if(.vi_zoom_off(values$zoom)) out$specification$navigation<-NULL else {
+    keep<-if(isTRUE(values$zoom)||identical(values$zoom,"x"))"x" else if(identical(values$zoom,"y"))"y" else if(identical(values$zoom,"both")||(is.character(values$zoom)&&length(values$zoom)&&all(values$zoom%in%c("x","y"))))c("x","y") else NULL
+    if(!is.null(keep)) {
+     nav<-out$specification$navigation
+     if(is.list(nav$window))nav$window<-nav$window[intersect(names(nav$window),keep)]
+     nav$force<-intersect(nav$force,keep)
+     out$specification$navigation<-if(!length(nav$window)&&!length(nav$force))NULL else nav
+    }
+   }
   }
   out
 }

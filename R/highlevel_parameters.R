@@ -186,7 +186,8 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
 #' @param legend vi_legend() settings.
 #' @param tooltip vi_tooltip() settings.
 #' @param labels vi_labels() settings.
-#' @param zoom TRUE requests Cartesian zoom, FALSE removes it, NULL inherits.
+#' @param zoom NULL adapts. TRUE or "x" requests horizontal navigation, "y" vertical,
+#'   "both" or c("x","y") both, FALSE or "none" removes it.
 #' @param series Named list of vi_series_style() settings. Unknown rendered series
 #'   names refuse when applied to a chart rather than silently losing styling.
 #' @param native,native_series Advanced named native root/series presentation fields.
@@ -217,7 +218,7 @@ vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
   legend<-.vi_parameter_component(legend,vi_legend,"vi_legend","legend")
   tooltip<-.vi_parameter_component(tooltip,vi_tooltip,"vi_tooltip","tooltip")
   labels<-.vi_parameter_component(labels,vi_labels,"vi_labels","labels")
-  .vi_parameter_flag(zoom,"zoom",TRUE)
+  .vi_zoom_setting(zoom)
   .vi_parameter_fields(series,names(series),"series")
   series<-lapply(series,function(s).vi_parameter_component(s,vi_series_style,"vi_series_style","series style"))
   .vi_parameter_fields(native,names(native),"native")

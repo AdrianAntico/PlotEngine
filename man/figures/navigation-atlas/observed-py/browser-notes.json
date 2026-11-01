@@ -1,0 +1,4582 @@
+{
+  "desktop": {
+    "authored": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/authored.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        1.2,
+        4.8
+      ],
+      "yExtent": [
+        20.2,
+        70.7
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 20,
+          "end": 70,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 12,
+          "nulls": 0,
+          "first": 1,
+          "last": 12,
+          "sum": 78
+        },
+        "y": {
+          "n": 12,
+          "nulls": 0,
+          "first": 90,
+          "last": 101,
+          "sum": 1146
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "authored-nocturne": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/authored-nocturne.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        1.2,
+        4.8
+      ],
+      "yExtent": [
+        20.2,
+        70.7
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#63D5FF"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 20,
+          "end": 70,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#63D5FF"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 12,
+          "nulls": 0,
+          "first": 1,
+          "last": 12,
+          "sum": 78
+        },
+        "y": {
+          "n": 12,
+          "nulls": 0,
+          "first": 90,
+          "last": 101,
+          "sum": 1146
+        }
+      },
+      "background": "#101A2E",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "bars-horizontal-true": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/bars-horizontal-true.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        7
+      ],
+      "yExtent": [
+        0,
+        2
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "month": {
+          "n": 3,
+          "nulls": 0,
+          "first": "Jan",
+          "last": "Mar",
+          "sum": 0
+        },
+        "value": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "bar",
+          "name": "value"
+        }
+      ]
+    },
+    "bars-horizontal-x": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/bars-horizontal-x.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        7
+      ],
+      "yExtent": [
+        0,
+        2
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "month": {
+          "n": 3,
+          "nulls": 0,
+          "first": "Jan",
+          "last": "Mar",
+          "sum": 0
+        },
+        "value": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "bar",
+          "name": "value"
+        }
+      ]
+    },
+    "bars-y": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/bars-y.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        2
+      ],
+      "yExtent": [
+        0,
+        7
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "month": {
+          "n": 3,
+          "nulls": 0,
+          "first": "Jan",
+          "last": "Mar",
+          "sum": 0
+        },
+        "value": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "bar",
+          "name": "value"
+        }
+      ]
+    },
+    "both-mixed": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/both-mixed.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "locked-ylim": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/locked-ylim.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        80,
+        100
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": 80,
+      "yMax": 100,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": 90,
+          "last": 97,
+          "sum": 748
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "long-adaptive": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/long-adaptive.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        400
+      ],
+      "yExtent": [
+        0,
+        70
+      ],
+      "zooms": [
+        {
+          "id": "vi-adaptive-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "vi-adaptive-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 400,
+          "nulls": 0,
+          "first": 1,
+          "last": 400,
+          "sum": 80200
+        },
+        "y": {
+          "n": 400,
+          "nulls": 0,
+          "first": 51.232904730071006,
+          "last": 46.96465850951013,
+          "sum": 21010.169
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "missing-kept": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/missing-kept.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        0,
+        100
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 1,
+          "first": 90,
+          "last": 97,
+          "sum": 656
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "multi-long": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/multi-long.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        400
+      ],
+      "yExtent": [
+        0,
+        100
+      ],
+      "zooms": [
+        {
+          "id": "vi-adaptive-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "vi-adaptive-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 400,
+          "nulls": 0,
+          "first": 1,
+          "last": 400,
+          "sum": 80200
+        },
+        "a": {
+          "n": 400,
+          "nulls": 0,
+          "first": 51.232904730071006,
+          "last": 46.96465850951013,
+          "sum": 21010.169
+        },
+        "b": {
+          "n": 400,
+          "nulls": 0,
+          "first": 89.95870613700563,
+          "last": 82.33155002175178,
+          "sum": 31889.271
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "negative-thin": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/negative-thin.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        -97,
+        -90
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": -97,
+          "last": -90,
+          "sum": -748
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "reopened": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/reopened.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        1.2,
+        4.8
+      ],
+      "yExtent": [
+        20.2,
+        70.7
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 20,
+          "end": 70,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 12,
+          "nulls": 0,
+          "first": 1,
+          "last": 12,
+          "sum": 78
+        },
+        "y": {
+          "n": 12,
+          "nulls": 0,
+          "first": 90,
+          "last": 101,
+          "sum": 1146
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "short-clean": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/short-clean.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        3
+      ],
+      "yExtent": [
+        0,
+        7
+      ],
+      "zooms": [],
+      "sliderCount": 0,
+      "xSlider": false,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 3,
+          "nulls": 0,
+          "first": 1,
+          "last": 3,
+          "sum": 6
+        },
+        "y": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "short-explicit-x": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/short-explicit-x.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        3
+      ],
+      "yExtent": [
+        0,
+        7
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 3,
+          "nulls": 0,
+          "first": 1,
+          "last": 3,
+          "sum": 6
+        },
+        "y": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "tail-y": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/tail-y.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        -20,
+        100
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": -1,
+          "last": 100,
+          "sum": 484
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "theme-aurora": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/theme-aurora.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#57F2CF"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#57F2CF"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#08242C",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "theme-copper": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/theme-copper.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#EAA76C"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#EAA76C"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#251E1A",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "theme-editorial": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/theme-editorial.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#773F66"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#773F66"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#FCF8F0",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "theme-ink": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/theme-ink.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#223047"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#223047"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#FFFFFF",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "theme-nocturne": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/theme-nocturne.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#63D5FF"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#63D5FF"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#101A2E",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "theme-studio": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/theme-studio.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 120,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "thin-y": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/thin-y.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        90,
+        97
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": 90,
+          "last": 97,
+          "sum": 748
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "wide-both": {
+      "png": "man/figures/navigation-atlas/observed-py/desktop/wide-both.png",
+      "errors": [],
+      "size": [
+        1400,
+        460
+      ],
+      "xExtent": [
+        0,
+        80
+      ],
+      "yExtent": [
+        -3000000,
+        4000000
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 80,
+          "nulls": 0,
+          "first": 1,
+          "last": 80,
+          "sum": 3240
+        },
+        "y": {
+          "n": 80,
+          "nulls": 0,
+          "first": -2248535.2227345784,
+          "last": 2921100.0422937935,
+          "sum": 28093479.541
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    }
+  },
+  "narrow": {
+    "authored": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/authored.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        1.2,
+        4.8
+      ],
+      "yExtent": [
+        20.2,
+        70.7
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 20,
+          "end": 70,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 10,
+          "end": 40,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 20,
+          "end": 70,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 12,
+          "nulls": 0,
+          "first": 1,
+          "last": 12,
+          "sum": 78
+        },
+        "y": {
+          "n": 12,
+          "nulls": 0,
+          "first": 90,
+          "last": 101,
+          "sum": 1146
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "bars-horizontal-true": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/bars-horizontal-true.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        7
+      ],
+      "yExtent": [
+        0,
+        2
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "month": {
+          "n": 3,
+          "nulls": 0,
+          "first": "Jan",
+          "last": "Mar",
+          "sum": 0
+        },
+        "value": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "bar",
+          "name": "value"
+        }
+      ]
+    },
+    "bars-y": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/bars-y.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        2
+      ],
+      "yExtent": [
+        0,
+        7
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "month": {
+          "n": 3,
+          "nulls": 0,
+          "first": "Jan",
+          "last": "Mar",
+          "sum": 0
+        },
+        "value": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "bar",
+          "name": "value"
+        }
+      ]
+    },
+    "both-mixed": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/both-mixed.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 56,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "locked-ylim": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/locked-ylim.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        80,
+        100
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": 80,
+      "yMax": 100,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": 90,
+          "last": 97,
+          "sum": 748
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "long-adaptive": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/long-adaptive.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        400
+      ],
+      "yExtent": [
+        0,
+        70
+      ],
+      "zooms": [
+        {
+          "id": "vi-adaptive-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "vi-adaptive-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 400,
+          "nulls": 0,
+          "first": 1,
+          "last": 400,
+          "sum": 80200
+        },
+        "y": {
+          "n": 400,
+          "nulls": 0,
+          "first": 51.232904730071006,
+          "last": 46.96465850951013,
+          "sum": 21010.169
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "multi-long": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/multi-long.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        400
+      ],
+      "yExtent": [
+        0,
+        100
+      ],
+      "zooms": [
+        {
+          "id": "vi-adaptive-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "vi-adaptive-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 28,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 400,
+          "nulls": 0,
+          "first": 1,
+          "last": 400,
+          "sum": 80200
+        },
+        "a": {
+          "n": 400,
+          "nulls": 0,
+          "first": 51.232904730071006,
+          "last": 46.96465850951013,
+          "sum": 21010.169
+        },
+        "b": {
+          "n": 400,
+          "nulls": 0,
+          "first": 89.95870613700563,
+          "last": 82.33155002175178,
+          "sum": 31889.271
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "negative-thin": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/negative-thin.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        -97,
+        -90
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": -97,
+          "last": -90,
+          "sum": -748
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "short-explicit-x": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/short-explicit-x.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        3
+      ],
+      "yExtent": [
+        0,
+        7
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": true,
+      "ySlider": false,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 3,
+          "nulls": 0,
+          "first": 1,
+          "last": 3,
+          "sum": 6
+        },
+        "y": {
+          "n": 3,
+          "nulls": 0,
+          "first": 4,
+          "last": 6,
+          "sum": 17
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "theme-nocturne": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/theme-nocturne.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        50
+      ],
+      "yExtent": [
+        -40,
+        40
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#63D5FF"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#63D5FF"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 56,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 48,
+          "nulls": 0,
+          "first": 1,
+          "last": 48,
+          "sum": 1176
+        },
+        "a": {
+          "n": 48,
+          "nulls": 0,
+          "first": 7.946773231802449,
+          "last": -6.973071248919186,
+          "sum": 392.127
+        },
+        "b": {
+          "n": 48,
+          "nulls": 0,
+          "first": 24.74533151116538,
+          "last": 20.993969173488242,
+          "sum": 92.853
+        }
+      },
+      "background": "#101A2E",
+      "series": [
+        {
+          "type": "line",
+          "name": "a"
+        },
+        {
+          "type": "line",
+          "name": "b"
+        }
+      ]
+    },
+    "thin-y": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/thin-y.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        8
+      ],
+      "yExtent": [
+        90,
+        97
+      ],
+      "zooms": [
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 1,
+      "xSlider": false,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 65,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 8,
+          "nulls": 0,
+          "first": 1,
+          "last": 8,
+          "sum": 36
+        },
+        "y": {
+          "n": 8,
+          "nulls": 0,
+          "first": 90,
+          "last": 97,
+          "sum": 748
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    },
+    "wide-both": {
+      "png": "man/figures/navigation-atlas/observed-py/narrow/wide-both.png",
+      "errors": [],
+      "size": [
+        370,
+        460
+      ],
+      "xExtent": [
+        0,
+        80
+      ],
+      "yExtent": [
+        -3000000,
+        4000000
+      ],
+      "zooms": [
+        {
+          "id": null,
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": null,
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "vi-nav-y-inside",
+          "type": "inside",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        },
+        {
+          "id": "vi-nav-y-slider",
+          "type": "slider",
+          "filterMode": "none",
+          "disabled": false,
+          "show": true,
+          "start": 0,
+          "end": 100,
+          "orient": "vertical",
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": "#2458A6"
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": 0,
+          "yAxisIndex": null,
+          "borderColor": null
+        },
+        {
+          "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+          "type": "select",
+          "filterMode": "none",
+          "disabled": false,
+          "show": null,
+          "start": 0,
+          "end": 100,
+          "orient": null,
+          "xAxisIndex": null,
+          "yAxisIndex": 0,
+          "borderColor": null
+        }
+      ],
+      "sliderCount": 2,
+      "xSlider": true,
+      "ySlider": true,
+      "grid": {
+        "left": 70,
+        "right": 75,
+        "top": 75,
+        "bottom": 96,
+        "width": null,
+        "height": null
+      },
+      "yMin": null,
+      "yMax": null,
+      "columns": {
+        "x": {
+          "n": 80,
+          "nulls": 0,
+          "first": 1,
+          "last": 80,
+          "sum": 3240
+        },
+        "y": {
+          "n": 80,
+          "nulls": 0,
+          "first": -2248535.2227345784,
+          "last": 2921100.0422937935,
+          "sum": 28093479.541
+        }
+      },
+      "background": "#F5F8FC",
+      "series": [
+        {
+          "type": "line",
+          "name": "y"
+        }
+      ]
+    }
+  },
+  "interactions": {
+    "long-adaptive": {
+      "before": {
+        "x": [
+          0,
+          400
+        ],
+        "y": [
+          0,
+          70
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "x": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            29.3,
+            400
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          42.8,
+          379.8
+        ],
+        "y": [
+          0,
+          70
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          400
+        ],
+        "y": [
+          0,
+          70
+        ],
+        "toolbox": null
+      },
+      "draggedPng": "man/figures/navigation-atlas/observed-py/desktop/long-adaptive-dragged.png"
+    },
+    "thin-y": {
+      "before": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          90,
+          97
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "y": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            91.39,
+            97
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          91.7,
+          96.8
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          90,
+          97
+        ],
+        "toolbox": null
+      }
+    },
+    "both-mixed": {
+      "before": {
+        "x": [
+          0,
+          50
+        ],
+        "y": [
+          -40,
+          40
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "x": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            3.66,
+            50
+          ]
+        },
+        "y": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            -24,
+            40
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          5.33,
+          45.63
+        ],
+        "y": [
+          -20.8,
+          37.4
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          50
+        ],
+        "y": [
+          -40,
+          40
+        ],
+        "toolbox": null
+      },
+      "draggedPng": "man/figures/navigation-atlas/observed-py/desktop/both-mixed-dragged.png"
+    },
+    "bars-y": {
+      "before": {
+        "x": [
+          0,
+          2
+        ],
+        "y": [
+          0,
+          7
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "y": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            1.39,
+            7
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          0,
+          2
+        ],
+        "y": [
+          1.7,
+          6.8
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          2
+        ],
+        "y": [
+          0,
+          7
+        ],
+        "toolbox": null
+      }
+    },
+    "negative-thin": {
+      "before": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -97,
+          -90
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "y": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            -95.61,
+            -90
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -95.3,
+          -90.2
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -97,
+          -90
+        ],
+        "toolbox": null
+      }
+    },
+    "wide-both": {
+      "before": {
+        "x": [
+          0,
+          80
+        ],
+        "y": [
+          -3000000,
+          4000000
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "x": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            6.09,
+            80
+          ]
+        },
+        "y": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            -1253815,
+            4000000
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          8.62,
+          75.81
+        ],
+        "y": [
+          -1036380,
+          2895318
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          80
+        ],
+        "y": [
+          -3000000,
+          4000000
+        ],
+        "toolbox": null
+      }
+    },
+    "locked-ylim": {
+      "before": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          80,
+          100
+        ],
+        "yMin": 80,
+        "yMax": 100
+      },
+      "moves": {
+        "y": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            83.98,
+            100
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          84.85,
+          99.42
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          80,
+          100
+        ],
+        "toolbox": null
+      }
+    },
+    "missing-kept": {
+      "before": {
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          0,
+          100
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "x": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            0.589,
+            8
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          0.857,
+          7.594
+        ],
+        "y": [
+          4.9,
+          93.1
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          0,
+          100
+        ],
+        "toolbox": null
+      }
+    },
+    "short-explicit-x": {
+      "before": {
+        "x": [
+          0,
+          3
+        ],
+        "y": [
+          0,
+          7
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "x": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            0.218,
+            3
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          0.321,
+          2.849
+        ],
+        "y": [
+          0,
+          7
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          0,
+          3
+        ],
+        "y": [
+          0,
+          7
+        ],
+        "toolbox": null
+      }
+    },
+    "authored": {
+      "before": {
+        "x": [
+          1.2,
+          4.8
+        ],
+        "y": [
+          20.2,
+          70.7
+        ],
+        "yMin": null,
+        "yMax": null
+      },
+      "moves": {
+        "x": {
+          "method": "handle",
+          "moved": true,
+          "extent": [
+            2.086,
+            4.8
+          ]
+        }
+      },
+      "wheel": {
+        "x": [
+          2.183,
+          4.651
+        ],
+        "y": [
+          22.7,
+          68.6
+        ],
+        "moved": true
+      },
+      "reset": {
+        "clicked": true,
+        "restored": true,
+        "x": [
+          1.2,
+          4.8
+        ],
+        "y": [
+          20.2,
+          70.7
+        ],
+        "toolbox": null
+      }
+    },
+    "resize": {
+      "fresh": [
+        1400,
+        460,
+        true
+      ],
+      "narrow": [
+        370,
+        460,
+        true
+      ],
+      "narrowDrag": {
+        "method": "handle",
+        "moved": true
+      },
+      "back": [
+        1400,
+        460,
+        true
+      ],
+      "pngs": [
+        "man/figures/navigation-atlas/observed-py/narrow/long-adaptive-resized.png",
+        "man/figures/navigation-atlas/observed-py/desktop/long-adaptive-resize-back.png"
+      ],
+      "columnsSame": true
+    },
+    "save-reopen": {
+      "authored": {
+        "x": [
+          1.2,
+          4.8
+        ],
+        "y": [
+          20.2,
+          70.7
+        ],
+        "start": [
+          10,
+          10,
+          20,
+          20,
+          10,
+          20
+        ]
+      },
+      "transientMoved": true,
+      "reopenedMatchesAuthored": true,
+      "reopenedDiffersFromDrag": true,
+      "columnsSame": true
+    }
+  },
+  "problems": []
+}

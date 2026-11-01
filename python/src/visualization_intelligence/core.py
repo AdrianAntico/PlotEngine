@@ -337,7 +337,11 @@ class Chart:
         if description is not _UNSET:
             current=self._option.get('aria') if isinstance(self._option.get('aria'),dict) else {}
             patch['aria']=merge(current,dict(enabled=True,label=dict(description=description or '')))
-        if zoom is not _UNSET: patch['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)] if zoom else []
+        if zoom is not _UNSET:
+            from .navigation import explicit_datazoom, zoom_mode
+            patch['dataZoom']=explicit_datazoom(zoom)
+            zoom_choice=zoom_mode(zoom)
+        else: zoom_choice=None
         out=_axes(self._option,patch)
         if palette is not _UNSET or 'design' in values:
             active=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
@@ -403,9 +407,9 @@ class Chart:
             for branch in deepcopy(out.get('media',[])):
                 zooms=branch.get('option',{}).get('dataZoom',[])
                 generated=isinstance(zooms,list) and any(isinstance(z,dict) and str(z.get('id','')).startswith('vi-adaptive-') for z in zooms)
-                if zoom is False and generated and 'media' not in authored:continue
+                if zoom_choice=='none' and generated and 'media' not in authored:continue
                 branch.setdefault('option',{})['dataZoom']=deepcopy(out.get('dataZoom',[]))
-                if zoom is True and generated and 'media' not in authored and 'legend' not in authored:
+                if zoom_choice in ('x','both') and generated and 'media' not in authored and 'legend' not in authored:
                     position=values.get('legend',self._recipe.get('args',{}).get('legend') if self._recipe else None)
                     if position in (None,'auto','bottom',True):branch['option'].setdefault('legend',{}).update(top='auto',bottom=50)
                 branches.append(branch)
@@ -421,14 +425,31 @@ class Chart:
             if self._recipe and 'xAxis' in out and 'yAxis' in out:
                 selected=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe.get('design') else self._recipe.get('style',{})
                 automatic=design_option(selected)
-                feature=automatic.get('toolbox',{}).get('feature',{}).get('dataZoom',dict(show=bool(zoom)))
-                own('toolbox').setdefault('feature',{})['dataZoom']=deepcopy(feature)
-            if zoom is True and self._recipe and 'xAxis' in out and 'yAxis' in out:
+                feature=deepcopy(automatic.get('toolbox',{}).get('feature',{}).get('dataZoom',dict(show=zoom_choice!='none')))
+                if 'show' not in feature: feature['show']=zoom_choice!='none'
+                if zoom_choice=='y': feature['xAxisIndex']='none'
+                elif zoom_choice=='both':
+                    feature.pop('xAxisIndex',None); feature.pop('yAxisIndex',None)
+                feature.setdefault('filterMode','none')
+                own('toolbox').setdefault('feature',{})['dataZoom']=feature
+                if zoom_choice!='none': own('toolbox').setdefault('feature',{}).setdefault('restore',dict(title='Reset view'))
+            if zoom_choice in ('x','both') and self._recipe and 'xAxis' in out and 'yAxis' in out:
                 args=merge(self._recipe.get('args',{}),values)
                 if args.get('padding') is None and 'grid' not in authored and isinstance(out.get('grid'),(dict,type(None))):own('grid')['bottom']=96
                 if args.get('legend') in (None,'auto','bottom',True) and 'legend' not in authored and isinstance(out.get('legend'),(dict,type(None))):
                     own('legend').update(top='auto',bottom=50)
-            if zoom is False and self._recipe and 'xAxis' in out and 'yAxis' in out:
+            if zoom_choice in ('y','both') and self._recipe and 'xAxis' in out and 'yAxis' in out:
+                args=merge(self._recipe.get('args',{}),values)
+                if args.get('padding') is None and 'grid' not in authored and isinstance(out.get('grid'),(dict,type(None))):
+                    current=own('grid').get('right')
+                    if isinstance(current,bool) or not isinstance(current,(int,float)) or current<56: own('grid')['right']=56
+                if args.get('padding') is None and 'grid' not in authored and 'media' not in authored:
+                    for branch in out.get('media') or []:
+                        grid=(branch.get('option') or {}).get('grid') if isinstance(branch, dict) else None
+                        if isinstance(grid, dict):
+                            current=grid.get('right')
+                            if isinstance(current,(int,float)) and not isinstance(current,bool) and current<56: grid['right']=56
+            if zoom_choice=='none' and self._recipe and 'xAxis' in out and 'yAxis' in out:
                 args=merge(self._recipe.get('args',{}),values)
                 if args.get('padding') is None and isinstance(out.get('grid'),(dict,type(None))):own('grid')['bottom']=automatic.get('grid',{}).get('bottom',65)
                 position=args.get('legend')
@@ -446,6 +467,11 @@ class Chart:
                     placement=deepcopy(patch['legend'])
                     if legend in ('auto','bottom') and any(z.get('type')=='slider' and z.get('show') for z in zooms):placement.update(bottom=50,top='auto')
                     opts['legend']=merge(opts.get('legend',{}),placement)
+        if 'xAxis' in out and 'yAxis' in out and isinstance(out.get('dataZoom'), list) and out['dataZoom']:
+            from .navigation import ensure_restore, paint_sliders
+            out=paint_sliders(out)
+            combined=merge(self._recipe.get('native',{}) if self._recipe else {}, native or {})
+            out=ensure_restore(out, combined if isinstance(combined, dict) else None)
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})
@@ -504,7 +530,37 @@ class Chart:
         if 'design' in values and self._recipe:
             persistent={k:v for k,v in self._recipe.get('args',{}).items() if k in ('fill_opacity','area_gradient','palette','font_size','font_family','background','foreground','padding','legend','zoom','labels','tooltip','x_formatter','y_formatter','z_formatter','secondary_formatter','tooltip_formatter','tooltip_digits') and k not in values}
             if persistent:result=result.customize(**persistent)
+        if result._recipe and zoom is not _UNSET:
+            args=result._recipe.setdefault('args',{})
+            view=dict(args.get('viewport') or {})
+            if zoom_choice=='none': view={}
+            elif zoom_choice=='x': view.pop('y', None)
+            elif zoom_choice=='y': view.pop('x', None)
+            if view: args['viewport']=view
+            else: args.pop('viewport', None)
+        authored=(result._recipe or {}).get('args',{}).get('viewport') if result._recipe else None
+        if (zoom is not _UNSET or 'design' in values) and isinstance(authored, dict) and (authored.get('x') is not None or authored.get('y') is not None):
+            result=result.navigate(x=authored.get('x'), y=authored.get('y'))
         return result
+    def navigate(self, *, x=None, y=None) -> 'Chart':
+        """Commit an authored percent window. Supplied rows and axis limits stay put."""
+        from .navigation import apply_window
+        option=apply_window(self._option, x=x, y=y)
+        recipe=deepcopy(self._recipe) if self._recipe else None
+        if recipe is not None:
+            window=dict((recipe.get('args') or {}).get('viewport') or {})
+            if x is not None: window['x']=[float(v) for v in x]
+            if y is not None: window['y']=[float(v) for v in y]
+            recipe.setdefault('args',{})['viewport']=window
+        result=Chart(option, controls=dict(self._controls), metadata=self._metadata, recipe=recipe,
+                     datasets=self._datasets, frames=self._frames, width=self.width, height=self.height, designs=self._designs)
+        result._frame_ops=list(self._frame_ops)
+        result._selection_keys=self._selection_keys
+        return result
+    def viewport(self) -> dict:
+        """Read the authored window. A live slider drag is not part of the result."""
+        from .navigation import read_viewport
+        return read_viewport(self._option)
     def to_spec(self) -> dict:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='visualizationintelligence.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))
         if not self._recipe:

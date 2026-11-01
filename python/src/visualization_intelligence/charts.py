@@ -7,6 +7,7 @@ import polars as pl
 from ._data import frame, transport, identity, columns, VIError
 from .core import Chart, JS
 from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint, _theme_design, point_palette
+from .navigation import attach_value_navigator, validate_zoom, value_band, zoom_mode
 
 
 def _validate_layers(layers: Any) -> None:
@@ -60,9 +61,12 @@ def _adaptive_media(option, groups, layers, settings, native, selected, horizont
         if 'legend' not in native and ('legend' not in settings or settings.get('legend') in ('auto','bottom')):
             old=base.get('legend',{});bottom=settings.get('legend')=='bottom'
             patch['legend']=dict(bottom=50 if active else 0 if bottom else old.get('bottom',12),top='auto' if active or bottom else old.get('top','auto'))
-        if 'dataZoom' not in (native.get('toolbox',{}).get('feature') or {}):patch['toolbox']=dict(feature=dict(dataZoom=dict(show=active,title=dict(zoom='Select range',back='Previous range'),**{('xAxisIndex' if horizontal else 'yAxisIndex'):'none'})))
+        if 'dataZoom' not in (native.get('toolbox',{}).get('feature') or {}):patch['toolbox']=dict(feature=dict(dataZoom=dict(show=active,title=dict(zoom='Select range',back='Previous range'),filterMode='none',**{('xAxisIndex' if horizontal else 'yAxisIndex'):'none'})))
         media.append(dict(query=query,option=patch))
     option['media']=list(option.get('media',[]))+media
+    native_feature=((native or {}).get('toolbox') or {}).get('feature') or {}
+    if 'restore' not in native_feature:
+        option.setdefault('toolbox', {}).setdefault('feature', {}).setdefault('restore', dict(title='Reset view'))
     return option
 
 
@@ -156,6 +160,31 @@ def _install_point_channels(option, table, *, color_by, size_by, color_limits, s
     return has_color
 
 
+def _value_navigator(option, table, ys, settings, native, selected, horizontal):
+    """Open a value-axis slider when the supplied range is a thin band."""
+    if settings.get('zoom') is not None: return option
+    if (native or {}).get('dataZoom') is not None or (native or {}).get('media') is not None: return option
+    if (selected or {}).get('interaction') == 'quiet': return option
+    if any(s.get('type') == 'bar' for s in option.get('series') or []): return option
+    if settings.get('xlim') is not None or settings.get('ylim') is not None: return option
+    axis = 'x' if horizontal else 'y'
+    node = option.get(axis + 'Axis')
+    if isinstance(node, list): node = node[0] if node else None
+    if not isinstance(node, dict) or node.get('type') != 'value': return option
+    if node.get('min') is not None or node.get('max') is not None: return option
+    native_axis = (native or {}).get(axis + 'Axis')
+    if isinstance(native_axis, list): native_axis = native_axis[0] if native_axis else None
+    if isinstance(native_axis, dict) and (native_axis.get('min') is not None or native_axis.get('max') is not None): return option
+    values = []
+    for col in ys:
+        if col in table.columns: values.extend(table[col].to_list())
+    band=value_band(values)
+    if not band['on']: return option
+    if band['reason']=='values occupy a thin band' and node.get('scale') is None and node.get('min') is None and node.get('max') is None:
+        node['scale']=True
+    return attach_value_navigator(option, axis, native)
+
+
 def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                layers: list[dict] | None = None, group: str | None = None,
                stacked: bool = False, horizontal: bool = False, keys: str | list[str] | None = None,
@@ -183,6 +212,10 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if group and any(value is not None for value in (color_by,size_by,label_by)):raise VIError('VI_AESTHETICS: color_by, size_by and label_by require one table without a group')
     if color_scale is not None and (not isinstance(color_scale,(list,tuple)) or not color_scale or any(not isinstance(item,str) or not item for item in color_scale)):
         raise VIError('VI_AESTHETICS: color_scale requires colors')
+    viewport=settings.pop('viewport', None)
+    zoom=settings.get('zoom', None)
+    if zoom is not None: validate_zoom(zoom)
+    zoom_choice=None if zoom is None else zoom_mode(zoom)
     line_settings={k:settings.pop(k) for k in ('show_symbol','smooth','line_width') if k in settings}
     for name in ('show_symbol','smooth'):
         if name in line_settings and type(line_settings[name]) is not bool:raise VIError('VI_STYLE: '+name+' requires a boolean')
@@ -256,10 +289,10 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         for entry in series:entry['label']=dict(show=semantic['labels']=='all')
     dense=max((sub.height for sub in groups),default=0)>240 and any(s['type']=='line' for s in series)
     defaults=dict(tooltip=dict(confine=True,borderWidth=0,padding=[12,16]),toolbox=dict(show=True,right=20,top=18,itemSize=15,feature=dict(saveAsImage=dict(title='Save image',pixelRatio=2))))
-    if dense and settings.get('zoom') is not False and not (selected and selected.get('interaction')=='quiet'):
+    if dense and zoom_choice in (None, 'x') and not (selected and selected.get('interaction')=='quiet'):
         defaults['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)]
         defaults['grid']=dict(bottom=96)
-        defaults['toolbox']['feature']['dataZoom']=dict(title=dict(zoom='Select range',back='Previous range'),yAxisIndex='none')
+        defaults['toolbox']['feature']['dataZoom']=dict(title=dict(zoom='Select range',back='Previous range'),yAxisIndex='none',filterMode='none')
     option=merge(defaults,option)
     if dense and option.get('dataZoom') and 'bottom' not in (base.get('grid') or {}):option.setdefault('grid',{})['bottom']=96
     if dense and option.get('dataZoom'):option.setdefault('legend',{}).update(bottom=50,top='auto')
@@ -324,6 +357,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         if patch:option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=patch)]
     option=_adaptive_media(option,groups,ls,settings,native,selected,horizontal,base)
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
+    option=_value_navigator(option, original, ys, settings, native, selected, horizontal)
     if any(l.get('axis')==1 for l in ls):
         a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',
@@ -334,7 +368,11 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if isinstance(design,str) and registry and registry.inspect(design)['kind']=='theme':controls.update(theme=design,registerTheme=dict(name=design,theme=registry.inspect(design).get('native') or {}))
     c=Chart(option,controls=controls,metadata=dict(contract='visualizationintelligence.payload',version='0.1.1',roles=dict(x=XVar,y=ys),schema=schema),
             recipe=recipe,datasets={'data':original},width=width,height=height,designs=registry)
-    return c.customize(native=native,**settings)
+    c=c.customize(native=native,**settings)
+    if viewport is not None:
+        if not isinstance(viewport, dict): raise VIError('VI_NAVIGATE: viewport requires x and y percent windows')
+        c=c.navigate(x=viewport.get('x'), y=viewport.get('y'))
+    return c
 
 
 def Bars(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
@@ -343,7 +381,7 @@ def Bars(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | str | Sequence[str] | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -351,7 +389,7 @@ def Bars(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     background: str | None = None, foreground: str | None = None,
     design: dict | str | None = None, registry: DesignRegistry | None = None,
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
-    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    native: dict | None = None, viewport: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
     args=locals().copy()
     dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
@@ -370,7 +408,7 @@ def Lines(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | str | Sequence[str] | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -378,7 +416,7 @@ def Lines(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     background: str | None = None, foreground: str | None = None,
     design: dict | str | None = None, registry: DesignRegistry | None = None,
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
-    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    native: dict | None = None, viewport: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
     args=locals().copy()
     dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
@@ -397,7 +435,7 @@ def Areas(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | str | Sequence[str] | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -405,7 +443,7 @@ def Areas(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     background: str | None = None, foreground: str | None = None,
     design: dict | str | None = None, registry: DesignRegistry | None = None,
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
-    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    native: dict | None = None, viewport: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
     args=locals().copy()
     dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
@@ -425,7 +463,7 @@ def Points(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *
     color_scale: list[str] | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
-    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | None = None,
+    legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | str | Sequence[str] | None = None,
     palette: list[str] | None = None, font_size: int | None = None, font_family: str | None = None,
     padding: int | dict | None = None, xlim: tuple | None = None, ylim: tuple | None = None,
     x_formatter: str | JS | None = None, y_formatter: str | JS | None = None,
@@ -433,7 +471,7 @@ def Points(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *
     background: str | None = None, foreground: str | None = None,
     design: dict | str | None = None, registry: DesignRegistry | None = None,
     on_click: JS | None = None, on_hover: JS | None = None, description: str | None = None,
-    native: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
+    native: dict | None = None, viewport: dict | None = None, width: str | int = '100%', height: str | int = 460) -> Chart:
     """Plot supplied columns directly; native ECharts options override presentation."""
     args=locals().copy()
     dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)

@@ -1,4 +1,4 @@
-.vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE,legend_bottom=FALSE,paper=NULL) {
+.vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE,legend_bottom=FALSE,paper=NULL,table=NULL,y_locked=FALSE) {
  if(!length(option$xAxis)||!length(option$yAxis))return(list())
  ss<-.vi_config_components(option$series);cart<-vapply(ss,function(s)s$type%in%c("bar","line","scatter"),logical(1))
  if(!any(cart))return(list())
@@ -14,11 +14,34 @@
  if(!is.character(paper)||length(paper)!=1L||is.na(paper)||!nzchar(paper))paper<-"#ffffff"
  patch<-list(tooltip=list(confine=TRUE,borderWidth=0,padding=vi_array(c(12,16))),toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
  if(pure_scatter&&is.null(native$tooltip$axisPointer))patch$tooltip$axisPointer<-list(type="cross")
- if(dense&&!identical(zoom,FALSE)) {
+ # NULL, TRUE and "x" keep the existing horizontal pair. "y" and "both" replace it.
+ if(dense&&(is.null(zoom)||isTRUE(zoom)||identical(zoom,"x"))) {
   patch$dataZoom<-list(list(type="inside",filterMode="none",xAxisIndex=0L),list(type="slider",filterMode="none",xAxisIndex=0L,height=22,bottom=12))
   patch$grid<-list(bottom=96)
   if(legend_auto&&is.null(native$legend))patch$legend<-list(top="auto",bottom=50)
-  patch$toolbox$feature$dataZoom<-list(title=list(zoom="Select range",back="Previous range"),yAxisIndex="none")
+  patch$toolbox$feature$dataZoom<-list(title=list(zoom="Select range",back="Previous range"),yAxisIndex="none",filterMode="none")
+ }
+ axes<-.vi_zoom_explicit_axes(zoom)
+ if(!is.null(axes)) {
+  parts<-list()
+  if("x"%in%axes) {
+   xpair<-vi_zoom_options()$dataZoom
+   for(i in seq_along(xpair)) { if(is.null(xpair[[i]]$filterMode))xpair[[i]]$filterMode<-"none"; xpair[[i]]$viNavLiteral<-TRUE }
+   parts<-c(parts,xpair)
+   if(is.null(patch$grid))patch$grid<-list()
+   patch$grid$bottom<-96
+   if(legend_auto&&is.null(native$legend))patch$legend<-list(top="auto",bottom=50)
+  }
+  if("y"%in%axes) {
+   parts<-c(parts,.vi_nav_pair("y",literal=TRUE,id="vi-nav-y"))
+   if(is.null(patch$grid))patch$grid<-list()
+   if(is.null(patch$grid$right)||(is.numeric(patch$grid$right)&&length(patch$grid$right)==1L&&patch$grid$right<56))patch$grid$right<-56
+  }
+  patch$dataZoom<-parts
+  feature<-list(title=list(zoom="Select range",back="Previous range"),filterMode="none")
+  if(!all(c("x","y")%in%axes))feature[[if("y"%in%axes)"xAxisIndex" else "yAxisIndex"]]<-"none"
+  patch$toolbox$feature$dataZoom<-feature
+  if(is.null(native$toolbox$feature$restore))patch$toolbox$feature$restore<-list(title="Reset view")
  }
  patch$series<-lapply(ss,function(s){
   z<-list(type=s$type)
@@ -57,10 +80,42 @@
     if(!length(ng)||is.null(ng[[1]]$bottom))p$grid<-list(bottom=if(active)96 else if(length(grids)&&!is.null(grids[[1]]$bottom))grids[[1]]$bottom else 65)
     legends<-.vi_config_components(option$legend)
     if(legend_auto&&is.null(native$legend))p$legend<-list(bottom=if(active)50 else if(legend_bottom)12 else if(length(legends)&&!is.null(legends[[1]]$bottom))legends[[1]]$bottom else 12,top=if(active||legend_bottom)"auto" else if(length(legends)&&!is.null(legends[[1]]$top))legends[[1]]$top else "auto")
-    if(is.null(native$toolbox$feature$dataZoom)){p$toolbox$feature$dataZoom<-list(show=active,title=list(zoom="Select range",back="Previous range"));p$toolbox$feature$dataZoom[[if(horizontal)"xAxisIndex" else "yAxisIndex"]]<-"none"}
+    if(is.null(native$toolbox$feature$dataZoom)){p$toolbox$feature$dataZoom<-list(show=active,title=list(zoom="Select range",back="Previous range"),filterMode="none");p$toolbox$feature$dataZoom[[if(horizontal)"xAxisIndex" else "yAxisIndex"]]<-"none"}
     media[[length(media)+1L]]<-list(query=if(active)list(maxWidth=threshold) else list(minWidth=threshold+1),option=p)
    }
    patch$media<-c(option$media,media)
+   if(is.null(native$toolbox$feature$restore))patch$toolbox$feature$restore<-list(title="Reset view")
+  }
+ }
+ # A thin value band is worth opening even when the series is short.
+ # Bars keep a zero baseline. Explicit limits and caller zoom stay authoritative.
+ if(is.null(zoom)&&!quiet&&is.null(native$media)&&is.null(native$dataZoom)&&!isTRUE(y_locked)) {
+  ya<-.vi_config_components(option$yAxis)
+  band<-.vi_nav_band(.vi_nav_numbers(option,table))
+  if(length(ya)&&identical(ya[[1L]]$type,"value")&&isTRUE(band$on)) {
+   if(identical(band$reason,"values occupy a thin band")&&is.null(ya[[1L]]$scale)&&is.null(ya[[1L]]$min)&&is.null(ya[[1L]]$max)&&is.null(native$yAxis$scale)&&is.null(native$yAxis$min)&&is.null(native$yAxis$max))patch$yAxis<-list(scale=TRUE)
+   yparts<-.vi_nav_pair("y",id="vi-nav-y")
+   patch$dataZoom<-c(if(length(patch$dataZoom)).vi_config_components(patch$dataZoom) else list(),yparts)
+   if(length(patch$media))patch$media<-lapply(patch$media,function(m) {
+    dz<-if(is.list(m$option))m$option$dataZoom else NULL
+    if(!length(dz))return(m)
+    ids<-vapply(.vi_config_components(dz),function(z)if(is.character(z$id)&&length(z$id)==1L)z$id else "","")
+    if(!any(startsWith(ids,"vi-adaptive-")))return(m)
+    m$option$dataZoom<-c(.vi_config_components(dz),lapply(yparts,function(z){out<-z;out$start<-z$start;out}))
+    if(is.list(m$option$grid)&&(is.null(m$option$grid$right)||(is.numeric(m$option$grid$right)&&length(m$option$grid$right)==1L&&m$option$grid$right<56)))m$option$grid$right<-56
+    feat<-m$option$toolbox$feature$dataZoom
+    if(is.list(feat)){feat$xAxisIndex<-NULL;feat$yAxisIndex<-NULL;m$option$toolbox$feature$dataZoom<-feat}
+    m
+   })
+   if(is.null(patch$grid))patch$grid<-list()
+   if(is.null(native$grid$right)&&(is.null(patch$grid$right)||(is.numeric(patch$grid$right)&&length(patch$grid$right)==1L&&patch$grid$right<56)))patch$grid$right<-56
+   if(is.null(native$toolbox$feature$restore))patch$toolbox$feature$restore<-list(title="Reset view")
+   if(is.null(native$toolbox$feature$dataZoom)) {
+    feat<-if(is.list(patch$toolbox$feature$dataZoom))patch$toolbox$feature$dataZoom else list(title=list(zoom="Select range",back="Previous range"),filterMode="none")
+    if(is.null(feat$filterMode))feat$filterMode<-"none"
+    feat$xAxisIndex<-NULL;feat$yAxisIndex<-NULL
+    patch$toolbox$feature$dataZoom<-feat
+   }
   }
  }
  patch
