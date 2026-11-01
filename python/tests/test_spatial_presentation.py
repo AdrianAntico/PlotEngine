@@ -87,7 +87,18 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
     d = pl.DataFrame({"x": [0.0, 1.0, 0.0, 1.0], "y": [0.0, 0.0, 1.0, 1.0], "z": [0.0, 0.25, 0.5, 1.0]})
     plain = vi.Surface3D(d, "x", "y", "z")
     assert plain.option["series"][0]["dataShape"] == [2, 2]
-    assert plain.option["series"][0]["shading"] == "lambert"
+    assert plain.option["series"][0]["shading"] == "realistic"
+    assert plain.option["series"][0]["realisticMaterial"]["metalness"] == 0
+    assert plain.option["viSpatialPlate"] is True
+    held_layout = vi.Surface3D(d, "x", "y", "z", native={"grid3D": {"left": 40}})
+    assert held_layout.option["viSpatialPlate"] is False
+    assert held_layout.option["grid3D"]["left"] == 40
+    held_size = vi.Surface3D(d, "x", "y", "z", native={"grid3D": {"width": 640, "height": 480}})
+    assert held_size.option["viSpatialPlate"] is False
+    assert held_size.option["grid3D"]["width"] == 640
+    assert held_size.option["grid3D"]["height"] == 480
+    assert held_layout.option["series"][0]["data"] == plain.option["series"][0]["data"]
+    assert held_size.option["series"][0]["data"] == plain.option["series"][0]["data"]
     assert plain.option["grid3D"]["viewControl"]["distance"] == 180
     assert plain.option["animation"] is False
     assert plain.option["toolbox"]["show"] is False
@@ -100,6 +111,20 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
         assert themed.option["series"][0]["dataShape"] == [2, 2]
         assert themed.option["grid3D"]["viewControl"]["distance"] == 180
         assert _scale(themed.option)["min"] == 0.0 and _scale(themed.option)["max"] == 1.0
+    saddle = pl.DataFrame({"x": [0.0, 1.0, 0.0, 1.0], "y": [0.0, 0.0, 1.0, 1.0], "z": [-1.0, 0.5, 0.25, 1.0]})
+    signed = vi.Surface3D(saddle, "x", "y", "z")
+    signed_scale = _scale(signed.option)
+    assert signed_scale["min"] == -1.0 and signed_scale["max"] == 1.0
+    assert [row[2] for row in signed.option["series"][0]["data"]] == [-1.0, 0.5, 0.25, 1.0]
+    assert "#e7e1d6" in [c.lower() for c in signed_scale["inRange"]["color"]]
+    assert "#e7e1d6" not in [c.lower() for c in _scale(plain.option)["inRange"]["color"]]
+    assert signed.option["viScaleName"] == "z"
+    assert signed.option["grid3D"]["light"]["main"]["shadow"] is False
+    ink = vi.Surface3D(saddle, "x", "y", "z", theme="ink")
+    assert "#fbfbfb" in [c.lower() for c in _scale(ink.option)["inRange"]["color"]]
+    assert [c.lower() for c in _scale(ink.option)["inRange"]["color"]] != [c.lower() for c in signed_scale["inRange"]["color"]]
+    assert ink.option["series"][0]["data"] == signed.option["series"][0]["data"]
+
     night = vi.Surface3D(d, "x", "y", "z", theme="nocturne")
     assert night.option["grid3D"]["environment"] != plain.option["grid3D"]["environment"]
     custom = vi.Surface3D(

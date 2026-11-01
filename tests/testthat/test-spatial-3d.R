@@ -43,7 +43,7 @@ test_that("a surface is the supplied rectangular grid in row-major y, x order", 
  expect_identical(c$option$series[[1]]$data[4,],c(0,10,0))
  expect_identical(c$metadata$geometry$input_rows,c(1L,4L,3L,2L))
  expect_identical(c$option$visualMap$dimension,2L)
- expect_true(c$option$grid3D$light$main$shadow)
+ expect_false(isTRUE(c$option$grid3D$light$main$shadow))
  expect_false(c$option$animation)
  wire <- jsonlite::toJSON(c$option$series[[1]]$data,auto_unbox=TRUE,digits=17)
  expect_true(grepl("\\[\\[1,20,210\\]",wire))

@@ -502,6 +502,52 @@ def _interval_inspector(rows, colors, accent, paper='#ffffff'):
     return [dict(type='group', right=20, top=96, silent=True, z=2, children=children)]
 
 
+def _spatial_light(paper: str, dark: bool) -> dict:
+    """Near-white key so theme depth does not repaint the data ramp. Ink stays flat."""
+    key = paper.lower() if isinstance(paper, str) else ""
+    table = {
+        "#f5f8fc": dict(main="#f7fbff", ambient="#d5e2f2", main_i=1.02, amb_i=0.66, alpha=34, beta=46, rough=0.58),
+        "#fcf8f0": dict(main="#fff4e4", ambient="#eadcc8", main_i=1.08, amb_i=0.56, alpha=30, beta=52, rough=0.52),
+        "#ffffff": dict(main="#f4f4f4", ambient="#ececec", main_i=0.72, amb_i=0.82, alpha=52, beta=18, rough=0.86),
+        "#101a2e": dict(main="#eef3ff", ambient="#31445f", main_i=1.36, amb_i=0.46, alpha=48, beta=26, rough=0.32),
+        "#08242c": dict(main="#f3fffb", ambient="#1a4450", main_i=1.32, amb_i=0.44, alpha=42, beta=34, rough=0.36),
+        "#251e1a": dict(main="#fff1e2", ambient="#4d3b30", main_i=1.34, amb_i=0.44, alpha=32, beta=50, rough=0.4),
+    }
+    if key in table:
+        return table[key]
+    if dark:
+        return dict(main="#f8fafc", ambient="#8ea4bd", main_i=1.2, amb_i=0.58, alpha=46, beta=30, rough=0.36)
+    return dict(main="#fffdf8", ambient="#f3ece2", main_i=1.08, amb_i=0.5, alpha=36, beta=42, rough=0.42)
+
+
+def _spatial_ramp(vmin, vmax, accent, second, paper):
+    """Neutral sits on zero when the domain crosses it. One-sided data stays sequential."""
+    sequential=[_mix_hex(paper, accent, t) for t in (0.22, 0.42, 0.62, 0.82, 1)]
+    if isinstance(vmin, bool) or isinstance(vmax, bool):
+        return sequential
+    if not isinstance(vmin, (int, float)) or not isinstance(vmax, (int, float)):
+        return sequential
+    if not (vmin < 0 < vmax):
+        return sequential
+    low, high, neutral = second, accent, '#e7e1d6'
+    if isinstance(paper, str) and paper.lower()=='#ffffff':
+        low=_mix_hex(paper, second, 0.92)
+        high=_mix_hex(paper, accent, 1)
+        neutral='#fbfbfb'
+    span=float(vmax)-float(vmin)
+    if span<=0:
+        return sequential
+    f=(0-float(vmin))/span
+    out=[]
+    for i in range(11):
+        t=i/10
+        if t<=f:
+            out.append(_mix_hex(low, neutral, 1 if f<=0 else t/f))
+        else:
+            out.append(_mix_hex(neutral, high, 1 if f>=1 else (t-f)/(1-f)))
+    return out
+
+
 def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str | None=None) -> dict:
     """Theme a supplied Cartesian GL scene. Coordinates, order, and magnitudes stay put."""
     if not isinstance(option, dict) or 'grid3D' not in option:
@@ -555,11 +601,14 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
     depth = grid.get('boxDepth') or 120
     view.setdefault('center', [0, -round(0.34 * depth), 0])
     grid['viewControl']=view
-    shadow=any(isinstance(s, dict) and s.get('type')=='surface' for s in series)
+    # A surface shadowing itself draws a crease that is not in the data.
+    # An explicit light.main.shadow in native is overlaid after this paint.
+    shadow=False
     grid['environment']=paper
+    tone=_spatial_light(paper, dark)
     grid['light']=dict(
-        main=dict(intensity=1.32 if dark else 1.12, shadow=shadow, shadowQuality='medium', alpha=46, beta=30, color='#f8fafc' if dark else '#fffdf8'),
-        ambient=dict(intensity=0.64 if dark else 0.5, color='#8ea4bd' if dark else '#f7f1e8'))
+        main=dict(intensity=tone['main_i'], shadow=shadow, shadowQuality='medium', alpha=tone['alpha'], beta=tone['beta'], color=tone['main']),
+        ambient=dict(intensity=tone['amb_i'], color=tone['ambient']))
     pointer=dict(grid.get('axisPointer') or {})
     pointer.setdefault('show', True)
     pointer['lineStyle']=dict(pointer.get('lineStyle') or {})
@@ -580,9 +629,14 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
             continue
         ax=dict(out[key])
         ax.setdefault('type', 'value'); ax.setdefault('scale', True); ax.setdefault('nameGap', 18); ax.setdefault('nameLocation', 'middle')
-        label=dict(ax.get('axisLabel') or {}); label.setdefault('margin', 10); label.setdefault('hideOverlap', True)
+        label=dict(ax.get('axisLabel') or {}); label.setdefault('margin', 12); label.setdefault('hideOverlap', True)
+        if label.get('fontSize') in (None, 13):
+            label['fontSize']=16
+        label.setdefault('fontWeight', '600')
         ax['axisLabel']=label
-        face=dict(ax.get('nameTextStyle') or {}); face.setdefault('fontWeight', '600'); face.setdefault('color', ink)
+        face=dict(ax.get('nameTextStyle') or {}); face.setdefault('fontWeight', '650'); face.setdefault('color', ink)
+        if face.get('fontSize') in (None, 13):
+            face['fontSize']=18
         ax['nameTextStyle']=face
         line=dict(ax.get('axisLine') or {}); style=dict(line.get('lineStyle') or {}); style.setdefault('color', '#94a3b8'); style.setdefault('width', 1.15)
         line['lineStyle']=style; ax['axisLine']=line
@@ -599,13 +653,20 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
             continue
         kind=s.get('type')
         if kind=='surface':
-            s['shading']='lambert' if s.get('shading') in (None, 'color', 'lambert') else s.get('shading')
+            # Generated lambert becomes the realistic default. An explicit color stays.
+            # echarts-gl keeps one normal per triangle. On a coarse supplied saddle
+            # the fold reads as a dark crease. Vertices are not added to hide it.
+            if s.get('shading') in (None, 'lambert') and s.get('id') in ('vi:geometry', 'supplied-surface', None):
+                s['shading']='realistic'
+                s['realisticMaterial']=dict(roughness=tone['rough'], metalness=0)
+            elif s.get('shading')=='realistic' and not isinstance(s.get('realisticMaterial'), dict):
+                s['realisticMaterial']=dict(roughness=tone['rough'], metalness=0)
             wire=dict(s.get('wireframe') or {})
             wire.setdefault('show', True)
             wire_line=dict((wire.get('lineStyle') or {}))
-            if wire_line.get('color') in (None, 'rgba(71,85,105,0.28)'):
-                wire_line['color']='rgba(226,232,240,0.30)' if dark else 'rgba(23,45,74,0.22)'
-                wire_line.setdefault('width', 0.65)
+            if wire_line.get('color') in (None, 'rgba(71,85,105,0.28)', 'rgba(71,85,105,0.42)'):
+                wire_line['color']='rgba(226,232,240,0.28)' if dark else 'rgba(23,45,74,0.22)'
+                wire_line['width']=0.9
             wire['lineStyle']=wire_line
             s['wireframe']=wire
         elif kind=='scatter3D' and s.get('id')=='vi:geometry':
@@ -663,19 +724,25 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
                     return str(int(v))
                 return format(v, '.6g')
             out['visualMap']=dict(show=True, dimension=2, seriesIndex=0, min=min(finite), max=max(finite),
-                calculable=False, orient='vertical', right=18, top='middle', itemWidth=14, itemHeight=168,
+                calculable=False, orient='vertical', right=18, top='middle', itemWidth=18, itemHeight=240,
                 text=[scale_text(max(finite)), scale_text(min(finite))],
-                inRange=dict(color=[_mix_hex(paper, accent, t) for t in (0.22, 0.42, 0.62, 0.82, 1)]),
-                textStyle=dict(color=ink, fontWeight='600'))
+                inRange=dict(color=_spatial_ramp(min(finite), max(finite), accent, second, paper)),
+                textStyle=dict(color=ink, fontSize=15, fontWeight='650'))
             grid['right']=112
             out['grid3D']=grid
     elif isinstance(out.get('visualMap'), dict):
         scale=dict(out['visualMap'])
         ramp=dict(scale.get('inRange') or {})
-        ramp['color']=[_mix_hex(paper, accent, t) for t in (0.22, 0.42, 0.62, 0.82, 1)]
+        ramp['color']=_spatial_ramp(scale.get('min'), scale.get('max'), accent, second, paper)
         scale['inRange']=ramp
         scale['textStyle']=dict(scale.get('textStyle') or {})
         scale['textStyle']['color']=ink
+        scale['textStyle'].setdefault('fontSize', 15)
+        scale['textStyle'].setdefault('fontWeight', '650')
+        if scale.get('itemWidth') in (None, 14):
+            scale['itemWidth']=18
+        if scale.get('itemHeight') in (None, 168):
+            scale['itemHeight']=240
         out['visualMap']=scale
     if not isinstance(out.get('media'), list):
         phone_option = dict(grid3D=dict(
@@ -693,6 +760,17 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
                 viewControl=dict(distance=280)))),
             dict(query=dict(maxWidth=420), option=phone_option),
         ]
+    reading=dict(out.get('textStyle') or {})
+    if reading.get('fontSize') in (None, 13):
+        reading['fontSize']=16
+    out['textStyle']=reading
+    out['viSpatialPlate']=True
+    out['viSpatialScale']=isinstance(out.get('visualMap'), (dict, list))
+    if out['viSpatialScale']:
+        zax=out.get('zAxis3D') if isinstance(out.get('zAxis3D'), dict) else {}
+        zname=zax.get('name') if isinstance(zax, dict) else None
+        if isinstance(zname, str) and zname:
+            out['viScaleName']=zname
     out['series']=series
     return out
 

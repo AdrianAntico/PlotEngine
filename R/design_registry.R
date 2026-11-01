@@ -447,6 +447,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
   chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   chart$option<-.vi_geometry_guides(chart$option, prior, native)
+  if(!is.null(chart$option$grid3D)) chart$option<-.vi_spatial_reading(chart$option, design, explicit)
   if(!is.null(chart$scene))chart$scene$design<-design
  }
  chart

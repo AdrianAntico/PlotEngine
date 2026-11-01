@@ -449,6 +449,18 @@ class Chart:
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})
+        if 'grid3D' in out:
+            # Padding and an explicit component rectangle own the frame.
+            # The generated plate must not move them at draw time.
+            stored=(self._recipe or {}).get('native') if self._recipe else None
+            combined=merge(stored if isinstance(stored, dict) else {}, native or {})
+            grid_native=combined.get('grid3D') if isinstance(combined, dict) else None
+            if padding is not _UNSET or (isinstance(grid_native, dict) and any(k in grid_native for k in ('left', 'width', 'height'))):
+                out['viSpatialPlate']=False
+            vm_native=combined.get('visualMap') if isinstance(combined, dict) else None
+            vm_node=vm_native[0] if isinstance(vm_native, list) and vm_native else vm_native
+            if isinstance(vm_node, dict) and any(k in vm_node for k in ('left', 'right', 'top', 'bottom', 'orient')):
+                out['viSpatialScale']=False
         recipe=deepcopy(self._recipe)
         if recipe:
             recipe['args']=merge(recipe.get('args',{}),{k:v for k,v in values.items() if k!='design'})

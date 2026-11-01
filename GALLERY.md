@@ -202,7 +202,7 @@ An explicit camera, axis names, and a mass column are the customized call. The p
 |---|---|
 | ![Editorial points sized and colored by mass](man/figures/spatial3d-atlas/observed-r/desktop/points-custom.png) | ![Aurora paper, authored purple shafts](man/figures/spatial3d-atlas/observed-r/desktop/vectors-custom.png) |
 
-At 390 pixels the surface stays in frame and the color bar moves to the top. The chart is still 640 pixels tall.
+At 390 pixels the surface stays inside the GL viewport and the color bar moves to the top. An omitted chart is 720 pixels tall. The narrow camera stays at distance 220, so paper can remain under the box. Reset view restores the authored camera.
 
 ![Narrow Studio surface](man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
 

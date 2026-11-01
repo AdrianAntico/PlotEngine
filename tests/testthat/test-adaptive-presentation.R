@@ -124,7 +124,7 @@ test_that("heatmap, forest, scene, and 3D keep supplied values", {
     data.frame(x = c(0, 1, 0, 1), y = c(0, 0, 1, 1), z = c(0, 1, 0, 1)),
     "x", "y", "z"
   )
-  expect_identical(surface$option$xAxis3D$axisLabel$margin, 10)
+  expect_identical(surface$option$xAxis3D$axisLabel$margin, 12)
   expect_null(surface$option$zAxis3D$axisLabel$formatter)
   expect_true(all(surface$option$series[[1]]$data[, 3] %in% c(0, 1)))
   close_surface <- vi_surface_3d(
@@ -138,7 +138,7 @@ test_that("heatmap, forest, scene, and 3D keep supplied values", {
   expect_false(identical(quiet_text[[1]], "0"))
   expect_gt(close_surface$option$visualMap$precision, 0)
   expect_false(isTRUE(close_surface$option$visualMap$calculable))
-  expect_true(isTRUE(surface$option$visualMap$calculable))
+  expect_false(isTRUE(surface$option$visualMap$calculable))
   title_media <- vi_plot_option(vi_bar(data.frame(a = c("A", "B"), b = c(1, 2)), "a", "b"))$media
   narrow <- title_media[[which(vapply(title_media, function(m) identical(m$query$maxWidth, 420), logical(1)))]]
   expect_identical(narrow$option$title$textStyle$overflow, "break")

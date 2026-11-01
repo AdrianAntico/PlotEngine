@@ -1,5 +1,5 @@
 {
-  "source_sha": "df20ed2b9673cb4b5622823abbd726c198a9e948",
+  "source_sha": "301367d220116492830656dc9eb69bc010d29abb",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -25,7 +25,7 @@
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
-      "sha256": "2a52baab16240788020aad2dd27e5cd693c5491b6e9a74ea599b679ce6ece10b"
+      "sha256": "b357cf2ea4c2aef5060d95d27f75241d60b3cf541407397fddee208aba2e67b7"
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",

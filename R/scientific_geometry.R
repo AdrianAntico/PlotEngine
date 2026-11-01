@@ -44,6 +44,16 @@
   }
   chart<-vi_chart(merge_options(option,native),controls,metadata=metadata)
   chart$presentation_native<-native
+  # The scene plate is the generated frame. An explicit component rectangle
+  # or an explicit color-scale position stays where the caller put it.
+  if(isTRUE(chart$option$viSpatialPlate)&&is.list(native$grid3D)&&any(c("left","width","height") %in% names(native$grid3D)))
+    chart$option$viSpatialPlate <- FALSE
+  if(isTRUE(chart$option$viSpatialScale)&&is.list(native$visualMap)) {
+    vm <- native$visualMap
+    if(is.null(names(vm))&&length(vm)) vm <- vm[[1L]]
+    if(is.list(vm)&&any(c("left","right","top","bottom","orient") %in% names(vm)))
+      chart$option$viSpatialScale <- FALSE
+  }
   chart
 }
 vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,

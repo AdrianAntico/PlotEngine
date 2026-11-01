@@ -87,12 +87,12 @@ def _geometry(dt,x,y,z,kind,*,name,symbol_size: int = 7,**settings):
         series['symbolSize']=symbol_size
     elif kind=='surface':
         series['shading']='lambert'
-        series['wireframe']=dict(show=True,lineStyle=dict(width=0.6,color='rgba(71,85,105,0.28)'))
+        series['wireframe']=dict(show=True,lineStyle=dict(width=0.9,color='rgba(71,85,105,0.42)'))
         shape=_grid_shape(rows)
         if shape: series['dataShape']=shape
     elif kind=='line3D':
         series['lineStyle']=dict(width=3)
-    settings.setdefault('height', 640)
+    settings.setdefault('height', 720)
     option=dict(grid3D=dict(viewControl=dict(projection='perspective')),tooltip=dict(show=True),**axes,series=[series])
     args=dict(point_size=symbol_size) if kind=='scatter3D' else None
     c=_chart(option,name,{'data':d},dict(x=x,y=y,z=z),args=args,**settings)
@@ -129,7 +129,7 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
     if rows:
         series.append(dict(id='supplied-vector-ends',name='Endpoints',type='scatter3D',coordinateSystem='cartesian3D',symbol='diamond',data=[r[3:] for r in rows],symbolSize=head,animation=False))
         series.append(dict(id='supplied-vector-origins',name='Origins',type='scatter3D',coordinateSystem='cartesian3D',symbol='circle',data=[r[:3] for r in rows],symbolSize=max(4, head-5),animation=False))
-    settings.setdefault('height', 640)
+    settings.setdefault('height', 720)
     option=dict(grid3D={},legend=dict(show=False),xAxis3D=dict(type='value',name=x),yAxis3D=dict(type='value',name=y),zAxis3D=dict(type='value',name=z),series=series)
     c=_chart(option,'vi_vectors_3d',{'data':d},dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend),args=dict(id=id),title=title,**settings)
     c._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=dict(x=x,y=y,z=z,xend=xend,yend=yend,zend=zend,id=id),interpolation='visual segments; no analytical intermediate states',magnitude='supplied endpoint difference; not normalized')

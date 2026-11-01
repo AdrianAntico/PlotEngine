@@ -24,8 +24,8 @@
   # nameGap is in the same world units as the box, not pixels. A large
   # gap projects the title outside the view. Axis labels rotate with the camera.
   ax <- list(type="value",name=if(is.null(label))"" else label,scale=TRUE,nameGap=18,nameLocation="middle",
-    axisLabel=list(margin=10,hideOverlap=TRUE),
-    nameTextStyle=list(fontSize=13,fontWeight="600"))
+    axisLabel=list(margin=12,hideOverlap=TRUE,fontSize=16,fontWeight="600"),
+    nameTextStyle=list(fontSize=18,fontWeight="650"))
   if(!is.null(readings)) {
     ax <- .vi_axis_reading(ax,.vi_reading_policy(readings))
     finite <- readings[is.finite(readings)]
@@ -83,7 +83,7 @@
 }
 .vi_spatial_present <- function(chart, design=NULL) {
   if(is.null(chart$display$width)) chart$display$width <- "100%"
-  if(is.null(chart$display$height)) chart$display$height <- 640
+  if(is.null(chart$display$height)) chart$display$height <- 720
   vi_design_apply(chart, if(is.null(design)) "studio" else design)
 }
 .vi_spatial_matrix <- function(...) {
@@ -96,15 +96,15 @@
   # sit in the margin. The z title stays on the axis, where it is readable.
   theme <- if(is.null(controls)||is.null(controls$theme))"" else controls$theme
   dark <- grepl("dark|midnight", theme, ignore.case=TRUE)
-  ink <- if(dark)"#e8eef6" else "#5c6b80"
-  font <- "600 13px \"Segoe UI\", system-ui, sans-serif"
+  ink <- if(dark)"#e8eef6" else "#14253d"
+  font <- "650 18px \"Segoe UI\", system-ui, sans-serif"
   z_room <- .vi_spatial_label_room(z_readings, 88L)
   box <- .vi_spatial_box(x_readings, y_readings, z_readings)
   # Perspective looks down on the front edge, so the box sits low. The shift is
   # a fraction of the display depth. Supplied coordinates are not moved.
   look <- c(0, as.numeric(-round(0.34 * box$boxDepth)), 0)
-  quiet_axis <- list(lineStyle=list(color="#94a3b8", width=1.15))
-  quiet_split <- list(show=TRUE, lineStyle=list(color="rgba(92,107,128,0.28)"))
+  quiet_axis <- list(lineStyle=list(color="#64748b", width=1.35))
+  quiet_split <- list(show=TRUE, lineStyle=list(color="rgba(36,48,68,0.20)"))
   option <- list(
     animation=FALSE,
     tooltip=list(trigger="item", confine=TRUE, formatter=.vi_spatial_tip()),
@@ -143,13 +143,22 @@
   }
   if(!is.null(title))option$title <- list(text=title)
   option$legend <- list(show=legend,top=36)
-  margin_title <- function(text,position) if(is.null(text)||!nzchar(text))NULL else c(position,list(type="text",style=list(text=text,fill=ink,font=font)))
+  # x and y titles are margin graphics. The layout pass docks them on the
+  # scene plate. A GL nameGap large enough to clear the box leaves the view.
+  margin_title <- function(text, position, id) {
+    if(is.null(text)||!nzchar(text)) return(NULL)
+    c(position, list(id=id, type="text", style=list(text=text, fill=ink, font=font)))
+  }
   graphic <- Filter(Negate(is.null),list(
-    margin_title(x_label,list(left="22%",bottom=12)),
-    margin_title(y_label,list(right=if(is.null(visual))16 else 120,bottom=28))
+    margin_title(x_label, list(left="center", bottom=14), "vi-axis-x"),
+    margin_title(y_label, list(left=18, bottom=36), "vi-axis-y")
   ))
   if(length(graphic))option$graphic <- graphic
   if(!is.null(visual))option$visualMap <- visual
+  if(!is.null(visual)&&length(series)&&is.list(series[[1L]])&&is.character(series[[1L]]$name)&&length(series[[1L]]$name)==1L&&nzchar(series[[1L]]$name))
+    option$viScaleName <- series[[1L]]$name
+  option$viSpatialPlate <- TRUE
+  option$viSpatialScale <- !is.null(visual)
   if(is.null(option$media))option$media <- .vi_spatial_media(x_label, y_label, ink = ink, font = font, label_room = z_room, legend = legend, scale = !is.null(visual))
   # Explicit native opt-in enables matched-vertex paint. Ordinary updates keep
   # supplied coordinates in native readback until the public motion boundary is qualified.
@@ -158,10 +167,11 @@
 }
 .vi_spatial_visual <- function(values,dimension,series_index) {
   precision <- .vi_visual_precision(min(values), max(values))
-  list(show=TRUE,calculable=precision<=2L,dimension=as.integer(dimension),seriesIndex=series_index,
+  list(show=TRUE,calculable=FALSE,dimension=as.integer(dimension),seriesIndex=series_index,
     min=min(values),max=max(values),text=.vi_endpoint_text(min(values),max(values)),
     precision=precision,
-    orient="vertical",right=18,top="middle",itemWidth=14L,itemHeight=168L,
+    orient="vertical",right=18,top="middle",itemWidth=18L,itemHeight=240L,
+    textStyle=list(fontSize=15,fontWeight="650"),
     inRange=list(color=.vi_spatial_ramp))
 }
 .vi_spatial_pixels <- function(values,size_range) {
@@ -250,8 +260,11 @@ vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z
     paint <- if(is.null(ordered_color))ordered_z else ordered_color
     series <- list(list(
       id="supplied-surface",name=if(is.null(color))z else color,type="surface",
-      data=pts,dataShape=shape,shading="lambert",
-      wireframe=list(show=TRUE,lineStyle=list(width=.6,color="rgba(71,85,105,0.28)")),
+      data=pts,dataShape=shape,shading="realistic",viDefaultMaterial=TRUE,
+      # echarts-gl keeps one normal per triangle. On a coarse supplied saddle
+      # the fold reads as a dark crease. Vertices are not added to hide it.
+      realisticMaterial=list(roughness=0.42,metalness=0),
+      wireframe=list(show=TRUE,lineStyle=list(width=.9,color="rgba(71,85,105,0.28)")),
       animation=FALSE,animationDurationUpdate=0
     ))
   }
@@ -263,10 +276,10 @@ vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied")
   option <- .vi_spatial_scene(series,title,x_label,y_label,z_label,
     .vi_spatial_limits(xv,xlim,"xlim"),.vi_spatial_limits(yv,ylim,"ylim"),.vi_spatial_limits(zv,zlim,"zlim"),
-    legend=FALSE,visual=visual,shadow=TRUE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv)
+    legend=FALSE,visual=visual,shadow=FALSE,controls=controls,x_readings=xv,y_readings=yv,z_readings=zv)
   m$geometry$display <- .vi_spatial_display(option)
   chart <- .vi_scientific_finish(option,native,controls,m)
-  if(is.null(chart$display$height)) chart$display$height <- 640
+  if(is.null(chart$display$height)) chart$display$height <- 720
   chart
 }
 vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,

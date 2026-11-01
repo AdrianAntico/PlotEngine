@@ -17,7 +17,7 @@ python inst/examples/spatial3d-atlas/reopen.py output-py output-py
 
 `atlas.R` builds the fixtures with data.table, draws each family, applies one of the six designs, saves an `.rds` archive, reopens it, checks the supplied coordinates, and exports HTML. The saved charts contain the package tooltip, so the scripts call `vi_config(trust = TRUE)`. `atlas.py` builds the same numbers with Polars. A fresh process then reopens the Studio surface, applies Nocturne, and checks that an unrelated bars chart is unchanged.
 
-Desktop captures use a 1440×900 viewport and save the widget rather than the page. The R widget is 1440 by 640. Narrow captures use a 390-pixel-wide viewport and save that same widget height. Both use device scale 1. The pointer rests in the corner before the default shot. The browser run reported no page errors. Every page waited for a `div.visualizationintelligence` canvas wider and taller than 80 pixels. Compact records are in `browser-notes.json` beside the screenshots. Paths in that file are relative to the repository. These PNGs are captured rendered views. They are not a native scientific image export.
+Desktop captures use a 1440×980 viewport and save the widget rather than the page. An omitted stage is 720 pixels tall. The custom surface in this atlas still passes height 640. Narrow captures use a 390×900 viewport. Both use device scale 1. The pointer rests in the corner before the default shot. Every page waited for a `div.visualizationintelligence` canvas wider and taller than 80 pixels. Compact records are in `browser-notes.json` beside the screenshots. Paths in that file are relative to the repository. These PNGs are captured rendered views. They are not a native scientific image export.
 
 The headless Chromium in this run reported SwiftShader (`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`). The scenes rendered. That renderer is software GL, so the page times below include browser and GL startup on SwiftShader. They are not a discrete-GPU frame time.
 
@@ -27,7 +27,7 @@ The minimal call passes the required columns and nothing else. Studio is the omi
 
 | Call | What it sets | What stays supplied |
 |---|---|---|
-| Minimal | Required mappings. The resolver picks Studio, perspective, alpha 24, beta 40, a display box, mark size, and a 640-pixel stage. | Coordinates, order, missingness, and vector magnitudes. |
+| Minimal | Required mappings. The resolver picks Studio, perspective, alpha 24, beta 40, distance 180, a display box, mark size, realistic surface shading, and a 720-pixel stage. | Coordinates, order, missingness, and vector magnitudes. |
 | Theme only | One of studio, nocturne, editorial, aurora, copper, and ink. | The same coordinates. Paper, light, axis ink, and the palette change. |
 | Custom | A title, axis names, a camera, a series color, a width, or a color and size column. | The same coordinates. An authored color replaces the theme ink. An authored `viewControl` replaces the default camera. |
 
@@ -62,7 +62,9 @@ custom = vi.Surface3D(
 
 Perspective, alpha 24, and beta 40 are the omitted camera. Auto-rotate stays off. Rotate, zoom, and pan sensitivities stay 1. Damping is 0.82. The distance limits are 40 and 480. ECharts-GL distance is view space, not data units, so it is not scaled by the coordinate magnitude.
 
-R and Python first calls use distance 180. Public `Surface3D` merges `camera_distance`, whose formal default is 180, and an explicit value wins. The look target shifts by about a third of the display depth so the box sits in the frame. That shift is display only. Widths through 1100 step the camera to 230, widths through 700 to 280, and widths through 420 to 220. An explicit distance replaces the default.
+R and Python first calls use distance 180. Public `Surface3D` merges `camera_distance`, whose formal default is 180, and an explicit value wins. The look target shifts by about a third of the display depth so the box sits in the frame. That shift is display only. The serialized media queries still carry distance 230 through width 1100, 280 through 700, and 220 through 420. While the page is inside one of those widths, that distance is what the chart uses. Above 1100 the authored distance is put back, including after a round trip through a phone width. An explicit distance replaces the default. It is not replaced by a distance chosen from the data.
+
+The claygl camera uses a vertical field of 50 degrees. That field is not a `viewControl` property, so the chart does not change it: a private field would not survive save or reset. Visible world height is that field mapped onto the viewport height. At distance 180 a normal display box already fills it. A closer default clips the ticks. A wider field shrinks the subject and bends the box. Side paper on a wide stage is the matte around that fixed vertical field. Filling both the width and the height would stretch the display box or move the coordinates.
 
 The display box maps the longest finite span toward 120 and keeps the other axes proportional, with a floor of 48 and a cap of 140. Equal spans are a cube. A quiet z span stays visible. The metadata rule is: display box and camera only; supplied coordinates are not rescaled, interpolated, or normalized. Animation stays off when `grid3D` is present. The toolbox image action stays off, because a native GL PNG was observed to omit the scene.
 
@@ -72,7 +74,7 @@ Omitted R point size is 16, 11, 7, or 4 as the row count passes 16, 80, and 500.
 
 ![First call: supplied saddle on Studio. The corner (4, 3) is elevation 1.](../../../man/figures/spatial3d-atlas/observed-r/desktop/surface-minimal.png)
 
-The minimal surface is the supplied 5 by 4 grid. Elevation is `((x - 2) * (y - 1.5)) / 3`, already in the table. The color bar is the theme ramp from the supplied minimum to the supplied maximum, placed to the right. Shading is Lambert. Missing cells are not filled. R `vi_surface_3d` refuses an incomplete grid and any non-finite coordinate. Python accepts an incomplete frame, sets `dataShape` only when every unique pair is present once, and does not add cells. Two Python rows produce axes and a scale and no mesh.
+The minimal surface is the supplied 5 by 4 grid. Elevation is `((x - 2) * (y - 1.5)) / 3`, already in the table. The color bar is the theme ramp from the supplied minimum to the supplied maximum, placed to the right. Shading on a generated surface is realistic. An explicit Lambert material or an explicit series color stays. ECharts-GL keeps one normal per triangle, so the fold of this coarse saddle reads as a dark crease. The grid is not subdivided to hide that crease, and the default light does not cast a self-shadow. Missing cells are not filled. R `vi_surface_3d` refuses an incomplete grid and any non-finite coordinate. Python accepts an incomplete frame, sets `dataShape` only when every unique pair is present once, and does not add cells. Two Python rows produce axes and a scale and no mesh.
 
 | Studio | Nocturne | Editorial |
 |---|---|---|
@@ -86,7 +88,7 @@ The custom call names the axes, asks for camera distance 260, and sets alpha 32 
 
 ![Named axes and an explicit camera](../../../man/figures/spatial3d-atlas/observed-r/desktop/surface-custom.png)
 
-At 390 pixels the color bar moves to the top and the scene uses display distance 220. The widget height stays 640. The axis-name graphics stay at the positions already locked for this media query.
+At 390 pixels the color bar moves to the top and the scene uses display distance 220. The omitted widget height stays 720. The narrow layout writes a numeric viewport width and height, so the surface sits inside the GL view. Paper can remain below the box because distance 220 and the 50-degree field are the locked narrow camera. The axis-name graphics stay at the positions already locked for this media query.
 
 ![Narrow Studio surface](../../../man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
 
@@ -114,7 +116,7 @@ Sixteen hundred points stay sixteen hundred points. Constructor time on this mac
 
 R requires a path column and keeps first-appearance order and vertex order. The east and north trajectories are the supplied vertices. Circles mark the first vertex of each path and diamonds mark the last. Those marks repeat supplied coordinates. They are not interpolated points. Hover on the north path read `x 0.2`, `y 2.8`, `z 2`, the last north vertex. Python `Path3D` draws one trajectory in input order. It has no path-id column. The Python chart is the east vertices only, plus the same start and end marks.
 
-A left drag and a wheel changed the live camera. For the R path the authored view was alpha 24, beta 40, distance 180. After the gestures `getOption` reported alpha about 16, beta about 8, and distance about 149. Reopening the saved chart restores the authored camera. The drag is not what the archive stores.
+A left drag rotates and the wheel zooms. Reset view restores the authored camera and, when the page size still matches, the framed viewport. Reopening the saved chart restores the authored camera. The drag is not what the archive stores. On the installed R minimal surface, the authored view was alpha 24, beta 40, distance 180, with the GL viewport at x 12 and 1260 by 706. After a left drag the angles changed and that rectangle stayed. After Reset view the angles were 24 and 40 again and the rectangle was back. A wheel zoom changed the distance and the rectangle; Reset view returned both. A reading taken while damping is still settling can sit a fraction under 180.
 
 ### Vectors
 
@@ -134,10 +136,10 @@ Two hundred forty vectors are two hundred forty segments. R builds one `line3D` 
 
 - Renderer state for each theme kept the same series counts and the same first and last vertices as the minimal chart. Studio paper on these calls was `#F5F8FC`.
 - A fresh process reopened the R surface at distance 180 and alpha 24, and the Python surface at distance 180 and alpha 24. Nocturne kept those cameras and the vertices and changed the environment. A second open kept the camera. Editing the surface left an already-open points chart and a bars dataset unchanged.
-- Left drag rotates and the wheel zooms. `panSensitivity` is 1, and the capture also issued a middle-button drag. The recorded camera change mixes the rotate and the zoom, so this run does not quote a separate pan offset. There is no reset-camera control. Reopen is how the authored camera comes back.
+- Left drag rotates and the wheel zooms. `panSensitivity` is 1. This run does not quote a separate pan offset. Reset view restores the authored camera in the page. Reopen restores that camera from the archive. The dragged camera is not what the archive stores.
 - A live drag updates `getOption` in the page. The saved HTML and the `.rds` or `.vi` archive keep the authored camera, not the dragged one.
 - HTML export includes `echarts-gl` and the interactive `viewControl`. Native image export stays withheld. A PNG in `man/figures/spatial3d-atlas` is a captured rendered view.
 
 ## Limits that remain
 
-This atlas is not a claim that the family is finished. The saved picture is the 640-pixel widget. A wide desktop frame still has side paper beside the proportional box. A 390-pixel-wide frame is a tall strip: a surface color bar sits across the top and the display distance is 220. At 640 pixels that bar stays on the right and can crowd the y ticks. The narrow query parks the axis-name graphics at the positions already locked for this frame. A 3D axis name uses `nameLocation` middle and `nameGap` 18, because a larger gap is in the same units as the box and can leave the view. From the default camera that name can still sit near a tick. Vector heads are diamonds, not cones. Python has no path id. Python does not refuse an incomplete surface, and two points do not become a mesh. R does refuse that grid. Signed zero collapses if it is used as a Python set key, so the signed-zero check uses x, not a grid key. Selection was not shown to change a captured stroke. The planar geometry limits in the geometry atlas are unchanged and are not repaired here.
+This atlas is not a claim that the family is finished. The omitted stage is 720 pixels tall. A wide desktop frame still has side paper beside the proportional box, because the vertical field stays 50 degrees and the box is not stretched. A 390-pixel-wide frame keeps the surface in the GL viewport: the color bar sits across the top and the display distance is 220, with paper under the box from that camera. An explicit `grid3D` left, width, or height turns the generated plate off. Those caller sizes come back when the page is wider than 1100. While a media query matches, that query can still change the insets and the distance; the caller's width and height stay. A 3D axis name uses `nameLocation` middle and `nameGap` 18, because a larger gap is in the same units as the box and can leave the view. From the default camera that name can still sit near a tick. Vector heads are diamonds, not cones. Python has no path id. Python does not refuse an incomplete surface, and two points do not become a mesh. R does refuse that grid. Signed zero collapses if it is used as a Python set key, so the signed-zero check uses x, not a grid key. Selection was not shown to change a captured stroke. The planar geometry limits in the geometry atlas are unchanged and are not repaired here.

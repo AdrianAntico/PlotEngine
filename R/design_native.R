@@ -359,6 +359,41 @@
  base <- if(.vi_hex(paper)) paper else "#ffffff"
  grDevices::colorRampPalette(c(base, color))(6)[2:6]
 }
+.vi_hex_mix <- function(a, b, t) {
+ if(!.vi_hex(a)||!.vi_hex(b)||!is.finite(t)) return(if(.vi_hex(a)) a else "#64748b")
+ t <- max(0, min(1, t))
+ ra <- grDevices::col2rgb(a); rb <- grDevices::col2rgb(b)
+ m <- (ra * (1 - t) + rb * t) / 255
+ grDevices::rgb(m[1L], m[2L], m[3L])
+}
+# A scale that crosses zero gets a neutral stop on zero. Min and max stay the
+# supplied domain. Ink stays the low-contrast pair. One-sided data stays sequential.
+.vi_spatial_value_ramp <- function(visual, colors, paper) {
+ accent <- if(length(colors)&&.vi_hex(colors[[1L]])) colors[[1L]] else "#2458A6"
+ second <- if(length(colors)>=2L&&.vi_hex(colors[[2L]])) colors[[2L]] else accent
+ sequential <- .vi_surface_ramp(accent, paper)
+ node <- visual
+ if(is.list(node)&&is.null(names(node))&&length(node)) node <- node[[1L]]
+ if(!is.list(node)) return(sequential)
+ vmin <- suppressWarnings(as.numeric(node$min)[1L])
+ vmax <- suppressWarnings(as.numeric(node$max)[1L])
+ if(!is.finite(vmin)||!is.finite(vmax)||!(vmin < 0 && vmax > 0)) return(sequential)
+ neutral <- "#e7e1d6"
+ low <- second
+ high <- accent
+ key <- tolower(if(is.character(paper)&&length(paper)==1L&&!is.na(paper)) paper else "")
+ if(identical(key, "#ffffff")) {
+  low <- .vi_hex_mix(paper, second, 0.92)
+  high <- .vi_hex_mix(paper, accent, 1)
+  neutral <- "#fbfbfb"
+ }
+ n <- 11L
+ f <- (0 - vmin) / (vmax - vmin)
+ vapply(seq_len(n), function(i) {
+  t <- (i - 1L) / (n - 1L)
+  if(t <= f) .vi_hex_mix(low, neutral, if(f <= 0) 1 else t / f) else .vi_hex_mix(neutral, high, if(f >= 1) 1 else (t - f) / (1 - f))
+ }, character(1))
+}
 .vi_axis_object <- function(axis) if(is.null(axis)||!is.null(names(axis))) axis else axis[[1L]]
 .vi_limit_matches <- function(axis, lower, upper) {
  axis <- .vi_axis_object(axis)
@@ -391,6 +426,64 @@
  if(!k) return(NULL)
  list(xmin=min(xs[seq_len(k)]), xmax=max(xs[seq_len(k)]), ymin=min(ys[seq_len(k)]), ymax=max(ys[seq_len(k)]))
 }
+# Theme light stays near white so it models the surface without repainting the
+# data ramp. Fill stays high enough that a dark crease is not read as data.
+# Ink stays flatter on purpose. Angles are the theme's depth cue.
+.vi_spatial_light <- function(paper, dark) {
+  key <- tolower(if(is.character(paper)&&length(paper)==1L&&!is.na(paper)) paper else "")
+  if(identical(key, "#f5f8fc")) return(list(main="#f7fbff", ambient="#d5e2f2", main_i=1.02, amb_i=0.66, alpha=34, beta=46))
+  if(identical(key, "#fcf8f0")) return(list(main="#fff4e4", ambient="#eadcc8", main_i=1.08, amb_i=0.56, alpha=30, beta=52))
+  if(identical(key, "#ffffff")) return(list(main="#f4f4f4", ambient="#ececec", main_i=0.72, amb_i=0.82, alpha=52, beta=18))
+  if(identical(key, "#101a2e")) return(list(main="#eef3ff", ambient="#31445f", main_i=1.36, amb_i=0.46, alpha=48, beta=26))
+  if(identical(key, "#08242c")) return(list(main="#f3fffb", ambient="#1a4450", main_i=1.32, amb_i=0.44, alpha=42, beta=34))
+  if(identical(key, "#251e1a")) return(list(main="#fff1e2", ambient="#4d3b30", main_i=1.34, amb_i=0.44, alpha=32, beta=50))
+  if(isTRUE(dark)) return(list(main="#f8fafc", ambient="#8ea4bd", main_i=1.2, amb_i=0.58, alpha=46, beta=30))
+  list(main="#fffdf8", ambient="#f3ece2", main_i=1.08, amb_i=0.5, alpha=36, beta=42)
+}
+.vi_spatial_roughness <- function(paper) {
+  key <- tolower(if(is.character(paper)&&length(paper)==1L&&!is.na(paper)) paper else "")
+  if(identical(key, "#ffffff")) return(0.86)
+  if(identical(key, "#f5f8fc")) return(0.58)
+  if(identical(key, "#fcf8f0")) return(0.52)
+  if(identical(key, "#101a2e")) return(0.32)
+  if(identical(key, "#08242c")) return(0.36)
+  if(identical(key, "#251e1a")) return(0.4)
+  0.42
+}
+.vi_spatial_reading <- function(option, design, explicit=NULL) {
+  # Theme text is 13. A 3D reading needs a larger face. An explicit axis size wins.
+  theme_face <- is.null(design$font_size)||(is.numeric(design$font_size)&&length(design$font_size)==1L&&design$font_size==13)
+  if(!theme_face) return(option)
+  held <- function(key) {
+    node <- if(is.list(explicit)) explicit[[key]] else NULL
+    if(is.list(node)&&is.null(names(node))&&length(node)) node <- node[[1L]]
+    is.list(node)&&is.list(node$axisLabel)&&!is.null(node$axisLabel$fontSize)
+  }
+  face <- if(is.list(explicit)) explicit$textStyle$fontSize else NULL
+  if(is.list(option$textStyle)&&(is.null(face)||(is.numeric(face)&&length(face)==1L&&face==13))) option$textStyle$fontSize <- 16
+  for(key in c("xAxis3D","yAxis3D","zAxis3D")) {
+    if(!is.list(option[[key]])||isTRUE(held(key))) next
+    option[[key]]$axisLabel$fontSize <- 16
+    option[[key]]$axisLabel$margin <- 12
+    option[[key]]$axisLabel$fontWeight <- "600"
+    option[[key]]$nameTextStyle$fontSize <- 18
+    option[[key]]$nameTextStyle$fontWeight <- "650"
+  }
+  if(is.list(option$grid3D$axisLabel)&&!isTRUE(held("grid3D"))) option$grid3D$axisLabel$fontSize <- 16
+  vm <- option$visualMap
+  if(is.list(vm)) {
+    one <- if(is.null(names(vm))) vm else list(vm)
+    one <- lapply(one, function(v) {
+      if(!is.list(v)) return(v)
+      if(is.null(v$textStyle)) v$textStyle <- list()
+      if(is.null(v$textStyle$fontSize)) v$textStyle$fontSize <- 15
+      if(is.null(v$textStyle$fontWeight)) v$textStyle$fontWeight <- "650"
+      v
+    })
+    option$visualMap <- if(is.null(names(vm))) one else one[[1L]]
+  }
+  option
+}
 .vi_design_native_patch <- function(option,design,palette,fg,size,explicit=NULL,height=NULL) {
  out<-list();dark<-design$mode=="dark"
  colors<-if(length(palette))palette else if(is.character(option$color))option$color else c("#2563eb","#e07a2f")
@@ -399,9 +492,16 @@
  if(length(palette)&&!is.null(option$visualMap)) {
   ramp<-colors
   if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"transitions"), logical(1)))) ramp<-.vi_transition_ramp(colors[[1]], paper)
-  else if(any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) ramp<-.vi_surface_ramp(colors[[1]], paper)
-  else if(!is.null(option$grid3D)) ramp<-.vi_surface_ramp(if(length(colors)) colors[[1]] else "#2458A6", paper)
-  out$visualMap<-lapply(.vi_config_components(option$visualMap),function(v){v$inRange$color<-ramp;v$textStyle$color<-fg;v})
+  else if(is.null(option$grid3D)&&any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) ramp<-.vi_surface_ramp(colors[[1]], paper)
+  maps<-.vi_config_components(option$visualMap)
+  explicit_maps<-if(is.list(explicit)&&is.list(explicit$visualMap)) .vi_config_components(explicit$visualMap) else list()
+  out$visualMap<-lapply(seq_along(maps),function(i){
+   v<-maps[[i]]
+   held<-i<=length(explicit_maps)&&is.list(explicit_maps[[i]])&&is.list(explicit_maps[[i]]$inRange)&&!is.null(explicit_maps[[i]]$inRange$color)
+   if(!isTRUE(held)) v$inRange$color<-if(!is.null(option$grid3D)) .vi_spatial_value_ramp(v, colors, paper) else ramp
+   v$textStyle$color<-fg
+   v
+  })
  }
  vector_n<-0L;forest_n<-0L;ternary_n<-0L;forest_labels<-character();vector_series<-NULL
  for(s in ss) {
@@ -685,9 +785,13 @@
    if(identical(s$type,"surface")&&is.matrix(s$data)) {
     wire<-if(is.list(s$wireframe)&&is.list(s$wireframe$lineStyle)) s$wireframe$lineStyle$color else NULL
     if(is.null(wire)||(is.character(wire)&&length(wire)==1L&&grepl("71,85,105", wire, fixed=TRUE))) {
-     pseries$wireframe<-list(show=is.null(s$wireframe$show)||isTRUE(s$wireframe$show), lineStyle=list(width=.65, color=if(isTRUE(dark)) "rgba(226,232,240,0.30)" else "rgba(23,45,74,0.22)"))
+     pseries$wireframe<-list(show=is.null(s$wireframe$show)||isTRUE(s$wireframe$show), lineStyle=list(width=.9, color=if(isTRUE(dark)) "rgba(226,232,240,0.28)" else "rgba(23,45,74,0.22)"))
     }
-    if(is.null(s$shading)||identical(s$shading,"lambert")) pseries$shading<-"lambert"
+    # The generated surface is realistic. An explicit lambert or color stays.
+    if(isTRUE(s$viDefaultMaterial)||is.null(s$shading)) {
+     pseries$shading<-"realistic"
+     pseries$realisticMaterial<-list(roughness=.vi_spatial_roughness(paper), metalness=0)
+    }
    }
    if(identical(s$id,"supplied-points")&&is.null(option$visualMap)&&!isTRUE(s$viAuthoredInk)) {
     if(is.null(pseries$itemStyle)) pseries$itemStyle<-list()
@@ -774,14 +878,26 @@
  if(isTRUE(geometry)) out$animation<-FALSE
  if(!is.null(option$grid3D)) {
   out$animation<-FALSE
+  light<-.vi_spatial_light(paper, dark)
   out$grid3D<-list(
    environment=paper,
-   axisPointer=list(show=TRUE, lineStyle=list(color=if(length(colors)) colors[[1L]] else "#2458A6", width=1.15)),
+   axisPointer=list(show=TRUE, lineStyle=list(color=if(length(colors)) colors[[1L]] else "#2458A6", width=1.25)),
    light=list(
-    main=list(intensity=if(isTRUE(dark)) 1.32 else 1.12, shadow=isTRUE(option$grid3D$light$main$shadow), shadowQuality="medium", alpha=46, beta=30, color=if(isTRUE(dark)) "#f8fafc" else "#fffdf8"),
-    ambient=list(intensity=if(isTRUE(dark)) 0.64 else 0.5, color=if(isTRUE(dark)) "#8ea4bd" else "#f7f1e8")
+    main=list(intensity=light$main_i, shadow=isTRUE(option$grid3D$light$main$shadow), shadowQuality="medium", alpha=light$alpha, beta=light$beta, color=light$main),
+    ambient=list(intensity=light$amb_i, color=light$ambient)
    )
   )
+  frame_ink <- if(is.character(fg)&&length(fg)==1L&&nzchar(fg)) fg else if(isTRUE(dark)) "#e8eef6" else "#14253d"
+  split_ink <- if(isTRUE(dark)) "rgba(213,222,234,0.24)" else "rgba(36,48,68,0.18)"
+  line_ink <- if(isTRUE(dark)) "rgba(213,222,234,0.78)" else "#5c6b80"
+  for(key in c("xAxis3D","yAxis3D","zAxis3D")) {
+   out[[key]] <- list(
+    axisLabel=list(color=frame_ink),
+    nameTextStyle=list(color=frame_ink),
+    axisLine=list(lineStyle=list(color=line_ink, width=1.45)),
+    splitLine=list(lineStyle=list(color=split_ink))
+   )
+  }
  }
  if(!is.null(vector_series)) {
   bounds<-.vi_vector_bounds(vector_series)
