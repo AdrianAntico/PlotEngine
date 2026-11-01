@@ -24,10 +24,19 @@ _COLUMNS = (
 
 
 def _root() -> Path:
+    """Canonical basis 1.0.0.
+
+    An installed wheel carries the tables beside this module. A source
+    checkout reads the same files from the repository ``inst/`` tree.
+    """
     here = Path(__file__).resolve()
-    candidate = here.parents[3] / "inst" / "config" / "basis" / _VERSION
-    if candidate.is_dir():
-        return candidate
+    packaged = here.parent / "basis" / _VERSION
+    if (packaged / "representation.csv").is_file():
+        return packaged
+    if len(here.parents) > 3:
+        checkout = here.parents[3] / "inst" / "config" / "basis" / _VERSION
+        if (checkout / "representation.csv").is_file():
+            return checkout
     raise VIError("CONFIG_BASIS: the configuration basis is not installed.")
 
 

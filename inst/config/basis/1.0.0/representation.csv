@@ -3,8 +3,7 @@ missing,authoritative,both,NA in R and null in Python stay in the prepared table
 missing,transmitted,both,A missing observation is JSON null. That null is a gap. It is not an imputed value.
 missing,display,both,A tooltip or axis formatter may label the gap. It does not write a number back into the prepared table.
 nonfinite,authoritative,both,NaN and infinity stay in the caller table when transmission is refused.
-nonfinite,transmitted,r,A chart retains NaN and infinity in its prepared table. vi_render and vi_data_payload refuse to transmit them and do not rewrite them as null.
-nonfinite,transmitted,python,Column transport and JSON serialization refuse NaN and infinity before a chart or a document is emitted. The caller frame is unchanged.
+nonfinite,transmitted,both,"The prepared series retains NaN and infinity. JSON and HTML refuse them and do not rewrite them as null. R refuses in vi_render and vi_data_payload. Python refuses in dumps and to_html."
 nonfinite,display,both,No display number is invented for a refused non-finite value.
 signed_zero,authoritative,both,Negative zero stays negative zero in the prepared numeric value.
 signed_zero,transmitted,both,"JSON spells -0. The prepared value is not rewritten to positive zero before serialization."
@@ -18,7 +17,7 @@ decimal,transmitted,python,Transmission is refused. binary64 is not substituted.
 decimal,authoritative,r,R numeric is binary64. There is no separate decimal type to preserve or refuse.
 datetime,authoritative,both,Date and datetime values keep their class and time zone in the prepared column.
 datetime,transmitted,r,POSIXct is spelled with %Y-%m-%dT%H:%M:%OS6Z. Fractions below one microsecond can move on the wire. The prepared instant does not.
-datetime,transmitted,python,"Polars Datetime is cast to text, keeping nanoseconds and the zone offset. The spelling is Polars ISO text such as 2026-03-02 01:02:03.123456+00:00, which differs from the R T/Z form."
+datetime,transmitted,python,"A timezone-aware value is spelled in UTC as YYYY-MM-DDTHH:MM:SS with a Z suffix. Every stored fractional digit is kept, including nanoseconds. A naive value keeps its wall time and gains no zone. The prepared column is unchanged."
 category,authoritative,both,Factor and categorical levels keep the declared order including unused levels.
 category,transmitted,both,Labels travel in that order. The order is not sorted by first appearance unless the caller already did so.
 interval,authoritative,both,Supplied endpoints and a supplied level stay as given. A level of 0 or 1 or outside that range is the owner's claim.
@@ -29,3 +28,5 @@ empty_series,transmitted,both,The transmitted series is empty or contains null c
 scientific_array,configuration,both,series.data and dataset.source are opaque configuration leaves. Diagnose does not validate cells and does not apply a finite-number rule to them.
 config_scalar,configuration,both,A configuration number such as xAxis.min refuses a non-finite value. A configuration array such as dataZoom.xAxisIndex does too.
 display_format,display,both,Reading digits and tooltip formatters format a copy. They do not replace the stored value.
+provenance_subtitle,display,r,An aggregate chart records the supplied summary in the title subtext. The renderer does not compute that summary.
+provenance_subtitle,display,python,Python constructors do not add an aggregate provenance subtitle. Prepared columns stay as supplied.

@@ -90,6 +90,23 @@ def nav_pair(axis: str, *, start: float = 0, end: float = 100, ident: str | None
     return [inside, slider]
 
 
+def category_zoom(zoom: Any, option: dict | None, recipe: dict | None) -> Any:
+    """True follows the category axis. A literal ``x`` stays on the x axis."""
+    if zoom is not True:
+        return zoom
+    if ((recipe or {}).get("args") or {}).get("orientation") == "horizontal":
+        return "y"
+    y_axis = (option or {}).get("yAxis")
+    x_axis = (option or {}).get("xAxis")
+    if isinstance(y_axis, list):
+        y_axis = y_axis[0] if y_axis else None
+    if isinstance(x_axis, list):
+        x_axis = x_axis[0] if x_axis else None
+    if isinstance(y_axis, dict) and y_axis.get("type") == "category" and isinstance(x_axis, dict) and x_axis.get("type") == "value":
+        return "y"
+    return zoom
+
+
 def explicit_datazoom(zoom: Any) -> list:
     """Public zoom switch. True and "x" keep the existing horizontal pair, without new ids."""
     mode=zoom_mode(zoom)

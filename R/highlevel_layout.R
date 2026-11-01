@@ -87,9 +87,31 @@ vi_open <- function(file) {
  if(!file.exists(file)||dir.exists(file))stop("VI_OPEN: saved file not found; supply an editable RDS created with vi_save()",call.=FALSE)
  saved<-tryCatch(readRDS(file),error=function(e)stop("VI_OPEN: cannot read editable RDS; use vi_save(format='rds') for editable output. HTML exports are browser snapshots. Details: ",conditionMessage(e),call.=FALSE))
  if(!is.list(saved)||!identical(saved$contract,"visualizationintelligence.saved")||!identical(saved$version,"1.0"))stop("VI_OPEN: unsupported saved visualization",call.=FALSE)
- x<-.vi_resolution_strip(saved$visualization)
+ x<-.vi_resolution_restore(.vi_resolution_strip(saved$visualization))
  if(!inherits(x,c("vi_visualization","vi_chart","vi_chart_layout","visualizationintelligence","vi_board","vi_tabs","vi_sections")))stop("VI_OPEN: invalid visualization",call.=FALSE)
  x
+}
+
+# The saved file keeps authored state. Reopening rebuilds the derived option
+# from that state so the chart can continue without a stale cache.
+.vi_resolution_restore <- function(x) {
+  if (!is.list(x) || is.data.frame(x)) return(x)
+  if (inherits(x, "vi_visualization")) return(.vi_resolution_store(x))
+  if (inherits(x, "vi_chart_layout") && is.list(x$plots)) {
+    x$plots <- lapply(x$plots, .vi_resolution_restore)
+    return(x)
+  }
+  for (nm in intersect(names(x), c("plots", "chart", "visualization", "frames", "widgets", "panels"))) {
+    item <- x[[nm]]
+    if (inherits(item, c("vi_visualization", "vi_chart_layout"))) {
+      x[[nm]] <- .vi_resolution_restore(item)
+    } else if (is.list(item) && !is.data.frame(item) && is.null(names(item))) {
+      x[[nm]] <- lapply(item, function(el) {
+        if (inherits(el, c("vi_visualization", "vi_chart_layout"))) .vi_resolution_restore(el) else el
+      })
+    }
+  }
+  x
 }
 
 # Drop derived renderer options before they can be treated as authored state.

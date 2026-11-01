@@ -74,7 +74,7 @@ test_that("native precedence, clear and refusal protect analytical mappings", {
   x<-vi_create(dt,"x","value",config=cfg)
   o<-vi_plot_option(x)
   expect_equal(o$series[[1]]$itemStyle$color,"#09846f")
-  expect_null(o$legend$top);expect_equal(o$legend$bottom,12)
+  expect_identical(o$legend$top,"auto");expect_equal(o$legend$bottom,12)
   x$specification$configuration$native<-list(customFutureOption=list(enabled=TRUE))
   expect_true(vi_plot_option(x)$customFutureOption$enabled)
   expect_match(jsonlite::toJSON(vi_configuration_report(x),auto_unbox=TRUE),"customFutureOption")
@@ -159,7 +159,7 @@ test_that("default discovery preserves historical IDs and explicitly appends imp
   current_ids<-vapply(current$capabilities,`[[`,"","id");historical_ids<-vapply(historical$capabilities,`[[`,"","id")
   expect_identical(current_ids[seq_along(historical_ids)],historical_ids)
   # New analytical capabilities may be appended; ordinary API arguments are not new plot types.
-  expect_setequal(setdiff(current_ids,historical_ids),c("analytical.ternary","analytical.effect_intervals","analytical.event_time","analytical.phase_space","analytical.joint_geometry","analytical.surface_sections","experience.inquiry","experience.network","experience.probability","experience.forecast","experience.mathematical","experience.decision","experience.ranking","experience.measurement","experience.structural","experience.survey","experience.financial"))
+  expect_setequal(setdiff(current_ids,historical_ids),c("analytical.ternary","analytical.effect_intervals","analytical.event_time","analytical.phase_space","analytical.joint_geometry","analytical.surface_sections","experience.inquiry","experience.network","experience.probability","experience.forecast","experience.mathematical","experience.decision","experience.ranking","experience.measurement","experience.structural","experience.survey","experience.financial","scientific.data_only_option","workflow.editable_archive"))
   expect_identical(current$parameter_management$selected_design,"C_REFINED_WITH_B_TYPED_CORE")
   expect_true(all(vapply(current$parameter_management$public_exports,exists,logical(1),envir=asNamespace("VisualizationIntelligence"),inherits=FALSE)))
   expect_identical(attr(vi_capabilities(),"catalog_version"),"0.3.0")

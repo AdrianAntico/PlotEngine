@@ -8,7 +8,7 @@ interval_bounds,fidelity,keep,vi_validate_data,lower above upper is refused. The
 interval_level_range,upstream,removed,vi_validate_data,A level outside 0 to 1 is the owner's claim and is stored.
 interval_level_finite,renderer,keep,vi_validate_data,A supplied level must be one finite number so it can travel.
 nonfinite_payload,fidelity,keep,vi_data_payload,NaN and infinity cannot silently become gaps.
-nonfinite_transport,renderer,keep,Python scalar and dumps,The same refusal at the Python representation boundary.
+nonfinite_transport,renderer,keep,dumps and to_html,JSON and HTML refuse NaN and infinity. The prepared series retains them.
 nonfinite_render,renderer,keep,vi_reject_nonfinite,Inf -Inf and NaN stop vi_render. The caller data is unchanged. NA is JSON null.
 nonfinite_config_scalar,renderer,keep,vi_config_diagnose,Configuration numbers and configuration arrays still refuse non-finite values.
 nonfinite_series_data_diagnose,redundant,removed,vi_config_diagnose,series.data and dataset.source are opaque. The representation boundary already refuses non-finite transmission.

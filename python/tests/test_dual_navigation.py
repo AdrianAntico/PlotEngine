@@ -35,7 +35,8 @@ def test_true_stays_horizontal_and_literal_x_follows_the_displayed_axis():
     assert all(z.get("filterMode") == "none" for z in forced.option["dataZoom"])
     assert all("yAxisIndex" not in z for z in forced.option["dataZoom"])
     turned = vi.Bars(bars(), "month", "value", horizontal=True, zoom=True)
-    assert all("xAxisIndex" in z for z in turned.option["dataZoom"])
+    assert turned.viewport()["y"]["enabled"] and not turned.viewport()["x"]["enabled"]
+    assert all("yAxisIndex" in z for z in turned.option["dataZoom"])
     literal = vi.Bars(bars(), "month", "value", horizontal=True, zoom="x")
     assert any("xAxisIndex" in z for z in literal.option["dataZoom"])
     assert all("yAxisIndex" not in z for z in literal.option["dataZoom"])

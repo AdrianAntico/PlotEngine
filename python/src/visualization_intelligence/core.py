@@ -347,9 +347,10 @@ class Chart:
             current=self._option.get('aria') if isinstance(self._option.get('aria'),dict) else {}
             patch['aria']=merge(current,dict(enabled=True,label=dict(description=description or '')))
         if zoom is not _UNSET:
-            from .navigation import explicit_datazoom, zoom_mode
-            patch['dataZoom']=explicit_datazoom(zoom)
-            zoom_choice=zoom_mode(zoom)
+            from .navigation import category_zoom, explicit_datazoom, zoom_mode
+            applied=category_zoom(zoom, self._option, self._recipe)
+            patch['dataZoom']=explicit_datazoom(applied)
+            zoom_choice=zoom_mode(applied)
         else: zoom_choice=None
         out=_axes(self._option,patch)
         if palette is not _UNSET or 'design' in values:

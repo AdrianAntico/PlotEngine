@@ -42,8 +42,7 @@ def scalar(value: Any, *, text: bool = False) -> Any:
             raise VIError("VI_INTEGER: value exceeds JavaScript safe integers; use an explicit string identity/category")
         return str(value) if text else value
     if isinstance(value, float):
-        if not math.isfinite(value):
-            raise VIError("VI_NONFINITE: NaN/Infinity cannot be transported losslessly; supply explicit nulls")
+        # NaN and infinity remain in the prepared series. JSON refuses them.
         return value
     if isinstance(value, Decimal):
         if text:
@@ -56,6 +55,33 @@ def scalar(value: Any, *, text: bool = False) -> Any:
         return value.isoformat()
     raise VIError(f"VI_TYPE: unsupported transport type {type(value).__name__}")
 
+def _wire_datetimes(series: pl.Series) -> list:
+    """ISO-8601 text for transmission. The series itself is not rewritten.
+
+    Timezone-aware values are spelled in UTC with a Z suffix, keeping every
+    fractional digit Polars stored. Naive values keep their wall time and gain
+    no zone. R POSIXct uses the same T/Z spelling at microsecond resolution
+    because that is the stored type.
+    """
+    zone = getattr(series.dtype, "time_zone", None)
+    shown = series.dt.convert_time_zone("UTC") if zone else series
+    out = []
+    for item in shown.cast(pl.String).to_list():
+        if item is None:
+            out.append(None)
+            continue
+        text = item.replace(" ", "T", 1)
+        if zone:
+            for token in ("+00:00", "+0000", "Z"):
+                if text.endswith(token):
+                    text = text[: -len(token)]
+                    break
+            out.append(text + "Z")
+        else:
+            out.append(text)
+    return out
+
+
 def transport(data: pl.DataFrame, names: list[str], text: set[str] | None = None) -> tuple[dict, dict]:
     """Serialize mapped columns only, exactly once; column arrays, never row objects."""
     names = list(dict.fromkeys(names)); columns(data, names); text = text or set()
@@ -65,9 +91,7 @@ def transport(data: pl.DataFrame, names: list[str], text: set[str] | None = None
         if isinstance(s.dtype, (pl.Datetime, pl.Duration)):
             if isinstance(s.dtype, pl.Duration):
                 raise VIError("VI_DURATION: map an explicit supplied numeric or string duration")
-            # Polars string rendering retains nanoseconds and zone offsets; Python
-            # datetime conversion would silently truncate submicrosecond values.
-            source[n] = s.cast(pl.String).to_list()
+            source[n] = _wire_datetimes(s)
         else:
             source[n] = [scalar(v, text=n in text) for v in s.to_list()]
     return source, schema

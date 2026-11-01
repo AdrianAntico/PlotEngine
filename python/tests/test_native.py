@@ -35,9 +35,19 @@ def test_lazy_is_explicit(df):
     with pytest.raises(vi.VIError,match='VI_LAZY'):vi.Bars(df.lazy(),'quarter','actual')
     assert vi.materialize(df.lazy().filter(pl.col('id')=='a')).height==1
 
-@pytest.mark.parametrize('value,code',[(2**53+1,'VI_INTEGER'),(float('nan'),'VI_NONFINITE'),(float('inf'),'VI_NONFINITE'),(Decimal('0.1'),'VI_DECIMAL')])
+@pytest.mark.parametrize('value,code',[(2**53+1,'VI_INTEGER'),(Decimal('0.1'),'VI_DECIMAL')])
 def test_refuses_lossy_transport(value,code):
     with pytest.raises(vi.VIError,match=code):vi.Bars(pl.DataFrame({'x':['a'],'y':[value]}),'x','y')
+
+
+@pytest.mark.parametrize('value', [float('nan'), float('inf')])
+def test_nonfinite_stays_until_the_document(value):
+    frame = pl.DataFrame({'x': ['a'], 'y': [value]})
+    chart = vi.Bars(frame, 'x', 'y')
+    stored = chart.option['dataset'][0]['source']['y'][0]
+    assert math.isnan(stored) if math.isnan(value) else math.isinf(stored)
+    with pytest.raises(vi.VIError, match='VI_NONFINITE'):
+        chart.to_html()
 
 
 def test_exact_decimal_and_unused_int64():
@@ -174,7 +184,10 @@ def test_design_uses_shared_canvas_tokens(df):
     assert chart.option['tooltip']['backgroundColor']=='#172337'
     assert chart.option['textStyle']['fontFamily']=='Georgia, serif'
     page=chart.to_html()
-    assert 'background:#0f172a' in page and 'color:#f1f5f9' in page
+    # The chart paper and ink are the shared tokens. Page chrome paints the
+    # canvas variable, which is a blend of that paper, not a second literal.
+    assert '--vi-surface:#0f172a' in page and '--vi-ink:#f1f5f9' in page
+    assert 'background:var(--vi-canvas)' in page and 'color:var(--vi-ink)' in page
     points=vi.Points3D(pl.DataFrame({'x':[0.],'y':[0.],'z':[1.]}),'x','y','z',design=vi.design(mode='dark',style='scientific'))
     assert points.option['series'][0]['symbolSize']==18
     assert points.option['xAxis3D']['axisLabel']['color']=='#f1f5f9'
@@ -184,7 +197,7 @@ def test_design_uses_shared_canvas_tokens(df):
 def test_asset_provenance_and_discovery():
     import hashlib
     from importlib.resources import files
-    m=vi.shared_assets();assert m['source_sha']=='2fcf293742db271014c3b0c92a94014375aa3ac8'
+    m=vi.shared_assets();assert m['source_sha']=='301367d220116492830656dc9eb69bc010d29abb'
     for n,v in m['files'].items():assert hashlib.sha256(files('visualization_intelligence').joinpath('assets/'+n).read_bytes()).hexdigest()==v['sha256']
     rows=vi.capabilities('bar');assert rows;assert any(r['python_available'] for r in rows)
 
@@ -201,7 +214,8 @@ def test_points3d_and_playback_are_discoverable():
     assert chart.option['series'][0]['type']=='scatter3D'
     assert chart.option['series'][0]['data']==[[0.0,0.0,1.0],[1.0,1.0,2.0]]
     playback=next(r for r in vi.capabilities('playback') if r['id']=='interaction.frame_controls')
-    assert playback['python_constructors']==['Evolution']
+    assert playback['python_constructors']==['Evolution','pause','play','rewind','seek','snapshot','step']
+    assert playback['python_bindings'][0]['python']=='Evolution'
     assert playback['python_bindings'][0]['route']=='direct_call'
     layout=next(r for r in vi.capabilities() if r['id']=='config.layout')
     assert layout['python_constructors']==['Display','Sections','Tabs']

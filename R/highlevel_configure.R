@@ -384,6 +384,14 @@
   # Explicit native placement resolves above this generated reservation.
   if(position=="bottom"&&!is.null(quick$legend))ordinary$legend<-.vi_presentation_merge(ordinary$legend,quick$legend)
   if(length(quick$media))ordinary$media<-media
+  # Presentation merge consumes vi_clear() by deleting the key. The admitted
+  # chart is underneath this family, so a zoom refusal has to stay a clear here
+  # or the previous navigator is inherited. Explicit native dataZoom still wins.
+  if(.vi_zoom_off(config$zoom)) {
+    ordinary$dataZoom<-vi_clear()
+    if(length(ordinary$media)) for(i in seq_along(ordinary$media)) if(is.list(ordinary$media[[i]]$option)) ordinary$media[[i]]$option$dataZoom<-NULL
+    if(is.null(config$native$media)&&length(base$media)) for(i in seq_along(base$media)) if(is.list(base$media[[i]]$option)) base$media[[i]]$option$dataZoom<-NULL
+  }
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
   resolved<-.vi_basis_resolve(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),

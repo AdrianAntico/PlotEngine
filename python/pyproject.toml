@@ -24,7 +24,7 @@ Repository = "https://github.com/AdrianAntico/VisualizationIntelligence"
 where = ["src"]
 
 [tool.setuptools.package-data]
-visualization_intelligence = ["py.typed", "assets/*"]
+visualization_intelligence = ["py.typed", "assets/*", "basis/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
