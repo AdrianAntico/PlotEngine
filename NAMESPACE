@@ -285,3 +285,8 @@ export(vi_designs)
 export(vi_options)
 
 S3method(print,vi_theme_ref)
+
+export(vi_layout_inspect)
+
+export(vi_relayout)
+export(Facet)

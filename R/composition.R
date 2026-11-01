@@ -29,9 +29,10 @@
 # Reuse existing display objects; only copy small placement/control structures.
 .vi_display_map <- function(display,fn) {
   if(inherits(display,"vi_board")) {
-    display$panels<-lapply(display$panels,function(panel){panel$widget<-fn(panel$widget);panel})
+    display$panels<-lapply(display$panels,function(panel){panel$widget<-.vi_display_map(panel$widget,fn);panel})
     return(display)
   }
+  if(inherits(display,"vi_tabs")) {display$widgets<-lapply(display$widgets,.vi_display_map,fn=fn);return(display)}
   if(inherits(display,"vi_sections")) {
     display$boards<-lapply(display$boards,.vi_display_map,fn=fn)
     return(display)
@@ -39,7 +40,8 @@
   fn(display)
 }
 .vi_display_widgets <- function(display) {
-  if(inherits(display,"vi_board"))return(lapply(display$panels,`[[`,"widget"))
+  if(inherits(display,"vi_board"))return(unlist(lapply(display$panels,function(p).vi_display_widgets(p$widget)),recursive=FALSE))
+  if(inherits(display,"vi_tabs"))return(unlist(lapply(display$widgets,.vi_display_widgets),recursive=FALSE))
   if(inherits(display,"vi_sections"))return(unlist(lapply(display$boards,.vi_display_widgets),recursive=FALSE))
   list(display)
 }
@@ -103,7 +105,8 @@
 }
 .vi_board_dark <- function(x) {
   if (!length(x$panels)) return(FALSE)
-  dark <- vapply(x$panels, function(panel) isTRUE(.vi_color_dark(.vi_widget_background(panel$widget))), logical(1))
+  leaves<-.vi_display_widgets(x)
+  dark <- vapply(leaves, function(w) isTRUE(.vi_color_dark(.vi_widget_background(w))), logical(1))
   sum(dark) * 2L >= length(dark)
 }
 .vi_composition_style <- function(widgets) {

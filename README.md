@@ -2,6 +2,8 @@
 
 **Prepared data. A visual identity. An experience you can keep editing.**
 
+**Milestone 3 candidate:** [Named responsive layouts, spans, nested compositions and facets](docs/MILESTONE-3-LAYOUTS.md). Four charts remain Display(a, b, c, d, columns=2). Advanced diagrams reuse the same retained lifecycle. Dedicated branch; coordinated integration pending.
+
 ## Lines and bars — supplied patterns, installed output
 
 ![Installed multiseries lines, endpoint names, missing gap intact](man/figures/lines-bars-atlas/observed-python/desktop/line-comparison.png)

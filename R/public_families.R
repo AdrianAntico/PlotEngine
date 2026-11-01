@@ -238,12 +238,20 @@ Evolution <- function(dt,XVar,YVar,time,keys,scenario=NULL,type=c("line","bar","
 
 .vi_public_settings <- c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native")
 
-Display <- function(...,columns=NULL,height=400,design=NULL,registry=NULL,link=NULL,link_mode=c("selection","all"),gap="16px") {
+Display <- function(...,columns=NULL,height="auto",design=NULL,registry=NULL,link=NULL,link_mode=c("selection","all"),gap="18px",
+                    layout=NULL,widths=NULL,breakpoints=list(),ids=NULL,min_column=280,row_height=220,aspects=list()) {
  charts<-list(...)
- if(length(charts)==1L&&is.list(charts[[1L]])&&!inherits(charts[[1L]],c("vi_visualization","vi_chart","htmlwidget")))charts<-charts[[1L]]
- if(!is.null(design))charts<-lapply(charts,vi_design_apply,design=design,registry=registry)
- if(is.numeric(height))height<-paste0(height,"px")
- vi_board(lapply(charts,function(c)vi_panel(c,height=height)),columns=columns,link=link,link_mode=match.arg(link_mode),gap=gap)
+ if(length(charts)==1L&&is.list(charts[[1L]])&&!inherits(charts[[1L]],c("vi_visualization","vi_chart","htmlwidget","vi_board","vi_tabs","vi_sections")))charts<-charts[[1L]]
+ if(is.null(ids)&&!is.null(names(charts))&&all(nzchar(names(charts))))ids<-names(charts)
+ if(!is.null(design))charts<-lapply(charts,function(c)if(inherits(c,"vi_board"))vi_customize(c,design=design,registry=registry) else vi_design_apply(c,design=design,registry=registry))
+ if(is.numeric(gap))gap<-paste0(gap,"px")
+ if(is.numeric(min_column))min_column<-paste0(min_column,"px")
+ panels<-lapply(charts,function(c){
+  h<-if(identical(height,"auto"))"auto" else if(is.numeric(height))paste0(height,"px") else height
+  vi_panel(c,height=h)
+ })
+ vi_board(panels,columns=columns,link=link,link_mode=match.arg(link_mode),gap=gap,min_column=min_column,
+          layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,row_height=row_height,adaptive=TRUE,aspects=aspects)
 }
 
 Pie <- function(dt,LabelVar,ValueVar,hole=0,rose=FALSE,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
