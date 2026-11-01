@@ -14,6 +14,22 @@
   if(!(is.character(v)||is.factor(v))||anyNA(v)||any(!nzchar(as.character(v)))) .vi_chart_stop("CATEGORY_IDENTITY",field,"requires nonmissing character/factor labels; numeric coordinates need an explicit different adapter")
   if(is.factor(v))levels(v) else unique(v)
 }
+# Same labels as format(date, "%Y-%m-%d"), without building a POSIXlt per row.
+.vi_candle_dates <- function(x) {
+  days <- as.integer(x)
+  if (anyNA(days) || any(days < -719162L) || any(days > 2932896L)) return(format(x, "%Y-%m-%d"))
+  z <- days + 719468L
+  era <- z %/% 146097L
+  doe <- z - era * 146097L
+  yoe <- (doe - doe %/% 1460L + doe %/% 36524L - doe %/% 146096L) %/% 365L
+  y <- yoe + era * 400L
+  doy <- doe - (365L * yoe + yoe %/% 4L - yoe %/% 100L)
+  mp <- (5L * doy + 2L) %/% 153L
+  d <- doy - (153L * mp + 2L) %/% 5L + 1L
+  m <- ifelse(mp < 10L, mp + 3L, mp - 9L)
+  y <- y + (m <= 2L)
+  sprintf("%04d-%02d-%02d", y, m, d)
+}
 .vi_family_series <- function(type,options,base) {
   .vi_hl_named(options,"series_options")
   forbidden<-c(.vi_structural_series_fields(),"layout","min","max","sort")
@@ -521,15 +537,26 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   if(f=="candlestick") {
     cols<-unlist(m[c("open","close","low","high")],use.names=FALSE);if(length(cols)!=4L||anyDuplicated(cols)) .vi_chart_stop("OHLC_MAPPING","columns","select four distinct supplied OHLC columns")
     .vi_family_numeric(d,cols);.vi_one_column(d,m$x);.vi_same_units(d,cols)
-    cats<-if(inherits(d$data[[m$x]],"Date")){if(anyNA(d$data[[m$x]])||any(!is.finite(as.numeric(d$data[[m$x]])))).vi_chart_stop("CATEGORY_IDENTITY","x","finite nonmissing calendar dates required");as.character(d$data[[m$x]])}else .vi_category_levels(d$data[[m$x]],"x");if(anyDuplicated(d$data[[m$x]])) .vi_chart_stop("CATEGORY_IDENTITY","x","one supplied OHLC row per category")
+    xcol<-d$data[[m$x]]
+    if(inherits(xcol,"Date")){
+      if(anyNA(xcol)||any(!is.finite(as.numeric(xcol)))) .vi_chart_stop("CATEGORY_IDENTITY","x","finite nonmissing calendar dates required")
+      cats<-.vi_candle_dates(xcol)
+      if(anyDuplicated(cats)) .vi_chart_stop("CATEGORY_IDENTITY","x","one supplied OHLC row per category")
+      idx<-seq_along(cats)-1L
+    } else {
+      cats<-.vi_category_levels(xcol,"x")
+      if(anyDuplicated(xcol)) .vi_chart_stop("CATEGORY_IDENTITY","x","one supplied OHLC row per category")
+      shown<-if(is.factor(xcol)) as.character(xcol) else as.character(xcol)
+      idx<-match(shown,cats)-1L
+    }
     a<-d$data[[m$open]];b<-d$data[[m$close]];lo<-d$data[[m$low]];hi<-d$data[[m$high]]
     finite<-is.finite(a)&is.finite(b)&is.finite(lo)&is.finite(hi)
     if(any(finite&(lo>pmin(a,b)|hi<pmax(a,b)|lo>hi))) .vi_chart_stop("OHLC_ORDER","data","low<=open/close<=high required; no correction or estimation")
     .vi_family_intervals(d,lapply(cols,vi_ref))
-    rows<-lapply(seq_along(a),function(i){
-      idx<-match(as.character(d$data[[m$x]][i]),cats)-1L
-      if(!isTRUE(finite[[i]]))list(idx,NA_real_,NA_real_,NA_real_,NA_real_) else list(idx,a[[i]],b[[i]],lo[[i]],hi[[i]])
-    })
+    # One C-level pass keeps each supplied number's storage mode. Gap rows
+    # replace the whole tuple so a partial OHLC cell is not drawn.
+    rows<-.mapply(list,list(idx,a,b,lo,hi),NULL)
+    if(any(!finite)) for(i in which(!finite)) rows[[i]]<-list(idx[[i]],NA_real_,NA_real_,NA_real_,NA_real_)
     body<-.vi_candle_body(length(rows))
     # The category name sits under the dates. Rotated labels need a wider gap
     # or the name is drawn through them. The design pass restores that gap.

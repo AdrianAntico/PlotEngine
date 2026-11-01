@@ -195,7 +195,18 @@
     n <- max(vapply(candle, function(s) if (is.list(s$data)) length(s$data) else 0L, integer(1)))
     if (n < 8L) return(numeric())
     vals <- unlist(lapply(candle, function(s) {
-      unlist(lapply(s$data, function(row) {
+      rows <- s$data
+      if (!is.list(rows) || !length(rows)) return(numeric())
+      lens <- lengths(rows, use.names = FALSE)
+      # The R wire is index, open, close, low, high. Keep the four prices.
+      if (all(lens >= 5L) && all(vapply(rows, is.list, logical(1)))) {
+        raw <- unlist(rows, use.names = FALSE)
+        if (is.numeric(raw) && length(raw) == sum(lens)) {
+          pos <- sequence(lens)
+          return(as.numeric(raw[pos >= 2L & pos <= 5L]))
+        }
+      }
+      unlist(lapply(rows, function(row) {
         if (!is.list(row) || length(row) < 5L) return(numeric())
         as.numeric(unlist(row[2:5], use.names = FALSE))
       }), use.names = FALSE)

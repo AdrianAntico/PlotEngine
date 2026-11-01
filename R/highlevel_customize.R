@@ -173,7 +173,16 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   list2env(values,envir=environment())
   if(!inherits(chart,"vi_visualization"))stop("VI_CUSTOMIZE: use a retained chart",call.=FALSE)
   config<-chart$specification$configuration
-  if(is.null(config)){chart<-vi_configure(chart);config<-chart$specification$configuration}
+  # Adopting the default profile must not resolve the option. The caller
+  # validates the finished profile once.
+  if(is.null(config)){
+    p<-chart$specification$presentation
+    config<-if(is.null(p)) vi_config(title=chart$specification$title) else
+      vi_config(title=chart$specification$title,theme=p$theme,native_series=p$series,native=p$options)
+    config<-.vi_config_validate(config)
+    chart$specification$configuration<-config
+    chart$specification$presentation<-NULL
+  }
   changes<-list()
   for(n in intersect(provided,c("title","theme","palette","zoom","font_size","background","foreground")))changes[n]<-list(get(n))
   if("labels"%in%provided)changes$labels<-if(inherits(labels,"vi_labels"))labels else vi_labels(show=labels)

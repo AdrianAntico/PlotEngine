@@ -113,7 +113,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   report$cleared <- character()
   report$unknown <- character()
   report$displaced <- list()
-  report$winners <- new.env(parent = emptyenv())
+  report$winners <- new.env(parent = new.env(parent = emptyenv()))
   report$axis_seed <- NULL
   report$series_seed <- NULL
   report
@@ -147,6 +147,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     return("this R value cannot be an ECharts option")
   }
   if (is.list(value)) {
+    if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) return(NULL)
     for (child in value) {
       reason <- .vi_cfg_hostile(child)
       if (!is.null(reason)) return(reason)
@@ -338,6 +339,16 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   if (is.null(flat)) flat <- .vi_cfg_chr(spec$kinds)
   if (!length(flat)) flat <- .vi_cfg_kinds_of(schema, spec)
   refs <- .vi_cfg_nested_refs(schema, spec)
+  if (.vi_cfg_is_tuple_grid(value)) {
+    raw <- unlist(value, use.names = FALSE)
+    lens <- lengths(value, use.names = FALSE)
+    if ((is.numeric(raw) || is.character(raw) || is.logical(raw)) && length(raw) == sum(lens) &&
+        !(is.numeric(raw) && any(is.infinite(raw) | is.nan(raw)))) {
+      kind <- if (is.numeric(raw)) "number" else if (is.character(raw)) "string" else "boolean"
+      use <- if (length(inner)) inner else flat
+      if (!length(use) || .vi_cfg_kind_ok(kind, use, spec)) return(invisible(NULL))
+    }
+  }
   for (i in seq_along(value)) {
     element <- value[[i]]
     child <- paste0(path, "[", i - 1L, "]")
@@ -736,6 +747,12 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 }
 
 .vi_cfg_validate_unchecked <- function(value, schema, path, report, allow_unknown) {
+  # OHLC and other supplied tuple grids are data. A finite grid matches `any`.
+  # Non-finite cells stay on the slow path so the reported cell path is exact.
+  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
+    raw <- unlist(value, use.names = FALSE)
+    if (!(is.numeric(raw) && any(is.infinite(raw) | is.nan(raw)))) return(invisible(NULL))
+  }
   if (.vi_cfg_is_object(value)) {
     for (nm in names(value)) {
       child <- if (nzchar(path)) paste0(path, ".", nm) else nm

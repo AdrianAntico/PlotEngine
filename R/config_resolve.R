@@ -25,6 +25,73 @@
     (is.null(names(x)) || !any(nzchar(names(x))))
 }
 
+# Supplied tuple rows, such as OHLC, are data rather than configuration.
+# A winner key per cell makes every later path scan walk the whole series.
+# Rank-1 arrays stay addressable: xAxis.data[3] is a real option path.
+.vi_cfg_is_tuple_grid <- function(x) {
+  if (!.vi_cfg_is_unnamed_list(x) || !length(x)) return(FALSE)
+  el <- x[[1L]]
+  nested <- is.list(el) && !.vi_cfg_is_object(el)
+  wide <- is.atomic(el) && length(el) != 1L && is.null(dim(el)) &&
+    !inherits(el, c("factor", "integer64", "JS_EVAL", "Date", "POSIXt", "difftime"))
+  if (!nested && !wide) return(FALSE)
+  lens <- lengths(x, use.names = FALSE)
+  if (nested) {
+    # A named child is an option object and stays addressable cell by cell.
+    named <- unlist(lapply(x, names), use.names = FALSE)
+    if (length(named) && any(nzchar(named))) return(FALSE)
+    raw <- unlist(x, use.names = FALSE)
+    is.atomic(raw) && is.null(dim(raw)) && !inherits(raw, c("factor", "integer64")) &&
+      length(raw) == sum(lens)
+  } else {
+    all(vapply(x, function(z) {
+      is.atomic(z) && length(z) != 1L && is.null(dim(z)) &&
+        !inherits(z, c("factor", "integer64", "JS_EVAL", "Date", "POSIXt", "difftime"))
+    }, logical(1)))
+  }
+}
+
+# A category domain is one array. Index paths stay owned by that array
+# without a winner key for every label.
+.vi_cfg_is_scalar_array <- function(x) {
+  if (!.vi_cfg_is_unnamed_list(x) || !length(x)) return(FALSE)
+  el <- x[[1L]]
+  if (!is.atomic(el) || length(el) != 1L || !is.null(dim(el))) return(FALSE)
+  if (inherits(el, c("factor", "integer64", "JS_EVAL", "Date", "POSIXt", "difftime"))) return(FALSE)
+  if (is.raw(el) || is.complex(el)) return(FALSE)
+  lens <- lengths(x, use.names = FALSE)
+  if (any(lens != 1L)) return(FALSE)
+  raw <- unlist(x, use.names = FALSE)
+  is.atomic(raw) && length(raw) == length(x) && is.null(dim(raw)) &&
+    !inherits(raw, c("factor", "integer64")) && !is.raw(raw) && !is.complex(raw)
+}
+
+.vi_cfg_mark_leaf <- function(winners, path) {
+  if (!nzchar(path)) return(invisible(NULL))
+  leaves <- parent.env(winners)
+  if (is.environment(leaves) && !identical(leaves, emptyenv())) leaves[[path]] <- TRUE
+  invisible(NULL)
+}
+
+# series[0].data[3] and xAxis[0].data[3] remain the array owner's path.
+.vi_cfg_leaf_owner <- function(winners, path) {
+  if (!nzchar(path)) return(NULL)
+  leaves <- parent.env(winners)
+  if (!is.environment(leaves) || identical(leaves, emptyenv())) return(NULL)
+  idx <- regexpr("\\[[0-9]+\\]$", path)
+  parent <- if (idx > 0L) substr(path, 1L, idx - 1L) else {
+    dot <- regexpr("\\.[^.]+$", path)
+    if (dot > 0L) substr(path, 1L, dot - 1L) else ""
+  }
+  if (!nzchar(parent) || identical(parent, path)) return(NULL)
+  if (!isTRUE(leaves[[parent]])) {
+    alt <- .vi_cfg_zero_alias(parent)
+    if (identical(alt, parent) || !isTRUE(leaves[[alt]])) return(NULL)
+    parent <- alt
+  }
+  winners[[parent]]
+}
+
 .vi_cfg_check_object <- function(x, label) {
   if (inherits(x, c("vi_clear", "vi_null", "vi_replace"))) {
     .vi_cfg_stop("CONFIG_LAYER", paste(label, "must be a named list"))
@@ -45,6 +112,7 @@
   if (inherits(x, "vi_replace")) {
     return(structure(list(value = .vi_cfg_copy(x$value)), class = c("vi_replace", "list")))
   }
+  if (.vi_cfg_is_tuple_grid(x) || .vi_cfg_is_scalar_array(x)) return(x[seq_along(x)])
   y <- lapply(x, .vi_cfg_copy)
   if (!is.null(names(x))) names(y) <- names(x)
   y
@@ -123,11 +191,14 @@
   keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(NULL)
   hits <- sort(keys[.vi_cfg_keys_match(keys, path)])
-  if (!length(hits)) return(NULL)
-  for (key in hits) {
-    owner <- winners[[key]]
-    if (.vi_cfg_same_peer(owner, layer)) return(owner)
+  if (length(hits)) {
+    for (key in hits) {
+      owner <- winners[[key]]
+      if (.vi_cfg_same_peer(owner, layer)) return(owner)
+    }
   }
+  owner <- .vi_cfg_leaf_owner(winners, path)
+  if (.vi_cfg_same_peer(owner, layer)) return(owner)
   NULL
 }
 
@@ -137,6 +208,14 @@
   if (!length(keys)) return(invisible(NULL))
   drop <- .vi_cfg_keys_match(keys, path)
   if (any(drop)) rm(list = keys[drop], envir = winners)
+  leaves <- parent.env(winners)
+  if (is.environment(leaves) && !identical(leaves, emptyenv())) {
+    lkeys <- ls(leaves, sorted = FALSE)
+    if (length(lkeys)) {
+      drop_leaves <- .vi_cfg_keys_match(lkeys, path)
+      if (any(drop_leaves)) rm(list = lkeys[drop_leaves], envir = leaves)
+    }
+  }
   invisible(NULL)
 }
 
@@ -202,6 +281,10 @@
 
 .vi_cfg_mark_tree <- function(winners, value, path, layer) {
   if (nzchar(path)) winners[[path]] <- layer
+  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
+    .vi_cfg_mark_leaf(winners, path)
+    return(invisible(NULL))
+  }
   if (.vi_cfg_is_object(value)) {
     for (nm in names(value)) {
       child <- if (nzchar(path)) paste0(path, ".", nm) else nm
@@ -512,8 +595,11 @@
   keys <- ls(winners, sorted = FALSE)
   if (!length(keys)) return(FALSE)
   hits <- .vi_cfg_keys_match(keys, path)
-  if (!any(hits)) return(FALSE)
-  any(vapply(keys[hits], function(key) identical(.vi_cfg_layer_family(winners[[key]]), "user"), logical(1)))
+  if (any(hits) && any(vapply(keys[hits], function(key) identical(.vi_cfg_layer_family(winners[[key]]), "user"), logical(1)))) {
+    return(TRUE)
+  }
+  owner <- .vi_cfg_leaf_owner(winners, path)
+  !is.null(owner) && identical(.vi_cfg_layer_family(owner), "user")
 }
 
 .vi_cfg_remove_at <- function(option, steps, state = NULL) {
@@ -666,6 +752,7 @@
     if (nzchar(path)) acc <- c(acc, path)
     return(acc)
   }
+  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) return(acc)
   if (.vi_cfg_is_object(value)) {
     for (nm in names(value)) {
       child <- if (nzchar(path)) paste0(path, ".", nm) else nm
