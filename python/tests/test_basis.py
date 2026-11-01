@@ -33,11 +33,46 @@ def test_diagnose_matches_the_chart_contract():
     data = config_diagnose({"series": [{"data": [1, math.inf]}]})
     assert "non-finite numbers are refused" in data.filter(pl.col("path") == "series[0].data").get_column("reason").to_list()
     kept = config_diagnose({"customFutureOption": 1}, allow_unknown=True)
-    assert kept.filter(pl.col("path") == "customFutureOption").get_column("reason").to_list() == [""]
-    refused = config_diagnose({"customFutureOption": 1}, allow_unknown=False)
-    assert refused.filter(pl.col("path") == "customFutureOption").get_column("reason").to_list() == ["unknown option"]
+    row = kept.filter(pl.col("path") == "customFutureOption")
+    assert row.get_column("status").to_list() == ["unverified"]
+    assert row.get_column("reason").to_list() == [""]
+    also_kept = config_diagnose({"customFutureOption": 1}, allow_unknown=False)
+    assert also_kept.filter(pl.col("path") == "customFutureOption").get_column("status").to_list() == ["unverified"]
+    nested = config_diagnose({"title": {"textStyle": {"fontSize": [1, 2], "futureFlag": True}}})
+    assert nested.filter(pl.col("path") == "title.textStyle.fontSize").get_column("status").to_list() == ["invalid"]
+    assert nested.filter(pl.col("path") == "title.textStyle.futureFlag").get_column("status").to_list() == ["unverified"]
     span = config_diagnose({"yAxis": {"min": 5, "max": 1}})
     assert any("cannot exceed" in reason for reason in span.get_column("reason").to_list())
+
+
+def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
+    frame = pl.DataFrame({"x": [1, 2, 3, 4], "y": [1, 2, 3, 4]})
+    with pytest.raises(TypeError):
+        Lines(frame, x="x", y="y", not_a_parameter=1)
+    chart = Lines(frame, x="x", y="y", title="Line")
+    chart = chart.customize(native={
+        "customFutureOption": {"enabled": True},
+        "title": {"textStyle": {"fontSize": 18, "futureFlag": 1}},
+        "series": [{"itemStyle": {"color": "#112233", "futureGlow": 2}}],
+    })
+    option = chart.option
+    assert option["customFutureOption"]["enabled"] is True
+    assert option["title"]["textStyle"]["fontSize"] == 18
+    assert option["title"]["textStyle"]["futureFlag"] == 1
+    assert option["series"][0]["itemStyle"]["color"] == "#112233"
+    assert option["series"][0]["itemStyle"]["futureGlow"] == 2
+    assert option["title"]["text"] == "Line"
+    before = chart.option
+    with pytest.raises(VIError, match="CONFIG_INVALID"):
+        chart.customize(native={"title": {"text": ["a", "b"]}})
+    assert chart.option["title"]["text"] == before["title"]["text"]
+    path = tmp_path / "chart.vi"
+    chart.save(path)
+    from visualization_intelligence import open_chart
+    restored = open_chart(path)
+    assert restored.option["customFutureOption"]["enabled"] is True
+    assert restored.option["title"]["textStyle"]["futureFlag"] == 1
+    assert restored.option["series"][0]["itemStyle"]["futureGlow"] == 2
 
 
 def test_invalid_native_is_refused_and_the_chart_stays():

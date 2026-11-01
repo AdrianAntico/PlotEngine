@@ -119,6 +119,26 @@ def _types_for(nodes, spec, stack):
     return _unique(types)
 
 
+def _canonical_node(nodes, key):
+    """Recover a declared option object when the compiled spec kept only ``any``.
+
+    The schema collapses some unions to an open value and drops the child keys.
+    The general option node is still in the schema, so those children can be
+    registered. A key with no such node stays open for later ECharts options.
+    """
+    aliases = {
+        "textStyle": "GlobalTextStyleOption",
+        "nameTextStyle": "AxisNameTextStyleOption",
+    }
+    name = aliases.get(key)
+    if name is None and key and key[0].isalpha():
+        name = key[0].upper() + key[1:] + "Option"
+    node = nodes.get(name) if name else None
+    if not node or not node.get("keys"):
+        return None
+    return name
+
+
 def _child_specs(nodes, spec, stack):
     if spec.get("any") and not _refs(spec) and not spec.get("node"):
         return []
@@ -142,7 +162,7 @@ def _describe(path, types, array):
     if "any" in types:
         return (
             f"ECharts property {path}. Scientific or nested observations are one value, not one rule per cell.",
-            "Supply the value the property declares. Non-finite numbers are refused. Unknown child keys stay available when the chart allows them.",
+            "Supply the value the property declares. Non-finite numbers are refused. A child key absent from this registry stays available and is unverified.",
             "",
         )
     example = {"string": "label", "number": "0", "boolean": "true", "function": "", "object": "", "array": ""}.get(types[0], "")
@@ -163,6 +183,8 @@ def _add(rows, types_rows, family, path, spec, nodes, stack):
         node = nodes.get(name)
         if node and node.get("open"):
             node_open = "true"
+    if spec.get("any") and not _refs(spec):
+        node_open = "true"
     applicability = "series" if path == "series" or path.startswith("series.") else ("always" if family == "common" else "family")
     if family != "common":
         applicability = "family"
@@ -189,15 +211,24 @@ def _add(rows, types_rows, family, path, spec, nodes, stack):
 
 def _walk(rows, types_rows, family, path, spec, nodes, stack, depth):
     _add(rows, types_rows, family, path, spec, nodes, stack)
-    if depth >= 6:
-        return
-    if spec.get("any") and not _refs(spec):
+    # The node stack stops cycles. Depth 32 only guards a malformed schema.
+    if depth >= 32:
         return
     next_stack = list(stack)
     for name in _refs(spec):
         if name not in next_stack:
             next_stack.append(name)
-    for key, child, _open in _child_specs(nodes, spec, stack):
+    children = _child_specs(nodes, spec, stack)
+    if not children and spec.get("any") and not _refs(spec):
+        key = path.rsplit(".", 1)[-1]
+        canonical = _canonical_node(nodes, key)
+        if canonical and canonical not in next_stack:
+            next_stack.append(canonical)
+            children = [
+                (child_key, nodes[canonical]["keys"][child_key], False)
+                for child_key in sorted(nodes[canonical]["keys"])
+            ]
+    for key, child, _open in children:
         _walk(rows, types_rows, family, f"{path}.{key}", child, nodes, next_stack, depth + 1)
 
 
@@ -361,6 +392,41 @@ def _constraints():
     ]
 
 
+def _types_for_id(types_rows, parameter_id):
+    return {row["accepted_type"] for row in types_rows if row["parameter_id"] == parameter_id}
+
+
+def _union_parameters(rows, types_rows, extra_rows, extra_types):
+    """Add concrete series paths. An existing path keeps every accepted type."""
+    by_path = {row["property_path"]: row for row in rows}
+    extra_by_id = {}
+    for row in extra_types:
+        extra_by_id.setdefault(row["parameter_id"], set()).add(row["accepted_type"])
+    for row in extra_rows:
+        kinds = set(extra_by_id.get(row["parameter_id"], set()))
+        current = by_path.get(row["property_path"])
+        if current is None:
+            added = dict(row)
+            added["parameter_id"] = f"common:{row['property_path']}"
+            added["applicability"] = "series" if row["property_path"].startswith("series.") else added["applicability"]
+            rows.append(added)
+            by_path[added["property_path"]] = added
+            for kind in sorted(kinds):
+                types_rows.append({"parameter_id": added["parameter_id"], "accepted_type": kind})
+            continue
+        have = _types_for_id(types_rows, current["parameter_id"])
+        for kind in sorted(kinds):
+            if kind not in have:
+                types_rows.append({"parameter_id": current["parameter_id"], "accepted_type": kind})
+                have.add(kind)
+        if len(have) == 1:
+            current["accepted_type"] = next(iter(have))
+        else:
+            current["accepted_type"] = ""
+        if row.get("node_open") == "true":
+            current["node_open"] = "true"
+
+
 def _write(path, fieldnames, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
@@ -383,22 +449,19 @@ def build():
     series_node = schema["series_any"]
     for key in sorted((nodes[series_node].get("keys") or {})):
         _walk(rows, types_rows, "common", f"series.{key}", nodes[series_node]["keys"][key], nodes, [series_node], 1)
-    shared_paths = {row["property_path"] for row in rows}
+    # SeriesAny stores each shared key as an open value. The concrete series
+    # nodes still name the nested properties. Union those into the common table
+    # so a candlestick border and a line item color are both known, and a type
+    # allowed by any series is accepted.
     family_rows = {family: [] for family in sorted(set(SERIES_FAMILY.values()))}
     family_types = []
     for series_type, node_name in sorted(schema["series_types"].items()):
-        family = SERIES_FAMILY[series_type]
         node = nodes[node_name]
+        concrete_rows = []
+        concrete_types = []
         for key in sorted((node.get("keys") or {})):
-            path = f"series.{key}"
-            if path in shared_paths:
-                continue
-            before = len(family_rows[family])
-            _walk(family_rows[family], family_types, family, path, node["keys"][key], nodes, [node_name], 1)
-            # A second series type in the same family may repeat the path.
-            seen = {item["property_path"] for item in family_rows[family][:before]}
-            if path in seen:
-                family_rows[family] = family_rows[family][:before]
+            _walk(concrete_rows, concrete_types, "common", f"series.{key}", node["keys"][key], nodes, [node_name], 1)
+        _union_parameters(rows, types_rows, concrete_rows, concrete_types)
 
     hand, allowed_map = _vi_rows()
     hand_by_family = {}
@@ -411,7 +474,7 @@ def build():
     # Drop a previous tree so removed families do not linger.
     if OUT.exists():
         for old in OUT.rglob("*"):
-            if old.is_file():
+            if old.is_file() and old.suffix != ".md":
                 old.unlink()
     common = [row for row in rows if row["parameter_id"].startswith("common:")]
     _write(OUT / "common" / "parameters.csv", PARAM_FIELDS, common)

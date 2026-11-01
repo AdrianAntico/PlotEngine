@@ -299,26 +299,20 @@ vi_config_inspect <- function(chart, path = NULL) {
   .vi_basis_push(rows, path, kind, kind, length(value), text, number, .vi_basis_finite(value), "")
 }
 
-.vi_basis_parent_path <- function(path) {
-  property <- gsub("\\[[0-9]+\\]", "", path, perl = TRUE)
-  dot <- regexpr("\\.[^.]*$", property)
-  parent <- property
-  parent[is.na(dot) | dot < 1L] <- ""
-  hit <- !is.na(dot) & dot > 0L
-  if (any(hit)) parent[hit] <- substr(property[hit], 1L, dot[hit] - 1L)
-  parent
-}
-
 #' Diagnose explicit configuration without building a chart.
 #'
 #' Only the supplied option is checked. The check joins those paths to the
 #' basis and does not walk trusted defaults or scientific cells as rules.
+#' A path absent from the registry is \code{unverified}. It is passed through
+#' and is not invalid. \code{allow_unknown} is retained for callers and does
+#' not reject a native omission. Strict schema refusal of unknown keys remains
+#' \code{vi_config_validate(allow_unknown = FALSE)}.
 #' @param option A named native option list, or NULL.
-#' @param allow_unknown Keep paths the basis does not list. Known paths still
-#'   use their declared type.
-#' @return A data frame of refusals. An empty frame means the supplied option
-#'   satisfies the basis. Unknown paths are included with an empty reason when
-#'   they are kept.
+#' @param allow_unknown Retained for callers. A native omission stays unverified
+#'   in either mode. Known paths still use their declared type.
+#' @return A data frame. Invalid rows have a reason. Unverified rows name the
+#'   path and leave the reason empty. An empty frame means every supplied path
+#'   is a known valid value.
 #' @export
 vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (!is.logical(allow_unknown) || length(allow_unknown) != 1L || is.na(allow_unknown)) {
@@ -335,7 +329,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   }
   empty <- data.frame(
     path = character(), supplied_type = character(), supplied_value = character(),
-    expected = character(), family = character(), reason = character(),
+    expected = character(), family = character(), status = character(), reason = character(),
     suggestion = character(), parameter_id = character(), stringsAsFactors = FALSE
   )
   if (!length(rows)) return(empty)
@@ -374,9 +368,6 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   allowed_rule_id <- flags$allowed_rule_id
   index_key <- flags$index_key
   known_id <- !is.na(parameter_id)
-  parent_path <- .vi_basis_parent_path(path)
-  parent_rows <- basis$native[data.table::data.table(property_path = parent_path), on = "property_path", nomatch = NA]
-  parent_open <- !is.na(parent_rows$node_open) & parent_rows$node_open == "true"
   type_match <- accepts_any |
     (value_type == "string" & accepts_string) |
     (value_type == "number" & accepts_number) |
@@ -402,9 +393,6 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   open <- is.na(reason)
   finite_hit <- keep(open & !is.na(finite) & !finite)
   reason[finite_hit] <- "non-finite numbers are refused"
-  open <- is.na(reason)
-  unknown_hit <- keep(open & !known_id & !allow_unknown & !parent_open)
-  reason[unknown_hit] <- "unknown option"
   open <- is.na(reason)
   single <- value_type %in% c("string", "number", "boolean")
   reason[keep(open & known_id & single & value_length > 1 & !accepts_array & !accepts_any)] <- "expected a single value"
@@ -442,14 +430,14 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   suggestion[named & reason == "non-finite numbers are refused"] <- "Replace the non-finite number with a finite value."
   suggestion[named & reason == "expected a single value"] <- "Supply one value."
   suggestion[named & reason == "expected an option object"] <- "Supply one declared scalar or a named option object."
-  suggestion[named & reason == "unknown option"] <- "Remove the field, or construct the chart with unknown native fields kept."
   suggestion[named & reason == "value does not match the option schema"] <- "Supply one of the accepted types for this property."
   suggestion[named & reason == "is not an allowed value"] <- "Use one of the listed allowed values."
   below <- named & startsWith(reason, "is below")
   above <- named & startsWith(reason, "is above")
   if (any(below)) suggestion[below] <- paste0("Use a value of at least ", minimum[below], ".")
   if (any(above)) suggestion[above] <- paste0("Use a value of at most ", maximum[above], ".")
-  unknown_keep <- is.na(parameter_id) & (allow_unknown | parent_open)
+  # allow_unknown is accepted above and does not turn a missing row into an error.
+  unknown_keep <- is.na(parameter_id) & is.na(reason)
   refused_keep <- !is.na(reason)
   if (!any(unknown_keep) && !any(refused_keep)) return(empty)
   expected <- ifelse(!is.na(accepted_type) & nzchar(accepted_type), accepted_type, "see types")
@@ -458,14 +446,16 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (any(refused_keep)) {
     parts[[length(parts) + 1L]] <- data.frame(
       path = path[refused_keep], supplied_type = value_type[refused_keep], supplied_value = value_text[refused_keep],
-      expected = expected[refused_keep], family = family_out[refused_keep], reason = reason[refused_keep],
-      suggestion = suggestion[refused_keep], parameter_id = parameter_id[refused_keep], stringsAsFactors = FALSE
+      expected = expected[refused_keep], family = family_out[refused_keep], status = rep("invalid", sum(refused_keep)),
+      reason = reason[refused_keep], suggestion = suggestion[refused_keep],
+      parameter_id = parameter_id[refused_keep], stringsAsFactors = FALSE
     )
   }
   if (any(unknown_keep)) {
     parts[[length(parts) + 1L]] <- data.frame(
       path = path[unknown_keep], supplied_type = value_type[unknown_keep], supplied_value = value_text[unknown_keep],
-      expected = "", family = rep("common", sum(unknown_keep)), reason = "", suggestion = "",
+      expected = "", family = rep("common", sum(unknown_keep)), status = rep("unverified", sum(unknown_keep)),
+      reason = "", suggestion = "Unverified native property. It is not in the ECharts 6.1.0 registry and is passed through unchanged.",
       parameter_id = rep(NA_character_, sum(unknown_keep)), stringsAsFactors = FALSE
     )
   }

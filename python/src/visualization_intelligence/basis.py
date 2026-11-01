@@ -2,8 +2,8 @@
 
 The same atomic tables the R package reads. A supplied option is flattened
 once, then Polars joins, filters, and compares those rows. Scientific arrays
-stay one row. Children of an ECharts ``any`` node that the generator does not
-expand are unknown and are kept when ``allow_unknown`` is true.
+stay one row. A property absent from the registry is unverified: it is kept
+and is not invalid. ``allow_unknown`` does not reject a native omission.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from ._data import VIError
 _VERSION = "1.0.0"
 _COLUMNS = (
     "path", "supplied_type", "supplied_value", "expected", "family",
-    "reason", "suggestion", "parameter_id",
+    "status", "reason", "suggestion", "parameter_id",
 )
 
 
@@ -205,13 +205,6 @@ def _property(path: str) -> str:
     return ".".join(out)
 
 
-def _parent(path: str) -> str:
-    property_path = _property(path)
-    if "." not in property_path:
-        return ""
-    return property_path.rsplit(".", 1)[0]
-
-
 def _index_key(path: str) -> str:
     if "." not in path:
         return path
@@ -219,7 +212,11 @@ def _index_key(path: str) -> str:
 
 
 def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -> pl.DataFrame:
-    """Join one supplied option to the basis. Unknown paths stay when allowed."""
+    """Join one supplied option to the basis.
+
+    A path the registry does not list has status ``unverified`` and an empty
+    reason. ``allow_unknown`` is retained for callers and does not reject it.
+    """
     if not isinstance(allow_unknown, bool):
         raise VIError("CONFIG_BASIS: allow_unknown must be TRUE or FALSE.")
     if option is None:
@@ -244,7 +241,6 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
     }).with_columns([
         pl.col("path").map_elements(_property, return_dtype=pl.Utf8).alias("property_path"),
         pl.col("path").map_elements(_index_key, return_dtype=pl.Utf8).alias("index_key"),
-        pl.col("path").map_elements(_parent, return_dtype=pl.Utf8).alias("parent_path"),
     ])
     known = supplied.join(basis["native"], on="property_path", how="left")
     flags = known.join(basis["flags"], on="parameter_id", how="left")
@@ -253,13 +249,6 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         "accepts_number", "accepts_boolean", "accepts_function",
     ]
     flags = flags.with_columns([pl.col(name).fill_null(False) for name in flag_names])
-    parents = basis["native"].select([
-        pl.col("property_path").alias("parent_path"),
-        (pl.col("node_open") == "true").alias("parent_open"),
-    ])
-    flags = flags.join(parents, on="parent_path", how="left").with_columns(
-        pl.col("parent_open").fill_null(False)
-    )
     flags = flags.with_columns(
         (
             pl.col("accepts_any")
@@ -280,8 +269,6 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         .then(pl.col("hostile"))
         .when(pl.col("finite").eq(False))
         .then(pl.lit("non-finite numbers are refused"))
-        .when(pl.col("parameter_id").is_null() & pl.lit(not allow_unknown) & ~pl.col("parent_open"))
-        .then(pl.lit("unknown option"))
         .when(known_row & pl.col("value_type").is_in(["string", "number", "boolean"]) & (pl.col("value_length") > 1) & ~pl.col("accepts_array") & ~pl.col("accepts_any"))
         .then(pl.lit("expected a single value"))
         .when(known_row & (pl.col("value_type") == "array") & (pl.col("element_type") != "object") & ~pl.col("accepts_array") & ~pl.col("accepts_any"))
@@ -325,22 +312,25 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         pl.when(pl.col("reason") == "non-finite numbers are refused").then(pl.lit("Replace the non-finite number with a finite value."))
         .when(pl.col("reason") == "expected a single value").then(pl.lit("Supply one value."))
         .when(pl.col("reason") == "expected an option object").then(pl.lit("Supply one declared scalar or a named option object."))
-        .when(pl.col("reason") == "unknown option").then(pl.lit("Remove the field, or construct the chart with unknown native fields kept."))
         .when(pl.col("reason") == "value does not match the option schema").then(pl.lit("Supply one of the accepted types for this property."))
         .when(pl.col("reason") == "is not an allowed value").then(pl.lit("Use one of the listed allowed values."))
         .when(pl.col("reason").str.starts_with("is below")).then(pl.format("Use a value of at least {}.", pl.col("minimum")))
         .when(pl.col("reason").str.starts_with("is above")).then(pl.format("Use a value of at most {}.", pl.col("maximum")))
+        .when(pl.col("parameter_id").is_null() & pl.col("reason").is_null()).then(pl.lit(
+            "Unverified native property. It is not in the ECharts 6.1.0 registry and is passed through unchanged."
+        ))
         .otherwise(pl.lit(""))
         .alias("suggestion")
     )
-    unknown = flags.filter(pl.col("parameter_id").is_null() & (pl.lit(allow_unknown) | pl.col("parent_open"))).select([
+    unknown = flags.filter(pl.col("parameter_id").is_null() & pl.col("reason").is_null()).select([
         pl.col("path"),
         pl.col("value_type").alias("supplied_type"),
         pl.col("value_text").alias("supplied_value"),
         pl.lit("").alias("expected"),
         pl.lit("common").alias("family"),
+        pl.lit("unverified").alias("status"),
         pl.lit("").alias("reason"),
-        pl.lit("").alias("suggestion"),
+        pl.col("suggestion"),
         pl.lit(None, dtype=pl.Utf8).alias("parameter_id"),
     ])
     refused = flags.filter(pl.col("reason").is_not_null()).select([
@@ -349,6 +339,7 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         pl.col("value_text").alias("supplied_value"),
         pl.when(pl.col("accepted_type").fill_null("") != "").then(pl.col("accepted_type")).otherwise(pl.lit("see types")).alias("expected"),
         pl.col("family").fill_null("common"),
+        pl.lit("invalid").alias("status"),
         pl.col("reason"),
         pl.col("suggestion"),
         pl.col("parameter_id"),

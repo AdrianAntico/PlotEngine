@@ -40,11 +40,45 @@ test_that("diagnosis refuses known bad values and keeps unknown native fields", 
   data <- vi_config_diagnose(list(series = list(list(data = c(1, Inf)))))
   expect_true(any(data$path == "series[0].data" & data$reason == "non-finite numbers are refused"))
   kept <- vi_config_diagnose(list(customFutureOption = 1), allow_unknown = TRUE)
-  expect_true(any(kept$path == "customFutureOption" & !nzchar(kept$reason)))
-  refused <- vi_config_diagnose(list(customFutureOption = 1), allow_unknown = FALSE)
-  expect_true(any(refused$path == "customFutureOption" & refused$reason == "unknown option"))
+  expect_true(any(kept$path == "customFutureOption" & kept$status == "unverified" & !nzchar(kept$reason)))
+  also_kept <- vi_config_diagnose(list(customFutureOption = 1), allow_unknown = FALSE)
+  expect_true(any(also_kept$path == "customFutureOption" & also_kept$status == "unverified" & !nzchar(also_kept$reason)))
+  nested <- vi_config_diagnose(list(title = list(textStyle = list(fontSize = list(1, 2), futureFlag = TRUE))))
+  expect_true(any(nested$path == "title.textStyle.fontSize" & nested$status == "invalid"))
+  expect_true(any(nested$path == "title.textStyle.futureFlag" & nested$status == "unverified" & !nzchar(nested$reason)))
   span <- vi_config_diagnose(list(yAxis = list(min = 5, max = 1)))
   expect_true(any(grepl("cannot exceed", span$reason)))
+})
+
+test_that("unknown native options pass through and known mistakes still refuse", {
+  dt <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
+  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  expect_error(Lines(dt, x = "x", y = "y", not_a_parameter = 1), "unused argument")
+  chart <- vi_customize(chart, native = list(
+    customFutureOption = list(enabled = TRUE),
+    title = list(textStyle = list(fontSize = 18, futureFlag = 1)),
+    series = list(list(itemStyle = list(color = "#112233", futureGlow = 2)))
+  ))
+  option <- vi_plot_option(chart)
+  expect_true(option$customFutureOption$enabled)
+  expect_identical(option$title$textStyle$fontSize, 18)
+  expect_identical(option$title$textStyle$futureFlag, 1)
+  expect_identical(option$series[[1]]$itemStyle$color, "#112233")
+  expect_identical(option$series[[1]]$itemStyle$futureGlow, 2)
+  expect_identical(option$title$text, "Line")
+  before <- option
+  expect_error(
+    vi_customize(chart, native = list(title = list(text = c("a", "b")))),
+    "CONFIG_INVALID"
+  )
+  expect_identical(vi_plot_option(chart), before)
+  file <- tempfile(fileext = ".rds")
+  on.exit(unlink(file), add = TRUE)
+  vi_save(chart, file)
+  restored <- vi_open(file)
+  expect_true(vi_plot_option(restored)$customFutureOption$enabled)
+  expect_identical(vi_plot_option(restored)$title$textStyle$futureFlag, 1)
+  expect_identical(vi_plot_option(restored)$series[[1]]$itemStyle$futureGlow, 2)
 })
 
 test_that("an invalid native edit is refused and the chart stays unchanged", {

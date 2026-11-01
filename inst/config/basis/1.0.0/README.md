@@ -13,4 +13,8 @@ Public discovery:
 
 Ordinary construction joins the parameters the caller supplied. Trusted defaults and generated presentation are merged without a schema walk. A supplied theme object is diagnosed the same way: its option, and its axis and series roles wrapped as one axis and one series. `vi_resolve_config()` remains the on-demand full schema diagnostic.
 
-Two checks happen before the join, because they classify the supplied value rather than a rule row: hostile host values, and one finite scan of a supplied numeric array. Children of an ECharts `any` node that has no referenced properties, such as `tooltip.textStyle.color`, are not expanded. The chart path keeps those unknown fields. High-level constraints such as heatmap palette length stay with the argument checks that already refuse them. Native minimum/maximum comparisons run in the relational diagnose.
+A native property that is absent from these tables is unverified. Construction keeps that property unchanged and does not treat the omission as invalid. `allow_unknown` does not change that result. High-level constructor arguments that are not in the function signature are still refused. `vi_config_validate(allow_unknown = FALSE)` remains the strict on-demand schema check.
+
+Known nested properties are registered, including children recovered from option objects that the compiled schema had collapsed to an open value, and the nested keys of each concrete series type. A key that is still absent, including an option added by a newer ECharts build, stays unverified and is passed through.
+
+Two checks happen before the join, because they classify the supplied value rather than a rule row: hostile host values, and one finite scan of a supplied numeric array. High-level constraints such as heatmap palette length stay with the argument checks that already refuse them. Native minimum/maximum comparisons run in the relational diagnose.
