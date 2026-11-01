@@ -56,7 +56,7 @@
  paste0(css,"@container ",container," (max-width:560px){",rules(phone=TRUE),"}")
 }
 .vi_layout_board_html <- function(x) {
- key<-.vi_composition_id("vi-layout-");container<-gsub("-","",key);opt<-x$layout_options
+ key<-if(is.null(x$layout_id)).vi_composition_id("vi-layout-") else x$layout_id;container<-gsub("-","",key);opt<-x$layout_options
  heights<-vapply(x$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))400 else h},1)
  css<-paste0(".vi-layout-frame{container-type:inline-size;width:100%;padding:12px;background:var(--vi-canvas,#f5f7fb);box-sizing:border-box;border-radius:16px;}",
  ".vi-layout-grid{display:grid;align-items:stretch;min-width:0;}",
@@ -77,9 +77,10 @@
   do.call(htmltools::tags$section,c(attrs,list(body)))
  })
  widgets<-lapply(x$panels,function(p)p$widget)
- htmltools::browsable(htmltools::tagList(htmltools::tags$style(htmltools::HTML(css)),
+ dependency<-htmltools::htmlDependency("vi-layout","1.0.0",src=c(file=system.file("htmlwidgets/lib/vi-live",package="VisualizationIntelligence")),script="vi-layout.js")
+ htmltools::browsable(htmltools::attachDependencies(htmltools::tagList(htmltools::tags$style(htmltools::HTML(css)),
   htmltools::tags$div(class="vi-layout-frame",style=paste0("container-name:",container,";",.vi_composition_style(widgets)),
-  htmltools::tags$div(id=key,class="vi-layout-grid",cells))))
+  htmltools::tags$div(id=key,class="vi-layout-grid",cells))),dependency))
 }
 #' Edit one retained layout child
 #' @param display Existing Display/vi_board.
@@ -121,8 +122,9 @@
 #' Inspect retained composition layout metadata
 #' @param display Existing Display/vi_board.
 #' @export
-vi_layout_inspect <- function(display) {
+vi_layout_inspect <- function(display,session=NULL) {
  if(!inherits(display,"vi_board")) .vi_layout_error("requires an existing board")
+ if(!is.null(session))return(session$input[[paste0(display$layout_id,"_layout")]])
  list(binding="retained; not live browser state",columns=display$columns,layout=display$layout_options,
  panels=lapply(seq_along(display$panels),function(i)list(id=if(is.null(display$layout_options))paste0("view_",i) else display$layout_options$ids[i],height=display$panels[[i]]$height)))
 }
@@ -131,15 +133,40 @@ vi_layout_inspect <- function(display) {
 #' @param display Existing named Display/board.
 #' @param layout,widths,breakpoints,columns Existing placement settings; omission preserves.
 #' @export
-vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns=NULL,aspects=NULL) {
+vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns=NULL,aspects=NULL,session=NULL,view=NULL,gap=NULL,min_column=NULL,row_height=NULL) {
  if(!inherits(display,"vi_board")||is.null(display$layout_options)) .vi_layout_error("requires named Display")
+ if(!is.null(view)){
+  path<-if(is.list(view))view else as.list(view)
+  if(!length(path)) .vi_layout_error("view must select a nested board")
+  at<-if(is.character(path[[1]]))match(path[[1]],display$layout_options$ids) else path[[1]]
+  if(!is.numeric(at)||length(at)!=1||is.na(at)||at!=floor(at)||at<1||at>length(display$panels)) .vi_layout_error("unknown panel id/index")
+  child<-display$panels[[at]]$widget
+  if(!inherits(child,"vi_board")) .vi_layout_error("view must select a nested board")
+  fields<-setdiff(names(match.call())[-1],c("display","view"))
+  args<-mget(fields,envir=environment(),inherits=FALSE)
+  child<-do.call(vi_relayout,c(list(display=child,view=if(length(path)>1)path[-1] else NULL),args))
+  display$panels[[at]]$chart<-child;display$panels[[at]]$widget<-child
+  return(display)
+ }
  o<-display$layout_options
+ if(!missing(gap))o$gap<-gap
+ if(!missing(min_column))o$min_column<-min_column
+ if(!missing(row_height))o$row_height<-row_height
  if(!missing(aspects))o$aspects<-aspects
  if(!missing(layout))o$layout<-layout
  if(!missing(widths))o$widths<-widths
  if(!missing(breakpoints))o$breakpoints<-breakpoints
  if(!missing(columns))display$columns<-.vi_board_positive(columns,"columns")
  display$layout_options<-do.call(.vi_layout_options,c(list(n=length(display$panels)),o))
+ if(!is.null(session)){
+  if(!missing(aspects)) .vi_layout_error("live aspect-wrapper changes require an explicit remount")
+  if(is.null(display$layout_id)||!is.function(session$sendCustomMessage)) .vi_layout_error("live relayout requires a current board and Shiny session")
+  heights<-vapply(display$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))400 else h},1)
+  key<-display$layout_id;container<-gsub("-","",key)
+  session$sendCustomMessage("vi-layout",list(id=key,panels=unname(o$ids),
+   css=.vi_layout_rules(paste0("#",key),container,display$layout_options,display$columns,heights),
+   timeout_ms=10000,request=.vi_composition_id("layout-request-")))
+ }
  display
 }
 #' Facet an existing chart using supplied columns and existing partition contracts

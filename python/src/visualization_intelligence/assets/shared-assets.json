@@ -54,6 +54,10 @@
     "LICENSE.echarts-gl": {
       "source": "inst/htmlwidgets/lib/echarts-gl-2.1.0/LICENSE",
       "sha256": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32"
+    },
+    "vi-layout.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-layout.js",
+      "sha256": "73f0ca2b01cc55795dfa0ddb3f2a240a1c53166c351cd7b03492a25b028a9256"
     }
   }
 }

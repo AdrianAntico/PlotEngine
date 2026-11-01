@@ -257,6 +257,7 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
       gap = gap,
       mode = mode,
       frame = frame,
+      layout_id = .vi_composition_id("vi-layout-"),
       layout_options = placement_options
     ),
     class = c("vi_board", "list")

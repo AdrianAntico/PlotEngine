@@ -42,7 +42,7 @@ class LiveSession:
         self._sequence=0;self._inflight=set();self._waiters={};self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False
         self._templates=dict(enumerate(_flatten_charts(chart)));self._chart_count=len(self._templates)
         self._layout=_layout_signature(chart);self._page_generation=0;self._delivery=Lock()
-        self._template_pending={};self._template_versions={}
+        self._template_pending={};self._template_versions={};self._layout_updates={};self._layout_unknown=False
         owner=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
@@ -165,6 +165,10 @@ class LiveSession:
     def _valid_index(self,index):
         return type(index) is int and 0<=index<self._chart_count
     def _retain_ack(self,sequence,ok):
+        layout=self._layout_updates.pop(sequence,None)
+        if layout is not None:
+            if ok:self.chart=layout[1];self._layout=_layout_signature(layout[1])
+            self._layout_unknown=not ok
         pending=self._template_pending.pop(sequence,None)
         if not pending:return
         updates,expected=pending
@@ -237,7 +241,7 @@ class LiveSession:
         current=self.state(index=index,timeout=max(.001,end-time.monotonic()))
         if current.get('status') not in ('mounted','applied') or current.get('recovery_required') or not current.get('chart_id'):raise VIError('VI_NOT_READY: browser did not acknowledge a healthy current instance')
         return current
-    def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,_context=None,**values) -> dict:
+    def _send(self,op: str,*,index: int=0,timeout: float=10,_retain=None,_expected=None,_context=None,_layout_update=None,**values) -> dict:
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         end=time.monotonic()+max(0,timeout)
         # Serialize admissions, not ACKs/events/closure. The lifecycle condition
@@ -263,18 +267,22 @@ class LiveSession:
                 # overtake us; ACKs can only release existing capacity.
                 if self._closed:raise RuntimeError('VI_CLOSED: session closed')
                 if _context is not None:self._navigation_guard(_context)
+                if _layout_update is not None:
+                    if self._inflight:raise VIError('VI_LAYOUT_PENDING: complete earlier operations before relayout')
+                    if self.chart is not _layout_update[0]:raise VIError('VI_LAYOUT_CONTEXT: layout changed during admission; retry')
                 # Encoding cannot be interrupted. Refuse an expired positive
                 # budget before assigning identity or committing any ownership.
                 # timeout=0 still permits immediate admission without ACK wait.
                 if timeout>0 and time.monotonic()>=end:
                     raise TimeoutError('VI_ADMISSION_TIMEOUT: command not queued; retry with a longer timeout for encoding and acknowledgement')
                 self._sequence=seq
+                if _layout_update is not None:self._layout_updates[seq]=_layout_update
                 if _retain is not None:self._template_pending[seq]=(_retain,_expected)
                 completion=[];self._waiters[seq]=completion
                 self._inflight.add(seq)
                 try:self._commands.put_nowait(wire)
                 except Exception as e:
-                    self._template_pending.pop(seq,None)
+                    self._template_pending.pop(seq,None);self._layout_updates.pop(seq,None)
                     self._inflight.discard(seq);self._waiters.pop(seq,None)
                     raise RuntimeError('VI_QUEUE: pending command limit reached') from e
                 self._cv.notify_all()
@@ -313,6 +321,47 @@ class LiveSession:
                 index=offset;break
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         return index
+    def relayout(self, *, view: Any=_UNSET, timeout: float=10, **placement) -> dict:
+        """Change one mounted board's placement without replacing any chart.
+
+        view is a stable nested path to a board. Leaves, panel order, aspect
+        wrappers and scientific state remain unchanged. Receipts distinguish
+        genuine native finished from unchanged geometry and hidden views.
+        """
+        from .experience import Composition
+        from ._layout import board_css,height_hint
+        if set(placement)&{'aspects','ids'}:raise VIError('VI_LAYOUT: live aspect-wrapper or panel identity changes require an explicit remount')
+        with self._cv:
+            if self._inflight:raise VIError('VI_LAYOUT_PENDING: complete admitted operations first')
+            source=self.chart
+        path=[] if view is _UNSET else list(view) if isinstance(view,(list,tuple)) else [view]
+        node=source;indices=[]
+        for part in path:
+            if not isinstance(node,Composition):raise VIError('VI_LAYOUT: view must select a board')
+            index,tail=node._view_child(part);indices.append(index);node=node.charts[index]
+        if not isinstance(node,Composition) or node.kind!='board':raise VIError('VI_LAYOUT: select a mounted board')
+        edited=node.relayout(**placement)
+        def replace(parent,remaining):
+            if not remaining:return edited
+            index=remaining[0];children=list(parent.charts);children[index]=replace(children[index],remaining[1:])
+            return Composition(children,kind=parent.kind,columns=parent.columns,titles=parent.titles,width=parent.width,
+                               height=parent.height,label=parent.label,**parent._placement_args)
+        updated=replace(source,indices)
+        # Match the existing renderer's composition preorder identity.
+        group=0;target=None
+        def walk(parent,current=()):
+            nonlocal group,target
+            if not isinstance(parent,Composition):return
+            number=group;group+=1
+            if current==tuple(indices):target=number
+            for i,child in enumerate(parent.charts):walk(child,current+(i,))
+        walk(source)
+        key='vi-layout-'+str(target);container='viContainer'+str(target)
+        heights=[edited.height if type(edited.height) in (int,float) else height_hint(x) for x in edited.charts]
+        css=board_css('#'+key,container,edited._placement_args,edited.columns,heights)
+        return self._send('layout',timeout=timeout,_layout_update=(source,updated),
+                          placement=dict(id=key,panels=edited.ids,css=css,timeout_ms=max(1,int(timeout*900))))
+
     def update(self,chart: Chart,*,index: int=0,view: Any=_UNSET,timeout: float=10) -> dict:
         """Update one chart, or all leaves of the same mounted display layout.
 
@@ -321,7 +370,7 @@ class LiveSession:
         before structural edits when its observed scientific position is wanted.
 
         Displays delegate to update_many: receipts remain per output and are
-        not transactional. DOM layout changes require a new display session.
+        not transactional. Use relayout() for placement-only changes on existing boards.
         """
         target=self._view_index(view,index)
         from .experience import Composition
@@ -344,6 +393,7 @@ class LiveSession:
         if type(capture_position) is not bool:raise VIError('VI_SNAPSHOT: capture_position requires a boolean')
         with self._cv:
             if self._closed:raise RuntimeError('VI_CLOSED: session closed')
+            if self._layout_unknown:raise VIError('VI_LAYOUT_CONTEXT: relayout was not verified; retry relayout or reopen the session')
             if self._inflight:raise VIError('VI_SNAPSHOT_PENDING: wait for admitted operations to complete')
             leaves=[self._templates.get(i) for i in range(self._chart_count)]
             versions=dict(self._template_versions)

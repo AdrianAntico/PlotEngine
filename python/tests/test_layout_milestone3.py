@@ -87,3 +87,51 @@ def test_aspect_viewport_uses_existing_native_chart_without_axis_edits():
  assert 'aspect-ratio:1' in w.to_html()
  with pytest.raises(vi.VIError,match='VI_LAYOUT'):vi.Display(main=a,aspects={'absent':1})
  with pytest.raises(vi.VIError,match='VI_LAYOUT'):vi.Display(main=a,aspects={'main':True})
+
+def test_live_relayout_uses_css_only_and_retains_on_ack(tmp_path):
+ from concurrent.futures import ThreadPoolExecutor
+ from test_live_ordering import command,ack
+ _,a,b=charts();w=vi.Display(main=a,support=vi.Display(first=a,second=b))
+ with w.serve() as live,ThreadPoolExecutor(max_workers=1) as pool:
+  request=pool.submit(live.relayout,view='support',columns=1)
+  packet=command(live)
+  assert packet['op']=='layout' and packet['placement']['id']=='vi-layout-1'
+  assert packet['placement']['panels']==['first','second']
+  assert 'dataset' not in packet and 'chart' not in packet and 'option' not in packet
+  assert live.chart is w
+  ack(live,packet);request.result(timeout=3)
+  snapshot=live.snapshot()
+  assert snapshot.charts[1].columns==1
+  assert snapshot.charts[0] is a and snapshot.charts[1].charts[1] is b
+  assert vi.open_chart(snapshot.save(tmp_path/'relayout.vi')).to_spec()==snapshot.to_spec()
+  with pytest.raises(vi.VIError,match='VI_LAYOUT'):live.relayout(aspects={'main':1})
+  with pytest.raises(vi.VIError,match='VI_LAYOUT'):live.relayout(view='main',columns=2)
+
+def test_live_relayout_late_receipt_retains_and_failed_receipt_refuses_capture():
+ from test_live_ordering import command,ack
+ _,a,b=charts();w=vi.Display(main=a,side=b)
+ with w.serve() as live:
+  with pytest.raises(TimeoutError):live.relayout(columns=1,timeout=0)
+  packet=command(live);assert live.chart is w
+  ack(live,packet)
+  assert live.snapshot().columns==1
+  with pytest.raises(TimeoutError):live.relayout(columns=2,timeout=0)
+  packet=command(live)
+  import urllib.request,json
+  url=live.url+'ack'
+  urllib.request.urlopen(urllib.request.Request(url,json.dumps(dict(sequence=packet['sequence'],ok=False,error='native timeout')).encode(),{'Content-Type':'application/json'})).read()
+  with pytest.raises(vi.VIError,match='VI_LAYOUT_CONTEXT'):live.snapshot()
+
+def test_captured_selection_restore_keeps_complete_layout(tmp_path):
+ from visualization_intelligence.core import _restore_archive_view_state
+ _,a,b=charts();a._selection_keys=('supplied-unit',)
+ w=vi.Display(main=a,support=vi.Display(first=a,second=b,columns=1),
+              layout=['main main support'],row_height=180,breakpoints={900:['main support']})
+ r=vi.open_chart(w.save(tmp_path/'selected-layout.vi'))
+ assert r.to_spec()==w.to_spec()
+ assert r.charts[0]._selection_keys==('supplied-unit',)
+ assert r.charts[1].charts[0]._selection_keys==('supplied-unit',)
+ assert r.charts[1].ids==['first','second']
+ edited=w.update(data_refs={'view_0_primary':a.data()}) if 'view_0_primary' in w.data_refs else w.update(data_refs={next(iter(w.data_refs)):a.data()})
+ assert edited.to_spec()['args']==w.to_spec()['args']
+ assert edited.charts[1].to_spec()['args']==w.charts[1].to_spec()['args']

@@ -175,7 +175,7 @@ def _restore_archive_view_state(chart,state):
     if isinstance(chart,Composition):
         if set(state)!={'version','children'} or not isinstance(state['children'],list) or len(state['children'])!=len(chart.charts):
             raise VIError('VI_VIEW_STATE: saved view layout does not match the retained display')
-        return Composition([_restore_archive_view_state(c,v) for c,v in zip(chart.charts,state['children'])],kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label)
+        return Composition([_restore_archive_view_state(c,v) for c,v in zip(chart.charts,state['children'])],kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,**chart._placement_args)
     keys=state.get('selection')
     if set(state)!={'version','selection'} or not isinstance(keys,list) or any(not isinstance(k,str) for k in keys):
         raise VIError('VI_VIEW_STATE: selected identity keys must be strings')
@@ -193,7 +193,7 @@ def _compile_data_update(chart, specification, datasets):
     def reconcile(before,after):
         if isinstance(before,Composition):
             return Composition([reconcile(a,b) for a,b in zip(before.charts,after.charts)],kind=after.kind,
-                columns=after.columns,titles=after.titles,height=before.height,width=before.width,label=after.label)
+                columns=after.columns,titles=after.titles,height=before.height,width=before.width,label=after.label,**after._placement_args)
         if before._frames:
             key=before._frames['keys'][before._frames['index']-1]
             try:position=after._frames['keys'].index(key)+1
