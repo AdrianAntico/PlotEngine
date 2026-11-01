@@ -131,3 +131,17 @@ Remaining limits include live DOM relayout, merged legends/controllers, fixed-sc
 Use aspects={"triangle": 1} in Python or aspects=list(triangle=1) in R to keep a leaf viewport square. The value is width/height, not a scientific scale. It adds a CSS viewport around the existing chart, preserving native axes, coordinates and renderer lifecycle; it does not infer geometric projection. Nested compositions refuse aspect assignment: apply it to the intended leaf. Existing child heights remain minimum spatial requirements. An aspect-constrained viewport may leave quiet unused card space instead of stretching the scientific geometry.
 
 The scientific-layout examples consume explicitly labeled fixture coordinates and supplied interval endpoints through existing Surface3D, Forest and R Ternary constructors. Python Ternary is unavailable at the accepted checkpoint; no Milestone2 family is invented here.
+
+## Actual installed layouts
+
+![Six existing themes in the same composition](../man/figures/milestone-3/six-themes.jpg)
+
+![Installed desktop bento](../man/figures/milestone-3/desktop.png)
+
+| Phone reflow | Installed R tablet |
+|---|---|
+| ![Phone](../man/figures/milestone-3/phone.png) | ![R tablet](../man/figures/milestone-3/r-tablet.png) |
+
+![Existing scientific families in an asymmetric layout](../man/figures/milestone-3/scientific.png)
+
+All marks are actual installed native output. The contact sheet only labels/scales those screenshots. Fixtures are explicitly illustrative, not estimated optimization or uncertainty results. The square viewport preserves its authored CSS proportion; chart-owner native axis geometry remains separate.
