@@ -8,7 +8,7 @@ import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
 from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals, paint_cartesian3d, paint_candles, paint_supplied_families
-from .charts import Bars, Lines, layer
+from .charts import Bars, Lines, layer, _pick, _mapping_aliases
 
 
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
@@ -108,22 +108,29 @@ def _geometry(dt,x,y,z,kind,*,name,symbol_size: int = 7,**settings):
     c._metadata['display']=dict(projection=view.get('projection'),alpha=view.get('alpha'),beta=view.get('beta'),distance=view.get('distance'),rule='display box and camera only; supplied coordinates are not rescaled, interpolated, or normalized')
     return c
 
-def Surface3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,design: dict | str | None = None,
+def Surface3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,*,data=None,title: str | None = None,design: dict | str | None = None,
               registry: DesignRegistry | None = None,native: dict | None = None,**settings) -> Chart:
+    """Supplied surface coordinates. ``Surface3D(data, x, y, z)`` names the table either way."""
+    dt=_pick(dt, data, 'data');x=_pick(x, None, 'x');y=_pick(y, None, 'y');z=_pick(z, None, 'z')
     return _geometry(dt,x,y,z,'surface',name='Surface3D',title=title,design=design,registry=registry,native=native,**settings)
 
-def Points3D(dt: Any,x: str,y: str,z: str,*,symbol_size: float = 18,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+def Points3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,*,data=None,symbol_size: float = 18,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+    dt=_pick(dt, data, 'data');x=_pick(x, None, 'x');y=_pick(y, None, 'y');z=_pick(z, None, 'z')
     return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,symbol_size=symbol_size,**settings)
 
-def Path3D(dt: Any,x: str,y: str,z: str,*,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+def Path3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,*,data=None,title: str | None = None,native: dict | None = None,**settings) -> Chart:
+    dt=_pick(dt, data, 'data');x=_pick(x, None, 'x');y=_pick(y, None, 'y');z=_pick(z, None, 'z')
     return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)
 
-def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: str | None=None,title=None,**settings) -> Chart:
+def Vectors3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,xend: str | None=None,yend: str | None=None,zend: str | None=None,*,data=None,id: str | None=None,title=None,**settings) -> Chart:
     """Supplied Cartesian segments plus endpoint marks, as in the R foundation.
 
     ECharts-GL lines3D is globe/geo3D-only. Cartesian vectors therefore use
     line3D per segment and one scatter3D endpoint series; no scientific estimates.
     """
+    dt=_pick(dt, data, 'data')
+    x=_pick(x, None, 'x');y=_pick(y, None, 'y');z=_pick(z, None, 'z')
+    xend=_pick(xend, None, 'xend');yend=_pick(yend, None, 'yend');zend=_pick(zend, None, 'zend')
     d=frame(dt);names=[x,y,z,xend,yend,zend];s,_=transport(d,names)
     if id:columns(d,[id])
     ids=d[id].to_list() if id else list(range(1,d.height+1))
@@ -147,7 +154,7 @@ def Vectors3D(dt: Any,x: str,y: str,z: str,xend: str,yend: str,zend: str,*,id: s
 _INTERVAL=library_js("""function(p,api){var ink=api.visual('color')||'#2563eb';var n=p.dataInsideLength;if(typeof n!=='number'||!isFinite(n))n=1;var w=3.1,cap=7,r=6.5;if(n>80){w=1.2;cap=3;r=3;}else if(n>24){w=1.7;cap=4;r=4;}else if(n>8){w=2.35;cap=5.5;r=5;}var c=api.value(1),a=api.coord([api.value(2),c]),b=api.coord([api.value(3),c]),m=api.coord([api.value(0),c]);var shaft={stroke:ink,lineWidth:w,lineCap:'round'};return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:shaft},{type:'line',shape:{x1:a[0],y1:a[1]-cap,x2:a[0],y2:a[1]+cap},style:shaft},{type:'line',shape:{x1:b[0],y1:b[1]-cap,x2:b[0],y2:b[1]+cap},style:shaft},{type:'circle',shape:{cx:m[0],cy:m[1],r:r},style:{fill:ink}}]};}""")
 _RELATION_TIP=library_js("function(p){var d=p.data||{};var edge=p.dataType==='edge'||(d.source!=null&&d.target!=null&&d.name==null);if(edge){var text=(d.source||'')+' -> '+(d.target||'');if(d.value!==undefined&&d.value!==null)text=text+': '+d.value;return text;}return d.name||p.name||'';}")
 
-def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,reference: float | None = None,
+def Forest(dt: Any=None,label: str | None=None,estimate: str | None=None,lower: str | None=None,upper: str | None=None,*,data=None,title=None,reference: float | None = None,
            keys: str | list[str] | None = None, selection_group: str | None = None,
            selection: str = 'multiple', selection_scope: str = 'row',
            tooltip_fields: list[str] | None = None, width: str | int = '100%', height: str | int | None = None, **settings) -> Chart:
@@ -155,7 +162,11 @@ def Forest(dt: Any,label: str,estimate: str,lower: str,upper: str,*,title=None,r
 
     Estimates and bounds are supplied; no interval or confidence level is inferred.
     Named identity arguments match ordinary charts and survive save/open/evolve.
+    ``Forest(data, label, estimate, lower, upper)`` names the table either way.
     """
+    dt=_pick(dt, data, 'data')
+    label=_pick(label, None, 'label');estimate=_pick(estimate, None, 'estimate')
+    lower=_pick(lower, None, 'lower');upper=_pick(upper, None, 'upper')
     if keys is not None and (not isinstance(keys,(str,list,tuple)) or isinstance(keys,str) and not keys or isinstance(keys,(list,tuple)) and any(not isinstance(n,str) or not n for n in keys)):
         raise VIError('VI_SELECTION: keys requires explicit column names')
     if selection not in ('multiple','single','none') or selection_scope not in ('row','entity'):
@@ -369,8 +380,13 @@ def _candle_tooltip(open_name: str, close_name: str, low_name: str, high_name: s
     )
 
 
-def Candles(dt: Any,XVar: str,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,title=None,**settings) -> Chart:
-    """Supplied OHLC. Missing rows stay gaps. Periods are not filled and no indicator is added."""
+def Candles(dt: Any=None,XVar: str | None=None,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,data=None,x: str | None=None,title=None,**settings) -> Chart:
+    """Supplied OHLC. Missing rows stay gaps. Periods are not filled and no indicator is added.
+
+    ``Candles(data, x)`` uses columns named open, close, low, and high unless those names are passed.
+    """
+    dt=_pick(dt, data, 'data')
+    XVar=_pick(XVar, x, 'x')
     names=[XVar, Open, Close, Low, High]
     if any(not isinstance(n, str) or not n for n in names) or len(set(names))!=5:
         raise VIError('VI_OHLC: select four distinct OHLC columns and a separate category column')
@@ -426,8 +442,15 @@ def Candles(dt: Any,XVar: str,Open: str='open',Close: str='close',Low: str='low'
     return chart
 
 
-def Pie(dt: Any,LabelVar: str,ValueVar: str,*,hole=0,rose=False,title=None,**settings) -> Chart:
-    """Supplied slice names and values. A hole is the inner radius. No share or total is computed."""
+def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=None,label: str | None=None,value: str | None=None,hole=0,rose=False,title=None,**settings) -> Chart:
+    """Supplied slice names and values. A hole is the inner radius. No share or total is computed.
+
+    ``Pie(data, label, value)`` is the same chart as ``Pie(dt, LabelVar, ValueVar)``.
+    ``labels`` still means whether to draw slice text, not the name column.
+    """
+    dt=_pick(dt, data, 'data')
+    LabelVar=_pick(LabelVar, label, 'label')
+    ValueVar=_pick(ValueVar, value, 'value')
     import math
     if type(hole) is bool or not isinstance(hole,(int,float)) or not math.isfinite(hole) or hole<0 or hole>90:
         raise VIError('VI_PIE: hole is an inner radius from 0 to 90')
@@ -645,7 +668,10 @@ def _paint_sankey(option: dict, colors) -> dict:
     return dict(option, series=painted)
 
 
-def Sankey(dt: Any,source: str,target: str,value: str,*,title=None,**settings) -> Chart:
+def Sankey(dt: Any=None,source: str | None=None,target: str | None=None,value: str | None=None,*,data=None,title=None,**settings) -> Chart:
+    """Supplied source, target, and value. ``Sankey(data, source, target, value)`` names the table either way."""
+    dt=_pick(dt, data, 'data')
+    source=_pick(source, None, 'source');target=_pick(target, None, 'target');value=_pick(value, None, 'value')
     d=frame(dt);s,_=transport(d,[source,target,value]);names=list(dict.fromkeys(s[source]+s[target]))
     links=[dict(source=a,target=b,value=v,tooltip=dict(formatter=f'{a} -> {b}: {v}')) for a,b,v in zip(s[source],s[target],s[value])]
     gap=18 if len(names)<=6 else 12 if len(names)<=16 else 8
@@ -676,8 +702,18 @@ def _paint_box(chart: Chart) -> None:
     if _native_at(user, 0, 'itemStyle', 'borderWidth') is None:style['borderWidth']=1.5
 
 
-def Boxes(dt: Any,LabelVar: str,Lower: str,Q1: str,Median: str,Q3: str,Upper: str,*,title=None,**settings) -> Chart:
-    """Plot five supplied summaries. No quantiles or outliers are estimated."""
+def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str | None=None,Median: str | None=None,Q3: str | None=None,Upper: str | None=None,*,data=None,label: str | None=None,lower: str | None=None,q1: str | None=None,median: str | None=None,q3: str | None=None,upper: str | None=None,title=None,**settings) -> Chart:
+    """Plot five supplied summaries. No quantiles or outliers are estimated.
+
+    ``Boxes(data, label, lower, q1, median, q3, upper)`` is the same chart as the long names.
+    """
+    dt=_pick(dt, data, 'data')
+    LabelVar=_pick(LabelVar, label, 'label')
+    Lower=_pick(Lower, lower, 'lower')
+    Q1=_pick(Q1, q1, 'q1')
+    Median=_pick(Median, median, 'median')
+    Q3=_pick(Q3, q3, 'q3')
+    Upper=_pick(Upper, upper, 'upper')
     d=frame(dt);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
     option=dict(tooltip=dict(trigger='item',confine=True),xAxis=dict(type='category',data=s[LabelVar]),yAxis=dict(type='value'),
                 series=[dict(id='vi:boxes',name='Supplied summary',type='boxplot',boxWidth=[8,42],itemStyle=dict(borderWidth=1.5),emphasis=dict(focus='self'),
@@ -750,7 +786,7 @@ def _column_name(value, label: str) -> str:
     return value
 
 
-def Diagnostics(dt: Any,XVar: str,YVar: str,*,kind: str='residuals',title=None,**settings) -> Chart:
+def Diagnostics(dt: Any=None,XVar: str | None=None,YVar: str | None=None,*,data=None,x: str | None=None,y: str | None=None,kind: str='residuals',title=None,**settings) -> Chart:
     """Show supplied residual, calibration or ROC coordinates without fitting.
 
     Residuals stay points. A dashed line at 0 is the residual origin, not a fit.
@@ -758,6 +794,7 @@ def Diagnostics(dt: Any,XVar: str,YVar: str,*,kind: str='residuals',title=None,*
     supplied coordinate is already inside it. No area is drawn under a ROC.
     """
     from .charts import Points
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
     if kind not in ('residuals','calibration','roc'):raise VIError('VI_DIAGNOSTIC: residuals, calibration or roc supplied coordinates required')
     XVar,YVar=_column_name(XVar,'XVar'),_column_name(YVar,'YVar')
     native=settings.get('native') or {}

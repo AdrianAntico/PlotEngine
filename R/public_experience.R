@@ -129,14 +129,15 @@ Points <- function(dt=NULL,XVar=NULL,YVar=NULL,symbol_size=12,symbol="circle",gr
  .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
-Forest <- function(dt,label,estimate,lower,upper,id=NULL,
+Forest <- function(dt=NULL,label,estimate,lower,upper,id=NULL,
                       kind="supplied interval",level=NULL,reference=NULL,
                       title="Supplied effect intervals",x_label=estimate,
                       color="#2563eb",point_size=9,line_width=2,xlim=NULL,
-                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL) {
+                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL) {
+ dt<-.vi_role(dt,data,"data")
  .vi_repeat<-.vi_public_recall("Forest")
  if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
- supplied<-setdiff(names(match.call()),c("","dt"))
+ supplied<-setdiff(names(match.call()),c("","dt","data"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_forest)))]
  core$data<-dt
@@ -148,10 +149,11 @@ Forest <- function(dt,label,estimate,lower,upper,id=NULL,
  .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
-Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
+Ternary <- function(dt=NULL,a,b,c,id=NULL,labels=c(a,b,c),
                        title="Supplied compositions",color="#2563eb",point_size=11,
-                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL) {
- supplied<-setdiff(names(match.call()),c("","dt"))
+                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL) {
+ dt<-.vi_role(dt,data,"data")
+ supplied<-setdiff(names(match.call()),c("","dt","data"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_ternary)))]
  core$data<-dt
@@ -162,9 +164,10 @@ Ternary <- function(dt,a,b,c,id=NULL,labels=c(a,b,c),
  do.call(.vi_public_finish,c(list(chart=chart),settings))
 }
 
-Surface3D <- function(dt,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=180) {
- supplied<-setdiff(names(match.call()),c("","dt"))
+Surface3D <- function(dt=NULL,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=180,data=NULL) {
+ dt<-.vi_role(dt,data,"data")
+ supplied<-setdiff(names(match.call()),c("","dt","data"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_surface_3d)))]
  .vi_parameter_number(camera_distance,"camera_distance",40,480)

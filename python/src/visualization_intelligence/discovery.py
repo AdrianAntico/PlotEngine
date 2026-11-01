@@ -73,12 +73,35 @@ _STOP=set("a an the i how do can to of and or with what which is are my show vis
 def _tokens(text):
     return {word for word in re.findall(r"[a-z0-9]+",text.lower()) if word not in _STOP}
 
+# Later keyword-only names that mean the same role as an earlier parameter.
+# The first short name that actually exists on the callable wins.
+_ROLE_ALIAS=(
+    ('dt','data'),('nodes','data'),
+    ('XVar','x'),('YVar','y'),('ZVar','z'),('ZVar','value'),
+    ('LabelVar','label'),('ValueVar','value'),
+    ('Lower','lower'),('Upper','upper'),('Count','count'),
+    ('Q1','q1'),('Median','median'),('Q3','q3'),
+    ('XEnd','xend'),('YEnd','yend'),
+)
+
 def _call_signature(fn, compact):
     sig=inspect.signature(fn)
     if not compact:return str(sig)
-    required=[n for n,p in sig.parameters.items() if p.default is inspect.Parameter.empty and p.kind not in (p.VAR_POSITIONAL,p.VAR_KEYWORD)]
-    common=[n for n in ('data','x','y','theme','title','keys','time','scenario','layers','native') if n in sig.parameters and n not in required]
-    return "("+", ".join(required+common)+", ...)"
+    common={'data','x','y','z','label','value','lower','upper','count','q1','median','q3','time','keys','scenario','variables','roots','estimate','theme','title','layers','native','source','target','xend','yend','zend','min','max'}
+    params=[p for p in sig.parameters.values() if p.kind not in (p.VAR_POSITIONAL,p.VAR_KEYWORD)]
+    present={p.name for p in params}
+    alias={}
+    for canonical,short in _ROLE_ALIAS:
+        if canonical in present and short in present and canonical not in alias:
+            alias[canonical]=short
+    skip=set(alias.values())
+    shown=[]
+    for p in params:
+        if p.name in skip:continue
+        public=alias.get(p.name,p.name)
+        if p.default is inspect.Parameter.empty or public in common or p.name in common:
+            shown.append(public)
+    return "("+", ".join(shown)+", ...)"
 
 def _spec_arguments_fit(route, fn):
     s=route.get('minimal_spec') or {}
@@ -102,6 +125,9 @@ def _spec_arguments_fit(route, fn):
     if s.get('data'):args['dt']=object()
     try:
         signature=inspect.signature(fn);signature.bind(**args)
+        # roots stays explicit. A None default only lets Treemap(data=, roots=) parse.
+        if 'roots' in signature.parameters and 'roots' not in args and signature.parameters['roots'].default is None:
+            return False
         if any(p.kind==p.VAR_KEYWORD for p in signature.parameters.values()):
             from .core import Chart
             allowed=set(inspect.signature(Chart.customize).parameters)|{'registry'}
@@ -164,6 +190,13 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
                 if fn is not None and fn.__name__ not in bound:
                     routes.append(dict(kind="direct_call",callable=fn.__qualname__,signature=_call_signature(fn,compact)))
                     bound.add(fn.__name__)
+            # Catalog rows written before the public constructor still name the chart.
+            # Attach the live callable instead of leaving an implemented family blank.
+            if not routes:
+                public={'echarts.pie':'Pie','echarts.funnel':'Funnel','echarts.gauge':'Gauge','echarts.candlestick':'Candles','echarts.boxplot':'Boxes','echarts.treemap':'Treemap','echarts.sunburst':'Sunburst'}.get(row['id'])
+                fn=constructors.get(public) if public else None
+                if fn is not None:
+                    routes.append(dict(kind="direct_call",callable=fn.__name__,signature=_call_signature(fn,compact)))
         available=bool(routes) and row.get('implementation',{}).get('status','').startswith('IMPLEMENTED')
         if executable and not available:continue
         card=dict(id=row['id'],label=row['label'],available=available,routes=routes,

@@ -11,6 +11,7 @@ import polars as pl
 from ._data import VIError, columns as need_columns, frame
 from .core import library_js
 from .advanced import _chart
+from .charts import _pick
 from .experience import Display
 
 
@@ -43,11 +44,15 @@ def _note(chart, meaning: str):
     return chart
 
 
-def Funnel(dt: Any, LabelVar: str, ValueVar: str, *, sort: str='none', title=None, **settings):
+def Funnel(dt: Any=None, LabelVar: str | None=None, ValueVar: str | None=None, *, data=None, label: str | None=None, value: str | None=None, sort: str='none', title=None, **settings):
     """Supplied stage names and values. Order stays supplied unless sort says otherwise.
 
     No conversion rate, remainder, or percent of the total is computed.
+    ``Funnel(data, label, value)`` is the same chart as ``Funnel(dt, LabelVar, ValueVar)``.
     """
+    dt=_pick(dt, data, 'data')
+    LabelVar=_pick(LabelVar, label, 'label')
+    ValueVar=_pick(ValueVar, value, 'value')
     if sort not in ('none', 'descending', 'ascending'):
         raise VIError('VI_FUNNEL: sort is none, descending, or ascending')
     d=frame(dt)
@@ -116,11 +121,17 @@ def _one_gauge(d: pl.DataFrame, ValueVar: str, lower, upper, LabelVar, title, se
     return _note(chart, 'Supplied indicator and explicit domain; no percentage or target inferred')
 
 
-def Gauge(dt: Any, ValueVar: str, min, max, LabelVar: str | None=None, *, title=None, columns: int=3, **settings):
+def Gauge(dt: Any=None, ValueVar: str | None=None, min=None, max=None, LabelVar: str | None=None, *, data=None, value: str | None=None, label: str | None=None, title=None, columns: int=3, **settings):
     """One supplied indicator and the bounds that contain it.
 
     Several rows become one gauge each. Nothing is clipped or turned into a percent.
+    ``Gauge(data, value, min, max)`` names the same roles as ``ValueVar`` and ``LabelVar``.
     """
+    dt=_pick(dt, data, 'data')
+    ValueVar=_pick(ValueVar, value, 'value')
+    LabelVar=_pick(LabelVar, label, 'label', required=False)
+    if min is None or max is None:
+        raise VIError('VI_ARGUMENT: supply min and max')
     if isinstance(columns, bool) or not isinstance(columns, int) or columns<1:
         raise VIError('VI_GAUGE: columns requires a positive integer')
     d=frame(dt)
@@ -144,11 +155,16 @@ _HISTOGRAM_PAINT=library_js(
 )
 
 
-def Histogram(dt: Any, Lower: str, Upper: str, Count: str, closure: str='unspecified', ClosureVar: str | None=None, *, title='Supplied histogram', **settings):
+def Histogram(dt: Any=None, Lower: str | None=None, Upper: str | None=None, Count: str | None=None, closure: str='unspecified', ClosureVar: str | None=None, *, data=None, lower: str | None=None, upper: str | None=None, count: str | None=None, title='Supplied histogram', **settings):
     """Draw supplied bin edges and counts. Width is the supplied numeric width.
 
     No bins, densities, or normalizations are calculated. A zero count is an empty bin.
+    ``Histogram(data, lower, upper, count)`` is the same chart as the long column names.
     """
+    dt=_pick(dt, data, 'data')
+    Lower=_pick(Lower, lower, 'lower')
+    Upper=_pick(Upper, upper, 'upper')
+    Count=_pick(Count, count, 'count')
     if not isinstance(closure, str) or not closure:
         raise VIError('VI_HISTOGRAM: closure requires nonempty text, or a closure column')
     d=frame(dt)
@@ -252,11 +268,13 @@ def _parallel_media(labels: list[str], grouped: bool, title) -> list:
         parallelAxis=axes))]
 
 
-def Parallel(dt: Any, variables: list[str], id: str | None=None, group: str | None=None, *, title=None, labels: list[str] | None=None, line_width: float=1.5, opacity: float=0.45, **settings):
+def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None, group: str | None=None, *, data=None, title=None, labels: list[str] | None=None, line_width: float=1.5, opacity: float=0.45, **settings):
     """Supplied observations on one axis per variable. Axes are not normalized.
 
     Missing coordinates are refused because a parallel line would bridge them.
+    ``Parallel(data, variables)`` is the same chart as ``Parallel(dt, variables)``.
     """
+    dt=_pick(dt, data, 'data')
     if not isinstance(variables, (list, tuple)) or len(variables)<2 or any(not isinstance(name, str) or not name for name in variables):
         raise VIError('VI_PARALLEL: select at least two variable names')
     if len(set(variables))!=len(variables):
@@ -479,17 +497,27 @@ def _hierarchy_chart(kind, d, ids, parents, values, names, children, roots, labe
     return _note(chart, 'Declared additive hierarchy; parent values, roots, and sibling order retained')
 
 
-def Treemap(dt: Any, roots: list[str], label: str | None=None, *, title=None, additive: bool=True, **settings):
+def Treemap(dt: Any=None, roots: list[str] | None=None, label: str | None=None, *, data=None, title=None, additive: bool=True, **settings):
     """Area is the supplied value. `roots` names every parentless id.
 
     Columns are `id`, `parent`, and `value`. Child mass may not exceed its parent.
+    ``Treemap(data, roots)`` is the same chart as ``Treemap(dt, roots)``.
     """
+    dt=_pick(dt, data, 'data')
+    if roots is None:
+        raise VIError('VI_ARGUMENT: supply roots')
     prepared=_hierarchy(dt, roots, label, additive)
     return _hierarchy_chart('treemap', *prepared, roots, label, title, settings)
 
 
-def Sunburst(dt: Any, roots: list[str], label: str | None=None, *, title=None, additive: bool=True, **settings):
-    """Rings are the supplied hierarchy. Radius is depth, not a second measurement."""
+def Sunburst(dt: Any=None, roots: list[str] | None=None, label: str | None=None, *, data=None, title=None, additive: bool=True, **settings):
+    """Rings are the supplied hierarchy. Radius is depth, not a second measurement.
+
+    ``Sunburst(data, roots)`` is the same chart as ``Sunburst(dt, roots)``.
+    """
+    dt=_pick(dt, data, 'data')
+    if roots is None:
+        raise VIError('VI_ARGUMENT: supply roots')
     prepared=_hierarchy(dt, roots, label, additive)
     return _hierarchy_chart('sunburst', *prepared, roots, label, title, settings)
 

@@ -147,7 +147,7 @@ def _change_mark(option: dict, points: list) -> dict:
                 emphasis=dict(focus='self'))
 
 
-def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | list[str],scenario: str | list[str] | None=None,
+def Evolution(dt: Any=None,XVar: str | None=None,YVar: str | list[str] | None=None,*,data=None,x: str | None=None,y: str | list[str] | None=None,time: str,keys: str | list[str],scenario: str | list[str] | None=None,
               type: str='line',interval: int=1000,loop: bool=False,autoplay: bool=False,playback_group: str | None=None,
               navigation: str='auto',frame_order: str='time',index: int=1,show_controls: bool=True,guide: dict | None=None,
               holding: str | None=None,emphasize: str='none',title=None,**settings) -> Chart:
@@ -155,8 +155,11 @@ def Evolution(dt: Any,XVar: str,YVar: str | list[str],*,time: str,keys: str | li
 
     `emphasize='change'` rings entities whose supplied values differ from the
     previous state in the same scenario. The ring is display-only.
+    ``Evolution(data, x, y, time=, keys=)`` is the same player as the long mapping names.
     """
+    from .charts import _mapping_aliases
     from .spec import spec,from_spec
+    dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
     family={'bar':'Bars','line':'Lines','area':'Areas','scatter':'Points'}.get(type)
     if family is None:raise VIError('VI_EVOLUTION: bar/line/area/scatter supplied frames supported')
     if navigation not in ('auto','frames'):raise VIError('VI_EVOLUTION: navigation is auto or frames')
@@ -298,7 +301,7 @@ def _evolve(s,data,designs,trust_javascript=False):
     original._option=selected['widget']['option'];original._metadata=selected['metadata'];original._frames=payload
     original._recipe=deepcopy(s);used=set(original._datasets)|{ref,s.get('data')};original._datasets={k:frame(data[k]) for k in used if k in data};return original
 
-def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
+def World(data: Any, *views: Chart, time: str, keys: str | list[str],
           scenario: str | list[str] | None = None, columns: int = 2,
           titles: list[str] | None = None, interval: int = 1000,
           loop: bool = False, autoplay: bool = False, show_controls: bool = True,
@@ -325,7 +328,7 @@ def World(dt: Any, *views: Chart, time: str, keys: str | list[str],
         if value is not None and (not isinstance(value,str) or not value):
             raise VIError('VI_WORLD: '+name+' requires a nonempty name or None')
     if caption is not None and not isinstance(caption,str):raise VIError('VI_WORLD: caption requires text or None')
-    supplied=frame(dt)
+    supplied=frame(data)
     # One wrapper snapshot; underlying Polars buffers stay immutable/shared.
     group=playback_group or 'vi-world-'+uuid4().hex
     selection=selection_group or group

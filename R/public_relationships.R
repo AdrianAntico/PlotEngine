@@ -1,14 +1,15 @@
 # One-call relationship families reuse the maintained semantic preparation.
 #' Draw supplied flows without constructing a preparation envelope
-#' @param dt A prepared edge table; no aggregation or balance estimation.
+#' @param dt,data A prepared edge table; no aggregation or balance estimation. Supply the table once.
 #' @param source,target,value Existing source, target and numeric value columns.
 #' @param title Optional title.
 #' @param design,registry,palette,legend,labels,font_size,font_family,padding,background,foreground,width,height,native Existing shared presentation controls.
 #' @return An ordinary retained chart, compatible with save/open, customization and rendering.
 #' @export
-Sankey <- function(dt,source="source",target="target",value="value",title=NULL,
+Sankey <- function(dt=NULL,source="source",target="target",value="value",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,
- font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list()) {
+ font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),data=NULL) {
+ dt<-.vi_role(dt, data, "data")
  d<-.vi_raw_read(dt);.vi_columns(d,c(source,target,value))
  # Only endpoint/index structure is derived, never scientific flow values.
  links<-d[,c(source,target,value),with=FALSE]

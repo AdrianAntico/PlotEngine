@@ -21,7 +21,7 @@ def test_vectors_are_found_by_public_name_and_existing_family(tmp_path):
     opened=vi.open_chart(tmp_path/'vectors.vi')
     compiled=vi.from_spec(opened.to_spec(),{'data':data})
     modified=opened.update(data.with_columns((pl.col('ze')+1).alias('ze')))
-    assert [s['id'] for s in chart.option['series']]==['vector:left','vector:right','supplied-vector-ends']
+    assert [s['id'] for s in chart.option['series']]==['vector:left','vector:right','supplied-vector-ends','supplied-vector-origins']
     assert opened.option==compiled.option==chart.option
     assert modified.option['series'][0]['data'][1][2]==5.
     assert opened.option['series'][0]['data'][1][2]==4.

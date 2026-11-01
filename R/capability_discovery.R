@@ -64,6 +64,11 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
       (is.null(data_refs)||all(.vi_discovery_references(route$minimal_spec)%in%data_refs))
     },d$constructors)
     filtered <- !is.null(roles)||!is.null(interactions)||!is.null(input_kind)||!is.null(data_refs)
+    direct_call <- FALSE
+    if(!length(routes)&&!filtered&&startsWith(r$implementation$status,"IMPLEMENTED")) {
+      direct <- .vi_direct_constructor(r$id)
+      if(!is.null(direct)) { routes <- list(direct); direct_call <- TRUE }
+    }
     if((executable&&(!available||!length(routes)))||(filtered&&!length(routes)))next
     phrases <- unique(c(unlist(lapply(d$intents,`[[`,"phrases"),use.names=FALSE),
       r$id,r$label,unlist(lapply(routes,`[[`,"name"),use.names=FALSE)))
@@ -93,15 +98,19 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     if(isTRUE(compact)) {
       record <- list(id=r$id,label=r$label,status=r$implementation$status,
         construction_status=d$construction_status,
-        constructors=lapply(routes,function(route)list(name=route$name,
-          input_kind=route$input_kind,required_roles=route$required_roles,
-          role_aliases=route$role_aliases,
-          required_args=route$required_args,inputs=route$external_inputs,
-          interactions=route$supported_interactions,
-          interaction_requirements=route$interaction_requirements,
-          minimal_spec=route$minimal_spec,
-          bindings=route$bindings,
-          argument_names=.vi_discovery_arguments(route$name))),
+        constructors=lapply(routes,function(route){
+          card<-list(name=route$name,
+            input_kind=route$input_kind,required_roles=route$required_roles,
+            role_aliases=route$role_aliases,
+            required_args=route$required_args,inputs=route$external_inputs,
+            interactions=route$supported_interactions,
+            interaction_requirements=route$interaction_requirements,
+            minimal_spec=route$minimal_spec,
+            bindings=route$bindings,
+            argument_names=.vi_discovery_arguments(route$name))
+          if(!is.null(route$call)) card$call<-route$call
+          card
+        }),
         field_contract=catalog$discovery_contract$spec_field_contract,
         workflow=.vi_discovery_workflow(catalog,routes),
         preparation=d$preparation,
@@ -111,6 +120,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     }
     if(!is.null(d$public_api))record$public_api<-d$public_api
     if(!is.null(d$lifecycle))record$workflow<-d$lifecycle
+    if(isTRUE(direct_call)) record$construction_status <- "PUBLIC_CALLABLE"
     results[[length(results)+1L]] <- record
     scores <- c(scores,score)
   }
@@ -176,7 +186,28 @@ print.vi_discovery <- function(x,...) {
   if(!is.character(name)||length(name)!=1L||!name%in%getNamespaceExports("VisualizationIntelligence"))return(list())
   fun<-getExportedValue("VisualizationIntelligence",name)
   if(!is.function(fun))return(list())
-  as.list(setdiff(names(formals(fun)),c("data","dt","...")))
+  as.list(setdiff(names(formals(fun)),"..."))
+}
+
+# Families whose catalog card predates the public constructor. The callable is live.
+.vi_direct_constructor <- function(id) {
+  # A list, not a named atomic vector: a missing name on an atomic vector errors.
+  if(!is.character(id)||length(id)!=1L||is.na(id)) return(NULL)
+  name <- list(
+    "echarts.pie"="Pie","echarts.funnel"="Funnel","echarts.gauge"="Gauge",
+    "echarts.candlestick"="Candles","echarts.boxplot"="Boxes",
+    "echarts.treemap"="Treemap","echarts.sunburst"="Sunburst"
+  )[[id]]
+  if(is.null(name)||!name%in%getNamespaceExports("VisualizationIntelligence")) return(NULL)
+  call <- list(
+    "echarts.pie"="Pie(data, label, value)","echarts.funnel"="Funnel(data, label, value)",
+    "echarts.gauge"="Gauge(data, value, min, max)","echarts.candlestick"="Candles(data, x)",
+    "echarts.boxplot"="Boxes(data, label, lower, q1, median, q3, upper)",
+    "echarts.treemap"="Treemap(data, roots)","echarts.sunburst"="Sunburst(data, roots)"
+  )[[id]]
+  list(name=name,input_kind="table",required_roles=list(),role_aliases=list(),
+    required_args=list(),external_inputs=list(),supported_interactions=list(),
+    interaction_requirements=list(),minimal_spec=list(),direct_call=TRUE,call=unname(call))
 }
 
 .vi_discovery_workflow <- function(catalog,routes) {

@@ -488,3 +488,24 @@ def _mapping_aliases(dt,XVar,YVar,data,x,y):
     result=(dt if data is None else data,XVar if x is None else x,YVar if y is None else y)
     if any(v is None for v in result):raise VIError('VI_MAPPING: supply data, x and y')
     return result
+
+
+def _blank_role(value):
+    """True only for an omitted name. Tables compare equal to '' in Polars, so leave them alone."""
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value == ''
+    if isinstance(value, (list, tuple)):
+        return len(value) == 0
+    return False
+
+
+def _pick(canonical, alias, role, *, required=True):
+    """Resolve one public role. The short name and the original name are the same role."""
+    if canonical is not None and alias is not None:
+        raise VIError('VI_ARGUMENT: supply '+role+' once')
+    chosen=canonical if alias is None else alias
+    if required and _blank_role(chosen):
+        raise VIError('VI_ARGUMENT: supply '+role)
+    return chosen
