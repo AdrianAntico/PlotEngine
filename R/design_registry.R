@@ -235,6 +235,18 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     col<-colors[[(i-1)%%length(colors)+1]]
     z$itemStyle<-list(color=grDevices::adjustcolor(col, alpha.f=0.48), borderColor=col, borderWidth=1.5)
    }
+   if(identical(item$type,"candlestick")) {
+    marks<-.vi_candle_marks(paper, colors)
+    authored<-chart$specification$settings$series_options$itemStyle
+    if(!is.list(authored))authored<-list()
+    native_series<-if(is.list(config)&&is.list(config$native$series))config$native$series else list()
+    native_one<-if(!is.null(names(native_series)))native_series else if(length(native_series))native_series[[min(i,length(native_series))]] else list()
+    native_style<-if(is.list(native_one)&&is.list(native_one$itemStyle))native_one$itemStyle else list()
+    if(is.null(z$itemStyle))z$itemStyle<-list()
+    for(key in c("color","color0","borderColor","borderColor0","borderWidth")) {
+     if(is.null(authored[[key]])&&is.null(native_style[[key]]))z$itemStyle[[key]]<-marks[[key]]
+    }
+   }
    if(identical(item$type,"custom")&&identical(item$name,"Supplied bin counts")&&is.null(explicit_color)&&!on_color) {
     col<-colors[[(i-1)%%length(colors)+1]]
     z$itemStyle<-list(color=if(identical(design$fill,"gradient")).vi_bar_gradient(col) else col, borderColor=paper, borderWidth=1)
@@ -333,6 +345,28 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    }
    z
   })
+  if(any(vapply(ss, function(s) identical(s$type, "candlestick"), logical(1)))) {
+   if(!identical(patch$toolbox$show, FALSE) && is.null(patch$toolbox$feature$restore))
+    patch$toolbox$feature$restore <- list(title = "Reset view")
+   # The shared axis patch writes x nameGap 24. Rotated candle dates need the
+   # category name below those labels, and the grid has to keep that room.
+   xa<-.vi_config_components(option$xAxis)
+   rot<-if(length(xa)&&is.list(xa[[1L]]$axisLabel))xa[[1L]]$axisLabel$rotate else NULL
+   rotated<-is.numeric(rot)&&length(rot)==1L&&is.finite(rot)&&rot!=0
+   if(is.list(patch$xAxis)) {
+    one<-if(is.null(names(patch$xAxis)))patch$xAxis[[1L]] else patch$xAxis
+    if(is.list(one)) {
+     one$nameLocation<-"middle"
+     one$nameGap<-if(rotated)64 else 36
+     if(is.null(names(patch$xAxis)))patch$xAxis[[1L]]<-one else patch$xAxis<-one
+    }
+    if(is.list(patch$grid)&&!is.null(names(patch$grid))&&is.null(native$grid$bottom)) {
+     floor_bottom<-if(rotated)108 else 72
+     cur<-patch$grid$bottom
+     if(is.null(cur)||(is.numeric(cur)&&length(cur)==1L&&cur<floor_bottom))patch$grid$bottom<-floor_bottom
+    }
+   }
+  }
  }
  # Only the existing default sequential heatmap ramp follows the visual identity.
  # Supplied domains, explicit ramps, and native overrides remain authoritative.
@@ -371,7 +405,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  # Generated responsive options already contain resolved axis styles. Carry the
  # same curated appearance into those existing branches without moving axes,
  # replacing observations, or overriding the caller's later native media intent.
- if(length(option$media)&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+ # Candlestick responsive rules are generated before quickstart. Storing
+ # them as native media makes the later width queries look authored, and the
+ # dense slider stays hidden. Caller native media still merges after this patch.
+ candle_media<-any(vapply(.vi_config_components(option$series),function(s)is.list(s)&&identical(s$type,"candlestick"),logical(1)))
+ if(length(option$media)&&exists("entry",inherits=FALSE)&&entry$kind=="theme"&&!candle_media) {
   patch$media<-lapply(option$media,function(media) {
    for(key in c("xAxis","yAxis"))if(!is.null(media$option[[key]])&&!is.null(design$native[[key]])) {
     appearance<-design$native[[key]][intersect(c("axisLine","axisTick","splitLine"),names(design$native[[key]]))]

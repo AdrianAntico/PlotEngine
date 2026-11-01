@@ -1,6 +1,6 @@
 .vi_quickstart_defaults <- function(option,rows,zoom=NULL,native=list(),legend_auto=TRUE,quiet=FALSE,legend_bottom=FALSE,paper=NULL,table=NULL,y_locked=FALSE) {
  if(!length(option$xAxis)||!length(option$yAxis))return(list())
- ss<-.vi_config_components(option$series);cart<-vapply(ss,function(s)s$type%in%c("bar","line","scatter"),logical(1))
+ ss<-.vi_config_components(option$series);cart<-vapply(ss,function(s)s$type%in%c("bar","line","scatter","candlestick"),logical(1))
  if(!any(cart))return(list())
  # Grouped sources already exist in the compiled option: inspect lengths only.
  if(length(option$dataset)) {
@@ -64,8 +64,9 @@
   if(length(parts)==1L&&identical(parts[[1L]]$type,"value")&&is.null(parts[[1L]]$scale)&&is.null(parts[[1L]]$min)&&is.null(parts[[1L]]$max))patch[[key]]<-list(scale=TRUE)
  }
  # Native media queries are presentation only and explicitly reversible.
- if(!quiet&&is.null(native$media)&&is.null(zoom)&&is.null(native$dataZoom)&&any(vapply(ss,function(s)s$type%in%c("line","bar"),logical(1)))) {
-  spacing<-if(any(vapply(ss,function(s)identical(s$type,"bar"),logical(1))))24 else 4
+ if(!quiet&&is.null(native$media)&&is.null(zoom)&&is.null(native$dataZoom)&&any(vapply(ss,function(s)s$type%in%c("line","bar","candlestick"),logical(1)))) {
+  # Candles use their own mark spacing. A bar still uses 24 and a line still uses 4.
+  spacing<-if(any(vapply(ss,function(s)identical(s$type,"bar"),logical(1))))24 else if(any(vapply(ss,function(s)identical(s$type,"line"),logical(1))))4 else 18
   threshold<-rows*spacing+140
   if(threshold>280+spacing) {
    xa<-.vi_config_components(option$xAxis);ya<-.vi_config_components(option$yAxis)
@@ -74,16 +75,39 @@
    zi<-list(id="vi-adaptive-inside",type="inside",filterMode="none",disabled=TRUE);zi[[axis]]<-0L
    zs<-list(id="vi-adaptive-slider",type="slider",filterMode="none",disabled=TRUE,show=FALSE,height=22,bottom=12);zs[[axis]]<-0L
    patch$dataZoom<-list(zi,zs);media<-list()
+   candle<-any(vapply(ss,function(s)identical(s$type,"candlestick"),logical(1)))
+   xa0<-.vi_config_components(option$xAxis)
+   rot0<-if(candle&&length(xa0)&&is.list(xa0[[1L]]$axisLabel))xa0[[1L]]$axisLabel$rotate else NULL
+   candle_rotated<-is.numeric(rot0)&&length(rot0)==1L&&is.finite(rot0)&&rot0!=0
    for(active in c(TRUE,FALSE)) {
     z1<-zi;z2<-zs;z1$disabled<-z2$disabled<-!active;z2$show<-active;p<-list(dataZoom=list(z1,z2))
     grids<-.vi_config_components(option$grid);ng<-.vi_config_components(native$grid)
-    if(!length(ng)||is.null(ng[[1]]$bottom))p$grid<-list(bottom=if(active)96 else if(length(grids)&&!is.null(grids[[1]]$bottom))grids[[1]]$bottom else 65)
+    rest<-if(length(grids)&&is.numeric(grids[[1L]]$bottom)&&length(grids[[1L]]$bottom)==1L)grids[[1L]]$bottom else 65
+    # The family bottom is 40. A centered category name needs more, and
+    # rotated dates need still more. The wide query must not put 40 back.
+    if(candle&&!candle_rotated&&rest<72)rest<-72
+    if(candle_rotated&&rest<108)rest<-108
+    if(!length(ng)||is.null(ng[[1]]$bottom))p$grid<-list(bottom=if(active) if(candle_rotated)120 else 96 else rest)
     legends<-.vi_config_components(option$legend)
     if(legend_auto&&is.null(native$legend))p$legend<-list(bottom=if(active)50 else if(legend_bottom)12 else if(length(legends)&&!is.null(legends[[1]]$bottom))legends[[1]]$bottom else 12,top=if(active||legend_bottom)"auto" else if(length(legends)&&!is.null(legends[[1]]$top))legends[[1]]$top else "auto")
     if(is.null(native$toolbox$feature$dataZoom)){p$toolbox$feature$dataZoom<-list(show=active,title=list(zoom="Select range",back="Previous range"),filterMode="none");p$toolbox$feature$dataZoom[[if(horizontal)"xAxisIndex" else "yAxisIndex"]]<-"none"}
     media[[length(media)+1L]]<-list(query=if(active)list(maxWidth=threshold) else list(minWidth=threshold+1),option=p)
    }
    patch$media<-c(option$media,media)
+   # The phone rule writes x nameGap 36. That pulls a rotated candle name
+   # back through the dates. An authored gap is copied instead of raised.
+   authored_axis<-native$xAxis
+   authored_one<-if(is.list(authored_axis)&&is.null(names(authored_axis)))authored_axis[[1L]] else authored_axis
+   authored_gap<-if(is.list(authored_one)&&is.numeric(authored_one$nameGap)&&length(authored_one$nameGap)==1L)authored_one$nameGap else NULL
+   if(candle_rotated||!is.null(authored_gap)) {
+    target<-if(!is.null(authored_gap))authored_gap else 64
+    patch$media<-lapply(patch$media,function(m) {
+     ax<-m$option$xAxis
+     if(is.list(ax)&&!is.null(names(ax))&&is.numeric(ax$nameGap)&&length(ax$nameGap)==1L&&( !is.null(authored_gap)||ax$nameGap<target))
+      m$option$xAxis$nameGap<-target
+     m
+    })
+   }
    if(is.null(native$toolbox$feature$restore))patch$toolbox$feature$restore<-list(title="Reset view")
   }
  }

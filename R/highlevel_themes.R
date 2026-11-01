@@ -140,6 +140,67 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     )
   )
 }
+# Rise and fall compare supplied close with supplied open. They are display
+# tokens from the theme palette, not a market convention or a computed return.
+.vi_candle_marks <- function(paper, palette = NULL) {
+  hex <- function(z) is.character(z) && length(z) == 1L && !is.na(z) && grepl("^#[0-9A-Fa-f]{6}$", z)
+  cols <- Filter(hex, if (is.null(palette)) character() else unlist(palette, use.names = FALSE))
+  key <- if (hex(paper)) tolower(paper) else ""
+  if (identical(key, "#ffffff") && length(cols) && identical(tolower(cols[[1L]]), "#223047")) {
+    return(list(color = "#FFFFFF", color0 = "#223047", borderColor = "#223047", borderColor0 = "#223047", borderWidth = 1.5))
+  }
+  # Curated papers keep a chosen pair only while their first palette color is intact.
+  # An explicit palette on the same paper supplies the pair instead.
+  pinned <- switch(key,
+    "#f5f8fc" = list(first = "#2458a6", pair = c("#128C83", "#E58B42")),
+    "#fcf8f0" = list(first = "#773f66", pair = c("#277A78", "#773F66")),
+    "#101a2e" = list(first = "#63d5ff", pair = c("#5DE4C7", "#FFBC70")),
+    "#08242c" = list(first = "#57f2cf", pair = c("#57F2CF", "#F98DB8")),
+    "#251e1a" = list(first = "#eaa76c", pair = c("#8FD3CD", "#EAA76C")),
+    NULL)
+  if (!is.null(pinned) && length(cols) && identical(tolower(cols[[1L]]), pinned$first)) {
+    rise <- pinned$pair[[1L]]; fall <- pinned$pair[[2L]]
+  } else if (length(cols) >= 3L) {
+    rise <- cols[[3L]]; fall <- cols[[2L]]
+  } else if (length(cols) >= 2L) {
+    rise <- cols[[2L]]; fall <- cols[[1L]]
+  } else if (length(cols) == 1L) {
+    rise <- cols[[1L]]; fall <- "#c43b52"
+  } else {
+    rise <- "#128C83"; fall <- "#E58B42"
+  }
+  list(color = rise, color0 = fall, borderColor = rise, borderColor0 = fall, borderWidth = 1.25)
+}
+.vi_candle_body <- function(n) {
+  n <- if (is.numeric(n) && length(n) == 1L && is.finite(n)) as.integer(n) else 0L
+  # A percent of the category slot tracks both the candle count and the viewport.
+  # The pixel floor keeps a dense candle clickable.
+  if (n <= 8L) list(max = "48%", min = 12L)
+  else if (n <= 24L) list(max = "58%", min = 6L)
+  else if (n <= 80L) list(max = "72%", min = 3L)
+  else list(max = "86%", min = 2L)
+}
+.vi_candle_tooltip <- function(open, close, low, high, unit = NULL) {
+  label <- function(name) if (is.character(unit) && length(unit) == 1L && !is.na(unit) && nzchar(unit)) paste0(name, " (", unit, ")") else name
+  labels <- .vi_js_array(c(label(open), label(close), label(low), label(high)))
+  .vi_js(paste0(
+    "function(p){var v=(p&&Array.isArray(p.value))?p.value:[];",
+    "function shown(x){if(x===null||x===undefined||x==='')return 'missing';",
+    "if(typeof x==='number'&&Object.is(x,-0))return '-0';",
+    "if(typeof x==='number'&&!isFinite(x))return 'missing';return String(x);}",
+    "var open,close,low,high;",
+    "if(v.length>=5&&typeof v[1]!=='string'){open=v[1];close=v[2];low=v[3];high=v[4];}",
+    "else{open=v[0];close=v[1];low=v[2];high=v[3];}",
+    "var name=(p&&p.name)?String(p.name):'';",
+    "var rel='missing';",
+    "if(typeof open==='number'&&typeof close==='number'&&isFinite(open)&&isFinite(close))",
+    "rel=close>open?'close above open':(close<open?'close below open':'close equals open');",
+    "var labels=", labels, ";var lines=[];if(name)lines.push(name);lines.push(rel);",
+    "lines.push(labels[0]+' '+shown(open));lines.push(labels[1]+' '+shown(close));",
+    "lines.push(labels[2]+' '+shown(low));lines.push(labels[3]+' '+shown(high));",
+    "return lines.join('<br/>');}"
+  ))
+}
 .vi_polish_series <- function(a, background, palette = NULL, index = 1L) {
   type <- a$type
   if (identical(type, "bar") && is.null(a$stack)) {
@@ -178,7 +239,7 @@ vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_ch
     a$itemStyle <- .vi_object_merge(list(borderRadius = 3, borderWidth = 2, borderColor = background), if (is.null(a$itemStyle)) list() else a$itemStyle)
   }
   if (identical(type, "candlestick")) {
-    a$itemStyle <- .vi_object_merge(list(color = "#0e8f7a", color0 = "#c43b52", borderColor = "#0e8f7a", borderColor0 = "#c43b52"), if (is.null(a$itemStyle)) list() else a$itemStyle)
+    a$itemStyle <- .vi_object_merge(.vi_candle_marks(background, palette), if (is.null(a$itemStyle)) list() else a$itemStyle)
   }
   if (identical(type, "funnel") && is.null(a$gap)) a$gap <- 6
   if (identical(type, "pie")) {

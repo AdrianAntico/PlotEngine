@@ -1,0 +1,2116 @@
+{
+  "desktop": {
+    "viewport": [
+      1440,
+      980
+    ],
+    "charts": {
+      "minimal": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/minimal.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "theme-studio": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/theme-studio.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "theme-nocturne": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/theme-nocturne.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#5DE4C7",
+        "color0": "#FFBC70",
+        "barMaxWidth": "58%",
+        "background": "#101A2E",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "theme-editorial": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/theme-editorial.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#277A78",
+        "color0": "#773F66",
+        "barMaxWidth": "58%",
+        "background": "#FCF8F0",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "theme-aurora": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/theme-aurora.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#57F2CF",
+        "color0": "#F98DB8",
+        "barMaxWidth": "58%",
+        "background": "#08242C",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "theme-copper": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/theme-copper.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#8FD3CD",
+        "color0": "#EAA76C",
+        "barMaxWidth": "58%",
+        "background": "#251E1A",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "theme-ink": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/theme-ink.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#FFFFFF",
+        "color0": "#223047",
+        "barMaxWidth": "58%",
+        "background": "#FFFFFF",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "dense": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/dense.png",
+        "errors": [],
+        "n": 96,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "86%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          95
+        ],
+        "yExtent": [
+          20,
+          90
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "sparse": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/sparse.png",
+        "errors": [],
+        "n": 5,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": null,
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "48%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          4
+        ],
+        "yExtent": [
+          44,
+          58
+        ],
+        "zooms": [],
+        "width": 1440,
+        "height": 520,
+        "title": ""
+      },
+      "gap": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/gap.png",
+        "errors": [],
+        "n": 14,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          null,
+          null,
+          null,
+          null
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-14",
+          "2026-03-15",
+          "2026-03-16",
+          "2026-03-17",
+          "2026-03-18"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          13
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": ""
+      },
+      "thin": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/thin.png",
+        "errors": [],
+        "n": 12,
+        "first": [
+          0,
+          100.04,
+          100.06,
+          100.02000000000001,
+          100.10000000000001
+        ],
+        "gap": [
+          5,
+          100.24,
+          100.25999999999999,
+          100.22,
+          100.3
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          11
+        ],
+        "yExtent": [
+          100,
+          100.6
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-nav-y-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "vi-nav-y-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": "vertical",
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          }
+        ],
+        "width": 1440,
+        "height": 520,
+        "title": ""
+      },
+      "custom": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/custom.png",
+        "errors": [],
+        "n": 96,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#145C4A",
+        "color0": "#8C3A4E",
+        "barMaxWidth": "86%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          29,
+          67
+        ],
+        "yExtent": [
+          28,
+          88
+        ],
+        "zooms": [
+          {
+            "id": null,
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": [
+              0
+            ],
+            "yAxisIndex": null
+          },
+          {
+            "id": null,
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": [
+              0
+            ],
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-nav-y-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "vi-nav-y-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": "vertical",
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": "Supplied readings"
+      },
+      "units": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/units.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": "Supplied OHLC"
+      },
+      "authored": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/authored.png",
+        "errors": [],
+        "n": 96,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "86%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          29,
+          67
+        ],
+        "yExtent": [
+          20,
+          90
+        ],
+        "zooms": [
+          {
+            "id": null,
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": [
+              0
+            ],
+            "yAxisIndex": null
+          },
+          {
+            "id": null,
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": [
+              0
+            ],
+            "yAxisIndex": null
+          }
+        ],
+        "width": 1440,
+        "height": 580,
+        "title": "Authored window"
+      },
+      "minimal-tooltip": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/minimal-tooltip.png",
+        "tooltip": "2026-03-02\nclose above open\nopen 45.41744999010895\nclose 48.26144244147453\nlow 44.48086159618579\nhigh 49.20023372241972",
+        "method": "mouse",
+        "selected": [
+          0
+        ],
+        "errors": []
+      },
+      "dense-drag": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/dense-dragged.png",
+        "reset": "man/figures/candles-atlas/observed-r/desktop/dense-reset.png",
+        "before": [
+          0,
+          95
+        ],
+        "dragged": [
+          0,
+          85
+        ],
+        "resetExtent": [
+          0,
+          95
+        ],
+        "rowsBefore": 96,
+        "rowsAfter": 96,
+        "moved": true,
+        "restored": true,
+        "restorePoint": {
+          "x": 1338.1372694720496,
+          "y": 43
+        },
+        "errors": []
+      },
+      "thin-drag": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/thin-dragged.png",
+        "reset": "man/figures/candles-atlas/observed-r/desktop/thin-reset.png",
+        "before": [
+          100,
+          100.6
+        ],
+        "dragged": [
+          100.134,
+          100.6
+        ],
+        "resetExtent": [
+          100,
+          100.6
+        ],
+        "rowsBefore": 12,
+        "rowsAfter": 12,
+        "moved": true,
+        "restored": true,
+        "restorePoint": {
+          "x": 1395.042031740116,
+          "y": 43
+        },
+        "errors": []
+      },
+      "authored-reset": {
+        "png": "man/figures/candles-atlas/observed-r/desktop/authored-reset.png",
+        "before": [
+          29,
+          67
+        ],
+        "after": [
+          29,
+          67
+        ],
+        "moved": [
+          29,
+          58
+        ],
+        "rows": 96,
+        "errors": []
+      }
+    },
+    "problems": []
+  },
+  "narrow": {
+    "viewport": [
+      390,
+      900
+    ],
+    "charts": {
+      "minimal": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/minimal.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": ""
+      },
+      "dense": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/dense.png",
+        "errors": [],
+        "n": 96,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "86%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          95
+        ],
+        "yExtent": [
+          20,
+          90
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": ""
+      },
+      "sparse": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/sparse.png",
+        "errors": [],
+        "n": 5,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": null,
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "48%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          4
+        ],
+        "yExtent": [
+          42,
+          57
+        ],
+        "zooms": [],
+        "width": 390,
+        "height": 520,
+        "title": ""
+      },
+      "gap": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/gap.png",
+        "errors": [],
+        "n": 14,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          null,
+          null,
+          null,
+          null
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-14",
+          "2026-03-15",
+          "2026-03-16",
+          "2026-03-17",
+          "2026-03-18"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          13
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": ""
+      },
+      "thin": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/thin.png",
+        "errors": [],
+        "n": 12,
+        "first": [
+          0,
+          100.04,
+          100.06,
+          100.02000000000001,
+          100.10000000000001
+        ],
+        "gap": [
+          5,
+          100.24,
+          100.25999999999999,
+          100.22,
+          100.3
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13"
+        ],
+        "color": "#128C83",
+        "color0": "#E58B42",
+        "barMaxWidth": "58%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          0,
+          11
+        ],
+        "yExtent": [
+          100,
+          100.6
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": false,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-nav-y-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "vi-nav-y-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": "vertical",
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          }
+        ],
+        "width": 390,
+        "height": 520,
+        "title": ""
+      },
+      "theme-nocturne": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/theme-nocturne.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#5DE4C7",
+        "color0": "#FFBC70",
+        "barMaxWidth": "58%",
+        "background": "#101A2E",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": ""
+      },
+      "theme-ink": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/theme-ink.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#FFFFFF",
+        "color0": "#223047",
+        "barMaxWidth": "58%",
+        "background": "#FFFFFF",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": ""
+      },
+      "theme-editorial": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/theme-editorial.png",
+        "errors": [],
+        "n": 18,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#277A78",
+        "color0": "#773F66",
+        "barMaxWidth": "58%",
+        "background": "#FCF8F0",
+        "xExtent": [
+          0,
+          17
+        ],
+        "yExtent": [
+          25,
+          60
+        ],
+        "zooms": [
+          {
+            "id": "vi-adaptive-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-adaptive-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": ""
+      },
+      "custom": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/custom.png",
+        "errors": [],
+        "n": 96,
+        "first": [
+          0,
+          45.41744999010895,
+          48.26144244147453,
+          44.48086159618579,
+          49.20023372241972
+        ],
+        "gap": [
+          5,
+          53.233080798322696,
+          50.16166895441233,
+          49.449902755132754,
+          54.22807704662292
+        ],
+        "labels": [
+          "2026-03-02",
+          "2026-03-03",
+          "2026-03-04",
+          "2026-03-05",
+          "2026-03-06",
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-09",
+          "2026-03-10",
+          "2026-03-11",
+          "2026-03-12",
+          "2026-03-13",
+          "2026-03-14",
+          "2026-03-15"
+        ],
+        "color": "#145C4A",
+        "color0": "#8C3A4E",
+        "barMaxWidth": "86%",
+        "background": "#F5F8FC",
+        "xExtent": [
+          29,
+          67
+        ],
+        "yExtent": [
+          28,
+          88
+        ],
+        "zooms": [
+          {
+            "id": null,
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": [
+              0
+            ],
+            "yAxisIndex": null
+          },
+          {
+            "id": null,
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": [
+              0
+            ],
+            "yAxisIndex": null
+          },
+          {
+            "id": "vi-nav-y-inside",
+            "type": "inside",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "vi-nav-y-slider",
+            "type": "slider",
+            "filterMode": "none",
+            "show": true,
+            "start": 0,
+            "end": 100,
+            "orient": "vertical",
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_xAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 30,
+            "end": 70,
+            "orient": null,
+            "xAxisIndex": 0,
+            "yAxisIndex": null
+          },
+          {
+            "id": "\u0000_ec_\u0000toolbox-dataZoom_yAxis0",
+            "type": "select",
+            "filterMode": "none",
+            "show": null,
+            "start": 0,
+            "end": 100,
+            "orient": null,
+            "xAxisIndex": null,
+            "yAxisIndex": 0
+          }
+        ],
+        "width": 390,
+        "height": 580,
+        "title": "Supplied readings"
+      },
+      "minimal-tooltip": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/minimal-tooltip.png",
+        "tooltip": "2026-03-02\nclose above open\nopen 45.41744999010895\nclose 48.26144244147453\nlow 44.48086159618579\nhigh 49.20023372241972",
+        "method": "mouse",
+        "selected": [
+          0
+        ],
+        "errors": []
+      },
+      "dense-drag": {
+        "png": "man/figures/candles-atlas/observed-r/narrow/dense-dragged.png",
+        "reset": "man/figures/candles-atlas/observed-r/narrow/dense-reset.png",
+        "before": [
+          0,
+          95
+        ],
+        "dragged": [
+          0,
+          53
+        ],
+        "resetExtent": [
+          0,
+          95
+        ],
+        "rowsBefore": 96,
+        "rowsAfter": 96,
+        "moved": true,
+        "restored": true,
+        "restorePoint": {
+          "x": 288.1372694720496,
+          "y": 43
+        },
+        "errors": []
+      }
+    },
+    "problems": []
+  }
+}

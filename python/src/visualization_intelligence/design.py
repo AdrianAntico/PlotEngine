@@ -275,6 +275,61 @@ def _intensity_palette(option: dict, colors: list, *, explicit: bool=False) -> d
     return merge(option,dict(visualMap=patch))
 
 
+def candle_marks(paper, colors) -> dict:
+    """Rise and fall compare supplied close with open. Display tokens, not a return."""
+    solids=[c for c in (colors or []) if isinstance(c, str) and len(c)==7 and c.startswith('#')]
+    key=(paper or '').lower()
+    if key=='#ffffff' and solids and solids[0].lower()=='#223047':
+        return dict(color='#FFFFFF', color0='#223047', borderColor='#223047', borderColor0='#223047', borderWidth=1.5)
+    curated={
+        '#f5f8fc': ('#2458a6', ('#128C83', '#E58B42')),
+        '#fcf8f0': ('#773f66', ('#277A78', '#773F66')),
+        '#101a2e': ('#63d5ff', ('#5DE4C7', '#FFBC70')),
+        '#08242c': ('#57f2cf', ('#57F2CF', '#F98DB8')),
+        '#251e1a': ('#eaa76c', ('#8FD3CD', '#EAA76C')),
+    }
+    if key in curated and solids and solids[0].lower()==curated[key][0]:
+        rise, fall=curated[key][1]
+    elif len(solids)>=3:
+        rise, fall=solids[2], solids[1]
+    elif len(solids)>=2:
+        rise, fall=solids[1], solids[0]
+    elif len(solids)==1:
+        rise, fall=solids[0], '#c43b52'
+    else:
+        rise, fall='#128C83', '#E58B42'
+    return dict(color=rise, color0=fall, borderColor=rise, borderColor0=fall, borderWidth=1.25)
+
+
+def paint_candles(option: dict, colors, paper, native=None) -> dict:
+    """Theme body colors. An authored itemStyle key stays. Values are not rewritten."""
+    if not any(isinstance(s, dict) and s.get('type')=='candlestick' for s in option.get('series') or []):
+        return option
+    native_series=(native or {}).get('series')
+    native_one=native_series[0] if isinstance(native_series, list) and native_series else native_series if isinstance(native_series, dict) else {}
+    authored=(native_one.get('itemStyle') if isinstance(native_one, dict) else None) or {}
+    marks=candle_marks(paper, colors)
+    out=dict(option)
+    series=[]
+    for item in option.get('series') or []:
+        if not isinstance(item, dict) or item.get('type')!='candlestick':
+            series.append(item)
+            continue
+        style=dict(item.get('itemStyle') or {})
+        for key, value in marks.items():
+            if key not in authored:
+                style[key]=value
+        series.append(merge(item, dict(itemStyle=style)))
+    out['series']=series
+    box=out.get('toolbox')
+    if isinstance(box, dict) and box.get('show') is not False:
+        feature=dict(box.get('feature') or {})
+        restore=feature.pop('restore', None) or dict(title='Reset view')
+        feature['restore']=restore
+        out['toolbox']=dict(box, feature=feature)
+    return out
+
+
 def paint_pie(option: dict, colors, native: dict | None=None) -> dict:
     """Solid category colors and a paper gap. Supplied slice values stay on the series."""
     series=option.get('series') or []
@@ -836,6 +891,8 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
                 patch['areaStyle']=dict(color=color if density else _area_paint(color,fill))
         out['series'][i]=merge(old,patch)
     out=paint_intervals(out, colors, (recipe or {}).get('native') or {})
+    if any(isinstance(s, dict) and s.get('type')=='candlestick' for s in out.get('series') or []):
+        out=paint_candles(out, colors, out.get('backgroundColor') or '#F5F8FC', (recipe or {}).get('native') or {})
     if isinstance(out, dict) and 'grid3D' in out:
         paper=out.get('backgroundColor') if isinstance(out.get('backgroundColor'), str) else '#ffffff'
         family=(recipe or {}).get('family')

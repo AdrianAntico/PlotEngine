@@ -188,9 +188,21 @@
 }
 
 .vi_nav_numbers <- function(option, table) {
-  if (!is.data.frame(table)) return(numeric())
   series <- .vi_config_components(option$series)
   if (!length(series) || any(vapply(series, function(s) identical(s$type, "bar"), logical(1)))) return(numeric())
+  if (any(vapply(series, function(s) identical(s$type, "candlestick"), logical(1)))) {
+    candle <- Filter(function(s) identical(s$type, "candlestick"), series)
+    n <- max(vapply(candle, function(s) if (is.list(s$data)) length(s$data) else 0L, integer(1)))
+    if (n < 8L) return(numeric())
+    vals <- unlist(lapply(candle, function(s) {
+      unlist(lapply(s$data, function(row) {
+        if (!is.list(row) || length(row) < 5L) return(numeric())
+        as.numeric(unlist(row[2:5], use.names = FALSE))
+      }), use.names = FALSE)
+    }), use.names = FALSE)
+    return(vals[is.finite(vals)])
+  }
+  if (!is.data.frame(table)) return(numeric())
   cols <- unique(unlist(lapply(series, function(s) {
     if (!is.list(s) || !s$type %in% c("line", "scatter")) return(character())
     y <- s$encode$y

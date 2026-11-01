@@ -146,6 +146,65 @@ def reserve_slider(option: dict, axis: str, native: dict | None) -> None:
         if isinstance(current, bool) or not isinstance(current, (int, float)) or current < 96: grid['bottom']=96
 
 
+def candle_window(option: dict, native: dict | None, settings: dict | None, selected: dict | None) -> dict:
+    """Horizontal navigator for a dense candle series, then a thin value band.
+
+    Spacing is 18. Lines stay at 4 and bars stay at 24 in their own path.
+    The window does not drop rows or invent periods.
+    """
+    native=native or {}
+    settings=settings or {}
+    if (selected or {}).get('interaction')=='quiet': return option
+    if native.get('dataZoom') is not None or native.get('media') is not None: return option
+    if settings.get('zoom') is not None: return option
+    series=[s for s in option.get('series') or [] if isinstance(s, dict) and s.get('type')=='candlestick']
+    if not series: return option
+    rows=max((len(s.get('data') or []) for s in series), default=0)
+    spacing=18
+    threshold=rows*spacing+140
+    if threshold>280+spacing:
+        axis='xAxisIndex'
+        zoom=[dict(id='vi-adaptive-inside', type='inside', filterMode='none', disabled=True, **{axis:0}),
+              dict(id='vi-adaptive-slider', type='slider', filterMode='none', disabled=True, show=False, height=22, bottom=12, **{axis:0})]
+        option=dict(option)
+        option['dataZoom']=list(option.get('dataZoom') or [])+zoom
+        media=[]
+        base_grid=option.get('grid') if isinstance(option.get('grid'), dict) else {}
+        native_grid=native.get('grid') if isinstance(native.get('grid'), dict) else {}
+        x_axis=option.get('xAxis') if isinstance(option.get('xAxis'), dict) else {}
+        rotate=(x_axis.get('axisLabel') or {}).get('rotate') if isinstance(x_axis.get('axisLabel'), dict) else None
+        rotated=isinstance(rotate, (int, float)) and not isinstance(rotate, bool) and rotate != 0
+        for active, query in ((True, dict(maxWidth=threshold)), (False, dict(minWidth=threshold+1))):
+            patch=dict(dataZoom=[dict(z, disabled=not active, **({'show': active} if z['type']=='slider' else {})) for z in zoom])
+            if 'bottom' not in native_grid:
+                if active:
+                    patch['grid']=dict(bottom=120 if rotated else 96)
+                else:
+                    rest=base_grid.get('bottom', 56)
+                    if rotated and isinstance(rest, (int, float)) and not isinstance(rest, bool) and rest < 108:
+                        rest=108
+                    patch['grid']=dict(bottom=rest)
+            if 'dataZoom' not in ((native.get('toolbox') or {}).get('feature') or {}):
+                patch['toolbox']=dict(feature=dict(dataZoom=dict(show=active, title=dict(zoom='Select range', back='Previous range'), filterMode='none', yAxisIndex='none')))
+            media.append(dict(query=query, option=patch))
+        option['media']=list(option.get('media') or [])+media
+    if settings.get('ylim') is not None or rows<8: return option
+    node=option.get('yAxis')
+    if isinstance(node, list): node=node[0] if node else None
+    if not isinstance(node, dict) or node.get('type') not in (None, 'value'): return option
+    if node.get('min') is not None or node.get('max') is not None: return option
+    native_axis=native.get('yAxis')
+    if isinstance(native_axis, list): native_axis=native_axis[0] if native_axis else None
+    if isinstance(native_axis, dict) and (native_axis.get('min') is not None or native_axis.get('max') is not None): return option
+    values=[]
+    for item in series:
+        for row in item.get('data') or []:
+            if isinstance(row, (list, tuple)): values.extend(row)
+    band=value_band(values)
+    if not band['on']: return option
+    return attach_value_navigator(option, 'y', native)
+
+
 def attach_value_navigator(option: dict, axis: str, native: dict | None) -> dict:
     """Add a value-axis navigator and keep it inside any width query that replaces dataZoom."""
     parts=nav_pair(axis, ident='vi-nav-'+axis, tone=tone_of(option))

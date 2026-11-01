@@ -523,12 +523,26 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     .vi_family_numeric(d,cols);.vi_one_column(d,m$x);.vi_same_units(d,cols)
     cats<-if(inherits(d$data[[m$x]],"Date")){if(anyNA(d$data[[m$x]])||any(!is.finite(as.numeric(d$data[[m$x]])))).vi_chart_stop("CATEGORY_IDENTITY","x","finite nonmissing calendar dates required");as.character(d$data[[m$x]])}else .vi_category_levels(d$data[[m$x]],"x");if(anyDuplicated(d$data[[m$x]])) .vi_chart_stop("CATEGORY_IDENTITY","x","one supplied OHLC row per category")
     a<-d$data[[m$open]];b<-d$data[[m$close]];lo<-d$data[[m$low]];hi<-d$data[[m$high]]
-    if(any(lo>pmin(a,b)|hi<pmax(a,b)|lo>hi)) .vi_chart_stop("OHLC_ORDER","data","low<=open/close<=high required; no correction or estimation")
+    finite<-is.finite(a)&is.finite(b)&is.finite(lo)&is.finite(hi)
+    if(any(finite&(lo>pmin(a,b)|hi<pmax(a,b)|lo>hi))) .vi_chart_stop("OHLC_ORDER","data","low<=open/close<=high required; no correction or estimation")
     .vi_family_intervals(d,lapply(cols,vi_ref))
-    rows<-lapply(seq_along(a),function(i)list(match(as.character(d$data[[m$x]][i]),cats)-1L,a[[i]],b[[i]],lo[[i]],hi[[i]]))
-    q<-.vi_family_series("candlestick",p$series_options,list(name="Supplied OHLC",data=rows,encode=list(x=0L,y=vi_array(1:4))))
-    extra<-list(xAxis=list(vi_axis_spec("category",m$x,data=unname(cats))),yAxis=list(vi_axis_spec("value",.vi_label_unit(d,m$close),options=list(scale=TRUE))))
-    return(.vi_family_root(d,s,list(q),extra,"Supplied open/close/low/high; missing or inconsistent candles refuse"))
+    rows<-lapply(seq_along(a),function(i){
+      idx<-match(as.character(d$data[[m$x]][i]),cats)-1L
+      if(!isTRUE(finite[[i]]))list(idx,NA_real_,NA_real_,NA_real_,NA_real_) else list(idx,a[[i]],b[[i]],lo[[i]],hi[[i]])
+    })
+    body<-.vi_candle_body(length(rows))
+    # The category name sits under the dates. Rotated labels need a wider gap
+    # or the name is drawn through them. The design pass restores that gap.
+    xopts<-list(nameLocation="middle",nameGap=if(length(rows)>16L)64 else 28,axisLabel=list(hideOverlap=TRUE,margin=12))
+    if(length(rows)>16L)xopts$axisLabel$rotate<-32
+    q<-.vi_family_series("candlestick",p$series_options,list(
+      name="Supplied OHLC",data=rows,encode=list(x=0L,y=vi_array(1:4)),
+      barMaxWidth=body$max,barMinWidth=body$min,selectedMode="single",
+      emphasis=list(focus="self",itemStyle=list(borderWidth=2,shadowBlur=10,shadowColor="rgba(20,37,61,0.22)")),
+      select=list(itemStyle=list(borderWidth=2)),
+      tooltip=list(formatter=.vi_candle_tooltip(m$open,m$close,m$low,m$high,.vi_plot_unit(d,m$close)))))
+    extra<-list(aria=list(enabled=TRUE,decal=list(show=FALSE)),xAxis=list(vi_axis_spec("category",m$x,data=unname(cats),options=xopts)),yAxis=list(vi_axis_spec("value",.vi_label_unit(d,m$close),options=list(scale=TRUE))))
+    return(.vi_family_root(d,s,list(q),extra))
   }
   .vi_one_column(d,m$value);.vi_family_numeric(d,m$value,nonnegative=f=="funnel",missing=f=="heatmap");.vi_family_intervals(d,list(vi_ref(m$value)))
   v<-d$data[[m$value]]

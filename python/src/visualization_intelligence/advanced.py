@@ -1,11 +1,13 @@
 """Represent supplied scientific geometry and analytical results; never estimate."""
 from __future__ import annotations
 from copy import deepcopy
+import json
+import math
 from typing import Any
 import polars as pl
 from ._data import frame, transport, columns, identity, VIError
 from .core import Chart, library_js
-from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals, paint_cartesian3d
+from .design import design_option, merge, DesignRegistry, tokens, theme_name, designs, _theme_design, _intensity_palette, _bar_depth, _rgba, paint_pie, paint_intervals, paint_cartesian3d, paint_candles
 from .charts import Bars, Lines, layer
 
 
@@ -41,6 +43,10 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
         out=_paint_sankey(out,(selected or {}).get('colors'))
     if any(isinstance(s, dict) and s.get('type')=='graph' for s in out.get('series') or []):
         out=_contrast_edge_labels(out, face['ink'])
+    if family=='Candles':
+        from .navigation import candle_window
+        out=paint_candles(out, (selected or {}).get('colors') or [], out.get('backgroundColor') or face['paper'], native)
+        out=candle_window(out, native, settings, selected)
     if 'grid3D' in out:
         solids=[c for c in ((selected or {}).get('colors') or []) if isinstance(c, str) and c.startswith('#')]
         out=paint_cartesian3d(out, solids, out.get('backgroundColor') or face['paper'], face.get('mode')=='dark', family)
@@ -334,9 +340,89 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color),title=title,**settings)
 
 
+def _candle_number(value, field: str):
+    if value is None: return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise VIError('VI_OHLC: '+field+' requires a plain number or null; no correction or estimation')
+    return float(value)
+
+
+def _candle_tooltip(open_name: str, close_name: str, low_name: str, high_name: str) -> Any:
+    labels=json.dumps([open_name, close_name, low_name, high_name])
+    return library_js(
+        "function(p){var v=(p&&Array.isArray(p.value))?p.value:[];"
+        "function shown(x){if(x===null||x===undefined||x==='')return 'missing';"
+        "if(typeof x==='number'&&Object.is(x,-0))return '-0';"
+        "if(typeof x==='number'&&!isFinite(x))return 'missing';return String(x);}"
+        "var open,close,low,high;"
+        "if(v.length>=5&&typeof v[1]!=='string'){open=v[1];close=v[2];low=v[3];high=v[4];}"
+        "else{open=v[0];close=v[1];low=v[2];high=v[3];}"
+        "var name=(p&&p.name)?String(p.name):'';"
+        "var rel='missing';"
+        "if(typeof open==='number'&&typeof close==='number'&&isFinite(open)&&isFinite(close))"
+        "rel=close>open?'close above open':(close<open?'close below open':'close equals open');"
+        f"var labels={labels};var lines=[];if(name)lines.push(name);lines.push(rel);"
+        "lines.push(labels[0]+' '+shown(open));lines.push(labels[1]+' '+shown(close));"
+        "lines.push(labels[2]+' '+shown(low));lines.push(labels[3]+' '+shown(high));"
+        "return lines.join('<br/>');}"
+    )
+
+
 def Candles(dt: Any,XVar: str,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,title=None,**settings) -> Chart:
-    d=frame(dt);s,_=transport(d,[XVar,Open,Close,Low,High]);rows=[list(v) for v in zip(s[Open],s[Close],s[Low],s[High])]
-    return _chart(dict(xAxis=dict(type='category',data=s[XVar]),yAxis=dict(type='value'),series=[dict(type='candlestick',id='vi:candles',data=rows)]),'Candles',{'data':d},dict(XVar=XVar,Open=Open,Close=Close,Low=Low,High=High),title=title,**settings)
+    """Supplied OHLC. Missing rows stay gaps. Periods are not filled and no indicator is added."""
+    names=[XVar, Open, Close, Low, High]
+    if any(not isinstance(n, str) or not n for n in names) or len(set(names))!=5:
+        raise VIError('VI_OHLC: select four distinct OHLC columns and a separate category column')
+    d=frame(dt);s,_=transport(d,names)
+    labels=[]
+    for value in s[XVar]:
+        if value is None or value=='':
+            raise VIError('VI_OHLC: the category column requires a nonmissing label on every row')
+        labels.append(str(value))
+    if len(labels)!=len(set(labels)):
+        raise VIError('VI_OHLC: one supplied OHLC row per category')
+    rows=[]
+    for raw_open, raw_close, raw_low, raw_high in zip(s[Open], s[Close], s[Low], s[High]):
+        op, cl, lo, hi=(_candle_number(raw_open,'open'), _candle_number(raw_close,'close'), _candle_number(raw_low,'low'), _candle_number(raw_high,'high'))
+        if op is None or cl is None or lo is None or hi is None:
+            rows.append([None, None, None, None])
+            continue
+        if lo>min(op, cl) or hi<max(op, cl) or lo>hi:
+            raise VIError('VI_OHLC: low<=open/close<=high required; no correction or estimation')
+        rows.append([op, cl, lo, hi])
+    n=len(rows)
+    # A percent of the category slot tracks both the candle count and the viewport.
+    if n<=8: body=('48%', 12)
+    elif n<=24: body=('58%', 6)
+    elif n<=80: body=('72%', 3)
+    else: body=('86%', 2)
+    axis_label=dict(hideOverlap=True, margin=12)
+    # The category name sits under the dates. An end-placed name clips, and
+    # rotated labels need a wider gap so the name is not drawn through them.
+    name_gap, grid_bottom=28, 64
+    if n>16:
+        axis_label['rotate']=32
+        name_gap, grid_bottom=64, 108
+    if 'height' not in settings: settings['height']=520 if n<=12 else 580
+    viewport=settings.pop('viewport', None)
+    option=dict(
+        xAxis=dict(type='category', data=labels, name=XVar, nameLocation='middle', nameGap=name_gap, axisLabel=axis_label),
+        yAxis=dict(type='value', name=Close, scale=True, nameLocation='middle', nameGap=40),
+        tooltip=dict(trigger='item', confine=True),
+        legend=dict(show=False),
+        aria=dict(enabled=True, decal=dict(show=False)),
+        grid=dict(left=16, right=28, top=72, bottom=grid_bottom, containLabel=True),
+        series=[dict(type='candlestick', id='vi:candles', name='Supplied OHLC', data=rows,
+                     barMaxWidth=body[0], barMinWidth=body[1], selectedMode='single',
+                     emphasis=dict(focus='self', itemStyle=dict(borderWidth=2, shadowBlur=10, shadowColor='rgba(20,37,61,0.22)')),
+                     select=dict(itemStyle=dict(borderWidth=2)),
+                     tooltip=dict(formatter=_candle_tooltip(Open, Close, Low, High)))])
+    chart=_chart(option,'Candles',{'data':d},dict(XVar=XVar,Open=Open,Close=Close,Low=Low,High=High),title=title,**settings)
+    if viewport is not None:
+        if not isinstance(viewport, dict):
+            raise VIError('VI_NAVIGATE: viewport requires x and y percent windows')
+        chart=chart.navigate(x=viewport.get('x'), y=viewport.get('y'))
+    return chart
 
 
 def Pie(dt: Any,LabelVar: str,ValueVar: str,*,hole=0,rose=False,title=None,**settings) -> Chart:
