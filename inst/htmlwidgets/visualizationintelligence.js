@@ -14,6 +14,26 @@
       mountObserver.observe(document.documentElement,{childList:true,subtree:true});
     }
   }
+  // ECharts 6 high-DPI export replays only its 2D display list. GL layers are
+  // custom native layers, so use the existing complete compositor at its native
+  // resolution before scaling the resulting bitmap. This does not resample data,
+  // move the camera, change a model, or manufacture a paint acknowledgement.
+  function retainGLExport(chart){
+    var nativeCanvas=chart.renderToCanvas;
+    chart.renderToCanvas=function(options){
+      var painter=this.getZr().painter,ratio=options&&options.pixelRatio||1;
+      var model=this.getModel();
+      var gl=model&&model.getSeries().some(function(s){return s.subType==='surface'||/3D$|GL$/.test(s.subType);});
+      if(painter.getType()==='canvas'&&gl&&Number.isFinite(ratio)&&ratio>painter.dpr){
+        var base=nativeCanvas.call(this,Object.assign({},options,{pixelRatio:painter.dpr}));
+        var output=document.createElement('canvas');
+        output.width=Math.round(this.getWidth()*ratio);output.height=Math.round(this.getHeight()*ratio);
+        output.getContext('2d').drawImage(base,0,0,output.width,output.height);
+        return output;
+      }
+      return nativeCanvas.call(this,options);
+    };
+  }
   function untrackWidget(el){
     mountedWidgets.delete(el);
     if(!mountedWidgets.size&&mountObserver){mountObserver.disconnect();mountObserver=null;}
@@ -1605,6 +1625,7 @@ var viDefinition={
       }
       try { chart = echarts.init(el, controls.theme || "vi", initOpts); }
       catch (initError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw initError; }
+      retainGLExport(chart);
       // Subscribe before the first setOption: animation-disabled engines can finish
       // before the language host attaches. This receipt is consumed once, for this engine.
       var paintedChart=chart, receipt={chart:chart,finished:false};initialPaint=receipt;

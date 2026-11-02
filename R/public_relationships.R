@@ -30,7 +30,7 @@ Sankey <- function(dt=NULL,source="source",target="target",value="value",title=N
 Network <- function(nodes,relationships,label="label",x=NULL,y=NULL,weight=NULL,
  layout=if(is.null(x)&&is.null(y))"force" else "none",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,
- font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list()) {
- chart<-vi_network(vi_prepare_network(nodes,relationships),label=label,weight=weight,layout=layout,x=x,y=y,title=title)
+ font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL) {
+ chart<-vi_network(vi_prepare_network(nodes,relationships),label=label,weight=weight,layout=layout,x=x,y=y,title=title,relationship_id=relationship_id)
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design","registry","palette","legend","labels","font_size","font_family","padding","background","foreground","width","height","native"),envir=environment(),inherits=FALSE)))
 }

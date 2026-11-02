@@ -25,7 +25,7 @@
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
-      "sha256": "145636dbb8c38502f56b6fe41ca1a2053c92b3654ba2a511e140d152642726e7"
+      "sha256": "6e1e56d4163386e68e96d56ef22cad9fb88c168e9704a5f1f0ff06c630a80ec8"
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",

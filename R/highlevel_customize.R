@@ -147,6 +147,21 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     values$native<-native;provided<-union(provided,"native")
   }
   config<-.vi_customize_config(chart,values,provided)
+  # Theme application retains the resolved axis names in native presentation.
+  # Later named edits must refresh those generated leaves as well as the config.
+  # Only caller-authored native leaves in the existing base keep higher priority.
+  axis_edits<-c(x_label="xAxis.name",y_label="yAxis.name",x_min="xAxis.min",x_max="xAxis.max",y_min="yAxis.min",y_max="yAxis.max")
+  if(!is.null(chart$specification$design_base_native))for(field in intersect(names(axis_edits),provided)) {
+    parts<-strsplit(axis_edits[[field]],".",fixed=TRUE)[[1L]];key<-parts[[1L]];slot<-parts[[2L]]
+    authored<-chart$specification$design_base_native
+    if("native"%in%provided)authored<-.vi_presentation_merge(authored,values$native)
+    pinned<-.vi_config_components(authored[[key]])
+    if(length(pinned)&&!is.null(pinned[[1L]][[slot]]))next
+    axes<-.vi_config_components(config$native[[key]])
+    if(!length(axes))axes<-list(list())
+    axes[[1L]][slot]<-list(values[[field]])
+    config$native[[key]]<-axes
+  }
   out<-.vi_configure_assign(chart,config)
   # design_apply installs the final authored base before this call and asks
   # not to merge it again. A later customize merges the new explicit patch
