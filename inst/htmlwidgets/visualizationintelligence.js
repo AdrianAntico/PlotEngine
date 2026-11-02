@@ -1984,8 +1984,9 @@ function viAssessPaint(chart, option) {
   var present=Object.create(null);
   try {
     var model=chart && chart.getModel && chart.getModel();
-    if(!model || typeof model.eachSeries!=='function') throw new Error('model');
-    model.eachSeries(function(series){
+    // Legend filtering changes visibility, not registered scientific series.
+    if(!model || typeof model.eachRawSeries!=='function') throw new Error('model');
+    model.eachRawSeries(function(series){
       var kind=series && (series.subType || (series.option && series.option.type));
       if(kind) present[kind]=(present[kind]||0)+1;
     });
