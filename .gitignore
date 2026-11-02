@@ -1,5 +1,29 @@
-.Rproj.user
+# R session state
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
-qualification/out
+
+# Local qualification and package build output (not scientific fixtures)
+/qualification/out/
+/*.Rcheck/
+/*.tar.gz
+/*.Rout
+/build/
+/dist/
+
+# Python caches and local environments, including repository-level tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+
+# Browser automation and local test coverage output
+/.playwright/
+/.playwright-cli/
+/output/
+/.coverage
+/htmlcov/
+.DS_Store
+Thumbs.db

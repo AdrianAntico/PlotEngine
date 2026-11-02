@@ -1,0 +1,74 @@
+# Contributing
+
+Use the current [README](README.md) for the public API and executable examples,
+[GALLERY](GALLERY.md) for chart presentation, and [CONTRACT](CONTRACT.md) for
+representation and rendering contracts. Historical qualification records identify
+their own tested source; they do not certify later commits.
+
+## Repository map
+
+| Location | Purpose |
+| --- | --- |
+| `DESCRIPTION`, `NAMESPACE`, `R/`, `man/`, `tests/` | R package metadata, implementation, help and tests |
+| `python/pyproject.toml`, `python/setup.py`, `python/src/`, `python/tests/` | Python packaging, implementation and tests |
+| `inst/htmlwidgets/` | Canonical R widget and shared native runtime assets |
+| `python/src/visualization_intelligence/assets/` | Packaged Python runtime assets and source-bound manifest |
+| `inst/config/`, `inst/schema/`, `inst/catalog/` | Configuration resources, schema and versioned capability catalog |
+| `inst/designs/` | Theme/design resources |
+| [Executable examples](inst/examples/), [Python examples](python/examples/) | Supplied-data demonstrations; README examples have an execution [manifest](inst/examples/readme/MANIFEST.json) |
+| [Layout guide](docs/MILESTONE-3-LAYOUTS.md), [live layout guide](docs/MILESTONE-3-LIVE-LAYOUTS.md) | Source-specific layout references and reproducible examples; current README takes precedence |
+| `man/figures/` | Referenced gallery and documentation images |
+| `tools/`, `python/tools/` | Development, resource-generation and qualification tools |
+
+Keep package-critical paths stable. Python's existing build copies the shared
+basis tables from `inst/config/basis/1.0.0`; do not remove apparently duplicated
+packaged assets without checking that contract. Asset manifests and catalog
+checksums require exact bytes. Preserve the existing `.gitattributes` rules.
+
+## Working on a change
+
+Use a dedicated branch and isolated worktree from current main. Preserve concurrent
+work; coordinate changes to shared files. Keep changes within the assigned
+subsystem. Do not replace another contributor's implementation wholesale.
+
+Use prepared data and public APIs. Preserve supplied values, precision, missingness,
+ordering, identities and scientific geometry. Native paint acknowledgments must
+represent actual rendering. A static save does not invent later browser state.
+
+## Focused verification
+
+Build and install the affected package into an isolated location. For example,
+from the repository root, with the existing dependencies available:
+
+```sh
+R CMD build .
+R CMD INSTALL --library=/absolute/path/to/test-library VisualizationIntelligence_0.3.0.tar.gz
+python -m pip wheel --no-deps --no-build-isolation ./python --wheel-dir /absolute/path/to/wheels
+python -m pip install --no-deps --target /absolute/path/to/test-site /absolute/path/to/wheels/visualization_intelligence-0.1.0-py3-none-any.whl
+```
+
+Read package versions from `DESCRIPTION` and `python/pyproject.toml` when naming
+build artifacts. Run the focused affected R/testthat or Python/pytest tests against
+the installed package. If interaction or rendering changed, verify actual browser
+output, targeted updates, scientific values and save/reopen. Do not run an unrelated
+qualification campaign for a repository-only change.
+
+Before publishing, run `git diff --check`, inspect the changed paths, and verify
+local documentation links and referenced assets. Keep generated archives, installs,
+caches, screenshots and machine-specific logs outside the source tree unless they
+are deliberately maintained documentation or reproducibility inputs. Do not commit
+credentials, private conversations or protected evaluation material.
+
+## Evidence and integration
+
+Keep essential scientific fixtures, expected failures and source-bound qualification
+records. The existing `inst/` evidence and `python/evidence/` contain historical
+reproducibility material and must not be deleted solely because it is old. New
+temporary handoffs and campaign logs belong outside the repository. Git history
+preserves obsolete committed coordination documents; do not create an archive
+directory merely to hide development clutter.
+
+Fetch and reconcile current main before integration. Use non-force updates,
+preserve other contributors' commits and report the exact source/tree tested.
+Remote branch or tag deletion requires separate authorization. Repository cleanup
+does not authorize runtime changes, licensing changes or a public release.
