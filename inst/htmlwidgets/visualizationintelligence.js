@@ -640,7 +640,7 @@ var viDefinition={
           var style = {};
           var prior = node.style || {};
           for (var field in prior) if (Object.prototype.hasOwnProperty.call(prior, field)) style[field] = prior[field];
-          style.font = font;
+          style.font = prior.font || font;
           style.fill = ink;
           style.textAlign = "center";
           style.textVerticalAlign = "middle";
@@ -648,8 +648,8 @@ var viDefinition={
           if (edge) {
             var anchorX, anchorY, away;
             if (node.id === "vi-axis-x") {
-              anchorX = edge.mid.x - 36;
-              anchorY = edge.mid.y + 112;
+              anchorX = edge.mid.x;
+              anchorY = edge.mid.y + 80;
             } else {
               away = outwardOf(edge.mid, false);
               anchorX = edge.mid.x + away.x * 42;

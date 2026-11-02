@@ -197,7 +197,7 @@ def Histogram(dt: Any=None, Lower: str | None=None, Upper: str | None=None, Coun
                 yAxis=dict(type='value', name=Count, nameLocation='middle', nameGap=42, min=0),
                 tooltip=dict(trigger='item', confine=True),
                 legend=dict(show=False),
-                grid=dict(left=16, right=24, top=88, bottom=56, containLabel=True),
+                grid=dict(left=56, right=24, top=88, bottom=56, containLabel=True),
                 aria=dict(enabled=True, decal=dict(show=False)),
                 title=dict(subtext='Supplied bin counts and numeric widths. Nothing is normalized.'))
     if 'media' not in (settings.get('native') or {}):

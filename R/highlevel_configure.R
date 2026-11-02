@@ -158,6 +158,13 @@
         patch<-.vi_axis_reading(patch,pol)
       }
       if(key=="xAxis"&&patch$type%in%c("value","time"))patch<-.vi_axis_reading(patch,reading$x)
+      if(key=="xAxis"&&identical(patch$type,"time")&&
+         inherits(core$prepared$data[[core$specification$x]],"Date")) {
+        patch$axisLabel$formatter<-.vi_calendar_date_formatter()
+        patch$axisLabel$hideOverlap<-TRUE
+        patch$axisLabel$lineHeight<-18
+        if(is.null(settings$name_gap))patch$nameGap<-60
+      }
       if(key=="xAxis"&&identical(patch$type,"category")&&wrap_categories) {
         label<-if(is.list(patch$axisLabel))patch$axisLabel else list()
         label$formatter<-.vi_category_wrap_formatter()
@@ -397,6 +404,23 @@
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
   resolved<-.vi_basis_resolve(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
     theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE,validate=TRUE)
+  # Native label layout moves ink only; node values and supplied positions stay
+  # byte-for-byte unchanged. Authored label positions/layouts remain authoritative.
+  own_series<-.vi_config_components(config$native$series)
+  resolved_series<-.vi_config_components(resolved$option$series)
+  for(i in seq_along(resolved_series)) {
+    own<-if(length(own_series)>=i)own_series[[i]] else list()
+    s<-resolved_series[[i]]
+    if(identical(s$type,"graph")&&identical(s$layout,"none")&&is.null(own$label$position)&&is.null(own$labelLayout)&&is.list(s$data)) {
+      xs<-vapply(s$data,function(node)if(is.numeric(node$x)&&length(node$x)==1L)node$x else NA_real_,0)
+      if(length(xs)>1L&&!anyNA(xs)&&diff(range(xs))>0) {
+        ids<-which(max(xs)-xs<=diff(range(xs))*.08)-1L
+        resolved_series[[i]]$labelLayout<-.vi_columns_safe(.vi_js(paste0(
+          'function(p){return [',paste(ids,collapse=','),'].indexOf(p.dataIndex)>=0?{x:p.rect.x-8,align:"right",hideOverlap:true}:{hideOverlap:true};}/*viInwardLabel*/')))
+      }
+    }
+  }
+  resolved$option$series<-if(is.null(names(resolved$option$series)))resolved_series else resolved_series[[1L]]
   # Query arrays have whole-rule identity: never zip an authored/generated
   # query onto an unrelated responsive rule during component resolution.
   authored_media<-config$native$media

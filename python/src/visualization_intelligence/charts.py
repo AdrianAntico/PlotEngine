@@ -5,7 +5,7 @@ import math
 from typing import Any, Sequence
 import polars as pl
 from ._data import frame, transport, identity, columns, VIError
-from .core import Chart, JS
+from .core import Chart, JS, library_js
 from .design import merge, design_option, DesignRegistry, theme_name, designs, _area_paint, _theme_design, point_palette
 from .navigation import attach_value_navigator, validate_zoom, value_band, zoom_mode
 
@@ -247,7 +247,18 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     selected=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else None
     base=design_option(selected)
     option=merge(dict(tooltip=dict(trigger='axis' if kind!='scatter' else 'item'),legend=dict(show=len(ls)>1 or group is not None),
-                         grid=dict(top=75,right=75,bottom=65,left=70,containLabel=True),xAxis=dict(type=axis_type),yAxis=dict(type='value')),base)
+                         grid=dict(top=75,right=28,bottom=65,left=56,containLabel=True),xAxis=dict(type=axis_type),yAxis=dict(type='value',nameLocation='middle',nameRotate=90,nameGap=42)),base)
+    if d[XVar].dtype == pl.Date:
+        # Presentation only: retain the category domain and exact ISO source.
+        # Explicit native formatters are applied by the final customization.
+        labels=option['xAxis'].setdefault('axisLabel',{})
+        labels.setdefault('formatter',library_js("function(v){var d=new Date(v);if(!isFinite(d.getTime()))return String(v);return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+String.fromCharCode(10)+d.getUTCFullYear();}/*viCalendarDate*/"))
+        labels.setdefault('hideOverlap',True)
+        labels.setdefault('lineHeight',18)
+        option['xAxis']['nameGap']=60
+    if kind=='bar' and d[XVar].n_unique()<=8:
+        # Short categorical comparisons must name every supplied bar.
+        option['xAxis'].setdefault('axisLabel',{}).setdefault('interval',0)
     sources=[];series=[]
     groups=d.partition_by(group,maintain_order=True) if group else [d]
     for gi,sub in enumerate(groups):

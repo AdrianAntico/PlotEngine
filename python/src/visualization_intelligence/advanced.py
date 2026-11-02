@@ -519,6 +519,7 @@ def _place_graph_labels(marks, settings) -> None:
     for mark, x in zip(marks, xs):
         if hi - x <= span * 0.08:
             mark['label'] = dict(position='left')
+            mark['viInwardLabel'] = True
 
 
 def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
@@ -558,11 +559,12 @@ def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label'
     if value and len(links)<=12:
         series['edgeLabel']=dict(show=True,formatter='{c}',fontSize=11,fontWeight=600)
     longest=max((len(str(mark['name'])) for mark in marks), default=0)
+    if series['layout']=='none':
+        _place_graph_labels(marks, settings)
     if series['layout']=='circular' and longest<=16:
         series['circular']=dict(rotateLabel=True)
         series.update(left=64, right=64, top=104, bottom=104)
     elif series['layout']=='none' and longest>16:
-        _place_graph_labels(marks, settings)
         series['label']['width']=168
         series['label']['overflow']='break'
         series.update(left=36, right=36, top=128, bottom=72)
