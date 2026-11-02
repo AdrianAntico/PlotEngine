@@ -484,6 +484,14 @@ class Chart:
             out=paint_sliders(out)
             combined=merge(self._recipe.get('native',{}) if self._recipe else {}, native or {})
             out=ensure_restore(out, combined if isinstance(combined, dict) else None)
+            # A shown horizontal slider needs the legend above it. Named side
+            # placement and an authored legend stay where the caller put them.
+            if zoom is _UNSET and 'legend' not in (native or {}) and isinstance(out.get('legend'), dict):
+                choice=legend if legend is not _UNSET else (self._recipe.get('args') or {}).get('legend') if self._recipe else None
+                shown=any(isinstance(z, dict) and z.get('type')=='slider' and z.get('show') is not False and z.get('disabled') is not True and z.get('xAxisIndex') is not None for z in out['dataZoom'])
+                if shown and choice in (None, 'auto', 'bottom', True):
+                    out['legend']['bottom']=50
+                    out['legend']['top']='auto'
         # Theme appearance follows generated family defaults; explicit named,
         # layer and native intent is retained. No component or domain is added.
         if self._recipe:
@@ -501,6 +509,12 @@ class Chart:
                         choices.pop('line_width',None)
                         if (self._recipe.get('args') or {}).get('line_width') is not None:choices['line_width']=self._recipe['args']['line_width']
                     out=apply_theme_appearance(out,definition.get('native') or {},choices,self._recipe)
+        if 'xAxis' in out and 'yAxis' in out and isinstance(out.get('dataZoom'), list) and out['dataZoom']:
+            from .navigation import ensure_restore, hold_slider_room
+            combined=merge(self._recipe.get('native',{}) if self._recipe else {}, native or {})
+            authored=combined if isinstance(combined, dict) else None
+            out=ensure_restore(out, authored)
+            out=hold_slider_room(out, authored)
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})

@@ -21,6 +21,21 @@
   if(legend_auto&&is.null(native$legend))patch$legend<-list(top="auto",bottom=50)
   patch$toolbox$feature$dataZoom<-list(title=list(zoom="Select range",back="Previous range"),yAxisIndex="none",filterMode="none")
  }
+ # A modest line or area keeps the horizontal navigator on the first call.
+ # Width queries still belong to bars and candles. More than eight series stay quiet.
+ line_family<-length(ss)>=1L&&length(ss)<=8L&&all(vapply(ss,function(s)identical(s$type,"line"),logical(1)))
+ first_x<-FALSE
+ if(line_family&&is.null(zoom)&&!quiet&&is.null(native$dataZoom)&&is.null(native$media)) {
+  patch$dataZoom<-list(
+    list(id="vi-nav-x-inside",type="inside",filterMode="none",xAxisIndex=0L),
+    list(id="vi-nav-x-slider",type="slider",filterMode="none",xAxisIndex=0L,height=22,bottom=12))
+  if(is.null(patch$grid))patch$grid<-list()
+  patch$grid$bottom<-96
+  if(legend_auto&&is.null(native$legend))patch$legend<-list(top="auto",bottom=50)
+  patch$toolbox$feature$dataZoom<-list(show=TRUE,title=list(zoom="Select range",back="Previous range"),yAxisIndex="none",filterMode="none")
+  if(is.null(native$toolbox$feature$restore))patch$toolbox$feature$restore<-list(title="Reset view")
+  first_x<-TRUE
+ }
  axes<-.vi_zoom_explicit_axes(zoom)
  if(!is.null(axes)) {
   parts<-list()
@@ -63,8 +78,16 @@
   parts<-.vi_config_components(option[[key]])
   if(length(parts)==1L&&identical(parts[[1L]]$type,"value")&&is.null(parts[[1L]]$scale)&&is.null(parts[[1L]]$min)&&is.null(parts[[1L]]$max))patch[[key]]<-list(scale=TRUE)
  }
+ # Scatter keeps wheel and box zoom on both axes. A slider would move the named legend.
+ if(pure_scatter&&length(ss)<=8L&&is.null(zoom)&&!quiet&&is.null(native$dataZoom)&&is.null(native$media)&&!length(patch$dataZoom)) {
+  patch$dataZoom<-list(
+    list(id="vi-nav-x-inside",type="inside",filterMode="none",xAxisIndex=0L),
+    list(id="vi-nav-y-inside",type="inside",filterMode="none",yAxisIndex=0L))
+  patch$toolbox$feature$dataZoom<-list(show=TRUE,title=list(zoom="Select range",back="Previous range"),filterMode="none")
+  if(is.null(native$toolbox$feature$restore))patch$toolbox$feature$restore<-list(title="Reset view")
+ }
  # Native media queries are presentation only and explicitly reversible.
- if(!quiet&&is.null(native$media)&&is.null(zoom)&&is.null(native$dataZoom)&&any(vapply(ss,function(s)s$type%in%c("line","bar","candlestick"),logical(1)))) {
+ if(!first_x&&!quiet&&is.null(native$media)&&is.null(zoom)&&is.null(native$dataZoom)&&any(vapply(ss,function(s)s$type%in%c("line","bar","candlestick"),logical(1)))) {
   # Candles use their own mark spacing. A bar still uses 24 and a line still uses 4.
   spacing<-if(any(vapply(ss,function(s)identical(s$type,"bar"),logical(1))))24 else if(any(vapply(ss,function(s)identical(s$type,"line"),logical(1))))4 else 18
   threshold<-rows*spacing+140
@@ -80,7 +103,7 @@
    rot0<-if(candle&&length(xa0)&&is.list(xa0[[1L]]$axisLabel))xa0[[1L]]$axisLabel$rotate else NULL
    candle_rotated<-is.numeric(rot0)&&length(rot0)==1L&&is.finite(rot0)&&rot0!=0
    for(active in c(TRUE,FALSE)) {
-    z1<-zi;z2<-zs;z1$disabled<-z2$disabled<-!active;z2$show<-active;p<-list(dataZoom=list(z1,z2))
+    z1<-zi;z2<-zs;z1$disabled<-FALSE;z2$disabled<-!active;z2$show<-active;p<-list(dataZoom=list(z1,z2))
     grids<-.vi_config_components(option$grid);ng<-.vi_config_components(native$grid)
     rest<-if(length(grids)&&is.numeric(grids[[1L]]$bottom)&&length(grids[[1L]]$bottom)==1L)grids[[1L]]$bottom else 65
     # The family bottom is 40. A centered category name needs more, and
@@ -141,6 +164,30 @@
     patch$toolbox$feature$dataZoom<-feat
    }
   }
+ }
+ patch<-.vi_interaction_chrome(patch,ss,native,quiet)
+ patch
+}
+
+# Native toolbox and brush. Colors stay with the theme. Explicit features win.
+.vi_interaction_chrome <- function(patch,ss,native,quiet) {
+ if(isTRUE(quiet)||identical(native$toolbox$show,FALSE)||!length(ss))return(patch)
+ types<-vapply(ss,function(s)if(is.character(s$type)&&length(s$type)==1L)s$type else "",character(1))
+ if(!any(types%in%c("line","bar","scatter","candlestick")))return(patch)
+ if(!is.list(patch$toolbox))patch$toolbox<-list(show=TRUE,feature=list())
+ if(!is.list(patch$toolbox$feature))patch$toolbox$feature<-list()
+ nf<-native$toolbox$feature
+ if(is.null(nf$dataView))
+  patch$toolbox$feature$dataView<-list(show=TRUE,readOnly=TRUE,title="Data",lang=list("Data","Close","Refresh"))
+ if(length(types)<=8L&&all(types%in%c("line","bar"))&&is.null(nf$magicType))
+  patch$toolbox$feature$magicType<-list(show=TRUE,type=list("line","bar","stack"),title=list(line="Line",bar="Bar",stack="Stack"))
+ if(is.null(nf$restore)&&is.null(patch$toolbox$feature$restore))
+  patch$toolbox$feature$restore<-list(title="Reset view")
+ if(is.null(native$brush)&&length(types)<=8L&&any(types%in%c("line","bar","scatter"))&&!any(types=="candlestick"))
+  patch$brush<-list(toolbox=list("rect","polygon","lineX","lineY","keep","clear"),xAxisIndex=0L,brushLink="all",throttleType="debounce",throttleDelay=80L)
+ if(is.null(native$tooltip$axisPointer)&&any(types%in%c("line","bar","scatter"))) {
+  if(!is.list(patch$tooltip))patch$tooltip<-list()
+  if(is.null(patch$tooltip$axisPointer))patch$tooltip$axisPointer<-list(type="cross")
  }
  patch
 }

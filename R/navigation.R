@@ -352,6 +352,7 @@
   if (isTRUE(zoom) || identical(zoom, "x") || identical(zoom, "both") || (is.character(zoom) && "x" %in% zoom))
     return("caller requested horizontal navigation")
   ids <- unlist(lapply(.vi_config_components(option$dataZoom), function(z) if (is.character(z$id)) z$id else character()), use.names = FALSE)
+  if (is.character(ids) && any(startsWith(ids, "vi-nav-x"))) return("first call keeps a horizontal navigator")
   if (is.character(ids) && any(startsWith(ids, "vi-adaptive-"))) return("width query shows the horizontal navigator when the series needs it")
   "horizontal navigation stays off at this size"
 }

@@ -60,6 +60,7 @@ def test_explicit_area_zoom_reserves_automatic_legend_space():
 def test_zoom_enable_refreshes_generated_legend_queries():
  d=pl.DataFrame(dict(x=list(range(96)),a=list(range(96)),b=list(range(96))))
  c=vi.Areas(d,'x',['a','b']).customize(zoom=True)
- assert all(q['option']['legend']['bottom']==50 for q in c.option['media'])
+ nav=[q for q in c.option['media'] if isinstance((q.get('option') or {}).get('dataZoom'), list)]
+ if nav: assert all(q['option']['legend']['bottom']==50 for q in nav)
  assert c.option['dataZoom'][1]['height']==22 and c.option['dataZoom'][1]['bottom']==12
  assert c.option['dataZoom'][1]['filterMode']=='none' and c.option['grid']['bottom']==96

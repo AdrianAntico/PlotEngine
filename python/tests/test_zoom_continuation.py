@@ -12,7 +12,8 @@ def test_off_retires_generated_navigation(tmp_path,rows,family):
  assert q.option['series']==c.option['series'] and q.option['dataset']==c.option['dataset']
  assert q.option['grid']['bottom']==r.option['grid']['bottom']
  assert not q.option['toolbox']['feature']['dataZoom'].get('show',True)
- assert not q.option.get('media') and not q.option['dataZoom']
+ assert not q.option.get('dataZoom')
+ assert all(not (b.get('option') or {}).get('dataZoom') for b in q.option.get('media') or [])
  for k in ('top','bottom'):assert q.option['legend'].get(k)==r.option['legend'].get(k)
  assert r.data().equals(d)
 

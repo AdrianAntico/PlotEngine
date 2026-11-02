@@ -149,6 +149,34 @@ def value_band(values) -> dict:
     return dict(on=False, reason='value range fills the axis')
 
 
+def hold_slider_room(option: dict, native: dict | None) -> dict:
+    """Keep a shown horizontal slider from covering the plot. Theme colors stay put."""
+    if not isinstance(option, dict): return option
+    zooms=option.get('dataZoom') or []
+    shown=any(
+        isinstance(z, dict) and z.get('type')=='slider' and z.get('filterMode')=='none'
+        and z.get('show') is not False and z.get('disabled') is not True
+        and z.get('xAxisIndex') is not None and z.get('yAxisIndex') in (None, 'none')
+        for z in zooms)
+    if not shown: return option
+    native=native or {}
+    native_grid=native.get('grid') if isinstance(native.get('grid'), dict) else {}
+    grid=option.get('grid')
+    if 'bottom' not in native_grid and isinstance(grid, dict):
+        bottom=grid.get('bottom')
+        if isinstance(bottom, (int, float)) and not isinstance(bottom, bool) and bottom < 96:
+            grid['bottom']=96
+    if 'media' not in native:
+        for branch in option.get('media') or []:
+            opt=branch.get('option') if isinstance(branch, dict) else None
+            media_grid=opt.get('grid') if isinstance(opt, dict) else None
+            if not isinstance(media_grid, dict) or 'bottom' in native_grid: continue
+            bottom=media_grid.get('bottom')
+            if isinstance(bottom, (int, float)) and not isinstance(bottom, bool) and bottom < 96:
+                media_grid['bottom']=96
+    return option
+
+
 def reserve_slider(option: dict, axis: str, native: dict | None) -> None:
     grid=option.get('grid')
     if not isinstance(grid, dict): return
@@ -192,7 +220,7 @@ def candle_window(option: dict, native: dict | None, settings: dict | None, sele
         rotate=(x_axis.get('axisLabel') or {}).get('rotate') if isinstance(x_axis.get('axisLabel'), dict) else None
         rotated=isinstance(rotate, (int, float)) and not isinstance(rotate, bool) and rotate != 0
         for active, query in ((True, dict(maxWidth=threshold)), (False, dict(minWidth=threshold+1))):
-            patch=dict(dataZoom=[dict(z, disabled=not active, **({'show': active} if z['type']=='slider' else {})) for z in zoom])
+            patch=dict(dataZoom=[dict(z, disabled=False if z.get('type')=='inside' else not active, **({'show': active} if z.get('type')=='slider' else {})) for z in zoom])
             if 'bottom' not in native_grid:
                 if active:
                     patch['grid']=dict(bottom=120 if rotated else 96)
@@ -250,10 +278,46 @@ def attach_value_navigator(option: dict, axis: str, native: dict | None) -> dict
     feature=option.setdefault('toolbox', {}).setdefault('feature', {})
     feature.setdefault('restore', dict(title='Reset view'))
     native_feature=((native or {}).get('toolbox') or {}).get('feature') or {}
-    if 'dataZoom' not in native_feature and 'dataZoom' not in feature:
-        brush=dict(title=dict(zoom='Select range', back='Previous range'), filterMode='none')
-        if not shares: brush['xAxisIndex' if axis == 'y' else 'yAxisIndex']='none'
+    if 'dataZoom' not in native_feature:
+        brush=feature.get('dataZoom')
+        if not isinstance(brush, dict):
+            brush=dict(title=dict(zoom='Select range', back='Previous range'), filterMode='none')
+        else:
+            brush=dict(brush)
+        brush.setdefault('filterMode', 'none')
+        brush.setdefault('title', dict(zoom='Select range', back='Previous range'))
+        if shares:
+            brush.pop('xAxisIndex', None); brush.pop('yAxisIndex', None)
+        elif 'xAxisIndex' not in brush and 'yAxisIndex' not in brush:
+            brush['xAxisIndex' if axis == 'y' else 'yAxisIndex']='none'
         feature['dataZoom']=brush
+    return option
+
+
+def interaction_chrome(option: dict, native: dict | None, *, quiet: bool = False) -> dict:
+    """Native toolbox, brush, and crosshair. Theme colors are left untouched."""
+    if quiet or not isinstance(option, dict): return option
+    native=native or {}
+    authored=native.get('toolbox') if isinstance(native.get('toolbox'), dict) else {}
+    if authored.get('show') is False: return option
+    series=[s for s in option.get('series') or [] if isinstance(s, dict)]
+    types=[s.get('type') for s in series]
+    if not any(kind in ('line', 'bar', 'scatter', 'candlestick') for kind in types): return option
+    box=option.get('toolbox')
+    if isinstance(box, dict) and box.get('show') is False: return option
+    feature=option.setdefault('toolbox', {}).setdefault('feature', {})
+    owned=authored.get('feature') if isinstance(authored.get('feature'), dict) else {}
+    if 'dataView' not in owned:
+        feature['dataView']=dict(show=True, readOnly=True, title='Data', lang=['Data', 'Close', 'Refresh'])
+    if types and len(types)<=8 and all(kind in ('line', 'bar') for kind in types) and 'magicType' not in owned:
+        feature['magicType']=dict(show=True, type=['line', 'bar', 'stack'], title=dict(line='Line', bar='Bar', stack='Stack'))
+    if 'restore' not in owned and 'restore' not in feature:
+        feature['restore']=dict(title='Reset view')
+    if 'brush' not in native and len(types)<=8 and any(kind in ('line', 'bar', 'scatter') for kind in types) and 'candlestick' not in types:
+        option['brush']=dict(toolbox=['rect', 'polygon', 'lineX', 'lineY', 'keep', 'clear'], xAxisIndex=0, brushLink='all', throttleType='debounce', throttleDelay=80)
+    tip=native.get('tooltip') if isinstance(native.get('tooltip'), dict) else {}
+    if 'axisPointer' not in tip and any(kind in ('line', 'bar', 'scatter') for kind in types):
+        option.setdefault('tooltip', {}).setdefault('axisPointer', dict(type='cross'))
     return option
 
 

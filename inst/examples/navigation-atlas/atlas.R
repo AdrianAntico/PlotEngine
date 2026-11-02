@@ -34,7 +34,7 @@ charts <- list(
 )
 
 stopifnot(vi_viewport(charts$long_adaptive)$x$enabled)
-stopifnot(!vi_viewport(charts$short_clean)$x$enabled)
+stopifnot(vi_viewport(charts$short_clean)$x$enabled)
 stopifnot(vi_viewport(charts$thin_band)$y$enabled)
 stopifnot(isTRUE(vi_plot_option(charts$thin_band)$yAxis$scale))
 stopifnot(vi_viewport(charts$both)$x$enabled && vi_viewport(charts$both)$y$enabled)

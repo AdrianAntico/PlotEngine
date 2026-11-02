@@ -47,6 +47,8 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
         from .navigation import candle_window
         out=paint_candles(out, (selected or {}).get('colors') or [], out.get('backgroundColor') or face['paper'], native)
         out=candle_window(out, native, settings, selected)
+        from .navigation import interaction_chrome
+        out=interaction_chrome(out, native, quiet=isinstance(selected, dict) and selected.get('interaction')=='quiet')
     if 'grid3D' in out:
         solids=[c for c in ((selected or {}).get('colors') or []) if isinstance(c, str) and c.startswith('#')]
         out=paint_cartesian3d(out, solids, out.get('backgroundColor') or face['paper'], face.get('mode')=='dark', family)
@@ -469,7 +471,12 @@ def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=
                 data=[dict(name=n,value=v) for n,v in zip(labels,values)])
     if rose:series['roseType']=rose
     option=dict(series=[series],legend=dict(type='scroll',bottom=8,left='center',show=not outside),
-                tooltip=dict(trigger='item',confine=True,formatter='{b}: {c}'),aria=dict(enabled=True,decal=dict(show=False)))
+                tooltip=dict(trigger='item',confine=True,formatter='{b}: {c}'),
+                toolbox=dict(show=True,right=20,top=18,itemSize=15,feature=dict(
+                    saveAsImage=dict(title='Save image',pixelRatio=2),
+                    dataView=dict(show=True,readOnly=True,title='Data',lang=['Data','Close','Refresh']),
+                    restore=dict(title='Reset view'))),
+                aria=dict(enabled=True,decal=dict(show=False)))
     if 'media' not in native and settings.get('labels') is not False and settings.get('legend') not in ('none', False):
         narrow_label=dict(show=True,position='outside',formatter='{b}\n{c}',fontSize=11) if rose else dict(show=True,position='inside',formatter='{c}',fontSize=14,fontWeight=600)
         narrow_line=dict(show=True,length=8,length2=6) if rose else dict(show=False)

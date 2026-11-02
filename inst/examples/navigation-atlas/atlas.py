@@ -37,7 +37,7 @@ charts = {
 }
 
 assert charts["long_adaptive"].viewport()["x"]["enabled"]
-assert not charts["short_clean"].viewport()["x"]["enabled"]
+assert charts["short_clean"].viewport()["x"]["enabled"]
 assert charts["thin_band"].viewport()["y"]["enabled"]
 assert charts["thin_band"].option["yAxis"].get("scale") is True
 assert charts["both"].viewport()["x"]["enabled"] and charts["both"].viewport()["y"]["enabled"]

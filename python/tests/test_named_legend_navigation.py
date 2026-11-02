@@ -10,6 +10,10 @@ def data():
 def test_named_navigation_survives_reopen(tmp_path,position,creation):
  d=data();base=vi.Lines(data=d,x='x',y=['a','b'],theme='nocturne')
  c=vi.Lines(data=d,x='x',y=['a','b'],theme='nocturne',legend=position) if creation else base.customize(legend=position)
+ if position=='bottom':
+  assert c.option['legend']['bottom']==50
+ else:
+  assert c.option['legend'].get(position)==0
  for q in [c]:
   for branch in q.option['media']:
    zs=branch['option'].get('dataZoom',[])

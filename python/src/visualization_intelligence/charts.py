@@ -56,7 +56,7 @@ def _adaptive_media(option, groups, layers, settings, native, selected, horizont
     zoom=[dict(id='vi-adaptive-inside',type='inside',filterMode='none',disabled=True,**{axis:0}),dict(id='vi-adaptive-slider',type='slider',filterMode='none',disabled=True,show=False,height=22,bottom=12,**{axis:0})]
     option['dataZoom']=zoom;media=[]
     for active,query in [(True,dict(maxWidth=threshold)),(False,dict(minWidth=threshold+1))]:
-        patch=dict(dataZoom=[dict(z,disabled=not active,**({'show':active} if z['type']=='slider' else {})) for z in zoom])
+        patch=dict(dataZoom=[dict(z, disabled=False if z['type']=='inside' else not active, **({'show':active} if z['type']=='slider' else {})) for z in zoom])
         if not native.get('grid') or isinstance(native.get('grid'),dict) and 'bottom' not in native['grid']:patch['grid']=dict(bottom=96 if active else base.get('grid',{}).get('bottom',65))
         if 'legend' not in native and ('legend' not in settings or settings.get('legend') in ('auto','bottom')):
             old=base.get('legend',{});bottom=settings.get('legend')=='bottom'
@@ -361,9 +361,41 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         if has_color and isinstance(option.get('visualMap'),list) and option['visualMap'] and option['visualMap'][0].get('orient')=='horizontal':
             patch['visualMap']=[dict(itemHeight=112) if entry.get('id')=='vi-color' else {} for entry in option['visualMap']]
         if patch:option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=patch)]
-    option=_adaptive_media(option,groups,ls,settings,native,selected,horizontal,base)
+    line_family=bool(series) and len(series)<=8 and all(item.get('type')=='line' for item in series)
+    quiet_design=(selected or {}).get('interaction')=='quiet'
+    first_x=False
+    if line_family and zoom_choice is None and not quiet_design and 'dataZoom' not in (native or {}) and 'media' not in (native or {}):
+        option['dataZoom']=[
+            dict(id='vi-nav-x-inside', type='inside', filterMode='none', xAxisIndex=0),
+            dict(id='vi-nav-x-slider', type='slider', filterMode='none', xAxisIndex=0, height=22, bottom=12)]
+        if settings.get('padding') is None and not isinstance((native or {}).get('grid'), dict):
+            grid=option.setdefault('grid', {})
+            if isinstance(grid, dict):
+                bottom=grid.get('bottom')
+                if isinstance(bottom, bool) or not isinstance(bottom, (int, float)) or bottom<96: grid['bottom']=96
+        if 'legend' not in (native or {}) and settings.get('legend') in (None, 'auto', 'bottom', True):
+            option.setdefault('legend', {}).update(bottom=50, top='auto')
+        feature=option.setdefault('toolbox', {}).setdefault('feature', {})
+        authored=((native or {}).get('toolbox') or {}).get('feature') or {}
+        if 'dataZoom' not in authored:
+            feature['dataZoom']=dict(show=True, title=dict(zoom='Select range', back='Previous range'), yAxisIndex='none', filterMode='none')
+        feature.setdefault('restore', dict(title='Reset view'))
+        first_x=True
+    if not first_x:
+        option=_adaptive_media(option,groups,ls,settings,native,selected,horizontal,base)
+    if pure and len(series)<=8 and zoom_choice is None and not quiet_design and 'dataZoom' not in (native or {}) and 'media' not in (native or {}) and not option.get('dataZoom'):
+        option['dataZoom']=[
+            dict(id='vi-nav-x-inside', type='inside', filterMode='none', xAxisIndex=0),
+            dict(id='vi-nav-y-inside', type='inside', filterMode='none', yAxisIndex=0)]
+        feature=option.setdefault('toolbox', {}).setdefault('feature', {})
+        authored=((native or {}).get('toolbox') or {}).get('feature') or {}
+        if 'dataZoom' not in authored:
+            feature['dataZoom']=dict(show=True, title=dict(zoom='Select range', back='Previous range'), filterMode='none')
+        feature.setdefault('restore', dict(title='Reset view'))
     if horizontal:option['xAxis'],option['yAxis']=option['yAxis'],option['xAxis']
     option=_value_navigator(option, original, ys, settings, native, selected, horizontal)
+    from .navigation import interaction_chrome
+    option=interaction_chrome(option, native, quiet=quiet_design)
     if any(l.get('axis')==1 for l in ls):
         a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]
     recipe=dict(contract='visualizationintelligence.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',

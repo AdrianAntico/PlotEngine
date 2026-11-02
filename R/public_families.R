@@ -297,7 +297,7 @@ Pie <- function(dt=NULL,LabelVar=NULL,ValueVar=NULL,hole=0,rose=FALSE,title=NULL
   emphasis=list(focus="self",scale=TRUE,scaleSize=6),
   data=lapply(seq_len(nrow(z$data)),function(i)list(name=as.character(z$data[[LabelVar]][i]),value=z$data[[ValueVar]][i])))
  if(!identical(rose,FALSE))series$roseType<-rose
- root<-list(title=list(text=title),legend=list(type="scroll",bottom=8,left="center",show=!outside),tooltip=list(trigger="item",confine=TRUE,formatter="{b}: {c}"),aria=list(enabled=TRUE,decal=list(show=FALSE)),series=list(series))
+ root<-list(title=list(text=title),legend=list(type="scroll",bottom=8,left="center",show=!outside),tooltip=list(trigger="item",confine=TRUE,formatter="{b}: {c}"),toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2),dataView=list(show=TRUE,readOnly=TRUE,title="Data",lang=list("Data","Close","Refresh")),restore=list(title="Reset view"))),aria=list(enabled=TRUE,decal=list(show=FALSE)),series=list(series))
  if(is.null(native$media)&&!isFALSE(labels)&&!identical(legend,"none")&&!isFALSE(legend)) {
   narrow_label<-if(!identical(rose,FALSE)) list(show=TRUE,position="outside",formatter="{b}\n{c}",fontSize=11) else list(show=TRUE,position="inside",formatter="{c}",fontSize=14,fontWeight="600")
   narrow_line<-if(!identical(rose,FALSE)) list(show=TRUE,length=8,length2=6) else list(show=FALSE)
