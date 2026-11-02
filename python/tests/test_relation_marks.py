@@ -32,7 +32,9 @@ def test_network_keeps_coordinates_direction_and_supplied_weight():
     assert series["edgeLabel"]["formatter"] == "{c}"
     assert series["edgeLabel"]["color"]
     assert series["selectedMode"] == "multiple"
-    assert "label" not in series["data"][1]
+    # Right-edge names point inward even when the label is short.
+    assert series["data"][1]["label"]["position"] == "left"
+    assert series["data"][1]["viInwardLabel"] is True
     long_nodes = pl.DataFrame({
         "id": ["a", "b"],
         "label": ["North Atlantic winter field station", "Coastal pilot notebook 2019 season"],
