@@ -52,6 +52,27 @@ def test_diagnose_matches_the_chart_contract():
     assert any("cannot exceed" in reason for reason in span.get_column("reason").to_list())
 
 
+def test_toolbox_icon_unions_admit_native_strings():
+    admitted = config_diagnose({
+        "toolbox": {"feature": {
+            "magicType": {"type": ["line", "bar", "stack"]},
+            "brush": {"type": ["rect", "polygon", "lineX", "lineY", "keep", "clear"]},
+            "dataZoom": {"type": ["zoom", "back"]},
+        }}
+    })
+    assert admitted.filter(pl.col("reason") != "").height == 0
+    scalar = config_diagnose({"toolbox": {"feature": {"magicType": {"type": "line"}}}})
+    assert scalar.filter(pl.col("reason") != "").height == 0
+    unknown = config_diagnose({"toolbox": {"feature": {"magicType": {"type": "future"}}}})
+    assert unknown.filter(pl.col("reason") != "").height == 0
+    number = config_diagnose({"toolbox": {"feature": {"magicType": {"type": 1}}}})
+    assert number.filter(pl.col("path") == "toolbox.feature.magicType.type").get_column("reason").to_list() == [
+        "value does not match the option schema"
+    ]
+    row = config_parameter("common:toolbox.feature.magicType.type")
+    assert set(row["accepted_types"]) == {"string", "array"}
+
+
 def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
     frame = pl.DataFrame({"x": [1, 2, 3, 4], "y": [1, 2, 3, 4]})
     with pytest.raises(TypeError):

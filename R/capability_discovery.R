@@ -199,18 +199,21 @@ print.vi_discovery <- function(x,...) {
     "echarts.candlestick"="Candles","echarts.boxplot"="Boxes",
     "echarts.treemap"="Treemap","echarts.sunburst"="Sunburst",
     "echarts.radar"="Radar","echarts.tree"="Tree","echarts.calendar"="Calendar",
-    "echarts.bar3D"="Bar3D","echarts.chord"="Chord","compose.radial_tree"="Tree"
+    "echarts.bar3D"="Bar3D","echarts.chord"="Chord","compose.radial_tree"="Tree",
+    "compose.mixed_axes"="Bars","interaction.linked"="Display"
   )[[id]]
   if(is.null(name)||!name%in%getNamespaceExports("VisualizationIntelligence")) return(NULL)
   call <- list(
     "echarts.pie"="Pie(data, label, value)","echarts.funnel"="Funnel(data, label, value)",
     "echarts.gauge"="Gauge(data, value, min, max)","echarts.candlestick"="Candles(data, x)",
-    "echarts.boxplot"="Boxes(data, label, lower, q1, median, q3, upper)",
+    "echarts.boxplot"="Boxes(data, label, lower, q1, median, q3, upper, group=group)",
     "echarts.treemap"="Treemap(data, roots)","echarts.sunburst"="Sunburst(data, roots)",
     "echarts.radar"="Radar(data, variables, bounds)","echarts.tree"="Tree(data, id, parent)",
     "echarts.calendar"="Calendar(data, date, value)","echarts.bar3D"="Bar3D(data, x, y, z)",
     "echarts.chord"="Chord(nodes, relationships, value=\"value\")",
-    "compose.radial_tree"="Tree(data, id, parent, layout=\"radial\")"
+    "compose.radial_tree"="Tree(data, id, parent, layout=\"radial\")",
+    "compose.mixed_axes"="Bars(data, x, y, layers=list(vi_layer(other, type=\"line\", axis=1L)))",
+    "interaction.linked"="Display(chart_a, chart_b, link=\"shared-group\", link_mode=\"selection\")"
   )[[id]]
   list(name=name,input_kind="table",required_roles=list(),role_aliases=list(),
     required_args=list(),external_inputs=list(),supported_interactions=list(),

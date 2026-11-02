@@ -17499,7 +17499,8 @@ common:toolbox.feature.brush.iconStyle.textPosition,any
 common:toolbox.feature.brush.onclick,function
 common:toolbox.feature.brush.show,boolean
 common:toolbox.feature.brush.title,any
-common:toolbox.feature.brush.type,any
+common:toolbox.feature.brush.type,array
+common:toolbox.feature.brush.type,string
 common:toolbox.feature.dataView,any
 common:toolbox.feature.dataView.backgroundColor,string
 common:toolbox.feature.dataView.buttonColor,string
@@ -18001,7 +18002,8 @@ common:toolbox.feature.dataZoom.iconStyle.textPosition,any
 common:toolbox.feature.dataZoom.onclick,function
 common:toolbox.feature.dataZoom.show,boolean
 common:toolbox.feature.dataZoom.title,any
-common:toolbox.feature.dataZoom.type,any
+common:toolbox.feature.dataZoom.type,array
+common:toolbox.feature.dataZoom.type,string
 common:toolbox.feature.dataZoom.xAxisId,array
 common:toolbox.feature.dataZoom.xAxisId,number
 common:toolbox.feature.dataZoom.xAxisId,string
@@ -18221,7 +18223,8 @@ common:toolbox.feature.magicType.seriesIndex.bar,number
 common:toolbox.feature.magicType.seriesIndex.line,number
 common:toolbox.feature.magicType.show,boolean
 common:toolbox.feature.magicType.title,any
-common:toolbox.feature.magicType.type,any
+common:toolbox.feature.magicType.type,array
+common:toolbox.feature.magicType.type,string
 common:toolbox.feature.restore,any
 common:toolbox.feature.restore.emphasis,any
 common:toolbox.feature.restore.emphasis.iconStyle,any

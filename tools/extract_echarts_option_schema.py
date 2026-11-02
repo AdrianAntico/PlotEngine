@@ -12,6 +12,25 @@ import sys
 
 ECHARTS_VERSION = "6.1.0"
 ROOTS_CLOSED = ("EChartsOption", "ECBasicOption", "ECUnitOption")
+# declare const NAME: readonly ["a", "b"] collected before declaration parsing.
+STRING_TUPLE_CONSTS = set()
+
+
+def collect_string_tuple_consts(text):
+    """Names of `declare const NAME: readonly ["a", "b"]` string tuples."""
+    found = set()
+    pattern = re.compile(
+        r"declare\s+const\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*:\s*readonly\s*\[(.*?)\]\s*;",
+        re.S,
+    )
+    for match in pattern.finditer(text):
+        body = match.group(2)
+        if "[" in body or "]" in body:
+            continue
+        elements = [part.strip() for part in body.split(",") if part.strip()]
+        if elements and all(re.fullmatch(r"""['"][^'"]*['"]""", part) for part in elements):
+            found.add(match.group(1))
+    return found
 
 
 def strip_comments(text):
@@ -305,6 +324,16 @@ def classify_type(type_src, anon_nodes, owner):
                 "key": indexed_match.group(3),
             })
             unresolved = True
+            continue
+        # typeof ICON_TYPES$2[number] is "line" | "bar" | "stack". A readonly
+        # string tuple is a string, the same contract as 'png' | 'jpeg'.
+        # Nested tuples such as dimPermutations stay unresolved.
+        tuple_member = re.fullmatch(
+            r"typeof\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\[\s*number\s*\]",
+            part,
+        )
+        if tuple_member and tuple_member.group(1) in STRING_TUPLE_CONSTS:
+            add_kind(spec, "string", array_element)
             continue
         if "=>" in part or "[" in part or "&" in part or "<" in part and base_name(part) is None:
             # Indexed access, intersections, and unresolved generics accept the value.
@@ -1009,6 +1038,11 @@ def main():
     if len(sys.argv) != 3:
         raise SystemExit("usage: extract_echarts_option_schema.py shared.d.ts out.json")
     text = strip_comments(open(sys.argv[1], encoding="utf-8").read())
+    global STRING_TUPLE_CONSTS
+    STRING_TUPLE_CONSTS = collect_string_tuple_consts(text)
+    expected_tuples = {"ICON_TYPES", "ICON_TYPES$1", "ICON_TYPES$2", "TITLE_TYPES"}
+    if not expected_tuples <= STRING_TUPLE_CONSTS or "dimPermutations" in STRING_TUPLE_CONSTS:
+        raise SystemExit("string tuple consts: %s" % sorted(STRING_TUPLE_CONSTS))
     nodes = parse_declarations(text)
     expand_loose_indexed(nodes)
     recognize_option_source_data(nodes)
@@ -1198,6 +1232,18 @@ def main():
     src = (slim.get("DatasetOption") or {}).get("keys", {}).get("source") or {}
     if src.get("array") or src.get("any") or "OptionSourceData" not in (src.get("refs") or []):
         raise SystemExit("dataset.source must reference OptionSourceData: %s" % src)
+    for name in ("IconType", "IconType$1", "IconType$2"):
+        node = slim.get(name) or {}
+        if node.get("open") or node.get("keys") or node.get("primitives") != ["string"]:
+            raise SystemExit("%s must be a closed string union: %s" % (name, node))
+    for feature, ref in (
+        ("ToolboxBrushFeatureOption", "IconType"),
+        ("ToolboxDataZoomFeatureOption", "IconType$1"),
+        ("ToolboxMagicTypeFeatureOption", "IconType$2"),
+    ):
+        spec = (slim.get(feature) or {}).get("keys", {}).get("type") or {}
+        if spec.get("any") or not spec.get("array") or ref not in (spec.get("refs") or []):
+            raise SystemExit("%s.type must reference %s as a string array: %s" % (feature, ref, spec))
     with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, separators=(",", ":"), sort_keys=True)
         handle.write("\n")

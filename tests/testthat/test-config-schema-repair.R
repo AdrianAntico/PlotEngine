@@ -642,3 +642,55 @@ test_that("tooltip position lists stay numeric when a sibling alternative is an 
   )
   expect_identical(series_pos$option$series[[1]]$tooltip$position, list(10, 20))
 })
+
+test_that("toolbox icon unions admit native strings and refuse numbers and objects", {
+  schema <- jsonlite::fromJSON(
+    system.file("schema", "echarts-option-6.1.0.json", package = "VisualizationIntelligence"),
+    simplifyVector = FALSE
+  )
+  for (name in c("IconType", "IconType$1", "IconType$2")) {
+    node <- schema$nodes[[name]]
+    expect_false(isTRUE(node$open))
+    expect_identical(unlist(node$primitives), "string")
+    expect_identical(length(node$keys), 0L)
+  }
+  magic <- schema$nodes$ToolboxMagicTypeFeatureOption$keys$type
+  expect_true(isTRUE(magic$array))
+  expect_identical(unlist(magic$refs), "IconType$2")
+  expect_false(isTRUE(magic$any))
+  brush <- schema$nodes$ToolboxBrushFeatureOption$keys$type
+  expect_identical(unlist(brush$refs), "IconType")
+  zoom <- schema$nodes$ToolboxDataZoomFeatureOption$keys$type
+  expect_identical(unlist(zoom$refs), "IconType$1")
+
+  admitted <- list(
+    list(type = c("line", "bar", "stack")),
+    list(type = "line"),
+    list(type = list("line")),
+    list(type = c("rect", "polygon", "lineX", "lineY", "keep", "clear")),
+    list(type = c("zoom", "back"))
+  )
+  features <- c("magicType", "magicType", "magicType", "brush", "dataZoom")
+  for (i in seq_along(admitted)) {
+    option <- list(toolbox = list(feature = list()))
+    option$toolbox$feature[[features[[i]]]] <- admitted[[i]]
+    expect_silent(vi_config_validate(option, allow_unknown = FALSE))
+  }
+  # The same string contract as 'png' | 'jpeg': an unrecognized icon name is still a string.
+  expect_silent(vi_config_validate(
+    list(toolbox = list(feature = list(magicType = list(type = "future")))),
+    allow_unknown = FALSE
+  ))
+  expect_error(
+    vi_config_validate(list(toolbox = list(feature = list(magicType = list(type = list(1))))), allow_unknown = FALSE),
+    "expected an option object|value does not match the option schema"
+  )
+  expect_error(
+    vi_config_validate(list(toolbox = list(feature = list(magicType = list(type = list(list(name = "line")))))), allow_unknown = FALSE),
+    "expected an option object|value does not match the option schema"
+  )
+  expect_error(
+    vi_config_validate(list(toolbox = list(feature = list(brush = list(type = 1)))), allow_unknown = FALSE),
+    "value does not match the option schema"
+  )
+})

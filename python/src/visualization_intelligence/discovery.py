@@ -201,9 +201,12 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
                     routes.append(dict(kind="direct_call",callable=fn.__name__,signature=_call_signature(fn,compact)))
         available=bool(routes) and row.get('implementation',{}).get('status','').startswith('IMPLEMENTED')
         if executable and not available:continue
+        lifecycle=discovery.get('lifecycle') or {}
         card=dict(id=row['id'],label=row['label'],available=available,routes=routes,
                   workflow=dict(layout="Display(main=a, side=b, layout=[\'main main side\']); display.relayout(...); display.edit_view(\'side\', ...); Lines(data, x, y, group=, display=\'grid\'|\'tabs\'|\'sections\'|layout dict); Display() composes charts the caller already built",data="chart.data() or chart.data(name); chart.data_refs",modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
                   limits=deepcopy(row.get('implementation',{}).get('remaining_gaps',[])))
+        if lifecycle.get('python'):card['call']=lifecycle['python']
+        if lifecycle.get('limits'):card['contract']=lifecycle['limits']
         if not compact:card['catalog']=deepcopy(row)
         ranked.append((max(scores),order,card))
     ranked.sort(key=lambda x:(-x[0],x[1]))

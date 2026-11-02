@@ -29,6 +29,8 @@ def test_explicit_switches_win():
     assert vi.Lines(d, "x", "y", native={"toolbox": {"show": False}}).option["toolbox"]["show"] is False
     custom = vi.Lines(d, "x", "y", native={"toolbox": {"feature": {"magicType": {"show": False}}}})
     assert custom.option["toolbox"]["feature"]["magicType"]["show"] is False
+    typed = vi.Lines(d, "x", "y", native={"toolbox": {"feature": {"magicType": {"type": ["line", "bar"]}}}})
+    assert typed.option["toolbox"]["feature"]["magicType"]["type"] == ["line", "bar"]
     brushed = vi.Lines(d, "x", "y", native={"brush": {"toolbox": ["lineX"]}})
     assert brushed.option["brush"]["toolbox"] == ["lineX"]
     quiet = vi.Lines(d, "x", "y", design=vi.design(interaction="quiet"))

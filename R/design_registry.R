@@ -46,7 +46,7 @@ vi_design_register <- function(registry,name,settings=list(),native=list(),
 vi_design_inspect <- function(registry,name=NULL) {
  .vi_registry_check(registry)
  if(is.null(name))return(registry$entries)
- if(!name%in%names(registry$entries))stop("Unknown design: ",name,call.=FALSE)
+ if(!name%in%names(registry$entries))stop("Unknown design: ",name,". Supported designs: ",paste(names(registry$entries),collapse=", "),call.=FALSE)
  registry$entries[[name]]
 }
 vi_design_export <- function(registry,path=NULL) {

@@ -1632,12 +1632,36 @@
         "groups": [
           "boxplot"
         ],
-        "intents": [],
+        "intents": [
+          {
+            "id": "echarts.boxplot.intent",
+            "phrases": [
+              "box plot",
+              "box plot by group",
+              "boxplot"
+            ],
+            "purpose": "Supplied five-number box summaries, including one chart per group."
+          }
+        ],
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "public_api": {
+          "r": [
+            "Boxes"
+          ],
+          "python": [
+            "Boxes"
+          ]
+        },
+        "lifecycle": {
+          "status": "public_callable",
+          "r": "Boxes(data, label, lower, q1, median, q3, upper, group=group)",
+          "python": "Boxes(data, label, lower, q1, median, q3, upper, group=group)",
+          "limits": "The caller supplies the five summaries. group splits an already-built chart into one chart per observed level. This is not a statistical estimator."
+        }
       }
     },
     {
@@ -2084,6 +2108,14 @@
               "state transition graphs"
             ],
             "purpose": "Discover existing supplied-result representation; no analytical inference."
+          },
+          {
+            "id": "echarts.graph.transition_matrix",
+            "phrases": [
+              "transition matrix between states",
+              "transition matrix"
+            ],
+            "purpose": "Supplied state-to-state transitions drawn as a graph."
           }
         ],
         "required_inputs": [
@@ -2166,12 +2198,21 @@
         "public_api": {
           "r": [
             "vi_network",
-            "vi_process_scene"
+            "vi_process_scene",
+            "Transitions",
+            "TransitionGraph"
           ],
           "python": [
             "Scene",
-            "Transitions"
+            "Transitions",
+            "TransitionGraph"
           ]
+        },
+        "lifecycle": {
+          "status": "public_callable",
+          "r": "Transitions(states, transitions); TransitionGraph(states, transitions)",
+          "python": "Transitions(states, transitions); TransitionGraph(states, transitions)",
+          "limits": "States and transition values are supplied. The graph retains those values and does not estimate a transition matrix."
         }
       }
     },
@@ -8863,12 +8904,40 @@
         "groups": [
           "composition"
         ],
-        "intents": [],
+        "intents": [
+          {
+            "id": "compose.mixed_axes.intent",
+            "phrases": [
+              "line and bar on two axes",
+              "bar and line on two axes",
+              "mixed bar and line"
+            ],
+            "purpose": "One Cartesian chart with a bar series and a line series on two value axes."
+          }
+        ],
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "public_api": {
+          "r": [
+            "Bars",
+            "Lines",
+            "vi_layer"
+          ],
+          "python": [
+            "Bars",
+            "Lines",
+            "layer"
+          ]
+        },
+        "lifecycle": {
+          "status": "public_callable",
+          "r": "Bars(data, x, y, layers=list(vi_layer(other, type=\"line\", axis=1L)))",
+          "python": "Bars(data, x, y, layers=[layer(other, type=\"line\", axis=1)])",
+          "limits": "axis is the zero-based value-axis index. The layer column is supplied. No percentage normalization or analytical aggregation."
+        }
       }
     },
     {
@@ -10899,12 +10968,36 @@
         "groups": [
           "interaction"
         ],
-        "intents": [],
+        "intents": [
+          {
+            "id": "interaction.linked.intent",
+            "phrases": [
+              "linked charts that highlight together",
+              "linked charts",
+              "highlight charts together"
+            ],
+            "purpose": "Charts that share one group so a selection highlights the same supplied identity."
+          }
+        ],
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "public_api": {
+          "r": [
+            "Display"
+          ],
+          "python": [
+            "Display"
+          ]
+        },
+        "lifecycle": {
+          "status": "public_callable",
+          "r": "Display(chart_a, chart_b, link=\"shared-group\", link_mode=\"selection\")",
+          "python": "Display(chart_a, chart_b). Python Display has no link argument; charts that accept selection_group share that group id.",
+          "limits": "R link is one non-empty group id, or omitted. link=TRUE is refused. link_mode is \"all\" or \"selection\". selection shares supplied identities; all also shares native positional actions."
+        }
       }
     },
     {
