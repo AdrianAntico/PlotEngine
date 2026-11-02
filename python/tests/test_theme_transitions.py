@@ -9,12 +9,12 @@ def test_generated_glow_resets_and_returns_through_theme_cycle_and_archive(tmp_p
  before=copy.deepcopy(c.option)
  for name in vi.designs().inspect():
   q=c.customize(theme=name)
-  expected=10 if name=='aurora' else 0
+  expected=vi.designs().inspect(name)['native']['title']['textStyle']['textShadowBlur']
   assert q.option['title']['textStyle']['textShadowBlur']==expected
   assert q.data().equals(c.data()) and math.copysign(1,q.data()['y'][0])==-1
   f=tmp_path/(name+'.vi');q.save(f);r=vi.open_chart(f)
   assert r.option['title']==q.option['title']
-  assert r.customize(theme='aurora').option['title']['textStyle']['textShadowBlur']==10
+  assert r.customize(theme='aurora').option['title']['textStyle']['textShadowBlur']==vi.designs().inspect('aurora')['native']['title']['textStyle']['textShadowBlur']
  assert c.option==before
 
 def test_explicit_native_and_inherited_theme_effects_outrank_generated_reset(tmp_path):

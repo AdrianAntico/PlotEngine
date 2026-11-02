@@ -1,0 +1,384 @@
+{
+  "studio": {
+    "category": "light",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 700,
+    "corner_radius": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "line_width": 3,
+    "title_size": 28,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "nocturne": {
+    "category": "dark",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 700,
+    "corner_radius": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "line_width": 3,
+    "title_size": 28,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "editorial": {
+    "category": "editorial",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 500,
+    "corner_radius": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "line_width": 3,
+    "title_size": 28,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "aurora": {
+    "category": "expressive",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 700,
+    "corner_radius": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "line_width": 3,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "copper": {
+    "category": "dark",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 700,
+    "corner_radius": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "line_width": 3,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "ink": {
+    "category": "minimalist",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 700,
+    "corner_radius": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "line_width": 3,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "laboratory": {
+    "category": "scientific",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 600,
+    "corner_radius": 0,
+    "line_width": 1.8,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "fieldnotes": {
+    "category": "scientific",
+    "grid": "dotted",
+    "visible_axes": true,
+    "title_weight": 400,
+    "corner_radius": 1,
+    "line_width": 2,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "blueprint": {
+    "category": "scientific",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 600,
+    "corner_radius": 0,
+    "line_width": 1.6,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "observatory": {
+    "category": "scientific",
+    "grid": "dotted",
+    "visible_axes": false,
+    "title_weight": 500,
+    "corner_radius": 3,
+    "line_width": 2,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "clinical": {
+    "category": "scientific",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 600,
+    "corner_radius": 2,
+    "line_width": 2.2,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "journal": {
+    "category": "editorial",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 400,
+    "corner_radius": 0,
+    "line_width": 1.8,
+    "title_size": 28,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "gazette": {
+    "category": "editorial",
+    "grid": "dotted",
+    "visible_axes": true,
+    "title_weight": 700,
+    "corner_radius": 0,
+    "line_width": 2.5,
+    "title_size": 28,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "folio": {
+    "category": "editorial",
+    "grid": "dashed",
+    "visible_axes": false,
+    "title_weight": 400,
+    "corner_radius": 2,
+    "line_width": 2.6,
+    "title_size": 28,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "atlas": {
+    "category": "editorial",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 700,
+    "corner_radius": 1,
+    "line_width": 2,
+    "title_size": 28,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "letterpress": {
+    "category": "editorial",
+    "grid": "dotted",
+    "visible_axes": true,
+    "title_weight": 700,
+    "corner_radius": 0,
+    "line_width": 2.2,
+    "title_size": 28,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "contrast-light": {
+    "category": "high-contrast",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 800,
+    "corner_radius": 0,
+    "line_width": 3.5,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": true
+  },
+  "contrast-dark": {
+    "category": "high-contrast",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 800,
+    "corner_radius": 0,
+    "line_width": 3.5,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": true
+  },
+  "signal": {
+    "category": "high-contrast",
+    "grid": "dashed",
+    "visible_axes": true,
+    "title_weight": 700,
+    "corner_radius": 2,
+    "line_width": 3.2,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": true
+  },
+  "vellum": {
+    "category": "minimalist",
+    "grid": "none",
+    "visible_axes": false,
+    "title_weight": 400,
+    "corner_radius": 0,
+    "line_width": 1.8,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "swiss": {
+    "category": "minimalist",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 800,
+    "corner_radius": 0,
+    "line_width": 3,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "graphite": {
+    "category": "minimalist",
+    "grid": "dotted",
+    "visible_axes": false,
+    "title_weight": 500,
+    "corner_radius": 2,
+    "line_width": 2,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "silence": {
+    "category": "minimalist",
+    "grid": "none",
+    "visible_axes": false,
+    "title_weight": 400,
+    "corner_radius": 1,
+    "line_width": 1.8,
+    "title_size": 25,
+    "area_treatment": "flat",
+    "decal": false
+  },
+  "porcelain": {
+    "category": "light",
+    "grid": "dotted",
+    "visible_axes": false,
+    "title_weight": 500,
+    "corner_radius": 8,
+    "line_width": 2.4,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "linen": {
+    "category": "light",
+    "grid": "dashed",
+    "visible_axes": false,
+    "title_weight": 400,
+    "corner_radius": 3,
+    "line_width": 2.3,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "arctic": {
+    "category": "light",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 600,
+    "corner_radius": 5,
+    "line_width": 2.5,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "slate": {
+    "category": "dark",
+    "grid": "solid",
+    "visible_axes": false,
+    "title_weight": 600,
+    "corner_radius": 4,
+    "line_width": 2.5,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "velvet": {
+    "category": "dark",
+    "grid": "dotted",
+    "visible_axes": false,
+    "title_weight": 400,
+    "corner_radius": 6,
+    "line_width": 2.8,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "ember": {
+    "category": "dark",
+    "grid": "dashed",
+    "visible_axes": true,
+    "title_weight": 700,
+    "corner_radius": 2,
+    "line_width": 3,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "circuit": {
+    "category": "expressive",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 600,
+    "corner_radius": 0,
+    "line_width": 2,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "bauhaus": {
+    "category": "expressive",
+    "grid": "solid",
+    "visible_axes": true,
+    "title_weight": 800,
+    "corner_radius": 0,
+    "line_width": 4,
+    "title_size": 28,
+    "area_treatment": "gradient",
+    "decal": false
+  },
+  "orchid": {
+    "category": "expressive",
+    "grid": "dotted",
+    "visible_axes": false,
+    "title_weight": 700,
+    "corner_radius": 9,
+    "line_width": 3,
+    "title_size": 25,
+    "area_treatment": "gradient",
+    "decal": false
+  }
+}

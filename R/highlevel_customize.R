@@ -185,6 +185,10 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     }
    }
   }
+  # Refresh only after simultaneous native/font intent has entered the base.
+  # This rebuilds theme defaults without discarding the caller's explicit patch.
+  if(!is.null(chart$specification$design_recipe)&&!isTRUE(attr(chart,"vi_design_hold"))&&
+     any(c("background","foreground","font_size")%in%provided))out<-.vi_design_refresh(out)
   # A one-branch edit reuses the previous resolved option. Every other edit
   # still runs the full schema merge, and the changed branch is validated.
   edited<-.vi_customize_patch(chart$resolution, out, provided, values)

@@ -352,7 +352,9 @@ class Chart:
             patch['dataZoom']=explicit_datazoom(applied)
             zoom_choice=zoom_mode(applied)
         else: zoom_choice=None
-        out=_axes(self._option,patch)
+        source=dict(self._option)
+        if 'media' in source:source['media']=deepcopy(source['media'])
+        out=_axes(source,patch)
         if palette is not _UNSET or 'design' in values:
             active=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
             colors=palette if palette is not _UNSET else (active or {}).get('colors')
@@ -482,6 +484,23 @@ class Chart:
             out=paint_sliders(out)
             combined=merge(self._recipe.get('native',{}) if self._recipe else {}, native or {})
             out=ensure_restore(out, combined if isinstance(combined, dict) else None)
+        # Theme appearance follows generated family defaults; explicit named,
+        # layer and native intent is retained. No component or domain is added.
+        if self._recipe:
+            active=registry if 'design' in values else self._designs
+            selected_name=values.get('design',self._recipe.get('design'))
+            if isinstance(selected_name,str) and selected_name in active.inspect():
+                from .theme_application import apply_theme_appearance, clear_theme_series_appearance
+                definition=active.inspect(selected_name)
+                if definition.get('kind')=='theme':
+                    previous_name=self._recipe.get('design')
+                    if 'design' in values and previous_name and previous_name!=selected_name and previous_name in self._designs.inspect():
+                        out=clear_theme_series_appearance(out,self._designs.inspect(previous_name).get('native') or {})
+                    choices=merge(self._recipe.get('args',{}),values)
+                    if target is not None:
+                        choices.pop('line_width',None)
+                        if (self._recipe.get('args') or {}).get('line_width') is not None:choices['line_width']=self._recipe['args']['line_width']
+                    out=apply_theme_appearance(out,definition.get('native') or {},choices,self._recipe)
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})

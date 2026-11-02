@@ -58,6 +58,7 @@ Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line
   native<-.vi_object_merge(patch,native)
  }
  chart <- vi_line(data=dt,x=XVar,y=YVar,smooth=smooth,show_symbol=show_symbol,line_width=line_width,group=group,y_axis=y_axis,title=title,theme=theme,palette=palette,x_label=x_label,y_label=y_label,x_min=x_min,x_max=x_max,y_min=y_min,y_max=y_max,legend=legend,zoom=zoom,labels=labels,font_size=font_size,background=background,foreground=foreground,native=native,series_options=series_options,metadata=metadata,controls=controls,layers=layers,secondary_label=secondary_label,x_rotate=x_rotate,tooltip_digits=tooltip_digits,tooltip_formatter=tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
+ if(missing(line_width)&&is.null(series_options$lineStyle$width)&&!is.null(design))chart<-.vi_theme_default_stroke(chart,length(YVar))
  if(!is.null(design)) chart <- vi_design_apply(chart,design,registry)
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
@@ -88,6 +89,7 @@ Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,lin
   native<-.vi_object_merge(patch,native)
  }
  chart <- vi_area(data=dt,x=XVar,y=YVar,smooth=smooth,show_symbol=show_symbol,line_width=line_width,opacity=opacity,stack=stack,group=group,y_axis=y_axis,title=title,theme=theme,palette=palette,x_label=x_label,y_label=y_label,x_min=x_min,x_max=x_max,y_min=y_min,y_max=y_max,legend=legend,zoom=zoom,labels=labels,font_size=font_size,background=background,foreground=foreground,native=native,series_options=series_options,metadata=metadata,controls=controls,layers=layers,secondary_label=secondary_label,x_rotate=x_rotate,tooltip_digits=tooltip_digits,tooltip_formatter=tooltip_formatter,label_by=label_by,tooltip_fields=tooltip_fields)
+ if(missing(line_width)&&is.null(series_options$lineStyle$width)&&!is.null(design))chart<-.vi_theme_default_stroke(chart,length(YVar))
  if(!is.null(design)) chart <- vi_design_apply(chart,design,registry)
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
@@ -104,6 +106,10 @@ Points <- function(dt=NULL,XVar=NULL,YVar=NULL,symbol_size=12,symbol="circle",gr
  .vi_repeat<-.vi_public_recall("Points")
  if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
+ if(missing(symbol_size)) {
+  observed_rows<-nrow(if(inherits(dt,"vi_prepared_data"))dt$data else dt)
+  if(length(observed_rows)==1L&&!is.na(observed_rows)&&observed_rows>48L)symbol_size<-9
+ }
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
  if(is.null(design)&&missing(theme))design<-"studio"

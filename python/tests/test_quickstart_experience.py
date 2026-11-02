@@ -8,13 +8,14 @@ def small():return pl.DataFrame({'month':['Jan','Feb','Mar'],'value':[4.,7.,6.],
 def dense():return pl.DataFrame({'x':list(range(300)),'value':list(range(300))})
 
 def test_curated_themes_are_native_registered_distinct_and_editable(tmp_path):
- registry=vi.designs();assert set(registry.inspect())=={'studio','nocturne','editorial','aurora','copper','ink'}
+ registry=vi.designs();assert {'studio','nocturne','editorial','aurora','copper','ink'}<=set(registry.inspect())
+ assert len(registry.inspect())>=30
  backgrounds=set()
  for name in registry.inspect():
   c=vi.Bars(small(),'month','value',design=name);backgrounds.add(c.option['backgroundColor'])
   assert c._controls['registerTheme']['name']==name and c.data().equals(small())
   p=tmp_path/(name+'.vi');c.save(p);o=vi.open_chart(p);assert o.option==c.option
- assert len(backgrounds)==6
+ assert len(backgrounds)>=25  # Some distinct design systems share white paper.
 
 def test_snapshot_inheritance_and_native_named_precedence(tmp_path):
  original=vi.designs();r=original.register('my-lab',extends='aurora',colors=['#FF5500','#223344'],native={'title':{'textStyle':{'fontSize':27}}})

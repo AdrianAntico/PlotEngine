@@ -136,7 +136,7 @@ class DesignRegistry:
             if record['kind']=='theme':
                 # ECharts theme-definition nodes belong to registerTheme, never
                 # to an ordinary option or supplied-frame presentation patch.
-                base={k:v for k,v in base.items() if k not in ('categoryAxis','valueAxis','timeAxis','logAxis','line','bar','scatter','pie','candlestick','graph','map','gauge','boxplot','radar','funnel','sankey','treemap','sunburst','heatmap','parallel','tree','themeName')}
+                base={k:v for k,v in base.items() if k not in ('categoryAxis','valueAxis','timeAxis','logAxis','line','bar','scatter','pie','candlestick','graph','map','gauge','boxplot','radar','funnel','sankey','treemap','sunburst','heatmap','parallel','tree','themeName','dataZoom','visualMap')}
             value['native']=merge(base,value.get('native') or {})
             self._entries[name]=design(**value);self._records[name]=deepcopy(record)
     def register(self,name: str,value: dict | None=None,*,kind: str | None=None,version: str='1.0',replace: bool=False,native: dict | None=None,extends: str | None=None,**settings: Any) -> 'DesignRegistry':
@@ -1174,8 +1174,15 @@ class Theme:
 
 def theme(name='studio', *, extends=None, colors=None, font_family=None, font_size=None,
           mode=None, style=None, fill=None, contrast=None, spacing=None, labels=None,
-          interaction=None, native=None):
+          interaction=None, native=None, background=None, foreground=None, grid_color=None,
+          grid_type=None, title_size=None, line_width=None, corner_radius=None, selection_color=None):
     """Inspect, derive or reopen one theme. Pass the returned value as theme=."""
+    if native is not None and not isinstance(native,dict):raise VIError('VI_THEME: native requires an object')
+    from .theme_tokens import token_patch, option_tokens
+    semantic=token_patch(background=background,foreground=foreground,grid_color=grid_color,grid_type=grid_type,
+        title_size=title_size,line_width=line_width,corner_radius=corner_radius,selection_color=selection_color,
+        font_family=font_family,font_size=font_size)
+    if semantic:native=merge(semantic,native or {})
     if isinstance(name,Theme):
         if any(v is not None for v in (extends,colors,font_family,font_size,mode,style,fill,contrast,spacing,labels,interaction,native)):raise VIError('VI_THEME: supply the parent once')
         return name
@@ -1193,7 +1200,10 @@ def theme(name='studio', *, extends=None, colors=None, font_family=None, font_si
     if parent is None and not settings and native is None:
         registry.get(name);return Theme(name,registry)
     parent=parent or (name if name in registry.inspect() else 'studio')
-    registry=registry.register(name,extends=parent,replace=name in registry.inspect(),native=native,**settings)
+    if native:
+        inherited=registry.inspect(parent).get('settings',{}).get('native',{})
+        settings['native']=merge(inherited,option_tokens(native))
+    registry=registry.register(name,value=settings,extends=parent,replace=name in registry.inspect(),native=native)
     return Theme(name,registry)
 
 def _theme_design(value, design_value=None, registry=None):

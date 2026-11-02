@@ -287,6 +287,8 @@ Pie <- function(dt=NULL,LabelVar=NULL,ValueVar=NULL,hole=0,rose=FALSE,title=NULL
  z<-.vi_scientific_input(dt,ValueVar,list());.vi_columns(z$data,LabelVar)
  .vi_parameter_number(hole,"hole",0,90)
  if(!identical(rose,FALSE)&&!rose%in%c("radius","area"))stop("rose must be FALSE, radius or area",call.=FALSE)
+ if(is.null(height))height<-560
+ if(is.null(title))title<-paste0(toupper(substr(ValueVar,1,1)),substr(ValueVar,2,nchar(ValueVar))," by ",LabelVar)
  outside<-nrow(z$data)<=6L
  series<-list(type="pie",id="vi:pie",radius=c(paste0(hole,"%"),"72%"),center=c("50%","46%"),avoidLabelOverlap=TRUE,
   itemStyle=list(borderWidth=if(hole>0)3 else 2,borderRadius=if(hole>0)8 else 4),
@@ -297,13 +299,13 @@ Pie <- function(dt=NULL,LabelVar=NULL,ValueVar=NULL,hole=0,rose=FALSE,title=NULL
  if(!identical(rose,FALSE))series$roseType<-rose
  root<-list(title=list(text=title),legend=list(type="scroll",bottom=8,left="center",show=!outside),tooltip=list(trigger="item",confine=TRUE,formatter="{b}: {c}"),aria=list(enabled=TRUE,decal=list(show=FALSE)),series=list(series))
  if(is.null(native$media)&&!isFALSE(labels)&&!identical(legend,"none")&&!isFALSE(legend)) {
-  narrow_label<-if(!identical(rose,FALSE)) list(show=TRUE,position="outside",formatter="{b}\n{c}",fontSize=11) else list(show=TRUE,position="inside",formatter="{c}")
+  narrow_label<-if(!identical(rose,FALSE)) list(show=TRUE,position="outside",formatter="{b}\n{c}",fontSize=11) else list(show=TRUE,position="inside",formatter="{c}",fontSize=14,fontWeight="600")
   narrow_line<-if(!identical(rose,FALSE)) list(show=TRUE,length=8,length2=6) else list(show=FALSE)
   # The 420 query stays last so a phone-width card uses inside values.
   # A wider card keeps the supplied name outside a smaller pie.
   queries<-list()
   if(identical(rose,FALSE)) queries[[length(queries)+1L]]<-list(query=list(maxWidth=640),option=list(series=list(list(radius=c(paste0(hole,"%"),"54%"),center=c("50%","50%"),label=list(fontSize=12,width=84,overflow="break"),labelLine=list(length=6,length2=6)))))
-  queries[[length(queries)+1L]]<-list(query=list(maxWidth=420),option=list(title=list(textStyle=list(width=240,overflow="break"),subtextStyle=list(width=240,overflow="break")),series=list(list(label=narrow_label,labelLine=narrow_line)),legend=list(show=TRUE,type="scroll")))
+  queries[[length(queries)+1L]]<-list(query=list(maxWidth=420),option=list(title=list(textStyle=list(width=240,overflow="break"),subtextStyle=list(width=240,overflow="break")),series=list(.vi_object_merge(list(label=narrow_label,labelLine=narrow_line),if(identical(rose,FALSE))list(radius=c(paste0(hole,"%"),"72%"),center=c("50%","52%")) else list())),legend=list(show=TRUE,type="scroll")))
   root$media<-queries
  }
  chart<-vi_chart(root,metadata=z$metadata)

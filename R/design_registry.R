@@ -97,6 +97,10 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   out<-vi_design_apply(chart,design,registry,native);out$specification$orientation<-"horizontal";return(.vi_resolution_store(out))
  }
  if(inherits(chart,"vi_proxy"))return(.vi_proxy_restyle(chart,design=design,registry=registry,native=native))
+ if(inherits(design,"vi_theme_ref")) {
+  if(!is.null(registry))stop("VI_THEME: a theme value already carries its registry",call.=FALSE)
+  registry<-design$registry;design<-design$name
+ }
  reference<-design
  if(is.character(design)) {
   if(is.null(registry))registry<-vi_designs()
@@ -130,6 +134,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  dark<-design$mode=="dark"
  if(is.null(design$font_family))design$font_family<-if(design$style=="scientific")"Georgia, serif" else "system-ui, sans-serif"
  fg<-if(!is.null(config$foreground))config$foreground else if(design$contrast=="high"){if(dark)"#ffffff" else "#000000"} else if(dark)"#f1f5f9" else "#14253d"
+ if(is.null(config$foreground)&&exists("entry",inherits=FALSE)&&entry$kind=="theme"&&!is.null(entry$native$textStyle$color))fg<-entry$native$textStyle$color
  patch<-list(backgroundColor=if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff",
   textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20,textShadowBlur=0,textShadowColor="transparent",textShadowOffsetX=0,textShadowOffsetY=0),subtextStyle=list(color=if(dark)"#e2e8f0" else "#52657a",overflow="break",lineHeight=16)),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)),
@@ -413,21 +418,58 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch$media<-lapply(option$media,function(media) {
    for(key in c("xAxis","yAxis"))if(!is.null(media$option[[key]])&&!is.null(design$native[[key]])) {
     appearance<-design$native[[key]][intersect(c("axisLine","axisTick","splitLine"),names(design$native[[key]]))]
-    if(!is.null(design$native[[key]]$axisLabel$color))appearance$axisLabel<-list(color=design$native[[key]]$axisLabel$color)
+    for(part in c("axisLabel","nameTextStyle")) {
+     for(property in c("color","fontFamily"))if(!is.null(design$native[[key]][[part]][[property]]))
+      appearance[[part]][[property]]<-design$native[[key]][[part]][[property]]
+     if(!is.null(config$foreground))appearance[[part]]$color<-config$foreground
+    }
     axes<-media$option[[key]];single<-!is.null(names(axes))
-    axes<-lapply(.vi_config_components(axes),function(axis).vi_object_merge(axis,appearance))
+    authored<-chart$specification[["design_base_native"]]
+    if(is.null(authored))authored<-config$native
+    authored_axes<-.vi_config_components(authored[[key]])
+    axes<-.vi_config_components(axes)
+    axes<-lapply(seq_along(axes),function(i) {
+     effective<-appearance
+     if(i<=length(authored_axes))for(part in c("axisLabel","nameTextStyle")) {
+      own<-authored_axes[[i]][[part]]
+      for(property in intersect(c("color","fontFamily"),names(own)))effective[[part]][property]<-list(own[[property]])
+     }
+     .vi_object_merge(axes[[i]],effective)
+    })
     media$option[[key]]<-if(single)axes[[1L]] else axes
+   }
+   if(length(media$option$series))for(i in seq_along(media$option$series)) {
+    part<-media$option$series[[i]];roots<-.vi_config_components(option$series)
+    if(i<=length(roots)&&identical(roots[[i]]$type,"pie")&&identical(part$label$position,"inside")) {
+     part$label<-.vi_object_merge(part$label,list(color=entry$native$backgroundColor,fontSize=14,fontWeight="600"))
+     own<-chart$specification$design_base_native$series
+     if(is.null(own))own<-config$native$series
+     own<-.vi_config_components(own)
+     if(i<=length(own))part$label<-.vi_object_merge(part$label,own[[i]]$label)
+     media$option$series[[i]]<-part
+    }
    }
    media
   })
  }
  # Existing explicit root intent wins semantic defaults; final native wins both.
+ if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+  theme_paint<-.vi_theme_component_paint(option,entry$native,config,chart$specification$composition$series)
+  patch<-.vi_presentation_merge(patch,theme_paint)
+ }
  prior<-if(inherits(chart,"vi_visualization")) {
   saved<-chart$specification[["design_base_native"]]
   if(is.null(saved))chart$specification$configuration$native else saved
  } else if(!is.null(chart$presentation_native))chart$presentation_native else if(!is.null(chart$scene$native))chart$scene$native else list()
  # Curated Cartesian appearance must not invent axes for network/flow/radial charts.
  theme_native<-design$native
+ # Named caller typography/canvas choices survive theme refresh and reopen.
+ # Compile only presentation tokens; preserve the final native escape hatch.
+ if(is.list(config)) {
+  authored_tokens<-.vi_theme_tokens(list(background=config$background,foreground=config$foreground,font_size=config$font_size),strict_colors=FALSE)
+  authored_tokens<-authored_tokens[intersect(names(authored_tokens),c("backgroundColor","textStyle","title","legend","tooltip","xAxis","yAxis","toolbox"))]
+  theme_native<-.vi_object_merge(theme_native,authored_tokens)
+ }
  for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_native[[key]]<-NULL
  explicit<-.vi_object_merge(.vi_object_merge(theme_native,if(is.null(prior))list() else prior),native)
  # A generated point stroke matches the previous paper. Theme edits retint that
@@ -490,6 +532,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   chart$option<-.vi_geometry_guides(chart$option, prior, native)
   if(!is.null(chart$option$grid3D)) chart$option<-.vi_spatial_reading(chart$option, design, explicit)
+  if(!is.null(chart$option$grid3D)&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+   paint<-.vi_theme_component_paint(chart$option,entry$native,config)
+   chart$option<-.vi_native_resolve(chart$option,user=paint)
+   chart$option<-.vi_native_resolve(chart$option,user=.vi_object_merge(if(is.null(prior))list() else prior,native))
+  }
   if(!is.null(chart$scene))chart$scene$design<-design
  }
  chart
@@ -537,26 +584,33 @@ vi_designs <- function() {
 
 # Theme family definitions register with ECharts; they are not root option keys.
 .vi_design_theme_options <- function(native) {
- native[setdiff(names(native),c("categoryAxis","valueAxis","timeAxis","logAxis","line","bar","scatter","pie","candlestick","graph","map","gauge","boxplot","radar","funnel","sankey","treemap","sunburst","heatmap","parallel","tree","themeName"))]
+ native[setdiff(names(native),c("categoryAxis","valueAxis","timeAxis","logAxis","line","bar","scatter","pie","candlestick","graph","map","gauge","boxplot","radar","funnel","sankey","treemap","sunburst","heatmap","parallel","tree","themeName","dataZoom","visualMap"))]
 }
 
 
 # Reusable public theme values retain the existing portable design contract.
-.vi_theme_value <- function(name,extends=NULL,colors=NULL,font_family=NULL,font_size=NULL) {
- if(inherits(name,"vi_theme_ref"))return(name)
+.vi_theme_value <- function(name,extends=NULL,colors=NULL,font_family=NULL,font_size=NULL,settings=list(),native=list()) {
+ if(inherits(name,"vi_theme_ref")) {
+  if(!is.null(extends)||!is.null(colors)||!is.null(font_family)||!is.null(font_size)||length(settings)||length(native))stop("VI_THEME: supply the parent once",call.=FALSE)
+  return(name)
+ }
  .vi_hl_text(name,"theme",FALSE)
  if(grepl("\\.json$",name,ignore.case=TRUE)) {
-  if(!is.null(extends)||!is.null(colors)||!is.null(font_family)||!is.null(font_size))stop("VI_THEME: reopen a file, then derive a named theme",call.=FALSE)
+  if(!is.null(extends)||!is.null(colors)||!is.null(font_family)||!is.null(font_size)||length(settings)||length(native))stop("VI_THEME: reopen a file, then derive a named theme",call.=FALSE)
   registry<-vi_design_import(path=name)
   if(length(registry$entries)!=1L)stop("VI_THEME: reusable theme JSON requires exactly one entry",call.=FALSE)
   return(structure(list(name=names(registry$entries)[[1L]],registry=registry),class="vi_theme_ref"))
  }
  registry<-if(inherits(extends,"vi_theme_ref"))extends$registry else vi_designs()
  parent<-if(inherits(extends,"vi_theme_ref"))extends$name else extends
- settings<-Filter(Negate(is.null),list(colors=colors,font_family=font_family,font_size=font_size))
- if(is.null(parent)&&!length(settings))vi_design_inspect(registry,name) else {
+ settings<-.vi_object_merge(settings,Filter(Negate(is.null),list(colors=colors,font_family=font_family,font_size=font_size)))
+ if(is.null(parent)&&!length(settings)&&!length(native))vi_design_inspect(registry,name) else {
   if(is.null(parent))parent<-if(name%in%names(registry$entries))name else "studio"
-  registry<-vi_design_register(registry,name,extends=parent,settings=settings,replace=name%in%names(registry$entries))
+  if(length(native)) {
+   inherited<-vi_design_inspect(registry,parent)$settings$native
+   settings$native<-.vi_object_merge(if(is.null(inherited))list() else inherited,native[intersect(names(native),c("backgroundColor","textStyle","title","legend","tooltip","xAxis","yAxis","toolbox"))])
+  }
+  registry<-vi_design_register(registry,name,extends=parent,settings=settings,native=native,replace=name%in%names(registry$entries))
  }
  structure(list(name=name,registry=registry),class="vi_theme_ref")
 }

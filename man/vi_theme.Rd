@@ -20,7 +20,11 @@ vi_theme(
   text = list(),
   title = list(),
   extends = NULL,
-  colors = NULL
+  colors = NULL,
+  mode = NULL, style = NULL, fill = NULL, contrast = NULL, spacing = NULL,
+  labels = NULL, interaction = NULL, native = NULL,
+  grid_color = NULL, grid_type = NULL, title_size = NULL,
+  line_width = NULL, corner_radius = NULL, selection_color = NULL
 )
 
 vi_style(chart, theme = vi_theme(), series = list(), options = list())
@@ -30,6 +34,13 @@ vi_style(chart, theme = vi_theme(), series = list(), options = list())
 \item{extends, colors}{Derive a reusable theme value from a curated name or theme value with an explicit palette. Pass it as theme=; inspect by printing; save using vi_save(value, "theme.json"). No global registration occurs.}
 
 \item{palette}{Explicit unnamed color vector; NULL uses the preset palette.}
+\item{mode, style, fill, contrast, spacing, labels, interaction}{Semantic design preferences for curated themes. Inherited explicit native properties retain precedence.}
+\item{native}{Complete native theme overrides for reusable curated themes.}
+\item{grid_color, grid_type}{Grid color (\#RRGGBB) and solid/dashed/dotted/none treatment for curated themes.}
+\item{title_size}{Heading size (8--72), overriding shared font_size.}
+\item{line_width}{Native theme line width (0.5--12). Explicit chart options retain precedence.}
+\item{corner_radius}{Native bar and tooltip corners (0--24).}
+\item{selection_color}{Native selected-mark border color (\#RRGGBB).}
 
 \item{font_family, font_size}{Optional typography overrides.}
 

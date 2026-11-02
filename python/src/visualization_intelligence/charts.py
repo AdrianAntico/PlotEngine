@@ -224,6 +224,12 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         if type(v) not in (int,float) or not math.isfinite(v) or v<0:raise VIError('VI_STYLE: line_width requires a finite nonnegative number')
     d=frame(dt); ys=[YVar] if isinstance(YVar,str) else list(YVar)
     if not ys: raise VIError('VI_MAPPING: nonempty YVar required')
+    # Role-derived reading context is shared by all first-call Cartesian families.
+    # Empty strings and authored native labels remain explicit caller choices.
+    caption=', '.join(ys)
+    settings.setdefault('title',caption[:1].upper()+caption[1:]+' by '+XVar)
+    settings.setdefault('x_label',XVar)
+    settings.setdefault('y_label',caption)
     ls=[dict(layer(y,kind,stack='total' if stacked else None),**line_settings) for y in ys]+deepcopy(layers or [])
     cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
@@ -302,14 +308,14 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
         if s['type']=='line':
-            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=False if declared['type']=='area' else bool(key_cols) or groups[s['datasetIndex']].height<=48
+            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=False if declared['type']=='area' else bool(key_cols) or groups[s['datasetIndex']].height<=16
             if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
-        if s['type']=='bar':s['label']=merge(dict(show=d.height<=24 and all(l['type']=='bar' for l in ls),position='outside',color=base.get('textStyle',{}).get('color','#14253d')),s.get('label',{}));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
+        if s['type']=='bar':s['label']=merge(dict(show=d.height<=24 and all(l['type']=='bar' for l in ls),position='outside',color=base.get('textStyle',{}).get('color','#14253d')),s.get('label',{}));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',96 if len(series)==1 and d.height<=8 else 52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
         if s['type']=='scatter':
             # A paper-colored rim keeps overlapping supplied marks separable.
             # Opacity yields only after the same 48-row density used for line markers.
-            if kind=='scatter' and 'symbolSize' not in s:s['symbolSize']=12
+            if kind=='scatter' and 'symbolSize' not in s:s['symbolSize']=9 if groups[s['datasetIndex']].height>48 else 12
             s.setdefault('symbol','circle')
             style=s.setdefault('itemStyle',{})
             style.setdefault('borderWidth',1);style.setdefault('borderColor',paper)

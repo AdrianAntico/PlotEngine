@@ -4,10 +4,10 @@ test_that("theme changes reset generated title glow and preserve native effects"
  before<-vi_plot_option(c)
  for(n in c("studio","nocturne","editorial","aurora","copper","ink")) {
   q<-vi_customize(c,theme=n);o<-vi_plot_option(q)
-  expect_equal(o$title$textStyle$textShadowBlur,if(n=="aurora")10 else 0)
+  expect_equal(o$title$textStyle$textShadowBlur,vi_design_inspect(vi_designs(),n)$native$title$textStyle$textShadowBlur)
   p<-tempfile(fileext=".rds");vi_save(q,p);r<-vi_open(p)
   expect_identical(vi_plot_option(r)$title,o$title)
-  expect_equal(vi_plot_option(vi_customize(r,theme="aurora"))$title$textStyle$textShadowBlur,10)
+  expect_equal(vi_plot_option(vi_customize(r,theme="aurora"))$title$textStyle$textShadowBlur,vi_design_inspect(vi_designs(),"aurora")$native$title$textStyle$textShadowBlur)
   expect_identical(o$dataset$source,before$dataset$source)
  }
  expect_identical(vi_plot_option(c),before)

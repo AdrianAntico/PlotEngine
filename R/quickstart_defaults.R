@@ -46,7 +46,7 @@
  patch$series<-lapply(ss,function(s){
   z<-list(type=s$type)
   if(s$type%in%c("line","scatter"))z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self")
-  if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-if(!is.null(s$areaStyle))FALSE else !is.null(s$viKeyDimension)||rows<=48L;if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
+  if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-if(!is.null(s$areaStyle))FALSE else !is.null(s$viKeyDimension)||rows<=16L;if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
   if(identical(s$type,"scatter")) {
    if(is.null(s$itemStyle$borderWidth))z$itemStyle$borderWidth<-1
    if(is.null(s$itemStyle$borderColor))z$itemStyle$borderColor<-paper
@@ -56,7 +56,7 @@
    z$emphasis$itemStyle$borderWidth<-1.5
    if(is.null(s$labelLayout))z$labelLayout<-list(hideOverlap=TRUE)
   }
-  if(s$type=="bar") {z$barMaxWidth<-52;z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self",itemStyle=list(shadowBlur=12,shadowColor="rgba(20,40,70,0.18)"))}
+  if(s$type=="bar") {z$barMaxWidth<-if(length(ss)==1L&&rows<=8L)96 else 52;z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self",itemStyle=list(shadowBlur=12,shadowColor="rgba(20,40,70,0.18)"))}
   z
  })
  if(pure_scatter)for(key in c("xAxis","yAxis")) {

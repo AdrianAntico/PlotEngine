@@ -338,7 +338,9 @@ def test_live_style_patch_does_not_include_observations(df):
     patch=presentation_patch(c._option,changed._option)
     assert 'dataset' not in patch
     assert all('data' not in s and 'encode' not in s for s in patch.get('series',[]))
-    assert len(dumps(patch))<500
+    # Theme typography now covers explicit axes, legend and tooltip faces.
+    # The bounded presentation patch still carries no supplied observations.
+    assert len(dumps(patch))<4096
 
 
 def test_nonuniform_frame_series_style_refuses_unsound_overlay():

@@ -160,7 +160,12 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
     if s.get('design'):
         entry=designs.inspect(s['design'])
-        if entry['kind']=='theme':c._controls.update(theme=s['design'],registerTheme=dict(name=s['design'],theme=entry.get('native') or {}))
+        if entry['kind']=='theme':
+            from .theme_application import apply_theme_appearance
+            from .design import native_overlay
+            c._option=apply_theme_appearance(c._option,entry.get('native') or {},s.get('args') or {},s)
+            c._option=native_overlay(c._option,_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript))
+            c._controls.update(theme=s['design'],registerTheme=dict(name=s['design'],theme=entry.get('native') or {}))
     interactions=_refs(s.get('interactions') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(interactions,admitted=trust_javascript)
     series=interactions.get('register_series')
     if series:

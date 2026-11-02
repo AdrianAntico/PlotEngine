@@ -27,3 +27,6 @@ __pycache__/
 /htmlcov/
 .DS_Store
 Thumbs.db
+
+# Local styling qualification
+/.qualification/

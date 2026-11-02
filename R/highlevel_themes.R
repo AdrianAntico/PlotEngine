@@ -33,6 +33,13 @@
 #' @param preset Curated theme name, single-theme JSON path, or legacy report/midnight/paper/presentation preset.
 #' @param extends Parent curated name or reusable theme value.
 #' @param colors Reusable theme palette; legacy presets continue to use palette.
+#' @param mode,style,fill,contrast,spacing,labels,interaction Semantic design preferences for curated themes; inherited explicit native properties retain precedence.
+#' @param native Complete native theme overrides for reusable curated themes.
+#' @param grid_color,grid_type Grid color (#RRGGBB) and solid/dashed/dotted/none treatment for curated themes.
+#' @param title_size Heading size (8-72), overriding shared font_size.
+#' @param line_width Native theme line width (.5-12); explicit chart options retain precedence.
+#' @param corner_radius Native bar and tooltip corners (0-24).
+#' @param selection_color Native selected-mark border color (#RRGGBB).
 #' @param palette Explicit unnamed color vector; NULL uses the preset palette.
 #' @param font_family,font_size Optional typography overrides.
 #' @param background,foreground Optional explicit color strings.
@@ -44,12 +51,20 @@
 vi_theme <- function(preset=c("report","midnight","paper","presentation"),palette=NULL,
                      font_family=NULL,font_size=NULL,background=NULL,foreground=NULL,
                      grid=TRUE,axis=list(),legend=list(),tooltip=list(),label=list(),
-                     text=list(),title=list(),extends=NULL,colors=NULL) .vi_chart_try({
-  if(!is.null(extends)||!is.null(colors)||(is.character(preset)&&length(preset)==1L&&!preset%in%c("report","midnight","paper","presentation"))) {
-    bad<-setdiff(names(match.call()),c("","preset","extends","colors","font_family","font_size"))
+                     text=list(),title=list(),extends=NULL,colors=NULL,
+                     mode=NULL,style=NULL,fill=NULL,contrast=NULL,spacing=NULL,labels=NULL,
+                     interaction=NULL,native=NULL,grid_color=NULL,grid_type=NULL,title_size=NULL,
+                     line_width=NULL,corner_radius=NULL,selection_color=NULL) .vi_chart_try({
+  if(inherits(preset,"vi_theme_ref")||!is.null(extends)||!is.null(colors)||(is.character(preset)&&length(preset)==1L&&!preset%in%c("report","midnight","paper","presentation"))) {
+    bad<-setdiff(names(match.call()),c("","preset","extends","colors","font_family","font_size","background","foreground","mode","style","fill","contrast","spacing","labels","interaction","native","grid_color","grid_type","title_size","line_width","corner_radius","selection_color"))
     if(length(bad))stop("VI_THEME: reusable themes accept colors/font settings; use advanced design native options for ",paste(bad,collapse=", "),call.=FALSE)
-    return(.vi_theme_value(preset,extends,colors,font_family,font_size))
+    tokens<-.vi_theme_tokens(list(background=background,foreground=foreground,grid_color=grid_color,grid_type=grid_type,title_size=title_size,line_width=line_width,corner_radius=corner_radius,selection_color=selection_color,font_family=font_family,font_size=font_size))
+    settings<-Filter(Negate(is.null),list(mode=mode,style=style,fill=fill,contrast=contrast,spacing=spacing,labels=labels,interaction=interaction))
+    return(.vi_theme_value(preset,extends,colors,font_family,font_size,settings,.vi_object_merge(tokens,if(is.null(native))list() else native)))
   }
+  new_values<-list(mode=mode,style=style,fill=fill,contrast=contrast,spacing=spacing,labels=labels,interaction=interaction,native=native,grid_color=grid_color,grid_type=grid_type,title_size=title_size,line_width=line_width,corner_radius=corner_radius,selection_color=selection_color)
+  unsupported<-names(Filter(Negate(is.null),new_values))
+  if(length(unsupported))stop("VI_THEME: legacy presets do not accept ",paste(unsupported,collapse=", "),"; derive from a curated theme such as studio",call.=FALSE)
   preset <- match.arg(preset)
   if(!is.logical(grid)||length(grid)!=1L||is.na(grid)) .vi_chart_stop("INVALID_GRID","grid","use TRUE or FALSE")
   dark <- preset=="midnight"; paper <- preset=="paper"

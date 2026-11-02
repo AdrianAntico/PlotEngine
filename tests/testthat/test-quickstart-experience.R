@@ -1,5 +1,6 @@
 test_that("curated native themes and snapshot inheritance reuse the design contract", {
- r<-vi_designs();expect_setequal(names(vi_design_inspect(r)),c("studio","nocturne","editorial","aurora","copper","ink"))
+ r<-vi_designs();expect_true(all(c("studio","nocturne","editorial","aurora","copper","ink")%in%names(vi_design_inspect(r))))
+ expect_gte(length(r$entries),30)
  d<-data.frame(month=c("Jan","Feb","Mar"),value=c(4,7,6))
  for(n in names(r$entries)){
   c<-Bars(d,"month","value",design=n);o<-vi_plot_option(c)

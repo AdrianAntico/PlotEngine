@@ -457,6 +457,8 @@ def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=
     if rose is not False and rose not in ('radius','area'):
         raise VIError('VI_PIE: rose is False, radius, or area')
     d=frame(dt);s,_=transport(d,[LabelVar,ValueVar])
+    if title is None:title=ValueVar[:1].upper()+ValueVar[1:]+' by '+LabelVar
+    settings.setdefault('height',560)
     labels=list(s[LabelVar]);values=list(s[ValueVar]);outside=len(labels)<=6
     native=settings.get('native') or {}
     series=dict(type='pie',id='vi:pie',radius=[f'{hole}%','72%'],center=['50%','46%'],avoidLabelOverlap=True,
@@ -469,7 +471,7 @@ def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=
     option=dict(series=[series],legend=dict(type='scroll',bottom=8,left='center',show=not outside),
                 tooltip=dict(trigger='item',confine=True,formatter='{b}: {c}'),aria=dict(enabled=True,decal=dict(show=False)))
     if 'media' not in native and settings.get('labels') is not False and settings.get('legend') not in ('none', False):
-        narrow_label=dict(show=True,position='outside',formatter='{b}\n{c}',fontSize=11) if rose else dict(show=True,position='inside',formatter='{c}')
+        narrow_label=dict(show=True,position='outside',formatter='{b}\n{c}',fontSize=11) if rose else dict(show=True,position='inside',formatter='{c}',fontSize=14,fontWeight=600)
         narrow_line=dict(show=True,length=8,length2=6) if rose else dict(show=False)
         queries=[]
         if rose is False:
@@ -479,7 +481,7 @@ def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=
                 labelLine=dict(length=6, length2=6))])))
         queries.append(dict(query=dict(maxWidth=420),option=dict(
             title=dict(textStyle=dict(width=240,overflow='break'),subtextStyle=dict(width=240,overflow='break')),
-            series=[dict(label=narrow_label,labelLine=narrow_line)],
+            series=[dict(label=narrow_label,labelLine=narrow_line,**({} if rose else dict(radius=[f'{hole}%','72%'],center=['50%','52%'])))],
             legend=dict(show=True,type='scroll'))))
         option['media']=queries
     return _chart(option,'Pie',{'data':d},dict(LabelVar=LabelVar,ValueVar=ValueVar),args=dict(hole=hole,rose=rose),title=title,**settings)

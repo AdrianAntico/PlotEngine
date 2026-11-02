@@ -1,0 +1,131 @@
+"""Apply theme appearance to existing components, without creating analytical ones.
+
+This is option styling, not a renderer. Coordinates, data, domains, encodings,
+component identity, visibility and layout rectangles are deliberately excluded.
+"""
+from copy import deepcopy
+
+def clear_theme_series_appearance(option, previous):
+    """Remove only matching old theme leaves before applying a new identity."""
+    def remove(node, old):
+        result=deepcopy(node)
+        for key,value in old.items():
+            if key not in result:continue
+            if isinstance(value,dict) and isinstance(result[key],dict):
+                result[key]=remove(result[key],value)
+                if not result[key]:result.pop(key)
+            elif result[key]==value:result.pop(key)
+        return result
+    out=dict(option)
+    if isinstance(out.get('series'),list):
+        def prior_paint(s):
+            paint={k:v for k,v in (previous.get(s.get('type')) or {}).items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
+            for state in ('select','blur','emphasis'):
+                if state in paint:paint[state]={k:v for k,v in paint[state].items() if k in ('itemStyle','lineStyle','label','areaStyle')}
+            return paint
+        out['series']=[remove(s,prior_paint(s)) for s in out['series']]
+        if isinstance(out.get('media'),list):
+            branches=deepcopy(out['media'])
+            for branch in branches:
+                for i,s in enumerate((branch.get('option') or {}).get('series') or []):
+                    inherited=dict(s)
+                    if not inherited.get('type') and i<len(option['series']):
+                        inherited['type']=option['series'][i].get('type')
+                    branch['option']['series'][i]=remove(s,prior_paint(inherited))
+            out['media']=branches
+    return out
+
+def apply_theme_appearance(option, theme, choices=None, recipe=None):
+    from .design import merge
+    choices=choices or {};recipe=recipe or {}
+    face=deepcopy(theme.get('textStyle') or {})
+    for key,field in [('foreground','color'),('font_family','fontFamily'),('font_size','fontSize')]:
+        if choices.get(key) is not None:face[field]=choices[key]
+    def components(original, fn):
+        if isinstance(original,list):return [fn(x,i) if isinstance(x,dict) else x for i,x in enumerate(original)]
+        return fn(original,0) if isinstance(original,dict) else original
+    def appearance(current, media=False):
+        out=dict(current)
+        local_face={k:v for k,v in face.items() if not media or k!='fontSize'}
+        for root in ('xAxis','yAxis','xAxis3D','yAxis3D','zAxis3D','radiusAxis','angleAxis','parallelAxis'):
+            if root not in out:continue
+            axis=theme.get('yAxis' if root.endswith('3D') or root in ('radiusAxis','parallelAxis') else root,{})
+            axis=axis if isinstance(axis,dict) else {}
+            paint={k:deepcopy(v) for k,v in axis.items() if k in ('axisLine','axisTick','splitLine','splitArea')}
+            if root.endswith('3D'):
+                # GL label alignment relies on the family's visible axis line.
+                # A quiet 2D theme transfers stroke paint, not 2D visibility.
+                for key in ('axisLine','axisTick'):
+                    if key in paint:paint[key].pop('show',None)
+            for key in ('axisLabel','nameTextStyle'):
+                typography=merge(local_face,{k:v for k,v in (axis.get(key) or {}).items() if k in ('color','fontFamily','fontSize','fontWeight','fontStyle') and (not media or k!='fontSize')})
+                for name,field in [('foreground','color'),('font_family','fontFamily'),('font_size','fontSize')]:
+                    if choices.get(name) is not None and (not media or field!='fontSize'):typography[field]=choices[name]
+                paint[key]=typography
+            out[root]=components(out[root],lambda node,i:merge(node,paint))
+        if 'grid3D' in out:
+            out['grid3D']=components(out['grid3D'],lambda node,i:merge(node,{'axisLabel':local_face,'nameTextStyle':local_face}))
+        for root,keys in {
+            'title':('textStyle','subtextStyle'),
+            'legend':('textStyle','pageTextStyle','icon','itemWidth','itemHeight','itemGap','pageIconColor','pageIconInactiveColor','inactiveColor'),
+            'tooltip':('textStyle','backgroundColor','borderColor','borderWidth','padding','extraCssText','axisPointer'),
+            'toolbox':('iconStyle','emphasis'),
+            'dataZoom':('backgroundColor','borderColor','fillerColor','handleStyle','textStyle','dataBackground','selectedDataBackground'),
+            'visualMap':('textStyle',),
+        }.items():
+            if root not in out:continue
+            source=theme.get(root) or {};source=source if isinstance(source,dict) else {}
+            paint={k:deepcopy(source[k]) for k in keys if k in source}
+            for key in ('textStyle','subtextStyle','pageTextStyle'):
+                if key in keys:
+                    paint[key]=merge(local_face,paint.get(key,{}))
+                    for name,field in [('foreground','color'),('font_family','fontFamily'),('font_size','fontSize')]:
+                        if choices.get(name) is not None and (not media or field!='fontSize'):paint[key][field]=choices[name]
+                    if media:paint[key].pop('fontSize',None)
+            if root=='tooltip' and choices.get('background') is not None:paint['backgroundColor']=choices['background']
+            out[root]=components(out[root],lambda node,i:merge(node,paint))
+        if 'series' in out:
+            def series(node,i):
+                kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
+                paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
+                if 'areaStyle' not in node:paint.pop('areaStyle',None)
+                if kind=='pie' and 'label' in profile:paint['label']=deepcopy(profile['label'])
+                for state in ('select','blur','emphasis'):
+                    if state in paint:paint[state]={k:v for k,v in paint[state].items() if k in ('itemStyle','lineStyle','label','areaStyle')}
+                for choice,field in [('line_width','width'),('line_type','type')]:
+                    if choices.get(choice) is not None and kind=='line':paint.setdefault('lineStyle',{})[field]=choices[choice]
+                if kind=='heatmap':
+                    for choice,field in [('cell_border_width','borderWidth'),('cell_border_color','borderColor')]:
+                        if choices.get(choice) is not None and 'itemStyle' in paint:paint['itemStyle'].pop(field,None)
+                label={k:v for k,v in local_face.items() if kind!='heatmap' or k!='color'}
+                if 'label' in node:paint['label']=merge(label,paint.get('label',{}))
+                if 'edgeLabel' in node:paint['edgeLabel']=label
+                if media and kind=='pie' and (node.get('label') or {}).get('position')=='inside':
+                    paint.setdefault('label',{}).update(color=theme.get('backgroundColor'),fontSize=14,fontWeight=600)
+                    own=(recipe.get('native') or {}).get('series') or {}
+                    if isinstance(own,list):own=own[i] if i<len(own) else {}
+                    if isinstance(own,dict):paint['label']=merge(paint['label'],own.get('label') or {})
+                mapped=recipe.get('mapping',{}).get('YVar',[])
+                base_count=1 if isinstance(mapped,str) else len(mapped)
+                sid=(node.get('id') or '').split(':')
+                layer_index=int(sid[2])-base_count if len(sid)>2 and sid[0]=='vi' and sid[2].isdigit() else None
+                for j,layer in enumerate(recipe.get('layers') or []):
+                    if layer_index==j or node.get('name') in (layer.get('name'),layer.get('y')):
+                        if layer.get('line_width') is not None:paint.setdefault('lineStyle',{})['width']=layer['line_width']
+                        own=layer.get('options') or {}
+                        paint=merge(paint,{k:v for k,v in own.items() if k in ('lineStyle','itemStyle','label','select','blur','emphasis')})
+                return merge(node,paint)
+            out['series']=components(out['series'],series)
+        if not media and isinstance(out.get('media'),list) and 'media' not in (recipe.get('native') or {}):
+            out['media']=[dict(branch,option=appearance(branch.get('option') or {},True)) for branch in out['media']]
+            # Root caller typography applies at every viewport; explicit media
+            # remains a later native overlay. No responsive dimensions change.
+            authored=recipe.get('native') or {}
+            for branch in out['media']:
+                for key in ('xAxis','yAxis'):
+                    own=authored.get(key)
+                    if key not in branch['option'] or not isinstance(own,dict):continue
+                    paint={p:{k:v for k,v in (own.get(p) or {}).items() if k in ('color','fontFamily')} for p in ('axisLabel','nameTextStyle')}
+                    branch['option'][key]=components(branch['option'][key],lambda node,i:merge(node,paint))
+        return out
+    return appearance(option)
