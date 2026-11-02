@@ -191,7 +191,12 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
   axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(endsWith(key,"3D"))18 else if(startsWith(key,"x"))24 else 40
-  patch[[key]]<-if(single).vi_object_merge(prior_axis,axis) else lapply(prior_axis,function(a).vi_object_merge(a,axis))
+  paint_axis<-function(a) {
+   ink<-axis;gap<-.vi_theme_calendar_gap(a)
+   if(!is.null(gap))ink$nameGap<-gap
+   .vi_object_merge(a,ink)
+  }
+  patch[[key]]<-if(single)paint_axis(prior_axis) else lapply(prior_axis,paint_axis)
  }
  if(any(vapply(.vi_config_components(option$series),function(s) is.list(s)&&identical(s$id,"transitions"),logical(1)))) {
   labels<-c(unlist(option$yAxis$data,use.names=FALSE),unlist(option$xAxis$data,use.names=FALSE))

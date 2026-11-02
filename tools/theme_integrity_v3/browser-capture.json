@@ -1,0 +1,5136 @@
+[
+  {
+    "host": "r",
+    "family": "surface",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "formatter": "{value} m",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surface",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "formatter": "{value} m",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surface",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "formatter": "{value} m",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surface",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "formatter": "{value} m",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surface",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "formatter": "{value} m",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surface",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "formatter": "{value} m",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "points",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "points",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "points",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "points",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "points",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "points",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "path",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "path",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "path",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "path",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "path",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "path",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 3,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 4,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 4,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 4,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#193044",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#193044",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 4,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1200,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 12,
+          "hideOverlap": true,
+          "fontSize": 14,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 4,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        720
+      ],
+      [
+        1200,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      390,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLabel": {
+          "margin": 6,
+          "hideOverlap": true,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "color": "#302836",
+          "fontFamily": "Georgia",
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "650",
+          "color": "#302836",
+          "fontFamily": "Georgia"
+        },
+        "min": -1,
+        "max": 4,
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "axisTick": {},
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "dates",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1200,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "dates",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      390,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "dates",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1200,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "dates",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      390,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "dates",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1200,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [],
+    "overflow": false,
+    "canvas": [
+      [
+        1200,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "dates",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      390,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [],
+    "overflow": false,
+    "canvas": [
+      [
+        390,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surface",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "formatter": "{value} m",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surface",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "formatter": "{value} m",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surface",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "formatter": "{value} m",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surface",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "formatter": "{value} m",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surface",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "formatter": "{value} m",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surface",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "surface"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "formatter": "{value} m",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "points",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "points",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "points",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "points",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "points",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "points",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "path",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "path",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "path",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "path",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "path",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "path",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 3,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 4,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Georgia",
+          "fontSize": 14,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Georgia",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "solid",
+            "width": 1
+          }
+        },
+        "min": -1,
+        "max": 4,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 4,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 4,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1160,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 4,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        720
+      ],
+      [
+        1160,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      370,
+      720
+    ],
+    "types": [
+      "line3D",
+      "line3D",
+      "line3D",
+      "line3D",
+      "scatter3D",
+      "scatter3D"
+    ],
+    "axes": [
+      {
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "margin": 12,
+          "hideOverlap": true,
+          "fontWeight": "600",
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "textStyle": null
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "type": "value",
+        "name": "Supplied depth (m)",
+        "scale": true,
+        "nameGap": 18,
+        "nameLocation": "middle",
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1
+          }
+        },
+        "splitLine": {
+          "show": true,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          }
+        },
+        "min": -1,
+        "max": 4,
+        "axisTick": {},
+        "boundaryGap": [
+          0,
+          0
+        ],
+        "splitNumber": 5,
+        "axisPointer": {
+          "label": {}
+        },
+        "show": true,
+        "grid3DIndex": 0,
+        "inverse": false,
+        "splitArea": {}
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        720
+      ],
+      [
+        370,
+        720
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "dates",
+    "theme": "nocturne",
+    "width": 1200,
+    "paper": "#100C2A",
+    "size": [
+      1160,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [
+      {
+        "type": "category",
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 14,
+          "hideOverlap": true,
+          "lineHeight": 18,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "interval": "auto",
+          "show": true,
+          "inside": false,
+          "rotate": 0,
+          "showMinLabel": null,
+          "showMaxLabel": null,
+          "textMargin": [
+            0,
+            3
+          ]
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1,
+            "type": "solid"
+          },
+          "show": false,
+          "onZero": "auto",
+          "onZeroAxisIndex": null,
+          "symbol": [
+            "none",
+            "none"
+          ],
+          "symbolSize": [
+            10,
+            15
+          ],
+          "breakLine": true
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "dashed",
+            "width": 1
+          },
+          "showMinLine": true,
+          "showMaxLine": true
+        },
+        "axisTick": {
+          "show": false,
+          "alignWithLabel": false,
+          "interval": "auto",
+          "inside": false,
+          "length": 5,
+          "lineStyle": {
+            "width": 1
+          }
+        },
+        "nameGap": 60,
+        "name": "date",
+        "nameLocation": "middle",
+        "boundaryGap": true,
+        "deduplication": null,
+        "jitter": 0,
+        "jitterOverlap": true,
+        "jitterMargin": 2,
+        "show": true,
+        "z": 0,
+        "inverse": false,
+        "nameRotate": null,
+        "nameTruncate": {
+          "maxWidth": null,
+          "ellipsis": "...",
+          "placeholder": "."
+        },
+        "silent": false,
+        "triggerEvent": false,
+        "tooltip": {
+          "show": false
+        },
+        "axisPointer": {
+          "status": "hide",
+          "value": 7
+        },
+        "splitArea": {
+          "show": false,
+          "areaStyle": {
+            "color": [
+              "rgba(234,237,245,0.5)",
+              "rgba(255,255,255,0)"
+            ]
+          }
+        },
+        "breakArea": {
+          "show": true,
+          "itemStyle": {
+            "color": "#fff",
+            "borderColor": "#b7b9be",
+            "borderWidth": 1,
+            "borderType": [
+              3,
+              3
+            ],
+            "opacity": 0.6
+          },
+          "zigzagAmplitude": 4,
+          "zigzagMinSpan": 4,
+          "zigzagMaxSpan": 20,
+          "zigzagZ": 100,
+          "expandOnClick": true
+        },
+        "breakLabelLayout": {
+          "moveOverlap": "auto"
+        },
+        "offset": 0
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "dates",
+    "theme": "nocturne",
+    "width": 390,
+    "paper": "#100C2A",
+    "size": [
+      370,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [
+      {
+        "type": "category",
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 14,
+          "hideOverlap": true,
+          "lineHeight": 18,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "interval": "auto",
+          "show": true,
+          "inside": false,
+          "rotate": 0,
+          "showMinLabel": null,
+          "showMaxLabel": null,
+          "textMargin": [
+            0,
+            3
+          ]
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowColor": "#5298FF",
+          "textShadowBlur": 8,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1,
+            "type": "solid"
+          },
+          "show": false,
+          "onZero": "auto",
+          "onZeroAxisIndex": null,
+          "symbol": [
+            "none",
+            "none"
+          ],
+          "symbolSize": [
+            10,
+            15
+          ],
+          "breakLine": true
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "dashed",
+            "width": 1
+          },
+          "showMinLine": true,
+          "showMaxLine": true
+        },
+        "axisTick": {
+          "show": false,
+          "alignWithLabel": false,
+          "interval": "auto",
+          "inside": false,
+          "length": 5,
+          "lineStyle": {
+            "width": 1
+          }
+        },
+        "nameGap": 60,
+        "name": "date",
+        "nameLocation": "middle",
+        "boundaryGap": true,
+        "deduplication": null,
+        "jitter": 0,
+        "jitterOverlap": true,
+        "jitterMargin": 2,
+        "show": true,
+        "z": 0,
+        "inverse": false,
+        "nameRotate": null,
+        "nameTruncate": {
+          "maxWidth": null,
+          "ellipsis": "...",
+          "placeholder": "."
+        },
+        "silent": false,
+        "triggerEvent": false,
+        "tooltip": {
+          "show": false
+        },
+        "axisPointer": {
+          "status": "hide",
+          "value": 7
+        },
+        "splitArea": {
+          "show": false,
+          "areaStyle": {
+            "color": [
+              "rgba(234,237,245,0.5)",
+              "rgba(255,255,255,0)"
+            ]
+          }
+        },
+        "breakArea": {
+          "show": true,
+          "itemStyle": {
+            "color": "#fff",
+            "borderColor": "#b7b9be",
+            "borderWidth": 1,
+            "borderType": [
+              3,
+              3
+            ],
+            "opacity": 0.6
+          },
+          "zigzagAmplitude": 4,
+          "zigzagMinSpan": 4,
+          "zigzagMaxSpan": 20,
+          "zigzagZ": 100,
+          "expandOnClick": true
+        },
+        "breakLabelLayout": {
+          "moveOverlap": "auto"
+        },
+        "offset": 0
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "dates",
+    "theme": "studio",
+    "width": 1200,
+    "paper": "#FAFCFF",
+    "size": [
+      1160,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [
+      {
+        "type": "category",
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 12,
+          "margin": 14,
+          "hideOverlap": true,
+          "lineHeight": 18,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "interval": "auto",
+          "show": true,
+          "inside": false,
+          "rotate": 0,
+          "showMinLabel": null,
+          "showMaxLabel": null,
+          "textMargin": [
+            0,
+            3
+          ]
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1,
+            "type": "solid"
+          },
+          "show": false,
+          "onZero": "auto",
+          "onZeroAxisIndex": null,
+          "symbol": [
+            "none",
+            "none"
+          ],
+          "symbolSize": [
+            10,
+            15
+          ],
+          "breakLine": true
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "dashed",
+            "width": 0.7
+          },
+          "showMinLine": true,
+          "showMaxLine": true
+        },
+        "axisTick": {
+          "show": false,
+          "alignWithLabel": false,
+          "interval": "auto",
+          "inside": false,
+          "length": 5,
+          "lineStyle": {
+            "width": 1
+          }
+        },
+        "nameGap": 60,
+        "name": "date",
+        "nameLocation": "middle",
+        "boundaryGap": true,
+        "deduplication": null,
+        "jitter": 0,
+        "jitterOverlap": true,
+        "jitterMargin": 2,
+        "show": true,
+        "z": 0,
+        "inverse": false,
+        "nameRotate": null,
+        "nameTruncate": {
+          "maxWidth": null,
+          "ellipsis": "...",
+          "placeholder": "."
+        },
+        "silent": false,
+        "triggerEvent": false,
+        "tooltip": {
+          "show": false
+        },
+        "axisPointer": {
+          "status": "hide",
+          "value": 7
+        },
+        "splitArea": {
+          "show": false,
+          "areaStyle": {
+            "color": [
+              "rgba(234,237,245,0.5)",
+              "rgba(255,255,255,0)"
+            ]
+          }
+        },
+        "breakArea": {
+          "show": true,
+          "itemStyle": {
+            "color": "#fff",
+            "borderColor": "#b7b9be",
+            "borderWidth": 1,
+            "borderType": [
+              3,
+              3
+            ],
+            "opacity": 0.6
+          },
+          "zigzagAmplitude": 4,
+          "zigzagMinSpan": 4,
+          "zigzagMaxSpan": 20,
+          "zigzagZ": 100,
+          "expandOnClick": true
+        },
+        "breakLabelLayout": {
+          "moveOverlap": "auto"
+        },
+        "offset": 0
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "dates",
+    "theme": "studio",
+    "width": 390,
+    "paper": "#FAFCFF",
+    "size": [
+      370,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [
+      {
+        "type": "category",
+        "axisLabel": {
+          "color": "#586978",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 12,
+          "margin": 14,
+          "hideOverlap": true,
+          "lineHeight": 18,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "interval": "auto",
+          "show": true,
+          "inside": false,
+          "rotate": 0,
+          "showMinLabel": null,
+          "showMaxLabel": null,
+          "textMargin": [
+            0,
+            3
+          ]
+        },
+        "nameTextStyle": {
+          "color": "#586978",
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#B6BFC7",
+            "width": 1,
+            "type": "solid"
+          },
+          "show": false,
+          "onZero": "auto",
+          "onZeroAxisIndex": null,
+          "symbol": [
+            "none",
+            "none"
+          ],
+          "symbolSize": [
+            10,
+            15
+          ],
+          "breakLine": true
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#DADFE5",
+            "type": "dashed",
+            "width": 0.7
+          },
+          "showMinLine": true,
+          "showMaxLine": true
+        },
+        "axisTick": {
+          "show": false,
+          "alignWithLabel": false,
+          "interval": "auto",
+          "inside": false,
+          "length": 5,
+          "lineStyle": {
+            "width": 1
+          }
+        },
+        "nameGap": 60,
+        "name": "date",
+        "nameLocation": "middle",
+        "boundaryGap": true,
+        "deduplication": null,
+        "jitter": 0,
+        "jitterOverlap": true,
+        "jitterMargin": 2,
+        "show": true,
+        "z": 0,
+        "inverse": false,
+        "nameRotate": null,
+        "nameTruncate": {
+          "maxWidth": null,
+          "ellipsis": "...",
+          "placeholder": "."
+        },
+        "silent": false,
+        "triggerEvent": false,
+        "tooltip": {
+          "show": false
+        },
+        "axisPointer": {
+          "status": "hide",
+          "value": 7
+        },
+        "splitArea": {
+          "show": false,
+          "areaStyle": {
+            "color": [
+              "rgba(234,237,245,0.5)",
+              "rgba(255,255,255,0)"
+            ]
+          }
+        },
+        "breakArea": {
+          "show": true,
+          "itemStyle": {
+            "color": "#fff",
+            "borderColor": "#b7b9be",
+            "borderWidth": 1,
+            "borderType": [
+              3,
+              3
+            ],
+            "opacity": 0.6
+          },
+          "zigzagAmplitude": 4,
+          "zigzagMinSpan": 4,
+          "zigzagMaxSpan": 20,
+          "zigzagZ": 100,
+          "expandOnClick": true
+        },
+        "breakLabelLayout": {
+          "moveOverlap": "auto"
+        },
+        "offset": 0
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "dates",
+    "theme": "editorial",
+    "width": 1200,
+    "paper": "#FCF8F0",
+    "size": [
+      1160,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [
+      {
+        "type": "category",
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia, serif",
+          "fontSize": 12,
+          "margin": 14,
+          "hideOverlap": true,
+          "lineHeight": 18,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "interval": "auto",
+          "show": true,
+          "inside": false,
+          "rotate": 0,
+          "showMinLabel": null,
+          "showMaxLabel": null,
+          "textMargin": [
+            0,
+            3
+          ]
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia, serif",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1,
+            "type": "solid"
+          },
+          "show": false,
+          "onZero": "auto",
+          "onZeroAxisIndex": null,
+          "symbol": [
+            "none",
+            "none"
+          ],
+          "symbolSize": [
+            10,
+            15
+          ],
+          "breakLine": true
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          },
+          "showMinLine": true,
+          "showMaxLine": true
+        },
+        "axisTick": {
+          "show": false,
+          "alignWithLabel": false,
+          "interval": "auto",
+          "inside": false,
+          "length": 5,
+          "lineStyle": {
+            "width": 1
+          }
+        },
+        "nameGap": 60,
+        "name": "date",
+        "nameLocation": "middle",
+        "boundaryGap": true,
+        "deduplication": null,
+        "jitter": 0,
+        "jitterOverlap": true,
+        "jitterMargin": 2,
+        "show": true,
+        "z": 0,
+        "inverse": false,
+        "nameRotate": null,
+        "nameTruncate": {
+          "maxWidth": null,
+          "ellipsis": "...",
+          "placeholder": "."
+        },
+        "silent": false,
+        "triggerEvent": false,
+        "tooltip": {
+          "show": false
+        },
+        "axisPointer": {
+          "status": "hide",
+          "value": 7
+        },
+        "splitArea": {
+          "show": false,
+          "areaStyle": {
+            "color": [
+              "rgba(234,237,245,0.5)",
+              "rgba(255,255,255,0)"
+            ]
+          }
+        },
+        "breakArea": {
+          "show": true,
+          "itemStyle": {
+            "color": "#fff",
+            "borderColor": "#b7b9be",
+            "borderWidth": 1,
+            "borderType": [
+              3,
+              3
+            ],
+            "opacity": 0.6
+          },
+          "zigzagAmplitude": 4,
+          "zigzagMinSpan": 4,
+          "zigzagMaxSpan": 20,
+          "zigzagZ": 100,
+          "expandOnClick": true
+        },
+        "breakLabelLayout": {
+          "moveOverlap": "auto"
+        },
+        "offset": 0
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        1160,
+        600
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "dates",
+    "theme": "editorial",
+    "width": 390,
+    "paper": "#FCF8F0",
+    "size": [
+      370,
+      600
+    ],
+    "types": [
+      "line"
+    ],
+    "axes": [
+      {
+        "type": "category",
+        "axisLabel": {
+          "color": "#69626A",
+          "fontFamily": "Georgia, serif",
+          "fontSize": 12,
+          "margin": 14,
+          "hideOverlap": true,
+          "lineHeight": 18,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "interval": "auto",
+          "show": true,
+          "inside": false,
+          "rotate": 0,
+          "showMinLabel": null,
+          "showMaxLabel": null,
+          "textMargin": [
+            0,
+            3
+          ]
+        },
+        "nameTextStyle": {
+          "color": "#69626A",
+          "fontFamily": "Georgia, serif",
+          "fontSize": 13,
+          "fontWeight": 500,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#BFBAB8",
+            "width": 1,
+            "type": "solid"
+          },
+          "show": false,
+          "onZero": "auto",
+          "onZeroAxisIndex": null,
+          "symbol": [
+            "none",
+            "none"
+          ],
+          "symbolSize": [
+            10,
+            15
+          ],
+          "breakLine": true
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#DFDBD6",
+            "type": "solid",
+            "width": 0.7
+          },
+          "showMinLine": true,
+          "showMaxLine": true
+        },
+        "axisTick": {
+          "show": false,
+          "alignWithLabel": false,
+          "interval": "auto",
+          "inside": false,
+          "length": 5,
+          "lineStyle": {
+            "width": 1
+          }
+        },
+        "nameGap": 60,
+        "name": "date",
+        "nameLocation": "middle",
+        "boundaryGap": true,
+        "deduplication": null,
+        "jitter": 0,
+        "jitterOverlap": true,
+        "jitterMargin": 2,
+        "show": true,
+        "z": 0,
+        "inverse": false,
+        "nameRotate": null,
+        "nameTruncate": {
+          "maxWidth": null,
+          "ellipsis": "...",
+          "placeholder": "."
+        },
+        "silent": false,
+        "triggerEvent": false,
+        "tooltip": {
+          "show": false
+        },
+        "axisPointer": {
+          "status": "hide",
+          "value": 7
+        },
+        "splitArea": {
+          "show": false,
+          "areaStyle": {
+            "color": [
+              "rgba(234,237,245,0.5)",
+              "rgba(255,255,255,0)"
+            ]
+          }
+        },
+        "breakArea": {
+          "show": true,
+          "itemStyle": {
+            "color": "#fff",
+            "borderColor": "#b7b9be",
+            "borderWidth": 1,
+            "borderType": [
+              3,
+              3
+            ],
+            "opacity": 0.6
+          },
+          "zigzagAmplitude": 4,
+          "zigzagMinSpan": 4,
+          "zigzagMaxSpan": 20,
+          "zigzagZ": 100,
+          "expandOnClick": true
+        },
+        "breakLabelLayout": {
+          "moveOverlap": "auto"
+        },
+        "offset": 0
+      }
+    ],
+    "overflow": false,
+    "canvas": [
+      [
+        370,
+        600
+      ]
+    ],
+    "errors": []
+  }
+]
