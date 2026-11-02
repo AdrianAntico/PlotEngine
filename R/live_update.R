@@ -71,7 +71,10 @@
   key<-.vi_update_presentation_key(chart)
   if(is.null(key)){proxy$presentation<-NULL;return(NULL)}
   cached<-proxy$presentation
-  if(!is.null(cached)&&identical(cached$key,key))return(cached$option)
+  # Automatic theme intensity is derived from the current supplied values.
+  # Its domain is absent from the schema/presentation key; never reuse that
+  # old domain. Keep ordinary data-independent cache hits and column transport.
+  if(!is.null(cached)&&identical(cached$key,key)&&is.null(chart$specification$theme_value))return(cached$option)
   option<-vi_plot_option(chart);series<-.vi_config_components(option$series)
   if(!is.null(option$dataset)||!length(series)||!all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1)))) {
     proxy$presentation<-NULL;return(option)
@@ -289,6 +292,8 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
  color_by=NULL,size_by=NULL,label_by=NULL,tooltip_fields=NULL,color_limits=NULL,
  size_limits=NULL,size_range=NULL,color_scale=NULL,native=NULL,description=NULL,padding=NULL,font_family=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,z_formatter=NULL,z_label=NULL,z_min=NULL,z_max=NULL,label_overlap=NULL,label_width=NULL,symbol_size=NULL,show_symbol=NULL,line_width=NULL,series=NULL,line_type=NULL) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);provided<-names(match.call())
+  completed<-FALSE
+  on.exit(if(!completed)proxy$presentation<-NULL,add=TRUE)
   if(!any(c("chart","data","metadata")%in%provided)&&!is.null(proxy$frame_source)) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     if(length(fields))return(.vi_proxy_restyle(proxy,mget(fields,envir=environment(),inherits=FALSE)))
@@ -313,7 +318,9 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
   fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
   if(length(fields))chart<-do.call(vi_customize,c(list(chart=chart),mget(fields,envir=environment(),inherits=FALSE)))
   option<-if("data"%in%provided&&is.null(data)==FALSE&&!length(fields)) .vi_update_presentation(proxy,chart) else {proxy$presentation<-NULL;NULL}
-  .vi_update_chart(proxy,chart,reset,preserve,transport,option=option)
+  result<-.vi_update_chart(proxy,chart,reset,preserve,transport,option=option)
+  completed<-TRUE
+  invisible(result)
 }
 #' Apply an advanced native option patch to a live chart
 #' @param proxy A vi_proxy.

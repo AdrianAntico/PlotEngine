@@ -29,3 +29,18 @@ test_that("public Network forwards supplied relationship identities without calc
  f<-tempfile(fileext=".rds");vi_save(c,f);expect_equal(vi_plot_option(vi_open(f))$series,o$series)
  expect_error(Network(n,e[,edge:="same"],relationship_id="edge"),"RELATIONSHIP")
 })
+
+
+test_that("data-dependent native domains refresh and refused data retire the cache", {
+ session<-list(ns=identity,input=list(),sendCustomMessage=function(type,x){})
+ d<-data.frame(x=1:3,y=c(-0,1,2));p<-vi_proxy("plot",session,Lines(d,"x","y"))
+ for(v in list(c(-5,0,9),c(-0,1.0000000000000002,20))) {
+  changed<-d;changed$y<-v;vi_update(p,data=changed)
+  cached<-VisualizationIntelligence:::.vi_chart_message(p$chart,FALSE,TRUE,"auto",option=p$presentation$option)
+  fresh<-VisualizationIntelligence:::.vi_chart_message(p$chart,FALSE,TRUE,"auto")
+  expect_identical(cached,fresh);expect_identical(p$chart$prepared$data$y,v)
+ }
+ before<-p$chart;bad<-d;bad$y<-letters[1:3]
+ expect_error(vi_update(p,data=bad),"numeric");expect_null(p$presentation)
+ expect_identical(p$chart,before)
+})
