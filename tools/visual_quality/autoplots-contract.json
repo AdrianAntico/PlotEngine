@@ -1,0 +1,185 @@
+{
+  "schema": "vi.visual-default-contract/1",
+  "reference_repository": "AdrianAntico/AutoPlots",
+  "reference_commit": "fd94ec27898eaadb01b1351044cb1fab1591bae3",
+  "sources": {
+    "PlotFunctions_NEW.R": {
+      "sha256": "4068cc4e7651f814ea60d1f0d9b64dd92c11024093e93563e805794c462371d9",
+      "lines": 31202
+    },
+    "theme_helpers.R": {
+      "sha256": "09ce4a1413b78c717de4930460d879f55157fc50c561a0c828a019d837d9eb01",
+      "lines": 4887
+    },
+    "revised_echarts4r_functions.R": {
+      "sha256": "a348a3d1d8aef4759583ffa1aa17f78e0d755dfd6ad513da6d3939dac52ef772",
+      "lines": 3417
+    }
+  },
+  "cascade": [
+    "native-theme",
+    "common",
+    "family",
+    "context",
+    "explicit-caller"
+  ],
+  "rules": [
+    {
+      "id": "theme",
+      "source": [
+        "Line:Theme",
+        "e_charts_:darkMode",
+        "e_theme",
+        "dark.js"
+      ],
+      "target": [
+        "public constructors",
+        "theme registry"
+      ],
+      "behavior": "Nocturne native dark foundation with component-level appearance. Explicit theme wins."
+    },
+    {
+      "id": "cascade",
+      "source": [
+        "apply_theme_defaults",
+        "get_theme_defaults_plot",
+        "get_theme_defaults_common",
+        "set_null_defaults"
+      ],
+      "target": [
+        "design registry",
+        "native resolver"
+      ],
+      "behavior": "AutoPlots fills only NULL, plot before common. VI retains its own semantic cascade and puts explicit caller choices last."
+    },
+    {
+      "id": "line-value",
+      "source": [
+        "Line",
+        "e_line_full",
+        "e_visual_map_full",
+        "e_visual_map_"
+      ],
+      "target": [
+        "single ungrouped Lines",
+        "visualMap"
+      ],
+      "behavior": "Smooth presentation only; symbol-free; width 2; shadow #DEEAFC blur 10 offsets 2. Hidden continuous Y-dimension map; #DEEAFC,#91C1FF,#1474FF. No resampling, X gradient, or aggregation."
+    },
+    {
+      "id": "group",
+      "source": [
+        "Line:GroupVar",
+        "e_line_",
+        "e_legend_full"
+      ],
+      "target": [
+        "grouped Lines"
+      ],
+      "behavior": "Categorical series colors, visible legend, no single-line value map. Supplied group membership unchanged."
+    },
+    {
+      "id": "text",
+      "source": [
+        "get_theme_defaults_common",
+        "e_title_full",
+        "e_x_axis_full",
+        "e_y_axis_full",
+        "e_legend_full"
+      ],
+      "target": [
+        "theme tokens"
+      ],
+      "behavior": "Segoe UI; 14px ticks; 20px bold axis names; distinct title/subtitle hierarchy. Theme-specific serif, mono, minimal and expressive identities retained."
+    },
+    {
+      "id": "navigation",
+      "source": [
+        "Line:MouseScroll",
+        "e_datazoom",
+        "e_brush"
+      ],
+      "target": [
+        "existing VI navigation helpers"
+      ],
+      "behavior": "X/Y sliders and inside navigation by default; caller zoom choices and native dataZoom win; filterMode none preserves observations."
+    },
+    {
+      "id": "controls",
+      "source": [
+        "e_toolbox_full",
+        "e_brush"
+      ],
+      "target": [
+        "quickstart defaults"
+      ],
+      "behavior": "Native export, restore, range zoom, read-only data view, brush; magicType only line/bar compatible charts. Do not invent actions for unsupported families."
+    },
+    {
+      "id": "tooltip",
+      "source": [
+        "e_tooltip_full"
+      ],
+      "target": [
+        "theme tooltip",
+        "axisPointer"
+      ],
+      "behavior": "Confined readable tooltip, crosshair, distinct hover surface. Do not replicate AutoPlots borderWidth=borderColor wrapper typo."
+    },
+    {
+      "id": "fills",
+      "source": [
+        "Area",
+        "Bar",
+        "e_area_full",
+        "e_bar_full",
+        "get_theme_defaults_plot"
+      ],
+      "target": [
+        "theme family paint"
+      ],
+      "behavior": "Area/bar gradients are presentation; line value channel remains distinct. Flat editorial/scientific treatments preserved."
+    },
+    {
+      "id": "families",
+      "source": [
+        "Scatter",
+        "Pie",
+        "e_boxplot_full",
+        "e_violin_full",
+        "e_histogram_full"
+      ],
+      "target": [
+        "existing VI family builders",
+        "theme component paint"
+      ],
+      "behavior": "Style supplied geometry through existing public families. No copied estimation, aggregation, random jitter or scientific computation."
+    },
+    {
+      "id": "composition",
+      "source": [
+        "Line:FacetRows/FacetCols",
+        "e_facet"
+      ],
+      "target": [
+        "Display theme traversal",
+        "existing composition"
+      ],
+      "behavior": "Apply theme recursively through public interface; retain layout ownership, identifiers and scientific context; narrow presentation remains existing responsive system."
+    },
+    {
+      "id": "persistence",
+      "source": [
+        "explicit caller parameters"
+      ],
+      "target": [
+        "VI recipe",
+        "theme JSON",
+        "save/open"
+      ],
+      "behavior": "Preserve explicit native overrides, theme identity, value-map domain and exact datasets across customization/reopen."
+    }
+  ],
+  "integration_base": "d828b2544538a34fffa8a4d44289c61ff751df89",
+  "navigation_ownership": "Preserve the concurrent main navigation contract: modest Lines/Areas start with X inside/slider; Points use X/Y inside; short Bars omit sliders. Explicit zoom=both and existing value-range rules enable Y sliders. Theme owns appearance, not viewport policy."
+}

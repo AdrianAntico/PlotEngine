@@ -18,7 +18,7 @@ test_that("dense automatic controls respect explicit choices and native paths", 
  d<-data.frame(x=1:300,value=1:300)
  c<-Lines(d,"x","value");o<-vi_plot_option(c)
  expect_length(o$dataZoom,2);expect_false(o$series[[1]]$showSymbol)
- s<-Bars(head(d,6),"x","value");expect_true(is.null(vi_plot_option(s)$dataZoom))
+ s<-Bars(head(d,6),"x","value");expect_null(vi_plot_option(s)$dataZoom)
  explicit<-Lines(d,"x","value",zoom=FALSE,show_symbol=TRUE,native=vi_options(toolbox.show=FALSE))
  o<-vi_plot_option(explicit);expect_true(is.null(o$dataZoom));expect_true(o$series[[1]]$showSymbol);expect_false(o$toolbox$show)
  p<-vi_options(`series[1].lineStyle.width`=4,tooltip.confine=TRUE)
@@ -42,7 +42,7 @@ test_that("explicit palettes repaint retained line series after theme changes", 
 test_that("many short supplied groups do not imply a dense navigator", {
  d<-data.frame(x=rep(1:3,100),group=rep(as.character(1:100),each=3),y=rep(c(1,2,3),100))
  c<-Lines(d,"x","y",group="group")
- expect_true(is.null(vi_plot_option(c)$dataZoom))
+ expect_null(vi_plot_option(c)$dataZoom)
 })
 
 

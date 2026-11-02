@@ -17,6 +17,20 @@ def clear_theme_series_appearance(option, previous):
             elif result[key]==value:result.pop(key)
         return result
     out=dict(option)
+    # Remove matching prior theme leaves before changing identity. Authored
+    # native choices are reapplied by the shared resolver after theme paint.
+    roots={}
+    for root,keys in {
+        'title':('textStyle','subtextStyle'),
+        'tooltip':('backgroundColor','borderColor','borderWidth','padding','textStyle','extraCssText','axisPointer'),
+        'toolbox':('iconStyle','emphasis','itemGap','itemSize','top'),
+        'legend':('textStyle','pageTextStyle'),
+    }.items():
+        if isinstance(previous.get(root),dict):roots[root]={k:v for k,v in previous[root].items() if k in keys}
+    if 'darkMode' in previous:roots['darkMode']=previous['darkMode']
+    out=remove(out,roots)
+    if isinstance(out.get('media'),list):
+        out['media']=[dict(branch,option=remove(branch.get('option') or {},roots)) for branch in out['media']]
     if isinstance(out.get('series'),list):
         def prior_paint(s):
             paint={k:v for k,v in (previous.get(s.get('type')) or {}).items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
@@ -46,6 +60,10 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
         return fn(original,0) if isinstance(original,dict) else original
     def appearance(current, media=False):
         out=dict(current)
+        vm=out.get('visualMap')
+        if isinstance(vm,dict) and vm.get('id')=='vi-theme-value':
+            ramp=theme.get('visualMap',{}).get('inRange',{}).get('color')
+            if ramp:out['visualMap']=merge(vm,dict(inRange=dict(color=ramp)))
         local_face={k:v for k,v in face.items() if not media or k!='fontSize'}
         for root in ('xAxis','yAxis','xAxis3D','yAxis3D','zAxis3D','radiusAxis','angleAxis','parallelAxis'):
             if root not in out:continue

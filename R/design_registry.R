@@ -210,6 +210,19 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(inherits(chart,"vi_visualization")&&!is.null(option$series)) {
   ss<-.vi_config_components(option$series);config<-chart$specification$configuration
   colors<-if(length(palette))palette else if(is.character(option$color))option$color else c("#1d4e89","#e07a2f")
+  theme_value<-FALSE
+  if(identical(chart$specification$type,"line")&&length(ss)==1L&&identical(ss[[1L]]$type,"line")&&is.null(ss[[1L]]$areaStyle)&&is.null(config$palette)&&is.null(chart$specification$design_base_native$visualMap)&&is.null(native$visualMap)&&exists("entry",inherits=FALSE)) {
+   y<-ss[[1L]]$encode$y;ramp<-entry$native$visualMap$inRange$color
+   values<-if(is.character(y)&&length(y)==1L)chart$prepared$data[[y]] else NULL
+   if(is.numeric(values)&&length(ramp)) {
+    values<-values[is.finite(values)]
+    if(length(values)) {
+     chart$specification$theme_value<-list(colors=ramp)
+     patch$visualMap<-list(inRange=list(color=ramp))
+     theme_value<-TRUE
+    }
+   }
+  }
   patch$series<-lapply(seq_along(ss),function(i){
    item<-ss[[i]];z<-list(type=item$type)
    if(!is.null(item$name))z$name<-item$name
@@ -220,10 +233,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(!is.null(component$options$itemStyle$color))explicit_color<-component$options$itemStyle$color
    if(identical(item$type,"line")&&!is.null(config$native_series$lineStyle$color))explicit_color<-config$native_series$lineStyle$color
    if(!is.null(component$options$lineStyle$color))explicit_color<-component$options$lineStyle$color
-   on_color<-FALSE
+   on_color<-theme_value
    if(!is.null(option$visualMap))for(m in .vi_config_components(option$visualMap))if(identical(m$id,"vi-color")){
     idx<-unlist(m$seriesIndex);if(is.numeric(idx)&&(i-1L)%in%as.integer(idx))on_color<-TRUE
    }
+   if(theme_value&&is.null(explicit_color)){z$itemStyle<-list(color=vi_null());z$lineStyle<-list(color=vi_null())}
    if(item$type%in%c("bar","line","scatter")&&is.null(explicit_color)&&!on_color) {
     col<-colors[[(i-1)%%length(colors)+1]]
     z$itemStyle<-list(color=if(design$fill=="gradient"&&item$type=="bar").vi_bar_gradient(col) else col)
@@ -404,7 +418,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    })
    # A single named scale stays one object. A color scale plus a size scale stays a pair.
    single<-length(maps)==1L&&is.list(option$visualMap)&&!is.null(names(option$visualMap))
-   patch$visualMap<-if(single)pieces[[1L]] else pieces
+   if(is.null(patch$visualMap))patch$visualMap<-if(single)pieces[[1L]] else pieces
   }
  }
  # Generated responsive options already contain resolved axis styles. Carry the

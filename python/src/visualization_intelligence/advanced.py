@@ -15,8 +15,8 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
     d,registry=_theme_design(settings.pop('theme',None),d,registry)
     if d is None:
-        d='studio'
-        if registry is not None and 'studio' not in registry.inspect():
+        d='nocturne'
+        if registry is not None and 'nocturne' not in registry.inspect():
             payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries']);registry=DesignRegistry(payload)
     if isinstance(d,str) and registry is None:registry=designs()
     placement={n:settings.pop(n) for n in ('width','height') if n in settings}

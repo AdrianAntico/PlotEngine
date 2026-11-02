@@ -39,7 +39,9 @@ def test_native_category_spacing_and_noncartesian_contracts():
  assert c.option['series'][0]['showAllSymbol']=='auto'
  assert all(not b['option'].get('series')for b in c.option.get('media') or [])
  bars=vi.Bars(d,'x','y');assert any(b['option']['dataZoom'][-1]['show']for b in bars.option['media'])
- scatter=vi.Points(d,'x','y');assert not scatter.option.get('media')
+ scatter=vi.Points(d,'x','y')
+ # Theme-owned narrow typography does not introduce a viewport branch.
+ assert all('dataZoom' not in b.get('option',{}) for b in scatter.option.get('media',[]))
 
 def test_advanced_semantic_export_and_native_quiet_choices():
  d=pl.DataFrame({'x':[0.,1.],'y':[0.,1.],'z':[1.,2.]})

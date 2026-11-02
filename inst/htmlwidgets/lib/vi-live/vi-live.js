@@ -160,15 +160,18 @@
     if(!Array.isArray(on))throw new Error('VI_EVENTS: handler array required');
     on.forEach(function(v){if(!v || typeof v.event!=='string' || !v.event || typeof v.handler!=='function')throw new Error('VI_EVENTS: explicit function handler required');});
   }
-  function checkEngine(t,s,c) {
+  function checkEngine(t,s,c,allowTheme) {
     var now=controlsFromDOM(t.el);
-    if((c.renderer || 'canvas')!==now.renderer || (c.theme || '')!==now.theme)
+    var themeChanged=(c.theme || '')!==now.theme || JSON.stringify(c.registerTheme || null)!==JSON.stringify(s.controls.registerTheme || null);
+    var themeRemount=allowTheme && themeChanged && c.registerTheme && c.registerTheme.name===c.theme && c.registerTheme.theme && typeof c.registerTheme.theme==='object';
+    if((c.renderer || 'canvas')!==now.renderer || (themeChanged && !themeRemount))
       throw new Error('VI_UPDATE_INIT_ONLY: renderer/registered initialization theme change requires explicit remount');
     var init=JSON.stringify(c.init || {}),old=JSON.stringify(s.controls.init || {});
     if(init!==old || (!s.initialized && init!=='{}'))throw new Error('VI_UPDATE_INIT_ONLY: initialization settings cannot change live');
-    if(JSON.stringify(c.registerTheme || null)!==JSON.stringify(s.controls.registerTheme || null))
+    if(themeChanged && !themeRemount)
       throw new Error('VI_UPDATE_INIT_ONLY: registered theme changes require explicit remount');
     checkHandlers(c.on);
+    return !!themeRemount;
   }
   function append(t,params) {
     object(params,'VI_APPEND');
@@ -214,7 +217,7 @@
   function preflight(x) {
     if(x.op!=='chart')throw new Error('VI_BATCH: complete chart updates required');
     var t=target(x.id),s=state(t);object(x.widget,'VI_UPDATE_WIDGET');object(x.widget.option,'VI_UPDATE_OPTION');
-    checkEngine(t,s,x.widget.controls||{});
+    checkEngine(t,s,x.widget.controls||{},true);
     if(x.token&&Number.isInteger(x.request)&&(s.tokens[x.token]||0)>=x.request)throw new Error('VI_UPDATE_STALE: duplicate/out-of-order batch request');
     return t;
   }
@@ -262,7 +265,7 @@
         // Placement owns the connection group. A retained standalone chart
         // template must not silently disconnect its board/tab consumer.
         if(c.group==null && controlsFromDOM(t.el).group){c.group=controlsFromDOM(t.el).group;c.connect=controlsFromDOM(t.el).connect;}
-        checkEngine(t,s,c);
+        var themeRemount=checkEngine(t,s,c,true);
         var selectedKeys=[];
         if(root.VISelection&&x.preserve&&!x.reset){
           selectedKeys=s.needsRecovery?null:root.VISelection.capture(t.chart);
@@ -270,7 +273,7 @@
         }
         var option=stable(x.widget.option),prior=x.preserve && !x.reset && s.metadata_status!=='uncertain' ? capture(t.chart) : null;
         s.policy=prior ? preserve(option,prior) : {zoom:'reset',legend:'reset',selection:'reset'};
-        var recover=!!s.needsRecovery,oldId=t.chart.id;
+        var recover=!!s.needsRecovery || themeRemount,oldId=t.chart.id;
         c.update=recover?'replace':'reset';
         s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';
         if(!x.player_frame&&root.VIPlayer&&root.VIPlayer.has(t.el))root.VIPlayer.pause(t.el);
@@ -282,7 +285,7 @@
           t.chart=t.widget.getChart();
           if(!t.chart || t.chart.isDisposed())throw new Error('VI_UPDATE_RECOVERY: replacement instance unavailable');
           s.chart=t.chart;s.needsRecovery=false;
-          s.recovery={reason:'engine-failure',remounted:true,previous_chart_id:oldId,chart_id:t.chart.id};
+          s.recovery={reason:themeRemount?'theme-change':'engine-failure',remounted:true,previous_chart_id:oldId,chart_id:t.chart.id};
           var initialPaint=t.widget.takeInitialPaint&&t.widget.takeInitialPaint();
           complete=watch(t,s);
           // Only a native finished event from this replacement engine can settle it.

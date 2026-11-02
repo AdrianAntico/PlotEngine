@@ -26,7 +26,7 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
   hit<-.vi_design_cache_get(cache_key)
   if(!is.null(hit))return(hit)
  }
- if(is.null(design))design<-"studio"
+ if(is.null(design))design<-"nocturne"
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
  if(!is.null(design))chart<-vi_design_apply(chart,design,registry)
@@ -271,7 +271,7 @@ Display <- function(...,columns=NULL,height="auto",design=NULL,registry=NULL,lin
  charts<-list(...)
  if(length(charts)==1L&&is.list(charts[[1L]])&&!inherits(charts[[1L]],c("vi_visualization","vi_chart","htmlwidget","vi_board","vi_tabs","vi_sections")))charts<-charts[[1L]]
  if(is.null(ids)&&!is.null(names(charts))&&all(nzchar(names(charts))))ids<-names(charts)
- if(!is.null(design))charts<-lapply(charts,function(c)if(inherits(c,"vi_board"))vi_customize(c,design=design,registry=registry) else vi_design_apply(c,design=design,registry=registry))
+ if(!is.null(design))charts<-lapply(charts,function(c)vi_design_apply(c,design=design,registry=registry))
  if(is.numeric(gap))gap<-paste0(gap,"px")
  if(is.numeric(min_column))min_column<-paste0(min_column,"px")
  panels<-lapply(charts,function(c){

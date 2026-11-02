@@ -51,12 +51,15 @@ def test_live_highlevel_retirement_is_data_free_and_explicit():
  with c.serve() as live,ThreadPoolExecutor(max_workers=1) as pool:
   request=pool.submit(live.customize,zoom=False)
   packet=command(live)
-  assert packet['op']=='style' and packet['option']['dataZoom']==[] and packet['option']['media']==[]
+  assert packet['op']=='style' and packet['option']['dataZoom']==[]
+  # An unchanged theme-only media branch is omitted from the minimal style delta.
+  assert all('dataZoom' not in b.get('option',{}) for b in packet['option'].get('media',[]))
   assert packet['settings']=={'replaceMerge':['dataZoom']}
   assert not {'chart','charts','dataset','series'}&set(packet)
   assert not {'dataset','series'}&set(packet['option'])
   ack(live,packet);request.result(timeout=3)
   assert live.snapshot().data().equals(d)
+  assert all('dataZoom' not in b.get('option',{}) for b in live.snapshot().option.get('media',[]))
 
 def test_live_retirement_does_not_remove_explicit_native_navigator():
  from concurrent.futures import ThreadPoolExecutor

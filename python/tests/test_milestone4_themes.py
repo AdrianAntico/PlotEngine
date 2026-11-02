@@ -19,6 +19,8 @@ def test_catalog_and_contrast():
     for n,r in entries.items():
         t=r['native']
         assert contrast(t['backgroundColor'],t['textStyle']['color'])>=4.5,n
+        for color in t['visualMap']['inRange']['color']:
+            assert contrast(t['backgroundColor'],color)>=3,n
         signatures.add(json.dumps({k:t.get(k) for k in ('title','categoryAxis','line','bar','legend')},sort_keys=True))
     assert len(signatures)==len(entries)
 

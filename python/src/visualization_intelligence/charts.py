@@ -193,8 +193,8 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                width: str | int = '100%', height: str | int = 460, **settings: Any) -> Chart:
     design,registry=_theme_design(theme,design,registry)
     if design is None:
-        design='studio'
-        if registry is not None and 'studio' not in registry.inspect():
+        design='nocturne'
+        if registry is not None and 'nocturne' not in registry.inspect():
             payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries']);registry=DesignRegistry(payload)
     if isinstance(design,str) and registry is None:registry=designs()
     if layers is not None:_validate_layers(layers)
@@ -217,6 +217,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if zoom is not None: validate_zoom(zoom)
     zoom_choice=None if zoom is None else zoom_mode(zoom)
     line_settings={k:settings.pop(k) for k in ('show_symbol','smooth','line_width') if k in settings}
+    if kind in ('line','area'):line_settings.setdefault('smooth',True)
     for name in ('show_symbol','smooth'):
         if name in line_settings and type(line_settings[name]) is not bool:raise VIError('VI_STYLE: '+name+' requires a boolean')
     if 'line_width' in line_settings:
@@ -299,7 +300,12 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         defaults['dataZoom']=[dict(type='inside',filterMode='none',xAxisIndex=0),dict(type='slider',filterMode='none',xAxisIndex=0,height=22,bottom=12)]
         defaults['grid']=dict(bottom=96)
         defaults['toolbox']['feature']['dataZoom']=dict(title=dict(zoom='Select range',back='Previous range'),yAxisIndex='none',filterMode='none')
+    if not (selected and selected.get('interaction')=='quiet'):
+        defaults['tooltip']['axisPointer']=dict(type='cross')
+        defaults['toolbox'].update(top=74,itemSize=17,itemGap=10)
+        defaults.setdefault('grid',{})['top']=126
     option=merge(defaults,option)
+    if not (selected and selected.get('interaction')=='quiet') and 'top' not in (base.get('grid') or {}):option.setdefault('grid',{})['top']=126
     if dense and option.get('dataZoom') and 'bottom' not in (base.get('grid') or {}):option.setdefault('grid',{})['bottom']=96
     if dense and option.get('dataZoom'):option.setdefault('legend',{}).update(bottom=50,top='auto')
     paper=option.get('backgroundColor')
@@ -308,7 +314,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
         if s['type']=='line':
-            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=False if declared['type']=='area' else bool(key_cols) or groups[s['datasetIndex']].height<=16
+            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=bool(key_cols)
             if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
         if s['type']=='bar':s['label']=merge(dict(show=d.height<=24 and all(l['type']=='bar' for l in ls),position='outside',color=base.get('textStyle',{}).get('color','#14253d')),s.get('label',{}));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',96 if len(series)==1 and d.height<=8 else 52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
@@ -342,6 +348,14 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=dict(grid=dict(right=28),series=[dict(endLabel=dict(show=False)) for _ in series]))]
     option.update(dataset=sources,series=series)
     has_color=_install_point_channels(option,d,color_by=color_by,size_by=size_by,color_limits=color_limits,size_limits=size_limits,size_range=size_range,color_scale=color_scale,colors=(selected or {}).get('colors') or ['#2458a6'],paper=paper,native=native) if color_by or size_by else False
+    # One ungrouped line owns a Y-value visual channel; no data is resampled.
+    if kind=='line' and len(series)==1 and not group and not layers and 'visualMap' not in (native or {}) and 'palette' not in settings:
+        values=[v for v in d[ys[0]].to_list() if isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)]
+        if values:
+            ramp=((registry.inspect(design).get('native',{}) if isinstance(design,str) and registry else (selected or {}).get('native',{})).get('visualMap',{}).get('inRange',{}).get('color'))
+            if ramp:
+                option['visualMap']=dict(id='vi-theme-value',show=False,type='continuous',dimension=cols.index(ys[0]),seriesIndex=0,min=min(values),max=max(values),inRange=dict(color=ramp))
+                for style in ('lineStyle','itemStyle'):series[0].get(style,{}).pop('color',None)
     pure=bool(series) and all(item['type']=='scatter' for item in series)
     if pure:
         for axis_name in ('xAxis','yAxis'):

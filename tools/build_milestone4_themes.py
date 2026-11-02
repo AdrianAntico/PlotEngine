@@ -65,7 +65,7 @@ def native(row):
   title=dict(left=24,top=14,textStyle=dict(color=ink,fontFamily=font,fontSize=title,fontWeight=weight,textShadowBlur=0),subtextStyle=dict(**face,opacity=1)),
   legend=dict(textStyle=face,icon='rect' if radius==0 else 'roundRect',itemWidth=16 if radius==0 else 20,itemHeight=7 if category=='minimalist' else 10,itemGap=18,pageTextStyle=face,pageIconColor=ink,pageIconInactiveColor=rule,inactiveColor=mix(paper,ink,.5)),
   tooltip=tip,categoryAxis=deepcopy(ax),valueAxis=deepcopy(ax),timeAxis=deepcopy(ax),logAxis=deepcopy(ax),xAxis=deepcopy(ax),yAxis=deepcopy(ax),
-  toolbox=dict(iconStyle=dict(borderColor=ink,opacity=1),emphasis=dict(iconStyle=dict(borderColor=colors[0]))),
+  toolbox=dict(top=74,iconStyle=dict(borderColor=ink,opacity=1),emphasis=dict(iconStyle=dict(borderColor=colors[0]))),
   dataZoom=dict(backgroundColor=paper,borderColor=rule,fillerColor=mix(paper,colors[0],.25),handleStyle=dict(color=colors[0],borderColor=ink),textStyle=face,dataBackground=dict(lineStyle=dict(color=rule),areaStyle=dict(color=rule)),selectedDataBackground=dict(lineStyle=dict(color=colors[0]),areaStyle=dict(color=colors[0]))),
   visualMap=dict(textStyle=face),
   line=dict(lineStyle=dict(width=line),symbol='circle' if radius else 'rect',symbolSize=6,select=selected),
@@ -85,13 +85,17 @@ def refine(entries, descriptions):
    nt['backgroundColor']='#FAFCFF'; nt['textStyle']['color']='#193044'
    d['colors']=['#147D92','#AD5426','#6A66B5','#36836A','#BD5478','#7D883D']
   elif name=='nocturne':
-   nt['backgroundColor']='#101B2D'; nt['textStyle']['color']='#ECF3FF'
-   d['colors']=['#69D2DC','#F3B578','#ABA9F4','#8AD4AB','#E9A3BF','#D5CD87']
+   nt['backgroundColor']='#100C2A'; nt['textStyle']['color']='#DEEAFC'
+   nt['darkMode']=True
+   nt['textStyle']['fontFamily']='Segoe UI, system-ui, sans-serif'
+   d['font_family']=nt['textStyle']['fontFamily']
+   d['colors']=['#4992FF','#7CFFB2','#FDDD60','#FF6E76','#58D9F9','#DD79FF']
   paper=nt['backgroundColor']; ink=nt['textStyle']['color']
   colors=[readable_accent(c,paper) for c in d['colors']];d['colors']=colors;nt['color']=colors
   font=nt['textStyle']['fontFamily']; muted=mix(paper,ink,.72); rule=mix(paper,ink,.14)
   high=cat=='high-contrast'; editorial=cat=='editorial'; minimal=cat=='minimalist'; scientific=cat=='scientific'
   d['fill']='flat' if high or editorial or minimal or scientific else 'gradient'
+  nt.setdefault('toolbox',{})['top']=74
   nt['textStyle'].update(fontSize=14)
   d['font_size']=14
   heading=nt.setdefault('title',{}); heading.update(left=24,top=22,itemGap=8)
@@ -113,8 +117,24 @@ def refine(entries, descriptions):
   line['itemStyle']=dict(borderColor=paper,borderWidth=2)
   nt.setdefault('scatter',{})['itemStyle']=dict(borderColor=paper,borderWidth=1.5)
   nt['pie']=dict(itemStyle=dict(borderColor=paper,borderWidth=3 if not high else 2,borderRadius=0 if high or scientific or editorial else 4),label=dict(color=ink,fontFamily=font,fontSize=13,lineHeight=19),labelLine=dict(length=18,length2=12,lineStyle=dict(width=1,color=muted)))
+  nt['visualMap']['inRange']=dict(color=[readable_accent(mix(paper,colors[0],.25),paper),readable_accent(mix(paper,colors[0],.6),paper),colors[0]])
+  if name=='nocturne':
+   heading['textStyle'].update(fontSize=28,fontWeight=700,lineHeight=34,fontFamily='Segoe UI, system-ui, sans-serif',textShadowColor='#5298FF',textShadowBlur=10)
+   heading['subtextStyle'].update(color='#9BAAC2',fontSize=14)
+   for axis in ('xAxis','yAxis','categoryAxis','valueAxis','timeAxis','logAxis'):
+    a=nt[axis];a['axisLabel'].update(fontSize=14,color='#ABD5FF')
+    a['nameTextStyle'].update(fontSize=20,fontWeight=700,color=ink,textShadowColor='#5298FF',textShadowBlur=8)
+    a['splitLine']['lineStyle'].update(color='#363448',width=1)
+   line['lineStyle'].update(width=2,shadowColor='#DEEAFC',shadowBlur=10,shadowOffsetX=2,shadowOffsetY=2)
+   nt['visualMap']['inRange']=dict(color=['#DEEAFC','#91C1FF','#1474FF'])
+   nt['tooltip'].update(backgroundColor='#142544',borderColor='#5272A5',padding=[14,18])
+   nt['tooltip']['textStyle'].update(color='#DEEAFC',fontFamily=font,fontSize=14)
+   nt['tooltip']['axisPointer']=dict(type='cross',lineStyle=dict(color='#91C1FF',type='dashed'),crossStyle=dict(color='#91C1FF'),label=dict(backgroundColor='#27466E',color='#FFFFFF'))
+   nt['toolbox'].update(top=74,itemSize=17,itemGap=12,iconStyle=dict(borderColor='#DEEAFC',borderWidth=1.25,opacity=1),emphasis=dict(iconStyle=dict(borderColor='#91C1FF',borderWidth=2,opacity=1)))
+   nt['legend']['textStyle'].update(fontSize=14,color='#DEEAFC')
+   nt['dataZoom'].update(borderColor='#71708A',fillerColor='rgba(135,163,206,.2)',handleStyle=dict(color='#353450',borderColor='#C5CBE3'),textStyle=dict(color='#DEEAFC',fontFamily=font,fontSize=12))
   # Only actual ECharts root appearance enters the option; theme nodes stay registered.
-  d['native']={k:deepcopy(v) for k,v in nt.items() if k in ('backgroundColor','textStyle','title','legend','tooltip','xAxis','yAxis','toolbox','aria')}
+  d['native']={k:deepcopy(v) for k,v in nt.items() if k in ('darkMode','backgroundColor','textStyle','title','legend','tooltip','xAxis','yAxis','toolbox','aria')}
   descriptions[name]['area_treatment']=d['fill'];descriptions[name]['decal']=high
   descriptions[name]['title_size']=heading['textStyle']['fontSize']
 

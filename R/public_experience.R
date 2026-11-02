@@ -15,7 +15,7 @@ Bars <- function(dt=NULL,XVar=NULL,YVar=NULL,bar_width=NULL,stack=NULL,group=NUL
   z<-x_min;x_min<-y_min;y_min<-z;z<-x_max;x_max<-y_max;y_max<-z
   physical_native<-native;native<-list()
  }
- if(is.null(design)&&missing(theme))design<-"studio"
+ if(is.null(design)&&missing(theme))design<-"nocturne"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -40,13 +40,13 @@ Bars <- function(dt=NULL,XVar=NULL,YVar=NULL,bar_width=NULL,stack=NULL,group=NUL
  .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
-Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,viewport=NULL) {
+Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=TRUE,show_symbol=NULL,line_width=2,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,viewport=NULL) {
  .vi_repeat<-.vi_public_recall("Lines")
  if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
- if(is.null(design)&&missing(theme))design<-"studio"
+ if(is.null(design)&&missing(theme))design<-"nocturne"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -70,14 +70,14 @@ Lines <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=NULL,line
  .vi_design_cache_put(.vi_repeat$key, chart)
 }
 
-Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=FALSE,show_symbol=FALSE,line_width=2,opacity=.55,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,fill_opacity=NULL,area_gradient=NULL,viewport=NULL) {
+Areas <- function(dt=NULL,XVar=NULL,YVar=NULL,smooth=TRUE,show_symbol=FALSE,line_width=2,opacity=.55,stack=NULL,group=NULL,y_axis=NULL,title=TRUE,theme="report",palette=NULL,x_label=NULL,y_label=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,legend="auto",zoom=NULL,labels=NULL,font_size=NULL,background=NULL,foreground=NULL,native=list(),series_options=list(),metadata=list(),controls=NULL,layers=list(),secondary_label=NULL,x_rotate=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,label_by=NULL,tooltip_fields=NULL,design=NULL,padding=NULL,font_family=NULL,registry=NULL,width=NULL,height=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,description=NULL,data=NULL,x=NULL,y=NULL,fill_opacity=NULL,area_gradient=NULL,viewport=NULL) {
  .vi_repeat<-.vi_public_recall("Areas")
  if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  if(!is.null(fill_opacity)){if(!missing(opacity))stop("VI_ARGUMENT: supply opacity or fill_opacity, not both",call.=FALSE);.vi_parameter_number(fill_opacity,"fill_opacity",0,1);opacity<-fill_opacity}
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
- if(is.null(design)&&missing(theme))design<-"studio"
+ if(is.null(design)&&missing(theme))design<-"nocturne"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar
@@ -112,7 +112,7 @@ Points <- function(dt=NULL,XVar=NULL,YVar=NULL,symbol_size=12,symbol="circle",gr
  }
  if(!missing(theme)) {resolved<-.vi_public_theme(theme,design,registry);theme<-resolved$theme;design<-resolved$design;registry<-resolved$registry}
 
- if(is.null(design)&&missing(theme))design<-"studio"
+ if(is.null(design)&&missing(theme))design<-"nocturne"
  if(!length(metadata)&&!inherits(dt,"vi_prepared_data")) {
   if(is.null(x_label))x_label<-XVar
   if(is.null(y_label))y_label<-if(length(YVar)>1L)"Value" else YVar

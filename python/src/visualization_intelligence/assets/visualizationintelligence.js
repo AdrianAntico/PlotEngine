@@ -1391,6 +1391,7 @@ var viDefinition={
         ? option.color
         : viTheme(dark).color;
       var stampColor = builtin && !(Array.isArray(option.color) && option.color.length);
+      var maps = option.visualMap == null ? [] : (Array.isArray(option.visualMap) ? option.visualMap : [option.visualMap]);
       var changed = false;
       var series = [];
       for (var i = 0; i < option.series.length; i++) {
@@ -1398,7 +1399,14 @@ var viDefinition={
         var style = item && item.itemStyle;
         var raw = palette[i % palette.length];
         var hexOk = typeof raw === "string" && /^#[0-9A-Fa-f]{6}$/.test(raw);
-        if (item && hexOk && (item.type === "line" || item.type === "scatter")) {
+        // A native visualMap owns its targeted color channel. Do not stamp a
+        // categorical fallback over the renderer's Y-dependent visual metadata.
+        var colorMapped = maps.some(function(map) {
+          if (!map || !map.inRange || !map.inRange.color) return false;
+          var targets = map.seriesIndex;
+          return targets == null || targets === "all" || targets === i || (Array.isArray(targets) && targets.indexOf(i) >= 0);
+        });
+        if (item && hexOk && !colorMapped && (item.type === "line" || item.type === "scatter")) {
           var lineStyle = item.lineStyle;
           var hasLine = lineStyle && Object.prototype.hasOwnProperty.call(lineStyle, "color");
           var hasItem = style && Object.prototype.hasOwnProperty.call(style, "color");

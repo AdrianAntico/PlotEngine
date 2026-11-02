@@ -208,7 +208,9 @@ vi_facet <- function(chart,by,columns=NULL,scales=c("fixed","free","free_x","fre
   controls<-vi_as_controls(if(inherits(c,"vi_visualization"))c$specification$controls else c$controls)
   if(!is.null(link)){controls$group<-link;controls$connect<-identical(link_mode,"all")}
   meta<-if(inherits(c,"vi_visualization"))c$prepared$metadata else c$metadata
-  vi_chart(w$x$option,controls,metadata=meta)
+  # Reuse the existing exact-script provenance bridge after widget publication.
+  # This restores only previously admitted callbacks, never changed scripts.
+  vi_chart(.vi_message_widget(w,c)$option,controls,metadata=meta)
  })
  names(charts)<-ids;out$facets<-list(by=by,keys=keys,ids=ids,scales=scales,charts=charts)
  out

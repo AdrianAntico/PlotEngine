@@ -142,6 +142,10 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     native<-.vi_presentation_merge(if(is.null(native))list() else native,list(visualMap=list(inRange=list(color=palette))))
     values$native<-native;provided<-union(provided,"native")
   }
+  if("palette"%in%provided&&!is.null(chart$specification$theme_value)&&is.null(native$visualMap$inRange$color)) {
+    native<-.vi_presentation_merge(if(is.null(native))list() else native,list(visualMap=list(inRange=list(color=palette))))
+    values$native<-native;provided<-union(provided,"native")
+  }
   config<-.vi_customize_config(chart,values,provided)
   out<-.vi_configure_assign(chart,config)
   # design_apply installs the final authored base before this call and asks

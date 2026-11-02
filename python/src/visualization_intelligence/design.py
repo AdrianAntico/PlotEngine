@@ -1066,7 +1066,7 @@ def palette_series(option: dict, colors: list, *, fill: str='flat', recipe: dict
             if isinstance(entry,dict) and entry.get('id')=='vi-color':
                 entry['inRange']=dict(color=point_palette(colors,out.get('backgroundColor','#ffffff'),entry.get('type'),explicit=intensity_explicit))
     for entry in map_list:
-        if not isinstance(entry,dict) or entry.get('id')!='vi-color':continue
+        if not isinstance(entry,dict) or entry.get('id') not in ('vi-color','vi-theme-value'):continue
         idx=entry.get('seriesIndex')
         if isinstance(idx,int):color_indexes.add(idx)
         elif isinstance(idx,list):color_indexes.update(i for i in idx if isinstance(i,int))

@@ -135,7 +135,7 @@ class Composition(Chart):
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',ids=list(self.ids),layout=deepcopy(self._placement_args),titles=list(self.titles),children=[c.inspect() for c in self.charts])
 
 def Display(*charts: Chart, columns: int | None=2, titles: list[str] | None=None,height='auto',width='100%',
-            layout=None,widths=None,breakpoints=None,ids=None,gap=18,min_column=280,row_height=220,aspects=None,**panels) -> Composition:
+            layout=None,widths=None,breakpoints=None,ids=None,gap=18,min_column=280,row_height=220,aspects=None,design=None,theme=None,registry=None,**panels) -> Composition:
     """Compose charts. Named panels enable rectangular diagrams and stable selectors.
     Display(main=a, side=b, layout=['main main side'], widths=[1,1,1]).
     Breakpoints map maximum container pixels to complete diagrams; phones stack.
@@ -145,8 +145,13 @@ def Display(*charts: Chart, columns: int | None=2, titles: list[str] | None=None
         if charts or ids is not None:raise VIError('VI_LAYOUT: use positional charts plus ids, or named panels')
         charts=tuple(panels.values());ids=list(panels)
         if titles is None:titles=list(panels)
-    return Composition(list(charts),columns=columns,titles=titles,height=height,width=width,
+    result=Composition(list(charts),columns=columns,titles=titles,height=height,width=width,
         layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects)
+    if design is not None or theme is not None:
+        from .design import _theme_design, Theme, designs
+        selected,registry=_theme_design(theme,design,registry)
+        result=result.customize(theme=Theme(selected,registry or designs())) if isinstance(selected,str) else result.customize(design=selected)
+    return result
 
 def Tabs(*charts: Chart,titles: list[str] | None=None,height=460,label='Analytical views') -> Composition:
     return Composition(list(charts),kind='tabs',titles=titles,height=height,label=label)

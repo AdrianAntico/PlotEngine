@@ -104,6 +104,7 @@
     if(!is.null(colors))core$specification$aesthetics$color_scale<-colors
   }
   before<-.vi_plot_option_base(core,palette=config$palette)
+  before<-.vi_theme_value_option(core,before,config$palette)
   preparation<-.vi_config_preparation_caption(core$prepared)
   if(!is.null(preparation))before$title$subtext<-paste(before$title$subtext,preparation,sep="\n")
   base<-before

@@ -79,11 +79,11 @@ def test_flat_profiles_author_explicit_solid_paint_and_small_labels():
  assert vi.Bars(small(),'month','value',labels=False).option['series'][0]['label']['show'] is False
 
 
-def test_many_short_groups_do_not_trigger_dense_navigator():
+def test_many_short_groups_keep_default_two_axis_navigation():
  d=pl.DataFrame({'x':[0,1,2]*100,'group':[str(g) for g in range(100) for _ in range(3)],'y':[1.,2.,3.]*100})
  c=vi.Lines(d,'x','y',group='group')
  assert not c.option.get('dataZoom')
- assert all(s['showSymbol'] for s in c.option['series'])
+ assert all(s['showSymbol'] is False for s in c.option['series'])
 
 
 def test_registered_theme_definitions_are_not_frame_option_paths():

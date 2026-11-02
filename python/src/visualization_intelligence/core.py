@@ -355,6 +355,7 @@ class Chart:
         source=dict(self._option)
         if 'media' in source:source['media']=deepcopy(source['media'])
         out=_axes(source,patch)
+        if palette is not _UNSET and isinstance(out.get('visualMap'),dict) and out['visualMap'].get('id')=='vi-theme-value':out.pop('visualMap')
         if palette is not _UNSET or 'design' in values:
             active=d if 'design' in values else self._designs.get(self._recipe['design']) if self._designs and self._recipe and self._recipe.get('design') else (self._recipe or {}).get('style',{})
             colors=palette if palette is not _UNSET else (active or {}).get('colors')
@@ -492,6 +493,25 @@ class Chart:
                 if shown and choice in (None, 'auto', 'bottom', True):
                     out['legend']['bottom']=50
                     out['legend']['top']='auto'
+        authored=merge(self._recipe.get('native',{}) if self._recipe else {},native or {})
+        if 'xAxis' in out and 'yAxis' in out and out.get('toolbox',{}).get('show') is not False:
+            if 'dataZoom' not in authored:
+                for z in out.get('dataZoom') or []:
+                    if z.get('type')=='slider' and 'yAxisIndex' in z:z.update(top=126,bottom=96)
+            if 'media' not in authored:
+                narrow={}
+                if 'top' not in (authored.get('grid') or {}):narrow['grid']=dict(top=156)
+                own=authored.get('toolbox') or {}
+                narrow['toolbox']={k:v for k,v in dict(itemSize=14,itemGap=7).items() if k not in own}
+                branch=dict(query=dict(maxWidth=480),option=narrow)
+                branches=list(out.get('media') or [])
+                matches=[i for i,m in enumerate(branches) if m.get('query')==branch['query']]
+                if matches:
+                    branches[matches[-1]]=merge(branches[matches[-1]],branch)
+                    # This theme-owned narrow branch does not own a viewport.
+                    branches[matches[-1]]['option'].pop('dataZoom',None)
+                else:branches.append(branch)
+                out['media']=branches
         # Theme appearance follows generated family defaults; explicit named,
         # layer and native intent is retained. No component or domain is added.
         if self._recipe:

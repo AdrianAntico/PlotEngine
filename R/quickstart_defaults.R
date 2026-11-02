@@ -13,6 +13,11 @@
  pure_scatter<-length(ss)&&all(vapply(ss,function(s)identical(s$type,"scatter"),logical(1)))
  if(!is.character(paper)||length(paper)!=1L||is.na(paper)||!nzchar(paper))paper<-"#ffffff"
  patch<-list(tooltip=list(confine=TRUE,borderWidth=0,padding=vi_array(c(12,16))),toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
+ if(!quiet) {
+  patch$tooltip$axisPointer<-list(type="cross")
+  patch$toolbox$top<-74;patch$toolbox$itemSize<-17;patch$toolbox$itemGap<-10
+  patch$grid<-list(top=126)
+ }
  if(pure_scatter&&is.null(native$tooltip$axisPointer))patch$tooltip$axisPointer<-list(type="cross")
  # NULL, TRUE and "x" keep the existing horizontal pair. "y" and "both" replace it.
  if(dense&&(is.null(zoom)||isTRUE(zoom)||identical(zoom,"x"))) {
@@ -61,7 +66,7 @@
  patch$series<-lapply(ss,function(s){
   z<-list(type=s$type)
   if(s$type%in%c("line","scatter"))z$emphasis<-list(focus=if(length(ss)>1L)"series" else "self")
-  if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-if(!is.null(s$areaStyle))FALSE else !is.null(s$viKeyDimension)||rows<=16L;if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
+  if(s$type=="line") {xa<-.vi_config_components(option$xAxis);category<-length(xa)&&identical(xa[[1]]$type,"category");z$showSymbol<-!is.null(s$viKeyDimension);if(category)z$showAllSymbol<-"auto";z$symbolSize<-7;z$emphasis$lineStyle<-list(width=4)}
   if(identical(s$type,"scatter")) {
    if(is.null(s$itemStyle$borderWidth))z$itemStyle$borderWidth<-1
    if(is.null(s$itemStyle$borderColor))z$itemStyle$borderColor<-paper
@@ -164,6 +169,17 @@
     patch$toolbox$feature$dataZoom<-feat
    }
   }
+ }
+ if(!quiet&&is.null(native$media)) {
+  small<-list()
+  if(is.null(native$grid$top))small$grid<-list(top=156)
+  if(is.null(native$toolbox$itemSize))small$toolbox$itemSize<-14
+  if(is.null(native$toolbox$itemGap))small$toolbox$itemGap<-7
+  patch$media<-c(patch$media,list(list(query=list(maxWidth=480),option=small)))
+ }
+ if(is.null(native$dataZoom)&&length(patch$dataZoom))for(i in seq_along(patch$dataZoom)) {
+  z<-patch$dataZoom[[i]]
+  if(identical(z$type,"slider")&&!is.null(z$yAxisIndex)){z$top<-126;z$bottom<-96;patch$dataZoom[[i]]<-z}
  }
  patch<-.vi_interaction_chrome(patch,ss,native,quiet)
  patch
