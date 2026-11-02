@@ -1,5 +1,5 @@
 {
-  "source_sha": "4aa43b5a406cb438cbceed8c79fe5ec41433c6cb",
+  "source_sha": "3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -17,11 +17,11 @@
     },
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
-      "sha256": "73a960a5d777a64df600f7698db08c2ce7ca0ea5f8fbd8514089071b5169c56b"
+      "sha256": "9893630c730a1f17571b47556c0fb0e540d107a5560d9254f194255c34acccd6"
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
-      "sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081"
+      "sha256": "69d567088ef1389183f0488672a01147794fbc28fa297858c143732ce3e38cf7"
     },
     "visualizationintelligence.js": {
       "source": "inst/htmlwidgets/visualizationintelligence.js",
@@ -29,7 +29,7 @@
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "bd31e2cd24e86c937fbaed64e29b0e8d672c3db634f7e450fa1564e72aff1e33"
+      "sha256": "20ab36cf173f62724986c4d802781d47ddc2782074e6e73ccb7953ca2c5a4061"
     },
     "spec.schema.json": {
       "source": "inst/schema/visualization-spec-1.0.json",
