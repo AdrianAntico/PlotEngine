@@ -1,0 +1,1100 @@
+"""Generate the VisualizationIntelligence README from calls that actually run.
+
+The example strings in this file are the source. The builder executes them
+against the installed package, writes the screenshots, the manifest, and README.md.
+"""
+from __future__ import annotations
+
+import argparse
+import inspect
+import json
+import os
+import re
+import shutil
+import subprocess
+import textwrap
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIG = ROOT / "man" / "figures" / "readme-m6"
+MANIFEST_PATH = ROOT / "inst" / "examples" / "readme" / "MANIFEST.json"
+EXAMPLES_R = ROOT / "inst" / "examples" / "readme" / "examples.R"
+README = ROOT / "README.md"
+PY = os.environ.get("VI_PYTHON", r"C:\Python312\python.exe")
+RSCRIPT = os.environ.get("VI_RSCRIPT", r"C:\Program Files\R\R-4.5.2\bin\Rscript.exe")
+RLIB = os.environ.get("VI_RLIB", r"C:/Users/Bizon/AppData/Local/Temp/vi-dist-lib")
+
+NAV = (
+    "[Chart gallery](#chart-gallery) · [Start here](#start-here) · "
+    "[API index](#public-api-index) · [Parameters](#parameter-discovery) · "
+    "[Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)"
+)
+
+PY_FIXTURES = r'''
+import polars as pl
+sales = pl.DataFrame({"month": ["Jan", "Feb", "Mar", "Apr"], "amount": [3.0, 5.0, 4.0, 6.0], "plan": [4.0, 4.0, 5.0, 5.0], "region": ["East", "East", "West", "West"]})
+pie = pl.DataFrame({"name": ["Kept", "Left"], "n": [3.0, 5.0]})
+pie_desk = pl.DataFrame({"name": ["Kept", "Left", "Kept", "Left"], "n": [3.0, 5.0, 2.0, 4.0], "desk": ["A", "A", "B", "B"]})
+funnel_a = pl.DataFrame({"stage": ["Inquire", "Propose", "Commit"], "n": [8.0, 5.0, 2.0]})
+funnel_b = pl.DataFrame({"stage": ["Inquire", "Propose", "Commit"], "n": [6.0, 4.0, 1.0]})
+gauge = pl.DataFrame({"name": ["Temp"], "reading": [21.5]})
+gauges = pl.DataFrame({"name": ["North", "South"], "reading": [21.5, 18.0]})
+hist = pl.DataFrame({"lower": [0.0, 1.0, 2.0], "upper": [1.0, 2.0, 3.0], "count": [2.0, 5.0, 1.0]})
+hist_site = pl.DataFrame({"lower": [0.0, 1.0, 0.0, 1.0], "upper": [1.0, 2.0, 1.0, 2.0], "count": [2.0, 5.0, 1.0, 3.0], "site": ["N", "N", "S", "S"]})
+boxes = pl.DataFrame({"label": ["A", "B"], "lower": [1.0, 2.0], "q1": [2.0, 3.0], "median": [3.0, 4.0], "q3": [4.0, 5.0], "upper": [6.0, 7.0]})
+boxes_lab = pl.DataFrame({"label": ["A", "B", "A", "B"], "lower": [1.0, 2.0, 1.5, 2.5], "q1": [2.0, 3.0, 2.2, 3.2], "median": [3.0, 4.0, 3.1, 4.1], "q3": [4.0, 5.0, 4.2, 5.2], "upper": [6.0, 7.0, 6.1, 7.1], "lab": ["One", "One", "Two", "Two"]})
+dens = pl.DataFrame({"x": [0.0, 1.0, 2.0], "y": [0.1, 0.4, 0.2]})
+dens_series = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.1, 0.4, 0.2, 0.2, 0.3, 0.1], "series": ["one", "one", "one", "two", "two", "two"]})
+heat = pl.DataFrame({"x": ["a", "a", "b"], "y": ["r", "c", "r"], "value": [1.0, 2.0, 3.0]})
+heat_block = pl.DataFrame({"x": ["a", "b", "a", "b"], "y": ["r", "r", "c", "c"], "value": [1.0, 2.0, 3.0, 4.0], "block": ["P", "P", "Q", "Q"]})
+candles = pl.DataFrame({"day": ["d1", "d2"], "open": [1.0, 2.0], "close": [1.5, 1.8], "low": [0.8, 1.6], "high": [1.7, 2.2]})
+candles_book = pl.DataFrame({"day": ["d1", "d2", "d3", "d4"], "open": [1.0, 2.0, 1.2, 1.4], "close": [1.5, 1.8, 1.1, 1.7], "low": [0.8, 1.6, 0.9, 1.3], "high": [1.7, 2.2, 1.6, 1.9], "book": ["A", "A", "B", "B"]})
+forest = pl.DataFrame({"label": ["A", "B"], "estimate": [1.2, 0.4], "lower": [0.2, -0.1], "upper": [2.0, 0.9]})
+forest_study = pl.DataFrame({"label": ["A", "B", "A", "B"], "estimate": [1.2, 0.4, 0.8, 0.2], "lower": [0.2, -0.1, 0.1, -0.2], "upper": [2.0, 0.9, 1.4, 0.7], "study": ["S1", "S1", "S2", "S2"]})
+tree = pl.DataFrame({"id": ["root", "a", "b"], "parent": [None, "root", "root"], "value": [10.0, 6.0, 4.0], "label": ["All", "A", "B"]})
+par = pl.DataFrame({"id": ["r1", "r2"], "alpha": [0.0, 1.0], "beta": [2.0, 0.0]})
+par_group = pl.DataFrame({"id": ["r1", "r2", "r3", "r4"], "alpha": [0.0, 1.0, 0.2, 0.8], "beta": [2.0, 0.0, 1.0, 1.5], "cohort": ["g", "g", "h", "h"]})
+diag = pl.DataFrame({"fitted": [1.0, 2.0, 3.0], "residual": [0.1, -0.2, 0.0]})
+surf = pl.DataFrame({"x": [0.0, 1.0, 0.0, 1.0], "y": [0.0, 0.0, 1.0, 1.0], "z": [0.0, 1.0, 1.0, 0.0]})
+vecs = pl.DataFrame({"x": [0.0], "y": [0.0], "z": [0.0], "xend": [1.0], "yend": [1.0], "zend": [0.0]})
+plane = pl.DataFrame({"x": [0.0, 1.0], "y": [0.0, 0.0], "xend": [1.0, 2.0], "yend": [1.0, 0.5]})
+nodes = pl.DataFrame({"id": ["a", "b", "c"], "label": ["A", "B", "C"]})
+links = pl.DataFrame({"source": ["a", "b"], "target": ["b", "c"], "value": [2.0, 1.0]})
+states = pl.DataFrame({"id": ["a", "b"], "label": ["A", "B"]})
+trans = pl.DataFrame({"source": ["a", "a", "b"], "target": ["b", "a", "a"], "value": [2.0, 1.0, 1.0]})
+evo = pl.DataFrame({"t": [0, 1], "id": ["a", "a"], "x": [1.0, 1.0], "y": [10.0, 40.0]})
+panel = pl.DataFrame({"month": ["Jan", "Jan", "Feb", "Feb"], "region": ["East", "West", "East", "West"], "amount": [3.0, 4.0, 5.0, 6.0], "plan": [4.0, 4.0, 5.0, 5.0], "scenario": ["base", "base", "alt", "alt"]})
+guide_frame = pl.DataFrame({"t": [1, 2], "id": ["a", "a"], "x": [0.0, 1.0], "y": [3.0, 5.0], "heading": ["Open", "Next"], "note": ["Start", "Later"], "xmin": [0.0, 0.0], "xmax": [2.0, 2.0], "ymin": [0.0, 0.0], "ymax": [8.0, 8.0], "px": [0.0, 1.0], "py": [3.0, 5.0], "plabel": ["A", "A"]})
+tern = pl.DataFrame({"a": [0.2, 0.5], "b": [0.3, 0.2], "c": [0.5, 0.3], "name": ["P", "Q"]})
+'''
+
+R_FIXTURES = r'''
+sales <- data.table(month=c("Jan","Feb","Mar","Apr"), amount=c(3,5,4,6), plan=c(4,4,5,5), region=c("East","East","West","West"))
+pie <- data.table(name=c("Kept","Left"), n=c(3,5))
+pie_desk <- data.table(name=c("Kept","Left","Kept","Left"), n=c(3,5,2,4), desk=c("A","A","B","B"))
+funnel_a <- data.table(stage=c("Inquire","Propose","Commit"), n=c(8,5,2))
+funnel_b <- data.table(stage=c("Inquire","Propose","Commit"), n=c(6,4,1))
+gauge <- data.table(name="Temp", reading=21.5)
+gauges <- data.table(name=c("North","South"), reading=c(21.5, 18))
+hist <- data.table(lower=c(0,1,2), upper=c(1,2,3), count=c(2,5,1))
+hist_site <- data.table(lower=c(0,1,0,1), upper=c(1,2,1,2), count=c(2,5,1,3), site=c("N","N","S","S"))
+boxes <- data.table(label=c("A","B"), lower=c(1,2), q1=c(2,3), median=c(3,4), q3=c(4,5), upper=c(6,7))
+boxes_lab <- data.table(label=c("A","B","A","B"), lower=c(1,2,1.5,2.5), q1=c(2,3,2.2,3.2), median=c(3,4,3.1,4.1), q3=c(4,5,4.2,5.2), upper=c(6,7,6.1,7.1), lab=c("One","One","Two","Two"))
+dens <- data.table(x=c(0,1,2), y=c(0.1,0.4,0.2))
+heat <- data.table(x=c("a","a","b"), y=c("r","c","r"), value=c(1,2,3))
+heat_block <- data.table(x=c("a","b","a","b"), y=c("r","r","c","c"), value=c(1,2,3,4), block=c("P","P","Q","Q"))
+candles <- data.table(day=c("d1","d2"), open=c(1,2), close=c(1.5,1.8), low=c(0.8,1.6), high=c(1.7,2.2))
+candles_book <- data.table(day=c("d1","d2","d3","d4"), open=c(1,2,1.2,1.4), close=c(1.5,1.8,1.1,1.7), low=c(0.8,1.6,0.9,1.3), high=c(1.7,2.2,1.6,1.9), book=c("A","A","B","B"))
+forest <- data.table(label=c("A","B"), estimate=c(1.2,0.4), lower=c(0.2,-0.1), upper=c(2.0,0.9))
+forest_study <- data.table(label=c("A","B","A","B"), estimate=c(1.2,0.4,0.8,0.2), lower=c(0.2,-0.1,0.1,-0.2), upper=c(2.0,0.9,1.4,0.7), study=c("S1","S1","S2","S2"))
+tree <- data.table(id=c("root","a","b"), parent=c(NA,"root","root"), value=c(10,6,4), label=c("All","A","B"))
+par <- data.table(id=c("r1","r2"), alpha=c(0,1), beta=c(2,0))
+par_group <- data.table(id=c("r1","r2","r3","r4"), alpha=c(0,1,0.2,0.8), beta=c(2,0,1,1.5), cohort=c("g","g","h","h"))
+diag <- data.table(fitted=c(1,2,3), residual=c(0.1,-0.2,0))
+surf <- data.table(x=c(0,1,0,1), y=c(0,0,1,1), z=c(0,1,1,0))
+surf_path <- data.table(x=c(0,1,0,1), y=c(0,0,1,1), z=c(0,1,1,0), path="one")
+vecs <- data.table(x=0, y=0, z=0, xend=1, yend=1, zend=0)
+plane <- data.table(x=c(0,1), y=c(0,0), xend=c(1,2), yend=c(1,0.5))
+nodes <- data.table(id=c("a","b","c"), label=c("A","B","C"))
+links <- data.table(source=c("a","b"), target=c("b","c"), value=c(2,1))
+states <- data.table(id=c("a","b"), label=c("A","B"))
+trans <- data.table(source=c("a","a","b"), target=c("b","a","a"), value=c(2,1,1))
+trans_r <- data.table(from=c("a","a","b"), to=c("b","a","a"), value=c(2,1,1))
+evo <- data.table(t=c(0,1), id=c("a","a"), x=c(1,1), y=c(10,40))
+panel <- data.table(month=c("Jan","Jan","Feb","Feb"), region=c("East","West","East","West"), amount=c(3,4,5,6), plan=c(4,4,5,5), scenario=c("base","base","alt","alt"))
+guide_frame <- data.table(t=c(1,2), id=c("a","a"), x=c(0,1), y=c(3,5), heading=c("Open","Next"), note=c("Start","Later"), xmin=c(0,0), xmax=c(2,2), ymin=c(0,0), ymax=c(8,8), px=c(0,1), py=c(3,5), plabel=c("A","A"))
+tern <- data.table(a=c(0.2,0.5), b=c(0.3,0.2), c=c(0.5,0.3), name=c("P","Q"))
+invisible(vi_config(trust=TRUE))
+'''
+
+
+def ex(id, family, title, level, shape, capability, fixture, api, py, r, shot=True, note=""):
+    return dict(id=id, family=family, title=title, level=level, shape=shape, capability=capability,
+                fixture=fixture, api=api, python=None if py is None else py.strip("\n"), r=None if r is None else r.strip("\n"),
+                shot=shot, note=note)
+
+
+def cartesian():
+    out = []
+    specs = [
+        ("lines", "Lines", "Lines", "month", "amount", "A line keeps every supplied point. A missing y stays missing."),
+        ("bars", "Bars", "Bars", "month", "amount", "Bars keep the supplied category order. Nothing is ranked unless you order the rows."),
+        ("areas", "Areas", "Areas", "month", "amount", "An area is a line with a fill. The y values stay the values you supplied."),
+        ("points", "Points", "Points", "amount", "plan", "Points plot supplied coordinates. Color and size are columns, not computed scores."),
+    ]
+    for fam, ctor, rctor, x, y, blurb in specs:
+        point = fam == "points"
+        py_xy = f'data=sales, x="{x}", y="{y}"'
+        r_xy = f'sales, x="{x}", y="{y}"'
+        out.append(dict(family=fam, title=ctor, blurb=blurb, hero=f"{fam}-single-common"))
+        out_examples = []
+        out_examples.append(ex(
+            f"{fam}-single-minimal", fam, "Single series, minimal", "minimal", "single", fam, "sales", [ctor],
+            f'chart = vi.{ctor}({py_xy}, title="Amounts")',
+            f'chart <- {rctor}({r_xy}, title="Amounts")'))
+        if point:
+            py_common = f'chart = vi.Points(data=sales, x="amount", y="plan", color_by="region", size_by="amount", title="Amount and plan", x_label="Amount", y_label="Plan")'
+            r_common = 'chart <- Points(sales, x="amount", y="plan", color_by="region", size_by="amount", title="Amount and plan", x_label="Amount", y_label="Plan")'
+        else:
+            py_common = f'chart = vi.{ctor}({py_xy}, title="Amounts", x_label="Month", y_label="Amount", labels=True)'
+            r_common = f'chart <- {rctor}({r_xy}, title="Amounts", x_label="Month", y_label="Amount", labels=TRUE)'
+        out_examples.append(ex(f"{fam}-single-common", fam, "Single series, labeled", "common", "single", fam, "sales", [ctor], py_common, r_common))
+        py_adv = (
+            f'chart = vi.{ctor}({py_xy}, title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=True,\n'
+            '    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})\n'
+            'chart = chart.customize(legend="bottom")'
+        )
+        r_adv = (
+            f'chart <- {rctor}({r_xy}, title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=TRUE,\n'
+            '  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\n'
+            'chart <- vi_customize(chart, legend="bottom")'
+        )
+        out_examples.append(ex(f"{fam}-single-advanced", fam, "Single series, theme, zoom, and native options", "advanced", "single", fam, "sales", [ctor, "customize"], py_adv, r_adv,
+                                note="`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`."))
+        if point:
+            py_gmin = 'chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region")'
+            r_gmin = 'chart <- Points(sales, x="amount", y="plan", group="region", title="By region")'
+            py_gcom = 'chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region", legend="right", symbol_size=16)'
+            r_gcom = 'chart <- Points(sales, x="amount", y="plan", group="region", title="By region", legend="right", symbol_size=16)'
+            py_gadv = 'chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region", theme="editorial", zoom=True)'
+            r_gadv = 'chart <- Points(sales, x="amount", y="plan", group="region", title="By region", theme="editorial", zoom=TRUE)'
+        else:
+            py_gmin = f'chart = vi.{ctor}(data=sales, x="month", y="amount", group="region", title="By region")'
+            r_gmin = f'chart <- {rctor}(sales, x="month", y="amount", group="region", title="By region")'
+            py_gcom = f'chart = vi.{ctor}(data=sales, x="month", y=["amount", "plan"], title="Amount and plan", legend="bottom")'
+            r_gcom = f'chart <- {rctor}(sales, x="month", y=c("amount", "plan"), title="Amount and plan", legend="bottom")'
+            if fam == "bars":
+                py_gadv = 'chart = vi.Bars(data=sales, x="month", y="amount", group="region", stacked=True, title="Stacked regions", theme="ink")'
+                r_gadv = 'chart <- Bars(sales, x="month", y="amount", group="region", stack="total", title="Stacked regions", theme="ink")'
+            elif fam == "areas":
+                py_gadv = 'chart = vi.Areas(data=sales, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked regions", theme="ink")'
+                r_gadv = 'chart <- Areas(sales, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked regions", theme="ink")'
+            else:
+                py_gadv = 'chart = vi.Lines(data=sales, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By region")'
+                r_gadv = 'chart <- Lines(sales, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By region")'
+        out_examples.append(ex(f"{fam}-grouped-minimal", fam, "Grouped series, minimal", "minimal", "grouped", fam, "sales", [ctor], py_gmin, r_gmin))
+        out_examples.append(ex(f"{fam}-grouped-common", fam, "Several measures, or a grouped legend", "common", "grouped", fam, "sales", [ctor], py_gcom, r_gcom,
+                                note="Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does."))
+        out_examples.append(ex(f"{fam}-grouped-advanced", fam, "Grouped series, stacked or layered", "advanced", "grouped", fam, "sales", [ctor, "layer"], py_gadv, r_gadv))
+        py_base = f'vi.{ctor}({py_xy}, title="Amounts")'
+        r_base = f'{rctor}({r_xy}, title="Amounts")'
+        out_examples.append(ex(
+            f"{fam}-facet-minimal", fam, "Facet by region, minimal", "minimal", "facet", fam, "sales", [ctor, "Facet"],
+            f'chart = vi.Facet({py_base}, by="region")',
+            f'chart <- Facet({r_base}, by="region")',
+            note="Facet splits the chart's own table on a column you name. It does not aggregate."))
+        out_examples.append(ex(
+            f"{fam}-facet-common", fam, "Facet by region, two columns", "common", "facet", fam, "sales", [ctor, "Facet"],
+            f'chart = vi.Facet(vi.{ctor}({py_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)',
+            f'chart <- Facet({rctor}({r_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)'))
+        bar_trust = "invisible(vi_config(trust=TRUE))\n" if fam == "bars" else ""
+        out_examples[-2] = ex(
+            f"{fam}-facet-minimal", fam, "Facet by region, minimal", "minimal", "facet", fam, "sales", [ctor, "Facet"],
+            f'chart = vi.Facet({py_base}, by="region")',
+            f'{bar_trust}chart <- Facet({r_base}, by="region")',
+            note=("Facet splits the chart's own table on a column you name. It does not aggregate. R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once." if fam == "bars" else "Facet splits the chart's own table on a column you name. It does not aggregate."))
+        out_examples[-1] = ex(
+            f"{fam}-facet-common", fam, "Facet by region, two columns", "common", "facet", fam, "sales", [ctor, "Facet"],
+            f'chart = vi.Facet(vi.{ctor}({py_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)',
+            f'{bar_trust}chart <- Facet({rctor}({r_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)')
+        out_examples.append(ex(
+            f"{fam}-facet-advanced", fam, "Facet a chart you already customized", "advanced", "facet", fam, "sales", [ctor, "Facet"],
+            f'chart = vi.Facet(vi.{ctor}({py_xy}, title="Amounts", theme="aurora", zoom=True), by="region", columns=1, gap=12)',
+            f'{bar_trust}chart <- Facet({rctor}({r_xy}, title="Amounts", theme="aurora", zoom=TRUE), by="region", columns=1)',
+            note="R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once." if fam == "bars" else ""))
+        if fam == "lines":
+            out_examples.append(ex(
+                "lines-layer", fam, "A second measure as a layer", "advanced", "grouped", fam, "sales", ["Lines", "layer", "vi_layer"],
+                'chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Amount and plan")',
+                'chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Amount and plan")',
+                note="A layer adds a measure. R refuses layers on a long grouped chart. Group the regions in the grouped example, or add the layer on one series as shown here."))
+        out[-1]["examples"] = out_examples
+    return out
+
+
+def other_families():
+    families = []
+
+    def add(meta, examples):
+        meta = dict(meta)
+        meta["examples"] = examples
+        families.append(meta)
+
+    add(dict(family="pie", title="Pie", blurb="Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.", hero="pie-common"), [
+        ex("pie-minimal", "pie", "Slices", "minimal", "single", "pie", "pie", ["Pie"],
+           'chart = vi.Pie(data=pie, label="name", value="n", title="Shares")',
+           'chart <- Pie(pie, label="name", value="n", title="Shares")'),
+        ex("pie-common", "pie", "Donut", "common", "single", "pie", "pie", ["Pie"],
+           'chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Shares")',
+           'chart <- Pie(pie, label="name", value="n", hole=0.55, title="Shares")'),
+        ex("pie-advanced", "pie", "Rose, then one view per desk", "advanced", "facet", "pie", "pie_desk", ["Pie", "Facet", "Display"],
+           'chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Shares"), by="desk")',
+           'chart <- Display(Pie(pie_desk[desk=="A"], label="name", value="n", rose="area", title="Desk A"), Pie(pie_desk[desk=="B"], label="name", value="n", rose="area", title="Desk B"), columns=2)',
+           note="Python Facet splits the pie table by desk. R Facet does not accept a pie, so the same two desks are two filtered pies in a display. rose is area or radius."),
+    ])
+    add(dict(family="funnel", title="Funnel", blurb="Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.", hero="funnel-minimal"), [
+        ex("funnel-minimal", "funnel", "Supplied stage order", "minimal", "single", "funnel", "funnel_a", ["Funnel"],
+           'chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Stages")',
+           'chart <- Funnel(funnel_a, label="stage", value="n", title="Stages")'),
+        ex("funnel-common", "funnel", "Sort descending", "common", "single", "funnel", "funnel_a", ["Funnel"],
+           'chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Stages")',
+           'chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Stages")'),
+        ex("funnel-advanced", "funnel", "Two funnels in one display", "advanced", "composition", "funnel", "funnel_a", ["Funnel", "Display"],
+           'chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Desk A"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Desk B"), columns=2, titles=["Desk A", "Desk B"])',
+           'chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Desk A"), Funnel(funnel_b, label="stage", value="n", title="Desk B"), columns=2)'),
+    ])
+    add(dict(family="gauge", title="Gauge", blurb="One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.", hero="gauge-minimal"), [
+        ex("gauge-minimal", "gauge", "One reading", "minimal", "single", "gauge", "gauge", ["Gauge"],
+           'chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, title="Temperature")',
+           'chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Temperature")'),
+        ex("gauge-common", "gauge", "Two readings become two gauges", "common", "grouped", "gauge", "gauges", ["Gauge"],
+           'chart = vi.Gauge(data=gauges, value="reading", label="name", min=-10, max=40, title="Sites")',
+           'chart <- Gauge(gauges, value="reading", label="name", min=-10, max=40, title="Sites")',
+           note="Several rows return a display of one gauge each."),
+        ex("gauge-advanced", "gauge", "Native axis detail on one gauge", "advanced", "single", "gauge", "gauge", ["Gauge"],
+           'chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, title="Temperature", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})',
+           'chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Temperature", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))'),
+    ])
+    add(dict(family="histogram", title="Histogram", blurb="Bins are the lower, upper, and count you supply. The chart does not bin raw observations.", hero="histogram-minimal"), [
+        ex("histogram-minimal", "histogram", "Supplied bins", "minimal", "single", "histogram", "hist", ["Histogram"],
+           'chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts")',
+           'chart <- Histogram(hist, lower="lower", upper="upper", count="count", title="Counts")'),
+        ex("histogram-common", "histogram", "Title and axis names", "common", "single", "histogram", "hist", ["Histogram"],
+           'chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts").customize(x_label="Bin", y_label="Count")',
+           'chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count", title="Counts"), x_label="Bin", y_label="Count")'),
+        ex("histogram-facet", "histogram", "One histogram per site", "advanced", "facet", "histogram", "hist_site", ["Histogram", "Facet"],
+           'chart = vi.Facet(vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts"), by="site")',
+           None,
+           note="Python Facet partitions this histogram. R Facet accepts retained Cartesian charts such as lines, bars, areas, and points, and refuses this histogram."),
+    ])
+    add(dict(family="boxes", title="Boxes", blurb="Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.", hero="boxes-minimal"), [
+        ex("boxes-minimal", "boxes", "Five supplied numbers", "minimal", "single", "boxes", "boxes", ["Boxes"],
+           'chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")',
+           'chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")'),
+        ex("boxes-common", "boxes", "Axis names", "common", "single", "boxes", "boxes", ["Boxes"],
+           'chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries").customize(y_label="Value")',
+           'chart <- vi_customize(Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), y_label="Value")'),
+        ex("boxes-facet", "boxes", "One panel per lab", "advanced", "facet", "boxes", "boxes_lab", ["Boxes", "Facet"],
+           'chart = vi.Facet(vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), by="lab")',
+           None,
+           note="Python Facet partitions these summaries. R Facet does not accept this box chart."),
+    ])
+    add(dict(family="distribution", title="Distribution", blurb="A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.", hero="distribution-minimal"), [
+        ex("distribution-minimal", "distribution", "One supplied curve", "minimal", "single", "distribution", "dens", ["Distribution"],
+           'chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")',
+           'chart <- vi_distribution(vi_prepare_distribution(dens, "density"), "density", title="Curve")'),
+        ex("distribution-group", "distribution", "Overlaid curves", "common", "grouped", "distribution", "dens_series", ["Distribution"],
+           'chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="density", title="Curves")',
+           None,
+           note="R vi_distribution refuses a grouped density. Build one curve per series, or use Python group."),
+        ex("distribution-facet", "distribution", "One curve per series", "advanced", "facet", "distribution", "dens_series", ["Distribution", "Facet"],
+           'chart = vi.Facet(vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve"), by="series")',
+           None,
+           note="The R prepared-density helper keeps a single series. Facet the Python chart, or call vi_distribution once per table."),
+    ])
+    add(dict(family="heatmap", title="Heatmap", blurb="Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.", hero="heatmap-minimal"), [
+        ex("heatmap-minimal", "heatmap", "Supplied cells", "minimal", "single", "heatmap", "heat", ["Heatmap"],
+           'chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid")',
+           'chart <- Heatmap(heat, x="x", y="y", value="value", title="Grid")'),
+        ex("heatmap-common", "heatmap", "Axis names", "common", "single", "heatmap", "heat", ["Heatmap"],
+           'chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customize(x_label="Column", y_label="Row")',
+           'chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), x_label="Column", y_label="Row")'),
+        ex("heatmap-facet", "heatmap", "One grid per block", "advanced", "facet", "heatmap", "heat_block", ["Heatmap", "Facet"],
+           'chart = vi.Facet(vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid"), by="block")',
+           None,
+           note="Python Facet partitions this grid. R Facet does not treat the heatmap as a row-separable Cartesian chart."),
+    ])
+    add(dict(family="candles", title="Candles", blurb="Each category has one open, close, low, and high. The chart does not repair an incomplete session.", hero="candles-minimal"), [
+        ex("candles-minimal", "candles", "Two sessions", "minimal", "single", "candles", "candles", ["Candles"],
+           'chart = vi.Candles(data=candles, x="day", title="Sessions")',
+           'chart <- Candles(candles, x="day", title="Sessions")'),
+        ex("candles-common", "candles", "Named axis", "common", "single", "candles", "candles", ["Candles"],
+           'chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="Price")',
+           'chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Price")'),
+        ex("candles-facet", "candles", "One panel per book", "advanced", "facet", "candles", "candles_book", ["Candles", "Facet"],
+           'chart = vi.Facet(vi.Candles(data=candles_book, x="day", title="Sessions"), by="book")',
+           None,
+           note="Python Facet partitions these sessions when every category in the combined table is unique. R Facet does not accept this candle chart."),
+    ])
+    add(dict(family="forest", title="Forest", blurb="Each row is a supplied estimate and a supplied interval. The interval is not recalculated.", hero="forest-minimal"), [
+        ex("forest-minimal", "forest", "Two intervals", "minimal", "single", "forest", "forest", ["Forest"],
+           'chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")',
+           'chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")'),
+        ex("forest-common", "forest", "A supplied reference", "common", "single", "forest", "forest", ["Forest"],
+           'chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")',
+           'chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")'),
+        ex("forest-facet", "forest", "One forest per study", "advanced", "facet", "forest", "forest_study", ["Forest", "Facet"],
+           'chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="study")',
+           None,
+           note="Python Facet partitions these intervals. R Facet does not accept this forest chart."),
+    ])
+    add(dict(family="hierarchy", title="Treemap and sunburst", blurb="Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not faceted: splitting the table would drop parents.", hero="treemap-minimal"), [
+        ex("treemap-minimal", "hierarchy", "Treemap", "minimal", "single", "treemap", "tree", ["Treemap"],
+           'chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree")',
+           'chart <- Treemap(tree, roots="root", label="label", title="Tree")'),
+        ex("sunburst-common", "hierarchy", "Sunburst", "common", "single", "sunburst", "tree", ["Sunburst"],
+           'chart = vi.Sunburst(data=tree, roots=["root"], label="label", title="Rings")',
+           'chart <- Sunburst(tree, roots="root", label="label", title="Rings")'),
+        ex("treemap-advanced", "hierarchy", "Treemap with a native tooltip", "advanced", "single", "treemap", "tree", ["Treemap"],
+           'chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", native={"tooltip": {"formatter": "{b}: {c}"}})',
+           'chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(tooltip=list(formatter="{b}: {c}")))'),
+    ])
+    add(dict(family="parallel", title="Parallel coordinates", blurb="Each variable keeps its own supplied range. Values are not normalized onto one scale.", hero="parallel-minimal"), [
+        ex("parallel-minimal", "parallel", "Two axes", "minimal", "single", "parallel", "par", ["Parallel"],
+           'chart = vi.Parallel(data=par, variables=["alpha", "beta"], id="id", title="Axes")',
+           'chart <- Parallel(par, variables=c("alpha", "beta"), id="id", title="Axes")'),
+        ex("parallel-group", "parallel", "One series per cohort", "common", "grouped", "parallel", "par_group", ["Parallel"],
+           'chart = vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", group="cohort", title="Axes")',
+           'chart <- Parallel(par_group, variables=c("alpha", "beta"), id="id", group="cohort", title="Axes")'),
+        ex("parallel-facet", "parallel", "One panel per cohort", "advanced", "facet", "parallel", "par_group", ["Parallel", "Facet"],
+           'chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", title="Axes"), by="cohort")',
+           None,
+           note="Python Facet partitions these axes. R Facet does not accept this parallel chart. R grouping uses group= on Parallel."),
+    ])
+    add(dict(family="diagnostics", title="Diagnostics", blurb="Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.", hero="diagnostics-minimal"), [
+        ex("diagnostics-minimal", "diagnostics", "Residuals", "minimal", "single", "diagnostics", "diag", ["Diagnostics"],
+           'chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals")',
+           'chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals")'),
+        ex("diagnostics-common", "diagnostics", "Named residual axis", "common", "single", "diagnostics", "diag", ["Diagnostics"],
+           'chart = vi.Diagnostics(data=diag, x="fitted", y="residual", kind="residuals", title="Residuals").customize(x_label="Fitted", y_label="Residual")',
+           'chart <- vi_customize(Diagnostics(diag, x="fitted", y="residual", kind="residuals", title="Residuals"), x_label="Fitted", y_label="Residual")'),
+        ex("diagnostics-advanced", "diagnostics", "Native point size", "advanced", "single", "diagnostics", "diag", ["Diagnostics"],
+           'chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", native={"series": [{"symbolSize": 16}]})',
+           'chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=list(series=list(list(symbolSize=16))))'),
+    ])
+    add(dict(family="surface", title="Surface, points, paths, and vectors", blurb="Scientific geometry uses the coordinates you supply. Python Path3D is one trajectory. R vi_path_3d requires a path column. Planar vectors and the surface board are R constructors.", hero="surface-minimal"), [
+        ex("surface-minimal", "surface", "Surface", "minimal", "analytical", "surface3d", "surf", ["Surface3D"],
+           'chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Grid")',
+           'chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")'),
+        ex("points3d-common", "surface", "Points in three dimensions", "common", "analytical", "points3d", "surf", ["Points3D"],
+           'chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")',
+           'chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")'),
+        ex("path3d-advanced", "surface", "One supplied path", "advanced", "analytical", "path3d", "surf", ["Path3D"],
+           'chart = vi.Path3D(data=surf, x="x", y="y", z="z", title="Path")',
+           'chart <- vi_path_3d(surf_path, x="x", y="y", z="z", path="path", title="Path")',
+           note="Python treats the row order as one trajectory. R requires the path column."),
+        ex("vectors3d", "surface", "One 3D vector", "advanced", "analytical", "vectors3d", "vecs", ["Vectors3D"],
+           'chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vector")',
+           'chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vector")'),
+        ex("vectors-planar", "surface", "Planar vectors", "common", "analytical", "vectors", "plane", ["Vectors"],
+           None,
+           'chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")',
+           note="Planar vectors are an R constructor."),
+        ex("surface-views", "surface", "Surface and two sections", "advanced", "analytical", "surface-views", "surf", ["SurfaceViews"],
+           None,
+           'chart <- SurfaceViews(surf, x="x", y="y", z="z")',
+           note="SurfaceViews is the R board: the surface plus the supplied sections."),
+        ex("ternary", "surface", "Ternary composition", "analytical", "analytical", "ternary", "tern", ["Ternary"],
+           None,
+           'chart <- Ternary(tern, a="a", b="b", c="c")',
+           note="Ternary is R-only. a, b, and c are the supplied components."),
+    ])
+    add(dict(family="network", title="Network and Sankey", blurb="Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.", hero="network-minimal"), [
+        ex("network-minimal", "network", "Three nodes", "minimal", "single", "network", "nodes", ["Network"],
+           'chart = vi.Network(nodes, links, title="Links")',
+           'chart <- Network(nodes, links, title="Links")'),
+        ex("network-common", "network", "Weights on a circle", "common", "single", "network", "nodes", ["Network"],
+           'chart = vi.Network(nodes, links, value="value", layout="circular", title="Links")',
+           'chart <- Network(nodes, links, weight="value", layout="circular", title="Links")'),
+        ex("sankey-advanced", "network", "Sankey", "advanced", "single", "sankey", "links", ["Sankey"],
+           'chart = vi.Sankey(data=links, source="source", target="target", value="value", title="Flow")',
+           'chart <- Sankey(links, source="source", target="target", value="value", title="Flow")'),
+    ])
+    add(dict(family="scene", title="Scene", blurb="A scene places the supplied process. Relationship endpoints must exist on the node table.", hero="scene-minimal"), [
+        ex("scene-minimal", "scene", "Nodes and routes", "minimal", "analytical", "scene", "nodes", ["Scene"],
+           'chart = vi.Scene(nodes, links, title="Scene")',
+           'chart <- Scene(nodes, links, title="Scene")'),
+        ex("scene-common", "scene", "Show the supplied weight", "common", "analytical", "scene", "nodes", ["Scene"],
+           'chart = vi.Scene(nodes, links, value="value", title="Scene")',
+           'chart <- Scene(nodes, links, title="Scene")'),
+        ex("scene-advanced", "scene", "Circular layout", "advanced", "analytical", "scene", "nodes", ["Scene"],
+           'chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")',
+           'chart <- Scene(nodes, links, layout="layered", title="Scene")',
+           note="Python layout names include circular and force. R layout is supplied, layered, or NULL."),
+    ])
+    add(dict(family="transitions", title="Transitions", blurb="Python Transitions is one directed chart, including a self-loop. Python TransitionBoard and R Transitions are the matrix-and-graph board. R can focus a state. Python's single chart does not take focus.", hero="transitions-minimal"), [
+        ex("transitions-minimal", "transitions", "Directed states", "minimal", "analytical", "transitions", "states", ["Transitions"],
+           'chart = vi.Transitions(states, trans, value="value", title="States")',
+           'chart <- Transitions(states, trans_r)'),
+        ex("transitions-common", "transitions", "Board", "common", "analytical", "transitions", "states", ["TransitionBoard", "Transitions"],
+           'chart = vi.TransitionBoard(states, trans, value="value", title="States")',
+           'chart <- Transitions(states, trans_r, display="tabs")',
+           note="The Python board and the R board are the paired calls. The minimal example above is Python's single graph; R Transitions is already a board."),
+        ex("transitions-advanced", "transitions", "Focus one state on the R board", "advanced", "analytical", "transitions", "states", ["Transitions"],
+           None,
+           'chart <- Transitions(states, trans_r, focus="a")',
+           note="focus is an R board argument."),
+    ])
+    add(dict(family="evolution", title="Evolution", blurb="Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.", hero="evolution-minimal"), [
+        ex("evolution-minimal", "evolution", "Two supplied states", "minimal", "analytical", "evolution", "evo", ["Evolution"],
+           'chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States")',
+           'chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")'),
+        ex("evolution-common", "evolution", "A bar player with a slower interval", "common", "analytical", "evolution", "evo", ["Evolution"],
+           'chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")',
+           'chart <- Evolution(evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")'),
+        ex("evolution-advanced", "evolution", "Emphasize values that differ from the previous state", "advanced", "analytical", "evolution", "panel", ["Evolution"],
+           'chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Amount")',
+           'chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Amount")',
+           note="emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only."),
+    ])
+    add(dict(family="world", title="World", blurb="A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.", hero="world-minimal"), [
+        ex("world-minimal", "world", "Two views, one table", "minimal", "analytical", "world", "panel", ["World"],
+           'chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amount"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region")',
+           'chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Amount"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region")'),
+        ex("world-common", "world", "Two scenarios", "common", "analytical", "world", "panel", ["World"],
+           'chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amount"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)',
+           'chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Amount"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)'),
+        ex("world-advanced", "world", "A guide on a numeric view", "advanced", "analytical", "world", "guide_frame", ["World"],
+           'chart = vi.World(guide_frame, vi.Points(data=guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide={"heading": "heading", "text": "note", "xlim": ["xmin", "xmax"], "ylim": ["ymin", "ymax"], "point": ["px", "py", "plabel"]})',
+           'chart <- vi_world(guide_frame, Points(guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide=list(heading="heading", text="note", xlim=c("xmin", "xmax"), ylim=c("ymin", "ymax"), point=c("px", "py", "plabel")))',
+           note="The guide reads the first supplied observation of each state. It does not add a state."),
+    ])
+    add(dict(family="composition", title="Display, tabs, and sections", blurb="Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.", hero="display-minimal"), [
+        ex("display-minimal", "composition", "Two charts", "minimal", "composition", "display", "sales", ["Display"],
+           'chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Amount"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Amount", "Plan"])',
+           'chart <- Display(Lines(sales, x="month", y="amount", title="Amount"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)'),
+        ex("display-common", "composition", "A named layout", "common", "composition", "display", "sales", ["Display"],
+           'chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amount"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])',
+           'chart <- Display(main=Lines(sales, x="month", y="amount", title="Amount"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))'),
+        ex("display-relayout", "composition", "Stack the same two charts", "advanced", "composition", "display", "sales", ["Display", "relayout", "vi_relayout"],
+           'board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amount"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])\nchart = board.relayout(layout=["main", "side"], widths=None)',
+           'board <- Display(main=Lines(sales, x="month", y="amount", title="Amount"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))\nchart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)',
+           note="This edits placement on the retained display. The charts stay the same objects. A page that is already open changes through live.relayout or vi_relayout(..., session=), which needs that session."),
+        ex("tabs-advanced", "composition", "Tabs, then edit one view", "advanced", "composition", "display", "sales", ["Tabs", "Sections"],
+           'chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Amount"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Amount", "Plan"])\nchart = chart.edit_view("Amount", y_label="Amount")',
+           'chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Amount"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Amount", "Plan"))\nchart <- vi_edit_view(chart, list("Amount"), y_label="Amount")',
+           note="Python edit_view also accepts a zero-based index. R vi_edit_view accepts a one-based index or a title path."),
+    ])
+    return families
+
+
+def lifecycle_and_reference():
+    items = []
+    items.append(ex(
+        "lifecycle", "lifecycle", "Create, customize, navigate, select, save, reopen, export", "advanced", "workflow", "lifecycle", "sales",
+        ["Lines", "customize", "navigate", "selection_keys", "save", "open_chart", "export", "vi_save", "vi_open", "vi_navigate", "vi_selection"],
+        '''
+import tempfile
+from pathlib import Path
+chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", keys="month")
+chart = chart.customize(title="Revised amounts", x_label="Month", y_label="Amount", zoom=True)
+chart = chart.navigate(x=(0, 60))
+window = chart.viewport()
+tokens = chart.selection_keys()
+folder = Path(tempfile.mkdtemp())
+chart.save(folder / "amounts.vi")
+chart = vi.open_chart(folder / "amounts.vi")
+chart = chart.customize(title="After reopen")
+chart.export(folder / "amounts.html")
+''',
+        '''
+chart <- Lines(sales, x="month", y="amount", title="Amounts")
+chart <- vi_customize(chart, title="Revised amounts", x_label="Month", y_label="Amount", zoom=TRUE)
+chart <- vi_navigate(chart, x=c(0, 60))
+chart <- vi_selection(chart, keys="month")
+folder <- tempfile()
+dir.create(folder)
+archive <- file.path(folder, "amounts.rds")
+vi_save(chart, archive)
+chart <- vi_open(archive)
+chart <- vi_customize(chart, title="After reopen")
+vi_save(chart, file.path(folder, "amounts.html"))
+''',
+        note="Python LiveSession.select uses the tokens from selection_keys. R vi_select sends the supplied key, such as a month name, through a live proxy. The archive is the editable file. The HTML file is a snapshot."))
+    items.append(ex(
+        "agent-discover", "discovery", "Ask what the library can draw", "common", "workflow", "discovery", None,
+        ["discover", "capabilities", "vi_discover", "vi_capabilities"],
+        '''
+guide = vi.discover()
+cards = vi.discover("compare amounts across regions", limit=3)
+catalog = vi.capabilities("line")
+''',
+        '''
+guide <- vi_discover()
+cards <- vi_discover("compare amounts across regions", limit=3, executable=TRUE, compact=TRUE)
+catalog <- vi_capabilities(search="line")
+''',
+        shot=False))
+    items.append(ex(
+        "parameters", "parameters", "Read a parameter, then keep an unknown native property", "common", "workflow", "config", "sales",
+        ["config_parameters", "config_parameter", "config_diagnose", "vi_config_parameters", "vi_config_parameter"],
+        '''
+lines = vi.config_parameters("lines")
+title = vi.config_parameter("vi:title")
+chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", native={"viReadmeProbe": True})
+kept = chart.option["viReadmeProbe"]
+diagnosis = vi.config_diagnose(chart.option)
+''',
+        '''
+lines <- vi_config_parameters("lines")
+title <- vi_config_parameter("vi:title")
+chart <- Lines(sales, x="month", y="amount", title="Amounts", native=list(viReadmeProbe=TRUE))
+diagnosis <- vi_config_diagnose(vi_plot_option(chart))
+''',
+        shot=False,
+        note="A native property that is absent from the basis tables stays on the option. High-level arguments that are not in the function signature are still refused."))
+    items.append(ex(
+        "theme-installed", "themes", "Use an installed theme by name", "common", "single", "theme", "sales",
+        ["theme", "designs", "Lines", "vi_theme", "vi_designs"],
+        '''
+installed = list(vi.designs().inspect())
+chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", theme="nocturne")
+''',
+        '''
+installed <- names(vi_designs()$entries)
+chart <- Lines(sales, x="month", y="amount", title="Amounts", theme="nocturne")
+''',
+        note="The design registry is the installed theme list. R also still accepts the legacy presets report, midnight, paper, and presentation. Bars, Lines, Areas, and Points default to theme=\"report\" in R. Pass nocturne, studio, editorial, aurora, copper, or ink when you want one of the registry themes. Custom theme authoring stays with the theme work documented in THEMES.md."))
+    items.append(ex(
+        "update-continue", "lifecycle", "Replace the table and keep editing", "common", "workflow", "update", "sales",
+        ["update", "vi_update"],
+        '''
+chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
+revised = sales.with_columns(pl.col("amount") + 1)
+chart = chart.update(revised, title="Revised amounts")
+''',
+        '''
+revised <- copy(sales)[, amount := amount + 1]
+chart <- Lines(revised, x="month", y="amount", title="Revised amounts")
+''',
+        note="Python chart.update replaces the retained table and keeps the recipe. R vi_update does that through a live proxy. Without a session, build the chart again from the revised table. Adding 1 is part of this example. The chart does not add it."))
+    return [dict(family="lifecycle", title="Lifecycle, discovery, parameters, and themes", blurb="The same chart object is what you customize, save, and reopen.", hero="lifecycle", examples=items)]
+
+
+def all_families():
+    return cartesian() + other_families() + lifecycle_and_reference()
+
+
+def fence(lang, code):
+    return f"```{lang}\n{code.strip()}\n```\n"
+
+
+def shot_name(example, lang):
+    if not example["shot"]:
+        return None
+    if lang == "py" and not example["python"]:
+        return None
+    if lang == "r" and not example["r"]:
+        return None
+    return f"man/figures/readme-m6/{example['id']}-{lang}.png"
+
+
+def render_readme(families, themes, api_md):
+    lines = []
+    a = lines.append
+    a("# VisualizationIntelligence")
+    a("")
+    a("Prepared tables in. A chart you can title, zoom, facet, save, and reopen.")
+    a("")
+    a("This README is the interface for learning the library. Every fenced example was executed against the installed package. The picture beside a fenced block is the render of that block.")
+    a("")
+    a(NAV)
+    a("")
+    a("Regenerate this file with `python tools/build_readme_m6.py` after an API change. The example source is that script. The machine-readable record is [inst/examples/readme/MANIFEST.json](inst/examples/readme/MANIFEST.json).")
+    a("")
+    a("## Chart gallery")
+    a("")
+    a("These are installed renders, one per family. Open the family for the single, grouped, and faceted calls, in both languages where both exist.")
+    a("")
+    a("| Family | Installed render | Open |")
+    a("| --- | --- | --- |")
+    for fam in families:
+        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
+        image = shot_name(hero, "py") or shot_name(hero, "r")
+        cell = f"![{fam['title']}]({image})" if image else ""
+        a(f"| [{fam['title']}](#{fam['family']}) | {cell} | [{fam['title']}](#{fam['family']}) |")
+    a("")
+    a(NAV)
+    a("")
+    a("## Start here")
+    a("")
+    a("A line needs a table, an x column, and a y column. The title is yours.")
+    a("")
+    start = next(e for e in families[0]["examples"] if e["id"] == "lines-single-minimal")
+    sales_row = "sales = " + PY_FIXTURES.split("sales = ", 1)[1].split("\npie = ", 1)[0].strip()
+    a("**Python / Polars**")
+    a("")
+    a(fence("python", "import polars as pl\nimport visualization_intelligence as vi\n\n" + sales_row + "\n" + start["python"]))
+    img = shot_name(start, "py")
+    if img:
+        a(f"![Lines, one series, Python]({img})")
+        a("")
+    a("**R / data.table**")
+    a("")
+    a(fence("r", 'library(VisualizationIntelligence)\nlibrary(data.table)\n\nsales <- data.table(month=c("Jan","Feb","Mar","Apr"), amount=c(3,5,4,6), plan=c(4,4,5,5), region=c("East","East","West","West"))\n' + start["r"]))
+    img = shot_name(start, "r")
+    if img:
+        a(f"![Lines, one series, R]({img})")
+        a("")
+    a("From here: [customize and save](#lifecycle), [look up a parameter](#parameter-discovery), or pick a family below.")
+    a("")
+    a(NAV)
+    a("")
+    for fam in families:
+        a(f"## {fam['title']}")
+        a("")
+        a(f"<a id=\"{fam['family']}\"></a>")
+        a("")
+        a(fam["blurb"])
+        a("")
+        a(NAV)
+        a("")
+        for example in fam["examples"]:
+            a("<details>")
+            a(f"<summary>{example['title']}</summary>")
+            a("")
+            if example["note"]:
+                a(example["note"])
+                a("")
+            a(f"Capability `{example['capability']}`. Fixture `{example['fixture'] or 'none'}`. API: " + ", ".join(f"`{name}`" for name in example["api"]) + ".")
+            a("")
+            if example["python"]:
+                a("**Python**")
+                a("")
+                a(fence("python", example["python"]))
+                img = shot_name(example, "py")
+                if img:
+                    a(f"![{example['title']}, Python]({img})")
+                    a("")
+            if example["r"]:
+                a("**R**")
+                a("")
+                a(fence("r", example["r"]))
+                img = shot_name(example, "r")
+                if img:
+                    a(f"![{example['title']}, R]({img})")
+                    a("")
+            if example["python"] and not example["r"]:
+                a("R does not offer this call. The note above is the difference.")
+                a("")
+            if example["r"] and not example["python"]:
+                a("Python does not offer this call. The note above is the difference.")
+                a("")
+            a(f"[Chart gallery](#chart-gallery) · [{fam['title']}](#{fam['family']}) · [API index](#public-api-index)")
+            a("")
+            a("</details>")
+            a("")
+    a("## Parameter discovery")
+    a("")
+    a("<a id=\"parameter-discovery\"></a>")
+    a("")
+    a("Shared basis tables list the parameter, the accepted type, the constraints, the default source, and where it applies. They are the same files in R and Python.")
+    a("")
+    a("- [Basis overview](inst/config/basis/1.0.0/README.md)")
+    a("- [High-level arguments](inst/config/basis/1.0.0/vi/parameters.csv) such as title, labels, legend, and zoom")
+    a("- [Common ECharts surface](inst/config/basis/1.0.0/common/parameters.csv)")
+    a("- Family tables: " + ", ".join(f"[{name}](inst/config/basis/1.0.0/{name}/parameters.csv)" for name in ("lines", "bars", "areas", "points", "heatmap", "candles", "forest")) )
+    a("")
+    a("Ordinary customization is `customize` / `vi_customize`: title, axis names, legend, zoom, labels, font, background. You do not need a native ECharts object for those.")
+    a("")
+    a("Native customization is the `native` argument. Known properties are checked when you ask for a diagnosis. A property the tables do not list, such as `viReadmeProbe` in the examples above, remains on the option.")
+    a("")
+    a("The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes).")
+    a("")
+    a(NAV)
+    a("")
+    a("## Themes")
+    a("")
+    a("<a id=\"themes\"></a>")
+    a("")
+    a("Installed design-registry themes: " + ", ".join(f"`{name}`" for name in themes) + ".")
+    a("")
+    a('Use `theme="nocturne"` on a Python chart, or `theme="nocturne"` on an R chart. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a theme. `vi.designs().inspect()` and `vi_designs()` list what is installed. Save and reopen a theme as JSON through those APIs.')
+    a("")
+    a("R `Bars`, `Lines`, `Areas`, and `Points` still default to the legacy preset `report`. `vi_theme()` without `extends` or `colors` still builds `report`, `midnight`, `paper`, or `presentation`.")
+    a("")
+    a("Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md), including the installed gallery there. This README does not keep a second theme catalog.")
+    a("")
+    a(NAV)
+    a("")
+    a("## Lifecycle")
+    a("")
+    a("<a id=\"lifecycle\"></a>")
+    a("")
+    a("The lifecycle example above is the whole loop: create, customize, navigate, record selection identity, save the editable archive, reopen it, export HTML, and keep editing.")
+    a("")
+    a("Python selection tokens come from `chart.selection_keys()` after you pass `keys=` to Lines, Bars, Areas, or Points. A running session applies them with `live.select`:")
+    a("")
+    a(fence("python", "live = chart.serve()\nlive.wait_ready()\nlive.select([tokens[0]], replace=True)\nlive.close()"))
+    a("")
+    a("That live call needs a browser session, so it is not part of the batch that renders this README. The tokens themselves are produced by the lifecycle example.")
+    a("")
+    a("R records the identity columns with `vi_selection(chart, keys=\"month\")`. `vi_select` on a live proxy takes the supplied value, such as `\"Jan\"`, rather than the internal token.")
+    a("")
+    a("`chart.update` / `vi_update` replaces the retained table. `Display`, `Tabs`, `Sections`, `Facet`, and `World` / `vi_world` compose charts you already built. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.")
+    a("")
+    a(NAV)
+    a("")
+    a("## Language differences")
+    a("")
+    a("<a id=\"language-differences\"></a>")
+    a("")
+    a("- R `Ternary`, `Vectors`, and `SurfaceViews` have no Python constructor.")
+    a("- R `vi_path_3d` requires a path column. Python `Path3D` uses row order as one trajectory.")
+    a("- R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls.")
+    a("- Python `Distribution(group=)` overlays supplied curves. R `vi_distribution` draws one prepared series.")
+    a("- Python `Transitions` is one directed chart. `TransitionBoard` matches the R `Transitions` board. R `focus` is on that board.")
+    a("- Python `Facet` partitions lines, bars, areas, points, pies, histograms, boxes, heatmaps, candles, forests, and parallel charts. R `Facet` partitions retained Cartesian charts: lines, bars, areas, and points. `vi_facet` adds `fixed`, `free`, `free_x`, and `free_y`. Python panels keep independent scales.")
+    a("- R bar facets draw a label callback. Call `vi_config(trust=TRUE)` once in that session.")
+    a("- R transition tables use `from` and `to`. Python uses `source` and `target`.")
+    a("- Python scene layouts include `circular` and `force`. R scene layout is `supplied`, `layered`, or `NULL`.")
+    a("- R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.")
+    a("- Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one.")
+    a("- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.")
+    a("- Python `World` is R `vi_world`.")
+    a("- R boxes accept a supplied outlier table. The Python `Boxes` call draws the five numbers.")
+    a("- A funnel refuses repeated stage names, so it is composed with `Display` rather than `Facet`. Hierarchies are not faceted, because a partition drops parent rows. Candles can be faceted when every category in the combined table is unique.")
+    a("- The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.")
+    a("")
+    a("## What is exported, and what is not a chart")
+    a("")
+    a("The public index below is every export. Lower-level `vi_*` builders remain public. The short constructors above are the ordinary way in.")
+    a("")
+    a("These catalog rows have no chart constructor here: map, radar, tree, pictorialBar, themeRiver, calendar, matrix, chord, globe, bar3D, graphGL, map3D, scatterGL, linesGL, flowGL. `data_only_option` returns a native option dictionary for a consumer that cannot execute JavaScript. `Forest` is the retained interval chart.")
+    a("")
+    a(fence("python", 'option = vi.data_only_option(forest, kind="interval", label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")'))
+    a("")
+    a("## Public API index")
+    a("")
+    a("<a id=\"public-api-index\"></a>")
+    a("")
+    a("Signatures below were read from the package this README was built against. Internal helpers that are not exported are omitted.")
+    a("")
+    a(api_md)
+    a("")
+    a(NAV)
+    a("")
+    a("## Limits worth knowing")
+    a("")
+    a("- A static HTML file does not receive a later relayout. Export the retained object again, or call `live.relayout` / `vi_relayout(..., session=)` on the mounted board.")
+    a("- A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.")
+    a("- A browser selection made after a static save is not in the HTML file. The editable archive keeps the selection recorded on the object.")
+    a("- Facet panels are a partition of the current table. They are not a promise that the same facet id will survive an unrelated data edit.")
+    a("- No map, radar, calendar, or WebGL-only series is implemented. Do not treat concept art in older notes as a capability.")
+    a("- Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.")
+    a("")
+    return "\n".join(lines) + "\n"
+
+
+def python_api():
+    import visualization_intelligence as vi
+    chunks = ["### Python"]
+    names = list(vi.__all__)
+    groups = {
+        "Constructors and composition": [n for n in names if n[:1].isupper() or n in ("layer",)],
+        "Themes and designs": [n for n in names if n in ("theme", "Theme", "design", "DesignRegistry", "designs", "options", "option_keys")],
+        "Specifications": [n for n in names if "spec" in n.lower() or n in ("from_spec",)],
+        "Discovery and parameters": [n for n in names if n in ("capabilities", "shared_assets", "discover", "config_parameters", "config_parameter", "config_diagnose", "config_inspect", "representation_policy", "data_checks", "data_only_option")],
+        "Sessions and values": [n for n in names if n in ("Chart", "JS", "open_chart", "configure", "LiveSession", "VIError", "materialize")],
+    }
+    seen = set()
+    for title, members in groups.items():
+        chunks.append(f"\n<details>\n<summary>{title}</summary>\n")
+        for name in members:
+            seen.add(name)
+            obj = getattr(vi, name)
+            chunks.append(signature_block(name, obj))
+        chunks.append("\n</details>\n")
+    leftovers = [n for n in names if n not in seen]
+    if leftovers:
+        chunks.append("\n<details>\n<summary>Other exports</summary>\n")
+        for name in leftovers:
+            chunks.append(signature_block(name, getattr(vi, name)))
+        chunks.append("\n</details>\n")
+    chunks.append("\n<details>\n<summary>Chart methods</summary>\n")
+    chunks.append("`option`, `metadata`, and `data_refs` are properties. `option` is the native dictionary. It is not a method call.\n")
+    for name, obj in inspect.getmembers(vi.Chart, predicate=inspect.isfunction):
+        if name.startswith("_"):
+            continue
+        chunks.append(signature_block(f"Chart.{name}", obj))
+    chunks.append("\n</details>\n")
+    from visualization_intelligence.experience import Composition
+    chunks.append("\n<details>\n<summary>Display, tabs, sections, facet, and world methods</summary>\n")
+    chunks.append("These methods are on the object those constructors return.\n")
+    for name, obj in own_methods(Composition):
+        chunks.append(signature_block(f"Composition.{name}", obj))
+    chunks.append("\n</details>\n")
+    chunks.append("\n<details>\n<summary>LiveSession methods</summary>\n")
+    for name, obj in own_methods(vi.LiveSession):
+        chunks.append(signature_block(f"LiveSession.{name}", obj))
+    chunks.append("\n</details>\n")
+    return "\n".join(chunks)
+
+
+def own_methods(cls):
+    rows = []
+    for name, obj in cls.__dict__.items():
+        if name.startswith("_") or not inspect.isfunction(obj):
+            continue
+        rows.append((name, obj))
+    return rows
+
+
+def signature_block(name, obj):
+    try:
+        sig = str(inspect.signature(obj))
+    except (TypeError, ValueError):
+        sig = "(...)"
+    sig = re.sub(r"<object object at 0x[0-9A-Fa-f]+>", "unset", sig)
+    doc = inspect.getdoc(obj) or ""
+    first = doc.split("\n", 1)[0].strip()
+    body = f"`{name}{sig}`"
+    if first:
+        body += f"\n\n{first}"
+    return body + "\n"
+
+
+def r_api():
+    exports = []
+    for line in (ROOT / "NAMESPACE").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line.startswith("export(") and line.endswith(")"):
+            exports.append(line[len("export("):-1])
+    program = ROOT / "inst" / "examples" / "readme" / "_formals.R"
+    program.parent.mkdir(parents=True, exist_ok=True)
+    names = ", ".join(json.dumps(n) for n in exports)
+    program.write_text(
+        "lib_dir <- " + json.dumps(RLIB) + "\n"
+        ".libPaths(c(lib_dir, .libPaths()))\n"
+        "library(VisualizationIntelligence)\n"
+        f"names <- c({names})\n"
+        "ns <- asNamespace('VisualizationIntelligence')\n"
+        "con <- stdout()\n"
+        "for (n in names) {\n"
+        "  f <- get(n, envir=ns)\n"
+        "  sig <- tryCatch(paste(deparse(args(f)), collapse=' '), error=function(e) '')\n"
+        "  cat(n, '\\t', gsub('\\\\s+', ' ', sig), '\\n', sep='')\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    proc = subprocess.run([RSCRIPT, str(program)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    program.unlink(missing_ok=True)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr[-2000:])
+    rows = {}
+    for line in proc.stdout.splitlines():
+        if "\t" not in line:
+            continue
+        name, sig = line.split("\t", 1)
+        rows[name] = sig.strip()
+    groups = [
+        ("Short constructors", lambda n: n[:1].isupper()),
+        ("Composition and experience", lambda n: n in ("vi_world", "vi_facet", "vi_board", "vi_tabs", "vi_sections", "vi_layout", "vi_relayout", "vi_edit_view", "vi_panel", "vi_evolution", "vi_seek", "vi_play", "vi_pause", "vi_step", "vi_rewind", "vi_bind_frames") or n.startswith("vi_layout")),
+        ("Save, selection, and live update", lambda n: n in ("vi_save", "vi_open", "vi_export", "vi_snapshot", "vi_selection", "vi_select", "vi_state", "vi_update", "vi_customize", "vi_navigate", "vi_viewport", "vi_proxy", "vi_live", "vi_patch")),
+        ("Discovery, spec, and themes", lambda n: n.startswith("vi_config") or n.startswith("vi_design") or n.startswith("vi_spec") or n in ("vi_discover", "vi_capabilities", "vi_capability_catalog", "vi_theme", "vi_style", "vi_palette", "vi_representation_policy", "vi_data_checks", "data_only_option")),
+    ]
+    used = set()
+    chunks = ["### R"]
+    for title, pred in groups:
+        members = [n for n in exports if pred(n)]
+        used.update(members)
+        chunks.append(f"\n<details>\n<summary>{title}</summary>\n")
+        for name in members:
+            sig = rows.get(name, "")
+            chunks.append(f"`{name}` {sig}\n")
+        chunks.append("\n</details>\n")
+    rest = [n for n in exports if n not in used]
+    chunks.append("\n<details>\n<summary>Other exported functions</summary>\n")
+    for name in rest:
+        chunks.append(f"`{name}` {rows.get(name, '')}\n")
+    chunks.append("\n</details>\n")
+    return "\n".join(chunks)
+
+
+def run_python(examples):
+    import visualization_intelligence as vi
+    import polars  # noqa: F401
+    base = {"vi": vi}
+    exec(PY_FIXTURES, base)
+    html_root = Path(os.environ.get("TEMP", ".")) / "vi-m6-html" / "py"
+    if html_root.exists():
+        shutil.rmtree(html_root)
+    html_root.mkdir(parents=True)
+    failures = []
+    built = {}
+    for example in examples:
+        if not example["python"]:
+            continue
+        ns = dict(base)
+        try:
+            exec(example["python"], ns)
+        except Exception:
+            failures.append((example["id"], "python", traceback.format_exc(limit=8)))
+            continue
+        chart = ns.get("chart")
+        if example["shot"]:
+            if chart is None:
+                failures.append((example["id"], "python", "no chart"))
+                continue
+            dest = html_root / f"{example['id']}.html"
+            chart.export(dest, overwrite=True)
+            built[example["id"]] = dest
+        print("PY", example["id"], "OK", flush=True)
+    return failures, built
+
+
+def run_r(examples):
+    shots = [e["id"] for e in examples if e["shot"] and e["r"]]
+    payload = {
+        "fixtures": R_FIXTURES,
+        "examples": [{"id": e["id"], "code": e["r"]} for e in examples if e["r"]],
+        "shots": shots,
+    }
+    work = Path(os.environ.get("TEMP", ".")) / "vi-m6-r"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    (work / "job.json").write_text(json.dumps(payload), encoding="utf-8")
+    out = work / "html"
+    out.mkdir()
+    script = work / "run.R"
+    script.write_text(textwrap.dedent(f'''
+        lib_dir <- {json.dumps(RLIB)}
+        .libPaths(c(lib_dir, .libPaths()))
+        library(VisualizationIntelligence)
+        library(data.table)
+        library(jsonlite)
+        job <- jsonlite::fromJSON({json.dumps(str(work / "job.json"))}, simplifyVector=FALSE)
+        eval(parse(text=job$fixtures))
+        out <- {json.dumps(str(out).replace("\\\\", "/"))}
+        for (item in job$examples) {{
+          id <- item$id
+          result <- tryCatch({{
+            eval(parse(text=item$code))
+            if (id %in% unlist(job$shots)) {{
+              if (!exists("chart")) stop("example did not assign chart")
+              dest <- file.path(out, id)
+              dir.create(dest, recursive=TRUE, showWarnings=FALSE)
+              vi_save(chart, file.path(dest, "index.html"), overwrite=TRUE)
+            }}
+            "OK"
+          }}, error=function(e) conditionMessage(e))
+          cat("R", id, result, "\\n")
+        }}
+    ''').lstrip(), encoding="utf-8")
+    proc = subprocess.run([RSCRIPT, str(script)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print(proc.stdout)
+    if proc.returncode != 0:
+        print(proc.stderr[-4000:])
+        raise RuntimeError("R example runner failed")
+    failures = []
+    built = {}
+    for line in proc.stdout.splitlines():
+        if not line.startswith("R "):
+            continue
+        parts = line.split(" ", 2)
+        if len(parts) < 3:
+            continue
+        _, id_, status = parts
+        if status.strip() != "OK":
+            failures.append((id_, "r", status.strip()))
+        elif (out / id_ / "index.html").exists():
+            built[id_] = out / id_ / "index.html"
+    return failures, built
+
+
+def screenshots(py_html, r_html):
+    from playwright.sync_api import sync_playwright
+    if FIG.exists():
+        shutil.rmtree(FIG)
+    FIG.mkdir(parents=True, exist_ok=True)
+    jobs = [(path, FIG / f"{id_}-py.png") for id_, path in py_html.items()]
+    jobs += [(path, FIG / f"{id_}-r.png") for id_, path in r_html.items()]
+    measure = """() => {
+      const nodes = [...document.querySelectorAll('.visualizationintelligence, canvas, svg, .vi-frame-controls')];
+      const rects = nodes.map((node) => node.getBoundingClientRect()).filter((rect) => rect.width > 2 && rect.height > 2);
+      if (!rects.length) return 640;
+      return Math.ceil(Math.max(...rects.map((rect) => rect.bottom)) + 16);
+    }"""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="msedge", args=["--disable-gpu", "--use-angle=swiftshader", "--enable-webgl"])
+        page = browser.new_page(viewport={"width": 1100, "height": 720})
+        for html, png in jobs:
+            page.set_viewport_size({"width": 1100, "height": 720})
+            page.goto(html.resolve().as_uri(), wait_until="load", timeout=30000)
+            try:
+                page.wait_for_selector("canvas, .visualizationintelligence, svg", timeout=8000)
+            except Exception:
+                pass
+            slow = any(token in html.name for token in ("surface", "points3d", "path3d", "vectors", "network", "scene", "ternary", "sankey", "world", "evolution"))
+            page.wait_for_timeout(2200 if slow else 1200)
+            height = page.evaluate(measure)
+            page.set_viewport_size({"width": 1100, "height": max(280, min(int(height), 2400))})
+            page.wait_for_timeout(700)
+            page.screenshot(path=str(png), full_page=False)
+            print("SHOT", png.name, flush=True)
+        browser.close()
+
+
+def write_manifest(examples):
+    records = []
+    for example in examples:
+        for lang, code, artifact_lang in (("python", example["python"], "py"), ("r", example["r"], "r")):
+            if not code:
+                continue
+            artifact = shot_name(example, artifact_lang)
+            records.append({
+                "id": example["id"],
+                "api": example["api"],
+                "language": lang,
+                "fixture": example["fixture"],
+                "artifact": artifact,
+                "capability": example["capability"],
+                "level": example["level"],
+                "shape": example["shape"],
+                "family": example["family"],
+                "code": code,
+            })
+    MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST_PATH.write_text(json.dumps({
+        "package": {"r": "0.3.0", "python": "0.1.0"},
+        "python_fixtures": PY_FIXTURES.strip() + "\n",
+        "r_fixtures": R_FIXTURES.strip() + "\n",
+        "examples": records,
+    }, indent=2), encoding="utf-8")
+    r_lines = [
+        "# Generated by tools/build_readme_m6.py. Executed by tests/testthat/test-readme-m6.R.",
+        "readme_r_fixtures <- " + json.dumps(R_FIXTURES.strip()),
+        "readme_r_examples <- list(",
+    ]
+    r_entries = [
+        f"  {json.dumps(example['id'])} = {json.dumps(example['r'])}"
+        for example in examples if example["r"]
+    ]
+    r_lines.append(",\n".join(r_entries))
+    r_lines.append(")")
+    r_lines.append("NULL")
+    EXAMPLES_R.write_text("\n".join(r_lines) + "\n", encoding="utf-8")
+
+
+def flat_examples(families):
+    return [example for fam in families for example in fam["examples"]]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--skip-shots", action="store_true")
+    parser.add_argument("--shots-only", action="store_true")
+    args = parser.parse_args()
+    families = all_families()
+    examples = flat_examples(families)
+    py_failures, py_html = run_python(examples)
+    r_failures, r_html = run_r(examples)
+    failures = py_failures + r_failures
+    if failures:
+        for item in failures:
+            print("FAIL", *item)
+        raise SystemExit(1)
+    if not args.skip_shots:
+        screenshots(py_html, r_html)
+    import visualization_intelligence as vi
+    themes = list(vi.designs().inspect())
+    api = python_api() + "\n" + r_api()
+    README.write_text(render_readme(families, themes, api), encoding="utf-8", newline="\n")
+    write_manifest(examples)
+    print("WROTE", README, "examples", len(examples))
+
+
+if __name__ == "__main__":
+    main()

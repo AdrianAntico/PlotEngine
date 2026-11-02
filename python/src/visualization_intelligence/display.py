@@ -92,7 +92,9 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
     body=node(chart)
     if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
     scripts=list(_BASE)
-    if any(any(str(s.get('type','')).endswith('3D') or s.get('type')=='surface' for s in r['value']['option'].get('series',[])) for r in records):scripts.insert(2,'echarts-gl.min.js')
+    if any(any(str(s.get('type','')).endswith('3D') or s.get('type')=='surface' for s in r['value']['option'].get('series',[])) for r in records):
+        # echarts-gl binds the already-loaded echarts global. The layout adapter stays in front of both.
+        scripts.insert(scripts.index('echarts.min.js')+1,'echarts-gl.min.js')
     tags=[]
     for name in scripts:
         asset=files(__package__).joinpath('assets/'+name)

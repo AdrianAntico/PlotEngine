@@ -571,6 +571,25 @@ class Chart:
         """Read the authored window. A live slider drag is not part of the result."""
         from .navigation import read_viewport
         return read_viewport(self._option)
+    def selection_keys(self) -> list[str]:
+        """Identity tokens for LiveSession.select, in retained dataset order.
+
+        Pass one token, or several, to a running session. The tokens encode the
+        supplied identity columns; they are not the raw cell text. An empty list
+        means this chart has no identity dimension. A display does not collect
+        keys from its children; call this on the chart that owns the rows.
+        """
+        keys: list[str] = []
+        datasets = self._option.get('dataset')
+        nodes = datasets if isinstance(datasets, list) else [datasets]
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            source = node.get('source')
+            column = source.get('.vi_selection_key') if isinstance(source, dict) else None
+            if isinstance(column, list):
+                keys.extend(str(value) for value in column)
+        return keys
     def to_spec(self) -> dict:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='visualizationintelligence.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))
         if not self._recipe:

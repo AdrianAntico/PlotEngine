@@ -1,0 +1,2863 @@
+{
+  "package": {
+    "r": "0.3.0",
+    "python": "0.1.0"
+  },
+  "python_fixtures": "import polars as pl\nsales = pl.DataFrame({\"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"], \"amount\": [3.0, 5.0, 4.0, 6.0], \"plan\": [4.0, 4.0, 5.0, 5.0], \"region\": [\"East\", \"East\", \"West\", \"West\"]})\npie = pl.DataFrame({\"name\": [\"Kept\", \"Left\"], \"n\": [3.0, 5.0]})\npie_desk = pl.DataFrame({\"name\": [\"Kept\", \"Left\", \"Kept\", \"Left\"], \"n\": [3.0, 5.0, 2.0, 4.0], \"desk\": [\"A\", \"A\", \"B\", \"B\"]})\nfunnel_a = pl.DataFrame({\"stage\": [\"Inquire\", \"Propose\", \"Commit\"], \"n\": [8.0, 5.0, 2.0]})\nfunnel_b = pl.DataFrame({\"stage\": [\"Inquire\", \"Propose\", \"Commit\"], \"n\": [6.0, 4.0, 1.0]})\ngauge = pl.DataFrame({\"name\": [\"Temp\"], \"reading\": [21.5]})\ngauges = pl.DataFrame({\"name\": [\"North\", \"South\"], \"reading\": [21.5, 18.0]})\nhist = pl.DataFrame({\"lower\": [0.0, 1.0, 2.0], \"upper\": [1.0, 2.0, 3.0], \"count\": [2.0, 5.0, 1.0]})\nhist_site = pl.DataFrame({\"lower\": [0.0, 1.0, 0.0, 1.0], \"upper\": [1.0, 2.0, 1.0, 2.0], \"count\": [2.0, 5.0, 1.0, 3.0], \"site\": [\"N\", \"N\", \"S\", \"S\"]})\nboxes = pl.DataFrame({\"label\": [\"A\", \"B\"], \"lower\": [1.0, 2.0], \"q1\": [2.0, 3.0], \"median\": [3.0, 4.0], \"q3\": [4.0, 5.0], \"upper\": [6.0, 7.0]})\nboxes_lab = pl.DataFrame({\"label\": [\"A\", \"B\", \"A\", \"B\"], \"lower\": [1.0, 2.0, 1.5, 2.5], \"q1\": [2.0, 3.0, 2.2, 3.2], \"median\": [3.0, 4.0, 3.1, 4.1], \"q3\": [4.0, 5.0, 4.2, 5.2], \"upper\": [6.0, 7.0, 6.1, 7.1], \"lab\": [\"One\", \"One\", \"Two\", \"Two\"]})\ndens = pl.DataFrame({\"x\": [0.0, 1.0, 2.0], \"y\": [0.1, 0.4, 0.2]})\ndens_series = pl.DataFrame({\"x\": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], \"y\": [0.1, 0.4, 0.2, 0.2, 0.3, 0.1], \"series\": [\"one\", \"one\", \"one\", \"two\", \"two\", \"two\"]})\nheat = pl.DataFrame({\"x\": [\"a\", \"a\", \"b\"], \"y\": [\"r\", \"c\", \"r\"], \"value\": [1.0, 2.0, 3.0]})\nheat_block = pl.DataFrame({\"x\": [\"a\", \"b\", \"a\", \"b\"], \"y\": [\"r\", \"r\", \"c\", \"c\"], \"value\": [1.0, 2.0, 3.0, 4.0], \"block\": [\"P\", \"P\", \"Q\", \"Q\"]})\ncandles = pl.DataFrame({\"day\": [\"d1\", \"d2\"], \"open\": [1.0, 2.0], \"close\": [1.5, 1.8], \"low\": [0.8, 1.6], \"high\": [1.7, 2.2]})\ncandles_book = pl.DataFrame({\"day\": [\"d1\", \"d2\", \"d3\", \"d4\"], \"open\": [1.0, 2.0, 1.2, 1.4], \"close\": [1.5, 1.8, 1.1, 1.7], \"low\": [0.8, 1.6, 0.9, 1.3], \"high\": [1.7, 2.2, 1.6, 1.9], \"book\": [\"A\", \"A\", \"B\", \"B\"]})\nforest = pl.DataFrame({\"label\": [\"A\", \"B\"], \"estimate\": [1.2, 0.4], \"lower\": [0.2, -0.1], \"upper\": [2.0, 0.9]})\nforest_study = pl.DataFrame({\"label\": [\"A\", \"B\", \"A\", \"B\"], \"estimate\": [1.2, 0.4, 0.8, 0.2], \"lower\": [0.2, -0.1, 0.1, -0.2], \"upper\": [2.0, 0.9, 1.4, 0.7], \"study\": [\"S1\", \"S1\", \"S2\", \"S2\"]})\ntree = pl.DataFrame({\"id\": [\"root\", \"a\", \"b\"], \"parent\": [None, \"root\", \"root\"], \"value\": [10.0, 6.0, 4.0], \"label\": [\"All\", \"A\", \"B\"]})\npar = pl.DataFrame({\"id\": [\"r1\", \"r2\"], \"alpha\": [0.0, 1.0], \"beta\": [2.0, 0.0]})\npar_group = pl.DataFrame({\"id\": [\"r1\", \"r2\", \"r3\", \"r4\"], \"alpha\": [0.0, 1.0, 0.2, 0.8], \"beta\": [2.0, 0.0, 1.0, 1.5], \"cohort\": [\"g\", \"g\", \"h\", \"h\"]})\ndiag = pl.DataFrame({\"fitted\": [1.0, 2.0, 3.0], \"residual\": [0.1, -0.2, 0.0]})\nsurf = pl.DataFrame({\"x\": [0.0, 1.0, 0.0, 1.0], \"y\": [0.0, 0.0, 1.0, 1.0], \"z\": [0.0, 1.0, 1.0, 0.0]})\nvecs = pl.DataFrame({\"x\": [0.0], \"y\": [0.0], \"z\": [0.0], \"xend\": [1.0], \"yend\": [1.0], \"zend\": [0.0]})\nplane = pl.DataFrame({\"x\": [0.0, 1.0], \"y\": [0.0, 0.0], \"xend\": [1.0, 2.0], \"yend\": [1.0, 0.5]})\nnodes = pl.DataFrame({\"id\": [\"a\", \"b\", \"c\"], \"label\": [\"A\", \"B\", \"C\"]})\nlinks = pl.DataFrame({\"source\": [\"a\", \"b\"], \"target\": [\"b\", \"c\"], \"value\": [2.0, 1.0]})\nstates = pl.DataFrame({\"id\": [\"a\", \"b\"], \"label\": [\"A\", \"B\"]})\ntrans = pl.DataFrame({\"source\": [\"a\", \"a\", \"b\"], \"target\": [\"b\", \"a\", \"a\"], \"value\": [2.0, 1.0, 1.0]})\nevo = pl.DataFrame({\"t\": [0, 1], \"id\": [\"a\", \"a\"], \"x\": [1.0, 1.0], \"y\": [10.0, 40.0]})\npanel = pl.DataFrame({\"month\": [\"Jan\", \"Jan\", \"Feb\", \"Feb\"], \"region\": [\"East\", \"West\", \"East\", \"West\"], \"amount\": [3.0, 4.0, 5.0, 6.0], \"plan\": [4.0, 4.0, 5.0, 5.0], \"scenario\": [\"base\", \"base\", \"alt\", \"alt\"]})\nguide_frame = pl.DataFrame({\"t\": [1, 2], \"id\": [\"a\", \"a\"], \"x\": [0.0, 1.0], \"y\": [3.0, 5.0], \"heading\": [\"Open\", \"Next\"], \"note\": [\"Start\", \"Later\"], \"xmin\": [0.0, 0.0], \"xmax\": [2.0, 2.0], \"ymin\": [0.0, 0.0], \"ymax\": [8.0, 8.0], \"px\": [0.0, 1.0], \"py\": [3.0, 5.0], \"plabel\": [\"A\", \"A\"]})\ntern = pl.DataFrame({\"a\": [0.2, 0.5], \"b\": [0.3, 0.2], \"c\": [0.5, 0.3], \"name\": [\"P\", \"Q\"]})\n",
+  "r_fixtures": "sales <- data.table(month=c(\"Jan\",\"Feb\",\"Mar\",\"Apr\"), amount=c(3,5,4,6), plan=c(4,4,5,5), region=c(\"East\",\"East\",\"West\",\"West\"))\npie <- data.table(name=c(\"Kept\",\"Left\"), n=c(3,5))\npie_desk <- data.table(name=c(\"Kept\",\"Left\",\"Kept\",\"Left\"), n=c(3,5,2,4), desk=c(\"A\",\"A\",\"B\",\"B\"))\nfunnel_a <- data.table(stage=c(\"Inquire\",\"Propose\",\"Commit\"), n=c(8,5,2))\nfunnel_b <- data.table(stage=c(\"Inquire\",\"Propose\",\"Commit\"), n=c(6,4,1))\ngauge <- data.table(name=\"Temp\", reading=21.5)\ngauges <- data.table(name=c(\"North\",\"South\"), reading=c(21.5, 18))\nhist <- data.table(lower=c(0,1,2), upper=c(1,2,3), count=c(2,5,1))\nhist_site <- data.table(lower=c(0,1,0,1), upper=c(1,2,1,2), count=c(2,5,1,3), site=c(\"N\",\"N\",\"S\",\"S\"))\nboxes <- data.table(label=c(\"A\",\"B\"), lower=c(1,2), q1=c(2,3), median=c(3,4), q3=c(4,5), upper=c(6,7))\nboxes_lab <- data.table(label=c(\"A\",\"B\",\"A\",\"B\"), lower=c(1,2,1.5,2.5), q1=c(2,3,2.2,3.2), median=c(3,4,3.1,4.1), q3=c(4,5,4.2,5.2), upper=c(6,7,6.1,7.1), lab=c(\"One\",\"One\",\"Two\",\"Two\"))\ndens <- data.table(x=c(0,1,2), y=c(0.1,0.4,0.2))\nheat <- data.table(x=c(\"a\",\"a\",\"b\"), y=c(\"r\",\"c\",\"r\"), value=c(1,2,3))\nheat_block <- data.table(x=c(\"a\",\"b\",\"a\",\"b\"), y=c(\"r\",\"r\",\"c\",\"c\"), value=c(1,2,3,4), block=c(\"P\",\"P\",\"Q\",\"Q\"))\ncandles <- data.table(day=c(\"d1\",\"d2\"), open=c(1,2), close=c(1.5,1.8), low=c(0.8,1.6), high=c(1.7,2.2))\ncandles_book <- data.table(day=c(\"d1\",\"d2\",\"d3\",\"d4\"), open=c(1,2,1.2,1.4), close=c(1.5,1.8,1.1,1.7), low=c(0.8,1.6,0.9,1.3), high=c(1.7,2.2,1.6,1.9), book=c(\"A\",\"A\",\"B\",\"B\"))\nforest <- data.table(label=c(\"A\",\"B\"), estimate=c(1.2,0.4), lower=c(0.2,-0.1), upper=c(2.0,0.9))\nforest_study <- data.table(label=c(\"A\",\"B\",\"A\",\"B\"), estimate=c(1.2,0.4,0.8,0.2), lower=c(0.2,-0.1,0.1,-0.2), upper=c(2.0,0.9,1.4,0.7), study=c(\"S1\",\"S1\",\"S2\",\"S2\"))\ntree <- data.table(id=c(\"root\",\"a\",\"b\"), parent=c(NA,\"root\",\"root\"), value=c(10,6,4), label=c(\"All\",\"A\",\"B\"))\npar <- data.table(id=c(\"r1\",\"r2\"), alpha=c(0,1), beta=c(2,0))\npar_group <- data.table(id=c(\"r1\",\"r2\",\"r3\",\"r4\"), alpha=c(0,1,0.2,0.8), beta=c(2,0,1,1.5), cohort=c(\"g\",\"g\",\"h\",\"h\"))\ndiag <- data.table(fitted=c(1,2,3), residual=c(0.1,-0.2,0))\nsurf <- data.table(x=c(0,1,0,1), y=c(0,0,1,1), z=c(0,1,1,0))\nsurf_path <- data.table(x=c(0,1,0,1), y=c(0,0,1,1), z=c(0,1,1,0), path=\"one\")\nvecs <- data.table(x=0, y=0, z=0, xend=1, yend=1, zend=0)\nplane <- data.table(x=c(0,1), y=c(0,0), xend=c(1,2), yend=c(1,0.5))\nnodes <- data.table(id=c(\"a\",\"b\",\"c\"), label=c(\"A\",\"B\",\"C\"))\nlinks <- data.table(source=c(\"a\",\"b\"), target=c(\"b\",\"c\"), value=c(2,1))\nstates <- data.table(id=c(\"a\",\"b\"), label=c(\"A\",\"B\"))\ntrans <- data.table(source=c(\"a\",\"a\",\"b\"), target=c(\"b\",\"a\",\"a\"), value=c(2,1,1))\ntrans_r <- data.table(from=c(\"a\",\"a\",\"b\"), to=c(\"b\",\"a\",\"a\"), value=c(2,1,1))\nevo <- data.table(t=c(0,1), id=c(\"a\",\"a\"), x=c(1,1), y=c(10,40))\npanel <- data.table(month=c(\"Jan\",\"Jan\",\"Feb\",\"Feb\"), region=c(\"East\",\"West\",\"East\",\"West\"), amount=c(3,4,5,6), plan=c(4,4,5,5), scenario=c(\"base\",\"base\",\"alt\",\"alt\"))\nguide_frame <- data.table(t=c(1,2), id=c(\"a\",\"a\"), x=c(0,1), y=c(3,5), heading=c(\"Open\",\"Next\"), note=c(\"Start\",\"Later\"), xmin=c(0,0), xmax=c(2,2), ymin=c(0,0), ymax=c(8,8), px=c(0,1), py=c(3,5), plabel=c(\"A\",\"A\"))\ntern <- data.table(a=c(0.2,0.5), b=c(0.3,0.2), c=c(0.5,0.3), name=c(\"P\",\"Q\"))\ninvisible(vi_config(trust=TRUE))\n",
+  "examples": [
+    {
+      "id": "lines-single-minimal",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-single-minimal-py.png",
+      "capability": "lines",
+      "level": "minimal",
+      "shape": "single",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\")"
+    },
+    {
+      "id": "lines-single-minimal",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-single-minimal-r.png",
+      "capability": "lines",
+      "level": "minimal",
+      "shape": "single",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\")"
+    },
+    {
+      "id": "lines-single-common",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-single-common-py.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "single",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", x_label=\"Month\", y_label=\"Amount\", labels=True)"
+    },
+    {
+      "id": "lines-single-common",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-single-common-r.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "single",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\", x_label=\"Month\", y_label=\"Amount\", labels=TRUE)"
+    },
+    {
+      "id": "lines-single-advanced",
+      "api": [
+        "Lines",
+        "customize"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-single-advanced-py.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "single",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=True,\n    native={\"legend\": {\"itemGap\": 28}, \"viReadmeProbe\": True})\nchart = chart.customize(legend=\"bottom\")"
+    },
+    {
+      "id": "lines-single-advanced",
+      "api": [
+        "Lines",
+        "customize"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-single-advanced-r.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "single",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=TRUE,\n  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\nchart <- vi_customize(chart, legend=\"bottom\")"
+    },
+    {
+      "id": "lines-grouped-minimal",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-grouped-minimal-py.png",
+      "capability": "lines",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "lines-grouped-minimal",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-grouped-minimal-r.png",
+      "capability": "lines",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "lines-grouped-common",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-grouped-common-py.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=[\"amount\", \"plan\"], title=\"Amount and plan\", legend=\"bottom\")"
+    },
+    {
+      "id": "lines-grouped-common",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-grouped-common-r.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=c(\"amount\", \"plan\"), title=\"Amount and plan\", legend=\"bottom\")"
+    },
+    {
+      "id": "lines-grouped-advanced",
+      "api": [
+        "Lines",
+        "layer"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-grouped-advanced-py.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", group=\"region\", smooth=True, line_width=4, theme=\"editorial\", title=\"By region\")"
+    },
+    {
+      "id": "lines-grouped-advanced",
+      "api": [
+        "Lines",
+        "layer"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-grouped-advanced-r.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", group=\"region\", smooth=TRUE, line_width=4, theme=\"editorial\", title=\"By region\")"
+    },
+    {
+      "id": "lines-facet-minimal",
+      "api": [
+        "Lines",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-facet-minimal-py.png",
+      "capability": "lines",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart = vi.Facet(vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "lines-facet-minimal",
+      "api": [
+        "Lines",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-facet-minimal-r.png",
+      "capability": "lines",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart <- Facet(Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "lines-facet-common",
+      "api": [
+        "Lines",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-facet-common-py.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart = vi.Facet(vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "lines-facet-common",
+      "api": [
+        "Lines",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-facet-common-r.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart <- Facet(Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "lines-facet-advanced",
+      "api": [
+        "Lines",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-facet-advanced-py.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart = vi.Facet(vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+    },
+    {
+      "id": "lines-facet-advanced",
+      "api": [
+        "Lines",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-facet-advanced-r.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart <- Facet(Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+    },
+    {
+      "id": "lines-layer",
+      "api": [
+        "Lines",
+        "layer",
+        "vi_layer"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-layer-py.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", layers=[vi.layer(\"plan\", type=\"line\", line_type=\"dashed\", name=\"Plan\")], title=\"Amount and plan\")"
+    },
+    {
+      "id": "lines-layer",
+      "api": [
+        "Lines",
+        "layer",
+        "vi_layer"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lines-layer-r.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "lines",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", layers=list(vi_layer(\"plan\", type=\"line\", line_type=\"dashed\", name=\"Plan\")), title=\"Amount and plan\")"
+    },
+    {
+      "id": "bars-single-minimal",
+      "api": [
+        "Bars"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-single-minimal-py.png",
+      "capability": "bars",
+      "level": "minimal",
+      "shape": "single",
+      "family": "bars",
+      "code": "chart = vi.Bars(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\")"
+    },
+    {
+      "id": "bars-single-minimal",
+      "api": [
+        "Bars"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-single-minimal-r.png",
+      "capability": "bars",
+      "level": "minimal",
+      "shape": "single",
+      "family": "bars",
+      "code": "chart <- Bars(sales, x=\"month\", y=\"amount\", title=\"Amounts\")"
+    },
+    {
+      "id": "bars-single-common",
+      "api": [
+        "Bars"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-single-common-py.png",
+      "capability": "bars",
+      "level": "common",
+      "shape": "single",
+      "family": "bars",
+      "code": "chart = vi.Bars(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", x_label=\"Month\", y_label=\"Amount\", labels=True)"
+    },
+    {
+      "id": "bars-single-common",
+      "api": [
+        "Bars"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-single-common-r.png",
+      "capability": "bars",
+      "level": "common",
+      "shape": "single",
+      "family": "bars",
+      "code": "chart <- Bars(sales, x=\"month\", y=\"amount\", title=\"Amounts\", x_label=\"Month\", y_label=\"Amount\", labels=TRUE)"
+    },
+    {
+      "id": "bars-single-advanced",
+      "api": [
+        "Bars",
+        "customize"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-single-advanced-py.png",
+      "capability": "bars",
+      "level": "advanced",
+      "shape": "single",
+      "family": "bars",
+      "code": "chart = vi.Bars(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=True,\n    native={\"legend\": {\"itemGap\": 28}, \"viReadmeProbe\": True})\nchart = chart.customize(legend=\"bottom\")"
+    },
+    {
+      "id": "bars-single-advanced",
+      "api": [
+        "Bars",
+        "customize"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-single-advanced-r.png",
+      "capability": "bars",
+      "level": "advanced",
+      "shape": "single",
+      "family": "bars",
+      "code": "chart <- Bars(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=TRUE,\n  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\nchart <- vi_customize(chart, legend=\"bottom\")"
+    },
+    {
+      "id": "bars-grouped-minimal",
+      "api": [
+        "Bars"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-grouped-minimal-py.png",
+      "capability": "bars",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "bars",
+      "code": "chart = vi.Bars(data=sales, x=\"month\", y=\"amount\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "bars-grouped-minimal",
+      "api": [
+        "Bars"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-grouped-minimal-r.png",
+      "capability": "bars",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "bars",
+      "code": "chart <- Bars(sales, x=\"month\", y=\"amount\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "bars-grouped-common",
+      "api": [
+        "Bars"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-grouped-common-py.png",
+      "capability": "bars",
+      "level": "common",
+      "shape": "grouped",
+      "family": "bars",
+      "code": "chart = vi.Bars(data=sales, x=\"month\", y=[\"amount\", \"plan\"], title=\"Amount and plan\", legend=\"bottom\")"
+    },
+    {
+      "id": "bars-grouped-common",
+      "api": [
+        "Bars"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-grouped-common-r.png",
+      "capability": "bars",
+      "level": "common",
+      "shape": "grouped",
+      "family": "bars",
+      "code": "chart <- Bars(sales, x=\"month\", y=c(\"amount\", \"plan\"), title=\"Amount and plan\", legend=\"bottom\")"
+    },
+    {
+      "id": "bars-grouped-advanced",
+      "api": [
+        "Bars",
+        "layer"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-grouped-advanced-py.png",
+      "capability": "bars",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "bars",
+      "code": "chart = vi.Bars(data=sales, x=\"month\", y=\"amount\", group=\"region\", stacked=True, title=\"Stacked regions\", theme=\"ink\")"
+    },
+    {
+      "id": "bars-grouped-advanced",
+      "api": [
+        "Bars",
+        "layer"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-grouped-advanced-r.png",
+      "capability": "bars",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "bars",
+      "code": "chart <- Bars(sales, x=\"month\", y=\"amount\", group=\"region\", stack=\"total\", title=\"Stacked regions\", theme=\"ink\")"
+    },
+    {
+      "id": "bars-facet-minimal",
+      "api": [
+        "Bars",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-facet-minimal-py.png",
+      "capability": "bars",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "bars",
+      "code": "chart = vi.Facet(vi.Bars(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "bars-facet-minimal",
+      "api": [
+        "Bars",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-facet-minimal-r.png",
+      "capability": "bars",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "bars",
+      "code": "invisible(vi_config(trust=TRUE))\nchart <- Facet(Bars(sales, x=\"month\", y=\"amount\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "bars-facet-common",
+      "api": [
+        "Bars",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-facet-common-py.png",
+      "capability": "bars",
+      "level": "common",
+      "shape": "facet",
+      "family": "bars",
+      "code": "chart = vi.Facet(vi.Bars(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "bars-facet-common",
+      "api": [
+        "Bars",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-facet-common-r.png",
+      "capability": "bars",
+      "level": "common",
+      "shape": "facet",
+      "family": "bars",
+      "code": "invisible(vi_config(trust=TRUE))\nchart <- Facet(Bars(sales, x=\"month\", y=\"amount\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "bars-facet-advanced",
+      "api": [
+        "Bars",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-facet-advanced-py.png",
+      "capability": "bars",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "bars",
+      "code": "chart = vi.Facet(vi.Bars(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+    },
+    {
+      "id": "bars-facet-advanced",
+      "api": [
+        "Bars",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/bars-facet-advanced-r.png",
+      "capability": "bars",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "bars",
+      "code": "invisible(vi_config(trust=TRUE))\nchart <- Facet(Bars(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+    },
+    {
+      "id": "areas-single-minimal",
+      "api": [
+        "Areas"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-single-minimal-py.png",
+      "capability": "areas",
+      "level": "minimal",
+      "shape": "single",
+      "family": "areas",
+      "code": "chart = vi.Areas(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\")"
+    },
+    {
+      "id": "areas-single-minimal",
+      "api": [
+        "Areas"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-single-minimal-r.png",
+      "capability": "areas",
+      "level": "minimal",
+      "shape": "single",
+      "family": "areas",
+      "code": "chart <- Areas(sales, x=\"month\", y=\"amount\", title=\"Amounts\")"
+    },
+    {
+      "id": "areas-single-common",
+      "api": [
+        "Areas"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-single-common-py.png",
+      "capability": "areas",
+      "level": "common",
+      "shape": "single",
+      "family": "areas",
+      "code": "chart = vi.Areas(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", x_label=\"Month\", y_label=\"Amount\", labels=True)"
+    },
+    {
+      "id": "areas-single-common",
+      "api": [
+        "Areas"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-single-common-r.png",
+      "capability": "areas",
+      "level": "common",
+      "shape": "single",
+      "family": "areas",
+      "code": "chart <- Areas(sales, x=\"month\", y=\"amount\", title=\"Amounts\", x_label=\"Month\", y_label=\"Amount\", labels=TRUE)"
+    },
+    {
+      "id": "areas-single-advanced",
+      "api": [
+        "Areas",
+        "customize"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-single-advanced-py.png",
+      "capability": "areas",
+      "level": "advanced",
+      "shape": "single",
+      "family": "areas",
+      "code": "chart = vi.Areas(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=True,\n    native={\"legend\": {\"itemGap\": 28}, \"viReadmeProbe\": True})\nchart = chart.customize(legend=\"bottom\")"
+    },
+    {
+      "id": "areas-single-advanced",
+      "api": [
+        "Areas",
+        "customize"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-single-advanced-r.png",
+      "capability": "areas",
+      "level": "advanced",
+      "shape": "single",
+      "family": "areas",
+      "code": "chart <- Areas(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=TRUE,\n  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\nchart <- vi_customize(chart, legend=\"bottom\")"
+    },
+    {
+      "id": "areas-grouped-minimal",
+      "api": [
+        "Areas"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-grouped-minimal-py.png",
+      "capability": "areas",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "areas",
+      "code": "chart = vi.Areas(data=sales, x=\"month\", y=\"amount\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "areas-grouped-minimal",
+      "api": [
+        "Areas"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-grouped-minimal-r.png",
+      "capability": "areas",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "areas",
+      "code": "chart <- Areas(sales, x=\"month\", y=\"amount\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "areas-grouped-common",
+      "api": [
+        "Areas"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-grouped-common-py.png",
+      "capability": "areas",
+      "level": "common",
+      "shape": "grouped",
+      "family": "areas",
+      "code": "chart = vi.Areas(data=sales, x=\"month\", y=[\"amount\", \"plan\"], title=\"Amount and plan\", legend=\"bottom\")"
+    },
+    {
+      "id": "areas-grouped-common",
+      "api": [
+        "Areas"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-grouped-common-r.png",
+      "capability": "areas",
+      "level": "common",
+      "shape": "grouped",
+      "family": "areas",
+      "code": "chart <- Areas(sales, x=\"month\", y=c(\"amount\", \"plan\"), title=\"Amount and plan\", legend=\"bottom\")"
+    },
+    {
+      "id": "areas-grouped-advanced",
+      "api": [
+        "Areas",
+        "layer"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-grouped-advanced-py.png",
+      "capability": "areas",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "areas",
+      "code": "chart = vi.Areas(data=sales, x=\"month\", y=\"amount\", group=\"region\", stacked=True, fill_opacity=0.45, title=\"Stacked regions\", theme=\"ink\")"
+    },
+    {
+      "id": "areas-grouped-advanced",
+      "api": [
+        "Areas",
+        "layer"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-grouped-advanced-r.png",
+      "capability": "areas",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "areas",
+      "code": "chart <- Areas(sales, x=\"month\", y=\"amount\", group=\"region\", stack=\"total\", fill_opacity=0.45, title=\"Stacked regions\", theme=\"ink\")"
+    },
+    {
+      "id": "areas-facet-minimal",
+      "api": [
+        "Areas",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-facet-minimal-py.png",
+      "capability": "areas",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "areas",
+      "code": "chart = vi.Facet(vi.Areas(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "areas-facet-minimal",
+      "api": [
+        "Areas",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-facet-minimal-r.png",
+      "capability": "areas",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "areas",
+      "code": "chart <- Facet(Areas(sales, x=\"month\", y=\"amount\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "areas-facet-common",
+      "api": [
+        "Areas",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-facet-common-py.png",
+      "capability": "areas",
+      "level": "common",
+      "shape": "facet",
+      "family": "areas",
+      "code": "chart = vi.Facet(vi.Areas(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "areas-facet-common",
+      "api": [
+        "Areas",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-facet-common-r.png",
+      "capability": "areas",
+      "level": "common",
+      "shape": "facet",
+      "family": "areas",
+      "code": "chart <- Facet(Areas(sales, x=\"month\", y=\"amount\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "areas-facet-advanced",
+      "api": [
+        "Areas",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-facet-advanced-py.png",
+      "capability": "areas",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "areas",
+      "code": "chart = vi.Facet(vi.Areas(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+    },
+    {
+      "id": "areas-facet-advanced",
+      "api": [
+        "Areas",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/areas-facet-advanced-r.png",
+      "capability": "areas",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "areas",
+      "code": "chart <- Facet(Areas(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+    },
+    {
+      "id": "points-single-minimal",
+      "api": [
+        "Points"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-single-minimal-py.png",
+      "capability": "points",
+      "level": "minimal",
+      "shape": "single",
+      "family": "points",
+      "code": "chart = vi.Points(data=sales, x=\"amount\", y=\"plan\", title=\"Amounts\")"
+    },
+    {
+      "id": "points-single-minimal",
+      "api": [
+        "Points"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-single-minimal-r.png",
+      "capability": "points",
+      "level": "minimal",
+      "shape": "single",
+      "family": "points",
+      "code": "chart <- Points(sales, x=\"amount\", y=\"plan\", title=\"Amounts\")"
+    },
+    {
+      "id": "points-single-common",
+      "api": [
+        "Points"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-single-common-py.png",
+      "capability": "points",
+      "level": "common",
+      "shape": "single",
+      "family": "points",
+      "code": "chart = vi.Points(data=sales, x=\"amount\", y=\"plan\", color_by=\"region\", size_by=\"amount\", title=\"Amount and plan\", x_label=\"Amount\", y_label=\"Plan\")"
+    },
+    {
+      "id": "points-single-common",
+      "api": [
+        "Points"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-single-common-r.png",
+      "capability": "points",
+      "level": "common",
+      "shape": "single",
+      "family": "points",
+      "code": "chart <- Points(sales, x=\"amount\", y=\"plan\", color_by=\"region\", size_by=\"amount\", title=\"Amount and plan\", x_label=\"Amount\", y_label=\"Plan\")"
+    },
+    {
+      "id": "points-single-advanced",
+      "api": [
+        "Points",
+        "customize"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-single-advanced-py.png",
+      "capability": "points",
+      "level": "advanced",
+      "shape": "single",
+      "family": "points",
+      "code": "chart = vi.Points(data=sales, x=\"amount\", y=\"plan\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=True,\n    native={\"legend\": {\"itemGap\": 28}, \"viReadmeProbe\": True})\nchart = chart.customize(legend=\"bottom\")"
+    },
+    {
+      "id": "points-single-advanced",
+      "api": [
+        "Points",
+        "customize"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-single-advanced-r.png",
+      "capability": "points",
+      "level": "advanced",
+      "shape": "single",
+      "family": "points",
+      "code": "chart <- Points(sales, x=\"amount\", y=\"plan\", title=\"Amounts\", theme=\"nocturne\", x_label=\"Month\", y_label=\"Amount\", zoom=TRUE,\n  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\nchart <- vi_customize(chart, legend=\"bottom\")"
+    },
+    {
+      "id": "points-grouped-minimal",
+      "api": [
+        "Points"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-grouped-minimal-py.png",
+      "capability": "points",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "points",
+      "code": "chart = vi.Points(data=sales, x=\"amount\", y=\"plan\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "points-grouped-minimal",
+      "api": [
+        "Points"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-grouped-minimal-r.png",
+      "capability": "points",
+      "level": "minimal",
+      "shape": "grouped",
+      "family": "points",
+      "code": "chart <- Points(sales, x=\"amount\", y=\"plan\", group=\"region\", title=\"By region\")"
+    },
+    {
+      "id": "points-grouped-common",
+      "api": [
+        "Points"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-grouped-common-py.png",
+      "capability": "points",
+      "level": "common",
+      "shape": "grouped",
+      "family": "points",
+      "code": "chart = vi.Points(data=sales, x=\"amount\", y=\"plan\", group=\"region\", title=\"By region\", legend=\"right\", symbol_size=16)"
+    },
+    {
+      "id": "points-grouped-common",
+      "api": [
+        "Points"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-grouped-common-r.png",
+      "capability": "points",
+      "level": "common",
+      "shape": "grouped",
+      "family": "points",
+      "code": "chart <- Points(sales, x=\"amount\", y=\"plan\", group=\"region\", title=\"By region\", legend=\"right\", symbol_size=16)"
+    },
+    {
+      "id": "points-grouped-advanced",
+      "api": [
+        "Points",
+        "layer"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-grouped-advanced-py.png",
+      "capability": "points",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "points",
+      "code": "chart = vi.Points(data=sales, x=\"amount\", y=\"plan\", group=\"region\", title=\"By region\", theme=\"editorial\", zoom=True)"
+    },
+    {
+      "id": "points-grouped-advanced",
+      "api": [
+        "Points",
+        "layer"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-grouped-advanced-r.png",
+      "capability": "points",
+      "level": "advanced",
+      "shape": "grouped",
+      "family": "points",
+      "code": "chart <- Points(sales, x=\"amount\", y=\"plan\", group=\"region\", title=\"By region\", theme=\"editorial\", zoom=TRUE)"
+    },
+    {
+      "id": "points-facet-minimal",
+      "api": [
+        "Points",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-facet-minimal-py.png",
+      "capability": "points",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "points",
+      "code": "chart = vi.Facet(vi.Points(data=sales, x=\"amount\", y=\"plan\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "points-facet-minimal",
+      "api": [
+        "Points",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-facet-minimal-r.png",
+      "capability": "points",
+      "level": "minimal",
+      "shape": "facet",
+      "family": "points",
+      "code": "chart <- Facet(Points(sales, x=\"amount\", y=\"plan\", title=\"Amounts\"), by=\"region\")"
+    },
+    {
+      "id": "points-facet-common",
+      "api": [
+        "Points",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-facet-common-py.png",
+      "capability": "points",
+      "level": "common",
+      "shape": "facet",
+      "family": "points",
+      "code": "chart = vi.Facet(vi.Points(data=sales, x=\"amount\", y=\"plan\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "points-facet-common",
+      "api": [
+        "Points",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-facet-common-r.png",
+      "capability": "points",
+      "level": "common",
+      "shape": "facet",
+      "family": "points",
+      "code": "chart <- Facet(Points(sales, x=\"amount\", y=\"plan\", title=\"Amounts\", y_label=\"Amount\"), by=\"region\", columns=2)"
+    },
+    {
+      "id": "points-facet-advanced",
+      "api": [
+        "Points",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-facet-advanced-py.png",
+      "capability": "points",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "points",
+      "code": "chart = vi.Facet(vi.Points(data=sales, x=\"amount\", y=\"plan\", title=\"Amounts\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+    },
+    {
+      "id": "points-facet-advanced",
+      "api": [
+        "Points",
+        "Facet"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/points-facet-advanced-r.png",
+      "capability": "points",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "points",
+      "code": "chart <- Facet(Points(sales, x=\"amount\", y=\"plan\", title=\"Amounts\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+    },
+    {
+      "id": "pie-minimal",
+      "api": [
+        "Pie"
+      ],
+      "language": "python",
+      "fixture": "pie",
+      "artifact": "man/figures/readme-m6/pie-minimal-py.png",
+      "capability": "pie",
+      "level": "minimal",
+      "shape": "single",
+      "family": "pie",
+      "code": "chart = vi.Pie(data=pie, label=\"name\", value=\"n\", title=\"Shares\")"
+    },
+    {
+      "id": "pie-minimal",
+      "api": [
+        "Pie"
+      ],
+      "language": "r",
+      "fixture": "pie",
+      "artifact": "man/figures/readme-m6/pie-minimal-r.png",
+      "capability": "pie",
+      "level": "minimal",
+      "shape": "single",
+      "family": "pie",
+      "code": "chart <- Pie(pie, label=\"name\", value=\"n\", title=\"Shares\")"
+    },
+    {
+      "id": "pie-common",
+      "api": [
+        "Pie"
+      ],
+      "language": "python",
+      "fixture": "pie",
+      "artifact": "man/figures/readme-m6/pie-common-py.png",
+      "capability": "pie",
+      "level": "common",
+      "shape": "single",
+      "family": "pie",
+      "code": "chart = vi.Pie(data=pie, label=\"name\", value=\"n\", hole=0.55, title=\"Shares\")"
+    },
+    {
+      "id": "pie-common",
+      "api": [
+        "Pie"
+      ],
+      "language": "r",
+      "fixture": "pie",
+      "artifact": "man/figures/readme-m6/pie-common-r.png",
+      "capability": "pie",
+      "level": "common",
+      "shape": "single",
+      "family": "pie",
+      "code": "chart <- Pie(pie, label=\"name\", value=\"n\", hole=0.55, title=\"Shares\")"
+    },
+    {
+      "id": "pie-advanced",
+      "api": [
+        "Pie",
+        "Facet",
+        "Display"
+      ],
+      "language": "python",
+      "fixture": "pie_desk",
+      "artifact": "man/figures/readme-m6/pie-advanced-py.png",
+      "capability": "pie",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "pie",
+      "code": "chart = vi.Facet(vi.Pie(data=pie_desk, label=\"name\", value=\"n\", rose=\"area\", title=\"Shares\"), by=\"desk\")"
+    },
+    {
+      "id": "pie-advanced",
+      "api": [
+        "Pie",
+        "Facet",
+        "Display"
+      ],
+      "language": "r",
+      "fixture": "pie_desk",
+      "artifact": "man/figures/readme-m6/pie-advanced-r.png",
+      "capability": "pie",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "pie",
+      "code": "chart <- Display(Pie(pie_desk[desk==\"A\"], label=\"name\", value=\"n\", rose=\"area\", title=\"Desk A\"), Pie(pie_desk[desk==\"B\"], label=\"name\", value=\"n\", rose=\"area\", title=\"Desk B\"), columns=2)"
+    },
+    {
+      "id": "funnel-minimal",
+      "api": [
+        "Funnel"
+      ],
+      "language": "python",
+      "fixture": "funnel_a",
+      "artifact": "man/figures/readme-m6/funnel-minimal-py.png",
+      "capability": "funnel",
+      "level": "minimal",
+      "shape": "single",
+      "family": "funnel",
+      "code": "chart = vi.Funnel(data=funnel_a, label=\"stage\", value=\"n\", title=\"Stages\")"
+    },
+    {
+      "id": "funnel-minimal",
+      "api": [
+        "Funnel"
+      ],
+      "language": "r",
+      "fixture": "funnel_a",
+      "artifact": "man/figures/readme-m6/funnel-minimal-r.png",
+      "capability": "funnel",
+      "level": "minimal",
+      "shape": "single",
+      "family": "funnel",
+      "code": "chart <- Funnel(funnel_a, label=\"stage\", value=\"n\", title=\"Stages\")"
+    },
+    {
+      "id": "funnel-common",
+      "api": [
+        "Funnel"
+      ],
+      "language": "python",
+      "fixture": "funnel_a",
+      "artifact": "man/figures/readme-m6/funnel-common-py.png",
+      "capability": "funnel",
+      "level": "common",
+      "shape": "single",
+      "family": "funnel",
+      "code": "chart = vi.Funnel(data=funnel_a, label=\"stage\", value=\"n\", sort=\"descending\", title=\"Stages\")"
+    },
+    {
+      "id": "funnel-common",
+      "api": [
+        "Funnel"
+      ],
+      "language": "r",
+      "fixture": "funnel_a",
+      "artifact": "man/figures/readme-m6/funnel-common-r.png",
+      "capability": "funnel",
+      "level": "common",
+      "shape": "single",
+      "family": "funnel",
+      "code": "chart <- Funnel(funnel_a, label=\"stage\", value=\"n\", sort=\"descending\", title=\"Stages\")"
+    },
+    {
+      "id": "funnel-advanced",
+      "api": [
+        "Funnel",
+        "Display"
+      ],
+      "language": "python",
+      "fixture": "funnel_a",
+      "artifact": "man/figures/readme-m6/funnel-advanced-py.png",
+      "capability": "funnel",
+      "level": "advanced",
+      "shape": "composition",
+      "family": "funnel",
+      "code": "chart = vi.Display(vi.Funnel(data=funnel_a, label=\"stage\", value=\"n\", title=\"Desk A\"), vi.Funnel(data=funnel_b, label=\"stage\", value=\"n\", title=\"Desk B\"), columns=2, titles=[\"Desk A\", \"Desk B\"])"
+    },
+    {
+      "id": "funnel-advanced",
+      "api": [
+        "Funnel",
+        "Display"
+      ],
+      "language": "r",
+      "fixture": "funnel_a",
+      "artifact": "man/figures/readme-m6/funnel-advanced-r.png",
+      "capability": "funnel",
+      "level": "advanced",
+      "shape": "composition",
+      "family": "funnel",
+      "code": "chart <- Display(Funnel(funnel_a, label=\"stage\", value=\"n\", title=\"Desk A\"), Funnel(funnel_b, label=\"stage\", value=\"n\", title=\"Desk B\"), columns=2)"
+    },
+    {
+      "id": "gauge-minimal",
+      "api": [
+        "Gauge"
+      ],
+      "language": "python",
+      "fixture": "gauge",
+      "artifact": "man/figures/readme-m6/gauge-minimal-py.png",
+      "capability": "gauge",
+      "level": "minimal",
+      "shape": "single",
+      "family": "gauge",
+      "code": "chart = vi.Gauge(data=gauge, value=\"reading\", label=\"name\", min=-10, max=40, title=\"Temperature\")"
+    },
+    {
+      "id": "gauge-minimal",
+      "api": [
+        "Gauge"
+      ],
+      "language": "r",
+      "fixture": "gauge",
+      "artifact": "man/figures/readme-m6/gauge-minimal-r.png",
+      "capability": "gauge",
+      "level": "minimal",
+      "shape": "single",
+      "family": "gauge",
+      "code": "chart <- Gauge(gauge, value=\"reading\", label=\"name\", min=-10, max=40, title=\"Temperature\")"
+    },
+    {
+      "id": "gauge-common",
+      "api": [
+        "Gauge"
+      ],
+      "language": "python",
+      "fixture": "gauges",
+      "artifact": "man/figures/readme-m6/gauge-common-py.png",
+      "capability": "gauge",
+      "level": "common",
+      "shape": "grouped",
+      "family": "gauge",
+      "code": "chart = vi.Gauge(data=gauges, value=\"reading\", label=\"name\", min=-10, max=40, title=\"Sites\")"
+    },
+    {
+      "id": "gauge-common",
+      "api": [
+        "Gauge"
+      ],
+      "language": "r",
+      "fixture": "gauges",
+      "artifact": "man/figures/readme-m6/gauge-common-r.png",
+      "capability": "gauge",
+      "level": "common",
+      "shape": "grouped",
+      "family": "gauge",
+      "code": "chart <- Gauge(gauges, value=\"reading\", label=\"name\", min=-10, max=40, title=\"Sites\")"
+    },
+    {
+      "id": "gauge-advanced",
+      "api": [
+        "Gauge"
+      ],
+      "language": "python",
+      "fixture": "gauge",
+      "artifact": "man/figures/readme-m6/gauge-advanced-py.png",
+      "capability": "gauge",
+      "level": "advanced",
+      "shape": "single",
+      "family": "gauge",
+      "code": "chart = vi.Gauge(data=gauge, value=\"reading\", label=\"name\", min=-10, max=40, title=\"Temperature\", native={\"series\": [{\"axisLine\": {\"lineStyle\": {\"width\": 14}}}]})"
+    },
+    {
+      "id": "gauge-advanced",
+      "api": [
+        "Gauge"
+      ],
+      "language": "r",
+      "fixture": "gauge",
+      "artifact": "man/figures/readme-m6/gauge-advanced-r.png",
+      "capability": "gauge",
+      "level": "advanced",
+      "shape": "single",
+      "family": "gauge",
+      "code": "chart <- Gauge(gauge, value=\"reading\", label=\"name\", min=-10, max=40, title=\"Temperature\", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))"
+    },
+    {
+      "id": "histogram-minimal",
+      "api": [
+        "Histogram"
+      ],
+      "language": "python",
+      "fixture": "hist",
+      "artifact": "man/figures/readme-m6/histogram-minimal-py.png",
+      "capability": "histogram",
+      "level": "minimal",
+      "shape": "single",
+      "family": "histogram",
+      "code": "chart = vi.Histogram(data=hist, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\")"
+    },
+    {
+      "id": "histogram-minimal",
+      "api": [
+        "Histogram"
+      ],
+      "language": "r",
+      "fixture": "hist",
+      "artifact": "man/figures/readme-m6/histogram-minimal-r.png",
+      "capability": "histogram",
+      "level": "minimal",
+      "shape": "single",
+      "family": "histogram",
+      "code": "chart <- Histogram(hist, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\")"
+    },
+    {
+      "id": "histogram-common",
+      "api": [
+        "Histogram"
+      ],
+      "language": "python",
+      "fixture": "hist",
+      "artifact": "man/figures/readme-m6/histogram-common-py.png",
+      "capability": "histogram",
+      "level": "common",
+      "shape": "single",
+      "family": "histogram",
+      "code": "chart = vi.Histogram(data=hist, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\").customize(x_label=\"Bin\", y_label=\"Count\")"
+    },
+    {
+      "id": "histogram-common",
+      "api": [
+        "Histogram"
+      ],
+      "language": "r",
+      "fixture": "hist",
+      "artifact": "man/figures/readme-m6/histogram-common-r.png",
+      "capability": "histogram",
+      "level": "common",
+      "shape": "single",
+      "family": "histogram",
+      "code": "chart <- vi_customize(Histogram(hist, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\"), x_label=\"Bin\", y_label=\"Count\")"
+    },
+    {
+      "id": "histogram-facet",
+      "api": [
+        "Histogram",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "hist_site",
+      "artifact": "man/figures/readme-m6/histogram-facet-py.png",
+      "capability": "histogram",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "histogram",
+      "code": "chart = vi.Facet(vi.Histogram(data=hist_site, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\"), by=\"site\")"
+    },
+    {
+      "id": "boxes-minimal",
+      "api": [
+        "Boxes"
+      ],
+      "language": "python",
+      "fixture": "boxes",
+      "artifact": "man/figures/readme-m6/boxes-minimal-py.png",
+      "capability": "boxes",
+      "level": "minimal",
+      "shape": "single",
+      "family": "boxes",
+      "code": "chart = vi.Boxes(data=boxes, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\")"
+    },
+    {
+      "id": "boxes-minimal",
+      "api": [
+        "Boxes"
+      ],
+      "language": "r",
+      "fixture": "boxes",
+      "artifact": "man/figures/readme-m6/boxes-minimal-r.png",
+      "capability": "boxes",
+      "level": "minimal",
+      "shape": "single",
+      "family": "boxes",
+      "code": "chart <- Boxes(boxes, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\")"
+    },
+    {
+      "id": "boxes-common",
+      "api": [
+        "Boxes"
+      ],
+      "language": "python",
+      "fixture": "boxes",
+      "artifact": "man/figures/readme-m6/boxes-common-py.png",
+      "capability": "boxes",
+      "level": "common",
+      "shape": "single",
+      "family": "boxes",
+      "code": "chart = vi.Boxes(data=boxes, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\").customize(y_label=\"Value\")"
+    },
+    {
+      "id": "boxes-common",
+      "api": [
+        "Boxes"
+      ],
+      "language": "r",
+      "fixture": "boxes",
+      "artifact": "man/figures/readme-m6/boxes-common-r.png",
+      "capability": "boxes",
+      "level": "common",
+      "shape": "single",
+      "family": "boxes",
+      "code": "chart <- vi_customize(Boxes(boxes, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\"), y_label=\"Value\")"
+    },
+    {
+      "id": "boxes-facet",
+      "api": [
+        "Boxes",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "boxes_lab",
+      "artifact": "man/figures/readme-m6/boxes-facet-py.png",
+      "capability": "boxes",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "boxes",
+      "code": "chart = vi.Facet(vi.Boxes(data=boxes_lab, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\"), by=\"lab\")"
+    },
+    {
+      "id": "distribution-minimal",
+      "api": [
+        "Distribution"
+      ],
+      "language": "python",
+      "fixture": "dens",
+      "artifact": "man/figures/readme-m6/distribution-minimal-py.png",
+      "capability": "distribution",
+      "level": "minimal",
+      "shape": "single",
+      "family": "distribution",
+      "code": "chart = vi.Distribution(data=dens, x=\"x\", y=\"y\", kind=\"density\", title=\"Curve\")"
+    },
+    {
+      "id": "distribution-minimal",
+      "api": [
+        "Distribution"
+      ],
+      "language": "r",
+      "fixture": "dens",
+      "artifact": "man/figures/readme-m6/distribution-minimal-r.png",
+      "capability": "distribution",
+      "level": "minimal",
+      "shape": "single",
+      "family": "distribution",
+      "code": "chart <- vi_distribution(vi_prepare_distribution(dens, \"density\"), \"density\", title=\"Curve\")"
+    },
+    {
+      "id": "distribution-group",
+      "api": [
+        "Distribution"
+      ],
+      "language": "python",
+      "fixture": "dens_series",
+      "artifact": "man/figures/readme-m6/distribution-group-py.png",
+      "capability": "distribution",
+      "level": "common",
+      "shape": "grouped",
+      "family": "distribution",
+      "code": "chart = vi.Distribution(data=dens_series, x=\"x\", y=\"y\", group=\"series\", kind=\"density\", title=\"Curves\")"
+    },
+    {
+      "id": "distribution-facet",
+      "api": [
+        "Distribution",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "dens_series",
+      "artifact": "man/figures/readme-m6/distribution-facet-py.png",
+      "capability": "distribution",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "distribution",
+      "code": "chart = vi.Facet(vi.Distribution(data=dens_series, x=\"x\", y=\"y\", kind=\"density\", title=\"Curve\"), by=\"series\")"
+    },
+    {
+      "id": "heatmap-minimal",
+      "api": [
+        "Heatmap"
+      ],
+      "language": "python",
+      "fixture": "heat",
+      "artifact": "man/figures/readme-m6/heatmap-minimal-py.png",
+      "capability": "heatmap",
+      "level": "minimal",
+      "shape": "single",
+      "family": "heatmap",
+      "code": "chart = vi.Heatmap(data=heat, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\")"
+    },
+    {
+      "id": "heatmap-minimal",
+      "api": [
+        "Heatmap"
+      ],
+      "language": "r",
+      "fixture": "heat",
+      "artifact": "man/figures/readme-m6/heatmap-minimal-r.png",
+      "capability": "heatmap",
+      "level": "minimal",
+      "shape": "single",
+      "family": "heatmap",
+      "code": "chart <- Heatmap(heat, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\")"
+    },
+    {
+      "id": "heatmap-common",
+      "api": [
+        "Heatmap"
+      ],
+      "language": "python",
+      "fixture": "heat",
+      "artifact": "man/figures/readme-m6/heatmap-common-py.png",
+      "capability": "heatmap",
+      "level": "common",
+      "shape": "single",
+      "family": "heatmap",
+      "code": "chart = vi.Heatmap(data=heat, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\").customize(x_label=\"Column\", y_label=\"Row\")"
+    },
+    {
+      "id": "heatmap-common",
+      "api": [
+        "Heatmap"
+      ],
+      "language": "r",
+      "fixture": "heat",
+      "artifact": "man/figures/readme-m6/heatmap-common-r.png",
+      "capability": "heatmap",
+      "level": "common",
+      "shape": "single",
+      "family": "heatmap",
+      "code": "chart <- vi_customize(Heatmap(heat, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\"), x_label=\"Column\", y_label=\"Row\")"
+    },
+    {
+      "id": "heatmap-facet",
+      "api": [
+        "Heatmap",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "heat_block",
+      "artifact": "man/figures/readme-m6/heatmap-facet-py.png",
+      "capability": "heatmap",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "heatmap",
+      "code": "chart = vi.Facet(vi.Heatmap(data=heat_block, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\"), by=\"block\")"
+    },
+    {
+      "id": "candles-minimal",
+      "api": [
+        "Candles"
+      ],
+      "language": "python",
+      "fixture": "candles",
+      "artifact": "man/figures/readme-m6/candles-minimal-py.png",
+      "capability": "candles",
+      "level": "minimal",
+      "shape": "single",
+      "family": "candles",
+      "code": "chart = vi.Candles(data=candles, x=\"day\", title=\"Sessions\")"
+    },
+    {
+      "id": "candles-minimal",
+      "api": [
+        "Candles"
+      ],
+      "language": "r",
+      "fixture": "candles",
+      "artifact": "man/figures/readme-m6/candles-minimal-r.png",
+      "capability": "candles",
+      "level": "minimal",
+      "shape": "single",
+      "family": "candles",
+      "code": "chart <- Candles(candles, x=\"day\", title=\"Sessions\")"
+    },
+    {
+      "id": "candles-common",
+      "api": [
+        "Candles"
+      ],
+      "language": "python",
+      "fixture": "candles",
+      "artifact": "man/figures/readme-m6/candles-common-py.png",
+      "capability": "candles",
+      "level": "common",
+      "shape": "single",
+      "family": "candles",
+      "code": "chart = vi.Candles(data=candles, x=\"day\", title=\"Sessions\").customize(y_label=\"Price\")"
+    },
+    {
+      "id": "candles-common",
+      "api": [
+        "Candles"
+      ],
+      "language": "r",
+      "fixture": "candles",
+      "artifact": "man/figures/readme-m6/candles-common-r.png",
+      "capability": "candles",
+      "level": "common",
+      "shape": "single",
+      "family": "candles",
+      "code": "chart <- vi_customize(Candles(candles, x=\"day\", title=\"Sessions\"), y_label=\"Price\")"
+    },
+    {
+      "id": "candles-facet",
+      "api": [
+        "Candles",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "candles_book",
+      "artifact": "man/figures/readme-m6/candles-facet-py.png",
+      "capability": "candles",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "candles",
+      "code": "chart = vi.Facet(vi.Candles(data=candles_book, x=\"day\", title=\"Sessions\"), by=\"book\")"
+    },
+    {
+      "id": "forest-minimal",
+      "api": [
+        "Forest"
+      ],
+      "language": "python",
+      "fixture": "forest",
+      "artifact": "man/figures/readme-m6/forest-minimal-py.png",
+      "capability": "forest",
+      "level": "minimal",
+      "shape": "single",
+      "family": "forest",
+      "code": "chart = vi.Forest(data=forest, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", title=\"Intervals\")"
+    },
+    {
+      "id": "forest-minimal",
+      "api": [
+        "Forest"
+      ],
+      "language": "r",
+      "fixture": "forest",
+      "artifact": "man/figures/readme-m6/forest-minimal-r.png",
+      "capability": "forest",
+      "level": "minimal",
+      "shape": "single",
+      "family": "forest",
+      "code": "chart <- Forest(forest, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", title=\"Intervals\")"
+    },
+    {
+      "id": "forest-common",
+      "api": [
+        "Forest"
+      ],
+      "language": "python",
+      "fixture": "forest",
+      "artifact": "man/figures/readme-m6/forest-common-py.png",
+      "capability": "forest",
+      "level": "common",
+      "shape": "single",
+      "family": "forest",
+      "code": "chart = vi.Forest(data=forest, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", reference=0, title=\"Intervals\")"
+    },
+    {
+      "id": "forest-common",
+      "api": [
+        "Forest"
+      ],
+      "language": "r",
+      "fixture": "forest",
+      "artifact": "man/figures/readme-m6/forest-common-r.png",
+      "capability": "forest",
+      "level": "common",
+      "shape": "single",
+      "family": "forest",
+      "code": "chart <- Forest(forest, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", reference=0, title=\"Intervals\")"
+    },
+    {
+      "id": "forest-facet",
+      "api": [
+        "Forest",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "forest_study",
+      "artifact": "man/figures/readme-m6/forest-facet-py.png",
+      "capability": "forest",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "forest",
+      "code": "chart = vi.Facet(vi.Forest(data=forest_study, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", title=\"Intervals\"), by=\"study\")"
+    },
+    {
+      "id": "treemap-minimal",
+      "api": [
+        "Treemap"
+      ],
+      "language": "python",
+      "fixture": "tree",
+      "artifact": "man/figures/readme-m6/treemap-minimal-py.png",
+      "capability": "treemap",
+      "level": "minimal",
+      "shape": "single",
+      "family": "hierarchy",
+      "code": "chart = vi.Treemap(data=tree, roots=[\"root\"], label=\"label\", title=\"Tree\")"
+    },
+    {
+      "id": "treemap-minimal",
+      "api": [
+        "Treemap"
+      ],
+      "language": "r",
+      "fixture": "tree",
+      "artifact": "man/figures/readme-m6/treemap-minimal-r.png",
+      "capability": "treemap",
+      "level": "minimal",
+      "shape": "single",
+      "family": "hierarchy",
+      "code": "chart <- Treemap(tree, roots=\"root\", label=\"label\", title=\"Tree\")"
+    },
+    {
+      "id": "sunburst-common",
+      "api": [
+        "Sunburst"
+      ],
+      "language": "python",
+      "fixture": "tree",
+      "artifact": "man/figures/readme-m6/sunburst-common-py.png",
+      "capability": "sunburst",
+      "level": "common",
+      "shape": "single",
+      "family": "hierarchy",
+      "code": "chart = vi.Sunburst(data=tree, roots=[\"root\"], label=\"label\", title=\"Rings\")"
+    },
+    {
+      "id": "sunburst-common",
+      "api": [
+        "Sunburst"
+      ],
+      "language": "r",
+      "fixture": "tree",
+      "artifact": "man/figures/readme-m6/sunburst-common-r.png",
+      "capability": "sunburst",
+      "level": "common",
+      "shape": "single",
+      "family": "hierarchy",
+      "code": "chart <- Sunburst(tree, roots=\"root\", label=\"label\", title=\"Rings\")"
+    },
+    {
+      "id": "treemap-advanced",
+      "api": [
+        "Treemap"
+      ],
+      "language": "python",
+      "fixture": "tree",
+      "artifact": "man/figures/readme-m6/treemap-advanced-py.png",
+      "capability": "treemap",
+      "level": "advanced",
+      "shape": "single",
+      "family": "hierarchy",
+      "code": "chart = vi.Treemap(data=tree, roots=[\"root\"], label=\"label\", title=\"Tree\", native={\"tooltip\": {\"formatter\": \"{b}: {c}\"}})"
+    },
+    {
+      "id": "treemap-advanced",
+      "api": [
+        "Treemap"
+      ],
+      "language": "r",
+      "fixture": "tree",
+      "artifact": "man/figures/readme-m6/treemap-advanced-r.png",
+      "capability": "treemap",
+      "level": "advanced",
+      "shape": "single",
+      "family": "hierarchy",
+      "code": "chart <- Treemap(tree, roots=\"root\", label=\"label\", title=\"Tree\", native=list(tooltip=list(formatter=\"{b}: {c}\")))"
+    },
+    {
+      "id": "parallel-minimal",
+      "api": [
+        "Parallel"
+      ],
+      "language": "python",
+      "fixture": "par",
+      "artifact": "man/figures/readme-m6/parallel-minimal-py.png",
+      "capability": "parallel",
+      "level": "minimal",
+      "shape": "single",
+      "family": "parallel",
+      "code": "chart = vi.Parallel(data=par, variables=[\"alpha\", \"beta\"], id=\"id\", title=\"Axes\")"
+    },
+    {
+      "id": "parallel-minimal",
+      "api": [
+        "Parallel"
+      ],
+      "language": "r",
+      "fixture": "par",
+      "artifact": "man/figures/readme-m6/parallel-minimal-r.png",
+      "capability": "parallel",
+      "level": "minimal",
+      "shape": "single",
+      "family": "parallel",
+      "code": "chart <- Parallel(par, variables=c(\"alpha\", \"beta\"), id=\"id\", title=\"Axes\")"
+    },
+    {
+      "id": "parallel-group",
+      "api": [
+        "Parallel"
+      ],
+      "language": "python",
+      "fixture": "par_group",
+      "artifact": "man/figures/readme-m6/parallel-group-py.png",
+      "capability": "parallel",
+      "level": "common",
+      "shape": "grouped",
+      "family": "parallel",
+      "code": "chart = vi.Parallel(data=par_group, variables=[\"alpha\", \"beta\"], id=\"id\", group=\"cohort\", title=\"Axes\")"
+    },
+    {
+      "id": "parallel-group",
+      "api": [
+        "Parallel"
+      ],
+      "language": "r",
+      "fixture": "par_group",
+      "artifact": "man/figures/readme-m6/parallel-group-r.png",
+      "capability": "parallel",
+      "level": "common",
+      "shape": "grouped",
+      "family": "parallel",
+      "code": "chart <- Parallel(par_group, variables=c(\"alpha\", \"beta\"), id=\"id\", group=\"cohort\", title=\"Axes\")"
+    },
+    {
+      "id": "parallel-facet",
+      "api": [
+        "Parallel",
+        "Facet"
+      ],
+      "language": "python",
+      "fixture": "par_group",
+      "artifact": "man/figures/readme-m6/parallel-facet-py.png",
+      "capability": "parallel",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "parallel",
+      "code": "chart = vi.Facet(vi.Parallel(data=par_group, variables=[\"alpha\", \"beta\"], id=\"id\", title=\"Axes\"), by=\"cohort\")"
+    },
+    {
+      "id": "diagnostics-minimal",
+      "api": [
+        "Diagnostics"
+      ],
+      "language": "python",
+      "fixture": "diag",
+      "artifact": "man/figures/readme-m6/diagnostics-minimal-py.png",
+      "capability": "diagnostics",
+      "level": "minimal",
+      "shape": "single",
+      "family": "diagnostics",
+      "code": "chart = vi.Diagnostics(data=diag, x=\"fitted\", y=\"residual\", title=\"Residuals\")"
+    },
+    {
+      "id": "diagnostics-minimal",
+      "api": [
+        "Diagnostics"
+      ],
+      "language": "r",
+      "fixture": "diag",
+      "artifact": "man/figures/readme-m6/diagnostics-minimal-r.png",
+      "capability": "diagnostics",
+      "level": "minimal",
+      "shape": "single",
+      "family": "diagnostics",
+      "code": "chart <- Diagnostics(diag, x=\"fitted\", y=\"residual\", title=\"Residuals\")"
+    },
+    {
+      "id": "diagnostics-common",
+      "api": [
+        "Diagnostics"
+      ],
+      "language": "python",
+      "fixture": "diag",
+      "artifact": "man/figures/readme-m6/diagnostics-common-py.png",
+      "capability": "diagnostics",
+      "level": "common",
+      "shape": "single",
+      "family": "diagnostics",
+      "code": "chart = vi.Diagnostics(data=diag, x=\"fitted\", y=\"residual\", kind=\"residuals\", title=\"Residuals\").customize(x_label=\"Fitted\", y_label=\"Residual\")"
+    },
+    {
+      "id": "diagnostics-common",
+      "api": [
+        "Diagnostics"
+      ],
+      "language": "r",
+      "fixture": "diag",
+      "artifact": "man/figures/readme-m6/diagnostics-common-r.png",
+      "capability": "diagnostics",
+      "level": "common",
+      "shape": "single",
+      "family": "diagnostics",
+      "code": "chart <- vi_customize(Diagnostics(diag, x=\"fitted\", y=\"residual\", kind=\"residuals\", title=\"Residuals\"), x_label=\"Fitted\", y_label=\"Residual\")"
+    },
+    {
+      "id": "diagnostics-advanced",
+      "api": [
+        "Diagnostics"
+      ],
+      "language": "python",
+      "fixture": "diag",
+      "artifact": "man/figures/readme-m6/diagnostics-advanced-py.png",
+      "capability": "diagnostics",
+      "level": "advanced",
+      "shape": "single",
+      "family": "diagnostics",
+      "code": "chart = vi.Diagnostics(data=diag, x=\"fitted\", y=\"residual\", title=\"Residuals\", native={\"series\": [{\"symbolSize\": 16}]})"
+    },
+    {
+      "id": "diagnostics-advanced",
+      "api": [
+        "Diagnostics"
+      ],
+      "language": "r",
+      "fixture": "diag",
+      "artifact": "man/figures/readme-m6/diagnostics-advanced-r.png",
+      "capability": "diagnostics",
+      "level": "advanced",
+      "shape": "single",
+      "family": "diagnostics",
+      "code": "chart <- Diagnostics(diag, x=\"fitted\", y=\"residual\", title=\"Residuals\", native=list(series=list(list(symbolSize=16))))"
+    },
+    {
+      "id": "surface-minimal",
+      "api": [
+        "Surface3D"
+      ],
+      "language": "python",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/surface-minimal-py.png",
+      "capability": "surface3d",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart = vi.Surface3D(data=surf, x=\"x\", y=\"y\", z=\"z\", title=\"Grid\")"
+    },
+    {
+      "id": "surface-minimal",
+      "api": [
+        "Surface3D"
+      ],
+      "language": "r",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/surface-minimal-r.png",
+      "capability": "surface3d",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- Surface3D(surf, x=\"x\", y=\"y\", z=\"z\", title=\"Grid\")"
+    },
+    {
+      "id": "points3d-common",
+      "api": [
+        "Points3D"
+      ],
+      "language": "python",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/points3d-common-py.png",
+      "capability": "points3d",
+      "level": "common",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart = vi.Points3D(data=surf, x=\"x\", y=\"y\", z=\"z\", title=\"Points\")"
+    },
+    {
+      "id": "points3d-common",
+      "api": [
+        "Points3D"
+      ],
+      "language": "r",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/points3d-common-r.png",
+      "capability": "points3d",
+      "level": "common",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- vi_points_3d(surf, x=\"x\", y=\"y\", z=\"z\", title=\"Points\")"
+    },
+    {
+      "id": "path3d-advanced",
+      "api": [
+        "Path3D"
+      ],
+      "language": "python",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/path3d-advanced-py.png",
+      "capability": "path3d",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart = vi.Path3D(data=surf, x=\"x\", y=\"y\", z=\"z\", title=\"Path\")"
+    },
+    {
+      "id": "path3d-advanced",
+      "api": [
+        "Path3D"
+      ],
+      "language": "r",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/path3d-advanced-r.png",
+      "capability": "path3d",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- vi_path_3d(surf_path, x=\"x\", y=\"y\", z=\"z\", path=\"path\", title=\"Path\")"
+    },
+    {
+      "id": "vectors3d",
+      "api": [
+        "Vectors3D"
+      ],
+      "language": "python",
+      "fixture": "vecs",
+      "artifact": "man/figures/readme-m6/vectors3d-py.png",
+      "capability": "vectors3d",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart = vi.Vectors3D(data=vecs, x=\"x\", y=\"y\", z=\"z\", xend=\"xend\", yend=\"yend\", zend=\"zend\", title=\"Vector\")"
+    },
+    {
+      "id": "vectors3d",
+      "api": [
+        "Vectors3D"
+      ],
+      "language": "r",
+      "fixture": "vecs",
+      "artifact": "man/figures/readme-m6/vectors3d-r.png",
+      "capability": "vectors3d",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- vi_vectors_3d(vecs, x=\"x\", y=\"y\", z=\"z\", xend=\"xend\", yend=\"yend\", zend=\"zend\", title=\"Vector\")"
+    },
+    {
+      "id": "vectors-planar",
+      "api": [
+        "Vectors"
+      ],
+      "language": "r",
+      "fixture": "plane",
+      "artifact": "man/figures/readme-m6/vectors-planar-r.png",
+      "capability": "vectors",
+      "level": "common",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- Vectors(plane, x=\"x\", y=\"y\", xend=\"xend\", yend=\"yend\", title=\"Vectors\")"
+    },
+    {
+      "id": "surface-views",
+      "api": [
+        "SurfaceViews"
+      ],
+      "language": "r",
+      "fixture": "surf",
+      "artifact": "man/figures/readme-m6/surface-views-r.png",
+      "capability": "surface-views",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- SurfaceViews(surf, x=\"x\", y=\"y\", z=\"z\")"
+    },
+    {
+      "id": "ternary",
+      "api": [
+        "Ternary"
+      ],
+      "language": "r",
+      "fixture": "tern",
+      "artifact": "man/figures/readme-m6/ternary-r.png",
+      "capability": "ternary",
+      "level": "analytical",
+      "shape": "analytical",
+      "family": "surface",
+      "code": "chart <- Ternary(tern, a=\"a\", b=\"b\", c=\"c\")"
+    },
+    {
+      "id": "network-minimal",
+      "api": [
+        "Network"
+      ],
+      "language": "python",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/network-minimal-py.png",
+      "capability": "network",
+      "level": "minimal",
+      "shape": "single",
+      "family": "network",
+      "code": "chart = vi.Network(nodes, links, title=\"Links\")"
+    },
+    {
+      "id": "network-minimal",
+      "api": [
+        "Network"
+      ],
+      "language": "r",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/network-minimal-r.png",
+      "capability": "network",
+      "level": "minimal",
+      "shape": "single",
+      "family": "network",
+      "code": "chart <- Network(nodes, links, title=\"Links\")"
+    },
+    {
+      "id": "network-common",
+      "api": [
+        "Network"
+      ],
+      "language": "python",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/network-common-py.png",
+      "capability": "network",
+      "level": "common",
+      "shape": "single",
+      "family": "network",
+      "code": "chart = vi.Network(nodes, links, value=\"value\", layout=\"circular\", title=\"Links\")"
+    },
+    {
+      "id": "network-common",
+      "api": [
+        "Network"
+      ],
+      "language": "r",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/network-common-r.png",
+      "capability": "network",
+      "level": "common",
+      "shape": "single",
+      "family": "network",
+      "code": "chart <- Network(nodes, links, weight=\"value\", layout=\"circular\", title=\"Links\")"
+    },
+    {
+      "id": "sankey-advanced",
+      "api": [
+        "Sankey"
+      ],
+      "language": "python",
+      "fixture": "links",
+      "artifact": "man/figures/readme-m6/sankey-advanced-py.png",
+      "capability": "sankey",
+      "level": "advanced",
+      "shape": "single",
+      "family": "network",
+      "code": "chart = vi.Sankey(data=links, source=\"source\", target=\"target\", value=\"value\", title=\"Flow\")"
+    },
+    {
+      "id": "sankey-advanced",
+      "api": [
+        "Sankey"
+      ],
+      "language": "r",
+      "fixture": "links",
+      "artifact": "man/figures/readme-m6/sankey-advanced-r.png",
+      "capability": "sankey",
+      "level": "advanced",
+      "shape": "single",
+      "family": "network",
+      "code": "chart <- Sankey(links, source=\"source\", target=\"target\", value=\"value\", title=\"Flow\")"
+    },
+    {
+      "id": "scene-minimal",
+      "api": [
+        "Scene"
+      ],
+      "language": "python",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/scene-minimal-py.png",
+      "capability": "scene",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "scene",
+      "code": "chart = vi.Scene(nodes, links, title=\"Scene\")"
+    },
+    {
+      "id": "scene-minimal",
+      "api": [
+        "Scene"
+      ],
+      "language": "r",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/scene-minimal-r.png",
+      "capability": "scene",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "scene",
+      "code": "chart <- Scene(nodes, links, title=\"Scene\")"
+    },
+    {
+      "id": "scene-common",
+      "api": [
+        "Scene"
+      ],
+      "language": "python",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/scene-common-py.png",
+      "capability": "scene",
+      "level": "common",
+      "shape": "analytical",
+      "family": "scene",
+      "code": "chart = vi.Scene(nodes, links, value=\"value\", title=\"Scene\")"
+    },
+    {
+      "id": "scene-common",
+      "api": [
+        "Scene"
+      ],
+      "language": "r",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/scene-common-r.png",
+      "capability": "scene",
+      "level": "common",
+      "shape": "analytical",
+      "family": "scene",
+      "code": "chart <- Scene(nodes, links, title=\"Scene\")"
+    },
+    {
+      "id": "scene-advanced",
+      "api": [
+        "Scene"
+      ],
+      "language": "python",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/scene-advanced-py.png",
+      "capability": "scene",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "scene",
+      "code": "chart = vi.Scene(nodes, links, value=\"value\", layout=\"circular\", title=\"Scene\")"
+    },
+    {
+      "id": "scene-advanced",
+      "api": [
+        "Scene"
+      ],
+      "language": "r",
+      "fixture": "nodes",
+      "artifact": "man/figures/readme-m6/scene-advanced-r.png",
+      "capability": "scene",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "scene",
+      "code": "chart <- Scene(nodes, links, layout=\"layered\", title=\"Scene\")"
+    },
+    {
+      "id": "transitions-minimal",
+      "api": [
+        "Transitions"
+      ],
+      "language": "python",
+      "fixture": "states",
+      "artifact": "man/figures/readme-m6/transitions-minimal-py.png",
+      "capability": "transitions",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "transitions",
+      "code": "chart = vi.Transitions(states, trans, value=\"value\", title=\"States\")"
+    },
+    {
+      "id": "transitions-minimal",
+      "api": [
+        "Transitions"
+      ],
+      "language": "r",
+      "fixture": "states",
+      "artifact": "man/figures/readme-m6/transitions-minimal-r.png",
+      "capability": "transitions",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "transitions",
+      "code": "chart <- Transitions(states, trans_r)"
+    },
+    {
+      "id": "transitions-common",
+      "api": [
+        "TransitionBoard",
+        "Transitions"
+      ],
+      "language": "python",
+      "fixture": "states",
+      "artifact": "man/figures/readme-m6/transitions-common-py.png",
+      "capability": "transitions",
+      "level": "common",
+      "shape": "analytical",
+      "family": "transitions",
+      "code": "chart = vi.TransitionBoard(states, trans, value=\"value\", title=\"States\")"
+    },
+    {
+      "id": "transitions-common",
+      "api": [
+        "TransitionBoard",
+        "Transitions"
+      ],
+      "language": "r",
+      "fixture": "states",
+      "artifact": "man/figures/readme-m6/transitions-common-r.png",
+      "capability": "transitions",
+      "level": "common",
+      "shape": "analytical",
+      "family": "transitions",
+      "code": "chart <- Transitions(states, trans_r, display=\"tabs\")"
+    },
+    {
+      "id": "transitions-advanced",
+      "api": [
+        "Transitions"
+      ],
+      "language": "r",
+      "fixture": "states",
+      "artifact": "man/figures/readme-m6/transitions-advanced-r.png",
+      "capability": "transitions",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "transitions",
+      "code": "chart <- Transitions(states, trans_r, focus=\"a\")"
+    },
+    {
+      "id": "evolution-minimal",
+      "api": [
+        "Evolution"
+      ],
+      "language": "python",
+      "fixture": "evo",
+      "artifact": "man/figures/readme-m6/evolution-minimal-py.png",
+      "capability": "evolution",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "evolution",
+      "code": "chart = vi.Evolution(data=evo, x=\"x\", y=\"y\", time=\"t\", keys=\"id\", title=\"States\")"
+    },
+    {
+      "id": "evolution-minimal",
+      "api": [
+        "Evolution"
+      ],
+      "language": "r",
+      "fixture": "evo",
+      "artifact": "man/figures/readme-m6/evolution-minimal-r.png",
+      "capability": "evolution",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "evolution",
+      "code": "chart <- Evolution(evo, x=\"x\", y=\"y\", time=\"t\", keys=\"id\", title=\"States\")"
+    },
+    {
+      "id": "evolution-common",
+      "api": [
+        "Evolution"
+      ],
+      "language": "python",
+      "fixture": "evo",
+      "artifact": "man/figures/readme-m6/evolution-common-py.png",
+      "capability": "evolution",
+      "level": "common",
+      "shape": "analytical",
+      "family": "evolution",
+      "code": "chart = vi.Evolution(data=evo, x=\"x\", y=\"y\", time=\"t\", keys=\"id\", type=\"bar\", interval=1500, title=\"States\")"
+    },
+    {
+      "id": "evolution-common",
+      "api": [
+        "Evolution"
+      ],
+      "language": "r",
+      "fixture": "evo",
+      "artifact": "man/figures/readme-m6/evolution-common-r.png",
+      "capability": "evolution",
+      "level": "common",
+      "shape": "analytical",
+      "family": "evolution",
+      "code": "chart <- Evolution(evo, x=\"x\", y=\"y\", time=\"t\", keys=\"id\", type=\"bar\", interval=1500, title=\"States\")"
+    },
+    {
+      "id": "evolution-advanced",
+      "api": [
+        "Evolution"
+      ],
+      "language": "python",
+      "fixture": "panel",
+      "artifact": "man/figures/readme-m6/evolution-advanced-py.png",
+      "capability": "evolution",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "evolution",
+      "code": "chart = vi.Evolution(data=panel, x=\"region\", y=\"amount\", time=\"month\", keys=\"region\", scenario=\"scenario\", emphasize=\"change\", title=\"Amount\")"
+    },
+    {
+      "id": "evolution-advanced",
+      "api": [
+        "Evolution"
+      ],
+      "language": "r",
+      "fixture": "panel",
+      "artifact": "man/figures/readme-m6/evolution-advanced-r.png",
+      "capability": "evolution",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "evolution",
+      "code": "chart <- Evolution(panel, x=\"region\", y=\"amount\", time=\"month\", keys=\"region\", scenario=\"scenario\", emphasize=\"change\", title=\"Amount\")"
+    },
+    {
+      "id": "world-minimal",
+      "api": [
+        "World"
+      ],
+      "language": "python",
+      "fixture": "panel",
+      "artifact": "man/figures/readme-m6/world-minimal-py.png",
+      "capability": "world",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "world",
+      "code": "chart = vi.World(panel, vi.Lines(data=panel, x=\"region\", y=\"amount\", title=\"Amount\"), vi.Bars(data=panel, x=\"region\", y=\"plan\", title=\"Plan\"), time=\"month\", keys=\"region\")"
+    },
+    {
+      "id": "world-minimal",
+      "api": [
+        "World"
+      ],
+      "language": "r",
+      "fixture": "panel",
+      "artifact": "man/figures/readme-m6/world-minimal-r.png",
+      "capability": "world",
+      "level": "minimal",
+      "shape": "analytical",
+      "family": "world",
+      "code": "chart <- vi_world(panel, Lines(panel, x=\"region\", y=\"amount\", title=\"Amount\"), Bars(panel, x=\"region\", y=\"plan\", title=\"Plan\"), time=\"month\", keys=\"region\")"
+    },
+    {
+      "id": "world-common",
+      "api": [
+        "World"
+      ],
+      "language": "python",
+      "fixture": "panel",
+      "artifact": "man/figures/readme-m6/world-common-py.png",
+      "capability": "world",
+      "level": "common",
+      "shape": "analytical",
+      "family": "world",
+      "code": "chart = vi.World(panel, vi.Lines(data=panel, x=\"region\", y=\"amount\", title=\"Amount\"), vi.Bars(data=panel, x=\"region\", y=\"plan\", title=\"Plan\"), time=\"month\", keys=\"region\", scenario=\"scenario\", columns=2)"
+    },
+    {
+      "id": "world-common",
+      "api": [
+        "World"
+      ],
+      "language": "r",
+      "fixture": "panel",
+      "artifact": "man/figures/readme-m6/world-common-r.png",
+      "capability": "world",
+      "level": "common",
+      "shape": "analytical",
+      "family": "world",
+      "code": "chart <- vi_world(panel, Lines(panel, x=\"region\", y=\"amount\", title=\"Amount\"), Bars(panel, x=\"region\", y=\"plan\", title=\"Plan\"), time=\"month\", keys=\"region\", scenario=\"scenario\", columns=2)"
+    },
+    {
+      "id": "world-advanced",
+      "api": [
+        "World"
+      ],
+      "language": "python",
+      "fixture": "guide_frame",
+      "artifact": "man/figures/readme-m6/world-advanced-py.png",
+      "capability": "world",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "world",
+      "code": "chart = vi.World(guide_frame, vi.Points(data=guide_frame, x=\"x\", y=\"y\", title=\"Position\"), time=\"t\", keys=\"id\", guide={\"heading\": \"heading\", \"text\": \"note\", \"xlim\": [\"xmin\", \"xmax\"], \"ylim\": [\"ymin\", \"ymax\"], \"point\": [\"px\", \"py\", \"plabel\"]})"
+    },
+    {
+      "id": "world-advanced",
+      "api": [
+        "World"
+      ],
+      "language": "r",
+      "fixture": "guide_frame",
+      "artifact": "man/figures/readme-m6/world-advanced-r.png",
+      "capability": "world",
+      "level": "advanced",
+      "shape": "analytical",
+      "family": "world",
+      "code": "chart <- vi_world(guide_frame, Points(guide_frame, x=\"x\", y=\"y\", title=\"Position\"), time=\"t\", keys=\"id\", guide=list(heading=\"heading\", text=\"note\", xlim=c(\"xmin\", \"xmax\"), ylim=c(\"ymin\", \"ymax\"), point=c(\"px\", \"py\", \"plabel\")))"
+    },
+    {
+      "id": "display-minimal",
+      "api": [
+        "Display"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/display-minimal-py.png",
+      "capability": "display",
+      "level": "minimal",
+      "shape": "composition",
+      "family": "composition",
+      "code": "chart = vi.Display(vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amount\"), vi.Bars(data=sales, x=\"month\", y=\"plan\", title=\"Plan\"), columns=2, titles=[\"Amount\", \"Plan\"])"
+    },
+    {
+      "id": "display-minimal",
+      "api": [
+        "Display"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/display-minimal-r.png",
+      "capability": "display",
+      "level": "minimal",
+      "shape": "composition",
+      "family": "composition",
+      "code": "chart <- Display(Lines(sales, x=\"month\", y=\"amount\", title=\"Amount\"), Bars(sales, x=\"month\", y=\"plan\", title=\"Plan\"), columns=2)"
+    },
+    {
+      "id": "display-common",
+      "api": [
+        "Display"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/display-common-py.png",
+      "capability": "display",
+      "level": "common",
+      "shape": "composition",
+      "family": "composition",
+      "code": "chart = vi.Display(main=vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amount\"), side=vi.Bars(data=sales, x=\"month\", y=\"plan\", title=\"Plan\"), layout=[\"main main side\"], widths=[1, 1, 1])"
+    },
+    {
+      "id": "display-common",
+      "api": [
+        "Display"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/display-common-r.png",
+      "capability": "display",
+      "level": "common",
+      "shape": "composition",
+      "family": "composition",
+      "code": "chart <- Display(main=Lines(sales, x=\"month\", y=\"amount\", title=\"Amount\"), side=Bars(sales, x=\"month\", y=\"plan\", title=\"Plan\"), layout=c(\"main main side\"), widths=c(1, 1, 1))"
+    },
+    {
+      "id": "display-relayout",
+      "api": [
+        "Display",
+        "relayout",
+        "vi_relayout"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/display-relayout-py.png",
+      "capability": "display",
+      "level": "advanced",
+      "shape": "composition",
+      "family": "composition",
+      "code": "board = vi.Display(main=vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amount\"), side=vi.Bars(data=sales, x=\"month\", y=\"plan\", title=\"Plan\"), layout=[\"main main side\"], widths=[1, 1, 1])\nchart = board.relayout(layout=[\"main\", \"side\"], widths=None)"
+    },
+    {
+      "id": "display-relayout",
+      "api": [
+        "Display",
+        "relayout",
+        "vi_relayout"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/display-relayout-r.png",
+      "capability": "display",
+      "level": "advanced",
+      "shape": "composition",
+      "family": "composition",
+      "code": "board <- Display(main=Lines(sales, x=\"month\", y=\"amount\", title=\"Amount\"), side=Bars(sales, x=\"month\", y=\"plan\", title=\"Plan\"), layout=c(\"main main side\"), widths=c(1, 1, 1))\nchart <- vi_relayout(board, layout=c(\"main\", \"side\"), widths=NULL)"
+    },
+    {
+      "id": "tabs-advanced",
+      "api": [
+        "Tabs",
+        "Sections"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/tabs-advanced-py.png",
+      "capability": "display",
+      "level": "advanced",
+      "shape": "composition",
+      "family": "composition",
+      "code": "chart = vi.Tabs(vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amount\"), vi.Bars(data=sales, x=\"month\", y=\"plan\", title=\"Plan\"), titles=[\"Amount\", \"Plan\"])\nchart = chart.edit_view(\"Amount\", y_label=\"Amount\")"
+    },
+    {
+      "id": "tabs-advanced",
+      "api": [
+        "Tabs",
+        "Sections"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/tabs-advanced-r.png",
+      "capability": "display",
+      "level": "advanced",
+      "shape": "composition",
+      "family": "composition",
+      "code": "chart <- vi_tabs(list(Lines(sales, x=\"month\", y=\"amount\", title=\"Amount\"), Bars(sales, x=\"month\", y=\"plan\", title=\"Plan\")), titles=c(\"Amount\", \"Plan\"))\nchart <- vi_edit_view(chart, list(\"Amount\"), y_label=\"Amount\")"
+    },
+    {
+      "id": "lifecycle",
+      "api": [
+        "Lines",
+        "customize",
+        "navigate",
+        "selection_keys",
+        "save",
+        "open_chart",
+        "export",
+        "vi_save",
+        "vi_open",
+        "vi_navigate",
+        "vi_selection"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lifecycle-py.png",
+      "capability": "lifecycle",
+      "level": "advanced",
+      "shape": "workflow",
+      "family": "lifecycle",
+      "code": "import tempfile\nfrom pathlib import Path\nchart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", keys=\"month\")\nchart = chart.customize(title=\"Revised amounts\", x_label=\"Month\", y_label=\"Amount\", zoom=True)\nchart = chart.navigate(x=(0, 60))\nwindow = chart.viewport()\ntokens = chart.selection_keys()\nfolder = Path(tempfile.mkdtemp())\nchart.save(folder / \"amounts.vi\")\nchart = vi.open_chart(folder / \"amounts.vi\")\nchart = chart.customize(title=\"After reopen\")\nchart.export(folder / \"amounts.html\")"
+    },
+    {
+      "id": "lifecycle",
+      "api": [
+        "Lines",
+        "customize",
+        "navigate",
+        "selection_keys",
+        "save",
+        "open_chart",
+        "export",
+        "vi_save",
+        "vi_open",
+        "vi_navigate",
+        "vi_selection"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/lifecycle-r.png",
+      "capability": "lifecycle",
+      "level": "advanced",
+      "shape": "workflow",
+      "family": "lifecycle",
+      "code": "chart <- Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\")\nchart <- vi_customize(chart, title=\"Revised amounts\", x_label=\"Month\", y_label=\"Amount\", zoom=TRUE)\nchart <- vi_navigate(chart, x=c(0, 60))\nchart <- vi_selection(chart, keys=\"month\")\nfolder <- tempfile()\ndir.create(folder)\narchive <- file.path(folder, \"amounts.rds\")\nvi_save(chart, archive)\nchart <- vi_open(archive)\nchart <- vi_customize(chart, title=\"After reopen\")\nvi_save(chart, file.path(folder, \"amounts.html\"))"
+    },
+    {
+      "id": "agent-discover",
+      "api": [
+        "discover",
+        "capabilities",
+        "vi_discover",
+        "vi_capabilities"
+      ],
+      "language": "python",
+      "fixture": null,
+      "artifact": null,
+      "capability": "discovery",
+      "level": "common",
+      "shape": "workflow",
+      "family": "discovery",
+      "code": "guide = vi.discover()\ncards = vi.discover(\"compare amounts across regions\", limit=3)\ncatalog = vi.capabilities(\"line\")"
+    },
+    {
+      "id": "agent-discover",
+      "api": [
+        "discover",
+        "capabilities",
+        "vi_discover",
+        "vi_capabilities"
+      ],
+      "language": "r",
+      "fixture": null,
+      "artifact": null,
+      "capability": "discovery",
+      "level": "common",
+      "shape": "workflow",
+      "family": "discovery",
+      "code": "guide <- vi_discover()\ncards <- vi_discover(\"compare amounts across regions\", limit=3, executable=TRUE, compact=TRUE)\ncatalog <- vi_capabilities(search=\"line\")"
+    },
+    {
+      "id": "parameters",
+      "api": [
+        "config_parameters",
+        "config_parameter",
+        "config_diagnose",
+        "vi_config_parameters",
+        "vi_config_parameter"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": null,
+      "capability": "config",
+      "level": "common",
+      "shape": "workflow",
+      "family": "parameters",
+      "code": "lines = vi.config_parameters(\"lines\")\ntitle = vi.config_parameter(\"vi:title\")\nchart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", native={\"viReadmeProbe\": True})\nkept = chart.option[\"viReadmeProbe\"]\ndiagnosis = vi.config_diagnose(chart.option)"
+    },
+    {
+      "id": "parameters",
+      "api": [
+        "config_parameters",
+        "config_parameter",
+        "config_diagnose",
+        "vi_config_parameters",
+        "vi_config_parameter"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": null,
+      "capability": "config",
+      "level": "common",
+      "shape": "workflow",
+      "family": "parameters",
+      "code": "lines <- vi_config_parameters(\"lines\")\ntitle <- vi_config_parameter(\"vi:title\")\nchart <- Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\", native=list(viReadmeProbe=TRUE))\ndiagnosis <- vi_config_diagnose(vi_plot_option(chart))"
+    },
+    {
+      "id": "theme-installed",
+      "api": [
+        "theme",
+        "designs",
+        "Lines",
+        "vi_theme",
+        "vi_designs"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/theme-installed-py.png",
+      "capability": "theme",
+      "level": "common",
+      "shape": "single",
+      "family": "themes",
+      "code": "installed = list(vi.designs().inspect())\nchart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\")"
+    },
+    {
+      "id": "theme-installed",
+      "api": [
+        "theme",
+        "designs",
+        "Lines",
+        "vi_theme",
+        "vi_designs"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/theme-installed-r.png",
+      "capability": "theme",
+      "level": "common",
+      "shape": "single",
+      "family": "themes",
+      "code": "installed <- names(vi_designs()$entries)\nchart <- Lines(sales, x=\"month\", y=\"amount\", title=\"Amounts\", theme=\"nocturne\")"
+    },
+    {
+      "id": "update-continue",
+      "api": [
+        "update",
+        "vi_update"
+      ],
+      "language": "python",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/update-continue-py.png",
+      "capability": "update",
+      "level": "common",
+      "shape": "workflow",
+      "family": "lifecycle",
+      "code": "chart = vi.Lines(data=sales, x=\"month\", y=\"amount\", title=\"Amounts\")\nrevised = sales.with_columns(pl.col(\"amount\") + 1)\nchart = chart.update(revised, title=\"Revised amounts\")"
+    },
+    {
+      "id": "update-continue",
+      "api": [
+        "update",
+        "vi_update"
+      ],
+      "language": "r",
+      "fixture": "sales",
+      "artifact": "man/figures/readme-m6/update-continue-r.png",
+      "capability": "update",
+      "level": "common",
+      "shape": "workflow",
+      "family": "lifecycle",
+      "code": "revised <- copy(sales)[, amount := amount + 1]\nchart <- Lines(revised, x=\"month\", y=\"amount\", title=\"Revised amounts\")"
+    }
+  ]
+}

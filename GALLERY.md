@@ -2325,7 +2325,7 @@ vi_save(chart, "parallel.rds")
 
 ![Prepared histogram bins](man/figures/product-gallery/r-histogram.png)
 
-R-only named constructor. Boundaries, counts and closure are supplied; VI does not bin observations.
+Boundaries, counts and closure are supplied; VI does not bin observations. Python `Histogram` takes the same supplied lower, upper, and count columns. This gallery image is the R render.
 
 API route: **constructor**. Change the title, labels, palette and design through named arguments; use native options for deliberate advanced extensions.
 
