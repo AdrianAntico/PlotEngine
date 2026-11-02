@@ -525,6 +525,7 @@ class Chart:
                 from .theme_application import apply_theme_appearance, clear_theme_series_appearance
                 definition=active.inspect(selected_name)
                 if definition.get('kind')=='theme':
+                    supplied_dataset=out.get('dataset',_UNSET)
                     previous_name=self._recipe.get('design')
                     if 'design' in values and previous_name and previous_name!=selected_name and previous_name in self._designs.inspect():
                         out=clear_theme_series_appearance(out,self._designs.inspect(previous_name).get('native') or {})
@@ -533,6 +534,10 @@ class Chart:
                         choices.pop('line_width',None)
                         if (self._recipe.get('args') or {}).get('line_width') is not None:choices['line_width']=self._recipe['args']['line_width']
                     out=apply_theme_appearance(out,definition.get('native') or {},choices,dict(self._recipe,native=authored))
+                    # Theme helpers own appearance, not supplied observations.
+                    # Retain the immutable dataset reference for lightweight live patches;
+                    # explicit native data edits still pass through below and must use update.
+                    if supplied_dataset is not _UNSET:out['dataset']=supplied_dataset
         if 'xAxis' in out and 'yAxis' in out and isinstance(out.get('dataZoom'), list) and out['dataZoom']:
             from .navigation import ensure_restore, hold_slider_room
             combined=merge(self._recipe.get('native',{}) if self._recipe else {}, native or {})
