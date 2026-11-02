@@ -2,18 +2,30 @@
 (function(root){'use strict';
  var states=new WeakMap();
  if(root.echarts&&!root.__viSelectionAction){root.echarts.registerAction({type:'viSelection',event:'viselectionchanged',update:'none'},function(p){return {selection:p.selection,escapeConnect:true};});root.__viSelectionAction=true;}
+ function edgeFeedback(s,d,i){
+   var group=d.getItemGraphicEl(i),line=group&&group.childOfName?group.childOfName('line'):group;
+   if(!line||!line.ensureState)return;
+   var chosen=d.getItemModel(i),width=chosen.get(['select','lineStyle','width']),opacity=chosen.get(['select','lineStyle','opacity']);
+   var selected=line.ensureState('select'),style=selected.style||(selected.style={});
+   // This is native interaction feedback, derived from the current stroke. An
+   // authored select width/opacity remains authoritative; scientific shape stays.
+   if(width==null){var normal=chosen.get(['lineStyle','width']);style.lineWidth=Math.max(1,normal==null?1:normal)*2;}
+   if(opacity==null)style.opacity=1;
+ }
  function items(c){var out=[];c.getModel().getSeries().forEach(function(s){
    if(!s.get('selectedMode'))return;
-   var d=s.getData(),dimension=s.get('viKeyDimension');
-   for(var i=0;i<d.count();i++){var raw=d.getRawDataItem(i),key=raw&&raw.viKey;if(!key&&dimension!==undefined&&dimension!==null){
+   var kinds=['graph','chord'].indexOf(s.subType)>=0?[null,'edge']:[null];
+   kinds.forEach(function(kind){var d=s.getData(kind),dimension=kind?null:s.get('viKeyDimension');if(!d)return;
+    for(var i=0;i<d.count();i++){var raw=d.getRawDataItem(i),key=raw&&raw.viKey;if(!key&&dimension!==undefined&&dimension!==null){
      var at=d.getDimensionIndex(dimension),value=d.get(dimension,i);
      if(typeof value==='string')key=value;
      else if(Array.isArray(raw))key=raw[at];
      else if(raw&&typeof raw==='object'&&Object.prototype.hasOwnProperty.call(raw,dimension))key=raw[dimension];
      else if(raw&&Array.isArray(raw.value))key=raw.value[at];
-   }
-     if(typeof key==='string'&&key)out.push({key:String(key),parent:raw&&raw.viGroup,series:s.seriesIndex,index:i,name:d.getName(i),id:d.getId(i),selected:s.isSelected(i)});
-   }
+    }
+    if(kind==='edge'&&typeof key==='string'&&key)edgeFeedback(s,d,i);
+    if(typeof key==='string'&&key)out.push({key:String(key),parent:raw&&raw.viGroup,series:s.seriesIndex,dataType:kind,index:i,name:d.getName(i),id:d.getId(i),selected:s.isSelected(i,kind)});
+   }});
  });return out;}
  function state(c){var s=states.get(c);if(!s){var all=items(c);s={roots:new Set(all.filter(function(i){return i.selected;}).map(function(i){return i.key;})),active:[],mapped:all.length>0};states.set(c,s);}return s;}
  function read(c){var s=state(c);return {keys:Array.from(s.roots),active:s.active.slice(),latent:Array.from(s.roots).filter(function(k){return s.active.indexOf(k)<0;})};}
@@ -21,8 +33,8 @@
  function apply(c,roots,shared){var s=state(c);s.roots=new Set(roots);var all=items(c),expanded=new Set(shared||roots),children=new Map();
    all.forEach(function(i){if(i.parent){if(!children.has(i.parent))children.set(i.parent,[]);children.get(i.parent).push(i.key);}});
    var q=Array.from(expanded);for(var h=0;h<q.length;h++)(children.get(q[h])||[]).forEach(function(k){if(!expanded.has(k)){expanded.add(k);q.push(k);}});
-   var per=new Map();all.forEach(function(i){if(!per.has(i.series))per.set(i.series,{all:[],selected:[]});var v=per.get(i.series);v.all.push(i.index);if(expanded.has(i.key))v.selected.push(i.index);});
-   per.forEach(function(v,index){c.dispatchAction({type:'unselect',seriesIndex:index,dataIndex:v.all,escapeConnect:true},{silent:true});if(v.selected.length)c.dispatchAction({type:'select',seriesIndex:index,dataIndex:v.selected,escapeConnect:true},{silent:true});});
+   var per=new Map();all.forEach(function(i){var group=i.series+':'+(i.dataType||'main');if(!per.has(group))per.set(group,{series:i.series,dataType:i.dataType,all:[],selected:[]});var v=per.get(group);v.all.push(i.index);if(expanded.has(i.key))v.selected.push(i.index);});
+   per.forEach(function(v){c.dispatchAction({type:'unselect',seriesIndex:v.series,dataType:v.dataType,dataIndex:v.all,escapeConnect:true},{silent:true});if(v.selected.length)c.dispatchAction({type:'select',seriesIndex:v.series,dataType:v.dataType,dataIndex:v.selected,escapeConnect:true},{silent:true});});
    // Some native series apply selection without scheduling a visible update.
    // Invalidate only the existing display list so the engine can genuinely paint
    // that state. Completion still comes exclusively from native finished; this
@@ -38,5 +50,44 @@
  linked.forEach(function(p){var r=apply(p,roots,expanded);if(p===c)result=r;});return result;}
  root.VISelection={has:function(c){var mapped=items(c).length>0;state(c).mapped=mapped;return mapped;},ready:function(c,group){var fresh=!states.has(c),s=state(c);if(arguments.length>1)s.group=group;if(fresh||!s.mapped){s.mapped=items(c).length>0;if(s.mapped){var other=peers(c).find(function(p){return p!==c&&states.has(p)&&(state(p).mapped||state(p).roots.size>0);});if(other)select(c,Array.from(state(other).roots),true,true);}}},read:read,capture:function(c){return Array.from(state(c).roots);},targets:peers,restore:function(c,keys){return apply(c,keys||[]);},select:select,
  adopt:function(c){return select(c,Array.from(new Set(items(c).filter(function(i){return i.selected;}).map(function(i){return i.key;}))),true,true);},
- click:function(c,p){var all=items(c),hit=all.find(function(i){return i.series===p.seriesIndex&&i.index===p.dataIndex;});if(!hit)return false;var s=state(c),mode=c.getModel().getSeriesByIndex(p.seriesIndex).get('selectedMode'),on=!s.roots.has(hit.key);Promise.resolve().then(function(){if(!c.isDisposed()){if(root.VisualizationIntelligence&&root.VisualizationIntelligence.select)root.VisualizationIntelligence.select(c.getDom(),[hit.key],{selected:on,replace:mode==='single'});else select(c,[hit.key],on,mode==='single');}});return true;}}
+ click:function(c,p){var all=items(c),hit=all.find(function(i){return i.series===p.seriesIndex&&i.index===p.dataIndex&&(i.dataType||null)===(p.dataType==='edge'?'edge':null);});if(!hit)return false;var s=state(c),mode=c.getModel().getSeriesByIndex(p.seriesIndex).get('selectedMode'),on=!s.roots.has(hit.key);Promise.resolve().then(function(){if(!c.isDisposed()){if(root.VisualizationIntelligence&&root.VisualizationIntelligence.select)root.VisualizationIntelligence.select(c.getDom(),[hit.key],{selected:on,replace:mode==='single'});else select(c,[hit.key],on,mode==='single');}});return true;}}
+})(window);
+
+/* Native graph relationship geometry: display ports only, never new edges. */
+(function(root){'use strict';
+ if(!root.echarts||root.__viRelationshipLayout)return;
+ root.__viRelationshipLayout=true;
+ var descriptors=new WeakMap(),views=new WeakSet();
+ function repair(s){
+  if(!s.get('viGraphRelations'))return;
+  var d=s.getData('edge'),graph=s.getGraph(),cs=s.coordinateSystem;if(!d||!cs||cs.type!=='view')return;
+  var sx=Math.abs(cs.transform&&cs.transform[0]||1),sy=Math.abs(cs.transform&&cs.transform[3]||1),cached=descriptors.get(d),store=d.getStore();
+  var rows=cached&&cached.store===store&&cached.graph===graph&&cached.count===d.count()?cached.rows:null;
+  if(!rows){var loops=new Map(),pairs=new Map();rows=[];
+   for(var i=0;i<d.count();i++){var r=d.getRawDataItem(i),a=graph.getNodeById(r.source),b=graph.getNodeById(r.target);if(!a||!b)continue;
+    var same=a===b,key=JSON.stringify([r.source,r.target]),map=same?loops:pairs,k=map.get(key)||0;map.set(key,k+1);
+    rows.push({index:i,a:a,b:b,loop:same,slot:k,key:key});
+   }
+   rows.forEach(function(r){r.count=(r.loop?loops:pairs).get(r.key);});descriptors.set(d,{rows:rows,store:store,graph:graph,count:d.count()});
+  }
+  rows.forEach(function(r){var p=r.a.getLayout(),q=r.b.getLayout();if(!p||!q)return;
+   if(r.loop){var size=r.a.getVisual('symbolSize'),n=Array.isArray(size)?Math.max.apply(null,size):+size||35;
+    var rect=cs.getViewRect(),pixel=cs.dataToPoint(p),dx=pixel[0]<rect.x+rect.width/2?1:-1,dy=pixel[1]<rect.y+rect.height/2?1:-1;
+    var rx=(n*.5+5)/sx,ry=(n*.5+5)/sy,h=n*2.8+45*r.slot;
+    d.setItemLayout(r.index,[[p[0],p[1]+dy*ry],[p[0]+dx*rx,p[1]],[p[0]+dx*h/sx,p[1]+dy*h/sy]]);
+   }else if(r.count>1){var raw=d.getRawDataItem(r.index),base=raw.lineStyle&&raw.lineStyle.curveness,curve=(typeof base==='number'?base:.12)+r.slot*.16,dx=q[0]-p[0],dy=q[1]-p[1];
+    d.setItemLayout(r.index,[p.slice(),q.slice(),[(p[0]+q[0])/2-dy*curve,(p[1]+q[1])/2+dx*curve]]);
+   }
+  });
+ }
+ root.echarts.registerLayout(5000,function(model,api){model.eachSeriesByType('graph',function(s){
+  if(!s.get('viGraphRelations'))return;
+  // Force steps and native node dragging update this same existing view.
+  var view=api.getViewOfSeriesModel&&api.getViewOfSeriesModel(s);
+  if(view&&!views.has(view)){var update=view.updateLayout;view.updateLayout=function(series){repair(series);return update.apply(this,arguments);};views.add(view);}
+  repair(s);
+ });});
+ function shown(v){return typeof v==='number'&&Object.is(v,-0)?'-0':String(v);}
+ function escape(v){return shown(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ root.VIGraphRelations={tooltip:function(p){var d=p.data||{};if(p.dataType==='edge')return (d.viLabel!=null?escape(d.viLabel)+'<br>':'')+escape(d.source)+' ? '+escape(d.target)+(d.value!=null?': '+escape(d.value):'');return escape(d.name||p.name||'');}};
 })(window);

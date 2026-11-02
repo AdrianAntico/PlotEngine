@@ -330,9 +330,15 @@ def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None
     need_columns(d, list(variables)+([id] if id else [])+([group] if group else []))
     if d.height<1:
         raise VIError('VI_PARALLEL: supply at least one observation')
-    source={}
+    source={};categories={}
     for name in variables:
         values=_column(d, name)
+        dtype=d.schema[name]
+        if dtype==pl.String or dtype==pl.Categorical or isinstance(dtype,pl.Enum):
+            if any(v is None for v in values):raise VIError('VI_PARALLEL: a missing coordinate would be bridged; supply complete rows or another view')
+            source[name]=values
+            categories[name]=dtype.categories.to_list() if isinstance(dtype,pl.Enum) else list(dict.fromkeys(values))
+            continue
         cleaned=[]
         for value in values:
             if value is None:
@@ -403,6 +409,8 @@ def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None
                 dataset=datasets, series=series,
                 title=dict(text='Parallel coordinates', subtext='Each axis keeps its supplied range. Values are not normalized.'),
                 aria=dict(enabled=True, decal=dict(show=False)))
+    for i,name in enumerate(variables):
+        if name in categories:option['parallelAxis'][i].update(type='category',data=categories[name])
     if 'media' not in (settings.get('native') or {}):
         option['media']=_parallel_media(shown, grouped, title)
     chart=_chart(option, 'Parallel', {'data': d}, dict(variables=list(variables), id=id, group=group),

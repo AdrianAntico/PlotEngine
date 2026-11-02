@@ -689,21 +689,26 @@ class Chart:
             raise VIError('VI_DATA_REF: choose an existing retained table from chart.data_refs; no live browser capture is implied')
         return self._datasets[data_ref].clone()
 
-    def update(self, data: Any = None, *, layers: Any = _UNSET, **settings: Any) -> 'Chart':
+    def update(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, layers: Any = _UNSET, **settings: Any) -> 'Chart':
         """Replace supplied data and/or reusable layers through the existing spec.
 
         Omitted layers remain unchanged; [] explicitly removes added layers.
         Current authored frame index, mappings, designs and identity roots remain.
         This edits a retained chart; live application is explicit.
         """
-        if data is None and layers is _UNSET:return self.customize(**settings)
-        if not self._recipe or not self._recipe.get('data'):raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
+        if data is None and data_refs is None and layers is _UNSET:return self.customize(**settings)
+        if not self._recipe:raise VIError('VI_UPDATE: retained recipe required')
+        if (data is not None or layers is not _UNSET) and not self._recipe.get('data'):raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
+        if data_refs is not None:
+            if not isinstance(data_refs,dict) or any(not isinstance(k,str) or k not in self._datasets for k in data_refs):raise VIError('VI_DATA_REF: replace existing retained table names only')
+            if data is not None and self._recipe.get('data') in data_refs:raise VIError('VI_DATA_REF: supply the primary replacement once')
         from .spec import from_spec, _refs
         from ._data import frame
         from .charts import _validate_layers
         if layers is not _UNSET:_validate_layers(layers)
         datasets=dict(self._datasets)
         if data is not None:datasets[self._recipe['data']]=frame(data)
+        if data_refs is not None:datasets.update({k:frame(v) for k,v in data_refs.items()})
         specification=self.to_spec()
         if layers is not _UNSET:
             if not isinstance(layers,list) or any(not isinstance(l,dict) for l in layers):raise VIError('VI_LAYER: supply a list of reusable layers; [] removes added layers')
@@ -712,7 +717,7 @@ class Chart:
             # admission. Only existing JS objects or current explicit trust pass.
             admitted=_refs(deepcopy(layers),datasets,trust_javascript=trust_enabled())
             specification['layers']=[{('options' if k=='native' else k):v for k,v in l.items()} for l in admitted]
-        result=(_compile_data_update(self,specification,datasets) if data is not None and self._frames else from_spec(specification,datasets,designs=self._designs,trust_javascript=True)).customize(**settings)
+        result=(_compile_data_update(self,specification,datasets) if (data is not None or data_refs) and self._frames else from_spec(specification,datasets,designs=self._designs,trust_javascript=True)).customize(**settings)
         result.width=self.width;result.height=self.height
         result._selection_keys=self._selection_keys
         return result

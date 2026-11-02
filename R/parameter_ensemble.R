@@ -10,11 +10,14 @@ vi_parallel <- function(data,variables,id=NULL,group=NULL,title=NULL,
   }
   .vi_table_check(data);d <- data
   .vi_columns(d,variables)
+  categories<-list()
   for(n in variables) {
-    if(!.vi_plain_numeric(d[[n]])) .vi_data_stop("GEOMETRY_TYPE",n,"requires plain numeric parameter storage")
-    if(anyNA(d[[n]])) .vi_data_stop("PARALLEL_MISSING",n,"native parallel lines bridge missing axes; select complete coordinates upstream or use another supplied view")
+    v<-d[[n]]
+    if(anyNA(v)) .vi_data_stop("PARALLEL_MISSING",n,"native parallel lines bridge missing axes; select complete coordinates upstream or use another supplied view")
+    if(is.factor(v)||is.character(v))categories[[n]]<-if(is.factor(v))levels(v) else unique(v)
+    else if(!.vi_plain_numeric(v)||any(!is.finite(v))) .vi_data_stop("GEOMETRY_TYPE",n,"requires finite numeric or categorical parameter storage")
   }
-  if(length(variables)<2L).vi_data_stop("ENSEMBLE_DIMENSIONS","variables","select at least two supplied numeric variables")
+  if(length(variables)<2L).vi_data_stop("ENSEMBLE_DIMENSIONS","variables","select at least two supplied variables")
   if(!is.character(labels)||length(labels)!=length(variables)||anyNA(labels))
     .vi_data_stop("ENSEMBLE_LABELS","labels","supply one display label per selected parameter")
   for(n in list(id,group))if(!is.null(n)) {
@@ -55,6 +58,10 @@ vi_parallel <- function(data,variables,id=NULL,group=NULL,title=NULL,
     parallel=list(left=80,right=80,top=100,bottom=50),
     parallelAxis=lapply(seq_along(variables),function(i)list(dim=i-1L,name=labels[i],type="value",nameGap=20)),
     dataset=datasets,series=series)
+  for(i in seq_along(variables))if(!is.null(categories[[variables[[i]]]])) {
+    option$parallelAxis[[i]]$type<-"category"
+    option$parallelAxis[[i]]$data<-as.list(categories[[variables[[i]]]])
+  }
   if(!is.null(palette))option$color <- as.list(palette)
   m <- metadata;m$ensemble <- list(variables=variables,id=id,group=group,
     identities=if(is.null(id))NULL else data.table::copy(d[[id]]),

@@ -215,12 +215,13 @@ Boxes <- function(dt=NULL,LabelVar=NULL,Lower=NULL,Q1=NULL,Median=NULL,Q3=NULL,U
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=48,node_height=6,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=48,node_height=6,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL) {
+ if(!is.null(relationship_id)&&is.data.frame(relationships)){.vi_columns(relationships,relationship_id);relationships<-data.table::copy(relationships);relationships$id<-relationships[[relationship_id]]}
  if(identical(layout,"none"))layout<-"supplied"
  if(!is.null(layout)&&layout%in%c("force","circular")) {
   if(inherits(nodes,c("vi_relationship_frames","vi_relationship_frame","vi_supplied_frames"))||!is.null(groups)||!is.null(annotations)||!identical(node_width,48)||!identical(node_height,6))stop("VI_SCENE_LAYOUT: native force/circular currently accept plain nodes and relationships without custom scene groups, annotations or node dimensions",call.=FALSE)
   if(is.null(relationships))relationships<-data.table::data.table(source=character(),target=character())
-  chart<-vi_network(vi_prepare_network(nodes,relationships),label=if("label"%in%names(nodes))"label" else NULL,layout=layout,series_options=list(selectedMode=if(selection=="none")FALSE else selection),title=title)
+  chart<-vi_network(vi_prepare_network(nodes,relationships),label=if("label"%in%names(nodes))"label" else NULL,layout=layout,series_options=list(selectedMode=if(selection=="none")FALSE else selection),title=title,relationship_id=if(!is.null(relationship_id))"id" else NULL)
   return(do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE))))
  }
  if(is.data.frame(relationships)&&!"id"%in%names(relationships)){relationships<-as.data.frame(relationships);relationships$id<-paste0("relationship-",seq_len(nrow(relationships)))}

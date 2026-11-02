@@ -39,6 +39,7 @@
 .vi_family_root <- function(d,s,series,extra=list(),detail=NULL) {
   reserved<-c("series","dataset","xAxis","yAxis","visualMap","title")
   option<-.vi_hl_extend(c(list(series=unname(series),tooltip=list(trigger="item"),legend=list()),extra),s$options,reserved)
+  if(identical(s$family,"graph")&&is.null(s$options$tooltip$formatter))option$tooltip$formatter<-.vi_js("function(p){return VIGraphRelations.tooltip(p);}")
   if(!is.null(s$title))option$title<-list(text=s$title)
   .vi_finish_option(option,d,detail)
 }
@@ -105,8 +106,8 @@
 #' @return A retained vi_visualization. No scientific authority or full family parity.
 #' @export
 vi_network <- function(data,label=NULL,weight=NULL,layout=c("force","circular","none"),x=NULL,y=NULL,node_size=32,
-                       title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL,focus=NULL) .vi_chart_try({
-  .vi_family_chart(data,"graph",list(label=label,weight=weight,x=x,y=y),list(layout=match.arg(layout),node_size=node_size,series_options=series_options,focus=focus),title,theme,options,controls)
+                       title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL,focus=NULL,relationship_id=NULL) .vi_chart_try({
+  .vi_family_chart(data,"graph",list(label=label,weight=weight,x=x,y=y,relationship_id=relationship_id),list(layout=match.arg(layout),node_size=node_size,series_options=series_options,focus=focus),title,theme,options,controls)
 })
 #' @rdname vi_network
 #' @export
@@ -444,6 +445,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
       if(!is.numeric(p$node_size)||length(p$node_size)!=1L||!is.finite(p$node_size)||p$node_size<=0) .vi_chart_stop("NODE_SIZE","node_size","requires positive finite display size")
       if(p$layout=="none") {
         .vi_family_numeric(d,c(m$x,m$y));if(is.null(m$x)||is.null(m$y)) .vi_chart_stop("GRAPH_COORDINATE","x/y","layout none needs supplied numeric coordinate columns")
+        if(any(!is.finite(n[[m$x]]))||any(!is.finite(n[[m$y]]))).vi_chart_stop("GRAPH_COORDINATE","x/y","supplied graph coordinates must be complete and finite")
         .vi_family_intervals(d,list(vi_ref(m$x),vi_ref(m$y)))
       }
     }
@@ -456,12 +458,21 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
       nodes<-lapply(seq_along(nodes),function(i){nodes[[i]]$selected<-identical(n$id[[i]],p$focus);nodes[[i]]})
     }
     links<-lapply(seq_len(n_links),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
-    if(f=="graph") links <- .vi_shared_target_curve(links)
+    if(f=="graph") {
+      nk<-.vi_entity_keys(n,"id","node");nodes<-lapply(seq_along(nodes),function(i){nodes[[i]]$viKey<-nk[[i]];nodes[[i]]})
+      edge_role<-if(!is.null(m$relationship_id))m$relationship_id else if("id"%in%names(l))"id" else NULL
+      if(!is.null(edge_role)) {
+       .vi_columns(l,edge_role);ek<-.vi_entity_keys(l,edge_role,"relationship")
+       if(anyDuplicated(ek)||anyNA(l[[edge_role]])).vi_chart_stop("RELATIONSHIP_IDENTITY",edge_role,"distinct nonmissing supplied relationship ids required")
+       links<-lapply(seq_along(links),function(i){links[[i]]$id<-ek[[i]];links[[i]]$viKey<-ek[[i]];links[[i]]$viLabel<-as.character(l[[edge_role]][[i]]);links[[i]]})
+      }
+      links <- .vi_shared_target_curve(links)
+    }
     base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=.vi_js("function(p) { return p.data.name; }")),top=88,bottom=28)
     if(f=="graph"){
       # Force numbers are display spacing. They are not path length or importance.
       force<-if(n_nodes<=8L) list(repulsion=480,edgeLength=150,gravity=0.06,friction=0.7) else if(n_nodes<=24L) list(repulsion=320,edgeLength=120,gravity=0.1,friction=0.65) else list(repulsion=180,edgeLength=72,gravity=0.18,friction=0.6)
-      base$layout<-p$layout; base$roam<-TRUE; base$draggable<-TRUE; base$selectedMode<-"single"
+      base$layout<-p$layout; base$viGraphRelations<-TRUE; base$roam<-TRUE; base$draggable<-TRUE; base$selectedMode<-"single"
       base$label$position<-"right"; base$label$distance<-8
       base$edgeSymbol<-vi_array(c("none","arrow")); base$edgeSymbolSize<-12
       base$force<-force

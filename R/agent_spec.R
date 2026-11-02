@@ -8,7 +8,7 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
 }
 .vi_spec_constructor <- function(family) {
  # Only exported chart constructors are callable. Arbitrary R calls/eval are absent.
- ordinary<-c("TransitionGraph","TransitionBoard","Distribution","Radar","Tree","Calendar","Bar3D","Bars","Lines","Areas","Points","Forest","Ternary","Surface3D","Heatmap","Candles","Funnel","Gauge","Diagnostics","Boxes","Scene","Transitions","Parallel","Evolution","Pie","Histogram","SurfaceViews","Vectors")
+ ordinary<-c("Chord","TransitionGraph","TransitionBoard","Distribution","Radar","Tree","Calendar","Bar3D","Bars","Lines","Areas","Points","Forest","Ternary","Surface3D","Heatmap","Candles","Funnel","Gauge","Diagnostics","Boxes","Scene","Transitions","Parallel","Evolution","Pie","Histogram","SurfaceViews","Vectors")
  allowed<-c(ordinary,"vi_bar","vi_line","vi_area","vi_scatter","vi_create","vi_chart_layers",
  "vi_forest","vi_ternary","vi_surface_3d","vi_points_3d","vi_path_3d","vi_vectors_3d",
  "vi_vector_field","vi_contour_geometry","vi_surface_views","vi_interval_fan","vi_event_time_views",
