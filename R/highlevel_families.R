@@ -105,8 +105,8 @@
 #' @return A retained vi_visualization. No scientific authority or full family parity.
 #' @export
 vi_network <- function(data,label=NULL,weight=NULL,layout=c("force","circular","none"),x=NULL,y=NULL,node_size=32,
-                       title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
-  .vi_family_chart(data,"graph",list(label=label,weight=weight,x=x,y=y),list(layout=match.arg(layout),node_size=node_size,series_options=series_options),title,theme,options,controls)
+                       title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL,focus=NULL) .vi_chart_try({
+  .vi_family_chart(data,"graph",list(label=label,weight=weight,x=x,y=y),list(layout=match.arg(layout),node_size=node_size,series_options=series_options,focus=focus),title,theme,options,controls)
 })
 #' @rdname vi_network
 #' @export
@@ -433,7 +433,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     .vi_hl_text(m$weight,"weight")
     if(!is.null(m$weight)) {
       v<-l[[m$weight]]
-      if(is.null(v)||!is.numeric(v)||!is.null(attr(v,"class"))||any(!is.finite(v))||any(v<0)) .vi_chart_stop("LINK_WEIGHT","weight","requires a links-table finite nonnegative numeric column")
+      if(is.null(v)||!is.numeric(v)||!is.null(attr(v,"class"))||any(!is.finite(v))||(any(v<0)&&!(f=="graph"&&isTRUE(p$signed_weights)))) .vi_chart_stop("LINK_WEIGHT","weight","requires a links-table finite nonnegative numeric column")
       .vi_family_intervals(d,list(vi_ref(m$weight,"links")))
     }
     if(f=="sankey") {
@@ -451,6 +451,10 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     node_size<-p$node_size
     if(f=="graph"&&(identical(node_size,32)||identical(node_size,32L))) node_size<-if(n_nodes>60L) 14 else if(n_nodes>28L) 20 else if(n_nodes>12L) 26 else 34
     nodes<-lapply(seq_len(n_nodes),function(i){z<-list(id=n$id[[i]],name=labels[[i]]);if(f=="graph"){z$symbolSize<-node_size;if(p$layout=="none"){z$x<-n[[m$x]][[i]];z$y<-n[[m$y]][[i]]}};z})
+    if(f=="graph"&&!is.null(p$focus)) {
+      if(length(p$focus)!=1L||!identical(typeof(p$focus),typeof(n$id))||!p$focus%in%n$id).vi_chart_stop("STATE_FOCUS","focus","requires one supplied state id")
+      nodes<-lapply(seq_along(nodes),function(i){nodes[[i]]$selected<-identical(n$id[[i]],p$focus);nodes[[i]]})
+    }
     links<-lapply(seq_len(n_links),function(i){z<-list(source=l$source[[i]],target=l$target[[i]]);if(!is.null(m$weight))z$value<-l[[m$weight]][[i]];z})
     if(f=="graph") links <- .vi_shared_target_curve(links)
     base<-list(data=nodes,links=links,label=list(show=TRUE,fontWeight="600",fontSize=12,formatter=.vi_js("function(p) { return p.data.name; }")),top=88,bottom=28)

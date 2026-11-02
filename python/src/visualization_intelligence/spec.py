@@ -74,11 +74,11 @@ def _refuse_imported_handlers(value, admitted=False):
 
 def _constructors():
     from .charts import Bars,Lines,Areas,Points
-    from .advanced import Forest,Boxes,Diagnostics,Distribution,Surface3D,Points3D,Path3D,Vectors3D,Heatmap,Candles,Pie,Scene,Sankey,Transitions
-    from .remaining import Funnel,Gauge,Histogram,Parallel,Treemap,Sunburst
+    from .advanced import Forest,Boxes,Diagnostics,Distribution,Surface3D,Points3D,Path3D,Vectors3D,Heatmap,Candles,Pie,Scene,Sankey,Transitions,TransitionGraph
+    from .remaining import Funnel,Gauge,Histogram,Parallel,Treemap,Sunburst,_transition_view,TransitionBoard
     from .scientific import Ternary,Vectors,_surface_view
     from .native_families import Radar,Tree,Calendar,Bar3D
-    return {**{'echarts.'+name:fn for name,fn in [('radar',Radar),('tree',Tree),('calendar',Calendar),('bar3D',Bar3D)]},**dict(Radar=Radar,Tree=Tree,Calendar=Calendar,Bar3D=Bar3D,Ternary=Ternary,vi_ternary=Ternary,Vectors=Vectors,vi_vector_field=Vectors,surface_view=_surface_view,Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,vi_forest=Forest,vi_surface_3d=Surface3D,Boxes=Boxes,Diagnostics=Diagnostics,Distribution=Distribution,Surface3D=Surface3D,Points3D=Points3D,Path3D=Path3D,Vectors3D=Vectors3D,Sankey=Sankey,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,Transitions=Transitions,
+    return {**{'echarts.'+name:fn for name,fn in [('radar',Radar),('tree',Tree),('calendar',Calendar),('bar3D',Bar3D)]},**dict(Radar=Radar,Tree=Tree,Calendar=Calendar,Bar3D=Bar3D,Ternary=Ternary,vi_ternary=Ternary,Vectors=Vectors,vi_vector_field=Vectors,surface_view=_surface_view,transition_view=_transition_view,Bars=Bars,Lines=Lines,Areas=Areas,Points=Points,Forest=Forest,vi_forest=Forest,vi_surface_3d=Surface3D,Boxes=Boxes,Diagnostics=Diagnostics,Distribution=Distribution,Surface3D=Surface3D,Points3D=Points3D,Path3D=Path3D,Vectors3D=Vectors3D,Sankey=Sankey,Heatmap=Heatmap,Candles=Candles,Pie=Pie,Scene=Scene,Transitions=Transitions,TransitionGraph=TransitionGraph,TransitionBoard=TransitionBoard,
                 vi_bar=Bars,vi_line=Lines,vi_area=Areas,vi_scatter=Points,vi_points_3d=Points3D,vi_path_3d=Path3D,vi_vectors_3d=Vectors3D,vi_sankey=Sankey,
                 Funnel=Funnel,vi_funnel=Funnel,Gauge=Gauge,vi_gauge=Gauge,Histogram=Histogram,Parallel=Parallel,vi_parallel=Parallel,Treemap=Treemap,vi_treemap=Treemap,Sunburst=Sunburst,vi_sunburst=Sunburst)}
 

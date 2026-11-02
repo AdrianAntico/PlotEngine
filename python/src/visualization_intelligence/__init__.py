@@ -25,3 +25,5 @@ def __getattr__(name):
 
 def __dir__():
     return sorted(set(globals()) | {'LiveSession'})
+
+from .advanced import TransitionGraph

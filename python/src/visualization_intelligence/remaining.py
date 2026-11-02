@@ -594,7 +594,7 @@ def TransitionBoard(states: Any, transitions: Any, *, id: str='id', label: str='
                        visualMap=dict(min=lo, max=hi, calculable=False, orient='horizontal', left='center', bottom=8,
                                       text=[str(hi), str(lo)]),
                        series=[dict(id='vi:transition-matrix', type='heatmap', data=cells, label=dict(show=True))])
-    matrix=_chart(matrix_option, 'Heatmap', {'states': nodes, 'transitions': edges}, title=None, **dict(settings))
+    matrix=_chart(matrix_option, 'Heatmap', {'states': nodes, 'transitions': edges}, title=matrix_option['title']['text'], **dict(settings))
     matrix._metadata=dict(matrix._metadata, meaning='Supplied transition cells. Absent pairs are omitted, not filled with zero.',
                           focus=focus, self_rows=[i for i, (a, b) in enumerate(pairs) if a==b])
     accent=(matrix.option.get('color') or ['#1d4e89'])
@@ -624,7 +624,7 @@ def TransitionBoard(states: Any, transitions: Any, *, id: str='id', label: str='
                                      edgeLabel=dict(show=True, formatter='{c}', fontSize=12, fontWeight='600'),
                                      emphasis=dict(focus='adjacency'),
                                      left=36, right=36, top=96, bottom=56)])
-    network=_chart(network_option, 'Transitions', {'states': nodes, 'transitions': edges}, title=None, **dict(settings))
+    network=_chart(network_option, 'Transitions', {'states': nodes, 'transitions': edges}, title=network_option['title']['text'], **dict(settings))
     views=[matrix, network]
     view_titles=[matrix.option.get('title', {}).get('text') or 'Transition matrix', 'Directed transitions']
 
@@ -658,7 +658,7 @@ def TransitionBoard(states: Any, transitions: Any, *, id: str='id', label: str='
                     grid=dict(left=24, right=24, top=84, bottom=48, containLabel=True),
                     xAxis=dict(type='value', name=coordinate, nameLocation='middle', nameGap=32),
                     yAxis=dict(type='value', name='value'), series=series or [dict(type='line', data=[])])
-        chart=_chart(option, 'Lines', {'states': nodes, 'curve': frame_table}, title=None, **dict(settings))
+        chart=_chart(option, 'Lines', {'states': nodes, 'curve': frame_table}, title=heading, **dict(settings))
         return _note(chart, meaning)
 
     if holding is not None:
@@ -667,4 +667,20 @@ def TransitionBoard(states: Any, transitions: Any, *, id: str='id', label: str='
     if populations is not None:
         views.append(curves(populations, 'time', 'Supplied state populations', 'Supplied population counts. No interpolation is added.'))
         view_titles.append('Supplied state populations')
+    # Every child retains the same prepared-data contract as its construction.
+    datasets={'states':nodes,'transitions':edges}
+    if holding is not None:datasets['holding']=frame(holding)
+    if populations is not None:datasets['populations']=frame(populations)
+    for i,chart in enumerate(views):
+        args=dict(id=id,label=label,source=source,target=target,value=value,focus=focus,part=i,title=chart.option.get("title",{}).get("text"))
+        args.update({name:{'data_ref':name} for name in datasets})
+        chart._datasets=datasets
+        chart._recipe.update(family='transition_view',data=None,mapping={},args=args)
     return Display(*views, columns=columns, titles=view_titles, height=settings.get('height', 480))
+
+
+def _transition_view(states,transitions,*,part=0,title=None,**settings):
+    board=TransitionBoard(states,transitions,**settings)
+    if type(part) is not int or not 0<=part<len(board.charts):
+        raise VIError('VI_TRANSITION: unavailable supplied view')
+    return board.charts[part].customize(title=title) if title is not None else board.charts[part]

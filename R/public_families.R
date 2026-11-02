@@ -216,6 +216,13 @@ Boxes <- function(dt=NULL,LabelVar=NULL,Lower=NULL,Q1=NULL,Median=NULL,Q3=NULL,U
 }
 
 Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=48,node_height=6,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ if(identical(layout,"none"))layout<-"supplied"
+ if(!is.null(layout)&&layout%in%c("force","circular")) {
+  if(inherits(nodes,c("vi_relationship_frames","vi_relationship_frame","vi_supplied_frames"))||!is.null(groups)||!is.null(annotations)||!identical(node_width,48)||!identical(node_height,6))stop("VI_SCENE_LAYOUT: native force/circular currently accept plain nodes and relationships without custom scene groups, annotations or node dimensions",call.=FALSE)
+  if(is.null(relationships))relationships<-data.table::data.table(source=character(),target=character())
+  chart<-vi_network(vi_prepare_network(nodes,relationships),label=if("label"%in%names(nodes))"label" else NULL,layout=layout,series_options=list(selectedMode=if(selection=="none")FALSE else selection),title=title)
+  return(do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE))))
+ }
  if(is.data.frame(relationships)&&!"id"%in%names(relationships)){relationships<-as.data.frame(relationships);relationships$id<-paste0("relationship-",seq_len(nrow(relationships)))}
  chart<-if(inherits(nodes,c("vi_relationship_frames","vi_relationship_frame","vi_supplied_frames")))vi_process_scene(nodes,title=title,layout=layout,route=route,selection=selection,annotations=annotations,node_width=node_width,node_height=node_height) else vi_scene(nodes,edges=relationships,groups=groups,annotations=annotations,title=title,layout=layout,selection=selection,style=list(route=route,node_width=node_width,node_height=node_height))
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
@@ -251,11 +258,16 @@ Parallel <- function(data=NULL,variables=NULL,id=NULL,group=NULL,title=NULL,labe
  chart
 }
 
-Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=NULL,display=c("board","tabs"),columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+Transitions <- function(states,transitions,holding=NULL,populations=NULL,focus=NULL,display=c("board","tabs","single","grid","sections"),columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list()) {
+ display<-match.arg(display)
+ if(display=="single") {
+  if(!is.null(holding)||!is.null(populations))stop("VI_TRANSITION: holding/population observations require a board display",call.=FALSE)
+  return(do.call(TransitionGraph,c(list(states=states,transitions=transitions,focus=focus,source="from",target="to"),mget(.vi_public_settings,envir=environment(),inherits=FALSE))))
+ }
  views<-vi_transition_views(states,transitions,holding,populations,focus)
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  views<-lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings)))
- if(match.arg(display)=="tabs")vi_tabs(views,titles=names(views)) else {
+ if(display=="tabs")vi_tabs(views,titles=names(views)) else if(display=="sections")vi_sections(views,titles=names(views)) else {
   panels<-views
   if(is.numeric(height)&&length(height)==1L&&is.finite(height)&&height>0) panels<-lapply(views,function(chart)vi_panel(chart,height=paste0(height,"px")))
   vi_board(panels,columns=columns)

@@ -297,3 +297,6 @@ export(Calendar)
 export(Bar3D)
 
 export(Distribution)
+
+export(TransitionGraph)
+export(TransitionBoard)

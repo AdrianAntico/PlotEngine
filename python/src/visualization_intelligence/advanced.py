@@ -599,6 +599,38 @@ def _place_graph_labels(marks, settings) -> None:
             mark['viInwardLabel'] = True
 
 
+def _graph_placement(nodes,links,d,x,y,layout,default,layered=False):
+    allowed=('none','supplied','force','circular')+(('layered',) if layered else ())
+    chosen=layout or ('none' if x is not None and y is not None else default)
+    if chosen not in allowed:raise VIError('VI_SCENE_LAYOUT: use '+', '.join(allowed))
+    if (x is None)!=(y is None):raise VIError('VI_SCENE_COORDINATE: supply x and y together')
+    if chosen in ('none','supplied'):
+        if x is None and {'x','y'}<=set(d.columns):x,y='x','y'
+        if x is None:raise VIError('VI_SCENE_COORDINATE: supplied layout requires numeric x and y columns')
+    if x is not None:
+        from .scientific import _coordinates
+        _,s=_coordinates(d,[x,y])
+        for i,n in enumerate(nodes):n.update(x=s[x][i],y=s[y][i])
+    if chosen=='layered':
+        # Same first-traversal rank rule as R .vi_scene_assign_layers. These
+        # positions are display placement, not supplied scientific coordinates.
+        ids=[n['id'] for n in nodes];adj={n:[] for n in ids};targets=set()
+        for e in links:adj[e['source']].append(e['target']);targets.add(e['target'])
+        ranks={}
+        for root in sorted(set(ids)-targets)+sorted(ids):
+            if root in ranks:continue
+            ranks[root]=0;queue=[root]
+            for parent in queue:
+                for child in sorted(set(adj[parent])):
+                    if child not in ranks:ranks[child]=ranks[parent]+1;queue.append(child)
+        for rank in sorted(set(ranks.values())):
+            members=sorted(n for n in ids if ranks[n]==rank)
+            for row,n in enumerate(members):
+                node=nodes[ids.index(n)];node.update(x=rank,y=row-(len(members)-1)/2)
+        return 'none'
+    return 'none' if chosen=='supplied' else chosen
+
+
 def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
           x: str | None = None,y: str | None = None,value: str | None = None,layout: str | None = None,title=None,selection_group: str | None = None,**settings) -> Chart:
     d=frame(nodes);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
@@ -622,11 +654,12 @@ def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label'
             link=dict(source=str(a),target=str(b),lineStyle=dict(curveness=.25 if a==b else .12),tooltip=dict(formatter=tip))
             if shown is not None:link['value']=shown
             links.append(link)
+    chosen=_graph_placement(marks,links,d,x,y,layout,'force',layered=True)
     n_nodes=len(marks)
     if n_nodes<=8:force=dict(repulsion=480,edgeLength=150,gravity=0.06,friction=0.7)
     elif n_nodes<=24:force=dict(repulsion=320,edgeLength=120,gravity=0.1,friction=0.65)
     else:force=dict(repulsion=180,edgeLength=72,gravity=0.18,friction=0.6)
-    series=dict(type='graph',id='vi:process',layout=layout or ('none' if x and y else 'force'),roam=True,draggable=True,
+    series=dict(type='graph',id='vi:process',layout=chosen,roam=True,draggable=True,
                 selectedMode='multiple',data=marks,links=links,edgeSymbol=['none','arrow'],edgeSymbolSize=12,
                 label=dict(show=True,position='right',distance=8,fontWeight=600,fontSize=12,width=96,overflow='break'),
                 labelLayout=dict(hideOverlap=True),force=force,
@@ -668,21 +701,34 @@ def _state_size(n_nodes: int) -> list[int]:
     return [22,14]
 
 
-def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',source: str='source',target: str='target',value: str | None=None,x: str | None=None,y: str | None=None,layout: str | None=None,title=None,selection_group: str | None=None,**settings) -> Chart:
+def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',source: str='source',target: str='target',value: str | None=None,x: str | None=None,y: str | None=None,layout: str | None=None,title=None,selection_group: str | None=None,display='single',focus=None,holding=None,populations=None,columns=2,**settings) -> Chart:
     """Directed state changes. Self-loops stay. Weights stay the supplied column."""
+    from ._data import columns as require_columns
     from .group_display import refuse_partition
-    refuse_partition(settings.get('group'), settings.get('display'), 'Transitions')
-    d=frame(states);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
+    refuse_partition(settings.get('group'), None, 'Transitions')
+    if display not in ('single','board','grid','tabs','sections'):
+        raise VIError('VI_DISPLAY: use single, grid, tabs or sections')
+    if display!='single':
+        if x is not None or y is not None or layout is not None or selection_group is not None:
+            raise VIError('VI_TRANSITION: graph-only coordinates/layout/selection_group require display=single')
+        from .remaining import TransitionBoard
+        from .experience import Composition
+        board=TransitionBoard(states,transitions,id=id,label=label,source=source,target=target,value=value or 'value',focus=focus,holding=holding,populations=populations,columns=columns,title=title,**settings)
+        return board if display in ('board','grid') else Composition(list(board.charts),kind=display,titles=board.titles,columns=columns,height=board.height)
+    if holding is not None or populations is not None:
+        raise VIError('VI_TRANSITION: supplied holding/population views require a board display')
+    d=frame(states);require_columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
     supplied_ids=s[id]
     if any(v is None for v in supplied_ids) or len(set(supplied_ids))!=len(supplied_ids):raise VIError('VI_IDENTITY: process nodes require distinct non-null supplied IDs')
     node_ids=set(supplied_ids)
+    if focus is not None and focus not in node_ids:raise VIError('VI_TRANSITION: focus must identify a supplied state')
     chip=_state_size(len(supplied_ids))
     marks=[]
     for i,n in enumerate(s[id]):
-        m=dict(id=str(n),name=s.get(label,s[id])[i],viKey=key[i],symbol='roundRect',symbolSize=chip)
+        m=dict(id=str(n),name=s.get(label,s[id])[i],viKey=key[i],symbol='roundRect',symbolSize=chip,selected=focus==n)
         if x and y:m.update(x=s[x][i],y=s[y][i])
         marks.append(m)
-    edges=frame(transitions);columns(edges,[source,target]);src,_=transport(edges,[source,target]+([value] if value else []))
+    edges=frame(transitions);require_columns(edges,[source,target]);src,_=transport(edges,[source,target]+([value] if value else []))
     if any(v not in node_ids for c in (source,target) for v in src[c]):raise VIError('VI_RELATIONSHIP: endpoint missing from supplied nodes')
     links=[]
     for i,(a,b) in enumerate(zip(src[source],src[target])):
@@ -691,7 +737,7 @@ def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',s
         if shown is not None:link['value']=shown
         links.append(link)
     n_nodes=len(marks)
-    chosen=layout or ('none' if x and y else 'circular')
+    chosen=_graph_placement(marks,links,d,x,y,layout,'circular')
     if n_nodes<=8:force=dict(repulsion=480,edgeLength=150,gravity=0.06,friction=0.7)
     elif n_nodes<=24:force=dict(repulsion=320,edgeLength=120,gravity=0.1,friction=0.65)
     else:force=dict(repulsion=180,edgeLength=72,gravity=0.18,friction=0.6)
@@ -718,7 +764,7 @@ def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',s
         option['media']=[dict(query=dict(maxWidth=420),option=dict(
             title=dict(textStyle=dict(width=220,overflow='break'),subtextStyle=dict(width=220,overflow='break')),
             series=[dict(left=28,right=28,top=112,bottom=72,label=dict(fontSize=11,width=84),edgeLabel=dict(show=False))]))]
-    args=dict(states={'data_ref':'states'},transitions={'data_ref':'transitions'},id=id,label=label,source=source,target=target,value=value,x=x,y=y,layout=layout,selection_group=selection_group)
+    args=dict(states={'data_ref':'states'},transitions={'data_ref':'transitions'},id=id,label=label,source=source,target=target,value=value,x=x,y=y,layout=layout,selection_group=selection_group,focus=focus)
     if title is not None:args['title']=title
     c=_chart(option,'Transitions',{'states':d,'transitions':edges},args=args,title=title,**settings)
     if selection_group:c._controls['group']=selection_group
@@ -934,3 +980,9 @@ def Diagnostics(dt: Any=None,XVar: str | None=None,YVar: str | None=None,*,data=
     c._recipe['mapping']={'XVar':XVar,'YVar':YVar}
     c._recipe['args']['kind']=kind
     return c
+
+
+def TransitionGraph(states,transitions,**settings):
+    """One directed chart; self-loops and supplied weights remain intact."""
+    if settings.pop('display','single')!='single':raise VIError('VI_DISPLAY: TransitionGraph is a single chart')
+    return Transitions(states,transitions,display='single',**settings)
