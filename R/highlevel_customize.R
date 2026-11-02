@@ -151,14 +151,14 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   # Later named edits must refresh those generated leaves as well as the config.
   # Only caller-authored native leaves in the existing base keep higher priority.
   axis_edits<-c(x_label="xAxis.name",y_label="yAxis.name",x_min="xAxis.min",x_max="xAxis.max",y_min="yAxis.min",y_max="yAxis.max")
-  if(!is.null(chart$specification$design_base_native))for(field in intersect(names(axis_edits),provided)) {
+  if(chart$specification$kind%in%c("cartesian","grouped")&&!is.null(chart$specification$design_base_native))for(field in intersect(names(axis_edits),provided)) {
     parts<-strsplit(axis_edits[[field]],".",fixed=TRUE)[[1L]];key<-parts[[1L]];slot<-parts[[2L]]
     authored<-chart$specification$design_base_native
     if("native"%in%provided)authored<-.vi_presentation_merge(authored,values$native)
     pinned<-.vi_config_components(authored[[key]])
     if(length(pinned)&&!is.null(pinned[[1L]][[slot]]))next
     axes<-.vi_config_components(config$native[[key]])
-    if(!length(axes))axes<-list(list())
+    if(!length(axes))next
     axes[[1L]][slot]<-list(values[[field]])
     config$native[[key]]<-axes
   }
