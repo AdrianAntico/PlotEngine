@@ -7,7 +7,15 @@
  function installFrames(id,x){if(x.frames)root.VisualizationIntelligence.registerFrames(id,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frames',spec:x.frames},x);if(x.frame_ops&&x.frame_ops.length)root.VisualizationIntelligence.restyleFrames(id,{contract:'visualizationintelligence.update',version:'1.0.0',op:'frame_style',ops:x.frame_ops});restoreView(id,x);}
  function updateControls(vi,id,authored){const c=Object.assign({},authored||{}),mounted=mountedInitialization.get(document.getElementById(id))||{};['renderer','theme','init','registerTheme'].forEach(key=>{if(!Object.prototype.hasOwnProperty.call(c,key)&&Object.prototype.hasOwnProperty.call(mounted,key))c[key]=mounted[key];});return c;}
  function apply(command){const vi=root.VisualizationIntelligence,ids=[...document.querySelectorAll('.visualizationintelligence')].map(e=>e.id),id=ids[command.index||0];
-  if(command.op==='layout')return root.VILayout.apply(command.placement);
+  if(command.op==='layout')return root.VILayout.apply(command.placement).then(receipt=>{
+   // Keep native layout paint facts, but use the existing host output grammar.
+   const outputs=receipt.outputs.map(output=>{
+    const index=ids.indexOf(output.id);
+    if(index<0)throw Error('VI_LAYOUT_TARGET: output is outside this mounted display');
+    return Object.assign({},output,{index:index,state:vi.state(output.id,!!command.include_option),layout:output});
+   });
+   return Object.assign({},receipt,{outputs:outputs});
+  });
   if(!id)throw Error('VI_TARGET: chart index unavailable');
   if(command.op==='chart'){const x=revive(command.chart,command.chart.evals);vi.updateMany([{id:id,option:x.option,controls:updateControls(vi,id,x.controls),metadata:x.metadata,preserve:true}]);installFrames(id,x);}
   else if(command.op==='many'){vi.updateMany(command.charts.map(c=>{const x=revive(c.chart,c.chart.evals);return{id:ids[c.index],option:x.option,controls:updateControls(vi,ids[c.index],x.controls),metadata:x.metadata,preserve:true};}));command.charts.forEach(c=>installFrames(ids[c.index],c.chart));const outputs=command.charts.map(c=>({index:c.index,state:vi.state(ids[c.index],!!command.include_option)}));return Object.assign({},outputs[0].state,{index:outputs[0].index,outputs:outputs});}

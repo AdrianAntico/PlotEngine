@@ -23,3 +23,17 @@ def test_changed_native_data_still_refuses_lightweight_style_admission():
  d=pl.DataFrame({'x':[0.,1.],'y':[1.,2.]});c=vi.Lines(d,'x','y')
  changed=dict(c._option,dataset=[{'source':{'x':[0.,1.],'y':[9.,10.]}}])
  with pytest.raises(vi.VIError,match='VI_LIVE_STYLE'):presentation_patch(c._option,changed)
+
+
+def test_layout_wait_never_turns_hidden_geometry_into_paint(monkeypatch):
+ c=vi.Lines(pl.DataFrame({'x':[0.,1.],'y':[1.,2.]}),'x','y')
+ with vi.Display(c,c).serve() as live:
+  state={'chart_id':'native-0','revision':4,'status':'applied','stage':'render_finished'}
+  receipt={'layout_id':'board','outputs':[{'index':0,'state':state,'layout':{'paint':'native-finished'}},{'index':1,'state':dict(state,chart_id='native-1'),'layout':{'paint':'deferred-hidden'}}]}
+  calls=[]
+  def observed(*,index,timeout):calls.append(index);return state
+  monkeypatch.setattr(live,'state',observed)
+  with pytest.raises(vi.VIError,match='VI_LAYOUT_PAINT_PENDING'):live.wait_painted(receipt)
+  assert not calls
+  assert live.wait_painted(receipt,index=0)==state
+  assert calls==[0]

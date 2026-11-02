@@ -486,11 +486,16 @@ class LiveSession:
 
         Batch targets share one deadline. Results are observations of each target,
         not an atomic snapshot. Legacy single receipts without an index use zero.
+        Layout receipts retain native visibility facts: an affected hidden output
+        refuses a whole-display paint claim. Activate it and relayout again, or
+        select a currently visible output explicitly with index.
         """
         batch=receipt.get('outputs')
         if batch is not None:
             targets=[(o['index'],o['state']) for o in batch]
             if index is not None:targets=[t for t in targets if t[0]==index]
+            if receipt.get('layout_id') and any(o.get('layout',{}).get('paint')=='deferred-hidden' for o in batch if index is None or o['index']==index):
+                raise VIError('VI_LAYOUT_PAINT_PENDING: activate hidden affected views and relayout again; hidden geometry is not acknowledged paint')
         else:targets=[(receipt.get('index',0) if index is None else index,receipt)]
         if not targets or any(not self._valid_index(i) for i,_ in targets) or (index is not None and not self._valid_index(index)):
             raise VIError('VI_INDEX: paint receipt target unavailable')
