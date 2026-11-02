@@ -9,15 +9,27 @@
 }
 
 # Theme paint targets only existing components. Data, geometry, domains and
-# layout rectangles never enter this patch; caller native resolves afterwards.
+# supplied data rectangles never enter this patch; native presentation resolves afterwards.
 .vi_theme_component_paint <- function(option,theme,config=NULL,parts=list()) {
  patch<-list()
  face<-theme$textStyle
  if(!is.null(config$foreground))face$color<-config$foreground
  if(!is.null(config$font_size))face$fontSize<-config$font_size
+ paper<-theme$backgroundColor;ink<-face$color
+ if(!is.null(option$calendar))patch$calendar<-list(
+  top=138,left=64,right=24,bottom=84,
+  itemStyle=list(color=paper,borderColor=.vi_wash(ink,.16),borderWidth=1),
+  splitLine=list(lineStyle=list(color=.vi_wash(ink,.45),width=1)),
+  dayLabel=.vi_object_merge(face,list(margin=12)),monthLabel=.vi_object_merge(face,list(margin=14)),
+  yearLabel=.vi_object_merge(face,list(position="top",margin=48,fontSize=20,fontWeight=600)))
+ if(!is.null(option$radar))patch$radar<-list(
+  radius="52%",nameGap=12,
+  axisName=.vi_object_merge(face,list(fontWeight=600)),axisLine=list(lineStyle=list(color=.vi_wash(ink,.32))),
+  splitLine=list(lineStyle=list(color=.vi_wash(ink,.24))),
+  splitArea=list(areaStyle=list(color=list(.vi_wash(ink,.025),.vi_wash(ink,.055)))))
  for(key in intersect(c("xAxis3D","yAxis3D","zAxis3D","radiusAxis","angleAxis","parallelAxis"),names(option))) {
   paint<-theme$yAxis[intersect(names(theme$yAxis),c("axisLine","axisTick","splitLine","splitArea"))]
-  if(endsWith(key,"3D"))for(part in c("axisLine","axisTick")) {
+  if(endsWith(key,"3D")||identical(key,"parallelAxis"))for(part in c("axisLine","axisTick")) {
    if(!is.null(paint[[part]]))paint[[part]]$show<-NULL
    if(!length(paint[[part]]))paint[[part]]<-NULL
   }
@@ -29,6 +41,7 @@
  for(key in intersect(c("dataZoom","visualMap"),names(option))) {
   if(key=="dataZoom"&&!is.null(config$zoom)&&.vi_zoom_off(config$zoom))next
   allowed<-if(key=="visualMap")"textStyle" else c("backgroundColor","borderColor","fillerColor","handleStyle","textStyle","dataBackground","selectedDataBackground")
+  if(key=="visualMap"&&!is.null(option$calendar))allowed<-c(allowed,"inRange")
   paint<-theme[[key]][intersect(names(theme[[key]]),allowed)]
   patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(x)paint)
   if(!is.null(names(option[[key]])))patch[[key]]<-patch[[key]][[1L]]
@@ -40,6 +53,9 @@
   if(is.null(paint))paint<-list()
   if(is.null(s$areaStyle))paint$areaStyle<-NULL
   if(identical(s$type,"pie")&&!is.null(profile$label))paint$label<-profile$label
+  if(identical(s$type,"treemap"))paint$breadcrumb<-list(
+   itemStyle=list(color=theme$backgroundColor,borderColor=face$color,borderWidth=1,textStyle=face),
+   emphasis=list(itemStyle=list(color=face$color,textStyle=list(color=theme$backgroundColor))))
   for(state in intersect(c("select","blur","emphasis"),names(paint))) {
    paint[[state]]<-paint[[state]][intersect(names(paint[[state]]),c("itemStyle","lineStyle","label","areaStyle"))]
    if(!length(paint[[state]]))paint[[state]]<-NULL

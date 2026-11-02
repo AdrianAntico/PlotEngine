@@ -1,7 +1,8 @@
 """Apply theme appearance to existing components, without creating analytical ones.
 
 This is option styling, not a renderer. Coordinates, data, domains, encodings,
-component identity, visibility and layout rectangles are deliberately excluded.
+component identity and scientific geometry are deliberately excluded. Calendar
+header spacing, radar inset and mark widths are visual presentation defaults.
 """
 from copy import deepcopy
 
@@ -65,12 +66,28 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
             ramp=theme.get('visualMap',{}).get('inRange',{}).get('color')
             if ramp:out['visualMap']=merge(vm,dict(inRange=dict(color=ramp)))
         local_face={k:v for k,v in face.items() if not media or k!='fontSize'}
+        paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
+        from .design import _rgba
+        if 'calendar' in out:
+            out['calendar']=components(out['calendar'],lambda node,i:merge(node,dict(
+                top=138,left=64,right=24,bottom=84,
+                itemStyle=dict(color=paper,borderColor=_rgba(ink,.16),borderWidth=1),
+                splitLine=dict(lineStyle=dict(color=_rgba(ink,.45),width=1)),
+                dayLabel=merge(local_face,dict(margin=12)),monthLabel=merge(local_face,dict(margin=14)),
+                yearLabel=merge(local_face,dict(position='top',margin=48,fontSize=20,fontWeight=600)))))
+        if 'radar' in out:
+            out['radar']=components(out['radar'],lambda node,i:merge(node,dict(
+                radius='52%',nameGap=12,
+                axisName=merge(local_face,dict(fontWeight=600)),
+                axisLine=dict(lineStyle=dict(color=_rgba(ink,.32))),
+                splitLine=dict(lineStyle=dict(color=_rgba(ink,.24))),
+                splitArea=dict(areaStyle=dict(color=[_rgba(ink,.025),_rgba(ink,.055)])))))
         for root in ('xAxis','yAxis','xAxis3D','yAxis3D','zAxis3D','radiusAxis','angleAxis','parallelAxis'):
             if root not in out:continue
             axis=theme.get('yAxis' if root.endswith('3D') or root in ('radiusAxis','parallelAxis') else root,{})
             axis=axis if isinstance(axis,dict) else {}
             paint={k:deepcopy(v) for k,v in axis.items() if k in ('axisLine','axisTick','splitLine','splitArea')}
-            if root.endswith('3D'):
+            if root.endswith('3D') or root=='parallelAxis':
                 # GL label alignment relies on the family's visible axis line.
                 # A quiet 2D theme transfers stroke paint, not 2D visibility.
                 for key in ('axisLine','axisTick'):
@@ -104,10 +121,26 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
             out[root]=components(out[root],lambda node,i:merge(node,paint))
         if 'series' in out:
             def series(node,i):
+                paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
                 kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
                 paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
                 if 'areaStyle' not in node:paint.pop('areaStyle',None)
+                if kind=='lines' and node.get('id') in ('ternary-boundary','ternary-grid','supplied-vectors'):
+                    sid=node['id'];ink=face.get('color','#334155');palette=theme.get('color') or [ink]
+                    paint['lineStyle']=dict(color=palette[0] if sid=='supplied-vectors' else ink,width=2.4 if sid=='supplied-vectors' else 1.5 if sid=='ternary-boundary' else 1,opacity=.9 if sid=='supplied-vectors' else .8 if sid=='ternary-boundary' else .18)
                 if kind=='pie' and 'label' in profile:paint['label']=deepcopy(profile['label'])
+                if kind=='radar':
+                    paint=merge(paint,dict(lineStyle=dict(width=2.25),itemStyle=dict(borderColor=paper,borderWidth=1),emphasis=dict(lineStyle=dict(width=3.5))))
+                if kind=='tree':
+                    paint=merge(paint,dict(symbolSize=9,
+                        label=merge(local_face,dict(position='top',distance=7,backgroundColor=paper,padding=[2,4],borderRadius=3)),
+                        leaves=dict(label=merge(local_face,dict(position='top',distance=7,backgroundColor=paper,padding=[2,4],borderRadius=3))),
+                        lineStyle=dict(color=_rgba(ink,.5),width=1.5),itemStyle=dict(color=(theme.get('color') or [ink])[0],borderColor=paper,borderWidth=1.5)))
+                if kind=='bar3D':
+                    paint=merge(paint,dict(barSize=8,itemStyle=dict(color=(theme.get('color') or [ink])[0],opacity=1),emphasis=dict(itemStyle=dict(color=(theme.get('color') or [ink])[1 % len(theme.get('color') or [ink])]))))
+                if kind=='treemap':
+                    paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
+                    paint['breadcrumb']=dict(itemStyle=dict(color=paper,borderColor=ink,borderWidth=1,textStyle=deepcopy(local_face)),emphasis=dict(itemStyle=dict(color=ink,textStyle=dict(color=paper))))
                 for state in ('select','blur','emphasis'):
                     if state in paint:paint[state]={k:v for k,v in paint[state].items() if k in ('itemStyle','lineStyle','label','areaStyle')}
                 for choice,field in [('line_width','width'),('line_type','type')]:

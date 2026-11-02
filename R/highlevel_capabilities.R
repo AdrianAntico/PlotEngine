@@ -143,6 +143,12 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
   out$specification$distribution <- kind;out$specification$group <- group
   if(identical(kind,"density")) out <- .vi_density_presentation(out, options)
   if(identical(kind,"qq")) out <- .vi_qq_presentation(out, options)
+  # The supplied-data entry point shares the public default visual identity.
+  # Explicit renderer themes and native option leaves remain authoritative.
+  if(is.null(controls$theme)) {
+   out <- vi_design_apply(out,"nocturne")
+   if(length(options))out <- vi_customize(out,native=options)
+  }
   vi_plot_option(out);out
 })
 # A supplied density is a filled curve. Symbols stay quiet. Nothing is smoothed.

@@ -547,7 +547,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   chart$option<-.vi_geometry_guides(chart$option, prior, native)
   if(!is.null(chart$option$grid3D)) chart$option<-.vi_spatial_reading(chart$option, design, explicit)
-  if(!is.null(chart$option$grid3D)&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+  if((!is.null(chart$option$grid3D)||!is.null(chart$option$calendar))&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
    paint<-.vi_theme_component_paint(chart$option,entry$native,config)
    chart$option<-.vi_native_resolve(chart$option,user=paint)
    chart$option<-.vi_native_resolve(chart$option,user=.vi_object_merge(if(is.null(prior))list() else prior,native))
