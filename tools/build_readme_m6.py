@@ -315,32 +315,38 @@ def cartesian():
         facet_table = grouped
         py_facet = f'data={facet_table}, x="{x}", y="{y}"'
         r_facet = f'{facet_table}, x="{x}", y="{y}"'
-        py_base = f'vi.{ctor}({py_facet}, title="{series_title}")'
-        r_base = f'{rctor}({r_facet}, title="{series_title}")'
+        columns = 3 if fam == "lines" else 2
+        column_title = "Three columns of independent charts" if fam == "lines" else "Two columns of independent charts"
         out_examples.append(ex(
-            f"{fam}-facet-minimal", fam, "Facet by counter, minimal", "minimal", "facet", fam, facet_table, [ctor, "Facet"],
-            f'chart = vi.Facet({py_base}, by="region")',
-            f'chart <- Facet({r_base}, by="region")',
-            note="Facet splits the chart's own table on a column you name. It does not aggregate."))
+            f"{fam}-facet-minimal", fam, "One chart per counter", "minimal", "facet", fam, facet_table, [ctor],
+            f'chart = vi.{ctor}({py_facet}, group="region", display="grid", title="{series_title}")',
+            f'chart <- {rctor}({r_facet}, group="region", display="grid", title="{series_title}")',
+            note="group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."))
         out_examples.append(ex(
-            f"{fam}-facet-common", fam, "Facet by counter, two columns", "common", "facet", fam, facet_table, [ctor, "Facet"],
-            f'chart = vi.Facet(vi.{ctor}({py_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)',
-            f'chart <- Facet({rctor}({r_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)'))
-        bar_trust = "invisible(vi_config(trust=TRUE))\n" if fam == "bars" else ""
-        out_examples[-2] = ex(
-            f"{fam}-facet-minimal", fam, "Facet by counter, minimal", "minimal", "facet", fam, facet_table, [ctor, "Facet"],
-            f'chart = vi.Facet({py_base}, by="region")',
-            f'{bar_trust}chart <- Facet({r_base}, by="region")',
-            note=("Facet splits the chart's own table on a column you name. It does not aggregate. R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once." if fam == "bars" else "Facet splits the chart's own table on a column you name. It does not aggregate."))
-        out_examples[-1] = ex(
-            f"{fam}-facet-common", fam, "Facet by counter, two columns", "common", "facet", fam, facet_table, [ctor, "Facet"],
-            f'chart = vi.Facet(vi.{ctor}({py_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)',
-            f'{bar_trust}chart <- Facet({rctor}({r_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)')
+            f"{fam}-facet-common", fam, column_title, "common", "facet", fam, facet_table, [ctor],
+            f'chart = vi.{ctor}({py_facet}, group="region", display={{"type": "grid", "columns": {columns}}}, title="{series_title}", y_label="{axis_y}")',
+            f'chart <- {rctor}({r_facet}, group="region", display=list(type="grid", columns={columns}), title="{series_title}", y_label="{axis_y}")'))
         out_examples.append(ex(
-            f"{fam}-facet-advanced", fam, "Facet a chart you already customized", "advanced", "facet", fam, facet_table, [ctor, "Facet"],
-            f'chart = vi.Facet(vi.{ctor}({py_facet}, title="{series_title}", theme="aurora", zoom=True), by="region", columns=1, gap=12)',
-            f'{bar_trust}chart <- Facet({rctor}({r_facet}, title="{series_title}", theme="aurora", zoom=TRUE), by="region", columns=1)',
-            note="R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once." if fam == "bars" else ""))
+            f"{fam}-facet-advanced", fam, "Independent charts, one column", "advanced", "facet", fam, facet_table, [ctor],
+            f'chart = vi.{ctor}({py_facet}, group="region", display={{"type": "grid", "columns": 1, "gap": 12}}, title="{series_title}", theme="aurora", zoom=True)',
+            f'chart <- {rctor}({r_facet}, group="region", display=list(type="grid", columns=1, gap=12), title="{series_title}", theme="aurora", zoom=TRUE)'))
+        if fam == "lines":
+            out_examples.append(ex(
+                "lines-display-tabs", fam, "Independent charts in tabs", "common", "facet", fam, facet_table, [ctor],
+                f'chart = vi.Lines({py_facet}, group="region", display="tabs", title="{series_title}")',
+                f'chart <- Lines({r_facet}, group="region", display="tabs", title="{series_title}")',
+                note="Each tab is its own chart, with its own zoom, legend, and toolbox."))
+            out_examples.append(ex(
+                "lines-display-sections", fam, "Independent charts in sections", "common", "facet", fam, facet_table, [ctor],
+                f'chart = vi.Lines({py_facet}, group="region", display="sections", title="{series_title}")',
+                f'chart <- Lines({r_facet}, group="region", display="sections", title="{series_title}")'))
+            out_examples.append(ex(
+                "lines-display-layout", fam, "Asymmetric responsive layout", "advanced", "facet", fam, facet_table, [ctor],
+                'chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="Counter takings",\n'
+                '    display={"type": "grid", "layout": ["Harbor Harbor", "Market Garden"], "widths": [2, 1], "breakpoints": {700: ["Harbor", "Market", "Garden"]}})',
+                'chart <- Lines(sales_region, x="month", y="amount", group="region", title="Counter takings",\n'
+                '  display=list(type="grid", layout=c("Harbor Harbor", "Market Garden"), widths=c(2, 1), breakpoints=list("700"=c("Harbor", "Market", "Garden"))))',
+                note="The layout names are the group levels. At 700px the span clears and the three charts stack."))
         if fam == "lines":
             out_examples.append(ex(
                 "lines-layer", fam, "A second measure as a layer", "advanced", "grouped", fam, "sales", ["Lines", "layer", "vi_layer"],
@@ -366,12 +372,12 @@ def other_families():
         ex("pie-common", "pie", "Donut", "common", "single", "pie", "pie", ["Pie"],
            'chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix")',
            'chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")'),
-        ex("pie-advanced", "pie", "Rose, then one view per desk", "advanced", "facet", "pie", "pie_desk", ["Pie", "Facet", "Display"],
-           'chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix"), by="desk")',
-           'chart <- Display(Pie(pie_desk[desk=="Front"], label="name", value="n", rose="area", title="Front"), Pie(pie_desk[desk=="Patio"], label="name", value="n", rose="area", title="Patio"), columns=2)',
-           note="Python Facet splits the pie table by desk. R Facet does not accept a pie, so the same two desks are two filtered pies in a display. rose is area or radius."),
+        ex("pie-advanced", "pie", "Rose, one chart per desk", "advanced", "facet", "pie", "pie_desk", ["Pie"],
+           'chart = vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")',
+           'chart <- Pie(pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")',
+           note="A pie keeps each group in its own chart. rose is area or radius. Slice names stay unique inside a desk."),
     ])
-    add(dict(family="funnel", title="Funnel", blurb="Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.", hero="funnel-minimal"), [
+    add(dict(family="funnel", title="Funnel", blurb="Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.", hero="funnel-minimal"), [
         ex("funnel-minimal", "funnel", "Supplied stage order", "minimal", "single", "funnel", "funnel_a", ["Funnel"],
            'chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to commits")',
            'chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")'),
@@ -401,10 +407,10 @@ def other_families():
         ex("histogram-common", "histogram", "Title and axis names", "common", "single", "histogram", "hist", ["Histogram"],
            'chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts").customize(x_label="Bin", y_label="Count")',
            'chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count", title="Counts"), x_label="Bin", y_label="Count")'),
-        ex("histogram-facet", "histogram", "One histogram per site", "advanced", "facet", "histogram", "hist_site", ["Histogram", "Facet"],
-           'chart = vi.Facet(vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts"), by="site")',
-           None,
-           note="Python Facet partitions this histogram. R Facet accepts retained Cartesian charts such as lines, bars, areas, and points, and refuses this histogram."),
+        ex("histogram-facet", "histogram", "One histogram per site", "advanced", "facet", "histogram", "hist_site", ["Histogram"],
+           'chart = vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")',
+           'chart <- Histogram(hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")',
+           note="Bins stay the supplied edges and counts. Each site is its own chart."),
     ])
     add(dict(family="boxes", title="Boxes", blurb="Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.", hero="boxes-minimal"), [
         ex("boxes-minimal", "boxes", "Five supplied numbers", "minimal", "single", "boxes", "boxes", ["Boxes"],
@@ -413,10 +419,10 @@ def other_families():
         ex("boxes-common", "boxes", "Axis names", "common", "single", "boxes", "boxes", ["Boxes"],
            'chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries").customize(y_label="Value")',
            'chart <- vi_customize(Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), y_label="Value")'),
-        ex("boxes-facet", "boxes", "One panel per lab", "advanced", "facet", "boxes", "boxes_lab", ["Boxes", "Facet"],
-           'chart = vi.Facet(vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), by="lab")',
-           None,
-           note="Python Facet partitions these summaries. R Facet does not accept this box chart."),
+        ex("boxes-facet", "boxes", "One panel per lab", "advanced", "facet", "boxes", "boxes_lab", ["Boxes"],
+           'chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")',
+           'chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")',
+           note="Each lab keeps the five numbers supplied for that lab."),
     ])
     add(dict(family="distribution", title="Distribution", blurb="A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.", hero="distribution-minimal"), [
         ex("distribution-minimal", "distribution", "One supplied curve", "minimal", "single", "distribution", "dens", ["Distribution"],
@@ -426,10 +432,10 @@ def other_families():
            'chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="density", title="Curves")',
            None,
            note="R vi_distribution refuses a grouped density. Build one curve per series, or use Python group."),
-        ex("distribution-facet", "distribution", "One curve per series", "advanced", "facet", "distribution", "dens_series", ["Distribution", "Facet"],
-           'chart = vi.Facet(vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve"), by="series")',
+        ex("distribution-facet", "distribution", "One curve per series", "advanced", "facet", "distribution", "dens_series", ["Distribution"],
+           'chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")',
            None,
-           note="The R prepared-density helper keeps a single series. Facet the Python chart, or call vi_distribution once per table."),
+           note="The R prepared-density helper keeps a single series. Python display=\"grid\" builds one curve per series."),
     ])
     add(dict(family="heatmap", title="Heatmap", blurb="Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.", hero="heatmap-minimal"), [
         ex("heatmap-minimal", "heatmap", "Supplied cells", "minimal", "single", "heatmap", "heat", ["Heatmap"],
@@ -438,10 +444,10 @@ def other_families():
         ex("heatmap-common", "heatmap", "Axis names", "common", "single", "heatmap", "heat", ["Heatmap"],
            'chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customize(x_label="Column", y_label="Row")',
            'chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), x_label="Column", y_label="Row")'),
-        ex("heatmap-facet", "heatmap", "One grid per block", "advanced", "facet", "heatmap", "heat_block", ["Heatmap", "Facet"],
-           'chart = vi.Facet(vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid"), by="block")',
-           None,
-           note="Python Facet partitions this grid. R Facet does not treat the heatmap as a row-separable Cartesian chart."),
+        ex("heatmap-facet", "heatmap", "One grid per block", "advanced", "facet", "heatmap", "heat_block", ["Heatmap"],
+           'chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")',
+           'chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")',
+           note="Each block is its own heatmap. Cell values are not rescaled across blocks."),
     ])
     add(dict(family="candles", title="Candles", blurb="Each category has one open, close, low, and high. The chart does not repair an incomplete session.", hero="candles-minimal"), [
         ex("candles-minimal", "candles", "Supplied sessions", "minimal", "single", "candles", "candles", ["Candles"],
@@ -450,10 +456,10 @@ def other_families():
         ex("candles-common", "candles", "Named axis", "common", "single", "candles", "candles", ["Candles"],
            'chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="Price")',
            'chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Price")'),
-        ex("candles-facet", "candles", "One panel per book", "advanced", "facet", "candles", "candles_book", ["Candles", "Facet"],
-           'chart = vi.Facet(vi.Candles(data=candles_book, x="day", title="Sessions"), by="book")',
-           None,
-           note="Python Facet partitions these sessions when every category in the combined table is unique. R Facet does not accept this candle chart."),
+        ex("candles-facet", "candles", "One panel per book", "advanced", "facet", "candles", "candles_book", ["Candles"],
+           'chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", display="grid")',
+           'chart <- Candles(candles_book, x="day", title="Sessions", group="book", display="grid")',
+           note="Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused."),
     ])
     add(dict(family="forest", title="Forest", blurb="Each row is a supplied estimate and a supplied interval. The interval is not recalculated.", hero="forest-minimal"), [
         ex("forest-minimal", "forest", "Supplied intervals", "minimal", "single", "forest", "forest", ["Forest"],
@@ -462,12 +468,12 @@ def other_families():
         ex("forest-common", "forest", "A supplied reference", "common", "single", "forest", "forest", ["Forest"],
            'chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")',
            'chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")'),
-        ex("forest-facet", "forest", "One forest per set", "advanced", "facet", "forest", "forest_study", ["Forest", "Facet"],
-           'chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="set")',
-           None,
-           note="Python Facet partitions these intervals. R Facet does not accept this forest chart."),
+        ex("forest-facet", "forest", "One forest per set", "advanced", "facet", "forest", "forest_study", ["Forest"],
+           'chart = vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")',
+           'chart <- Forest(forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")',
+           note="Each set keeps the estimates and intervals supplied for that set."),
     ])
-    add(dict(family="hierarchy", title="Treemap and sunburst", blurb="Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not faceted: splitting the table would drop parents.", hero="treemap-minimal"), [
+    add(dict(family="hierarchy", title="Treemap and sunburst", blurb="Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.", hero="treemap-minimal"), [
         ex("treemap-minimal", "hierarchy", "Treemap", "minimal", "single", "treemap", "tree", ["Treemap"],
            'chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree")',
            'chart <- Treemap(tree, roots="root", label="label", title="Tree")'),
@@ -485,10 +491,10 @@ def other_families():
         ex("parallel-group", "parallel", "One series per cohort", "common", "grouped", "parallel", "par_group", ["Parallel"],
            'chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", group="cohort", title="Axes")',
            'chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", group="cohort", title="Axes")'),
-        ex("parallel-facet", "parallel", "One panel per cohort", "advanced", "facet", "parallel", "par_group", ["Parallel", "Facet"],
-           'chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes"), by="cohort")',
-           None,
-           note="Python Facet partitions these axes. R Facet does not accept this parallel chart. R grouping uses group= on Parallel."),
+        ex("parallel-facet", "parallel", "One panel per cohort", "advanced", "facet", "parallel", "par_group", ["Parallel"],
+           'chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes", group="cohort", display="grid")',
+           'chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes", group="cohort", display="grid")',
+           note="display=\"grid\" builds one chart per cohort. group without display keeps those cohorts as series on one chart."),
     ])
     add(dict(family="diagnostics", title="Diagnostics", blurb="Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.", hero="diagnostics-minimal"), [
         ex("diagnostics-minimal", "diagnostics", "Residuals", "minimal", "single", "diagnostics", "diag", ["Diagnostics"],
@@ -724,7 +730,7 @@ def render_readme(families, themes, api_md):
     a = lines.append
     a("# VisualizationIntelligence")
     a("")
-    a("Prepared tables in. A chart you can title, zoom, facet, save, and reopen.")
+    a("Prepared tables in. A chart you can title, zoom, group, save, and reopen.")
     a("")
     a("This README is the interface for learning the library. Every fenced example was executed against the installed package. The picture beside a fenced block is the render of that block.")
     a("")
@@ -871,7 +877,7 @@ def render_readme(families, themes, api_md):
     a("")
     a("R records the identity columns with `vi_selection(chart, keys=\"month\")`. `vi_select` on a live proxy takes the supplied value, such as `\"Jan\"`, rather than the internal token.")
     a("")
-    a("`chart.update` / `vi_update` replaces the retained table. `Display`, `Tabs`, `Sections`, `Facet`, and `World` / `vi_world` compose charts you already built. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.")
+    a("`chart.update` / `vi_update` replaces the retained table. `group` and `display` on a constructor build one chart, or one independent chart per group. `Display`, `Tabs`, `Sections`, and `World` / `vi_world` compose charts you already built, including different families. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.")
     a("")
     a(NAV)
     a("")
@@ -882,10 +888,9 @@ def render_readme(families, themes, api_md):
     a("- R `Ternary`, `Vectors`, and `SurfaceViews` have no Python constructor.")
     a("- R `vi_path_3d` requires a path column. Python `Path3D` uses row order as one trajectory.")
     a("- R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls.")
-    a("- Python `Distribution(group=)` overlays supplied curves. R `vi_distribution` draws one prepared series.")
     a("- Python `Transitions` is one directed chart. `TransitionBoard` matches the R `Transitions` board. R `focus` is on that board.")
-    a("- Python `Facet` partitions lines, bars, areas, points, pies, histograms, boxes, heatmaps, candles, forests, and parallel charts. R `Facet` partitions retained Cartesian charts: lines, bars, areas, and points. `vi_facet` adds `fixed`, `free`, `free_x`, and `free_y`. Python panels keep independent scales.")
-    a("- R bar facets draw a label callback. Call `vi_config(trust=TRUE)` once in that session.")
+    a("- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, and parallel coordinates keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, and funnels keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.")
+    a("- Python `Distribution(group=, display=)` can overlay supplied curves or build one chart per series. R `vi_distribution` draws one prepared series.")
     a("- R transition tables use `from` and `to`. Python uses `source` and `target`.")
     a("- Python scene layouts include `circular` and `force`. R scene layout is `supplied`, `layered`, or `NULL`.")
     a("- R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.")
@@ -893,7 +898,7 @@ def render_readme(families, themes, api_md):
     a("- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.")
     a("- Python `World` is R `vi_world`.")
     a("- R boxes accept a supplied outlier table. The Python `Boxes` call draws the five numbers.")
-    a("- A funnel refuses repeated stage names, so it is composed with `Display` rather than `Facet`. Hierarchies are not faceted, because a partition drops parent rows. Candles can be faceted when every category in the combined table is unique.")
+    a("- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, and transitions are not partitioned by group, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.")
     a("- The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.")
     a("")
     a("## What is exported, and what is not a chart")
@@ -919,7 +924,7 @@ def render_readme(families, themes, api_md):
     a("- A static HTML file does not receive a later relayout. Export the retained object again, or call `live.relayout` / `vi_relayout(..., session=)` on the mounted board.")
     a("- A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.")
     a("- A browser selection made after a static save is not in the HTML file. The editable archive keeps the selection recorded on the object.")
-    a("- Facet panels are a partition of the current table. They are not a promise that the same facet id will survive an unrelated data edit.")
+    a("- Independent charts are one chart per observed group level. A later edit of the table can change which levels appear. Panel ids follow those levels.")
     a("- No map, radar, calendar, or WebGL-only series is implemented. Do not treat concept art in older notes as a capability.")
     a("- Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.")
     a("")
@@ -959,7 +964,7 @@ def python_api():
         chunks.append(signature_block(f"Chart.{name}", obj))
     chunks.append("\n</details>\n")
     from visualization_intelligence.experience import Composition
-    chunks.append("\n<details>\n<summary>Display, tabs, sections, facet, and world methods</summary>\n")
+    chunks.append("\n<details>\n<summary>Display, tabs, sections, and world methods</summary>\n")
     chunks.append("These methods are on the object those constructors return.\n")
     for name, obj in own_methods(Composition):
         chunks.append(signature_block(f"Composition.{name}", obj))
@@ -1029,7 +1034,7 @@ def r_api():
         rows[name] = sig.strip()
     groups = [
         ("Short constructors", lambda n: n[:1].isupper()),
-        ("Composition and experience", lambda n: n in ("vi_world", "vi_facet", "vi_board", "vi_tabs", "vi_sections", "vi_layout", "vi_relayout", "vi_edit_view", "vi_panel", "vi_evolution", "vi_seek", "vi_play", "vi_pause", "vi_step", "vi_rewind", "vi_bind_frames") or n.startswith("vi_layout")),
+        ("Composition and experience", lambda n: n in ("vi_world", "vi_board", "vi_tabs", "vi_sections", "vi_layout", "vi_relayout", "vi_edit_view", "vi_panel", "vi_evolution", "vi_seek", "vi_play", "vi_pause", "vi_step", "vi_rewind", "vi_bind_frames") or n.startswith("vi_layout")),
         ("Save, selection, and live update", lambda n: n in ("vi_save", "vi_open", "vi_export", "vi_snapshot", "vi_selection", "vi_select", "vi_state", "vi_update", "vi_customize", "vi_navigate", "vi_viewport", "vi_proxy", "vi_live", "vi_patch")),
         ("Discovery, spec, and themes", lambda n: n.startswith("vi_config") or n.startswith("vi_design") or n.startswith("vi_spec") or n in ("vi_discover", "vi_capabilities", "vi_capability_catalog", "vi_theme", "vi_style", "vi_palette", "vi_representation_policy", "vi_data_checks", "data_only_option")),
     ]

@@ -181,8 +181,7 @@
     {
       "id": "lines-facet-minimal",
       "api": [
-        "Lines",
-        "Facet"
+        "Lines"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -191,13 +190,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "lines",
-      "code": "chart = vi.Facet(vi.Lines(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\"), by=\"region\")"
+      "code": "chart = vi.Lines(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"grid\", title=\"Counter takings\")"
     },
     {
       "id": "lines-facet-minimal",
       "api": [
-        "Lines",
-        "Facet"
+        "Lines"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -206,13 +204,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "lines",
-      "code": "chart <- Facet(Lines(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\"), by=\"region\")"
+      "code": "chart <- Lines(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"grid\", title=\"Counter takings\")"
     },
     {
       "id": "lines-facet-common",
       "api": [
-        "Lines",
-        "Facet"
+        "Lines"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -221,13 +218,12 @@
       "level": "common",
       "shape": "facet",
       "family": "lines",
-      "code": "chart = vi.Facet(vi.Lines(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", y_label=\"Takings\"), by=\"region\", columns=2)"
+      "code": "chart = vi.Lines(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display={\"type\": \"grid\", \"columns\": 3}, title=\"Counter takings\", y_label=\"Takings\")"
     },
     {
       "id": "lines-facet-common",
       "api": [
-        "Lines",
-        "Facet"
+        "Lines"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -236,13 +232,12 @@
       "level": "common",
       "shape": "facet",
       "family": "lines",
-      "code": "chart <- Facet(Lines(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", y_label=\"Takings\"), by=\"region\", columns=2)"
+      "code": "chart <- Lines(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=list(type=\"grid\", columns=3), title=\"Counter takings\", y_label=\"Takings\")"
     },
     {
       "id": "lines-facet-advanced",
       "api": [
-        "Lines",
-        "Facet"
+        "Lines"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -251,13 +246,12 @@
       "level": "advanced",
       "shape": "facet",
       "family": "lines",
-      "code": "chart = vi.Facet(vi.Lines(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+      "code": "chart = vi.Lines(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display={\"type\": \"grid\", \"columns\": 1, \"gap\": 12}, title=\"Counter takings\", theme=\"aurora\", zoom=True)"
     },
     {
       "id": "lines-facet-advanced",
       "api": [
-        "Lines",
-        "Facet"
+        "Lines"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -266,7 +260,91 @@
       "level": "advanced",
       "shape": "facet",
       "family": "lines",
-      "code": "chart <- Facet(Lines(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+      "code": "chart <- Lines(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=list(type=\"grid\", columns=1, gap=12), title=\"Counter takings\", theme=\"aurora\", zoom=TRUE)"
+    },
+    {
+      "id": "lines-display-tabs",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales_region",
+      "artifact": "man/figures/readme-m6/lines-display-tabs-py.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"tabs\", title=\"Counter takings\")"
+    },
+    {
+      "id": "lines-display-tabs",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales_region",
+      "artifact": "man/figures/readme-m6/lines-display-tabs-r.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart <- Lines(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"tabs\", title=\"Counter takings\")"
+    },
+    {
+      "id": "lines-display-sections",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales_region",
+      "artifact": "man/figures/readme-m6/lines-display-sections-py.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"sections\", title=\"Counter takings\")"
+    },
+    {
+      "id": "lines-display-sections",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales_region",
+      "artifact": "man/figures/readme-m6/lines-display-sections-r.png",
+      "capability": "lines",
+      "level": "common",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart <- Lines(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"sections\", title=\"Counter takings\")"
+    },
+    {
+      "id": "lines-display-layout",
+      "api": [
+        "Lines"
+      ],
+      "language": "python",
+      "fixture": "sales_region",
+      "artifact": "man/figures/readme-m6/lines-display-layout-py.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart = vi.Lines(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", title=\"Counter takings\",\n    display={\"type\": \"grid\", \"layout\": [\"Harbor Harbor\", \"Market Garden\"], \"widths\": [2, 1], \"breakpoints\": {700: [\"Harbor\", \"Market\", \"Garden\"]}})"
+    },
+    {
+      "id": "lines-display-layout",
+      "api": [
+        "Lines"
+      ],
+      "language": "r",
+      "fixture": "sales_region",
+      "artifact": "man/figures/readme-m6/lines-display-layout-r.png",
+      "capability": "lines",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "lines",
+      "code": "chart <- Lines(sales_region, x=\"month\", y=\"amount\", group=\"region\", title=\"Counter takings\",\n  display=list(type=\"grid\", layout=c(\"Harbor Harbor\", \"Market Garden\"), widths=c(2, 1), breakpoints=list(\"700\"=c(\"Harbor\", \"Market\", \"Garden\"))))"
     },
     {
       "id": "lines-layer",
@@ -475,8 +553,7 @@
     {
       "id": "bars-facet-minimal",
       "api": [
-        "Bars",
-        "Facet"
+        "Bars"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -485,13 +562,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "bars",
-      "code": "chart = vi.Facet(vi.Bars(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\"), by=\"region\")"
+      "code": "chart = vi.Bars(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"grid\", title=\"Counter takings\")"
     },
     {
       "id": "bars-facet-minimal",
       "api": [
-        "Bars",
-        "Facet"
+        "Bars"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -500,13 +576,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "bars",
-      "code": "invisible(vi_config(trust=TRUE))\nchart <- Facet(Bars(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\"), by=\"region\")"
+      "code": "chart <- Bars(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"grid\", title=\"Counter takings\")"
     },
     {
       "id": "bars-facet-common",
       "api": [
-        "Bars",
-        "Facet"
+        "Bars"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -515,13 +590,12 @@
       "level": "common",
       "shape": "facet",
       "family": "bars",
-      "code": "chart = vi.Facet(vi.Bars(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", y_label=\"Takings\"), by=\"region\", columns=2)"
+      "code": "chart = vi.Bars(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display={\"type\": \"grid\", \"columns\": 2}, title=\"Counter takings\", y_label=\"Takings\")"
     },
     {
       "id": "bars-facet-common",
       "api": [
-        "Bars",
-        "Facet"
+        "Bars"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -530,13 +604,12 @@
       "level": "common",
       "shape": "facet",
       "family": "bars",
-      "code": "invisible(vi_config(trust=TRUE))\nchart <- Facet(Bars(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", y_label=\"Takings\"), by=\"region\", columns=2)"
+      "code": "chart <- Bars(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=list(type=\"grid\", columns=2), title=\"Counter takings\", y_label=\"Takings\")"
     },
     {
       "id": "bars-facet-advanced",
       "api": [
-        "Bars",
-        "Facet"
+        "Bars"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -545,13 +618,12 @@
       "level": "advanced",
       "shape": "facet",
       "family": "bars",
-      "code": "chart = vi.Facet(vi.Bars(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+      "code": "chart = vi.Bars(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display={\"type\": \"grid\", \"columns\": 1, \"gap\": 12}, title=\"Counter takings\", theme=\"aurora\", zoom=True)"
     },
     {
       "id": "bars-facet-advanced",
       "api": [
-        "Bars",
-        "Facet"
+        "Bars"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -560,7 +632,7 @@
       "level": "advanced",
       "shape": "facet",
       "family": "bars",
-      "code": "invisible(vi_config(trust=TRUE))\nchart <- Facet(Bars(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+      "code": "chart <- Bars(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=list(type=\"grid\", columns=1, gap=12), title=\"Counter takings\", theme=\"aurora\", zoom=TRUE)"
     },
     {
       "id": "areas-single-minimal",
@@ -737,8 +809,7 @@
     {
       "id": "areas-facet-minimal",
       "api": [
-        "Areas",
-        "Facet"
+        "Areas"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -747,13 +818,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "areas",
-      "code": "chart = vi.Facet(vi.Areas(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\"), by=\"region\")"
+      "code": "chart = vi.Areas(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"grid\", title=\"Counter takings\")"
     },
     {
       "id": "areas-facet-minimal",
       "api": [
-        "Areas",
-        "Facet"
+        "Areas"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -762,13 +832,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "areas",
-      "code": "chart <- Facet(Areas(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\"), by=\"region\")"
+      "code": "chart <- Areas(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=\"grid\", title=\"Counter takings\")"
     },
     {
       "id": "areas-facet-common",
       "api": [
-        "Areas",
-        "Facet"
+        "Areas"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -777,13 +846,12 @@
       "level": "common",
       "shape": "facet",
       "family": "areas",
-      "code": "chart = vi.Facet(vi.Areas(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", y_label=\"Takings\"), by=\"region\", columns=2)"
+      "code": "chart = vi.Areas(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display={\"type\": \"grid\", \"columns\": 2}, title=\"Counter takings\", y_label=\"Takings\")"
     },
     {
       "id": "areas-facet-common",
       "api": [
-        "Areas",
-        "Facet"
+        "Areas"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -792,13 +860,12 @@
       "level": "common",
       "shape": "facet",
       "family": "areas",
-      "code": "chart <- Facet(Areas(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", y_label=\"Takings\"), by=\"region\", columns=2)"
+      "code": "chart <- Areas(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=list(type=\"grid\", columns=2), title=\"Counter takings\", y_label=\"Takings\")"
     },
     {
       "id": "areas-facet-advanced",
       "api": [
-        "Areas",
-        "Facet"
+        "Areas"
       ],
       "language": "python",
       "fixture": "sales_region",
@@ -807,13 +874,12 @@
       "level": "advanced",
       "shape": "facet",
       "family": "areas",
-      "code": "chart = vi.Facet(vi.Areas(data=sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+      "code": "chart = vi.Areas(data=sales_region, x=\"month\", y=\"amount\", group=\"region\", display={\"type\": \"grid\", \"columns\": 1, \"gap\": 12}, title=\"Counter takings\", theme=\"aurora\", zoom=True)"
     },
     {
       "id": "areas-facet-advanced",
       "api": [
-        "Areas",
-        "Facet"
+        "Areas"
       ],
       "language": "r",
       "fixture": "sales_region",
@@ -822,7 +888,7 @@
       "level": "advanced",
       "shape": "facet",
       "family": "areas",
-      "code": "chart <- Facet(Areas(sales_region, x=\"month\", y=\"amount\", title=\"Counter takings\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+      "code": "chart <- Areas(sales_region, x=\"month\", y=\"amount\", group=\"region\", display=list(type=\"grid\", columns=1, gap=12), title=\"Counter takings\", theme=\"aurora\", zoom=TRUE)"
     },
     {
       "id": "points-single-minimal",
@@ -999,8 +1065,7 @@
     {
       "id": "points-facet-minimal",
       "api": [
-        "Points",
-        "Facet"
+        "Points"
       ],
       "language": "python",
       "fixture": "orders",
@@ -1009,13 +1074,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "points",
-      "code": "chart = vi.Facet(vi.Points(data=orders, x=\"amount\", y=\"plan\", title=\"Tickets and plan\"), by=\"region\")"
+      "code": "chart = vi.Points(data=orders, x=\"amount\", y=\"plan\", group=\"region\", display=\"grid\", title=\"Tickets and plan\")"
     },
     {
       "id": "points-facet-minimal",
       "api": [
-        "Points",
-        "Facet"
+        "Points"
       ],
       "language": "r",
       "fixture": "orders",
@@ -1024,13 +1088,12 @@
       "level": "minimal",
       "shape": "facet",
       "family": "points",
-      "code": "chart <- Facet(Points(orders, x=\"amount\", y=\"plan\", title=\"Tickets and plan\"), by=\"region\")"
+      "code": "chart <- Points(orders, x=\"amount\", y=\"plan\", group=\"region\", display=\"grid\", title=\"Tickets and plan\")"
     },
     {
       "id": "points-facet-common",
       "api": [
-        "Points",
-        "Facet"
+        "Points"
       ],
       "language": "python",
       "fixture": "orders",
@@ -1039,13 +1102,12 @@
       "level": "common",
       "shape": "facet",
       "family": "points",
-      "code": "chart = vi.Facet(vi.Points(data=orders, x=\"amount\", y=\"plan\", title=\"Tickets and plan\", y_label=\"Plan\"), by=\"region\", columns=2)"
+      "code": "chart = vi.Points(data=orders, x=\"amount\", y=\"plan\", group=\"region\", display={\"type\": \"grid\", \"columns\": 2}, title=\"Tickets and plan\", y_label=\"Plan\")"
     },
     {
       "id": "points-facet-common",
       "api": [
-        "Points",
-        "Facet"
+        "Points"
       ],
       "language": "r",
       "fixture": "orders",
@@ -1054,13 +1116,12 @@
       "level": "common",
       "shape": "facet",
       "family": "points",
-      "code": "chart <- Facet(Points(orders, x=\"amount\", y=\"plan\", title=\"Tickets and plan\", y_label=\"Plan\"), by=\"region\", columns=2)"
+      "code": "chart <- Points(orders, x=\"amount\", y=\"plan\", group=\"region\", display=list(type=\"grid\", columns=2), title=\"Tickets and plan\", y_label=\"Plan\")"
     },
     {
       "id": "points-facet-advanced",
       "api": [
-        "Points",
-        "Facet"
+        "Points"
       ],
       "language": "python",
       "fixture": "orders",
@@ -1069,13 +1130,12 @@
       "level": "advanced",
       "shape": "facet",
       "family": "points",
-      "code": "chart = vi.Facet(vi.Points(data=orders, x=\"amount\", y=\"plan\", title=\"Tickets and plan\", theme=\"aurora\", zoom=True), by=\"region\", columns=1, gap=12)"
+      "code": "chart = vi.Points(data=orders, x=\"amount\", y=\"plan\", group=\"region\", display={\"type\": \"grid\", \"columns\": 1, \"gap\": 12}, title=\"Tickets and plan\", theme=\"aurora\", zoom=True)"
     },
     {
       "id": "points-facet-advanced",
       "api": [
-        "Points",
-        "Facet"
+        "Points"
       ],
       "language": "r",
       "fixture": "orders",
@@ -1084,7 +1144,7 @@
       "level": "advanced",
       "shape": "facet",
       "family": "points",
-      "code": "chart <- Facet(Points(orders, x=\"amount\", y=\"plan\", title=\"Tickets and plan\", theme=\"aurora\", zoom=TRUE), by=\"region\", columns=1)"
+      "code": "chart <- Points(orders, x=\"amount\", y=\"plan\", group=\"region\", display=list(type=\"grid\", columns=1, gap=12), title=\"Tickets and plan\", theme=\"aurora\", zoom=TRUE)"
     },
     {
       "id": "pie-minimal",
@@ -1145,9 +1205,7 @@
     {
       "id": "pie-advanced",
       "api": [
-        "Pie",
-        "Facet",
-        "Display"
+        "Pie"
       ],
       "language": "python",
       "fixture": "pie_desk",
@@ -1156,14 +1214,12 @@
       "level": "advanced",
       "shape": "facet",
       "family": "pie",
-      "code": "chart = vi.Facet(vi.Pie(data=pie_desk, label=\"name\", value=\"n\", rose=\"area\", title=\"Counter mix\"), by=\"desk\")"
+      "code": "chart = vi.Pie(data=pie_desk, label=\"name\", value=\"n\", rose=\"area\", title=\"Counter mix\", group=\"desk\", display=\"grid\")"
     },
     {
       "id": "pie-advanced",
       "api": [
-        "Pie",
-        "Facet",
-        "Display"
+        "Pie"
       ],
       "language": "r",
       "fixture": "pie_desk",
@@ -1172,7 +1228,7 @@
       "level": "advanced",
       "shape": "facet",
       "family": "pie",
-      "code": "chart <- Display(Pie(pie_desk[desk==\"Front\"], label=\"name\", value=\"n\", rose=\"area\", title=\"Front\"), Pie(pie_desk[desk==\"Patio\"], label=\"name\", value=\"n\", rose=\"area\", title=\"Patio\"), columns=2)"
+      "code": "chart <- Pie(pie_desk, label=\"name\", value=\"n\", rose=\"area\", title=\"Counter mix\", group=\"desk\", display=\"grid\")"
     },
     {
       "id": "funnel-minimal",
@@ -1403,8 +1459,7 @@
     {
       "id": "histogram-facet",
       "api": [
-        "Histogram",
-        "Facet"
+        "Histogram"
       ],
       "language": "python",
       "fixture": "hist_site",
@@ -1413,7 +1468,21 @@
       "level": "advanced",
       "shape": "facet",
       "family": "histogram",
-      "code": "chart = vi.Facet(vi.Histogram(data=hist_site, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\"), by=\"site\")"
+      "code": "chart = vi.Histogram(data=hist_site, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\", group=\"site\", display=\"grid\")"
+    },
+    {
+      "id": "histogram-facet",
+      "api": [
+        "Histogram"
+      ],
+      "language": "r",
+      "fixture": "hist_site",
+      "artifact": "man/figures/readme-m6/histogram-facet-r.png",
+      "capability": "histogram",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "histogram",
+      "code": "chart <- Histogram(hist_site, lower=\"lower\", upper=\"upper\", count=\"count\", title=\"Counts\", group=\"site\", display=\"grid\")"
     },
     {
       "id": "boxes-minimal",
@@ -1474,8 +1543,7 @@
     {
       "id": "boxes-facet",
       "api": [
-        "Boxes",
-        "Facet"
+        "Boxes"
       ],
       "language": "python",
       "fixture": "boxes_lab",
@@ -1484,7 +1552,21 @@
       "level": "advanced",
       "shape": "facet",
       "family": "boxes",
-      "code": "chart = vi.Facet(vi.Boxes(data=boxes_lab, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\"), by=\"lab\")"
+      "code": "chart = vi.Boxes(data=boxes_lab, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\", group=\"lab\", display=\"grid\")"
+    },
+    {
+      "id": "boxes-facet",
+      "api": [
+        "Boxes"
+      ],
+      "language": "r",
+      "fixture": "boxes_lab",
+      "artifact": "man/figures/readme-m6/boxes-facet-r.png",
+      "capability": "boxes",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "boxes",
+      "code": "chart <- Boxes(boxes_lab, label=\"label\", lower=\"lower\", q1=\"q1\", median=\"median\", q3=\"q3\", upper=\"upper\", title=\"Summaries\", group=\"lab\", display=\"grid\")"
     },
     {
       "id": "distribution-minimal",
@@ -1531,8 +1613,7 @@
     {
       "id": "distribution-facet",
       "api": [
-        "Distribution",
-        "Facet"
+        "Distribution"
       ],
       "language": "python",
       "fixture": "dens_series",
@@ -1541,7 +1622,7 @@
       "level": "advanced",
       "shape": "facet",
       "family": "distribution",
-      "code": "chart = vi.Facet(vi.Distribution(data=dens_series, x=\"x\", y=\"y\", kind=\"density\", title=\"Curve\"), by=\"series\")"
+      "code": "chart = vi.Distribution(data=dens_series, x=\"x\", y=\"y\", kind=\"density\", title=\"Curve\", group=\"series\", display=\"grid\")"
     },
     {
       "id": "heatmap-minimal",
@@ -1602,8 +1683,7 @@
     {
       "id": "heatmap-facet",
       "api": [
-        "Heatmap",
-        "Facet"
+        "Heatmap"
       ],
       "language": "python",
       "fixture": "heat_block",
@@ -1612,7 +1692,21 @@
       "level": "advanced",
       "shape": "facet",
       "family": "heatmap",
-      "code": "chart = vi.Facet(vi.Heatmap(data=heat_block, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\"), by=\"block\")"
+      "code": "chart = vi.Heatmap(data=heat_block, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\", group=\"block\", display=\"grid\")"
+    },
+    {
+      "id": "heatmap-facet",
+      "api": [
+        "Heatmap"
+      ],
+      "language": "r",
+      "fixture": "heat_block",
+      "artifact": "man/figures/readme-m6/heatmap-facet-r.png",
+      "capability": "heatmap",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "heatmap",
+      "code": "chart <- Heatmap(heat_block, x=\"x\", y=\"y\", value=\"value\", title=\"Grid\", group=\"block\", display=\"grid\")"
     },
     {
       "id": "candles-minimal",
@@ -1673,8 +1767,7 @@
     {
       "id": "candles-facet",
       "api": [
-        "Candles",
-        "Facet"
+        "Candles"
       ],
       "language": "python",
       "fixture": "candles_book",
@@ -1683,7 +1776,21 @@
       "level": "advanced",
       "shape": "facet",
       "family": "candles",
-      "code": "chart = vi.Facet(vi.Candles(data=candles_book, x=\"day\", title=\"Sessions\"), by=\"book\")"
+      "code": "chart = vi.Candles(data=candles_book, x=\"day\", title=\"Sessions\", group=\"book\", display=\"grid\")"
+    },
+    {
+      "id": "candles-facet",
+      "api": [
+        "Candles"
+      ],
+      "language": "r",
+      "fixture": "candles_book",
+      "artifact": "man/figures/readme-m6/candles-facet-r.png",
+      "capability": "candles",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "candles",
+      "code": "chart <- Candles(candles_book, x=\"day\", title=\"Sessions\", group=\"book\", display=\"grid\")"
     },
     {
       "id": "forest-minimal",
@@ -1744,8 +1851,7 @@
     {
       "id": "forest-facet",
       "api": [
-        "Forest",
-        "Facet"
+        "Forest"
       ],
       "language": "python",
       "fixture": "forest_study",
@@ -1754,7 +1860,21 @@
       "level": "advanced",
       "shape": "facet",
       "family": "forest",
-      "code": "chart = vi.Facet(vi.Forest(data=forest_study, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", title=\"Intervals\"), by=\"set\")"
+      "code": "chart = vi.Forest(data=forest_study, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", title=\"Intervals\", group=\"set\", display=\"grid\")"
+    },
+    {
+      "id": "forest-facet",
+      "api": [
+        "Forest"
+      ],
+      "language": "r",
+      "fixture": "forest_study",
+      "artifact": "man/figures/readme-m6/forest-facet-r.png",
+      "capability": "forest",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "forest",
+      "code": "chart <- Forest(forest_study, label=\"label\", estimate=\"estimate\", lower=\"lower\", upper=\"upper\", title=\"Intervals\", group=\"set\", display=\"grid\")"
     },
     {
       "id": "treemap-minimal",
@@ -1899,8 +2019,7 @@
     {
       "id": "parallel-facet",
       "api": [
-        "Parallel",
-        "Facet"
+        "Parallel"
       ],
       "language": "python",
       "fixture": "par_group",
@@ -1909,7 +2028,21 @@
       "level": "advanced",
       "shape": "facet",
       "family": "parallel",
-      "code": "chart = vi.Facet(vi.Parallel(data=par_group, variables=[\"alpha\", \"beta\", \"gamma\", \"delta\"], id=\"id\", title=\"Axes\"), by=\"cohort\")"
+      "code": "chart = vi.Parallel(data=par_group, variables=[\"alpha\", \"beta\", \"gamma\", \"delta\"], id=\"id\", title=\"Axes\", group=\"cohort\", display=\"grid\")"
+    },
+    {
+      "id": "parallel-facet",
+      "api": [
+        "Parallel"
+      ],
+      "language": "r",
+      "fixture": "par_group",
+      "artifact": "man/figures/readme-m6/parallel-facet-r.png",
+      "capability": "parallel",
+      "level": "advanced",
+      "shape": "facet",
+      "family": "parallel",
+      "code": "chart <- Parallel(par_group, variables=c(\"alpha\", \"beta\", \"gamma\", \"delta\"), id=\"id\", title=\"Axes\", group=\"cohort\", display=\"grid\")"
     },
     {
       "id": "diagnostics-minimal",

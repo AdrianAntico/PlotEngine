@@ -8945,7 +8945,7 @@
     },
     {
       "id": "compose.facets",
-      "label": "Generated data facets",
+      "label": "Grouped independent charts",
       "kind": "variant_or_composition",
       "family": "composition",
       "echarts": {
@@ -8969,7 +8969,6 @@
       "api": {
         "route": "hybrid_public_api",
         "candidate_exports": [
-          "vi_facet",
           "vi_partition_series",
           "vi_board",
           "vi_update_many"
@@ -9005,7 +9004,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Partition-first chart builders or retained Cartesian charts produce an existing responsive board and ordinary charts keyed by typed facet IDs. Fixed/free axes, stable group colors and exact category remapping.",
+        "scope": "One group column and one display choice. Independent charts per observed group level reuse Display. Each chart keeps its own scale. No shared-axis facet engine and no aggregation.",
         "evidence": [
           {
             "kind": "four-hour-product-sprint",
@@ -9016,8 +9015,8 @@
           }
         ],
         "remaining_gaps": [
-          "Only observed panels; empty facet registry refuses. Native builders require scales=free; no automatic native axis inference.",
-          "Consumers align evolving panels by typed facets$ids, not row position."
+          "Only observed group levels. An empty table, a missing group value, or an unknown column refuses. Unused factor levels do not invent panels.",
+          "Families that cannot draw several groups as one series refuse display single. Hierarchies, gauges, networks, and transitions are not partitioned by group."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_four_hour_sprint": {
@@ -14468,7 +14467,6 @@
         "route": "hybrid_public_api",
         "candidate_exports": [
           "vi_distribution",
-          "vi_facet",
           "vi_update_many"
         ],
         "native_access": "Grok vi_chart(option)/vi_render; raw options unchanged",
@@ -14499,7 +14497,7 @@
       },
       "implementation": {
         "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
-        "scope": "Six-panel supplied prior/alternative density comparison; fixed scales, exact ordinates and typed-panel live updates.",
+        "scope": "Six supplied scenario and profile panels. Each panel is an ordinary area chart with the explicit axis bounds from the example. Ordinates stay the supplied numbers.",
         "evidence": [
           {
             "kind": "installed-and-browser-engineering",

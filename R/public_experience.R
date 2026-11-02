@@ -143,10 +143,12 @@ Forest <- function(dt=NULL,label,estimate,lower,upper,id=NULL,
                       kind="supplied interval",level=NULL,reference=NULL,
                       title="Supplied effect intervals",x_label=estimate,
                       color="#2563eb",point_size=9,line_width=2,xlim=NULL,
-                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL) {
+                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL,group=NULL,display=NULL) {
  dt<-.vi_role(dt,data,"data")
  .vi_repeat<-.vi_public_recall("Forest")
  if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
+ presented<-.vi_present_groups(series=FALSE, roles=c("label","estimate","lower","upper"))
+ if(!is.null(presented))return(presented)
  supplied<-setdiff(names(match.call()),c("","dt","data"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_forest)))]

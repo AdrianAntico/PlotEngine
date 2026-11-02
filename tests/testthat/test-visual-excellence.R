@@ -19,7 +19,7 @@ test_that('source-grounded line paint preserves observations and explicit intent
 
 test_that('faceted first-call reading formatters retain exact admitted provenance', {
  d<-data.table::data.table(x=rep(1:3,2),y=c(2,8,3,4,9,5),g=rep(c('A','B'),each=3))
- expect_s3_class(Facet(Lines(d,'x','y'),by='g'),'vi_board')
+ expect_s3_class(Lines(d,'x','y',group='g',display='grid'),'vi_board')
 })
 test_that('theme value channel refreshes with supplied updates and reopens exactly', {
  d<-data.table::data.table(x=1:3,y=c(2,8,3));c<-Lines(d,'x','y')

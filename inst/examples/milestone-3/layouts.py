@@ -42,7 +42,7 @@ for theme in themes:
         edited.export(out/'edited.html')
         vi.Display(trend,relation,bars,intensity,columns=2).export(out/'automatic.html')
         vi.Display(primary=trend,detail=vi.Tabs(relation,bars,titles=['Relationship','Categories']),columns=2).export(out/'nested-tabs.html')
-        vi.Facet(trend,by='cohort',columns=2).export(out/'facets.html')
+        vi.Lines(data=data,x='x',y=['observed','context'],group='cohort',theme=theme,title='Supplied trajectories',height=440,display={'type':'grid','columns':2}).export(out/'facets.html')
         relocated=board.relayout(layout=['main main cells','support support support'],widths=None)
         assert relocated.charts[0] is trend
         relocated.export(out/'relayout.html')

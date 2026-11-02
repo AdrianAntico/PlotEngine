@@ -205,7 +205,6 @@ export(vi_event_time_views)
 
 export(vi_rectangle_regions)
 
-export(vi_facet)
 export(vi_forest)
 
 export(vi_ternary)
@@ -291,4 +290,3 @@ S3method(print,vi_theme_ref)
 export(vi_layout_inspect)
 
 export(vi_relayout)
-export(Facet)

@@ -51,12 +51,13 @@ def test_caller_isolation_and_live_recipe_reconstruction():
  assert _layout_signature(retained)==_layout_signature(w)
  assert _flatten_charts(retained)[0] is a
  assert _layout_signature(w.relayout(layout=['a b']))!=_layout_signature(w)
-def test_free_facets_preserve_supplied_rows_and_bits(tmp_path):
- d,a,_=charts();f=vi.Facet(a,by='facet')
+def test_grouped_display_preserves_supplied_rows_and_bits(tmp_path):
+ d,_,_=charts()
+ f=vi.Lines(d,x='x',y='y',group='facet',display={'type':'grid','columns':2})
  assert len(f.charts)==2 and [c.data().height for c in f.charts]==[2,2]
- joined=pl.concat([c.data() for c in f.charts])
+ joined=pl.concat([c.data() for c in f.charts]).select(d.columns)
  assert joined.equals(d)
- r=vi.open_chart(f.save(tmp_path/'facet.vi'))
+ r=vi.open_chart(f.save(tmp_path/'grouped.vi'))
  assert r.to_spec()==f.to_spec()
  assert struct.pack('>d',r.charts[0].data()['x'][0])==struct.pack('>d',-0.)
 def test_layout_does_not_read_observations(monkeypatch):

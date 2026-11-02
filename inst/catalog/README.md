@@ -82,7 +82,7 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 | compose.geo_overlay | Geo scatter/lines overlay | composition | P1 | ROADMAP |
 | compose.mixed_axes | Mixed bar/line and multiple axes | composition | P0 | IMPLEMENTED_NATIVE_OPTION_AUTHORING |
 | compose.multiple_grids | Coordinated multi-grid panels | composition | P1 | ROADMAP |
-| compose.facets | Generated data facets | composition | P0 | ROADMAP |
+| compose.facets | Grouped independent charts | composition | P0 | IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED |
 | compose.timeline | Frames and timeline | composition | P1 | ROADMAP |
 | compose.calendar_scatter | Calendar scatter/heatmap | composition | P1 | ROADMAP |
 | compose.matrix_panels | Matrix coordinate combinations | composition | P1 | ROADMAP |

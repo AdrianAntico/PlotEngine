@@ -29,7 +29,7 @@ for(theme in themes){
   vi_export(edited,file.path(out,"edited"))
   vi_export(Display(trend,relation,bars,intensity,columns=2),file.path(out,"automatic"))
   vi_export(Display(primary=trend,detail=vi_tabs(list(relation,bars),titles=c("Relationship","Categories")),columns=2),file.path(out,"nested-tabs"))
-  vi_export(Facet(trend,by="cohort",columns=2),file.path(out,"facets"))
+  vi_export(Lines(data=data,x="x",y=c("observed","context"),group="cohort",theme=theme,title="Supplied trajectories",height=440,display=list(type="grid",columns=2)),file.path(out,"facets"))
   shifted<-vi_relayout(board,layout=c("main main cells","support support support"),widths=NULL)
   stopifnot(identical(shifted$panels[[1]],board$panels[[1]]))
   vi_export(shifted,file.path(out,"relayout"))

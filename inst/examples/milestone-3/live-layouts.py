@@ -14,7 +14,7 @@ bars=vi.Bars(data=d,x='id',y='y',theme='nocturne',height=320)
 funnel=vi.Funnel(data=pl.DataFrame({'stage':['Input','Retained'],'n':[8.,3.]}),label='stage',value='n',theme='nocturne',height=320)
 w=vi.Display(main=a,support=vi.Display(points=b,bars=bars,columns=2),flow=funnel,layout=['main main support','flow flow support'],row_height=180)
 vi.Display(a,b,bars,funnel,columns=2).export(E/'python-auto.html')
-vi.Facet(a,by='cohort',columns=2).export(E/'python-facet.html')
+vi.Lines(data=d,x='x',y=['y','other'],group='cohort',theme='nocturne',title='Supplied grouped signal',height=320,display={'type':'grid','columns':2}).export(E/'python-facet.html')
 with w.serve() as live:
  (E/'python-url.txt').write_text(live.url)
  print(live.url,flush=True)

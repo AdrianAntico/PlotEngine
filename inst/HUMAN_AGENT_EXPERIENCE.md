@@ -10,7 +10,7 @@ Bars(quarters,"quarter","actual",
      layers=list(vi_layer("rate",type="line",axis="right")),secondary_label="Conversion")
 ```
 
-Use ordinary `vi_layer`, `vi_facet`, `vi_evolution`, `vi_board`, `vi_tabs` and `vi_sections`. There is no second composition grammar or separate renderer. Retained charts remain usable by `vi_customize`, `vi_selection`, `vi_update` and portable export. Printing supplies the widget automatically; explicit widget construction is unnecessary.
+Use ordinary `vi_layer`, `group` and `display`, `vi_evolution`, `vi_board`, `vi_tabs` and `vi_sections`. There is no second composition grammar or separate renderer. Retained charts remain usable by `vi_customize`, `vi_selection`, `vi_update` and portable export. Printing supplies the widget automatically; explicit widget construction is unnecessary.
 
 ## Semantic design and portable registration
 

@@ -13,7 +13,7 @@ for name in ['nocturne','journal','aurora','blueprint','contrast-light']:
 grouped=pl.concat([trend.with_columns(pl.lit('North').alias('cohort')),trend.with_columns(pl.lit('South').alias('cohort'),(pl.col('value')+12).alias('value'))])
 charts['navigation_both']=vi.Lines(trend,'day','value',zoom='both',height=560)
 charts['grouped']=vi.Lines(grouped,'day','value',group='cohort',height=560)
-charts['faceted']=vi.Facet(vi.Lines(grouped,'day','value'),by='cohort',columns=2)
+charts['faceted']=vi.Lines(grouped,'day','value',group='cohort',display={'type':'grid','columns':2})
 charts['nested']=vi.Display(vi.Display(charts['grouped']),design='editorial')
 charts['customized']=charts['grouped'].customize(series='North / value',line_width=5)
 for name in vi.designs().inspect():

@@ -50,14 +50,26 @@ def _spec(display: Any) -> dict:
     return {'mode': aliases[mode], 'extra': extra}
 
 
-def compose_groups(build: Callable, data: Any, group: str | None, display: Any, settings: dict) -> Any:
+def refuse_partition(group: Any, display: Any, family: str) -> None:
+    """Refuse a group or a partitioning display on a chart that cannot represent it."""
+    grouped = isinstance(group, str) and bool(group)
+    if grouped or display not in (None, 'single'):
+        raise VIError('VI_DISPLAY: ' + family + ' does not partition by group. Build each chart, then compose them with Display.')
+
+
+def compose_groups(build: Callable, data: Any, group: str | None, display: Any, settings: dict, *, series: bool = True, family: str = 'This chart', bare_title: str | None = None) -> Any:
     """Return a composition, or None when the caller keeps one chart."""
+    group_set = isinstance(group, str) and bool(group)
     if display is None or display == 'single':
-        return None
+        if series or not group_set:
+            return None
+        raise VIError('VI_DISPLAY: ' + family + ' keeps each group in its own chart. Use display "grid", "tabs", or "sections".')
     spec = _spec(display)
     if spec['mode'] == 'single':
-        return None
-    if not isinstance(group, str) or not group:
+        if series or not group_set:
+            return None
+        raise VIError('VI_DISPLAY: ' + family + ' keeps each group in its own chart. Use display "grid", "tabs", or "sections".')
+    if not group_set:
         raise VIError('VI_DISPLAY: name one group column when display partitions charts')
     table = frame(data)
     if group not in table.columns:
@@ -72,9 +84,12 @@ def compose_groups(build: Callable, data: Any, group: str | None, display: Any, 
     extra = spec['extra']
     ids = list(extra['ids']) if extra.get('ids') is not None else _ids(levels)
     supplied = settings.get('title')
+    if bare_title is not None and supplied == bare_title:
+        supplied = None
+    drop = {'group', 'display', 'data', 'dt'}
     charts = []
     for part, level in zip(parts, levels):
-        kw = {k: v for k, v in settings.items() if k != 'group'}
+        kw = {k: v for k, v in settings.items() if k not in drop}
         if isinstance(supplied, str) and supplied and supplied != level:
             kw['title'] = f'{supplied} — {level}'
         else:
@@ -82,6 +97,8 @@ def compose_groups(build: Callable, data: Any, group: str | None, display: Any, 
         charts.append(build(part, **kw))
     from .experience import Display, Sections, Tabs
     height = extra.get('height', settings.get('height', 460))
+    if height is None:
+        height = 460
     if spec['mode'] == 'tabs':
         return Tabs(*charts, titles=levels, height=height, label=extra.get('label') or 'Grouped views')
     if spec['mode'] == 'sections':

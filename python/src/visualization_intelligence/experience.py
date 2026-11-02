@@ -391,20 +391,3 @@ def World(data: Any, *views: Chart, time: str, keys: str | list[str],
         result.append(player)
     return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)
 
-def Facet(chart: Chart, by: str | list[str], *, columns=None, **placement) -> Composition:
-    """Partition supplied primary data into existing charts; independent scales.
-    No estimation/aggregation. Existing explicit native scales stay authoritative.
-    Stateful players and compositions require explicit per-view partitioning.
-    """
-    if not isinstance(chart,Chart) or isinstance(chart,Composition) or chart._frames:
-        raise VIError('VI_FACET: supply one static retained chart')
-    names=[by] if isinstance(by,str) else by
-    if not isinstance(names,list) or not names or any(not isinstance(k,str) for k in names):
-        raise VIError('VI_FACET: explicit facet columns required')
-    data=chart.data();missing=set(names)-set(data.columns)
-    if missing:raise VIError('VI_FACET: unknown columns '+str(missing))
-    parts=data.partition_by(names,maintain_order=True)
-    if not parts:raise VIError('VI_FACET: empty input has no observed facets')
-    labels=[', '.join(k+'='+repr(p[k][0]) for k in names) for p in parts]
-    children=[chart.update(p).customize(title=label) for p,label in zip(parts,labels)]
-    return Display(*children,columns=columns,titles=labels,ids=['facet_'+str(i+1) for i in range(len(parts))],**placement)

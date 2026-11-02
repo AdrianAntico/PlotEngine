@@ -19,7 +19,7 @@ if(provider!='autoplots') {
  grouped<-rbind(copy(trend)[,cohort:="North"],copy(trend)[,`:=`(cohort="South",value=value+12)])
  charts$navigation_both<-Lines(trend,'day','value',zoom='both',height=560)
  charts$grouped<-Lines(grouped,'day','value',group='cohort',height=560)
- charts$faceted<-Facet(Lines(grouped,'day','value'),by='cohort',columns=2)
+ charts$faceted<-Lines(grouped,'day','value',group='cohort',display=list(type='grid',columns=2))
  charts$nested<-Display(Display(charts$grouped),design='editorial')
  charts$customized<-vi_customize(charts$grouped,series='North',line_width=5)
  for(nm in names(vi_design_inspect(vi_designs()))) {

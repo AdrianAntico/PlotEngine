@@ -43,20 +43,49 @@
  list(mode = mode, extra = extra)
 }
 
-.vi_present_groups <- function() {
+.vi_distinct_numeric_text <- function(values) {
+ shown <- as.character(values)
+ ambiguous <- unique(shown[duplicated(shown) | duplicated(shown, fromLast = TRUE)])
+ if (!length(ambiguous)) return(shown)
+ at <- shown %in% ambiguous
+ shown[at] <- vapply(values[at], function(z) format(z, digits = 17, trim = TRUE), "")
+ shown
+}
+
+.vi_present_groups <- function(series = TRUE, roles = c("XVar", "YVar")) {
  parent <- parent.frame()
  display <- parent$display
- if (is.null(display) || identical(display, "single")) return(NULL)
- spec <- .vi_display_spec(display)
- if (identical(spec$mode, "single")) return(NULL)
  group <- parent$group
- if (!is.character(group) || length(group) != 1L || is.na(group) || !nzchar(group))
+ group_set <- is.character(group) && length(group) == 1L && !is.na(group) && nzchar(group)
+ if (is.null(display) || identical(display, "single")) {
+  if (!series && group_set) {
+   called <- as.character(sys.call(-1L)[[1L]])
+   stop("VI_DISPLAY: ", called[[length(called)]], " keeps each group in its own chart. Use display \"grid\", \"tabs\", or \"sections\".", call. = FALSE)
+  }
+  return(NULL)
+ }
+ spec <- .vi_display_spec(display)
+ if (identical(spec$mode, "single")) {
+  if (!series && group_set) {
+   called <- as.character(sys.call(-1L)[[1L]])
+   stop("VI_DISPLAY: ", called[[length(called)]], " keeps each group in its own chart. Use display \"grid\", \"tabs\", or \"sections\".", call. = FALSE)
+  }
+  return(NULL)
+ }
+ if (!group_set)
   stop("VI_DISPLAY: name one group column when display partitions charts", call. = FALSE)
- dt <- parent$dt
- prepared <- if (inherits(dt, "vi_prepared_data")) dt else vi_data_snapshot(dt)
+ fn <- sys.function(-1L)
+ formals_names <- names(formals(fn))
+ primary <- if (identical(formals_names[[1L]], "data")) "data" else "dt"
+ source <- parent[[primary]]
+ prepared <- if (inherits(source, "vi_prepared_data")) source else vi_data_snapshot(source)
+ if (!group %in% names(prepared$data))
+  stop("VI_DISPLAY: unknown group column ", group, call. = FALSE)
+ if (!nrow(prepared$data)) stop("VI_DISPLAY: group has no observed levels", call. = FALSE)
  parts <- vi_partition_series(prepared, group, retain_groups = TRUE)
  if (!length(parts)) stop("VI_DISPLAY: group has no observed levels", call. = FALSE)
- keys <- vapply(parts, function(p) as.character(p$metadata$partition$key[[group]]), "")
+ raw <- lapply(parts, function(p) p$metadata$partition$key[[group]])
+ keys <- vapply(raw, function(v) as.character(if (length(v) > 1L) v[[1L]] else v)[[1L]], "")
  col <- prepared$data[[group]]
  if ((is.character(col) || is.factor(col)) && any(!nzchar(as.character(col))))
   stop("VI_DISPLAY: group values must be present on every supplied row", call. = FALSE)
@@ -65,17 +94,23 @@
   order_levels <- order_levels[order_levels %in% keys]
   parts <- parts[match(order_levels, keys)]
   keys <- as.character(order_levels)
+ } else if (is.numeric(col) && is.null(attr(col, "class"))) {
+  nums <- vapply(raw, function(v) as.numeric(if (length(v) > 1L) v[[1L]] else v)[[1L]], numeric(1))
+  keys <- .vi_distinct_numeric_text(nums)
  }
  ids <- if (!is.null(spec$extra$ids)) spec$extra$ids else .vi_group_ids(keys)
- fn <- sys.function(-1L)
- supplied <- setdiff(names(match.call(definition = fn, call = sys.call(-1L))),
-  c("", "display", "group", "dt", "data", "XVar", "YVar", "x", "y", "title"))
- base <- parent$title
+ call_names <- names(match.call(definition = fn, call = sys.call(-1L)))
+ skip <- unique(c("", "display", "group", "dt", "data", "title", "x", "y",
+  "value", "label", "lower", "upper", "count", "q1", "median", "q3", roles))
+ forward <- setdiff(call_names, skip)
+ base <- if ("title" %in% call_names) parent$title else NULL
  charts <- lapply(seq_along(parts), function(i) {
   level <- keys[[i]]
   title <- if (is.character(base) && length(base) == 1L && !is.na(base) && nzchar(base) && !identical(base, level)) paste0(base, " — ", level) else level
-  args <- list(dt = parts[[i]]$data, XVar = parent$XVar, YVar = parent$YVar, title = title)
-  for (n in supplied) args[[n]] <- parent[[n]]
+  args <- list(title = title)
+  args[[primary]] <- parts[[i]]$data
+  for (role in roles) if (role %in% formals_names) args[[role]] <- parent[[role]]
+  for (n in forward) args[[n]] <- parent[[n]]
   do.call(fn, args)
  })
  extra <- spec$extra

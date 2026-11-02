@@ -12,6 +12,8 @@ from .charts import Bars, Lines, layer, _pick, _mapping_aliases
 
 
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
+    if 'group' in settings or 'display' in settings:
+        raise VIError('VI_DISPLAY: ' + str(family) + ' does not partition by group. Build each chart, then compose them with Display.')
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
     d,registry=_theme_design(settings.pop('theme',None),d,registry)
     if d is None:
@@ -159,7 +161,8 @@ _RELATION_TIP=library_js("function(p){var d=p.data||{};var edge=p.dataType==='ed
 def Forest(dt: Any=None,label: str | None=None,estimate: str | None=None,lower: str | None=None,upper: str | None=None,*,data=None,title=None,reference: float | None = None,
            keys: str | list[str] | None = None, selection_group: str | None = None,
            selection: str = 'multiple', selection_scope: str = 'row',
-           tooltip_fields: list[str] | None = None, width: str | int = '100%', height: str | int | None = None, **settings) -> Chart:
+           tooltip_fields: list[str] | None = None, width: str | int = '100%', height: str | int | None = None,
+           group: str | None=None, display: Any=None, **settings) -> Chart:
     """Represent supplied intervals with the common identity/tooltip lifecycle.
 
     Estimates and bounds are supplied; no interval or confidence level is inferred.
@@ -177,6 +180,14 @@ def Forest(dt: Any=None,label: str | None=None,estimate: str | None=None,lower: 
         raise VIError('VI_SELECTION: selection_group requires a nonempty name')
     if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
         raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(label=label, estimate=estimate, lower=lower, upper=upper, title=title, reference=reference, keys=keys,
+                 selection_group=selection_group, selection=selection, selection_scope=selection_scope,
+                 tooltip_fields=tooltip_fields, width=width, height=height)
+    presented=compose_groups(lambda part, **kw: Forest(data=part, **kw), dt, group, display, child, series=False, family='Forest')
+    if presented is not None:
+        return presented
     d=frame(dt)
     if title is None:title='Supplied effect intervals'
     if height is None:height=max(440, min(780, 160+d.height*52))
@@ -297,7 +308,21 @@ def _present_density(option: dict, native: dict, colors: list) -> None:
     _strip_generated_end_labels(option, native)
 
 
-def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=None, *, XVar: str | None=None, YVar: str | list | None=None, data: Any=None, kind: str='density', title=None, **settings) -> Chart:
+def _mark_distribution(chart, kind: str, native: dict):
+    if getattr(chart, 'kind', None) in ('board', 'tabs', 'sections'):
+        for child in chart.charts:
+            _mark_distribution(child, kind, native)
+        return chart
+    if kind == 'histogram':
+        _present_histogram(chart, native)
+    elif kind == 'density':
+        _present_density(chart._option, native, _theme_colors(chart))
+    chart._recipe['family'] = 'Distribution'
+    chart._recipe.setdefault('args', {})['kind'] = kind
+    return chart
+
+
+def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=None, *, XVar: str | None=None, YVar: str | list | None=None, data: Any=None, kind: str='density', title=None, group: str | None=None, display: Any=None, **settings) -> Chart:
     """Draw supplied density, histogram, or quantile coordinates.
 
     No bins, densities, quantiles, or smoothers are calculated. A histogram uses
@@ -314,25 +339,25 @@ def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=N
     elif YVar is not None and YVar!=y:raise VIError('VI_ARGUMENT: supply y or YVar, not both')
     if not isinstance(x, str) or not x or y is None or y=='' or y==[]:raise VIError('VI_MAPPING: x and y are required')
     native=settings.get('native') or {}
+    forwarded=dict(settings)
+    if group is not None:forwarded['group']=group
+    if display is not None:forwarded['display']=display
     if kind=='histogram':
-        c=Bars(dt, x, y, title=title, **settings)
-        _present_histogram(c, native)
+        c=Bars(dt, x, y, title=title, **forwarded)
     elif kind=='qq':
         from .charts import Points
-        c=Points(dt, x, y, title=title, **settings)
+        c=Points(dt, x, y, title=title, **forwarded)
     else:
         extra={}
-        if 'show_symbol' not in settings:extra['show_symbol']=False
-        if 'line_width' not in settings:extra['line_width']=2.5
-        c=Lines(dt, x, y, title=title, **extra, **settings)
-        _present_density(c._option, native, _theme_colors(c))
-    c._recipe['family']='Distribution'
-    c._recipe.setdefault('args', {})['kind']=kind
-    return c
+        if 'show_symbol' not in forwarded:extra['show_symbol']=False
+        if 'line_width' not in forwarded:extra['line_width']=2.5
+        c=Lines(dt, x, y, title=title, **extra, **forwarded)
+    return _mark_distribution(c, kind, native)
 
 
 def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=None,x=None,y=None,value=None,
-            title=None,domain=None,cell_border_width: float=.5,cell_border_color: str | None=None,**settings) -> Chart:
+            title=None,domain=None,cell_border_width: float=.5,cell_border_color: str | None=None,
+            group: str | None=None, display: Any=None, **settings) -> Chart:
     """Supplied matrix cells, native color scale and explicit ordering; no clustering/imputation."""
     from .charts import _mapping_aliases
     dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
@@ -343,6 +368,12 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     if type(cell_border_width) not in (int,float) or not math.isfinite(cell_border_width) or cell_border_width<0:raise VIError('VI_HEATMAP: cell_border_width must be finite and nonnegative')
     if cell_border_color is not None and (not isinstance(cell_border_color,str) or not cell_border_color):raise VIError('VI_HEATMAP: cell_border_color requires a color string')
     if domain is not None and (not isinstance(domain,(tuple,list)) or len(domain)!=2 or any(type(v)not in (int,float)or not math.isfinite(v)for v in domain)or domain[0]>=domain[1]):raise VIError('VI_HEATMAP: domain requires two finite increasing numbers')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(XVar=XVar, YVar=YVar, ZVar=ZVar, title=title, domain=domain, cell_border_width=cell_border_width, cell_border_color=cell_border_color)
+    presented=compose_groups(lambda part, **kw: Heatmap(data=part, **kw), dt, group, display, child, series=False, family='Heatmap')
+    if presented is not None:
+        return presented
     d=frame(dt);s,_=transport(d,[XVar,YVar,ZVar]);xs=list(dict.fromkeys(s[XVar]));ys=list(dict.fromkeys(s[YVar]));xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
     rows=[[xi[x],yi[y],v] for x,y,v in zip(s[XVar],s[YVar],s[ZVar])];values=[v for v in s[ZVar] if v is not None]
     option=dict(xAxis=dict(type='category',data=xs,splitArea=dict(show=False)),yAxis=dict(type='category',data=ys,splitArea=dict(show=False)),
@@ -382,7 +413,7 @@ def _candle_tooltip(open_name: str, close_name: str, low_name: str, high_name: s
     )
 
 
-def Candles(dt: Any=None,XVar: str | None=None,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,data=None,x: str | None=None,title=None,**settings) -> Chart:
+def Candles(dt: Any=None,XVar: str | None=None,Open: str='open',Close: str='close',Low: str='low',High: str='high',*,data=None,x: str | None=None,title=None,group: str | None=None,display: Any=None,**settings) -> Chart:
     """Supplied OHLC. Missing rows stay gaps. Periods are not filled and no indicator is added.
 
     ``Candles(data, x)`` uses columns named open, close, low, and high unless those names are passed.
@@ -392,6 +423,12 @@ def Candles(dt: Any=None,XVar: str | None=None,Open: str='open',Close: str='clos
     names=[XVar, Open, Close, Low, High]
     if any(not isinstance(n, str) or not n for n in names) or len(set(names))!=5:
         raise VIError('VI_OHLC: select four distinct OHLC columns and a separate category column')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(XVar=XVar, Open=Open, Close=Close, Low=Low, High=High, title=title)
+    presented=compose_groups(lambda part, **kw: Candles(data=part, **kw), dt, group, display, child, series=False, family='Candles')
+    if presented is not None:
+        return presented
     d=frame(dt);s,_=transport(d,names)
     labels=[]
     for value in s[XVar]:
@@ -444,7 +481,7 @@ def Candles(dt: Any=None,XVar: str | None=None,Open: str='open',Close: str='clos
     return chart
 
 
-def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=None,label: str | None=None,value: str | None=None,hole=0,rose=False,title=None,**settings) -> Chart:
+def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=None,label: str | None=None,value: str | None=None,hole=0,rose=False,title=None,group: str | None=None,display: Any=None,**settings) -> Chart:
     """Supplied slice names and values. A hole is the inner radius. No share or total is computed.
 
     ``Pie(data, label, value)`` is the same chart as ``Pie(dt, LabelVar, ValueVar)``.
@@ -458,6 +495,12 @@ def Pie(dt: Any=None,LabelVar: str | None=None,ValueVar: str | None=None,*,data=
         raise VIError('VI_PIE: hole is an inner radius from 0 to 90')
     if rose is not False and rose not in ('radius','area'):
         raise VIError('VI_PIE: rose is False, radius, or area')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(LabelVar=LabelVar, ValueVar=ValueVar, hole=hole, rose=rose, title=title)
+    presented=compose_groups(lambda part, **kw: Pie(data=part, **kw), dt, group, display, child, series=False, family='Pie')
+    if presented is not None:
+        return presented
     d=frame(dt);s,_=transport(d,[LabelVar,ValueVar])
     if title is None:title=ValueVar[:1].upper()+ValueVar[1:]+' by '+LabelVar
     settings.setdefault('height',560)
@@ -591,6 +634,8 @@ def _state_size(n_nodes: int) -> list[int]:
 
 def Transitions(states: Any,transitions: Any,*,id: str='id',label: str='label',source: str='source',target: str='target',value: str | None=None,x: str | None=None,y: str | None=None,layout: str | None=None,title=None,selection_group: str | None=None,**settings) -> Chart:
     """Directed state changes. Self-loops stay. Weights stay the supplied column."""
+    from .group_display import refuse_partition
+    refuse_partition(settings.get('group'), settings.get('display'), 'Transitions')
     d=frame(states);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
     supplied_ids=s[id]
     if any(v is None for v in supplied_ids) or len(set(supplied_ids))!=len(supplied_ids):raise VIError('VI_IDENTITY: process nodes require distinct non-null supplied IDs')
@@ -711,7 +756,7 @@ def _paint_box(chart: Chart) -> None:
     if _native_at(user, 0, 'itemStyle', 'borderWidth') is None:style['borderWidth']=1.5
 
 
-def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str | None=None,Median: str | None=None,Q3: str | None=None,Upper: str | None=None,*,data=None,label: str | None=None,lower: str | None=None,q1: str | None=None,median: str | None=None,q3: str | None=None,upper: str | None=None,title=None,**settings) -> Chart:
+def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str | None=None,Median: str | None=None,Q3: str | None=None,Upper: str | None=None,*,data=None,label: str | None=None,lower: str | None=None,q1: str | None=None,median: str | None=None,q3: str | None=None,upper: str | None=None,title=None,group: str | None=None,display: Any=None,**settings) -> Chart:
     """Plot five supplied summaries. No quantiles or outliers are estimated.
 
     ``Boxes(data, label, lower, q1, median, q3, upper)`` is the same chart as the long names.
@@ -723,6 +768,12 @@ def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str 
     Median=_pick(Median, median, 'median')
     Q3=_pick(Q3, q3, 'q3')
     Upper=_pick(Upper, upper, 'upper')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(LabelVar=LabelVar, Lower=Lower, Q1=Q1, Median=Median, Q3=Q3, Upper=Upper, title=title)
+    presented=compose_groups(lambda part, **kw: Boxes(data=part, **kw), dt, group, display, child, series=False, family='Boxes', bare_title='Supplied box summaries')
+    if presented is not None:
+        return presented
     d=frame(dt);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
     option=dict(tooltip=dict(trigger='item',confine=True),xAxis=dict(type='category',data=s[LabelVar]),yAxis=dict(type='value'),
                 series=[dict(id='vi:boxes',name='Supplied summary',type='boxplot',boxWidth=[8,42],itemStyle=dict(borderWidth=1.5),emphasis=dict(focus='self'),

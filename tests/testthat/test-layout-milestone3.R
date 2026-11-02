@@ -38,14 +38,17 @@ test_that("malformed placements refuse without blank successful panels",{
  for(args in bad)expect_error(do.call(Display,c(list(main=a,side=a),args)),"VI_LAYOUT|CSS length")
  expect_error(vi_edit_view(Display(main=a),view="absent",title="no"),"VI_LAYOUT")
 })
-test_that("facet layout delegates existing observed partitions",{
+test_that("grouped display reuses observed partitions and layout ids",{
  d<-data.table::data.table(x=c(-0,1+2^-52,2,3),y=c(2,3,4,NA),g=c("A","A","B","B"))
- a<-Lines(data=d,x="x",y="y")
- f<-Facet(a,by="g",columns=2)
+ f<-Lines(data=d,x="x",y="y",group="g",display=list(type="grid",columns=2))
  expect_length(f$panels,2)
- expect_equal(vi_layout_inspect(f)$layout$ids,c("facet_1","facet_2"))
- expect_equal(sum(vapply(f$panels,function(p)length(p$widget$x$option$dataset$source$x),1L)),4)
- expect_s3_class(vi_edit_view(f,"facet_1",title="First"),"vi_board")
+ expect_equal(vi_layout_inspect(f)$layout$ids,c("A","B"))
+ expect_equal(sum(vapply(f$panels,function(p)nrow(p$chart$prepared$data),1L)),4)
+ expect_identical(serialize(f$panels[[1]]$chart$prepared$data$x[1],NULL),serialize(-0,NULL))
+ edited<-vi_edit_view(f,"A",title="First")
+ expect_s3_class(edited,"vi_board")
+ expect_identical(vi_plot_option(edited$panels[[1]]$chart)$title$text,"First")
+ expect_identical(vi_plot_option(edited$panels[[2]]$chart)$title$text,vi_plot_option(f$panels[[2]]$chart)$title$text)
 })
 
 test_that("legacy numeric leaf selectors traverse nested tabs inside named boards",{

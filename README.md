@@ -1,6 +1,6 @@
 # VisualizationIntelligence
 
-Prepared tables in. A chart you can title, zoom, facet, save, and reopen.
+Prepared tables in. A chart you can title, zoom, group, save, and reopen.
 
 This README is the interface for learning the library. Every fenced example was executed against the installed package. The picture beside a fenced block is the render of that block.
 
@@ -92,7 +92,7 @@ Slice size is the supplied value. A hole makes a donut. A rose keeps one outer r
 
 ![Funnel](man/figures/readme-m6/funnel-minimal-py.png)
 
-Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.
+Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
 
 [Open Funnel](#funnel)
 
@@ -156,7 +156,7 @@ Each row is a supplied estimate and a supplied interval. The interval is not rec
 
 ![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png)
 
-Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not faceted: splitting the table would drop parents.
+Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.
 
 [Open Treemap and sunburst](#hierarchy)
 
@@ -411,77 +411,158 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE,
 </details>
 
 <details>
-<summary>Facet by counter, minimal</summary>
+<summary>One chart per counter</summary>
 
-Facet splits the chart's own table on a column you name. It does not aggregate.
+group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`, `Facet`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Lines(data=sales_region, x="month", y="amount", title="Counter takings"), by="region")
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![Facet by counter, minimal, Python](man/figures/readme-m6/lines-facet-minimal-py.png)
+![One chart per counter, Python](man/figures/readme-m6/lines-facet-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Lines(sales_region, x="month", y="amount", title="Counter takings"), by="region")
+chart <- Lines(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![Facet by counter, minimal, R](man/figures/readme-m6/lines-facet-minimal-r.png)
+![One chart per counter, R](man/figures/readme-m6/lines-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by counter, two columns</summary>
+<summary>Three columns of independent charts</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`, `Facet`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Lines(data=sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 3}, title="Counter takings", y_label="Takings")
 ```
 
-![Facet by counter, two columns, Python](man/figures/readme-m6/lines-facet-common-py.png)
+![Three columns of independent charts, Python](man/figures/readme-m6/lines-facet-common-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Lines(sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
+chart <- Lines(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=3), title="Counter takings", y_label="Takings")
 ```
 
-![Facet by counter, two columns, R](man/figures/readme-m6/lines-facet-common-r.png)
+![Three columns of independent charts, R](man/figures/readme-m6/lines-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet a chart you already customized</summary>
+<summary>Independent charts, one column</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`, `Facet`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Lines(data=sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
-![Facet a chart you already customized, Python](man/figures/readme-m6/lines-facet-advanced-py.png)
+![Independent charts, one column, Python](man/figures/readme-m6/lines-facet-advanced-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Lines(sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Lines(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
-![Facet a chart you already customized, R](man/figures/readme-m6/lines-facet-advanced-r.png)
+![Independent charts, one column, R](man/figures/readme-m6/lines-facet-advanced-r.png)
+
+[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Independent charts in tabs</summary>
+
+Each tab is its own chart, with its own zoom, legend, and toolbox.
+
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
+
+**Python**
+
+```python
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="tabs", title="Counter takings")
+```
+
+![Independent charts in tabs, Python](man/figures/readme-m6/lines-display-tabs-py.png)
+
+**R**
+
+```r
+chart <- Lines(sales_region, x="month", y="amount", group="region", display="tabs", title="Counter takings")
+```
+
+![Independent charts in tabs, R](man/figures/readme-m6/lines-display-tabs-r.png)
+
+[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Independent charts in sections</summary>
+
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
+
+**Python**
+
+```python
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="sections", title="Counter takings")
+```
+
+![Independent charts in sections, Python](man/figures/readme-m6/lines-display-sections-py.png)
+
+**R**
+
+```r
+chart <- Lines(sales_region, x="month", y="amount", group="region", display="sections", title="Counter takings")
+```
+
+![Independent charts in sections, R](man/figures/readme-m6/lines-display-sections-r.png)
+
+[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Asymmetric responsive layout</summary>
+
+The layout names are the group levels. At 700px the span clears and the three charts stack.
+
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
+
+**Python**
+
+```python
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="Counter takings",
+    display={"type": "grid", "layout": ["Harbor Harbor", "Market Garden"], "widths": [2, 1], "breakpoints": {700: ["Harbor", "Market", "Garden"]}})
+```
+
+![Asymmetric responsive layout, Python](man/figures/readme-m6/lines-display-layout-py.png)
+
+**R**
+
+```r
+chart <- Lines(sales_region, x="month", y="amount", group="region", title="Counter takings",
+  display=list(type="grid", layout=c("Harbor Harbor", "Market Garden"), widths=c(2, 1), breakpoints=list("700"=c("Harbor", "Market", "Garden"))))
+```
+
+![Asymmetric responsive layout, R](man/figures/readme-m6/lines-display-layout-r.png)
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -683,82 +764,77 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total"
 </details>
 
 <details>
-<summary>Facet by counter, minimal</summary>
+<summary>One chart per counter</summary>
 
-Facet splits the chart's own table on a column you name. It does not aggregate. R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once.
+group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`, `Facet`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Bars(data=sales_region, x="month", y="amount", title="Counter takings"), by="region")
+chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![Facet by counter, minimal, Python](man/figures/readme-m6/bars-facet-minimal-py.png)
+![One chart per counter, Python](man/figures/readme-m6/bars-facet-minimal-py.png)
 
 **R**
 
 ```r
-invisible(vi_config(trust=TRUE))
-chart <- Facet(Bars(sales_region, x="month", y="amount", title="Counter takings"), by="region")
+chart <- Bars(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![Facet by counter, minimal, R](man/figures/readme-m6/bars-facet-minimal-r.png)
+![One chart per counter, R](man/figures/readme-m6/bars-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by counter, two columns</summary>
+<summary>Two columns of independent charts</summary>
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`, `Facet`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Bars(data=sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
+chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 2}, title="Counter takings", y_label="Takings")
 ```
 
-![Facet by counter, two columns, Python](man/figures/readme-m6/bars-facet-common-py.png)
+![Two columns of independent charts, Python](man/figures/readme-m6/bars-facet-common-py.png)
 
 **R**
 
 ```r
-invisible(vi_config(trust=TRUE))
-chart <- Facet(Bars(sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
+chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=2), title="Counter takings", y_label="Takings")
 ```
 
-![Facet by counter, two columns, R](man/figures/readme-m6/bars-facet-common-r.png)
+![Two columns of independent charts, R](man/figures/readme-m6/bars-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet a chart you already customized</summary>
+<summary>Independent charts, one column</summary>
 
-R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once.
-
-Capability `bars`. Fixture `sales_region`. API: `Bars`, `Facet`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Bars(data=sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
-![Facet a chart you already customized, Python](man/figures/readme-m6/bars-facet-advanced-py.png)
+![Independent charts, one column, Python](man/figures/readme-m6/bars-facet-advanced-py.png)
 
 **R**
 
 ```r
-invisible(vi_config(trust=TRUE))
-chart <- Facet(Bars(sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
-![Facet a chart you already customized, R](man/figures/readme-m6/bars-facet-advanced-r.png)
+![Independent charts, one column, R](man/figures/readme-m6/bars-facet-advanced-r.png)
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -933,77 +1009,77 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total
 </details>
 
 <details>
-<summary>Facet by counter, minimal</summary>
+<summary>One chart per counter</summary>
 
-Facet splits the chart's own table on a column you name. It does not aggregate.
+group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`, `Facet`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Areas(data=sales_region, x="month", y="amount", title="Counter takings"), by="region")
+chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![Facet by counter, minimal, Python](man/figures/readme-m6/areas-facet-minimal-py.png)
+![One chart per counter, Python](man/figures/readme-m6/areas-facet-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Areas(sales_region, x="month", y="amount", title="Counter takings"), by="region")
+chart <- Areas(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![Facet by counter, minimal, R](man/figures/readme-m6/areas-facet-minimal-r.png)
+![One chart per counter, R](man/figures/readme-m6/areas-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by counter, two columns</summary>
+<summary>Two columns of independent charts</summary>
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`, `Facet`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Areas(data=sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
+chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 2}, title="Counter takings", y_label="Takings")
 ```
 
-![Facet by counter, two columns, Python](man/figures/readme-m6/areas-facet-common-py.png)
+![Two columns of independent charts, Python](man/figures/readme-m6/areas-facet-common-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Areas(sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
+chart <- Areas(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=2), title="Counter takings", y_label="Takings")
 ```
 
-![Facet by counter, two columns, R](man/figures/readme-m6/areas-facet-common-r.png)
+![Two columns of independent charts, R](man/figures/readme-m6/areas-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet a chart you already customized</summary>
+<summary>Independent charts, one column</summary>
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`, `Facet`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Areas(data=sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
-![Facet a chart you already customized, Python](man/figures/readme-m6/areas-facet-advanced-py.png)
+![Independent charts, one column, Python](man/figures/readme-m6/areas-facet-advanced-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Areas(sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Areas(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
-![Facet a chart you already customized, R](man/figures/readme-m6/areas-facet-advanced-r.png)
+![Independent charts, one column, R](man/figures/readme-m6/areas-facet-advanced-r.png)
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -1178,77 +1254,77 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 </details>
 
 <details>
-<summary>Facet by counter, minimal</summary>
+<summary>One chart per counter</summary>
 
-Facet splits the chart's own table on a column you name. It does not aggregate.
+group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `points`. Fixture `orders`. API: `Points`, `Facet`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan"), by="region")
+chart = vi.Points(data=orders, x="amount", y="plan", group="region", display="grid", title="Tickets and plan")
 ```
 
-![Facet by counter, minimal, Python](man/figures/readme-m6/points-facet-minimal-py.png)
+![One chart per counter, Python](man/figures/readme-m6/points-facet-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Points(orders, x="amount", y="plan", title="Tickets and plan"), by="region")
+chart <- Points(orders, x="amount", y="plan", group="region", display="grid", title="Tickets and plan")
 ```
 
-![Facet by counter, minimal, R](man/figures/readme-m6/points-facet-minimal-r.png)
+![One chart per counter, R](man/figures/readme-m6/points-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by counter, two columns</summary>
+<summary>Two columns of independent charts</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`, `Facet`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", y_label="Plan"), by="region", columns=2)
+chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"type": "grid", "columns": 2}, title="Tickets and plan", y_label="Plan")
 ```
 
-![Facet by counter, two columns, Python](man/figures/readme-m6/points-facet-common-py.png)
+![Two columns of independent charts, Python](man/figures/readme-m6/points-facet-common-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Points(orders, x="amount", y="plan", title="Tickets and plan", y_label="Plan"), by="region", columns=2)
+chart <- Points(orders, x="amount", y="plan", group="region", display=list(type="grid", columns=2), title="Tickets and plan", y_label="Plan")
 ```
 
-![Facet by counter, two columns, R](man/figures/readme-m6/points-facet-common-r.png)
+![Two columns of independent charts, R](man/figures/readme-m6/points-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet a chart you already customized</summary>
+<summary>Independent charts, one column</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`, `Facet`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Tickets and plan", theme="aurora", zoom=True)
 ```
 
-![Facet a chart you already customized, Python](man/figures/readme-m6/points-facet-advanced-py.png)
+![Independent charts, one column, Python](man/figures/readme-m6/points-facet-advanced-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Points(orders, x="amount", y="plan", title="Tickets and plan", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Points(orders, x="amount", y="plan", group="region", display=list(type="grid", columns=1, gap=12), title="Tickets and plan", theme="aurora", zoom=TRUE)
 ```
 
-![Facet a chart you already customized, R](man/figures/readme-m6/points-facet-advanced-r.png)
+![Independent charts, one column, R](man/figures/readme-m6/points-facet-advanced-r.png)
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1315,27 +1391,27 @@ chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")
 </details>
 
 <details>
-<summary>Rose, then one view per desk</summary>
+<summary>Rose, one chart per desk</summary>
 
-Python Facet splits the pie table by desk. R Facet does not accept a pie, so the same two desks are two filtered pies in a display. rose is area or radius.
+A pie keeps each group in its own chart. rose is area or radius. Slice names stay unique inside a desk.
 
-Capability `pie`. Fixture `pie_desk`. API: `Pie`, `Facet`, `Display`.
+Capability `pie`. Fixture `pie_desk`. API: `Pie`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix"), by="desk")
+chart = vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")
 ```
 
-![Rose, then one view per desk, Python](man/figures/readme-m6/pie-advanced-py.png)
+![Rose, one chart per desk, Python](man/figures/readme-m6/pie-advanced-py.png)
 
 **R**
 
 ```r
-chart <- Display(Pie(pie_desk[desk=="Front"], label="name", value="n", rose="area", title="Front"), Pie(pie_desk[desk=="Patio"], label="name", value="n", rose="area", title="Patio"), columns=2)
+chart <- Pie(pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")
 ```
 
-![Rose, then one view per desk, R](man/figures/readme-m6/pie-advanced-r.png)
+![Rose, one chart per desk, R](man/figures/readme-m6/pie-advanced-r.png)
 
 [Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
 
@@ -1345,7 +1421,7 @@ chart <- Display(Pie(pie_desk[desk=="Front"], label="name", value="n", rose="are
 
 <a id="funnel"></a>
 
-Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.
+Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
 
 ![Funnel](man/figures/readme-m6/funnel-minimal-py.png)
 
@@ -1576,19 +1652,25 @@ chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count
 <details>
 <summary>One histogram per site</summary>
 
-Python Facet partitions this histogram. R Facet accepts retained Cartesian charts such as lines, bars, areas, and points, and refuses this histogram.
+Bins stay the supplied edges and counts. Each site is its own chart.
 
-Capability `histogram`. Fixture `hist_site`. API: `Histogram`, `Facet`.
+Capability `histogram`. Fixture `hist_site`. API: `Histogram`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts"), by="site")
+chart = vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")
 ```
 
 ![One histogram per site, Python](man/figures/readme-m6/histogram-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+**R**
+
+```r
+chart <- Histogram(hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")
+```
+
+![One histogram per site, R](man/figures/readme-m6/histogram-facet-r.png)
 
 [Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
 
@@ -1657,19 +1739,25 @@ chart <- vi_customize(Boxes(boxes, label="label", lower="lower", q1="q1", median
 <details>
 <summary>One panel per lab</summary>
 
-Python Facet partitions these summaries. R Facet does not accept this box chart.
+Each lab keeps the five numbers supplied for that lab.
 
-Capability `boxes`. Fixture `boxes_lab`. API: `Boxes`, `Facet`.
+Capability `boxes`. Fixture `boxes_lab`. API: `Boxes`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), by="lab")
+chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
 ```
 
 ![One panel per lab, Python](man/figures/readme-m6/boxes-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+**R**
+
+```r
+chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
+```
+
+![One panel per lab, R](man/figures/readme-m6/boxes-facet-r.png)
 
 [Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
 
@@ -1734,14 +1822,14 @@ R does not offer this call. The note above is the difference.
 <details>
 <summary>One curve per series</summary>
 
-The R prepared-density helper keeps a single series. Facet the Python chart, or call vi_distribution once per table.
+The R prepared-density helper keeps a single series. Python display="grid" builds one curve per series.
 
-Capability `distribution`. Fixture `dens_series`. API: `Distribution`, `Facet`.
+Capability `distribution`. Fixture `dens_series`. API: `Distribution`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve"), by="series")
+chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")
 ```
 
 ![One curve per series, Python](man/figures/readme-m6/distribution-facet-py.png)
@@ -1815,19 +1903,25 @@ chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), 
 <details>
 <summary>One grid per block</summary>
 
-Python Facet partitions this grid. R Facet does not treat the heatmap as a row-separable Cartesian chart.
+Each block is its own heatmap. Cell values are not rescaled across blocks.
 
-Capability `heatmap`. Fixture `heat_block`. API: `Heatmap`, `Facet`.
+Capability `heatmap`. Fixture `heat_block`. API: `Heatmap`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid"), by="block")
+chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
 ```
 
 ![One grid per block, Python](man/figures/readme-m6/heatmap-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+**R**
+
+```r
+chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
+```
+
+![One grid per block, R](man/figures/readme-m6/heatmap-facet-r.png)
 
 [Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
 
@@ -1896,19 +1990,25 @@ chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Pric
 <details>
 <summary>One panel per book</summary>
 
-Python Facet partitions these sessions when every category in the combined table is unique. R Facet does not accept this candle chart.
+Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused.
 
-Capability `candles`. Fixture `candles_book`. API: `Candles`, `Facet`.
+Capability `candles`. Fixture `candles_book`. API: `Candles`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Candles(data=candles_book, x="day", title="Sessions"), by="book")
+chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", display="grid")
 ```
 
 ![One panel per book, Python](man/figures/readme-m6/candles-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+**R**
+
+```r
+chart <- Candles(candles_book, x="day", title="Sessions", group="book", display="grid")
+```
+
+![One panel per book, R](man/figures/readme-m6/candles-facet-r.png)
 
 [Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
 
@@ -1977,19 +2077,25 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 <details>
 <summary>One forest per set</summary>
 
-Python Facet partitions these intervals. R Facet does not accept this forest chart.
+Each set keeps the estimates and intervals supplied for that set.
 
-Capability `forest`. Fixture `forest_study`. API: `Forest`, `Facet`.
+Capability `forest`. Fixture `forest_study`. API: `Forest`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="set")
+chart = vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")
 ```
 
 ![One forest per set, Python](man/figures/readme-m6/forest-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+**R**
+
+```r
+chart <- Forest(forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")
+```
+
+![One forest per set, R](man/figures/readme-m6/forest-facet-r.png)
 
 [Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
 
@@ -1999,7 +2105,7 @@ R does not offer this call. The note above is the difference.
 
 <a id="hierarchy"></a>
 
-Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not faceted: splitting the table would drop parents.
+Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.
 
 ![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png)
 
@@ -2143,19 +2249,25 @@ chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id=
 <details>
 <summary>One panel per cohort</summary>
 
-Python Facet partitions these axes. R Facet does not accept this parallel chart. R grouping uses group= on Parallel.
+display="grid" builds one chart per cohort. group without display keeps those cohorts as series on one chart.
 
-Capability `parallel`. Fixture `par_group`. API: `Parallel`, `Facet`.
+Capability `parallel`. Fixture `par_group`. API: `Parallel`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes"), by="cohort")
+chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes", group="cohort", display="grid")
 ```
 
 ![One panel per cohort, Python](man/figures/readme-m6/parallel-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+**R**
+
+```r
+chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes", group="cohort", display="grid")
+```
+
+![One panel per cohort, R](man/figures/readme-m6/parallel-facet-r.png)
 
 [Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
 
@@ -3167,7 +3279,7 @@ The high-level theme row in `vi/parameters.csv` still names the legacy presets `
 
 <a id="themes"></a>
 
-Installed design-registry themes: `studio`, `nocturne`, `editorial`, `aurora`, `copper`, `ink`.
+Installed design-registry themes: `studio`, `nocturne`, `editorial`, `aurora`, `copper`, `ink`, `laboratory`, `fieldnotes`, `blueprint`, `observatory`, `clinical`, `journal`, `gazette`, `folio`, `atlas`, `letterpress`, `contrast-light`, `contrast-dark`, `signal`, `vellum`, `swiss`, `graphite`, `silence`, `porcelain`, `linen`, `arctic`, `slate`, `velvet`, `ember`, `circuit`, `bauhaus`, `orchid`.
 
 Use `theme="nocturne"` on a Python chart, or `theme="nocturne"` on an R chart. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a theme. `vi.designs().inspect()` and `vi_designs()` list what is installed. Save and reopen a theme as JSON through those APIs.
 
@@ -3197,7 +3309,7 @@ That live call needs a browser session, so it is not part of the batch that rend
 
 R records the identity columns with `vi_selection(chart, keys="month")`. `vi_select` on a live proxy takes the supplied value, such as `"Jan"`, rather than the internal token.
 
-`chart.update` / `vi_update` replaces the retained table. `Display`, `Tabs`, `Sections`, `Facet`, and `World` / `vi_world` compose charts you already built. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.
+`chart.update` / `vi_update` replaces the retained table. `group` and `display` on a constructor build one chart, or one independent chart per group. `Display`, `Tabs`, `Sections`, and `World` / `vi_world` compose charts you already built, including different families. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -3208,10 +3320,9 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 - R `Ternary`, `Vectors`, and `SurfaceViews` have no Python constructor.
 - R `vi_path_3d` requires a path column. Python `Path3D` uses row order as one trajectory.
 - R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls.
-- Python `Distribution(group=)` overlays supplied curves. R `vi_distribution` draws one prepared series.
 - Python `Transitions` is one directed chart. `TransitionBoard` matches the R `Transitions` board. R `focus` is on that board.
-- Python `Facet` partitions lines, bars, areas, points, pies, histograms, boxes, heatmaps, candles, forests, and parallel charts. R `Facet` partitions retained Cartesian charts: lines, bars, areas, and points. `vi_facet` adds `fixed`, `free`, `free_x`, and `free_y`. Python panels keep independent scales.
-- R bar facets draw a label callback. Call `vi_config(trust=TRUE)` once in that session.
+- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, and parallel coordinates keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, and funnels keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.
+- Python `Distribution(group=, display=)` can overlay supplied curves or build one chart per series. R `vi_distribution` draws one prepared series.
 - R transition tables use `from` and `to`. Python uses `source` and `target`.
 - Python scene layouts include `circular` and `force`. R scene layout is `supplied`, `layered`, or `NULL`.
 - R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.
@@ -3219,7 +3330,7 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 - Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.
 - Python `World` is R `vi_world`.
 - R boxes accept a supplied outlier table. The Python `Boxes` call draws the five numbers.
-- A funnel refuses repeated stage names, so it is composed with `Display` rather than `Facet`. Hierarchies are not faceted, because a partition drops parent rows. Candles can be faceted when every category in the combined table is unique.
+- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, and transitions are not partitioned by group, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.
 - The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.
 
 ## What is exported, and what is not a chart
@@ -3256,19 +3367,19 @@ Immutable edits produce retained charts; they do not update a live browser.
 
 Explicit JavaScript expression. Ordinary strings are never executed.
 
-`Bars(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, stacked: 'bool' = False, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
+`Bars(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, display: 'Any' = None, stacked: 'bool' = False, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
 
 Plot supplied columns directly; native ECharts options override presentation.
 
-`Lines(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, stacked: 'bool' = False, fill_opacity: 'float | None' = None, area_gradient: 'bool | None' = None, show_symbol: 'bool | None' = None, symbol_size: 'float | None' = None, smooth: 'bool | None' = None, line_width: 'float | None' = None, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
+`Lines(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, display: 'Any' = None, stacked: 'bool' = False, fill_opacity: 'float | None' = None, area_gradient: 'bool | None' = None, show_symbol: 'bool | None' = None, symbol_size: 'float | None' = None, smooth: 'bool | None' = None, line_width: 'float | None' = None, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
 
 Plot supplied columns directly; native ECharts options override presentation.
 
-`Areas(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, stacked: 'bool' = False, fill_opacity: 'float | None' = None, area_gradient: 'bool | None' = None, show_symbol: 'bool | None' = None, symbol_size: 'float | None' = None, smooth: 'bool | None' = None, line_width: 'float | None' = None, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
+`Areas(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, display: 'Any' = None, stacked: 'bool' = False, fill_opacity: 'float | None' = None, area_gradient: 'bool | None' = None, show_symbol: 'bool | None' = None, symbol_size: 'float | None' = None, smooth: 'bool | None' = None, line_width: 'float | None' = None, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
 
 Plot supplied columns directly; native ECharts options override presentation.
 
-`Points(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, stacked: 'bool' = False, symbol_size: 'float | None' = None, symbol: 'str | None' = None, color_by: 'str | None' = None, size_by: 'str | None' = None, label_by: 'str | None' = None, color_limits: 'tuple | None' = None, size_limits: 'tuple | None' = None, size_range: 'tuple | None' = None, color_scale: 'list[str] | None' = None, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
+`Points(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str | Sequence[str]' = None, *, data: 'Any' = None, x: 'str | None' = None, y: 'str | Sequence[str] | None' = None, theme: 'Any' = None, title: 'str | None' = None, x_label: 'str | None' = None, y_label: 'str | None' = None, secondary_label: 'str | None' = None, layers: 'list[dict] | None' = None, group: 'str | None' = None, display: 'Any' = None, stacked: 'bool' = False, symbol_size: 'float | None' = None, symbol: 'str | None' = None, color_by: 'str | None' = None, size_by: 'str | None' = None, label_by: 'str | None' = None, color_limits: 'tuple | None' = None, size_limits: 'tuple | None' = None, size_range: 'tuple | None' = None, color_scale: 'list[str] | None' = None, horizontal: 'bool' = False, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', legend: 'bool | str | None' = None, tooltip: 'bool | None' = None, tooltip_fields: 'list[str] | None' = None, labels: 'bool | None' = None, zoom: 'bool | str | Sequence[str] | None' = None, palette: 'list[str] | None' = None, font_size: 'int | None' = None, font_family: 'str | None' = None, padding: 'int | dict | None' = None, xlim: 'tuple | None' = None, ylim: 'tuple | None' = None, x_formatter: 'str | JS | None' = None, y_formatter: 'str | JS | None' = None, secondary_formatter: 'str | JS | None' = None, tooltip_formatter: 'str | JS | None' = None, tooltip_digits: 'int | None' = None, background: 'str | None' = None, foreground: 'str | None' = None, design: 'dict | str | None' = None, registry: 'DesignRegistry | None' = None, on_click: 'JS | None' = None, on_hover: 'JS | None' = None, description: 'str | None' = None, native: 'dict | None' = None, viewport: 'dict | None' = None, width: 'str | int' = '100%', height: 'str | int' = 460) -> 'Chart'`
 
 Plot supplied columns directly; native ECharts options override presentation.
 
@@ -3286,15 +3397,15 @@ Supplied surface coordinates. ``Surface3D(data, x, y, z)`` names the table eithe
 
 Supplied Cartesian segments plus endpoint marks, as in the R foundation.
 
-`Forest(dt: 'Any' = None, label: 'str | None' = None, estimate: 'str | None' = None, lower: 'str | None' = None, upper: 'str | None' = None, *, data=None, title=None, reference: 'float | None' = None, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', tooltip_fields: 'list[str] | None' = None, width: 'str | int' = '100%', height: 'str | int | None' = None, **settings) -> 'Chart'`
+`Forest(dt: 'Any' = None, label: 'str | None' = None, estimate: 'str | None' = None, lower: 'str | None' = None, upper: 'str | None' = None, *, data=None, title=None, reference: 'float | None' = None, keys: 'str | list[str] | None' = None, selection_group: 'str | None' = None, selection: 'str' = 'multiple', selection_scope: 'str' = 'row', tooltip_fields: 'list[str] | None' = None, width: 'str | int' = '100%', height: 'str | int | None' = None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Represent supplied intervals with the common identity/tooltip lifecycle.
 
-`Distribution(dt: 'Any | None' = None, x: 'str | None' = None, y: 'str | list | None' = None, *, XVar: 'str | None' = None, YVar: 'str | list | None' = None, data: 'Any' = None, kind: 'str' = 'density', title=None, **settings) -> 'Chart'`
+`Distribution(dt: 'Any | None' = None, x: 'str | None' = None, y: 'str | list | None' = None, *, XVar: 'str | None' = None, YVar: 'str | list | None' = None, data: 'Any' = None, kind: 'str' = 'density', title=None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Draw supplied density, histogram, or quantile coordinates.
 
-`Boxes(dt: 'Any' = None, LabelVar: 'str | None' = None, Lower: 'str | None' = None, Q1: 'str | None' = None, Median: 'str | None' = None, Q3: 'str | None' = None, Upper: 'str | None' = None, *, data=None, label: 'str | None' = None, lower: 'str | None' = None, q1: 'str | None' = None, median: 'str | None' = None, q3: 'str | None' = None, upper: 'str | None' = None, title=None, **settings) -> 'Chart'`
+`Boxes(dt: 'Any' = None, LabelVar: 'str | None' = None, Lower: 'str | None' = None, Q1: 'str | None' = None, Median: 'str | None' = None, Q3: 'str | None' = None, Upper: 'str | None' = None, *, data=None, label: 'str | None' = None, lower: 'str | None' = None, q1: 'str | None' = None, median: 'str | None' = None, q3: 'str | None' = None, upper: 'str | None' = None, title=None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Plot five supplied summaries. No quantiles or outliers are estimated.
 
@@ -3302,15 +3413,15 @@ Plot five supplied summaries. No quantiles or outliers are estimated.
 
 Show supplied residual, calibration or ROC coordinates without fitting.
 
-`Heatmap(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str' = None, ZVar: 'str' = None, *, data=None, x=None, y=None, value=None, title=None, domain=None, cell_border_width: 'float' = 0.5, cell_border_color: 'str | None' = None, **settings) -> 'Chart'`
+`Heatmap(dt: 'Any' = None, XVar: 'str' = None, YVar: 'str' = None, ZVar: 'str' = None, *, data=None, x=None, y=None, value=None, title=None, domain=None, cell_border_width: 'float' = 0.5, cell_border_color: 'str | None' = None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Supplied matrix cells, native color scale and explicit ordering; no clustering/imputation.
 
-`Candles(dt: 'Any' = None, XVar: 'str | None' = None, Open: 'str' = 'open', Close: 'str' = 'close', Low: 'str' = 'low', High: 'str' = 'high', *, data=None, x: 'str | None' = None, title=None, **settings) -> 'Chart'`
+`Candles(dt: 'Any' = None, XVar: 'str | None' = None, Open: 'str' = 'open', Close: 'str' = 'close', Low: 'str' = 'low', High: 'str' = 'high', *, data=None, x: 'str | None' = None, title=None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Supplied OHLC. Missing rows stay gaps. Periods are not filled and no indicator is added.
 
-`Pie(dt: 'Any' = None, LabelVar: 'str | None' = None, ValueVar: 'str | None' = None, *, data=None, label: 'str | None' = None, value: 'str | None' = None, hole=0, rose=False, title=None, **settings) -> 'Chart'`
+`Pie(dt: 'Any' = None, LabelVar: 'str | None' = None, ValueVar: 'str | None' = None, *, data=None, label: 'str | None' = None, value: 'str | None' = None, hole=0, rose=False, title=None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Supplied slice names and values. A hole is the inner radius. No share or total is computed.
 
@@ -3326,7 +3437,7 @@ Directed state changes. Self-loops stay. Weights stay the supplied column.
 
 Supplied source, target, and value. ``Sankey(data, source, target, value)`` names the table either way.
 
-`Funnel(dt: 'Any' = None, LabelVar: 'str | None' = None, ValueVar: 'str | None' = None, *, data=None, label: 'str | None' = None, value: 'str | None' = None, sort: 'str' = 'none', title=None, **settings)`
+`Funnel(dt: 'Any' = None, LabelVar: 'str | None' = None, ValueVar: 'str | None' = None, *, data=None, label: 'str | None' = None, value: 'str | None' = None, sort: 'str' = 'none', title=None, group: 'str | None' = None, display: 'Any' = None, **settings)`
 
 Supplied stage names and values. Order stays supplied unless sort says otherwise.
 
@@ -3334,11 +3445,11 @@ Supplied stage names and values. Order stays supplied unless sort says otherwise
 
 One supplied indicator and the bounds that contain it.
 
-`Histogram(dt: 'Any' = None, Lower: 'str | None' = None, Upper: 'str | None' = None, Count: 'str | None' = None, closure: 'str' = 'unspecified', ClosureVar: 'str | None' = None, *, data=None, lower: 'str | None' = None, upper: 'str | None' = None, count: 'str | None' = None, title='Supplied histogram', **settings)`
+`Histogram(dt: 'Any' = None, Lower: 'str | None' = None, Upper: 'str | None' = None, Count: 'str | None' = None, closure: 'str' = 'unspecified', ClosureVar: 'str | None' = None, *, data=None, lower: 'str | None' = None, upper: 'str | None' = None, count: 'str | None' = None, title='Supplied histogram', group: 'str | None' = None, display: 'Any' = None, **settings)`
 
 Draw supplied bin edges and counts. Width is the supplied numeric width.
 
-`Parallel(dt: 'Any' = None, variables: 'list[str] | None' = None, id: 'str | None' = None, group: 'str | None' = None, *, data=None, title=None, labels: 'list[str] | None' = None, line_width: 'float' = 1.5, opacity: 'float' = 0.45, **settings)`
+`Parallel(dt: 'Any' = None, variables: 'list[str] | None' = None, id: 'str | None' = None, group: 'str | None' = None, *, data=None, title=None, labels: 'list[str] | None' = None, line_width: 'float' = 1.5, opacity: 'float' = 0.45, display: 'Any' = None, **settings)`
 
 Supplied observations on one axis per variable. Axes are not normalized.
 
@@ -3354,13 +3465,9 @@ Rings are the supplied hierarchy. Radius is depth, not a second measurement.
 
 Matrix and directed view of supplied state changes.
 
-`Display(*charts: 'Chart', columns: 'int | None' = 2, titles: 'list[str] | None' = None, height='auto', width='100%', layout=None, widths=None, breakpoints=None, ids=None, gap=18, min_column=280, row_height=220, aspects=None, **panels) -> 'Composition'`
+`Display(*charts: 'Chart', columns: 'int | None' = 2, titles: 'list[str] | None' = None, height='auto', width='100%', layout=None, widths=None, breakpoints=None, ids=None, gap=18, min_column=280, row_height=220, aspects=None, design=None, theme=None, registry=None, **panels) -> 'Composition'`
 
 Compose charts. Named panels enable rectangular diagrams and stable selectors.
-
-`Facet(chart: 'Chart', by: 'str | list[str]', *, columns=None, **placement) -> 'Composition'`
-
-Partition supplied primary data into existing charts; independent scales.
 
 `Tabs(*charts: 'Chart', titles: 'list[str] | None' = None, height=460, label='Analytical views') -> 'Composition'`
 
@@ -3391,7 +3498,7 @@ The existing visualizationintelligence.designs 1.0 portable contract.
 <details>
 <summary>Themes and designs</summary>
 
-`theme(name='studio', *, extends=None, colors=None, font_family=None, font_size=None, mode=None, style=None, fill=None, contrast=None, spacing=None, labels=None, interaction=None, native=None)`
+`theme(name='studio', *, extends=None, colors=None, font_family=None, font_size=None, mode=None, style=None, fill=None, contrast=None, spacing=None, labels=None, interaction=None, native=None, background=None, foreground=None, grid_color=None, grid_type=None, title_size=None, line_width=None, corner_radius=None, selection_color=None)`
 
 Inspect, derive or reopen one theme. Pass the returned value as theme=.
 
@@ -3572,7 +3679,7 @@ Read the authored window. A live slider drag is not part of the result.
 
 
 <details>
-<summary>Display, tabs, sections, facet, and world methods</summary>
+<summary>Display, tabs, sections, and world methods</summary>
 
 These methods are on the object those constructors return.
 
@@ -3679,45 +3786,45 @@ Play supplied states; omitted cadence/loop retain registered settings.
 <details>
 <summary>Short constructors</summary>
 
-`Bars` function (dt = NULL, XVar = NULL, YVar = NULL, bar_width = NULL, stack = NULL, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, orientation = c("vertical", "horizontal"), description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL) NULL
+`Bars` function (dt = NULL, XVar = NULL, YVar = NULL, bar_width = NULL, stack = NULL, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, orientation = c("vertical", "horizontal"), description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL, display = NULL) NULL
 
-`Lines` function (dt = NULL, XVar = NULL, YVar = NULL, smooth = FALSE, show_symbol = NULL, line_width = 2, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL) NULL
+`Lines` function (dt = NULL, XVar = NULL, YVar = NULL, smooth = TRUE, show_symbol = NULL, line_width = 2, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL, display = NULL) NULL
 
-`Areas` function (dt = NULL, XVar = NULL, YVar = NULL, smooth = FALSE, show_symbol = FALSE, line_width = 2, opacity = 0.55, stack = NULL, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, fill_opacity = NULL, area_gradient = NULL, viewport = NULL) NULL
+`Areas` function (dt = NULL, XVar = NULL, YVar = NULL, smooth = TRUE, show_symbol = FALSE, line_width = 2, opacity = 0.55, stack = NULL, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, fill_opacity = NULL, area_gradient = NULL, viewport = NULL, display = NULL) NULL
 
-`Points` function (dt = NULL, XVar = NULL, YVar = NULL, symbol_size = 12, symbol = "circle", group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, color_by = NULL, size_by = NULL, color_limits = NULL, size_limits = NULL, size_range = c(6, 24), color_scale = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL) NULL
+`Points` function (dt = NULL, XVar = NULL, YVar = NULL, symbol_size = 12, symbol = "circle", group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, color_by = NULL, size_by = NULL, color_limits = NULL, size_limits = NULL, size_range = c(6, 24), color_scale = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL, display = NULL) NULL
 
-`Forest` function (dt = NULL, label, estimate, lower, upper, id = NULL, kind = "supplied interval", level = NULL, reference = NULL, title = "Supplied effect intervals", x_label = estimate, color = "#2563eb", point_size = 9, line_width = 2, xlim = NULL, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL) NULL
+`Forest` function (dt = NULL, label, estimate, lower, upper, id = NULL, kind = "supplied interval", level = NULL, reference = NULL, title = "Supplied effect intervals", x_label = estimate, color = "#2563eb", point_size = 9, line_width = 2, xlim = NULL, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL) NULL
 
 `Ternary` function (dt = NULL, a, b, c, id = NULL, labels = c(a, b, c), title = "Supplied compositions", color = "#2563eb", point_size = 11, grid = TRUE, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL) NULL
 
 `Surface3D` function (dt = NULL, x, y, z, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, z_formatter = NULL, camera_distance = 180, data = NULL) NULL
 
-`Heatmap` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, title = NULL, domain = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, value = NULL, theme = NULL, cell_border_width = 0.5, cell_border_color = NULL) NULL
+`Heatmap` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, title = NULL, domain = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, value = NULL, theme = NULL, cell_border_width = 0.5, cell_border_color = NULL, group = NULL, display = NULL) NULL
 
-`Candles` function (dt = NULL, XVar = NULL, Open = "open", Close = "close", Low = "low", High = "high", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), viewport = NULL, data = NULL, x = NULL) NULL
+`Candles` function (dt = NULL, XVar = NULL, Open = "open", Close = "close", Low = "low", High = "high", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), viewport = NULL, data = NULL, x = NULL, group = NULL, display = NULL) NULL
 
-`Funnel` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, title = NULL, sort = "none", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL) NULL
+`Funnel` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, title = NULL, sort = "none", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL, group = NULL, display = NULL) NULL
 
 `Gauge` function (dt = NULL, ValueVar = NULL, min = NULL, max = NULL, LabelVar = NULL, title = NULL, columns = 3, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, value = NULL, label = NULL) NULL
 
 `Diagnostics` function (dt = NULL, XVar = NULL, YVar = NULL, kind = "residuals", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL) NULL
 
-`Boxes` function (dt = NULL, LabelVar = NULL, Lower = NULL, Q1 = NULL, Median = NULL, Q3 = NULL, Upper = NULL, title = "Supplied box summaries", id = NULL, outliers = NULL, outlier_id = NULL, outlier_value = "value", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, lower = NULL, q1 = NULL, median = NULL, q3 = NULL, upper = NULL) NULL
+`Boxes` function (dt = NULL, LabelVar = NULL, Lower = NULL, Q1 = NULL, Median = NULL, Q3 = NULL, Upper = NULL, title = "Supplied box summaries", id = NULL, outliers = NULL, outlier_id = NULL, outlier_value = "value", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, lower = NULL, q1 = NULL, median = NULL, q3 = NULL, upper = NULL, group = NULL, display = NULL) NULL
 
 `Scene` function (nodes, relationships = NULL, groups = NULL, annotations = NULL, title = NULL, layout = NULL, route = "orthogonal", selection = "multiple", node_width = 48, node_height = 6, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list()) NULL
 
 `Transitions` function (states, transitions, holding = NULL, populations = NULL, focus = NULL, display = c("board", "tabs"), columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list()) NULL
 
-`Parallel` function (data = NULL, variables = NULL, id = NULL, group = NULL, title = NULL, labels = NULL, line_width = 1.5, opacity = 0.45, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), dt = NULL) NULL
+`Parallel` function (data = NULL, variables = NULL, id = NULL, group = NULL, title = NULL, labels = NULL, line_width = 1.5, opacity = 0.45, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), dt = NULL, display = NULL) NULL
 
 `Evolution` function (dt = NULL, XVar = NULL, YVar = NULL, time = NULL, keys = NULL, scenario = NULL, type = c("line", "bar", "area", "scatter"), layers = list(), interval = 1000, loop = FALSE, autoplay = FALSE, playback_group = NULL, frame_registry = NULL, index = 1L, navigation = "auto", frame_order = "time", selection = TRUE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), holding = NULL, emphasize = c("none", "change"), data = NULL, x = NULL, y = NULL) NULL
 
 `Display` function (..., columns = NULL, height = "auto", design = NULL, registry = NULL, link = NULL, link_mode = c("selection", "all"), gap = "18px", layout = NULL, widths = NULL, breakpoints = list(), ids = NULL, min_column = 280, row_height = 220, aspects = list()) NULL
 
-`Pie` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, hole = 0, rose = FALSE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL) NULL
+`Pie` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, hole = 0, rose = FALSE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL, group = NULL, display = NULL) NULL
 
-`Histogram` function (dt = NULL, Lower = NULL, Upper = NULL, Count = NULL, closure = "unspecified", ClosureVar = NULL, title = "Supplied histogram", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, lower = NULL, upper = NULL, count = NULL) NULL
+`Histogram` function (dt = NULL, Lower = NULL, Upper = NULL, Count = NULL, closure = "unspecified", ClosureVar = NULL, title = "Supplied histogram", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, lower = NULL, upper = NULL, count = NULL, group = NULL, display = NULL) NULL
 
 `Treemap` function (nodes = NULL, roots = NULL, label = NULL, title = NULL, additive = TRUE, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
 
@@ -3730,8 +3837,6 @@ Play supplied states; omitted cadence/loop retain registered settings.
 `Sankey` function (dt = NULL, source = "source", target = "target", value = "value", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
 
 `Network` function (nodes, relationships, label = "label", x = NULL, y = NULL, weight = NULL, layout = if (is.null(x) && is.null(y)) "force" else "none", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list()) NULL
-
-`Facet` function (chart, by, columns = NULL, height = "400px", ...) NULL
 
 
 </details>
@@ -3761,8 +3866,6 @@ Play supplied states; omitted cadence/loop retain registered settings.
 `vi_play` function (proxy, interval = NULL, loop = NULL) NULL
 
 `vi_pause` function (proxy) NULL
-
-`vi_facet` function (chart, by, columns = NULL, scales = c("fixed", "free", "free_x", "free_y"), height = "360px", titles = NULL, link = NULL, transport = "auto", gap = "16px", data = NULL, metadata = list(), link_mode = c("all", "selection")) NULL
 
 `vi_world` function (data, ..., time, keys, scenario = NULL, columns = 2L, interval = 1000, loop = FALSE, autoplay = FALSE, show_controls = TRUE, index = 1L, frame_order = "time", playback_group = NULL, selection_group = NULL, linked_selection = TRUE, height = 640, metadata = list(), caption = NULL, guide = NULL) NULL
 
@@ -3824,7 +3927,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `vi_palette` function (name = c("default", "okabe_ito", "sequential"), n = NULL) NULL
 
-`vi_theme` function (preset = c("report", "midnight", "paper", "presentation"), palette = NULL, font_family = NULL, font_size = NULL, background = NULL, foreground = NULL, grid = TRUE, axis = list(), legend = list(), tooltip = list(), label = list(), text = list(), title = list(), extends = NULL, colors = NULL) NULL
+`vi_theme` function (preset = c("report", "midnight", "paper", "presentation"), palette = NULL, font_family = NULL, font_size = NULL, background = NULL, foreground = NULL, grid = TRUE, axis = list(), legend = list(), tooltip = list(), label = list(), text = list(), title = list(), extends = NULL, colors = NULL, mode = NULL, style = NULL, fill = NULL, contrast = NULL, spacing = NULL, labels = NULL, interaction = NULL, native = NULL, grid_color = NULL, grid_type = NULL, title_size = NULL, line_width = NULL, corner_radius = NULL, selection_color = NULL) NULL
 
 `vi_style` function (chart, theme = vi_theme(), series = list(), options = list()) NULL
 
@@ -4160,7 +4263,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 - A static HTML file does not receive a later relayout. Export the retained object again, or call `live.relayout` / `vi_relayout(..., session=)` on the mounted board.
 - A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.
 - A browser selection made after a static save is not in the HTML file. The editable archive keeps the selection recorded on the object.
-- Facet panels are a partition of the current table. They are not a promise that the same facet id will survive an unrelated data edit.
+- Independent charts are one chart per observed group level. A later edit of the table can change which levels appear. Panel ids follow those levels.
 - No map, radar, calendar, or WebGL-only series is implemented. Do not treat concept art in older notes as a capability.
 - Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.
 

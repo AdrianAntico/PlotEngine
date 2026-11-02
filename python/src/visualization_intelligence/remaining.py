@@ -44,7 +44,7 @@ def _note(chart, meaning: str):
     return chart
 
 
-def Funnel(dt: Any=None, LabelVar: str | None=None, ValueVar: str | None=None, *, data=None, label: str | None=None, value: str | None=None, sort: str='none', title=None, **settings):
+def Funnel(dt: Any=None, LabelVar: str | None=None, ValueVar: str | None=None, *, data=None, label: str | None=None, value: str | None=None, sort: str='none', title=None, group: str | None=None, display: Any=None, **settings):
     """Supplied stage names and values. Order stays supplied unless sort says otherwise.
 
     No conversion rate, remainder, or percent of the total is computed.
@@ -55,6 +55,12 @@ def Funnel(dt: Any=None, LabelVar: str | None=None, ValueVar: str | None=None, *
     ValueVar=_pick(ValueVar, value, 'value')
     if sort not in ('none', 'descending', 'ascending'):
         raise VIError('VI_FUNNEL: sort is none, descending, or ascending')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(LabelVar=LabelVar, ValueVar=ValueVar, sort=sort, title=title)
+    presented=compose_groups(lambda part, **kw: Funnel(data=part, **kw), dt, group, display, child, series=False, family='Funnel')
+    if presented is not None:
+        return presented
     d=frame(dt)
     labels=_column(d, LabelVar)
     values=_column(d, ValueVar)
@@ -155,7 +161,7 @@ _HISTOGRAM_PAINT=library_js(
 )
 
 
-def Histogram(dt: Any=None, Lower: str | None=None, Upper: str | None=None, Count: str | None=None, closure: str='unspecified', ClosureVar: str | None=None, *, data=None, lower: str | None=None, upper: str | None=None, count: str | None=None, title='Supplied histogram', **settings):
+def Histogram(dt: Any=None, Lower: str | None=None, Upper: str | None=None, Count: str | None=None, closure: str='unspecified', ClosureVar: str | None=None, *, data=None, lower: str | None=None, upper: str | None=None, count: str | None=None, title='Supplied histogram', group: str | None=None, display: Any=None, **settings):
     """Draw supplied bin edges and counts. Width is the supplied numeric width.
 
     No bins, densities, or normalizations are calculated. A zero count is an empty bin.
@@ -167,6 +173,12 @@ def Histogram(dt: Any=None, Lower: str | None=None, Upper: str | None=None, Coun
     Count=_pick(Count, count, 'count')
     if not isinstance(closure, str) or not closure:
         raise VIError('VI_HISTOGRAM: closure requires nonempty text, or a closure column')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(Lower=Lower, Upper=Upper, Count=Count, closure=closure, ClosureVar=ClosureVar, title=title)
+    presented=compose_groups(lambda part, **kw: Histogram(data=part, **kw), dt, group, display, child, series=False, family='Histogram', bare_title='Supplied histogram')
+    if presented is not None:
+        return presented
     d=frame(dt)
     lowers=_column(d, Lower)
     uppers=_column(d, Upper)
@@ -268,7 +280,7 @@ def _parallel_media(labels: list[str], grouped: bool, title) -> list:
         parallelAxis=axes))]
 
 
-def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None, group: str | None=None, *, data=None, title=None, labels: list[str] | None=None, line_width: float=1.5, opacity: float=0.45, **settings):
+def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None, group: str | None=None, *, data=None, title=None, labels: list[str] | None=None, line_width: float=1.5, opacity: float=0.45, display: Any=None, **settings):
     """Supplied observations on one axis per variable. Axes are not normalized.
 
     Missing coordinates are refused because a parallel line would bridge them.
@@ -286,6 +298,12 @@ def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None
     alpha=_finite(opacity, 'VI_PARALLEL: opacity must be finite')
     if width<=0 or not 0<=alpha<=1:
         raise VIError('VI_PARALLEL: line_width must be positive and opacity must be from 0 to 1')
+    from .group_display import compose_groups
+    child=dict(settings)
+    child.update(variables=list(variables), id=id, labels=labels, line_width=line_width, opacity=opacity, title=title)
+    presented=compose_groups(lambda part, **kw: Parallel(data=part, **kw), dt, group, display, child, series=True, family='Parallel')
+    if presented is not None:
+        return presented
     d=frame(dt)
     need_columns(d, list(variables)+([id] if id else [])+([group] if group else []))
     if d.height<1:

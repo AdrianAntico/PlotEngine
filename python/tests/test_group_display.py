@@ -134,9 +134,9 @@ def test_other_families_and_legacy_facet_partition():
     points = vi.Points(d, x="Date", y="Revenue", group="Region", display="tabs")
     assert points.charts[0].option["series"][0]["type"] == "scatter"
     assert points.charts[2].data()["Revenue"].to_list() == [5, 6, 7, 8]
-    legacy = vi.Facet(vi.Lines(d, x="Date", y="Revenue", group="Region"), by="Region")
-    assert legacy.ids == ["facet_1", "facet_2", "facet_3"]
-    assert any(chart.data()["Revenue"].to_list() == [10, 20, 30, 40] for chart in legacy.charts)
+    assert list(bars.ids) == ["North", "East", "West"]
+    assert not hasattr(vi, "Facet")
+    assert "Facet" not in vi.__all__
     cards = vi.discover("line chart", limit=5)
     assert any("display=" in (card.get("workflow") or {}).get("layout", "") for card in cards)
 
@@ -159,3 +159,44 @@ def test_partition_display_requires_one_group_and_one_known_layout():
     again = vi.Lines(d, x="Date", y="Revenue", group="Region", display="grid")
     assert not isinstance(single, Composition)
     assert again.kind == "board"
+
+
+def test_other_chart_families_partition_or_refuse():
+    pie = pl.DataFrame({"name": ["A", "B", "A", "B"], "n": [1, 2, 3, 4], "desk": ["Front", "Front", "Patio", "Patio"]})
+    pies = vi.Pie(pie, label="name", value="n", group="desk", display="grid")
+    assert pies.charts[0].data()["n"].to_list() == [1, 2]
+    assert pies.charts[1].data()["n"].to_list() == [3, 4]
+    with pytest.raises(vi.VIError, match="keeps each group"):
+        vi.Pie(pie, label="name", value="n", group="desk")
+    hist = pl.DataFrame({"lower": [0, 1, 0, 1], "upper": [1, 2, 1, 2], "count": [4, 9, 2, 3], "site": ["North", "North", "East", "East"]})
+    bins = vi.Histogram(hist, lower="lower", upper="upper", count="count", group="site", display="tabs")
+    assert bins.kind == "tabs" and list(bins.titles) == ["North", "East"]
+    boxes = pl.DataFrame({"label": ["A", "B", "A", "B"], "lower": [1, 2, 3, 4], "q1": [2, 3, 4, 5], "median": [3, 4, 5, 6], "q3": [4, 5, 6, 7], "upper": [5, 6, 7, 8], "lab": ["One", "One", "Two", "Two"]})
+    drawn = vi.Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", group="lab", display="grid")
+    assert drawn.charts[1].data()["median"].to_list() == [5, 6]
+    heat = pl.DataFrame({"x": ["A", "B", "A", "B"], "y": ["P", "P", "Q", "Q"], "value": [1, 2, 3, 4], "block": ["North", "North", "East", "East"]})
+    cells = vi.Heatmap(heat, x="x", y="y", value="value", group="block", display="grid")
+    assert cells.charts[1].data()["value"].to_list() == [3, 4]
+    candles = pl.DataFrame({"day": ["Mon", "Tue", "Mon", "Tue"], "open": [1, 2, 5, 6], "close": [2, 1, 6, 5], "low": [0, 1, 4, 5], "high": [3, 3, 7, 7], "book": ["House", "House", "Guest", "Guest"]})
+    books = vi.Candles(candles, x="day", group="book", display="sections")
+    assert books.kind == "sections"
+    assert books.charts[1].data()["open"].to_list() == [5, 6]
+    forest = pl.DataFrame({"label": ["A", "B", "A", "B"], "estimate": [1.5, -0.25, 2.0, 0.5], "lower": [1.0, -1.0, 1.5, 0.0], "upper": [2.0, 0.5, 2.5, 1.0], "set": ["One", "One", "Two", "Two"]})
+    intervals = vi.Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", group="set", display="grid")
+    assert intervals.charts[0].data()["estimate"].to_list() == [1.5, -0.25]
+    assert intervals.charts[1].data()["lower"].to_list() == [1.5, 0]
+    funnel = pl.DataFrame({"stage": ["Visit", "Buy", "Visit", "Buy"], "n": [8, 3, 5, 1], "desk": ["Front", "Front", "Patio", "Patio"]})
+    stages = vi.Funnel(funnel, label="stage", value="n", group="desk", display="grid")
+    assert stages.charts[1].data()["n"].to_list() == [5, 1]
+    parallel = pl.DataFrame({"id": ["a", "b", "c", "d"], "alpha": [1, 2, 3, 4], "beta": [4, 3, 2, 1], "cohort": ["Week", "Week", "End", "End"]})
+    one = vi.Parallel(parallel, variables=["alpha", "beta"], id="id", group="cohort")
+    assert not isinstance(one, Composition)
+    panels = vi.Parallel(parallel, variables=["alpha", "beta"], id="id", group="cohort", display="grid")
+    assert panels.charts[1].data()["alpha"].to_list() == [3, 4]
+    edited = pies.edit_view("Front", title="Front only")
+    assert edited.charts[0].option["title"]["text"] == "Front only"
+    assert edited.charts[1].data()["n"].to_list() == [3, 4]
+    with pytest.raises(vi.VIError, match="does not partition"):
+        vi.Gauge(pl.DataFrame({"name": ["Roaster"], "reading": [40]}), value="reading", label="name", min=0, max=100, group="name")
+    with pytest.raises(vi.VIError, match="does not partition"):
+        vi.Treemap(pl.DataFrame({"id": ["root"], "parent": [None], "value": [1]}), roots=["root"], group="id")

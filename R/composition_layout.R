@@ -169,15 +169,6 @@ vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns
  }
  display
 }
-#' Facet an existing chart using supplied columns and existing partition contracts
-#' @param chart,by,columns,height,... Existing vi_facet arguments.
-#' @export
-Facet <- function(chart,by,columns=NULL,height="400px",...) {
- out<-vi_facet(chart,by,columns=columns,height=height,scales="free",...)
- for(i in seq_along(out$panels))out$panels[[i]]$chart<-out$facets$charts[[i]]
- out$layout_options<-.vi_layout_options(length(out$panels),ids=paste0("facet_",seq_along(out$panels)))
- out
-}
 
 .vi_layout_widget_height <- function(widget) {
  if(inherits(widget,c("vi_board","vi_tabs","vi_sections")))return(320)

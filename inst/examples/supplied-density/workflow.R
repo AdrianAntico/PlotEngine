@@ -16,6 +16,8 @@ density_chart<-function(scenario="reference"){
 }
 density_board<-function(scenario="reference"){
  input<-density_input(scenario)
- vi_facet(function(part)density_draw(part),by=if(is.null(scenario))c("scenario","profile") else "profile",
-  data=input$data,metadata=input$metadata,columns=if(is.null(scenario))3 else 1,scales="fixed")
+ by<-if(is.null(scenario))c("scenario","profile") else "profile"
+ prepared<-vi_data_snapshot(input$data,input$metadata)
+ parts<-vi_partition_series(prepared,by,retain_groups=TRUE)
+ Display(lapply(parts,density_draw),columns=if(is.null(scenario))3L else 1L,height="440px")
 }
