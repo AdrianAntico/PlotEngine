@@ -1,8 +1,9 @@
 # Themes without ceremony
 
-**Create → Customize → Save.** Use `theme="nocturne"` directly on `Bars`,
-`Lines`, `Areas` and `Points` in R/Python. `data=`, `x=` and `y=` name the supplied
-mapping. Existing positional calls and `design=` still work; supply each role once.
+**Create → Customize → Save.** Omit `theme` on `Bars`, `Lines`, `Areas`, and
+`Points`, or pass `theme="nocturne"`. Both apply the same installed design in R
+and Python. `data=`, `x=`, and `y=` name the supplied mapping. Existing positional
+calls and `design=` still work; supply each role once.
 
 Derive a value with Python `vi.theme("research", extends="nocturne", colors=[...], font_size=15)`
 or R `vi_theme("research", extends="nocturne", colors=c(...), font_size=15)`.
@@ -25,7 +26,11 @@ calls. Curated gallery and advanced native/registry controls follow.
 
 # A finished first chart
 
-Ordinary `Bars`, `Lines`, `Areas`, and `Points` start with **nocturne** when you omit `theme` and `design`, in both languages. Pass `theme="studio"` when you want the light studio canvas. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply only when you pass them. The installed registry has 32 themes. The six below are the original named profiles. The README lists every name installed in the package it was built against. Explicit `native` fields are merged after the theme, so a field you set stays. `customize(theme=)` / `vi_customize(chart, theme=)` changes the theme on the retained chart.
+Ordinary `Bars`, `Lines`, `Areas`, and `Points` start with **nocturne** when you omit `theme` and `design`, in both languages. Pass `theme="studio"` when you want the light studio canvas. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply only when you pass them. `vi_theme()` without `extends` or `colors` still builds one of those four presets. Lower-level R builders such as `vi_treemap()`, `vi_heatmap()`, `vi_sankey()`, `vi_funnel()`, and `vi_gauge()` default to that preset. The short constructors, including `Treemap()`, apply nocturne when you omit the design. Calling `vi_treemap()` directly keeps the legacy preset until you pass `theme=`. Public `Surface3D()`, `Vectors()`, `Forest()`, and `Ternary()` also apply nocturne when the design is omitted. Python `Points3D`, `Path3D`, and `Vectors3D` do the same. R `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` still apply studio when `design` is omitted. Pass `design="nocturne"` on those three when the chart should match the Python call.
+
+The nocturne toolbox sits at top 74, with item size 17 and item gap 12. R short constructors also attach the subtitle `Source: unspecified; currentness: unknown` when the table has no source metadata. That one line moves the toolbox to 81. Python does not attach that subtitle, so the toolbox stays at 74. An explicit `native` toolbox `top` replaces either number. Do not read the compact token 18 as the published first call.
+
+The installed registry has 32 themes. The six below are the original named profiles. The README lists every name installed in the package it was built against. Explicit `native` fields are merged after the theme, so a field you set stays. `customize(theme=)` / `vi_customize(chart, theme=)` changes the theme on the retained chart. Saved and reopened charts keep the theme that was on the object.
 
 | Design | Character | Fill |
 |---|---|---|

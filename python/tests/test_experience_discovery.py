@@ -159,3 +159,17 @@ def test_existing_timeline_discovery_exposes_callable_navigation_and_capture():
     for row in catalog['capabilities']:
         if row['id'] in ['compose.timeline','interaction.frame_controls']:
             assert {'vi_step','vi_rewind','vi_snapshot'} <= set(row['api']['candidate_exports'])
+
+
+def test_world_discovery_names_each_language_callable():
+    rows=[row for row in vi.capabilities() if row['id']=='compose.timeline']
+    assert len(rows)==1
+    row=rows[0]
+    assert 'World' not in row['api']['candidate_exports']
+    assert 'vi_world' in row['api']['candidate_exports']
+    assert 'vi_world' in row['discovery']['public_api']['r']
+    assert 'World' in row['discovery']['public_api']['python']
+    cards=vi.discover('world board of supplied charts', limit=3)
+    hit=next(card for card in cards if card['id']=='compose.timeline')
+    assert any(route['callable']=='World' for route in hit['routes'])
+    assert all(route['callable']!='vi_world' for route in hit['routes'])

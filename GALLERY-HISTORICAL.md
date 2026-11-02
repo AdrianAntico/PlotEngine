@@ -1,5 +1,7 @@
 # VisualizationIntelligence gallery
 
+Historical gallery. Not current product guidance. The `vi` and `vi-dark` themes and the family list below describe an earlier page. The current gallery is [GALLERY.md](GALLERY.md). The current first call is [README.md](README.md).
+
 The [README](README.md) is the landing page. This file is the full gallery: every picture is an installed widget, and every example is runnable R.
 
 A row is marked **Native** when the series is an ECharts type drawn through `vi_create` or `vi_chart`. It is marked **VI** when the package adds a theme, a layout, a supplied geometry, or a multi-chart composition on top of that engine.

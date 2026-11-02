@@ -1,6 +1,7 @@
 # Recommended public API: Create → Customize → Save
 
-Use familiar `Bars`, `Lines`, `Areas`, `Points` with named `data`, `x`, `y`, `theme`.
+Use familiar `Bars`, `Lines`, `Areas`, `Points` with named `data`, `x`, and `y`.
+Omitting `theme` applies nocturne. Passing it selects that design:
 R: `Bars(data=d, x="month", y="revenue", theme="nocturne")`.
 Python: `vi.Bars(data=d, x="month", y="revenue", theme="nocturne")`.
 Old `dt/XVar/YVar` aliases remain, but conflicting aliases refuse `VI_ARGUMENT`.
@@ -102,7 +103,7 @@ arranges retained charts through the owned board infrastructure.
 
 ## Themes, series and native access
 
-Presets are report, midnight, paper and presentation. Reuse a `vi_theme()` object,
+The configuration parameter `theme` accepts the presets report, midnight, paper, and presentation, or a theme object. Those names are not the omitted short-constructor design. Reuse a `vi_theme()` object,
 or derive an owned `vi_config_theme(extends = ..., option = ...)` theme.
 Palette/font/background/foreground controls override inherited theme values.
 Axes, legends, labels and tooltips have dedicated typed helpers; series styles

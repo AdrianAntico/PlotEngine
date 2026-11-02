@@ -19,12 +19,12 @@ python inst/examples/geometry-atlas/reopen.py output-py output-py
 
 Desktop captures use a 1440×900 viewport. Narrow captures use a 390-pixel-wide viewport. The browser run reported no page errors. Compact records of series, domains, and interactions are in `browser-notes.json` beside the screenshots. The concept dashboard is the visual benchmark. These installed shots are the comparison. An equal-aspect square is not stretched to the viewport, so open paper remains beside it. Packing that cluster into a card depends on the later layout engine.
 
-The first call passes the required columns and nothing else. Studio is the omitted theme. A second call adds only the theme. A third call is the explicit customization.
+The first call passes the required columns and nothing else. `Vectors`, `Forest`, `Ternary`, and `SurfaceViews` apply nocturne. A second call names another registry theme, such as studio. A third call is the explicit customization. Passing `design = "nocturne"` or `theme="nocturne"` matches the omitted call. The pictures named `*-minimal.png` were captured while that omission still selected Studio. The Nocturne column is the current omitted paper. Pictures named `*-studio` pass Studio on purpose.
 
 ```r
 obs <- data.table::fread("inst/examples/geometry-atlas/vectors-sparse.csv")
 minimal <- Vectors(obs, "x", "y", "xend", "yend")
-nocturne <- Vectors(obs, "x", "y", "xend", "yend", design = "nocturne")
+studio <- Vectors(obs, "x", "y", "xend", "yend", design = "studio")
 custom <- Vectors(obs, "x", "y", "xend", "yend", id = "name", title = "Named vectors", height = 560, native = list(
   xAxis = list(min = -1, max = 4), yAxis = list(min = -1, max = 2)
 ))
@@ -36,7 +36,7 @@ import visualization_intelligence as vi
 
 intervals = pl.read_csv("inst/examples/geometry-atlas/forest-sparse.csv")
 minimal = vi.Forest(intervals, "label", "estimate", "lower", "upper")
-nocturne = vi.Forest(intervals, "label", "estimate", "lower", "upper", theme="nocturne")
+studio = vi.Forest(intervals, "label", "estimate", "lower", "upper", theme="studio")
 custom = vi.Forest(
     intervals, "label", "estimate", "lower", "upper",
     reference=0, title="Supplied intervals", height=520, x_label="effect, supplied units",
@@ -51,17 +51,17 @@ Every chart in this section uses the sparse fixtures already in the atlas. The m
 
 | Call | What it sets | What stays supplied |
 |---|---|---|
-| Minimal | Required mappings. The resolver picks Studio, a title, a height, mark size, and a value table. | Endpoints, estimates, fractions, and cell values. |
+| Minimal | Required mappings. The public constructor applies nocturne, a title, a height, mark size, and a value table. | Endpoints, estimates, fractions, and cell values. |
 | Theme only | One of the six theme names. | The same coordinates. The palette and the paper change. |
 | Custom | An id column, a title, a height, axis limits, a reference, or a series color and size. | The same coordinates. An authored color replaces the per-mark palette. |
 
-The readable square, the value table, the per-mark theme color, and the adaptive height come from the default resolver. The paper and the palette come from the theme tokens in `inst/designs/curated.json`. A reference line, a named id, a pinned height, and an authored color require the explicit call. Omitting the theme and passing `design = "studio"` produce the same Studio chart.
+The readable square, the value table, the per-mark theme color, and the adaptive height come from the default resolver. The paper and the palette come from the theme tokens in `inst/designs/curated.json`. A reference line, a named id, a pinned height, and an authored color require the explicit call. Omitting the theme and passing `design = "nocturne"` produce the same nocturne chart. `studio` is an explicit light theme.
 
 ### Vectors
 
 `Vectors(obs, "x", "y", "xend", "yend")` titles the chart "Supplied vectors" and, for at most 12 arrows, asks for 720 pixels. The equal-aspect square is 620. Without an id column the table uses row numbers. East is still (0, 0) to (2, 0). Hover on the first arrow reads `1`, start (0, 0), end (2, 0).
 
-![Minimal vectors on Studio](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-minimal.png)
+![Stored minimal vectors, captured while omission selected Studio](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-minimal.png)
 
 | Studio | Nocturne | Editorial |
 |---|---|---|
@@ -71,7 +71,7 @@ The readable square, the value table, the per-mark theme color, and the adaptive
 |---|---|---|
 | ![Aurora vectors](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-theme-aurora.png) | ![Copper vectors](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-theme-copper.png) | ![Ink vectors](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-theme-ink.png) |
 
-The custom call names the arrows, pins the height at 560, and sets unequal axis limits. The endpoints stay the supplied numbers. The frame stays rectangular, so the grid width is unset. The arrows keep the Studio palette because this call does not set a series color.
+The custom call names the arrows, pins the height at 560, and sets unequal axis limits. The endpoints stay the supplied numbers. The frame stays rectangular, so the grid width is unset. The call omits the design, so the current arrows use the nocturne palette. The stored picture was captured while that omission selected Studio.
 
 ![Named vectors with explicit limits](../../../man/figures/geometry-atlas/observed-r/desktop/vectors-custom.png)
 
@@ -83,7 +83,7 @@ At 390 pixels the endpoint table is omitted and the arrow mark steps to size 14.
 
 `Forest(rows, "label", "estimate", "lower", "upper")` titles the chart "Supplied effect intervals". The subtitle is "supplied interval; level unspecified". The estimate column names the axis. Six rows ask for 472 pixels. There is no reference line until one is supplied. Hover on alpha reads estimate 1.25, lower 0.8, upper 1.7.
 
-![Minimal intervals on Studio](../../../man/figures/geometry-atlas/observed-r/desktop/forest-minimal.png)
+![Stored minimal intervals, captured while omission selected Studio](../../../man/figures/geometry-atlas/observed-r/desktop/forest-minimal.png)
 
 | Studio | Nocturne | Editorial |
 |---|---|---|
@@ -111,7 +111,7 @@ The other Python theme files are `forest-theme-studio`, `forest-theme-editorial`
 
 `Ternary(parts, "a", "b", "c")` titles the chart "Supplied compositions" and, for at most 12 points, asks for 720 pixels. The triangle width is 620. Without an id column the fraction table uses row numbers. The lower-level `vi_ternary` result stays a numeric matrix; the public chart's design pass names those rows for the table. The interior point stays 0.6, 0.3, 0.1.
 
-![Minimal compositions on Studio](../../../man/figures/geometry-atlas/observed-r/desktop/ternary-minimal.png)
+![Stored minimal compositions, captured while omission selected Studio](../../../man/figures/geometry-atlas/observed-r/desktop/ternary-minimal.png)
 
 | Nocturne | Aurora | Copper |
 |---|---|---|
@@ -125,7 +125,7 @@ Editorial and Ink are `ternary-theme-editorial` and `ternary-theme-ink`. The cus
 
 `SurfaceViews(field, "x", "y", "v")` uses a 720-pixel instrument. The heatmap cell is 562 pixels and each section is 302. The four-cell square is 372, with the cell table beside it and the color bar under the axis labels. (0, 0) stays missing. (1, 0) stays 1 + 2^−52. (0, 1) stays 0. (1, 1) stays signed zero. The sections remain one point each.
 
-![Minimal surface board on Studio](../../../man/figures/geometry-atlas/observed-r/desktop/surface-minimal.png)
+![Stored minimal surface board, captured while omission selected Studio](../../../man/figures/geometry-atlas/observed-r/desktop/surface-minimal.png)
 
 | Aurora | Nocturne | Ink |
 |---|---|---|

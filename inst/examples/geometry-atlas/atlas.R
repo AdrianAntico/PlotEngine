@@ -200,7 +200,7 @@ stopifnot(isTRUE(desc$panels[[2]]$widget$x$option$xAxis$inverse))
 stopifnot(same_number(desc$panels[[1]]$widget$x$option$series[[1]]$data[[1]]$value[[3]], 0))
 
 # Same supplied rows and the same mappings. Only the theme changes.
-# The minimal call omits the theme; the resolver selects Studio.
+# The minimal call omits the theme. The public constructor applies nocturne.
 themes <- c("studio", "nocturne", "editorial", "aurora", "copper", "ink")
 theme_color <- function(name) vi_design_inspect(vi_designs(), name)$settings$colors[[1]]
 vector_minimal <- Vectors(sparse, "x", "y", "xend", "yend")
@@ -209,7 +209,7 @@ stopifnot(identical(vector_minimal$option$title$text, "Supplied vectors"))
 stopifnot(vector_minimal$display$height == 720)
 stopifnot(identical(vector_minimal$option$grid$width, 620))
 stopifnot(identical(vector_minimal$option$series[[1]]$data[[1]]$name, "1"))
-stopifnot(identical(tolower(vector_minimal$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color("studio"))))
+stopifnot(identical(tolower(vector_minimal$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color("nocturne"))))
 for (theme in themes) {
   opened <- save_open(Vectors(sparse, "x", "y", "xend", "yend", design = theme), paste0("vectors-theme-", theme))
   stopifnot(identical(opened$option$series[[1]]$data[[1]]$coords, vector_minimal$option$series[[1]]$data[[1]]$coords))
@@ -221,7 +221,7 @@ vector_custom <- save_open(Vectors(sparse, "x", "y", "xend", "yend", id = "name"
   xAxis = list(min = -1, max = 4), yAxis = list(min = -1, max = 2)
 )), "vectors-custom")
 stopifnot(identical(vector_custom$option$series[[1]]$data[[1]]$name, "east"))
-stopifnot(identical(tolower(vector_custom$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color("studio"))))
+stopifnot(identical(tolower(vector_custom$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color("nocturne"))))
 stopifnot(is.null(vector_custom$option$grid$width))
 stopifnot(same_number(vector_custom$option$series[[1]]$data[[1]]$coords[[2]][[1]], 2))
 stopifnot(identical(vector_custom$display$height, 560))
