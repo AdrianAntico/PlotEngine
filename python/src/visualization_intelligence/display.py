@@ -50,6 +50,33 @@ def _page_style(chart: Chart) -> str:
     values={'canvas':blend(paper,'#000000' if dark else ink,.14 if dark else .035),'surface':paper,'ink':ink,'muted':blend(paper,ink,.68),'border':blend(paper,ink,.17),'soft':blend(paper,ink,.055),'accent':accent,'active-ink':active,'font':font}
     return ';'.join('--vi-'+k+':'+v for k,v in values.items())
 
+_COMPOSITION_BEHAVIOR = """
+document.querySelectorAll('[data-vi-tabs]').forEach(function(root){
+  var buttons=[].slice.call(root.querySelectorAll('[role=tab]')).filter(function(b){return b.closest('[data-vi-tabs]')===root;});
+  var panels=[].slice.call(root.querySelectorAll('[role=tabpanel]')).filter(function(p){return p.closest('[data-vi-tabs]')===root;});
+  function show(index){
+    buttons.forEach(function(b,i){var on=i===index;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});
+    panels.forEach(function(p,i){p.hidden=i!==index;});
+    if(panels[index]) void panels[index].offsetWidth;
+    window.dispatchEvent(new Event('resize'));
+  }
+  buttons.forEach(function(b,i){
+    b.addEventListener('click',function(){show(i);});
+    b.addEventListener('keydown',function(e){
+      var next=null;
+      if(e.key==='ArrowRight') next=(i+1)%buttons.length;
+      else if(e.key==='ArrowLeft') next=(i+buttons.length-1)%buttons.length;
+      else if(e.key==='Home') next=0;
+      else if(e.key==='End') next=buttons.length-1;
+      if(next!==null){e.preventDefault();show(next);buttons[next].focus();}
+    });
+  });
+});
+document.querySelectorAll('details').forEach(function(node){
+  node.addEventListener('toggle',function(){void node.offsetWidth;window.dispatchEvent(new Event('resize'));});
+});
+"""
+
 def _page_ink(chart: Chart) -> tuple[str,str]:
     values=dict(pair.split(':',1) for pair in _page_style(chart).split(';'))
     return values['--vi-canvas'],values['--vi-ink']
@@ -119,7 +146,10 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
     css+='\n.vi-layout>section:has(>.vi-frame-controls),.vi-layout-viewport:has(>.vi-frame-controls){display:flex;flex-direction:column;min-height:0}'
     css+='\n.vi-layout>section:has(>.vi-frame-controls)>.vi-frame-controls,.vi-layout-viewport:has(>.vi-frame-controls)>.vi-frame-controls{position:relative;z-index:2;flex:0 0 auto}'
     css+='\n.vi-layout>section:has(>.vi-frame-controls)>.visualizationintelligence,.vi-layout-viewport:has(>.vi-frame-controls)>.visualizationintelligence{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;width:100%!important;height:auto!important}\n'+''.join(layout_css)
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'">'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script></body></html>',scripts
+    behavior=''
+    if 'data-vi-tabs' in body or '<details' in body:
+        behavior='<script>'+_COMPOSITION_BEHAVIOR+'</script>'
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VisualizationIntelligence</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'">'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script>'+behavior+'</body></html>',scripts
 
 def html_document(chart: Chart, *, inline: bool=True) -> str:
     if not inline:raise VIError('VI_HTML: use export(directory) to write external offline assets')

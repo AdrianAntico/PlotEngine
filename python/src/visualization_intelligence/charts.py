@@ -427,10 +427,19 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     return c
 
 
+def _finish_cartesian(kind: str, dt: Any, XVar: str, YVar: str | Sequence[str], args: dict) -> Any:
+    from .group_display import compose_groups
+    display = args.pop('display', None)
+    presented = compose_groups(lambda part, **kw: _cartesian(part, XVar, YVar, kind=kind, **kw), dt, args.get('group'), display, args)
+    if presented is not None:
+        return presented
+    return _cartesian(dt, XVar, YVar, kind=kind, **args)
+
+
 def Bars(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
-    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    layers: list[dict] | None = None, group: str | None = None, display: Any = None, stacked: bool = False,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
     selection: str = 'multiple', selection_scope: str = 'row',
     legend: bool | str | None = None, tooltip: bool | None = None, tooltip_fields: list[str] | None = None, labels: bool | None = None, zoom: bool | str | Sequence[str] | None = None,
@@ -449,13 +458,13 @@ def Bars(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
 
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
-    return _cartesian(dt,XVar,YVar,kind="bar",**args)
+    return _finish_cartesian("bar", dt, XVar, YVar, args)
 
 
 def Lines(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
-    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    layers: list[dict] | None = None, group: str | None = None, display: Any = None, stacked: bool = False,
     fill_opacity: float | None = None, area_gradient: bool | None = None,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
@@ -476,13 +485,13 @@ def Lines(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
 
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
-    return _cartesian(dt,XVar,YVar,kind="line",**args)
+    return _finish_cartesian("line", dt, XVar, YVar, args)
 
 
 def Areas(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
-    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False,
+    layers: list[dict] | None = None, group: str | None = None, display: Any = None, stacked: bool = False,
     fill_opacity: float | None = None, area_gradient: bool | None = None,
     show_symbol: bool | None = None, symbol_size: float | None = None, smooth: bool | None = None, line_width: float | None = None,
     horizontal: bool = False, keys: str | list[str] | None = None, selection_group: str | None = None,
@@ -503,13 +512,13 @@ def Areas(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
 
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
-    return _cartesian(dt,XVar,YVar,kind="area",**args)
+    return _finish_cartesian("area", dt, XVar, YVar, args)
 
 
 def Points(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *,
     data: Any = None, x: str | None = None, y: str | Sequence[str] | None = None, theme: Any = None, title: str | None = None,
     x_label: str | None = None, y_label: str | None = None, secondary_label: str | None = None,
-    layers: list[dict] | None = None, group: str | None = None, stacked: bool = False, symbol_size: float | None = None,
+    layers: list[dict] | None = None, group: str | None = None, display: Any = None, stacked: bool = False, symbol_size: float | None = None,
     symbol: str | None = None, color_by: str | None = None, size_by: str | None = None, label_by: str | None = None,
     color_limits: tuple | None = None, size_limits: tuple | None = None, size_range: tuple | None = None,
     color_scale: list[str] | None = None,
@@ -531,7 +540,7 @@ def Points(dt: Any = None, XVar: str = None, YVar: str | Sequence[str] = None, *
 
     # Unspecified optional choices preserve the semantic design defaults.
     args={k:v for k,v in args.items() if v is not None}
-    return _cartesian(dt,XVar,YVar,kind="scatter",**args)
+    return _finish_cartesian("scatter", dt, XVar, YVar, args)
 
 
 def _mapping_aliases(dt,XVar,YVar,data,x,y):

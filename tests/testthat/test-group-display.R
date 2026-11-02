@@ -1,0 +1,180 @@
+region_ledger <- function() {
+  data.frame(
+    Date = rep(1:4, 3),
+    Revenue = c(1, 2, 3, 4, 10, 20, 30, 40, 5, 6, 7, 8),
+    Region = rep(c("North", "East", "West"), each = 4),
+    stringsAsFactors = FALSE
+  )
+}
+
+panel_revenue <- function(board, i) board$panels[[i]]$chart$prepared$data$Revenue
+
+panel_title <- function(board, i) vi_plot_option(board$panels[[i]]$chart)$title$text
+
+series_names <- function(chart) {
+  vapply(vi_plot_option(chart)$series, function(s) if (is.null(s$name)) "" else as.character(s$name), "")
+}
+
+test_that("group without a display stays one chart and does not change the table", {
+  d <- region_ledger()
+  held <- d
+  plain <- Lines(data.frame(Date = 1:4, Revenue = c(1, 2, 3, 4)), "Date", "Revenue")
+  expect_s3_class(plain, "vi_visualization")
+  expect_false(inherits(plain, "vi_board"))
+  expect_identical(vapply(vi_plot_option(plain)$dataZoom, function(z) z$type, ""), c("inside", "slider"))
+  one <- Lines(d, "Date", "Revenue", group = "Region")
+  named <- Lines(d, "Date", "Revenue", group = "Region", display = "single")
+  expect_s3_class(one, "vi_visualization")
+  expect_identical(series_names(one), c("North", "East", "West"))
+  expect_identical(series_names(named), series_names(one))
+  expect_identical(one$prepared$data$Revenue, d$Revenue)
+  expect_identical(one$prepared$data$Date, d$Date)
+  expect_identical(d, held)
+})
+
+test_that("grid, tabs, and sections are independent charts in supplied order", {
+  d <- region_ledger()
+  grid <- Lines(d, "Date", "Revenue", group = "Region", display = "grid")
+  alias <- Lines(data = d, x = "Date", y = "Revenue", group = "Region", display = "board")
+  expect_s3_class(grid, "vi_board")
+  expect_s3_class(alias, "vi_board")
+  expect_null(grid$link)
+  expect_null(vi_layout_inspect(grid)$columns)
+  expect_identical(vi_layout_inspect(grid)$layout$ids, c("North", "East", "West"))
+  expect_identical(panel_revenue(grid, 1), c(1, 2, 3, 4))
+  expect_identical(panel_revenue(grid, 2), c(10, 20, 30, 40))
+  expect_identical(panel_revenue(grid, 3), c(5, 6, 7, 8))
+  expect_identical(panel_title(grid, 2), "East")
+  expect_identical(grid$panels[[2]]$chart$prepared$data$Date, 1:4)
+  expect_false(identical(grid$panels[[1]]$widget$elementId, grid$panels[[2]]$widget$elementId))
+  zooms <- lapply(grid$panels, function(p) vi_plot_option(p$chart)$dataZoom)
+  expect_true(all(vapply(zooms, function(z) {
+    length(z) >= 1 && all(vapply(z, function(item) identical(item$filterMode, "none"), logical(1)))
+  }, logical(1))))
+  tabs <- Lines(d, "Date", "Revenue", group = "Region", display = "tabs")
+  expect_s3_class(tabs, "vi_tabs")
+  expect_identical(tabs$titles, c("North", "East", "West"))
+  expect_identical(tabs$widgets[[2]]$x$option$dataset$source$Revenue, c(10, 20, 30, 40))
+  tab_html <- paste(as.character(vi_tabs_html(tabs)), collapse = "\n")
+  tab_ids <- regmatches(tab_html, gregexpr('id="htmlwidget-[^"]+"', tab_html))[[1]]
+  expect_length(unique(tab_ids), 3L)
+  sections <- Lines(d, "Date", "Revenue", group = "Region", display = "sections")
+  expect_s3_class(sections, "vi_sections")
+  expect_identical(sections$titles, c("North", "East", "West"))
+  expect_identical(sections$boards[[3]]$panels[[1]]$chart$prepared$data$Revenue, c(5, 6, 7, 8))
+  expect_null(sections$link)
+})
+
+test_that("advanced layout, one-panel edits, native options, and nesting stay on the existing board", {
+  d <- region_ledger()
+  advanced <- Lines(d, "Date", "Revenue", group = "Region", title = "Revenue", native = vi_options(toolbox.show = FALSE),
+    display = list(type = "grid", layout = c("North North", "East West"),
+      breakpoints = list("700" = c("North", "East", "West")), widths = c(2, 1), aspects = list(East = 1.5)))
+  expect_identical(vi_layout_inspect(advanced)$layout$ids, c("North", "East", "West"))
+  expect_identical(advanced$layout_options$breakpoints[["700"]], c("North", "East", "West"))
+  expect_identical(panel_title(advanced, 1), "Revenue — North")
+  expect_false(vi_plot_option(advanced$panels[[1]]$chart)$toolbox$show)
+  expect_false(vi_plot_option(advanced$panels[[3]]$chart)$toolbox$show)
+  expect_identical(panel_revenue(advanced, 2), c(10, 20, 30, 40))
+  html <- paste(as.character(vi_board_html(advanced)), collapse = "\n")
+  expect_match(html, "max-width:700px", fixed = TRUE)
+  expect_match(html, "max-width:560px", fixed = TRUE)
+  expect_match(html, "span 2", fixed = TRUE)
+  north <- advanced$panels[[1]]$chart
+  west <- advanced$panels[[3]]$chart
+  edited <- vi_edit_view(advanced, "East", title = "East desk")
+  expect_identical(panel_title(edited, 2), "East desk")
+  expect_identical(edited$panels[[1]]$chart, north)
+  expect_identical(edited$panels[[3]]$chart, west)
+  expect_identical(panel_revenue(edited, 1), c(1, 2, 3, 4))
+  expect_identical(vi_layout_inspect(edited)$layout$ids, c("North", "East", "West"))
+  counted <- Lines(d, "Date", "Revenue", group = "Region", display = list(type = "grid", columns = 3))
+  expect_equal(vi_layout_inspect(counted)$columns, 3)
+  side <- Lines(data.frame(Date = 1:3, Revenue = c(8, 8, 8)), "Date", "Revenue", title = "Side")
+  nested <- Display(regions = edited, side = side)
+  expect_identical(vi_layout_inspect(nested)$layout$ids, c("regions", "side"))
+  expect_s3_class(nested$panels[[1]]$chart, "vi_board")
+  expect_identical(nested$panels[[1]]$chart$panels[[2]]$chart$prepared$data$Revenue, c(10, 20, 30, 40))
+})
+
+test_that("save and reopen keeps identities and exact group values", {
+  d <- region_ledger()
+  grid <- Lines(d, "Date", "Revenue", group = "Region", display = "grid")
+  path <- tempfile(fileext = ".rds")
+  on.exit(unlink(path), add = TRUE)
+  vi_save(grid, path)
+  opened <- vi_open(path)
+  expect_identical(vi_layout_inspect(opened)$layout$ids, c("North", "East", "West"))
+  expect_identical(panel_revenue(opened, 1), c(1, 2, 3, 4))
+  expect_identical(panel_revenue(opened, 2), c(10, 20, 30, 40))
+  expect_identical(opened$panels[[2]]$chart$prepared$data$Date, 1:4)
+  expect_identical(opened$panels[[2]]$chart$prepared$data$Region, rep("East", 4))
+  tabs <- Lines(d, "Date", "Revenue", group = "Region", display = "tabs")
+  tab_path <- tempfile(fileext = ".rds")
+  vi_save(tabs, tab_path)
+  on.exit(unlink(tab_path), add = TRUE)
+  reopened <- vi_open(tab_path)
+  expect_identical(reopened$titles, c("North", "East", "West"))
+  expect_identical(reopened$widgets[[3]]$x$option$dataset$source$Revenue, c(5, 6, 7, 8))
+})
+
+test_that("group order follows the single-chart series order, including factors and interleaving", {
+  d <- region_ledger()
+  fac <- d
+  fac$Region <- factor(fac$Region, levels = c("West", "North", "East"))
+  single <- Lines(fac, "Date", "Revenue", group = "Region", display = "single")
+  grid <- Lines(fac, "Date", "Revenue", group = "Region", display = "grid")
+  expect_identical(series_names(single), vapply(seq_along(grid$panels), function(i) panel_title(grid, i), ""))
+  expect_identical(series_names(single)[[1]], "West")
+  expect_identical(panel_revenue(grid, 1), c(5, 6, 7, 8))
+  mixed <- data.frame(
+    Date = c(1L, 1L, 2L, 2L),
+    Revenue = c(1, 10, 2, 20),
+    Region = c("North", "East", "North", "East"),
+    stringsAsFactors = FALSE
+  )
+  parts <- Lines(mixed, "Date", "Revenue", group = "Region", display = "grid")
+  expect_identical(vi_layout_inspect(parts)$layout$ids, c("North", "East"))
+  expect_identical(parts$panels[[1]]$chart$prepared$data$Revenue, c(1, 2))
+  expect_identical(parts$panels[[1]]$chart$prepared$data$Date, c(1L, 2L))
+  expect_identical(parts$panels[[2]]$chart$prepared$data$Revenue, c(10, 20))
+  spaced <- data.frame(Date = c(1, 1), Revenue = c(4, 9), Region = c("North East", "West"), stringsAsFactors = FALSE)
+  named <- Lines(spaced, "Date", "Revenue", group = "Region", display = "grid")
+  expect_identical(vi_layout_inspect(named)$layout$ids, c("North_East", "West"))
+  expect_identical(panel_title(named, 1), "North East")
+})
+
+test_that("the other Cartesian families and the legacy facet partition use the same display choice", {
+  d <- region_ledger()
+  bars <- Bars(d, "Date", "Revenue", group = "Region", display = "grid")
+  expect_identical(vi_plot_option(bars$panels[[1]]$chart)$series[[1]]$type, "bar")
+  expect_identical(panel_revenue(bars, 2), c(10, 20, 30, 40))
+  areas <- Areas(d, "Date", "Revenue", group = "Region", display = "sections")
+  expect_false(is.null(vi_plot_option(areas$boards[[1]]$panels[[1]]$chart)$series[[1]]$areaStyle))
+  expect_identical(areas$boards[[2]]$panels[[1]]$chart$prepared$data$Revenue, c(10, 20, 30, 40))
+  points <- Points(d, "Date", "Revenue", group = "Region", display = "tabs")
+  expect_identical(points$widgets[[1]]$x$option$series[[1]]$type, "scatter")
+  expect_identical(points$widgets[[3]]$x$option$dataset$source$Revenue, c(5, 6, 7, 8))
+  plain <- data.frame(Date = 1:6, Revenue = c(1, 2, 3, 10, 20, 30), Region = rep(c("North", "East"), each = 3), stringsAsFactors = FALSE)
+  legacy <- Facet(Lines(plain, "Date", "Revenue"), by = "Region")
+  expect_s3_class(legacy, "vi_board")
+  expect_identical(vi_layout_inspect(legacy)$layout$ids, c("facet_1", "facet_2"))
+  values <- lapply(legacy$panels, function(p) as.numeric(p$widget$x$option$dataset$source$Revenue))
+  expect_true(any(vapply(values, function(v) identical(v, c(10, 20, 30)), logical(1))))
+  expect_equal(sum(lengths(values)), 6)
+  expect_match(vi_discover()$layout, "display='grid'", fixed = TRUE)
+})
+
+test_that("a partitioning display names one group and one known layout", {
+  d <- region_ledger()
+  expect_error(Lines(d, "Date", "Revenue", display = "grid"), "name one group column")
+  expect_error(Lines(d, "Date", "Revenue", group = "Region", display = "mosaic"), "display requires")
+  expect_error(Lines(d, "Date", "Revenue", group = "Region", display = list(type = "tabs", layout = "North")), "spatial layout")
+  expect_error(Lines(d, "Date", "Revenue", group = "Region", display = list(type = "grid", mosaic = TRUE)), "unknown layout field")
+  expect_error(Lines(data.frame(Date = 1, Revenue = 1, Region = ""), "Date", "Revenue", group = "Region", display = "grid"), "group values must be present")
+  expect_s3_class(Lines(d, "Date", "Revenue", group = "Region", display = list(type = "single")), "vi_visualization")
+  single <- Lines(d, "Date", "Revenue", group = "Region")
+  again <- Lines(d, "Date", "Revenue", group = "Region", display = "grid")
+  expect_s3_class(single, "vi_visualization")
+  expect_s3_class(again, "vi_board")
+})
