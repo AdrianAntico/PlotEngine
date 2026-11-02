@@ -41,3 +41,29 @@ def test_off_then_on_restores_existing_range_tool():
  assert q.option['toolbox']['feature']['dataZoom']['show'] is True
  q=vi.Lines(data=d,x='x',y='a',native={'toolbox':{'feature':{'dataZoom':{'show':False}}}}).customize(zoom=False).customize(zoom=True)
  assert q.option['toolbox']['feature']['dataZoom']['show'] is False
+
+def test_live_highlevel_retirement_is_data_free_and_explicit():
+ from concurrent.futures import ThreadPoolExecutor
+ from test_live_ordering import command,ack
+ d=pl.DataFrame({'x':range(240),'a':range(240)})
+ c=vi.Lines(data=d,x='x',y='a')
+ with c.serve() as live,ThreadPoolExecutor(max_workers=1) as pool:
+  request=pool.submit(live.customize,zoom=False)
+  packet=command(live)
+  assert packet['op']=='style' and packet['option']['dataZoom']==[] and packet['option']['media']==[]
+  assert packet['settings']=={'replaceMerge':['dataZoom']}
+  assert not {'chart','charts','dataset','series'}&set(packet)
+  assert not {'dataset','series'}&set(packet['option'])
+  ack(live,packet);request.result(timeout=3)
+  assert live.snapshot().data().equals(d)
+
+def test_live_retirement_does_not_remove_explicit_native_navigator():
+ from concurrent.futures import ThreadPoolExecutor
+ from test_live_ordering import command,ack
+ c=vi.Lines(data=pl.DataFrame({'x':range(240),'a':range(240)}),x='x',y='a',native={'dataZoom':[{'type':'inside','start':20,'end':80}]})
+ with c.serve() as live,ThreadPoolExecutor(max_workers=1) as pool:
+  request=pool.submit(live.customize,zoom=False)
+  packet=command(live)
+  assert 'settings' not in packet or 'dataZoom' not in packet['settings'].get('replaceMerge',[])
+  ack(live,packet);request.result(timeout=3)
+  assert live.snapshot().option['dataZoom']

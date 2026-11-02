@@ -469,7 +469,12 @@ class LiveSession:
             if edited._frame_ops:receipt=self._send('frame_style',index=index,timeout=timeout,ops=edited._frame_ops,_retain={index:edited},_expected={index:expected})
         else:
             patch=presentation_patch(template._option,edited._option)
-            if patch:receipt=self._send('style',index=index,timeout=timeout,option=patch,metadata=edited._metadata,_retain={index:edited},_expected={index:expected})
+            if patch:
+                # An explicit high-level retirement removes component models;
+                # ordinary native patch merge semantics remain caller-owned.
+                settings={'settings':{'replaceMerge':['dataZoom']}} if isinstance(patch.get('dataZoom'),list) and not patch['dataZoom'] else {}
+                receipt=self._send('style',index=index,timeout=timeout,option=patch,metadata=edited._metadata,
+                                   _retain={index:edited},_expected={index:expected},**settings)
         if receipt is not None:expected=edited
         if edited._controls.get('on')!=template._controls.get('on'):
             receipt=self._send('events',index=index,timeout=timeout,on=edited._controls.get('on',[]),_retain={index:edited},_expected={index:expected})
