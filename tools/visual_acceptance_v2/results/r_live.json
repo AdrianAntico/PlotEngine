@@ -1,0 +1,110 @@
+[
+  {
+    "step": "initial",
+    "id": "ec_1793646199738",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "axis": 0,
+        "width": 2
+      },
+      {
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "data": "[{\"dimensions\":[\"x\",\"temperature\",\"volume\"],\"source\":{\"x\":[1,2,3,4,5,6,7,8,9,10,11,12],\"temperature\":[12,14,16,13,15,18,17,20,18,16,15,19],\"volume\":[1200,1400,1300,1700,1800,2100,1900,1600,2200,2400,1900,2500]},\"seriesLayoutBy\":\"column\"}]",
+    "paper": "#100C2A"
+  },
+  {
+    "step": "Journal theme",
+    "id": "ec_1793646199739",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "axis": 0,
+        "width": 1.8
+      },
+      {
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "data": "[{\"dimensions\":[\"x\",\"temperature\",\"volume\"],\"source\":{\"x\":[1,2,3,4,5,6,7,8,9,10,11,12],\"temperature\":[12,14,16,13,15,18,17,20,18,16,15,19],\"volume\":[1200,1400,1300,1700,1800,2100,1900,1600,2200,2400,1900,2500]},\"id\":\"vi:dataset:0\",\"seriesLayoutBy\":\"column\"}]",
+    "paper": "#FFFDF7"
+  },
+  {
+    "step": "Custom stroke",
+    "id": "ec_1793646199739",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "axis": 0,
+        "width": 4
+      },
+      {
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "data": "[{\"dimensions\":[\"x\",\"temperature\",\"volume\"],\"source\":{\"x\":[1,2,3,4,5,6,7,8,9,10,11,12],\"temperature\":[12,14,16,13,15,18,17,20,18,16,15,19],\"volume\":[1200,1400,1300,1700,1800,2100,1900,1600,2200,2400,1900,2500]},\"id\":\"vi:dataset:0\",\"seriesLayoutBy\":\"column\"}]",
+    "paper": "#FFFDF7"
+  },
+  {
+    "step": "Save and reopen",
+    "id": "ec_1793646199739",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "type": "line",
+        "axis": 0,
+        "width": 4
+      },
+      {
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "data": "[{\"dimensions\":[\"x\",\"temperature\",\"volume\"],\"source\":{\"x\":[1,2,3,4,5,6,7,8,9,10,11,12],\"temperature\":[12,14,16,13,15,18,17,20,18,16,15,19],\"volume\":[1200,1400,1300,1700,1800,2100,1900,1600,2200,2400,1900,2500]},\"id\":\"vi:dataset:0\",\"seriesLayoutBy\":\"column\"}]",
+    "paper": "#FFFDF7"
+  }
+]

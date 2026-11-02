@@ -1,0 +1,51 @@
+[
+  {
+    "host": "r",
+    "width": 1200,
+    "layout": "horizontal",
+    "axes": 10,
+    "overflow": false,
+    "dataUnchanged": true
+  },
+  {
+    "host": "r",
+    "width": 768,
+    "layout": "horizontal",
+    "axes": 10,
+    "overflow": false,
+    "dataUnchanged": true
+  },
+  {
+    "host": "r",
+    "width": 390,
+    "layout": "vertical",
+    "axes": 10,
+    "overflow": false,
+    "dataUnchanged": true
+  },
+  {
+    "host": "r",
+    "width": 320,
+    "layout": "vertical",
+    "axes": 10,
+    "overflow": false,
+    "dataUnchanged": true
+  },
+  {
+    "host": "r",
+    "width": 1200,
+    "layout": "horizontal",
+    "axes": 10,
+    "overflow": false,
+    "dataUnchanged": true
+  },
+  {
+    "host": "r",
+    "brush": [
+      [
+        9.471153846153847,
+        20.288461538461537
+      ]
+    ]
+  }
+]

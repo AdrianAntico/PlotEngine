@@ -61,6 +61,17 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
         return fn(original,0) if isinstance(original,dict) else original
     def appearance(current, media=False):
         out=dict(current)
+        # Independent narrow panels still need room for a right-axis title.
+        # Authored native grids/media resolve after these presentation defaults.
+        axes=option.get('yAxis')
+        if isinstance(axes,list) and len(axes)>1 and isinstance(out.get('grid'),dict):
+            own_grid=(recipe.get('native') or {}).get('grid') or {}
+            if 'right' in own_grid:
+                out['grid']=merge(out['grid'],dict(right=own_grid['right']))
+            else:
+                current_right=out['grid'].get('right')
+                if current_right is None or isinstance(current_right,(int,float)):
+                    out['grid']=merge(out['grid'],dict(right=max(72,current_right or 0)))
         if not media and any(s.get('type')=='candlestick' for s in out.get('series',[]) if isinstance(s,dict)) and isinstance(out.get('grid'),dict):
             if 'left' not in ((recipe.get('native') or {}).get('grid') or {}):
                 out['grid']=merge(out['grid'],dict(left=60))
@@ -129,6 +140,13 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
                 paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
                 if 'areaStyle' not in node:paint.pop('areaStyle',None)
+                if node.get('id')=='supplied-compositions':
+                    # ECharts' implicit scatter label is the projected display y,
+                    # not a supplied component. Components remain in the tooltip.
+                    paint=merge(paint,dict(label=dict(show=False),itemStyle=dict(borderColor=paper,borderWidth=2,opacity=.95)))
+                if node.get('id')=='ternary-corners' and isinstance(node.get('data'),list):
+                    paint['clip']=False
+                    paint['data']=[dict(item,label=merge(item.get('label') or {},dict(color=ink,fontSize=14,fontWeight=600))) for item in node['data']]
                 if kind=='lines' and node.get('id') in ('ternary-boundary','ternary-grid','supplied-vectors'):
                     sid=node['id'];ink=face.get('color','#334155');palette=theme.get('color') or [ink]
                     paint['lineStyle']=dict(color=palette[0] if sid=='supplied-vectors' else ink,width=2.4 if sid=='supplied-vectors' else 1.5 if sid=='ternary-boundary' else 1,opacity=.9 if sid=='supplied-vectors' else .8 if sid=='ternary-boundary' else .18)
@@ -177,6 +195,8 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
             # remains a later native overlay. No responsive dimensions change.
             authored=recipe.get('native') or {}
             for branch in out['media']:
+                if 'parallel' in branch['option'] and isinstance(authored.get('parallel'),dict):
+                    branch['option']['parallel']=merge(branch['option']['parallel'],authored['parallel'])
                 if 'parallelAxis' in branch['option'] and 'parallelAxis' in authored:
                     own=authored['parallelAxis'];own=own if isinstance(own,list) else [own]
                     keys=('name','nameLocation','nameRotate','nameGap','nameTextStyle','axisLabel','axisLine','axisTick','areaSelectStyle')

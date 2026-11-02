@@ -1,3 +1,19 @@
+test_that('ten dimensional phone axes retain data, labels and authored orientation', {
+ d<-data.table::as.data.table(setNames(lapply(0:9,function(i)as.double(0:11)*10^i),paste('Long dimension',0:9)))
+ c<-Parallel(d,names(d));source<-c$option$dataset
+ expect_equal(c$option$media[[1]]$option$parallel$layout,'vertical')
+ expect_equal(c$option$media[[2]]$option$parallel$layout,'horizontal')
+ expect_length(c$option$media[[1]]$option$parallelAxis,10)
+ for(i in 1:10)expect_equal(gsub('[[:space:]]','',c$option$media[[1]]$option$parallelAxis[[i]]$name),gsub('[[:space:]]','',names(d)[i]))
+ for(theme in c('journal','blueprint','nocturne')) {
+  c<-vi_customize(c,theme=theme);expect_equal(c$option$dataset,source)
+  expect_equal(c$option$media[[1]]$option$parallel$layout,'vertical')
+ }
+ own<-vi_customize(c,native=list(parallel=list(layout='horizontal',left=70)))
+ expect_equal(own$option$media[[1]]$option$parallel$layout,'horizontal')
+ expect_equal(own$option$media[[1]]$option$parallel$left,70)
+})
+
 test_that('dense parallel keeps exact data and all dimensions', {
  d<-data.table::as.data.table(setNames(lapply(0:5,function(i)as.double(0:639)*10^i),paste('Long dimension',0:5)))
  c<-Parallel(d,names(d));source<-c$option$dataset

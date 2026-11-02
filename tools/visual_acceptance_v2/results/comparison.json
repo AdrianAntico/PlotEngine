@@ -1,0 +1,80 @@
+[
+  {
+    "host": "r",
+    "width": 1200,
+    "size": [
+      1200,
+      650
+    ],
+    "axes": 10,
+    "layout": "horizontal",
+    "suppliedValuesUnchanged": true,
+    "rows": 640,
+    "inputSha256": "5f8822459f4d70de4a78dbdc653c6c9bd74395add32a787d0b89658341f6cb43"
+  },
+  {
+    "host": "r",
+    "width": 768,
+    "size": [
+      768,
+      650
+    ],
+    "axes": 10,
+    "layout": "horizontal",
+    "suppliedValuesUnchanged": true,
+    "rows": 640,
+    "inputSha256": "5f8822459f4d70de4a78dbdc653c6c9bd74395add32a787d0b89658341f6cb43"
+  },
+  {
+    "host": "r",
+    "width": 390,
+    "size": [
+      390,
+      650
+    ],
+    "axes": 10,
+    "layout": "vertical",
+    "suppliedValuesUnchanged": true,
+    "rows": 640,
+    "inputSha256": "5f8822459f4d70de4a78dbdc653c6c9bd74395add32a787d0b89658341f6cb43"
+  },
+  {
+    "host": "python",
+    "width": 1200,
+    "size": [
+      1160,
+      650
+    ],
+    "axes": 10,
+    "layout": "horizontal",
+    "suppliedValuesUnchanged": true,
+    "rows": 640,
+    "inputSha256": "5f8822459f4d70de4a78dbdc653c6c9bd74395add32a787d0b89658341f6cb43"
+  },
+  {
+    "host": "python",
+    "width": 768,
+    "size": [
+      728,
+      650
+    ],
+    "axes": 10,
+    "layout": "horizontal",
+    "suppliedValuesUnchanged": true,
+    "rows": 640,
+    "inputSha256": "5f8822459f4d70de4a78dbdc653c6c9bd74395add32a787d0b89658341f6cb43"
+  },
+  {
+    "host": "python",
+    "width": 390,
+    "size": [
+      370,
+      650
+    ],
+    "axes": 10,
+    "layout": "vertical",
+    "suppliedValuesUnchanged": true,
+    "rows": 640,
+    "inputSha256": "5f8822459f4d70de4a78dbdc653c6c9bd74395add32a787d0b89658341f6cb43"
+  }
+]

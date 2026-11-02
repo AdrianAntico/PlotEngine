@@ -1,0 +1,16 @@
+{
+  "id": "ec_1793646218782",
+  "priorId": "ec_1793646218781",
+  "dataUnchanged": true,
+  "axes": [
+    {
+      "name": "temperature"
+    },
+    {
+      "name": "Volume (L)",
+      "position": "right"
+    }
+  ],
+  "width": 4,
+  "paper": "#FFFDF7"
+}

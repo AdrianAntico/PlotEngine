@@ -1,0 +1,698 @@
+[
+  {
+    "host": "python",
+    "mode": "grid",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          570,
+          459
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          570,
+          459
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "python",
+    "mode": "grid",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          354,
+          459
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          354,
+          459
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "python",
+    "mode": "grid",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          353,
+          459
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          353,
+          459
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "python",
+    "mode": "tabs",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "python",
+    "mode": "tabs",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          728,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "python",
+    "mode": "tabs",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "python",
+    "mode": "sections",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1143,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          1143,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "python",
+    "mode": "sections",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          711,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          711,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "python",
+    "mode": "sections",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          353,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          353,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "python",
+    "mode": "nested",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          756,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          367,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          367,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "python",
+    "mode": "nested",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          468,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          223,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          223,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "python",
+    "mode": "nested",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          353,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          352,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          352,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "r",
+    "mode": "grid",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          570,
+          400
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          570,
+          400
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "r",
+    "mode": "grid",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          354,
+          400
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          354,
+          400
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "r",
+    "mode": "grid",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          349,
+          400
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          349,
+          400
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "r",
+    "mode": "tabs",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1183,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "r",
+    "mode": "tabs",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          751,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "r",
+    "mode": "tabs",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          373,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "r",
+    "mode": "sections",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1114,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          1114,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "r",
+    "mode": "sections",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          682,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          682,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "r",
+    "mode": "sections",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          312,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          312,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": false
+  },
+  {
+    "host": "r",
+    "mode": "nested",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          754,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          322,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          322,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "r",
+    "mode": "nested",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          466,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          178,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          178,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  },
+  {
+    "host": "r",
+    "mode": "nested",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          332,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          287,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      },
+      {
+        "size": [
+          287,
+          460
+        ],
+        "axes": 2,
+        "paper": "#FFFDF7"
+      }
+    ],
+    "tabClicked": true
+  }
+]

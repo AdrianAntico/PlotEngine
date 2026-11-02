@@ -435,6 +435,35 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  candle_media<-any(vapply(.vi_config_components(option$series),function(s)is.list(s)&&identical(s$type,"candlestick"),logical(1)))
  if(length(option$media)&&exists("entry",inherits=FALSE)&&entry$kind=="theme"&&!candle_media) {
   patch$media<-lapply(option$media,function(media) {
+   if(length(.vi_config_components(option$yAxis))>1L&&!is.null(media$query$maxWidth)&&media$query$maxWidth<=700) {
+    # Keep the legend clear of the title/source caption in independent panels.
+    media$option$legend$top<-"auto";media$option$legend$bottom<-56
+    if(is.null(media$option$grid$bottom)||is.numeric(media$option$grid$bottom))media$option$grid$bottom<-max(112,if(is.null(media$option$grid$bottom))0 else media$option$grid$bottom)
+    own<-chart$specification[["design_base_native"]];if(is.null(own))own<-config$native
+    if(is.null(own))own<-list()
+    own<-.vi_object_merge(own,native)
+    for(key in intersect(c("top","bottom","left","right"),names(own$legend)))media$option$legend[[key]]<-own$legend[[key]]
+    if(!is.null(own$grid$bottom))media$option$grid$bottom<-own$grid$bottom
+   }
+   # Responsive wrapping must use the resolved theme's title metrics. A fixed
+   # 18px baseline overlaps editorial titles whose font is 30px or larger.
+   if(!is.null(media$option$title$textStyle)) {
+    face<-entry$native$title$textStyle;if(is.null(face))face<-list()
+    authored<-chart$specification[["design_base_native"]]
+    if(is.null(authored))authored<-config$native
+    if(is.null(authored))authored<-list()
+    authored<-.vi_object_merge(authored,native)
+    if(!is.null(authored$title$textStyle))face<-.vi_object_merge(face,authored$title$textStyle)
+    if(!is.null(config$font_size))face$fontSize<-config$font_size
+    size<-face$fontSize
+    if(is.numeric(size)&&length(size)==1L) {
+     cap<-if(!is.null(media$query$maxWidth)&&media$query$maxWidth<=420)20 else 24
+     if(is.null(authored$title$textStyle$fontSize)&&is.null(config$font_size))size<-min(size,cap)
+     media$option$title$textStyle$fontSize<-size
+     media$option$title$textStyle$lineHeight<-size*1.2
+    }
+    if(!is.null(authored$title$textStyle$lineHeight))media$option$title$textStyle$lineHeight<-authored$title$textStyle$lineHeight
+   }
    for(key in c("xAxis","yAxis"))if(!is.null(media$option[[key]])&&!is.null(design$native[[key]])) {
     appearance<-design$native[[key]][intersect(c("axisLine","axisTick","splitLine"),names(design$native[[key]]))]
     for(part in c("axisLabel","nameTextStyle")) {
@@ -496,6 +525,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   theme_native<-.vi_object_merge(theme_native,authored_tokens)
  }
  for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_native[[key]]<-NULL
+ if(exists("entry",inherits=FALSE)&&entry$kind=="theme")theme_native<-.vi_theme_axis_options(option,theme_native)
  explicit<-.vi_object_merge(.vi_object_merge(theme_native,if(is.null(prior))list() else prior),native)
  # A generated point stroke matches the previous paper. Theme edits retint that
  # stroke. An explicit border that differs from the paper stays put.
@@ -525,7 +555,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(is.null(controls))controls<-vi_controls()
   controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   theme_options<-.vi_design_theme_options(entry$native)
+   theme_options<-.vi_theme_axis_options(option,.vi_design_theme_options(entry$native))
    for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_options[[key]]<-NULL
    patch<-.vi_object_merge(theme_options,patch)
    controls$theme<-paste0(entry$name,"@",entry$version)
@@ -546,7 +576,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   patch<-.vi_object_merge(patch,.vi_design_native_patch(option,design,palette,fg,size,explicit,chart$display$height))
   chart$controls$theme<-if(dark)"vi-dark" else "vi"
   if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
-   theme_options<-.vi_design_theme_options(entry$native)
+   theme_options<-.vi_theme_axis_options(option,.vi_design_theme_options(entry$native))
    for(key in c("xAxis","yAxis"))if(is.null(option[[key]]))theme_options[[key]]<-NULL
    explicit<-.vi_object_merge(theme_options,explicit)
    chart$controls$theme<-paste0(entry$name,"@",entry$version)

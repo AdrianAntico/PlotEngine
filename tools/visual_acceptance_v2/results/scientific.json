@@ -1,0 +1,1208 @@
+[
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "nocturne",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          1160,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "nocturne",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          728,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "nocturne",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          370,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "journal",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          1160,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "journal",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          728,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "journal",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          370,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "blueprint",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          1160,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "blueprint",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          728,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "ternary",
+    "theme": "blueprint",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          370,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          1160,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          728,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          370,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "journal",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          1160,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "journal",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          728,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "journal",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          370,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "blueprint",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          1160,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "blueprint",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          728,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "vectors",
+    "theme": "blueprint",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          370,
+          460
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "nocturne",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          1143,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#100C2A",
+        "size": [
+          562,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#100C2A",
+        "size": [
+          562,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "nocturne",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          711,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#100C2A",
+        "size": [
+          346,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#100C2A",
+        "size": [
+          346,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "nocturne",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#100C2A",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#100C2A",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "journal",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          1143,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          562,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          562,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "journal",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          711,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          346,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          346,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "journal",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "blueprint",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          1143,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#102F50",
+        "size": [
+          562,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#102F50",
+        "size": [
+          562,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "blueprint",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          711,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#102F50",
+        "size": [
+          346,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#102F50",
+        "size": [
+          346,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "python",
+    "family": "surfaceviews",
+    "theme": "blueprint",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "heatmap"
+        ]
+      },
+      {
+        "paper": "#102F50",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      },
+      {
+        "paper": "#102F50",
+        "size": [
+          353,
+          459
+        ],
+        "types": [
+          "line"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "nocturne",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          1200,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "nocturne",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          768,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "nocturne",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          390,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "journal",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          1200,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "journal",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          768,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "journal",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          390,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "blueprint",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          1200,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "blueprint",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          768,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "ternary",
+    "theme": "blueprint",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          390,
+          720
+        ],
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          1200,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          768,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "nocturne",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#100C2A",
+        "size": [
+          390,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "journal",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          1200,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "journal",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          768,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "journal",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#FFFDF7",
+        "size": [
+          390,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "blueprint",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          1200,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "blueprint",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          768,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "vectors",
+    "theme": "blueprint",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "paper": "#102F50",
+        "size": [
+          390,
+          720
+        ],
+        "types": [
+          "lines"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "nocturne",
+    "width": 1200,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "nocturne",
+    "width": 768,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "nocturne",
+    "width": 390,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "journal",
+    "width": 1200,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "journal",
+    "width": 768,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "journal",
+    "width": 390,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "blueprint",
+    "width": 1200,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "blueprint",
+    "width": 768,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "host": "r",
+    "family": "surfaceviews",
+    "theme": "blueprint",
+    "width": 390,
+    "failure": "TimeoutError: page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[_echarts_instance_]') to be visible\u001b[22m\n",
+    "errors": []
+  }
+]

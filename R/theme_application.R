@@ -10,6 +10,26 @@
 
 # Theme paint targets only existing components. Data, geometry, domains and
 # supplied data rectangles never enter this patch; native presentation resolves afterwards.
+.vi_theme_axis_options <- function(option,theme) {
+ # ECharts themes describe an axis style once. A resolved chart can contain
+ # several independent axes; a singleton option must not replace that array.
+ keys<-c("axisLine","axisTick","axisLabel","splitLine","splitArea","minorTick","minorSplitLine","axisPointer","nameTextStyle","nameGap","nameRotate","nameLocation")
+ for(key in intersect(c("xAxis","yAxis"),names(theme))) {
+  axes<-.vi_config_components(option[[key]])
+  if(!length(axes)){theme[[key]]<-NULL;next}
+  templates<-.vi_config_components(theme[[key]])
+  if(!length(templates)){theme[[key]]<-NULL;next}
+  paints<-lapply(seq_along(axes),function(i) {
+   template<-templates[[min(i,length(templates))]]
+   paint<-template[intersect(names(template),keys)]
+   if(!is.null(axes[[i]]$id))paint$id<-axes[[i]]$id
+   paint
+  })
+  theme[[key]]<-if(length(axes)==1L)paints[[1L]] else paints
+ }
+ theme
+}
+
 .vi_theme_component_paint <- function(option,theme,config=NULL,parts=list()) {
  patch<-list()
  face<-theme$textStyle

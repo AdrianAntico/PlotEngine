@@ -1,0 +1,62 @@
+[
+  {
+    "host": "r",
+    "zoom": [
+      [
+        20,
+        70
+      ],
+      [
+        20,
+        70
+      ]
+    ],
+    "selected": {
+      "Volume": false,
+      "temperature": true
+    },
+    "restoredZoom": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "dataUnchanged": true,
+    "axes": 2,
+    "exportImage": true
+  },
+  {
+    "host": "python",
+    "zoom": [
+      [
+        20,
+        70
+      ],
+      [
+        20,
+        70
+      ]
+    ],
+    "selected": {
+      "Volume": false,
+      "temperature": true
+    },
+    "restoredZoom": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "dataUnchanged": true,
+    "axes": 2,
+    "exportImage": true
+  }
+]

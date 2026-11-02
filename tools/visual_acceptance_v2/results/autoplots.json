@@ -1,0 +1,92 @@
+[
+  {
+    "theme": "dark",
+    "width": 1200,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      1200,
+      650
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      768,
+      650
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      390,
+      650
+    ]
+  },
+  {
+    "theme": "royal",
+    "width": 1200,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      1200,
+      650
+    ]
+  },
+  {
+    "theme": "royal",
+    "width": 768,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      768,
+      650
+    ]
+  },
+  {
+    "theme": "royal",
+    "width": 390,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      390,
+      650
+    ]
+  },
+  {
+    "theme": "chatgpt",
+    "width": 1200,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      1200,
+      650
+    ]
+  },
+  {
+    "theme": "chatgpt",
+    "width": 768,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      768,
+      650
+    ]
+  },
+  {
+    "theme": "chatgpt",
+    "width": 390,
+    "axes": 10,
+    "rows": 640,
+    "size": [
+      390,
+      650
+    ]
+  }
+]

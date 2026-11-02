@@ -1,6 +1,22 @@
 import polars as pl
 import visualization_intelligence as vi
 
+def test_ten_dimension_mobile_uses_native_vertical_axes_without_data_changes(tmp_path):
+ d=pl.DataFrame({f'Long dimension {i}':[float(j)*10**i for j in range(12)] for i in range(10)})
+ c=vi.Parallel(d,d.columns);source=c.option['dataset']
+ phone,tablet=c.option['media'][:2]
+ assert phone['option']['parallel']['layout']=='vertical'
+ assert tablet['option']['parallel']['layout']=='horizontal'
+ assert len(phone['option']['parallelAxis'])==10
+ for raw,a in zip(d.columns,phone['option']['parallelAxis']):assert ''.join(a['name'].split())==''.join(raw.split())
+ for theme in ['journal','blueprint','nocturne']:
+  c=c.customize(theme=theme);assert c.option['dataset']==source
+  assert c.option['media'][0]['option']['parallel']['layout']=='vertical'
+ c.save(tmp_path/'ten.vi');assert vi.open_chart(tmp_path/'ten.vi').option['dataset']==source
+ own=c.customize(native={'parallel':{'layout':'horizontal','left':70}})
+ assert own.option['media'][0]['option']['parallel']['layout']=='horizontal'
+ assert own.option['media'][0]['option']['parallel']['left']==70
+
 def test_dense_parallel_keeps_all_dimensions_and_exact_values(tmp_path):
  d=pl.DataFrame({f'Long dimension {i}':[float(j)*10**i for j in range(640)] for i in range(6)})
  c=vi.Parallel(d,d.columns);source=c.option['dataset'];axes=c.option['parallelAxis']

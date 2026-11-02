@@ -1,0 +1,497 @@
+[
+  {
+    "host": "r",
+    "width": 1200,
+    "mark": "line",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 1200,
+    "mark": "bar",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 1200,
+    "mark": "area",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 768,
+    "mark": "line",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 768,
+    "mark": "bar",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 768,
+    "mark": "area",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 390,
+    "mark": "line",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 390,
+    "mark": "bar",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "width": 390,
+    "mark": "area",
+    "axes": [
+      {
+        "name": "temperature",
+        "position": "left"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 1200,
+    "mark": "line",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 1200,
+    "mark": "bar",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 1200,
+    "mark": "area",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 768,
+    "mark": "line",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 768,
+    "mark": "bar",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 768,
+    "mark": "area",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 390,
+    "mark": "line",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 390,
+    "mark": "bar",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "bar",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "width": 390,
+    "mark": "area",
+    "axes": [
+      {
+        "name": "temperature"
+      },
+      {
+        "name": "Volume (L)",
+        "position": "right"
+      }
+    ],
+    "series": [
+      {
+        "name": "temperature",
+        "type": "line",
+        "axis": 0
+      },
+      {
+        "name": "Volume",
+        "type": "line",
+        "axis": 1
+      }
+    ],
+    "overflow": false
+  }
+]

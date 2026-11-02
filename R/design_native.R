@@ -167,6 +167,15 @@
 .vi_parallel_dense_media <- function(axes,grouped,title=NULL) {
  labels<-.vi_parallel_names(axes);n<-length(labels)
  make<-function(viewport,query) {
+  if(viewport<=420L&&n>=8L)return(list(query=query,option=list(
+   title=list(textStyle=list(width=viewport-64,overflow="break"),subtextStyle=list(width=viewport-64,overflow="break")),
+   legend=list(show=isTRUE(grouped),type="scroll",top=112L,left=24,right=24),
+   parallel=list(layout="vertical",left=154,right=28,top=190,bottom=38),
+   parallelAxis=lapply(labels,function(label)list(
+    name=.vi_parallel_wrap_name(label,17L),nameLocation="start",nameRotate=0,nameGap=28,
+    nameTextStyle=list(width=114,overflow="break",align="right",fontSize=11,lineHeight=13,textShadowBlur=0,textShadowOffsetX=0,textShadowOffsetY=0),
+    axisLabel=list(fontSize=9,margin=4,hideOverlap=TRUE,formatter=.vi_js("function(v,i){if(typeof v!=='number')return v;if(i%2)return '';var a=Math.abs(v);return a!==0&&(a>=10000||a<.01)?v.toExponential(1).replace('e+','e'):String(Number(v.toPrecision(3)));}"))
+   )))))
   side<-42L;slot<-max(20,floor((viewport-2*side)/(n-1)-8));chars<-max(3L,floor(slot/6.5))
   wrap<-function(label) {
    words<-strsplit(label," ",fixed=TRUE)[[1]]
@@ -181,14 +190,23 @@
   list(query=query,option=list(
    title=list(textStyle=list(width=viewport-64,overflow="break"),subtextStyle=list(width=viewport-64,overflow="break")),
    legend=list(show=isTRUE(grouped),type="scroll",top=112L,left=24,right=24),
-   parallel=list(left=side,right=side,top=header+room,bottom=room+18L),
+   parallel=list(layout="horizontal",left=side,right=side,top=header+room,bottom=room+18L),
    parallelAxis=lapply(seq_along(axes),function(i)list(
     name=wrapped[[i]],nameLocation=if(i%%2L)"end" else "start",nameGap=14,nameRotate=0,
     nameTextStyle=list(fontSize=11,fontWeight="600",align=if(i==1L)"left" else if(i==n)"right" else "center",width=slot,overflow="break",lineHeight=14),
-    axisLabel=list(fontSize=10,margin=5,hideOverlap=TRUE,formatter=.vi_js("function(v,i){if(i%2)return '';if(typeof v!=='number')return v;var a=Math.abs(v);return a!==0&&(a>=10000||a<.01)?v.toExponential(1).replace('e+','e'):String(Number(v.toPrecision(3)));}"))
+    axisLabel=list(fontSize=10,margin=5,hideOverlap=TRUE,formatter=.vi_js("function(v,i){if(typeof v!=='number')return v;if(i%2)return '';var a=Math.abs(v);return a!==0&&(a>=10000||a<.01)?v.toExponential(1).replace('e+','e'):String(Number(v.toPrecision(3)));}"))
    ))))
  }
- list(make(390,list(maxWidth=420)),make(768,list(minWidth=421,maxWidth=800)))
+ out<-list(make(390,list(maxWidth=420)),make(768,list(minWidth=421,maxWidth=800)))
+ if(n>=8L) {
+  longest<-max(nchar(labels));side<-if(longest>22)168 else if(longest>16)132 else if(longest>12)104 else 44
+  out[[3]]<-list(query=list(minWidth=801),option=list(
+   parallel=list(layout="horizontal",left=side,right=side,top=144+if(isTRUE(grouped))28 else 0,bottom=46),
+   parallelAxis=lapply(labels,function(label)list(name=.vi_parallel_wrap_name(label,12L),nameLocation="end",nameRotate=0,nameGap=16,
+    nameTextStyle=list(width=72,align="center",overflow="break",lineHeight=14,fontSize=11),
+    axisLabel=list(fontSize=11,margin=10,formatter=.vi_js("function(v){return v;}"))))))
+ }
+ out
 }
 .vi_parallel_sync_narrow_names <- function(chart) {
  media <- chart$option$media
@@ -216,7 +234,10 @@
  chart
 }
 .vi_parallel_media_overrides <- function(option,native) {
- if(is.null(option$parallel)||is.null(option$media)||!is.null(native$media)||is.null(native$parallelAxis))return(option)
+ if(is.null(option$parallel)||is.null(option$media)||!is.null(native$media))return(option)
+ for(j in seq_along(option$media))if(!is.null(option$media[[j]]$option$parallel)&&!is.null(native[["parallel"]]))
+  option$media[[j]]$option$parallel<-.vi_object_merge(option$media[[j]]$option$parallel,native[["parallel"]])
+ if(is.null(native$parallelAxis))return(option)
  keys<-c('name','nameLocation','nameRotate','nameGap','nameTextStyle','axisLabel','axisLine','axisTick','areaSelectStyle')
  own<-lapply(.vi_config_components(native$parallelAxis),function(a)a[intersect(names(a),keys)])
  for(j in seq_along(option$media))if(!is.null(option$media[[j]]$option$parallelAxis))
@@ -773,8 +794,11 @@
    }
   }
   if(identical(s$id,"ternary-corners")&&is.list(s$data)) {
+   pseries$clip<-FALSE
    pseries$data<-lapply(s$data, function(item) {
-    if(is.list(item$label)&&(.vi_hex_is(item$label$color, "#334155")||is.null(item$label$color)||.vi_hex_is(item$label$color, fg))) {
+    # Generated corner labels follow the active theme, including after a
+    # different theme has already painted them. Authored native data resolves last.
+    if(is.list(item$label)) {
      item$label$color<-fg
      item$label$fontSize<-16
      item$label$fontWeight<-"700"
