@@ -226,7 +226,11 @@ def _parallel_ink(rows: int) -> dict:
         return dict(width=1.7, opacity=0.62)
     if rows<=80:
         return dict(width=1.2, opacity=0.4)
-    return dict(width=1, opacity=0.22)
+    if rows<=240:
+        return dict(width=1, opacity=0.22)
+    if rows<=1000:
+        return dict(width=.9, opacity=.12)
+    return dict(width=.8, opacity=.06)
 
 
 def _wrap_name(label: str, width: int) -> str:
@@ -247,6 +251,8 @@ def _wrap_name(label: str, width: int) -> str:
 
 
 def _parallel_media(labels: list[str], grouped: bool, title) -> list:
+    if len(labels)>=5:
+        return _parallel_dense_media(labels,grouped,title)
     longest=max((len(name) for name in labels), default=0)
     long_names=longest>14
     title_n=len(title) if isinstance(title, str) else 0
@@ -278,6 +284,22 @@ def _parallel_media(labels: list[str], grouped: bool, title) -> list:
         parallel=dict(left=side, right=side if long_names else 72, top=(184 if grouped else 136)+title_extra,
                       bottom=max(44, 12+lines*14) if long_names else 40),
         parallelAxis=axes))]
+
+
+def _parallel_dense_media(labels,grouped,title):
+    def make(viewport,query):
+        side=42;slot=max(20,math.floor((viewport-2*side)/(len(labels)-1)-8));chars=max(3,math.floor(slot/6.5))
+        wrapped=[_wrap_name(' '.join(word[i:i+chars] for word in name.split(' ') for i in range(0,len(word),chars)),chars) for name in labels]
+        room=min(100,max(name.count('\n')+1 for name in wrapped)*14+12)
+        header=(152 if grouped else 114)+(24 if isinstance(title,str) and len(title)>=28 else 0)
+        return dict(query=query,option=dict(
+            title=dict(textStyle=dict(width=viewport-64,overflow='break'),subtextStyle=dict(width=viewport-64,overflow='break')),
+            legend=dict(show=grouped,type='scroll',top=112,left=24,right=24),
+            parallel=dict(left=side,right=side,top=header+room,bottom=room+18),
+            parallelAxis=[dict(name=name,nameLocation='end' if i%2==0 else 'start',nameGap=14,nameRotate=0,
+                nameTextStyle=dict(fontSize=11,fontWeight='600',align='left' if i==0 else 'right' if i==len(labels)-1 else 'center',width=slot,overflow='break',lineHeight=14),
+                axisLabel=dict(fontSize=10,margin=5,hideOverlap=True,formatter=library_js("function(v,i){if(i%2)return '';if(typeof v!=='number')return v;var a=Math.abs(v);return a!==0&&(a>=10000||a<.01)?v.toExponential(1).replace('e+','e'):String(Number(v.toPrecision(3)));}"))) for i,name in enumerate(wrapped)]))
+    return [make(390,dict(maxWidth=420)),make(768,dict(minWidth=421,maxWidth=800))]
 
 
 def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None, group: str | None=None, *, data=None, title=None, labels: list[str] | None=None, line_width: float=1.5, opacity: float=0.45, display: Any=None, **settings):

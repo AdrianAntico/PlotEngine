@@ -259,7 +259,11 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     marks<-.vi_candle_marks(paper, colors)
     authored<-chart$specification$settings$series_options$itemStyle
     if(!is.list(authored))authored<-list()
-    native_series<-if(is.list(config)&&is.list(config$native$series))config$native$series else list()
+    # The resolved native option also contains the preceding theme's paint.
+    # Only the retained authored base can veto a refreshed theme palette.
+    authored_native<-chart$specification$design_base_native
+    native_series<-if(!is.null(authored_native))authored_native$series else if(is.list(config))config$native$series else list()
+    if(is.null(native_series))native_series<-list()
     native_one<-if(!is.null(names(native_series)))native_series else if(length(native_series))native_series[[min(i,length(native_series))]] else list()
     native_style<-if(is.list(native_one)&&is.list(native_one$itemStyle))native_one$itemStyle else list()
     if(is.null(z$itemStyle))z$itemStyle<-list()
@@ -478,6 +482,12 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  } else if(!is.null(chart$presentation_native))chart$presentation_native else if(!is.null(chart$scene$native))chart$scene$native else list()
  # Curated Cartesian appearance must not invent axes for network/flow/radial charts.
  theme_native<-design$native
+ # A quiet theme must clear the preceding theme's generated axis glow.
+ if(exists("entry",inherits=FALSE)&&entry$kind=="theme")for(key in intersect(c("xAxis","yAxis"),names(option)))for(part in c("axisLabel","nameTextStyle")) {
+  reset<-list(textShadowBlur=0,textShadowOffsetX=0,textShadowOffsetY=0)
+  paint<-theme_native[[key]][[part]]
+  theme_native[[key]][[part]]<-.vi_object_merge(reset,if(is.null(paint))list() else paint)
+ }
  # Named caller typography/canvas choices survive theme refresh and reopen.
  # Compile only presentation tokens; preserve the final native escape hatch.
  if(is.list(config)) {
@@ -546,6 +556,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
   chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   chart$option<-.vi_geometry_guides(chart$option, prior, native)
+  chart$option<-.vi_parallel_media_overrides(chart$option,.vi_object_merge(if(is.null(prior))list() else prior,native))
   if(!is.null(chart$option$grid3D)) chart$option<-.vi_spatial_reading(chart$option, design, explicit)
   if((!is.null(chart$option$grid3D)||!is.null(chart$option$calendar))&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
    paint<-.vi_theme_component_paint(chart$option,entry$native,config)

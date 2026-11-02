@@ -532,7 +532,7 @@ class Chart:
                     if target is not None:
                         choices.pop('line_width',None)
                         if (self._recipe.get('args') or {}).get('line_width') is not None:choices['line_width']=self._recipe['args']['line_width']
-                    out=apply_theme_appearance(out,definition.get('native') or {},choices,self._recipe)
+                    out=apply_theme_appearance(out,definition.get('native') or {},choices,dict(self._recipe,native=authored))
         if 'xAxis' in out and 'yAxis' in out and isinstance(out.get('dataZoom'), list) and out['dataZoom']:
             from .navigation import ensure_restore, hold_slider_room
             combined=merge(self._recipe.get('native',{}) if self._recipe else {}, native or {})

@@ -1,0 +1,34 @@
+{
+  "r-accepted-tests.log": {
+    "passing_assertions_by_file": [
+      39,
+      90,
+      29
+    ],
+    "failure": false
+  },
+  "r-integration-tests.log": {
+    "passing_assertions_by_file": [
+      23,
+      7,
+      122
+    ],
+    "failure": false
+  },
+  "r-transition-tests.log": {
+    "passing_assertions_by_file": [
+      20
+    ],
+    "failure": false
+  },
+  "python": {
+    "tests_passed": 19,
+    "files": [
+      "test_responsive_parallel.py",
+      "test_remaining_families.py",
+      "test_theme_transitions.py",
+      "test_geometry_parity_completion.py",
+      "test_transition_parity.py"
+    ]
+  }
+}

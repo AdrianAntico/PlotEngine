@@ -1,0 +1,20 @@
+{
+  "python": {
+    "constructor_cases": 928,
+    "constructor_failures": 0,
+    "browser_cases": 432,
+    "cases_with_errors": {
+      "world": 9,
+      "bar3d": 6,
+      "surface": 3
+    },
+    "horizontal_page_overflow": 0
+  },
+  "r": {
+    "constructor_cases": 928,
+    "constructor_failures": 0,
+    "browser_cases": 432,
+    "cases_with_errors": {},
+    "horizontal_page_overflow": 0
+  }
+}

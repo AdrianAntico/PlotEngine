@@ -1,0 +1,16 @@
+{
+  "python": {
+    "constructor_cases": 96,
+    "constructor_failures": 0,
+    "browser_cases": 33,
+    "errors": 0,
+    "overflow": 0
+  },
+  "r": {
+    "constructor_cases": 96,
+    "constructor_failures": 0,
+    "browser_cases": 33,
+    "errors": 0,
+    "overflow": 0
+  }
+}

@@ -245,6 +245,7 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
   patch<-.vi_presentation_merge(patch,.vi_presentation_patch(option,values,provided))
   if("native"%in%provided)patch<-.vi_presentation_merge(patch,values$native)
   chart$option<-.vi_native_resolve(option,user=patch)
+  chart$option<-.vi_parallel_media_overrides(chart$option,.vi_object_merge(chart$presentation_native,if("native"%in%provided)values$native else list()))
   if(!is.null(chart$scene)) {
    if(is.null(chart$scene$native_data_override))chart$scene$native_data_override<-any(c("series","dataset")%in%names(chart$scene$native))
    if("native"%in%provided&&any(c("series","dataset")%in%names(values$native)))chart$scene$native_data_override<-TRUE

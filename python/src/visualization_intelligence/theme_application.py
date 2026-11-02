@@ -61,6 +61,9 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
         return fn(original,0) if isinstance(original,dict) else original
     def appearance(current, media=False):
         out=dict(current)
+        if not media and any(s.get('type')=='candlestick' for s in out.get('series',[]) if isinstance(s,dict)) and isinstance(out.get('grid'),dict):
+            if 'left' not in ((recipe.get('native') or {}).get('grid') or {}):
+                out['grid']=merge(out['grid'],dict(left=60))
         vm=out.get('visualMap')
         if isinstance(vm,dict) and vm.get('id')=='vi-theme-value':
             ramp=theme.get('visualMap',{}).get('inRange',{}).get('color')
@@ -93,7 +96,8 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 for key in ('axisLine','axisTick'):
                     if key in paint:paint[key].pop('show',None)
             for key in ('axisLabel','nameTextStyle'):
-                typography=merge(local_face,{k:v for k,v in (axis.get(key) or {}).items() if k in ('color','fontFamily','fontSize','fontWeight','fontStyle') and (not media or k!='fontSize')})
+                typography=merge(local_face,{k:v for k,v in (axis.get(key) or {}).items() if k in ('color','fontFamily','fontSize','fontWeight','fontStyle','textShadowBlur','textShadowColor','textShadowOffsetX','textShadowOffsetY') and (not media or k!='fontSize')})
+                for field in ('textShadowBlur','textShadowOffsetX','textShadowOffsetY'):typography.setdefault(field,0)
                 for name,field in [('foreground','color'),('font_family','fontFamily'),('font_size','fontSize')]:
                     if choices.get(name) is not None and (not media or field!='fontSize'):typography[field]=choices[name]
                 paint[key]=typography
@@ -173,6 +177,10 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
             # remains a later native overlay. No responsive dimensions change.
             authored=recipe.get('native') or {}
             for branch in out['media']:
+                if 'parallelAxis' in branch['option'] and 'parallelAxis' in authored:
+                    own=authored['parallelAxis'];own=own if isinstance(own,list) else [own]
+                    keys=('name','nameLocation','nameRotate','nameGap','nameTextStyle','axisLabel','axisLine','axisTick','areaSelectStyle')
+                    branch['option']['parallelAxis']=[merge(a,{k:v for k,v in own[i].items() if k in keys}) if i<len(own) and isinstance(own[i],dict) else a for i,a in enumerate(branch['option']['parallelAxis'])]
                 for key in ('xAxis','yAxis'):
                     own=authored.get(key)
                     if key not in branch['option'] or not isinstance(own,dict):continue

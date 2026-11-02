@@ -1,0 +1,297 @@
+{
+  "r_live": [
+    {
+      "host": "r",
+      "width": 1200,
+      "remount": true,
+      "dataUnchanged": true,
+      "after": {
+        "id": "ec_1793637803993",
+        "background": "#FCF8F0",
+        "width": 2
+      }
+    },
+    {
+      "host": "r",
+      "width": 390,
+      "remount": true,
+      "dataUnchanged": true,
+      "after": {
+        "id": "ec_1793637808763",
+        "background": "#FCF8F0",
+        "width": 2
+      }
+    }
+  ],
+  "python_live": {
+    "remount": true,
+    "dataUnchanged": true,
+    "background": "#FCF8F0",
+    "width": 2,
+    "axes": 6
+  },
+  "controls": [
+    {
+      "host": "python",
+      "selected": [
+        {
+          "start": 18.181818181818183,
+          "end": 81.81818181818183
+        },
+        {
+          "start": 18.181818181818183,
+          "end": 81.81818181818183
+        }
+      ],
+      "restored": {
+        "dataUnchanged": true,
+        "zoom": [
+          {
+            "start": 0,
+            "end": 100
+          },
+          {
+            "start": 0,
+            "end": 100
+          }
+        ]
+      }
+    },
+    {
+      "host": "r",
+      "selected": [
+        {
+          "start": 18.181818181818183,
+          "end": 81.81818181818183
+        },
+        {
+          "start": 18.181818181818183,
+          "end": 81.81818181818183
+        }
+      ],
+      "restored": {
+        "dataUnchanged": true,
+        "zoom": [
+          {
+            "start": 0,
+            "end": 100
+          },
+          {
+            "start": 0,
+            "end": 100
+          }
+        ]
+      }
+    },
+    {
+      "baselineWorldErrors": [
+        "Error: VI_FRAME_STYLE: presentation-only paths required"
+      ]
+    }
+  ],
+  "composition_brush_exports": [
+    {
+      "host": "r",
+      "width": 1200,
+      "dataUnchanged": true,
+      "extent": [
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          0.0005,
+          0.0035
+        ],
+        [
+          500000,
+          3500000
+        ]
+      ],
+      "overflow": false,
+      "extentUnchanged": true
+    },
+    {
+      "host": "r",
+      "width": 390,
+      "dataUnchanged": true,
+      "extent": [
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          0.0005,
+          0.0035
+        ],
+        [
+          500000,
+          3500000
+        ]
+      ],
+      "overflow": false,
+      "extentUnchanged": true
+    },
+    {
+      "host": "python",
+      "width": 1200,
+      "dataUnchanged": true,
+      "extent": [
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          0.0005,
+          0.0035
+        ],
+        [
+          500000,
+          3500000
+        ]
+      ],
+      "overflow": false,
+      "extentUnchanged": true
+    },
+    {
+      "host": "python",
+      "width": 390,
+      "dataUnchanged": true,
+      "extent": [
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          0.0005,
+          0.0035
+        ],
+        [
+          500000,
+          3500000
+        ]
+      ],
+      "overflow": false,
+      "extentUnchanged": true
+    },
+    {
+      "host": "r",
+      "mode": "grid",
+      "charts": 2,
+      "overflow": false
+    },
+    {
+      "host": "r",
+      "mode": "tabs",
+      "charts": 2,
+      "overflow": false
+    },
+    {
+      "host": "r",
+      "mode": "sections",
+      "charts": 2,
+      "overflow": false
+    },
+    {
+      "host": "python",
+      "mode": "grid",
+      "charts": 2,
+      "overflow": false
+    },
+    {
+      "host": "python",
+      "mode": "tabs",
+      "charts": 2,
+      "overflow": false
+    },
+    {
+      "host": "python",
+      "mode": "sections",
+      "charts": 2,
+      "overflow": false
+    },
+    {
+      "host": "python",
+      "mode": "nested",
+      "charts": 3,
+      "overflow": false
+    },
+    {
+      "host": "r",
+      "export": true,
+      "charts": 1
+    },
+    {
+      "host": "python",
+      "export": true,
+      "charts": 1
+    }
+  ],
+  "isolated_failures": [
+    {
+      "family": "surface",
+      "errors": [],
+      "charts": 1
+    },
+    {
+      "family": "bar3d",
+      "errors": [],
+      "charts": 1
+    },
+    {
+      "family": "world",
+      "errors": [
+        "Error: VI_FRAME_STYLE: presentation-only paths required\n    at checkStyles (http://127.0.0.1:8876/matrix/python/assets/vi-player.js:31:614)\n    at Object.restyle (http://127.0.0.1:8876/matrix/python/assets/vi-player.js:33:86)\n    at run (http://127.0.0.1:8876/matrix/python/assets/vi-live.js:256:23)\n    at Object.restyleFrames (http://127.0.0.1:8876/matrix/python/assets/vi-live.js:448:91)\n    at mount (http://127.0.0.1:8876/matrix/python/assets/python-mount.js:6:760)\n    at http://127.0.0.1:8876/matrix/python/assets/python-mount.js:34:244\n    at Array.forEach (<anonymous>)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:8876/matrix/python/assets/python-mount.js:34:189)"
+      ],
+      "charts": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+async page=>{let rows=[];for(const host of ['python','r']){await page.goto('about:blank');await page.setViewportSize({width:390,height:800});await page.goto('http://127.0.0.1:8876/final/'+host+'/lines__nocturne.html');await page.waitForTimeout(600);
+ const hit=async title=>page.evaluate(title=>{let dom=document.querySelector('[_echarts_instance_]'),c=echarts.getInstanceByDom(dom),el=c.getZr().storage.getDisplayList().find(e=>e.__title===title);if(!el)return null;let r=el.getBoundingRect().clone();r.applyTransform(el.getComputedTransform());let b=dom.getBoundingClientRect();return{x:b.x+r.x+r.width/2,y:b.y+r.y+r.height/2};},title);
+ let select=await hit('Select range');await page.mouse.click(select.x,select.y);
+ let rect=await page.evaluate(()=>{let dom=document.querySelector('[_echarts_instance_]'),c=echarts.getInstanceByDom(dom),r=c.getModel().getComponent('grid').coordinateSystem.getRect(),b=dom.getBoundingClientRect();window.controlData=JSON.stringify(c.getOption().dataset);return{x:b.x+r.x,y:b.y+r.y,w:r.width,h:r.height};});
+ await page.mouse.move(rect.x+rect.w*.2,rect.y+rect.h*.2);await page.mouse.down();await page.mouse.move(rect.x+rect.w*.8,rect.y+rect.h*.8,{steps:12});await page.mouse.up();await page.waitForTimeout(250);
+ let zoom=await page.evaluate(()=>echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]')).getOption().dataZoom.map(z=>({start:z.start,end:z.end})));
+ let reset=await hit('Reset view');await page.mouse.click(reset.x,reset.y);await page.waitForTimeout(250);
+ let result=await page.evaluate(()=>{let c=echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'));return{dataUnchanged:window.controlData===JSON.stringify(c.getOption().dataset),zoom:c.getOption().dataZoom.map(z=>({start:z.start,end:z.end}))};});
+ rows.push({host,selected:zoom,restored:result});}
+await page.goto('http://127.0.0.1:8876/world-baseline/index.html');let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.reload();await page.waitForTimeout(800);rows.push({baselineWorldErrors:errors});return rows;}

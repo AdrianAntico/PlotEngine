@@ -1,0 +1,1070 @@
+[
+  {
+    "key": "candles__nocturne",
+    "family": "candles",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__nocturne",
+    "family": "candles",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__nocturne",
+    "family": "candles",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__blueprint",
+    "family": "candles",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__blueprint",
+    "family": "candles",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__blueprint",
+    "family": "candles",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__journal",
+    "family": "candles",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__journal",
+    "family": "candles",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "candles__journal",
+    "family": "candles",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          520
+        ],
+        "series": [
+          "candlestick"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__nocturne",
+    "family": "scene",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__nocturne",
+    "family": "scene",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__nocturne",
+    "family": "scene",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__blueprint",
+    "family": "scene",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__blueprint",
+    "family": "scene",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__blueprint",
+    "family": "scene",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__journal",
+    "family": "scene",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__journal",
+    "family": "scene",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__journal",
+    "family": "scene",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__signal",
+    "family": "scene",
+    "theme": "signal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#171C22",
+        "text": "#FFFFFF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__signal",
+    "family": "scene",
+    "theme": "signal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          768,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#171C22",
+        "text": "#FFFFFF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "scene__signal",
+    "family": "scene",
+    "theme": "signal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 1,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "series": [
+          "custom",
+          "custom"
+        ],
+        "paper": "#171C22",
+        "text": "#FFFFFF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__nocturne",
+    "family": "transitions",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      },
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__nocturne",
+    "family": "transitions",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      },
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__nocturne",
+    "family": "transitions",
+    "theme": "nocturne",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      },
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#100C2A",
+        "text": "#DEEAFC"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__blueprint",
+    "family": "transitions",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      },
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__blueprint",
+    "family": "transitions",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      },
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__blueprint",
+    "family": "transitions",
+    "theme": "blueprint",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      },
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#102F50",
+        "text": "#E8F4FF"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__journal",
+    "family": "transitions",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      },
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__journal",
+    "family": "transitions",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      },
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__journal",
+    "family": "transitions",
+    "theme": "journal",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      },
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#FFFDF7",
+        "text": "#292620"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__vellum",
+    "family": "transitions",
+    "theme": "vellum",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 1200,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#FFFEFA",
+        "text": "#34332D"
+      },
+      {
+        "size": [
+          571,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#FFFEFA",
+        "text": "#34332D"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__vellum",
+    "family": "transitions",
+    "theme": "vellum",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 768,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#FFFEFA",
+        "text": "#34332D"
+      },
+      {
+        "size": [
+          711,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#FFFEFA",
+        "text": "#34332D"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "key": "transitions__vellum",
+    "family": "transitions",
+    "theme": "vellum",
+    "widths": [
+      1200,
+      768,
+      390
+    ],
+    "width": 390,
+    "host": "r",
+    "charts": 2,
+    "overflow": false,
+    "chartsInfo": [
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "heatmap"
+        ],
+        "paper": "#FFFEFA",
+        "text": "#34332D"
+      },
+      {
+        "size": [
+          333,
+          400
+        ],
+        "series": [
+          "graph"
+        ],
+        "paper": "#FFFEFA",
+        "text": "#34332D"
+      }
+    ],
+    "errors": []
+  }
+]
