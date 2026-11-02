@@ -2,7 +2,7 @@
 
 Create, customize, save, and reopen through the installed public R package. These are chart experiences. The tables are illustrative display fixtures. A label prints the supplied name and the supplied value. The charts do not compute a share, a total, a remainder, or a probability.
 
-`vi_treemap` and `vi_sunburst` are R constructors. Python has no matching constructor. The older native-option pictures in the product gallery are not this atlas.
+This atlas captures the lower-level R constructors `vi_treemap` and `vi_sunburst`. Public `Treemap` and `Sunburst` exist in both languages; the README executes those calls. The older native-option pictures in the product gallery are not this atlas.
 
 ## Reproduce
 

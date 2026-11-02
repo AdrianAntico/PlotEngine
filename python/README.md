@@ -210,8 +210,8 @@ extensions flow through the same constructors as human-authored charts.
 Unknown/unsupported families and arguments explicitly refuse. Catalog records
 come from the packaged authoritative catalog; `python_bindings` and actual Python
 signatures are derived from compiler bindings. Constructor availability does not
-claim full R capability parity or independent acceptance. R-only specialized
-supplied-package witnesses and semantic structures remain explicit porting gaps.
+claim full R capability parity or independent acceptance. Where a constructor
+exists in only one language, the README language-differences section names it.
 
 ## Actual live Python updates
 

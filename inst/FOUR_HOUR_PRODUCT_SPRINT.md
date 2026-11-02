@@ -1,6 +1,6 @@
 # Four-hour VisualizationIntelligence product sprint
 
-Implemented source through `7ce6c0b48c5b67cf41f34d22c7d8c702ccd5d296`; main is active development. Historical acceptance remains bound to its original source. No release promotion or blanket competitive-superiority score is asserted.
+Historical sprint record, bound to `7ce6c0b48c5b67cf41f34d22c7d8c702ccd5d296`. It is not current product guidance. Later composition uses `group` and `display`, and `Display`, tabs, and sections. The `vi_facet` call below belongs to this record. Current chart calls are in the README. No release promotion or blanket competitive-superiority score is asserted.
 
 ## Ordinary charts and composition
 

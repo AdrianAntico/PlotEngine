@@ -12,7 +12,7 @@ Pass case IDs after the output directory for a focused subset. `fixtures.json` h
 
 The runners construct from installed public APIs, export HTML, save editable archives, reopen and compare retained numeric values. Browser paint/value checks are separate from these runners: a successful serialization is not proof of browser rendering. Root gallery screenshots come from actual native painted output.
 
-The gallery has 30 Python and 34 R cards. R-only cards include supplied histogram bins, ternary, planar vectors and surface cross-sections. Density/CDF cards display supplied ordinates using lines; they do not estimate a distribution. Python `Distribution(kind='cdf')` is not a supported call. Mixed-layer argument names differ by language. Check the exact card rather than guessing parity.
+The gallery has 30 Python and 34 R cards. The R card images for histogram bins, ternary, planar vectors, and surface cross-sections predate the Python constructors. Python `Histogram`, `Ternary`, `Vectors`, and `SurfaceViews` are installed. Density cards display supplied ordinates using lines; they do not estimate a distribution. Python `Distribution(kind='cdf')` is not a supported call. Mixed-layer argument names differ by language. Check the exact card rather than guessing parity.
 
 ## Scientific worlds
 

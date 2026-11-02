@@ -2,7 +2,7 @@
 
 Create, customize, save, and reopen through the installed public packages. These are chart experiences. The tables are illustrative geometry fixtures. A mark prints the coordinates, endpoints, or grid value it was given.
 
-`Vectors`, `Forest`, `Ternary`, and `SurfaceViews` are the public R charts. `vi_vector_field`, `vi_forest`, `vi_ternary`, and `vi_surface_views` remain the lower-level constructors. Python has `Forest`. There is no Python constructor for planar vectors, ternary coordinates, or this surface board. `Surface3D`, `Points3D`, `Path3D`, and `Vectors3D` are the later 3D families.
+`Vectors`, `Forest`, `Ternary`, and `SurfaceViews` are public charts in R and Python. `vi_vector_field`, `vi_forest`, `vi_ternary`, and `vi_surface_views` remain the lower-level R constructors. `Surface3D`, `Points3D`, `Path3D`, and `Vectors3D` are the 3D families. The pictures in this atlas were captured from the R calls.
 
 ## Reproduce
 
@@ -97,7 +97,7 @@ The custom call sets the reference to 0, renames the axis, and paints the marks 
 
 ![Explicit interval color, size, and reference](../../../man/figures/geometry-atlas/observed-r/desktop/forest-custom.png)
 
-Python `Forest` is the same three calls. There is no Python vector, ternary, or surface board. The minimal Python chart also asks for 472 pixels, uses the estimate column as the axis name, and prints the estimate with both endpoints on hover.
+Python `Forest`, `Vectors`, `Ternary`, and `SurfaceViews` are the same supplied-data calls. The minimal Python forest chart also asks for 472 pixels, uses the estimate column as the axis name, and prints the estimate with both endpoints on hover.
 
 ![Minimal Python intervals](../../../man/figures/geometry-atlas/observed-py/desktop/forest-minimal.png)
 

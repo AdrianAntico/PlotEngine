@@ -1487,13 +1487,15 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Public Radar in R and Python. One row is one profile. Every variable has explicit bounds, and values outside those bounds are refused. Nothing is normalized.",
         "evidence": [],
         "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "At least three distinct variables are required.",
+          "group without display is refused. display grid, tabs, or sections builds one chart per group.",
+          "This status records the installed constructor. It is not a claim that every ECharts radar gallery example is qualified."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
       "priority": {
         "band": "P1",
@@ -1513,7 +1515,7 @@
         ],
         "intents": [],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "PUBLIC_CALLABLE",
         "workflows": [],
         "ecosystem": [],
         "related": []
@@ -2324,13 +2326,16 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Public Tree in R and Python. Parent links are supplied. A missing parent is a root. Node values are annotations, not subtree totals.",
         "evidence": [],
         "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "orient is LR, RL, TB, or BT. layout is orthogonal or radial.",
+          "A cycle, or a parent that is not a supplied id, is refused.",
+          "group without display is refused. display grid, tabs, or sections builds one chart per group.",
+          "This status records the installed constructor. It is not a claim that every ECharts tree gallery example is qualified."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
       "priority": {
         "band": "P1",
@@ -2344,7 +2349,7 @@
         ],
         "intents": [],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "PUBLIC_CALLABLE",
         "workflows": [],
         "ecosystem": [],
         "related": []
@@ -3711,13 +3716,15 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Public Calendar in R and Python. Each row is one supplied day and one supplied value. Missing days stay empty.",
         "evidence": [],
         "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "One row per calendar day. date_range, when supplied, must contain every day.",
+          "group without display is refused. display grid, tabs, or sections builds one chart per group.",
+          "This status records the installed constructor. It is not a claim that every ECharts calendar gallery example is qualified."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
       "priority": {
         "band": "P1",
@@ -3731,7 +3738,7 @@
         ],
         "intents": [],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "PUBLIC_CALLABLE",
         "workflows": [],
         "ecosystem": [],
         "related": []
@@ -3895,13 +3902,16 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Public Chord in R and Python. Each ribbon is one supplied nonnegative mass. Angles are the native chord layout. Node totals are not computed. Parallel edges require distinct relationship ids.",
         "evidence": [],
         "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "Masses must be finite and nonnegative, and at least one must be positive.",
+          "Node ids are distinct nonempty text. Every endpoint must identify a supplied node.",
+          "group and display are refused. Compose independent chord charts with Display.",
+          "This status records the installed constructor. It is not a claim that every ECharts chord gallery example is qualified."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
       "priority": {
         "band": "P1",
@@ -3915,7 +3925,7 @@
         ],
         "intents": [],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "PUBLIC_CALLABLE",
         "workflows": [],
         "ecosystem": [],
         "related": []
@@ -4773,14 +4783,15 @@
         ]
       },
       "implementation": {
-        "status": "EXTENSION_DEFERRED",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Public Bar3D in R and Python. Each bar is a supplied x, y, and signed height. Duplicate positions are refused.",
         "evidence": [],
         "remaining_gaps": [
-          "Compatible pinned ECharts GL/extension bundle and license absent from observed0.1.0 renderer.",
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "The series is WebGL bar3D. A static image can omit the GL layer; the HTML page is the chart.",
+          "group without display is refused. display grid, tabs, or sections builds one chart per group.",
+          "This status records the installed constructor. It is not a claim that every ECharts GL gallery example is qualified."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
       "priority": {
         "band": "P2",
@@ -4800,7 +4811,7 @@
         ],
         "intents": [],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "PUBLIC_CALLABLE",
         "workflows": [],
         "ecosystem": [],
         "related": []
@@ -7896,13 +7907,14 @@
         ]
       },
       "implementation": {
-        "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "status": "IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED",
+        "scope": "Radial placement is Tree(..., layout='radial') in R and Python. It is not a separate constructor.",
         "evidence": [],
         "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "layout is orthogonal or radial. orient is LR, RL, TB, or BT.",
+          "This row is the radial layout of Tree, not a second chart family."
         ],
-        "prepared_constructor_status": "NOT_IMPLEMENTED"
+        "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
       "priority": {
         "band": "P1",
@@ -7916,7 +7928,7 @@
         ],
         "intents": [],
         "constructors": [],
-        "construction_status": "CATALOG_ONLY",
+        "construction_status": "PUBLIC_CALLABLE",
         "workflows": [],
         "ecosystem": [],
         "related": []
@@ -9596,10 +9608,11 @@
       },
       "implementation": {
         "status": "ROADMAP",
-        "scope": "Explicit roadmap; not an implemented high-level API",
+        "scope": "The supplied-day calendar heatmap is the public Calendar constructor. Scatter, pie, graph, and lunar calendar galleries are not constructors.",
         "evidence": [],
         "remaining_gaps": [
-          "High-level convenience/composition and installed qualification remain to be implemented."
+          "Calendar() draws one supplied value per day on a calendar heatmap.",
+          "Calendar scatter, pie, graph, and lunar examples remain without a constructor."
         ],
         "prepared_constructor_status": "NOT_IMPLEMENTED"
       },

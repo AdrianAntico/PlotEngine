@@ -1,5 +1,7 @@
 # Competitive comparison 1.0
 
+Historical candidate study. The Facet sentences below describe that study's candidate APIs, not the current public interface. Current composition is `group` and `display`, and `Display`, tabs, and sections.
+
 **VISUALIZATIONINTELLIGENCE_COMPETITIVE_SUPERIORITY_1_0 = PARTIAL.** Three functioning API candidates, executable same-task competitor recipes, native extension demonstrations and a source-bound gap matrix are delivered. Broad superiority and first-use usability are not established. No API is permanently selected and no canonical release is promoted by this study.
 
 ## What was built

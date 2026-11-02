@@ -27,8 +27,20 @@ RLIB = os.environ.get("VI_RLIB", r"C:/Users/Bizon/AppData/Local/Temp/vi-dist-lib
 
 NAV = (
     "[Chart gallery](#chart-gallery) · [Start here](#start-here) · "
-    "[API index](#public-api-index) · [Parameters](#parameter-discovery) · "
-    "[Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)"
+    "[Three levels](#three-levels) · "
+    "[Foundational](#foundational) · "
+    "[Statistical](#statistical) · "
+    "[Scientific](#scientific) · "
+    "[Relationships](#relationships) · "
+    "[Temporal](#temporal) · "
+    "[Composition](#composition) · "
+    "[Customization](#advanced) · "
+    "[Parameters](#parameter-discovery) · "
+    "[Themes](#themes) · "
+    "[Lifecycle](#lifecycle) · "
+    "[Save and reopen](#save-reopen) · "
+    "[Languages](#language-differences) · "
+    "[API index](#public-api-index)"
 )
 
 PY_FIXTURES = r'''
@@ -83,6 +95,12 @@ boxes_lab = pl.DataFrame({
     "lab": ["Morning", "Morning", "Morning", "Morning", "Evening", "Evening", "Evening", "Evening"],
 })
 dens = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
+outliers = pl.DataFrame({"label": ["Espresso", "Retail"], "value": [12.0, 40.0]})
+radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
+calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
+path_course = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0], "y": [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0], "z": [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5], "path": ["east", "east", "east", "east", "west", "west", "west"], "step": [3, 1, 2, 4, 2, 1, 3]})
+scene_nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"], "x": [0.0, 1.0, 2.0, 2.0, 3.0, 4.0, 4.0], "y": [0.0, 0.0, 1.0, -1.0, 1.0, -1.0, 0.0]})
 dens_series = pl.DataFrame({
     "x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
     "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03],
@@ -161,6 +179,8 @@ vecs = pl.DataFrame({"x": [0.0, 0.0, 0.0], "y": [0.0, 0.0, 0.0], "z": [0.0, 0.0,
 plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+chord_nodes = pl.DataFrame({"id": ["Harbor", "Market", "Garden"], "label": ["Harbor", "Market", "Garden"]})
+chord_edges = pl.DataFrame({"edge": ["hm-a", "hm-b", "mg", "gh"], "source": ["Harbor", "Harbor", "Market", "Garden"], "target": ["Market", "Market", "Garden", "Harbor"], "value": [12.0, 4.0, 9.0, 7.0]})
 states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
 trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
 evo = pl.DataFrame({
@@ -209,6 +229,13 @@ hist_site <- data.table(lower=c(0,10,20,30,40,50,60,70,0,10,20,30,40,50,60,70), 
 boxes <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), lower=c(2,2,3,8,4,1), q1=c(3.5,3,4,11,9,2), median=c(4.5,3.5,5.5,13,14,3), q3=c(6,4.5,7,16,21,5), upper=c(9,7,11,22,36,8))
 boxes_lab <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Espresso","Tea","Pastry","Lunch"), lower=c(2,2,3,8,2.2,1.8,3.4,7.5), q1=c(3.5,3,4,11,3.8,2.8,4.4,10.5), median=c(4.5,3.5,5.5,13,4.8,3.6,5.8,12.4), q3=c(6,4.5,7,16,6.4,4.6,7.4,15.2), upper=c(9,7,11,22,9.2,6.8,11.5,21), lab=c("Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening"))
 dens <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04))
+dens_series <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03), series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening"))
+outliers <- data.table(label=c("Espresso","Retail"), value=c(12,40))
+radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
+calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
+bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+path_course <- data.table(x=c(0,1,2,3,0,1,2), y=c(0,1,1,0,2,2,3), z=c(0,2,1,0.5,1,2.5,1.5), path=c("east","east","east","east","west","west","west"), step=c(3,1,2,4,2,1,3))
+scene_nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"), x=c(0,1,2,2,3,4,4), y=c(0,0,1,-1,1,-1,0))
 heat <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"), y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"), value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22))
 heat_block <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri"), y=c("Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday"), value=c(22,24,26,25,28,41,44,48,46,52,14,16,18,17,30,28,31,33,36,44), block=c("Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio"))
 candles <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6))
@@ -225,6 +252,8 @@ vecs <- data.table(x=c(0,0,0), y=c(0,0,0), z=c(0,0,0), xend=c(2,1,1.2), yend=c(1
 plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
 links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+chord_nodes <- data.table(id=c("Harbor","Market","Garden"), label=c("Harbor","Market","Garden"))
+chord_edges <- data.table(edge=c("hm-a","hm-b","mg","gh"), source=c("Harbor","Harbor","Market","Garden"), target=c("Market","Market","Garden","Harbor"), value=c(12,4,9,7))
 states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
 trans <- data.table(source=c("a","b","c","b","c"), target=c("b","c","d","b","b"), value=c(8,6,5,2,1))
 trans_r <- data.table(from=c("a","b","c","b","c"), to=c("b","c","d","b","b"), value=c(8,6,5,2,1))
@@ -273,17 +302,17 @@ def cartesian():
             r_common = f'chart <- {rctor}({r_xy}, title="{series_title}", x_label="{axis_x}", y_label="{axis_y}", labels=TRUE)'
         out_examples.append(ex(f"{fam}-single-common", fam, "Single series, labeled", "common", "single", fam, table, [ctor], py_common, r_common))
         py_adv = (
-            f'chart = vi.{ctor}({py_xy}, title="{series_title}", theme="nocturne", x_label="{axis_x}", y_label="{axis_y}", zoom=True,\n'
-            '    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})\n'
+            f'chart = vi.{ctor}({py_xy}, title="{series_title}", theme="editorial", x_label="{axis_x}", y_label="{axis_y}", zoom=True,\n'
+            '    native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})\n'
             'chart = chart.customize(legend="bottom")'
         )
         r_adv = (
-            f'chart <- {rctor}({r_xy}, title="{series_title}", theme="nocturne", x_label="{axis_x}", y_label="{axis_y}", zoom=TRUE,\n'
-            '  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\n'
+            f'chart <- {rctor}({r_xy}, title="{series_title}", theme="editorial", x_label="{axis_x}", y_label="{axis_y}", zoom=TRUE,\n'
+            '  native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))\n'
             'chart <- vi_customize(chart, legend="bottom")'
         )
-        out_examples.append(ex(f"{fam}-single-advanced", fam, "Single series, theme, zoom, and native options", "advanced", "single", fam, table, [ctor, "customize"], py_adv, r_adv,
-                                note="`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`."))
+        out_examples.append(ex(f"{fam}-single-advanced", fam, "Theme, zoom, and a native legend gap", "advanced", "single", fam, table, [ctor, "customize"], py_adv, r_adv,
+                                note="legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme."))
         if point:
             py_gmin = 'chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter")'
             r_gmin = 'chart <- Points(orders, x="amount", y="plan", group="region", title="By counter")'
@@ -412,30 +441,31 @@ def other_families():
            'chart <- Histogram(hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")',
            note="Bins stay the supplied edges and counts. Each site is its own chart."),
     ])
-    add(dict(family="boxes", title="Boxes", blurb="Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.", hero="boxes-minimal"), [
+    add(dict(family="boxes", title="Boxes", blurb="Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.", hero="boxes-minimal"), [
         ex("boxes-minimal", "boxes", "Five supplied numbers", "minimal", "single", "boxes", "boxes", ["Boxes"],
            'chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")',
            'chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")'),
-        ex("boxes-common", "boxes", "Axis names", "common", "single", "boxes", "boxes", ["Boxes"],
-           'chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries").customize(y_label="Value")',
-           'chart <- vi_customize(Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), y_label="Value")'),
+        ex("boxes-common", "boxes", "Supplied outliers", "common", "single", "boxes", "boxes", ["Boxes"],
+           'chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", outliers=outliers, title="Summaries")',
+           'chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", outliers=outliers, title="Summaries")',
+           note="Each outlier row names a box label and a supplied value. Unmatched labels are refused."),
         ex("boxes-facet", "boxes", "One panel per lab", "advanced", "facet", "boxes", "boxes_lab", ["Boxes"],
            'chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")',
            'chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")',
-           note="Each lab keeps the five numbers supplied for that lab."),
+           note="Each lab keeps the five numbers supplied for that lab. group and an outlier table together are refused."),
     ])
-    add(dict(family="distribution", title="Distribution", blurb="A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.", hero="distribution-minimal"), [
+    add(dict(family="distribution", title="Distribution", blurb="A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display=\"grid\" builds one chart per series.", hero="distribution-minimal"), [
         ex("distribution-minimal", "distribution", "One supplied curve", "minimal", "single", "distribution", "dens", ["Distribution"],
            'chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")',
-           'chart <- vi_distribution(vi_prepare_distribution(dens, "density"), "density", title="Curve")'),
+           'chart <- Distribution(dens, x="x", y="y", kind="density", title="Curve")'),
         ex("distribution-group", "distribution", "Overlaid curves", "common", "grouped", "distribution", "dens_series", ["Distribution"],
            'chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="density", title="Curves")',
-           None,
-           note="R vi_distribution refuses a grouped density. Build one curve per series, or use Python group."),
+           'chart <- Distribution(dens_series, x="x", y="y", group="series", kind="density", title="Curves")',
+           note="Both languages overlay the supplied series. Nothing is smoothed or estimated."),
         ex("distribution-facet", "distribution", "One curve per series", "advanced", "facet", "distribution", "dens_series", ["Distribution"],
            'chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")',
-           None,
-           note="The R prepared-density helper keeps a single series. Python display=\"grid\" builds one curve per series."),
+           'chart <- Distribution(dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")',
+           note="display=\"grid\" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section."),
     ])
     add(dict(family="heatmap", title="Heatmap", blurb="Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.", hero="heatmap-minimal"), [
         ex("heatmap-minimal", "heatmap", "Supplied cells", "minimal", "single", "heatmap", "heat", ["Heatmap"],
@@ -507,32 +537,73 @@ def other_families():
            'chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", native={"series": [{"symbolSize": 16}]})',
            'chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=list(series=list(list(symbolSize=16))))'),
     ])
-    add(dict(family="surface", title="Surface, points, paths, and vectors", blurb="Scientific geometry uses the coordinates you supply. Python Path3D is one trajectory. R vi_path_3d requires a path column. Planar vectors and the surface board are R constructors.", hero="surface-minimal"), [
+    add(dict(family="surface", title="Surface, points, and paths", blurb="Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.", hero="surface-minimal"), [
         ex("surface-minimal", "surface", "Surface", "minimal", "analytical", "surface3d", "surf", ["Surface3D"],
            'chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Grid")',
            'chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")'),
         ex("points3d-common", "surface", "Points in three dimensions", "common", "analytical", "points3d", "surf", ["Points3D"],
            'chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")',
            'chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")'),
-        ex("path3d-advanced", "surface", "One supplied path", "advanced", "analytical", "path3d", "surf", ["Path3D"],
-           'chart = vi.Path3D(data=surf, x="x", y="y", z="z", title="Path")',
-           'chart <- vi_path_3d(surf_path, x="x", y="y", z="z", path="path", title="Path")',
-           note="Python treats the row order as one trajectory. R requires the path column."),
-        ex("vectors3d", "surface", "One 3D vector", "advanced", "analytical", "vectors3d", "vecs", ["Vectors3D"],
-           'chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vector")',
-           'chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vector")'),
-        ex("vectors-planar", "surface", "Planar vectors", "common", "analytical", "vectors", "plane", ["Vectors"],
-           None,
-           'chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")',
-           note="Planar vectors are an R constructor."),
+        ex("path3d-advanced", "surface", "Named paths in a supplied order", "advanced", "analytical", "path3d", "path_course", ["Path3D"],
+           'chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")',
+           'chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")',
+           note="path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices."),
+        ex("vectors3d", "surface", "3D vectors", "advanced", "analytical", "vectors3d", "vecs", ["Vectors3D"],
+           'chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")',
+           'chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")'),
         ex("surface-views", "surface", "Surface and two sections", "advanced", "analytical", "surface-views", "surf", ["SurfaceViews"],
-           None,
+           'chart = vi.SurfaceViews(data=surf, x="x", y="y", z="z")',
            'chart <- SurfaceViews(surf, x="x", y="y", z="z")',
-           note="SurfaceViews is the R board: the surface plus the supplied sections."),
-        ex("ternary", "surface", "Ternary composition", "analytical", "analytical", "ternary", "tern", ["Ternary"],
-           None,
-           'chart <- Ternary(tern, a="a", b="b", c="c")',
-           note="Ternary is R-only. a, b, and c are the supplied components."),
+           note="The board is the supplied grid plus the cuts at the first x and the first y. Absent cells stay gaps."),
+    ])
+    add(dict(family="vectors", title="Planar vectors", blurb="Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.", hero="vectors-planar"), [
+        ex("vectors-planar", "vectors", "Supplied endpoints", "minimal", "analytical", "vectors", "plane", ["Vectors"],
+           'chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")',
+           'chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")'),
+        ex("vectors-common", "vectors", "Named vectors", "common", "analytical", "vectors", "plane", ["Vectors"],
+           'chart = vi.Vectors(data=plane.with_columns(id=pl.Series(["a", "b", "c", "d"])), x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")',
+           'chart <- Vectors(copy(plane)[, id := c("a", "b", "c", "d")], x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")',
+           note="id is a supplied name. It is not computed from the endpoints."),
+        ex("vectors-theme", "vectors", "An explicit theme", "advanced", "analytical", "vectors", "plane", ["Vectors"],
+           'chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", theme="editorial")',
+           'chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", design="editorial")',
+           note="Python names the installed design with theme=. R Vectors takes design= for that same name. Omitting either one applies nocturne."),
+    ])
+    add(dict(family="ternary", title="Ternary", blurb="a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.", hero="ternary"), [
+        ex("ternary", "ternary", "Supplied components", "minimal", "analytical", "ternary", "tern", ["Ternary"],
+           'chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Compositions")',
+           'chart <- Ternary(tern, a="a", b="b", c="c", title="Compositions")'),
+        ex("ternary-common", "ternary", "Named compositions", "common", "analytical", "ternary", "tern", ["Ternary"],
+           'chart = vi.Ternary(data=tern, a="a", b="b", c="c", id="name", title="Compositions")',
+           'chart <- Ternary(tern, a="a", b="b", c="c", id="name", title="Compositions")'),
+        ex("ternary-advanced", "ternary", "Corner labels you choose", "advanced", "analytical", "ternary", "tern", ["Ternary"],
+           'chart = vi.Ternary(data=tern, a="a", b="b", c="c", labels=["Roast", "Water", "Milk"], title="Compositions", theme="editorial")',
+           'chart <- Ternary(tern, a="a", b="b", c="c", labels=c("Roast", "Water", "Milk"), title="Compositions", design="editorial")',
+           note="labels names the three corners. Python theme= and R design= select the same installed design."),
+    ])
+    add(dict(family="radar", title="Radar", blurb="One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.", hero="radar-minimal"), [
+        ex("radar-minimal", "radar", "Two profiles", "minimal", "single", "radar", "radar", ["Radar"],
+           'chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles")',
+           'chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles")'),
+        ex("radar-common", "radar", "A named theme", "common", "single", "radar", "radar", ["Radar"],
+           'chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", theme="editorial")',
+           'chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles", theme="editorial")'),
+        ex("radar-advanced", "radar", "A wider native radius", "advanced", "single", "radar", "radar", ["Radar"],
+           'chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", native={"radar": {"radius": "68%"}})',
+           'chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles", native=list(radar=list(radius="68%")))',
+           note="At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display=\"grid\" when each group should be its own chart."),
+    ])
+    add(dict(family="bar3d", title="Bar3D", blurb="Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.", hero="bar3d-minimal"), [
+        ex("bar3d-minimal", "bar3d", "Supplied heights", "minimal", "analytical", "bar3d", "bars3d", ["Bar3D"],
+           'chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights")',
+           'chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights")'),
+        ex("bar3d-common", "bar3d", "Named bars", "common", "analytical", "bar3d", "bars3d", ["Bar3D"],
+           'chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", id="name", title="Heights")',
+           'chart <- Bar3D(bars3d, x="x", y="y", z="z", id="name", title="Heights")'),
+        ex("bar3d-advanced", "bar3d", "An explicit theme", "advanced", "analytical", "bar3d", "bars3d", ["Bar3D"],
+           'chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")',
+           'chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")',
+           note="The picture is a WebGL view. A static image export of the GL layer can be blank in some browsers; the page itself is the chart."),
     ])
     add(dict(family="network", title="Network and Sankey", blurb="Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.", hero="network-minimal"), [
         ex("network-minimal", "network", "Supplied routes", "minimal", "single", "network", "nodes", ["Network"],
@@ -545,30 +616,92 @@ def other_families():
            'chart = vi.Sankey(data=links, source="source", target="target", value="value", title="Flow")',
            'chart <- Sankey(links, source="source", target="target", value="value", title="Flow")'),
     ])
-    add(dict(family="scene", title="Scene", blurb="A scene places the supplied process. Relationship endpoints must exist on the node table.", hero="scene-minimal"), [
-        ex("scene-minimal", "scene", "Nodes and routes", "minimal", "analytical", "scene", "nodes", ["Scene"],
-           'chart = vi.Scene(nodes, links, title="Scene")',
-           'chart <- Scene(nodes, links, title="Scene")'),
-        ex("scene-common", "scene", "Show the supplied weight", "common", "analytical", "scene", "nodes", ["Scene"],
-           'chart = vi.Scene(nodes, links, value="value", title="Scene")',
-           'chart <- Scene(nodes, links, title="Scene")'),
-        ex("scene-advanced", "scene", "Circular layout", "advanced", "analytical", "scene", "nodes", ["Scene"],
-           'chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")',
-           'chart <- Scene(nodes, links, layout="layered", title="Scene")',
-           note="Python layout names include circular and force. R layout is supplied, layered, or NULL."),
+    add(dict(family="chord", title="Chord", blurb="Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.", hero="chord-minimal"), [
+        ex("chord-minimal", "chord", "Supplied exchanges", "minimal", "single", "chord", "nodes", ["Chord"],
+           'chart = vi.Chord(nodes, links, title="Exchanges")',
+           'chart <- Chord(nodes, links, title="Exchanges")',
+           note="Every endpoint has to be a node id. A zero mass can sit beside a positive one. A negative mass is refused."),
+        ex("chord-common", "chord", "Two masses between the same desks", "common", "single", "chord", "chord_edges", ["Chord"],
+           'chart = vi.Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchanges")',
+           'chart <- Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchanges")',
+           note="hm-a and hm-b are both Harbor to Market. Distinct edge ids keep them as two ribbons. The chart does not add 12 and 4."),
+        ex("chord-advanced", "chord", "An explicit theme", "advanced", "single", "chord", "nodes", ["Chord"],
+           'chart = vi.Chord(nodes, links, title="Exchanges", theme="editorial")',
+           'chart <- Chord(nodes, links, title="Exchanges", design="editorial")',
+           note="Python names the installed design with theme=. R Chord takes design= for that same name. group and display are refused. Build each chord, then compose with Display."),
     ])
-    add(dict(family="transitions", title="Transitions", blurb="Python Transitions is one directed chart, including a self-loop. Python TransitionBoard and R Transitions are the matrix-and-graph board. R can focus a state. Python's single chart does not take focus.", hero="transitions-minimal"), [
-        ex("transitions-minimal", "transitions", "Directed states", "minimal", "analytical", "transitions", "states", ["Transitions"],
+    add(dict(family="calendar", title="Calendar", blurb="Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.", hero="calendar-minimal"), [
+        ex("calendar-minimal", "calendar", "Supplied days", "minimal", "single", "calendar", "calendar_days", ["Calendar"],
+           'chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January")',
+           'chart <- Calendar(calendar_days, date="day", value="n", title="January")'),
+        ex("calendar-common", "calendar", "An explicit month", "common", "single", "calendar", "calendar_days", ["Calendar"],
+           'chart = vi.Calendar(data=calendar_days, date="day", value="n", date_range=["2026-01-01", "2026-01-31"], title="January", theme="editorial")',
+           'chart <- Calendar(calendar_days, date="day", value="n", date_range=c("2026-01-01", "2026-01-31"), title="January", theme="editorial")',
+           note="date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty."),
+        ex("calendar-advanced", "calendar", "A native cell size", "advanced", "single", "calendar", "calendar_days", ["Calendar"],
+           'chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January", native={"calendar": {"cellSize": [18, 18]}})',
+           'chart <- Calendar(calendar_days, date="day", value="n", title="January", native=list(calendar=list(cellSize=list(18, 18))))'),
+    ])
+    add(dict(family="tree", title="Tree", blurb="Parent links are supplied. A missing parent is a root. Node values are annotations, not subtree totals. The layout is orthogonal or radial.", hero="tree-minimal"), [
+        ex("tree-minimal", "tree", "Parent links", "minimal", "single", "tree", "tree", ["Tree"],
+           'chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", title="Menu")',
+           'chart <- Tree(tree, id="id", parent="parent", label="label", value="value", title="Menu")'),
+        ex("tree-common", "tree", "Top to bottom", "common", "single", "tree", "tree", ["Tree"],
+           'chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", orient="TB", title="Menu")',
+           'chart <- Tree(tree, id="id", parent="parent", label="label", value="value", orient="TB", title="Menu")'),
+        ex("tree-advanced", "tree", "Radial layout", "advanced", "single", "tree", "tree", ["Tree"],
+           'chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", layout="radial", title="Menu", theme="editorial")',
+           'chart <- Tree(tree, id="id", parent="parent", label="label", value="value", layout="radial", title="Menu", theme="editorial")',
+           note="orient is LR, RL, TB, or BT. layout is orthogonal or radial. A cycle or a parent that is not in the table is refused."),
+    ])
+    add(dict(family="scene", title="Scene", blurb="A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.", hero="scene-minimal"), [
+        ex("scene-minimal", "scene", "Layered ranks", "minimal", "analytical", "scene", "nodes", ["Scene"],
+           'chart = vi.Scene(nodes, links, layout="layered", title="Scene")',
+           'chart <- Scene(nodes, links, layout="layered", title="Scene")',
+           note="Layered placement is display geometry from the links. It is not a supplied coordinate."),
+        ex("scene-common", "scene", "Circular layout", "common", "analytical", "scene", "nodes", ["Scene"],
+           'chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")',
+           'chart <- Scene(nodes, links, layout="circular", title="Scene")'),
+        ex("scene-force", "scene", "Force layout", "common", "analytical", "scene", "nodes", ["Scene"],
+           'chart = vi.Scene(nodes, links, value="value", layout="force", title="Scene")',
+           'chart <- Scene(nodes, links, layout="force", title="Scene")',
+           note="Python's omitted layout is force when x and y are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise."),
+        ex("scene-supplied", "scene", "Supplied coordinates", "advanced", "analytical", "scene", "scene_nodes", ["Scene"],
+           'chart = vi.Scene(scene_nodes, links, x="x", y="y", layout="supplied", title="Scene")',
+           'chart <- Scene(scene_nodes, links, layout="supplied", title="Scene")',
+           note="Supplied layout keeps the x and y on the node table. R reads those columns. Python names them with x and y."),
+    ])
+    add(dict(family="transitions", title="Transitions", blurb="The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.", hero="transitions-minimal"), [
+        ex("transitions-minimal", "transitions", "One directed graph", "minimal", "analytical", "transitions", "states", ["Transitions", "TransitionGraph"],
            'chart = vi.Transitions(states, trans, value="value", title="States")',
-           'chart <- Transitions(states, trans_r)'),
+           'chart <- Transitions(states, trans_r, display="single")',
+           note="Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display=\"single\"."),
         ex("transitions-common", "transitions", "Board", "common", "analytical", "transitions", "states", ["TransitionBoard", "Transitions"],
-           'chart = vi.TransitionBoard(states, trans, value="value", title="States")',
-           'chart <- Transitions(states, trans_r, display="tabs")',
-           note="The Python board and the R board are the paired calls. The minimal example above is Python's single graph; R Transitions is already a board."),
-        ex("transitions-advanced", "transitions", "Focus one state on the R board", "advanced", "analytical", "transitions", "states", ["Transitions"],
-           None,
-           'chart <- Transitions(states, trans_r, focus="a")',
-           note="focus is an R board argument."),
+           'chart = vi.Transitions(states, trans, value="value", display="board", title="States")',
+           'chart <- Transitions(states, trans_r, display="board")',
+           note="display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views."),
+        ex("transitions-focus", "transitions", "Focus one state", "advanced", "analytical", "transitions", "states", ["Transitions"],
+           'chart = vi.Transitions(states, trans, value="value", focus="a", title="States")',
+           'chart <- Transitions(states, trans_r, display="single", focus="a")',
+           note="focus must be a supplied state id. On a board, the same argument highlights that state in the views."),
+        ex("transitions-reopen", "transitions", "Save the graph and reopen it", "advanced", "analytical", "transitions", "states", ["Transitions", "open_chart", "vi_open"],
+           '''
+import tempfile
+from pathlib import Path
+chart = vi.Transitions(states, trans, value="value", title="States")
+folder = Path(tempfile.mkdtemp())
+chart.save(folder / "states.vi")
+chart = vi.open_chart(folder / "states.vi")
+''',
+           '''
+chart <- Transitions(states, trans_r, display="single")
+folder <- tempfile()
+dir.create(folder)
+archive <- file.path(folder, "states.rds")
+vi_save(chart, archive)
+chart <- vi_open(archive)
+''',
+           note="The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot."),
     ])
     add(dict(family="evolution", title="Evolution", blurb="Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.", hero="evolution-minimal"), [
         ex("evolution-minimal", "evolution", "Supplied states", "minimal", "analytical", "evolution", "evo", ["Evolution"],
@@ -678,7 +811,7 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=lis
 diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 ''',
         shot=False,
-        note="A native property that is absent from the basis tables stays on the option. High-level arguments that are not in the function signature are still refused."))
+        note="This is the pass-through for a name the basis tables do not list. Ordinary titles, labels, legends, and zoom use customize. Known ECharts fields use native with their real names, as in the chart examples."))
     items.append(ex(
         "theme-installed", "themes", "Use an installed theme by name", "common", "single", "theme", "sales",
         ["theme", "designs", "Lines", "vi_theme", "vi_designs"],
@@ -690,7 +823,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", the
 installed <- names(vi_designs()$entries)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ''',
-        note="The design registry is the installed theme list. R also still accepts the legacy presets report, midnight, paper, and presentation. Bars, Lines, Areas, and Points default to theme=\"report\" in R. Pass nocturne, studio, editorial, aurora, copper, or ink when you want one of the registry themes. Custom theme authoring stays with the theme work documented in THEMES.md."))
+        note="Omitting theme and design applies nocturne. Naming theme=\"nocturne\" is the same installed design. Legacy presets report, midnight, paper, and presentation are accepted when you pass them. They are not the omitted-argument first call. studio is one registry theme, not the default."))
     items.append(ex(
         "update-continue", "lifecycle", "Replace the table and keep editing", "common", "workflow", "update", "sales",
         ["update", "vi_update"],
@@ -707,8 +840,77 @@ chart <- Lines(revised, x="month", y="amount", title="Revised takings")
     return [dict(family="lifecycle", title="Lifecycle, discovery, parameters, and themes", blurb="The same chart object is what you customize, save, and reopen.", hero="lifecycle", examples=items)]
 
 
+def api_levels():
+    return [dict(
+        family="levels", title="Three levels of control", gallery=False, hero="api-level-customize",
+        blurb="The same counter ledger, with more control each time.",
+        examples=[
+            ex("api-level-customize", "levels", "Retained labels, legend, zoom, and theme", "common", "workflow", "customize", "sales",
+               ["Lines", "customize", "vi_customize"],
+               '''
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
+chart = chart.customize(x_label="Month", y_label="Takings", legend="bottom", zoom=True, theme="editorial")
+''',
+               '''
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
+chart <- vi_customize(chart, x_label="Month", y_label="Takings", legend="bottom", zoom=TRUE, theme="editorial")
+''',
+               note="customize and vi_customize edit the retained chart. The series are not rebuilt from the table."),
+            ex("api-level-spec", "levels", "The same chart as a specification", "common", "workflow", "spec", "sales",
+               ["spec", "from_spec", "vi_spec", "vi_spec_render", "customize"],
+               '''
+recipe = vi.spec("Lines", data="sales", mapping={"x": "month", "y": "amount"}, args={"title": "Counter takings"}, design="nocturne")
+chart = vi.from_spec(recipe, {"sales": sales})
+chart = chart.customize(y_label="Takings")
+''',
+               '''
+recipe <- vi_spec("Lines", data="sales", mapping=list(x="month", y="amount"), args=list(title="Counter takings"), design="nocturne")
+chart <- vi_spec_render(recipe, data=list(sales=sales), designs=vi_designs(), render=FALSE)
+chart <- vi_customize(chart, y_label="Takings")
+''',
+               note="spec and vi_spec record the construction. from_spec and vi_spec_render build the chart. Python uses the installed registry when designs is omitted. R passes designs=vi_designs() when the specification names a registry theme. The following customize is the same retained edit as the previous example."),
+            ex("api-level-native", "levels", "Native legend gap, then a retained legend move", "advanced", "workflow", "native", "sales",
+               ["Lines", "customize", "vi_customize"],
+               '''
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
+chart = chart.customize(y_label="Takings", legend="bottom")
+''',
+               '''
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
+chart <- vi_customize(chart, y_label="Takings", legend="bottom")
+''',
+               note="legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line."),
+        ],
+    )]
+
+
+CATEGORIES = [
+    ("foundational", "Foundational visualizations",
+     "Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.",
+     ["lines", "bars", "areas", "points", "pie", "funnel", "gauge"]),
+    ("statistical", "Statistical and distribution visualizations",
+     "Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.",
+     ["histogram", "distribution", "boxes", "forest", "diagnostics"]),
+    ("scientific", "Multivariate and scientific visualizations",
+     "Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.",
+     ["heatmap", "parallel", "candles", "radar", "ternary", "vectors", "surface", "bar3d"]),
+    ("relationships", "Relationships and hierarchies",
+     "Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.",
+     ["network", "chord", "hierarchy", "tree", "scene"]),
+    ("temporal", "Temporal and dynamic visualization",
+     "Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.",
+     ["calendar", "transitions", "evolution", "world"]),
+    ("composition", "Composition and display",
+     "group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.",
+     ["composition"]),
+    ("advanced", "Customization and advanced APIs",
+     "Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.",
+     ["lifecycle"]),
+]
+
+
 def all_families():
-    return cartesian() + other_families() + lifecycle_and_reference()
+    return cartesian() + other_families() + lifecycle_and_reference() + api_levels()
 
 
 def fence(lang, code):
@@ -725,6 +927,58 @@ def shot_name(example, lang):
     return f"man/figures/readme-m6/{example['id']}-{lang}.png"
 
 
+def emit_example(a, example, fam):
+    a("<details>")
+    a(f"<summary>{example['title']}</summary>")
+    a("")
+    if example["note"]:
+        a(example["note"])
+        a("")
+    a(
+        f"Capability `{example['capability']}`. Fixture `{example['fixture'] or 'none'}`. API: "
+        + ", ".join(f"`{name}`" for name in example["api"]) + "."
+    )
+    a("")
+    for lang, label, shot in (("python", "Python / Polars", "py"), ("r", "R / data.table", "r")):
+        code = example["python"] if lang == "python" else example["r"]
+        if not code:
+            continue
+        a("<details>")
+        a(f"<summary>{label}</summary>")
+        a("")
+        a(fence(lang if lang == "python" else "r", code))
+        img = shot_name(example, shot)
+        if img:
+            a(f"![{example['title']}, {label}]({img})")
+            a("")
+        a("</details>")
+        a("")
+    if example["python"] and not example["r"]:
+        a("R does not offer this call. The note above is the difference.")
+        a("")
+    if example["r"] and not example["python"]:
+        a("Python does not offer this call. The note above is the difference.")
+        a("")
+    a(f"[Chart gallery](#chart-gallery) · [{fam['title']}](#{fam['family']}) · [API index](#public-api-index)")
+    a("")
+    a("</details>")
+    a("")
+
+
+def emit_family(a, fam):
+    a(f"<a id=\"{fam['family']}\"></a>")
+    a("")
+    a("<details>")
+    a(f"<summary>{fam['title']}</summary>")
+    a("")
+    a(fam["blurb"])
+    a("")
+    for example in fam["examples"]:
+        emit_example(a, example, fam)
+    a("</details>")
+    a("")
+
+
 def render_readme(families, themes, api_md):
     lines = []
     a = lines.append
@@ -738,13 +992,38 @@ def render_readme(families, themes, api_md):
     a("")
     a("Regenerate this file with `python tools/build_readme_m6.py` after an API change. The example source is that script. The machine-readable record is [inst/examples/readme/MANIFEST.json](inst/examples/readme/MANIFEST.json).")
     a("")
-    a("## Start here")
-    a("")
-    a("A line needs a table, an x column, and a y column. The table below is a supplied counter ledger for one year. The title is yours.")
-    a("")
     start = next(e for e in families[0]["examples"] if e["id"] == "lines-single-minimal")
     sales_row = "sales = " + PY_FIXTURES.split("sales = ", 1)[1].split("\npie = ", 1)[0].strip()
     r_sales = "sales <- " + R_FIXTURES.split("sales <- ", 1)[1].split("\npie <- ", 1)[0].strip()
+    a("## Chart gallery")
+    a("")
+    a('<a id="chart-gallery"></a>')
+    a("")
+    a("Each picture is the lead installed render for that family, at the width of this page. Lines, Bars, Areas, Points, and Pie lead with the minimal constructor. The matching R and Python source is in the family section.")
+    a("")
+    by_id = {fam["family"]: fam for fam in families}
+    for fam in families:
+        if fam.get("gallery") is False:
+            continue
+        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
+        image = shot_name(hero, "py") or shot_name(hero, "r")
+        a(f"### {fam['title']}")
+        a("")
+        if image:
+            a(f"![{fam['title']}]({image})")
+            a("")
+        a(fam["blurb"])
+        a("")
+        a(f"[Open {fam['title']}](#{fam['family']})")
+        a("")
+    a(NAV)
+    a("")
+    a("## Start here")
+    a("")
+    a('<a id="start-here"></a>')
+    a("")
+    a("A line needs a table, an x column, and a y column. The table below is the same counter ledger for one year. The title is yours. Omit theme and the installed design is nocturne.")
+    a("")
     a("**Python / Polars**")
     a("")
     a(fence("python", "import polars as pl\nimport visualization_intelligence as vi\n\n" + sales_row + "\n" + start["python"]))
@@ -759,77 +1038,37 @@ def render_readme(families, themes, api_md):
     if img:
         a(f"![Lines, one series, R]({img})")
         a("")
-    a("From here: [the gallery](#chart-gallery), [customize and save](#lifecycle), or [look up a parameter](#parameter-discovery).")
+    a("## Three levels of control")
     a("")
+    a('<a id="three-levels"></a>')
+    a('<a id="levels"></a>')
+    a("")
+    a("The first call above is the whole of level one: name the table and the columns. Omit `theme` and both languages apply the installed design `nocturne`. Pass `theme=\"studio\"`, `theme=\"editorial\"`, or another registry name when you want that design instead. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply only when you pass them.")
+    a("")
+    a("Level two is a retained edit. `customize` / `vi_customize` changes the title, axis names, legend, zoom, labels, font, or theme on the chart you already hold. `spec` / `vi_spec` records the same construction. `from_spec` / `vi_spec_render` builds it again from that record, and the chart can still be customized.")
+    a("")
+    a("Level three is the native ECharts option. `native` merges real fields such as `legend.itemGap` and `tooltip.confine`. A later `customize` still edits the retained chart. A name that is not an ECharts field is documented under [Parameter discovery](#parameter-discovery). It is not the way to set a legend or a tooltip. `Chart` / `vi_chart` is the escape hatch when you already hold an option.")
+    a("")
+    a("`group` and `display` belong to level one. They choose series in one chart, or one independent chart per group, when the chart is built. `customize` does not repartition it. `Display`, `Tabs`, and `Sections` place charts you already built. `chart.update` / `vi_update` replaces the retained table. A browser session can push that chart. Those calls are in [Composition and display](#composition) and [Customization and advanced APIs](#advanced).")
+    a("")
+    levels = by_id["levels"]
+    for example in levels["examples"]:
+        emit_example(a, example, levels)
     a(NAV)
     a("")
-    a("## Chart gallery")
-    a("")
-    a("Each picture is the lead installed render for that family, at the width of this page. Lines, Bars, Areas, Points, and Pie lead with the minimal constructor. The matching R and Python source is in the family section.")
-    a("")
-    for fam in families:
-        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
-        image = shot_name(hero, "py") or shot_name(hero, "r")
-        a(f"### {fam['title']}")
+    for slug, title, blurb, members in CATEGORIES:
+        a(f"## {title}")
         a("")
-        if image:
-            a(f"![{fam['title']}]({image})")
-            a("")
-        a(fam["blurb"])
+        a(f'<a id="{slug}"></a>')
         a("")
-        a(f"[Open {fam['title']}](#{fam['family']})")
+        a(blurb)
         a("")
-    a(NAV)
-    a("")
-    for fam in families:
-        a(f"## {fam['title']}")
+        a(" ".join(f"[{by_id[name]['title']}](#{name})" for name in members))
         a("")
-        a(f"<a id=\"{fam['family']}\"></a>")
-        a("")
-        a(fam["blurb"])
-        a("")
-        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
-        hero_image = shot_name(hero, "py") or shot_name(hero, "r")
-        if hero_image:
-            a(f"![{fam['title']}]({hero_image})")
-            a("")
+        for name in members:
+            emit_family(a, by_id[name])
         a(NAV)
         a("")
-        for example in fam["examples"]:
-            a("<details>")
-            a(f"<summary>{example['title']}</summary>")
-            a("")
-            if example["note"]:
-                a(example["note"])
-                a("")
-            a(f"Capability `{example['capability']}`. Fixture `{example['fixture'] or 'none'}`. API: " + ", ".join(f"`{name}`" for name in example["api"]) + ".")
-            a("")
-            if example["python"]:
-                a("**Python**")
-                a("")
-                a(fence("python", example["python"]))
-                img = shot_name(example, "py")
-                if img:
-                    a(f"![{example['title']}, Python]({img})")
-                    a("")
-            if example["r"]:
-                a("**R**")
-                a("")
-                a(fence("r", example["r"]))
-                img = shot_name(example, "r")
-                if img:
-                    a(f"![{example['title']}, R]({img})")
-                    a("")
-            if example["python"] and not example["r"]:
-                a("R does not offer this call. The note above is the difference.")
-                a("")
-            if example["r"] and not example["python"]:
-                a("Python does not offer this call. The note above is the difference.")
-                a("")
-            a(f"[Chart gallery](#chart-gallery) · [{fam['title']}](#{fam['family']}) · [API index](#public-api-index)")
-            a("")
-            a("</details>")
-            a("")
     a("## Parameter discovery")
     a("")
     a("<a id=\"parameter-discovery\"></a>")
@@ -841,11 +1080,11 @@ def render_readme(families, themes, api_md):
     a("- [Common ECharts surface](inst/config/basis/1.0.0/common/parameters.csv)")
     a("- Family tables: " + ", ".join(f"[{name}](inst/config/basis/1.0.0/{name}/parameters.csv)" for name in ("lines", "bars", "areas", "points", "heatmap", "candles", "forest")) )
     a("")
-    a("Ordinary customization is `customize` / `vi_customize`: title, axis names, legend, zoom, labels, font, background. You do not need a native ECharts object for those.")
+    a("Ordinary customization is `customize` / `vi_customize`: title, axis names, legend, zoom, labels, font, background, and theme. You do not need a native ECharts object for those.")
     a("")
-    a("Native customization is the `native` argument. Known properties are checked when you ask for a diagnosis. A property the tables do not list, such as `viReadmeProbe` in the examples above, remains on the option.")
+    a("Native customization is the `native` argument. Use a real ECharts field, such as `legend.itemGap` or `tooltip.confine`. Known properties are checked when you ask for a diagnosis. A property the tables do not list stays on the option. The parameter example keeps `viReadmeProbe` for that case only.")
     a("")
-    a("The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes).")
+    a("The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes). Passing one of those legacy names selects it. Omitting theme does not.")
     a("")
     a(NAV)
     a("")
@@ -855,17 +1094,17 @@ def render_readme(families, themes, api_md):
     a("")
     a("Installed design-registry themes: " + ", ".join(f"`{name}`" for name in themes) + ".")
     a("")
-    a('Use `theme="nocturne"` on a Python chart, or `theme="nocturne"` on an R chart. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a theme. `vi.designs().inspect()` and `vi_designs()` list what is installed. Save and reopen a theme as JSON through those APIs.')
+    a('Omit `theme` and both languages apply `nocturne`. Pass `theme="nocturne"`, `theme="studio"`, or any other name from the list above to select it. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a reusable theme. `chart.customize(theme="editorial")` and `vi_customize(chart, theme="editorial")` change the theme on the retained chart. Explicit `native` fields are merged after that paint, so a field you set stays.')
     a("")
-    a("R `Bars`, `Lines`, `Areas`, and `Points` still default to the legacy preset `report`. `vi_theme()` without `extends` or `colors` still builds `report`, `midnight`, `paper`, or `presentation`.")
+    a("The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets.")
     a("")
-    a("Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md), including the installed gallery there. This README does not keep a second theme catalog.")
+    a("Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md). This README lists the names installed in the package it was built against.")
     a("")
     a(NAV)
     a("")
-    a("## Lifecycle")
+    a("## Save, reopen, and live updates")
     a("")
-    a("<a id=\"lifecycle\"></a>")
+    a("<a id=\"save-reopen\"></a>")
     a("")
     a("The lifecycle example above is the whole loop: create, customize, navigate, record selection identity, save the editable archive, reopen it, export HTML, and keep editing.")
     a("")
@@ -885,27 +1124,24 @@ def render_readme(families, themes, api_md):
     a("")
     a("<a id=\"language-differences\"></a>")
     a("")
-    a("- R `Ternary`, `Vectors`, and `SurfaceViews` have no Python constructor.")
-    a("- R `vi_path_3d` requires a path column. Python `Path3D` uses row order as one trajectory.")
-    a("- R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls.")
-    a("- Python `Transitions` is one directed chart. `TransitionBoard` matches the R `Transitions` board. R `focus` is on that board.")
-    a("- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, and parallel coordinates keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, and funnels keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.")
-    a("- Python `Distribution(group=, display=)` can overlay supplied curves or build one chart per series. R `vi_distribution` draws one prepared series.")
-    a("- R transition tables use `from` and `to`. Python uses `source` and `target`.")
-    a("- Python scene layouts include `circular` and `force`. R scene layout is `supplied`, `layered`, or `NULL`.")
+    a("- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.")
+    a("- Python `Path3D` may omit `path` and follow row order as one trajectory. Naming `path` and `order` matches R `vi_path_3d`. R requires the path column.")
+    a("- Python transition columns are `source` and `target`. R's single graph reads `from` and `to`. Python's default display is the single graph. R's default display is the board. Both accept `focus`. Holding and population tables require a board.")
+    a("- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, parallel coordinates, and `Distribution` keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, funnels, radar, calendars, trees, 3D bars, ternary charts, and planar vectors keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.")
+    a("- Scene layout is `supplied`, `layered`, `circular`, or `force` in both languages. R `force` and `circular` accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes. Python's omitted layout is force when `x` and `y` are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise.")
     a("- R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.")
     a("- Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one.")
     a("- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.")
     a("- Python `World` is R `vi_world`.")
-    a("- R boxes accept a supplied outlier table. The Python `Boxes` call draws the five numbers.")
-    a("- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, and transitions are not partitioned by group, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.")
+    a("- Both languages accept a supplied box-outlier table. That table cannot be combined with `group`. Build the chart, then compose it.")
+    a("- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, chords, and transitions are not partitioned by `group`, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.")
     a("- The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.")
     a("")
     a("## What is exported, and what is not a chart")
     a("")
     a("The public index below is every export. Lower-level `vi_*` builders remain public. The short constructors above are the ordinary way in.")
     a("")
-    a("These catalog rows have no chart constructor here: map, radar, tree, pictorialBar, themeRiver, calendar, matrix, chord, globe, bar3D, graphGL, map3D, scatterGL, linesGL, flowGL. `data_only_option` returns a native option dictionary for a consumer that cannot execute JavaScript. `Forest` is the retained interval chart.")
+    a("Radar, Tree, Calendar, Bar3D, and Chord are public constructors in both languages. These catalog rows still have no chart constructor: map, pictorialBar, themeRiver, matrix, globe, graphGL, map3D, scatterGL, linesGL, flowGL. `data_only_option` returns a native option dictionary for a consumer that cannot execute JavaScript. `Forest` is the retained interval chart.")
     a("")
     a(fence("python", 'option = vi.data_only_option(forest, kind="interval", label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")'))
     a("")
@@ -925,7 +1161,7 @@ def render_readme(families, themes, api_md):
     a("- A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.")
     a("- A browser selection made after a static save is not in the HTML file. The editable archive keeps the selection recorded on the object.")
     a("- Independent charts are one chart per observed group level. A later edit of the table can change which levels appear. Panel ids follow those levels.")
-    a("- No map, radar, calendar, or WebGL-only series is implemented. Do not treat concept art in older notes as a capability.")
+    a("- Map, pictorialBar, themeRiver, matrix, globe, and the WebGL-only series graphGL, map3D, scatterGL, linesGL, and flowGL have no constructor. Radar, Tree, Calendar, Bar3D, and Chord do. A static image of a WebGL chart can omit the GL layer; the HTML page is the chart.")
     a("- Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.")
     a("")
     return "\n".join(lines) + "\n"
@@ -1171,7 +1407,7 @@ def screenshots(py_html, r_html):
                 page.wait_for_selector("canvas, .visualizationintelligence, svg", timeout=8000)
             except Exception:
                 pass
-            slow = any(token in html.name for token in ("surface", "points3d", "path3d", "vectors", "network", "scene", "ternary", "sankey", "world", "evolution"))
+            slow = any(token in html.name for token in ("surface", "points3d", "path3d", "vectors", "network", "scene", "ternary", "sankey", "world", "evolution", "radar", "calendar", "bar3d", "tree", "chord"))
             page.wait_for_timeout(2200 if slow else 1200)
             height = page.evaluate(measure)
             page.set_viewport_size({"width": 1280, "height": max(320, min(int(height), 2400))})
@@ -1245,7 +1481,10 @@ def main():
     import visualization_intelligence as vi
     themes = list(vi.designs().inspect())
     api = python_api() + "\n" + r_api()
-    README.write_text(render_readme(families, themes, api), encoding="utf-8", newline="\n")
+    text = render_readme(families, themes, api)
+    if text.count("<details>") != text.count("</details>"):
+        raise SystemExit("unbalanced details tags")
+    README.write_text(text, encoding="utf-8", newline="\n")
     write_manifest(examples)
     print("WROTE", README, "examples", len(examples))
 

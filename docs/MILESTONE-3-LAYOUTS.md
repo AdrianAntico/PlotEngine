@@ -1,5 +1,7 @@
 # Milestone 3 — composition without ceremony
 
+Historical candidate note. Not current product guidance. The public `Facet` call described later in this file was removed. Current composition is `group` and `display` on a constructor, and `Display`, tabs, and sections for charts you already built. See the README.
+
 Candidate branch: codex/vi-milestone-3, based on architecture checkpoint c9e6ca3fe34945311722aaa6177e1460753f0789. Not merged into main. Grok owns chart families/Evolution; Dots owns themes/tokens. This milestone consumes both public interfaces.
 
 ## Start small

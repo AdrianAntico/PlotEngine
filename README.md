@@ -4,47 +4,13 @@ Prepared tables in. A chart you can title, zoom, group, save, and reopen.
 
 This README is the interface for learning the library. Every fenced example was executed against the installed package. The picture beside a fenced block is the render of that block.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
 Regenerate this file with `python tools/build_readme_m6.py` after an API change. The example source is that script. The machine-readable record is [inst/examples/readme/MANIFEST.json](inst/examples/readme/MANIFEST.json).
 
-## Start here
-
-A line needs a table, an x column, and a y column. The table below is a supplied counter ledger for one year. The title is yours.
-
-**Python / Polars**
-
-```python
-import polars as pl
-import visualization_intelligence as vi
-
-sales = pl.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
-    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
-})
-chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
-```
-
-![Lines, one series, Python](man/figures/readme-m6/lines-single-minimal-py.png)
-
-**R / data.table**
-
-```r
-library(VisualizationIntelligence)
-library(data.table)
-
-sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
-chart <- Lines(sales, x="month", y="amount", title="Counter takings")
-```
-
-![Lines, one series, R](man/figures/readme-m6/lines-single-minimal-r.png)
-
-From here: [the gallery](#chart-gallery), [customize and save](#lifecycle), or [look up a parameter](#parameter-discovery).
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
-
 ## Chart gallery
+
+<a id="chart-gallery"></a>
 
 Each picture is the lead installed render for that family, at the width of this page. Lines, Bars, Areas, Points, and Pie lead with the minimal constructor. The matching R and Python source is in the family section.
 
@@ -116,7 +82,7 @@ Bins are the lower, upper, and count you supply. The chart does not bin raw obse
 
 ![Boxes](man/figures/readme-m6/boxes-minimal-py.png)
 
-Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.
+Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
 
 [Open Boxes](#boxes)
 
@@ -124,7 +90,7 @@ Each row is one five-number summary you already computed. R can add a table of s
 
 ![Distribution](man/figures/readme-m6/distribution-minimal-py.png)
 
-A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.
+A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
 
 [Open Distribution](#distribution)
 
@@ -176,13 +142,45 @@ Residuals, calibration, and ROC views plot the coordinates you supply. The kind 
 
 [Open Diagnostics](#diagnostics)
 
-### Surface, points, paths, and vectors
+### Surface, points, and paths
 
-![Surface, points, paths, and vectors](man/figures/readme-m6/surface-minimal-py.png)
+![Surface, points, and paths](man/figures/readme-m6/surface-minimal-py.png)
 
-Scientific geometry uses the coordinates you supply. Python Path3D is one trajectory. R vi_path_3d requires a path column. Planar vectors and the surface board are R constructors.
+Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Open Surface, points, paths, and vectors](#surface)
+[Open Surface, points, and paths](#surface)
+
+### Planar vectors
+
+![Planar vectors](man/figures/readme-m6/vectors-planar-py.png)
+
+Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
+
+[Open Planar vectors](#vectors)
+
+### Ternary
+
+![Ternary](man/figures/readme-m6/ternary-py.png)
+
+a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
+
+[Open Ternary](#ternary)
+
+### Radar
+
+![Radar](man/figures/readme-m6/radar-minimal-py.png)
+
+One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
+
+[Open Radar](#radar)
+
+### Bar3D
+
+![Bar3D](man/figures/readme-m6/bar3d-minimal-py.png)
+
+Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
+
+[Open Bar3D](#bar3d)
 
 ### Network and Sankey
 
@@ -192,11 +190,35 @@ Nodes and links are the rows you supply. A zero weight stays zero. Nothing is ba
 
 [Open Network and Sankey](#network)
 
+### Chord
+
+![Chord](man/figures/readme-m6/chord-minimal-py.png)
+
+Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
+
+[Open Chord](#chord)
+
+### Calendar
+
+![Calendar](man/figures/readme-m6/calendar-minimal-py.png)
+
+Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
+
+[Open Calendar](#calendar)
+
+### Tree
+
+![Tree](man/figures/readme-m6/tree-minimal-py.png)
+
+Parent links are supplied. A missing parent is a root. Node values are annotations, not subtree totals. The layout is orthogonal or radial.
+
+[Open Tree](#tree)
+
 ### Scene
 
 ![Scene](man/figures/readme-m6/scene-minimal-py.png)
 
-A scene places the supplied process. Relationship endpoints must exist on the node table.
+A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
 
 [Open Scene](#scene)
 
@@ -204,7 +226,7 @@ A scene places the supplied process. Relationship endpoints must exist on the no
 
 ![Transitions](man/figures/readme-m6/transitions-minimal-py.png)
 
-Python Transitions is one directed chart, including a self-loop. Python TransitionBoard and R Transitions are the matrix-and-graph board. R can focus a state. Python's single chart does not take focus.
+The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
 
 [Open Transitions](#transitions)
 
@@ -240,38 +262,205 @@ The same chart object is what you customize, save, and reopen.
 
 [Open Lifecycle, discovery, parameters, and themes](#lifecycle)
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
-## Lines
+## Start here
+
+<a id="start-here"></a>
+
+A line needs a table, an x column, and a y column. The table below is the same counter ledger for one year. The title is yours. Omit theme and the installed design is nocturne.
+
+**Python / Polars**
+
+```python
+import polars as pl
+import visualization_intelligence as vi
+
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
+```
+
+![Lines, one series, Python](man/figures/readme-m6/lines-single-minimal-py.png)
+
+**R / data.table**
+
+```r
+library(VisualizationIntelligence)
+library(data.table)
+
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
+```
+
+![Lines, one series, R](man/figures/readme-m6/lines-single-minimal-r.png)
+
+## Three levels of control
+
+<a id="three-levels"></a>
+<a id="levels"></a>
+
+The first call above is the whole of level one: name the table and the columns. Omit `theme` and both languages apply the installed design `nocturne`. Pass `theme="studio"`, `theme="editorial"`, or another registry name when you want that design instead. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply only when you pass them.
+
+Level two is a retained edit. `customize` / `vi_customize` changes the title, axis names, legend, zoom, labels, font, or theme on the chart you already hold. `spec` / `vi_spec` records the same construction. `from_spec` / `vi_spec_render` builds it again from that record, and the chart can still be customized.
+
+Level three is the native ECharts option. `native` merges real fields such as `legend.itemGap` and `tooltip.confine`. A later `customize` still edits the retained chart. A name that is not an ECharts field is documented under [Parameter discovery](#parameter-discovery). It is not the way to set a legend or a tooltip. `Chart` / `vi_chart` is the escape hatch when you already hold an option.
+
+`group` and `display` belong to level one. They choose series in one chart, or one independent chart per group, when the chart is built. `customize` does not repartition it. `Display`, `Tabs`, and `Sections` place charts you already built. `chart.update` / `vi_update` replaces the retained table. A browser session can push that chart. Those calls are in [Composition and display](#composition) and [Customization and advanced APIs](#advanced).
+
+<details>
+<summary>Retained labels, legend, zoom, and theme</summary>
+
+customize and vi_customize edit the retained chart. The series are not rebuilt from the table.
+
+Capability `customize`. Fixture `sales`. API: `Lines`, `customize`, `vi_customize`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
+chart = chart.customize(x_label="Month", y_label="Takings", legend="bottom", zoom=True, theme="editorial")
+```
+
+![Retained labels, legend, zoom, and theme, Python / Polars](man/figures/readme-m6/api-level-customize-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
+chart <- vi_customize(chart, x_label="Month", y_label="Takings", legend="bottom", zoom=TRUE, theme="editorial")
+```
+
+![Retained labels, legend, zoom, and theme, R / data.table](man/figures/readme-m6/api-level-customize-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Three levels of control](#levels) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>The same chart as a specification</summary>
+
+spec and vi_spec record the construction. from_spec and vi_spec_render build the chart. Python uses the installed registry when designs is omitted. R passes designs=vi_designs() when the specification names a registry theme. The following customize is the same retained edit as the previous example.
+
+Capability `spec`. Fixture `sales`. API: `spec`, `from_spec`, `vi_spec`, `vi_spec_render`, `customize`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+recipe = vi.spec("Lines", data="sales", mapping={"x": "month", "y": "amount"}, args={"title": "Counter takings"}, design="nocturne")
+chart = vi.from_spec(recipe, {"sales": sales})
+chart = chart.customize(y_label="Takings")
+```
+
+![The same chart as a specification, Python / Polars](man/figures/readme-m6/api-level-spec-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+recipe <- vi_spec("Lines", data="sales", mapping=list(x="month", y="amount"), args=list(title="Counter takings"), design="nocturne")
+chart <- vi_spec_render(recipe, data=list(sales=sales), designs=vi_designs(), render=FALSE)
+chart <- vi_customize(chart, y_label="Takings")
+```
+
+![The same chart as a specification, R / data.table](man/figures/readme-m6/api-level-spec-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Three levels of control](#levels) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Native legend gap, then a retained legend move</summary>
+
+legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line.
+
+Capability `native`. Fixture `sales`. API: `Lines`, `customize`, `vi_customize`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
+chart = chart.customize(y_label="Takings", legend="bottom")
+```
+
+![Native legend gap, then a retained legend move, Python / Polars](man/figures/readme-m6/api-level-native-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
+chart <- vi_customize(chart, y_label="Takings", legend="bottom")
+```
+
+![Native legend gap, then a retained legend move, R / data.table](man/figures/readme-m6/api-level-native-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Three levels of control](#levels) · [API index](#public-api-index)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Foundational visualizations
+
+<a id="foundational"></a>
+
+Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.
+
+[Lines](#lines) [Bars](#bars) [Areas](#areas) [Points](#points) [Pie](#pie) [Funnel](#funnel) [Gauge](#gauge)
 
 <a id="lines"></a>
 
+<details>
+<summary>Lines</summary>
+
 A line keeps every supplied point. A missing y stays missing.
-
-![Lines](man/figures/readme-m6/lines-single-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Single series, minimal</summary>
 
 Capability `lines`. Fixture `sales`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
-![Single series, minimal, Python](man/figures/readme-m6/lines-single-minimal-py.png)
+![Single series, minimal, Python / Polars](man/figures/readme-m6/lines-single-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 ```
 
-![Single series, minimal, R](man/figures/readme-m6/lines-single-minimal-r.png)
+![Single series, minimal, R / data.table](man/figures/readme-m6/lines-single-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -282,52 +471,64 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 
 Capability `lines`. Fixture `sales`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
-![Single series, labeled, Python](man/figures/readme-m6/lines-single-common-py.png)
+![Single series, labeled, Python / Polars](man/figures/readme-m6/lines-single-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
-![Single series, labeled, R](man/figures/readme-m6/lines-single-common-r.png)
+![Single series, labeled, R / data.table](man/figures/readme-m6/lines-single-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Single series, theme, zoom, and native options</summary>
+<summary>Theme, zoom, and a native legend gap</summary>
 
-`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`.
+legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
 Capability `lines`. Fixture `sales`. API: `Lines`, `customize`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=True,
-    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=True,
+    native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, Python](man/figures/readme-m6/lines-single-advanced-py.png)
+![Theme, zoom, and a native legend gap, Python / Polars](man/figures/readme-m6/lines-single-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=TRUE,
-  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=TRUE,
+  native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, R](man/figures/readme-m6/lines-single-advanced-r.png)
+![Theme, zoom, and a native legend gap, R / data.table](man/figures/readme-m6/lines-single-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -338,21 +539,27 @@ chart <- vi_customize(chart, legend="bottom")
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, Python](man/figures/readme-m6/lines-grouped-minimal-py.png)
+![Grouped series, minimal, Python / Polars](man/figures/readme-m6/lines-grouped-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, R](man/figures/readme-m6/lines-grouped-minimal-r.png)
+![Grouped series, minimal, R / data.table](man/figures/readme-m6/lines-grouped-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -365,21 +572,27 @@ Python accepts several y columns in one argument. The R call uses the same y vec
 
 Capability `lines`. Fixture `sales`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
-![Several measures, or a grouped legend, Python](man/figures/readme-m6/lines-grouped-common-py.png)
+![Several measures, or a grouped legend, Python / Polars](man/figures/readme-m6/lines-grouped-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
-![Several measures, or a grouped legend, R](man/figures/readme-m6/lines-grouped-common-r.png)
+![Several measures, or a grouped legend, R / data.table](man/figures/readme-m6/lines-grouped-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -390,21 +603,27 @@ chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Takings and plan"
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`, `layer`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By counter")
 ```
 
-![Grouped series, stacked or layered, Python](man/figures/readme-m6/lines-grouped-advanced-py.png)
+![Grouped series, stacked or layered, Python / Polars](man/figures/readme-m6/lines-grouped-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By counter")
 ```
 
-![Grouped series, stacked or layered, R](man/figures/readme-m6/lines-grouped-advanced-r.png)
+![Grouped series, stacked or layered, R / data.table](man/figures/readme-m6/lines-grouped-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -417,21 +636,27 @@ group names the column. display="grid" builds one independent chart per observed
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![One chart per counter, Python](man/figures/readme-m6/lines-facet-minimal-py.png)
+![One chart per counter, Python / Polars](man/figures/readme-m6/lines-facet-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![One chart per counter, R](man/figures/readme-m6/lines-facet-minimal-r.png)
+![One chart per counter, R / data.table](man/figures/readme-m6/lines-facet-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -442,21 +667,27 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="gri
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 3}, title="Counter takings", y_label="Takings")
 ```
 
-![Three columns of independent charts, Python](man/figures/readme-m6/lines-facet-common-py.png)
+![Three columns of independent charts, Python / Polars](man/figures/readme-m6/lines-facet-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=3), title="Counter takings", y_label="Takings")
 ```
 
-![Three columns of independent charts, R](man/figures/readme-m6/lines-facet-common-r.png)
+![Three columns of independent charts, R / data.table](man/figures/readme-m6/lines-facet-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -467,21 +698,27 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display=list
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
-![Independent charts, one column, Python](man/figures/readme-m6/lines-facet-advanced-py.png)
+![Independent charts, one column, Python / Polars](man/figures/readme-m6/lines-facet-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
-![Independent charts, one column, R](man/figures/readme-m6/lines-facet-advanced-r.png)
+![Independent charts, one column, R / data.table](man/figures/readme-m6/lines-facet-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -494,21 +731,27 @@ Each tab is its own chart, with its own zoom, legend, and toolbox.
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="tabs", title="Counter takings")
 ```
 
-![Independent charts in tabs, Python](man/figures/readme-m6/lines-display-tabs-py.png)
+![Independent charts in tabs, Python / Polars](man/figures/readme-m6/lines-display-tabs-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", display="tabs", title="Counter takings")
 ```
 
-![Independent charts in tabs, R](man/figures/readme-m6/lines-display-tabs-r.png)
+![Independent charts in tabs, R / data.table](man/figures/readme-m6/lines-display-tabs-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -519,21 +762,27 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="tab
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="sections", title="Counter takings")
 ```
 
-![Independent charts in sections, Python](man/figures/readme-m6/lines-display-sections-py.png)
+![Independent charts in sections, Python / Polars](man/figures/readme-m6/lines-display-sections-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", display="sections", title="Counter takings")
 ```
 
-![Independent charts in sections, R](man/figures/readme-m6/lines-display-sections-r.png)
+![Independent charts in sections, R / data.table](man/figures/readme-m6/lines-display-sections-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -546,23 +795,29 @@ The layout names are the group levels. At 700px the span clears and the three ch
 
 Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="Counter takings",
     display={"type": "grid", "layout": ["Harbor Harbor", "Market Garden"], "widths": [2, 1], "breakpoints": {700: ["Harbor", "Market", "Garden"]}})
 ```
 
-![Asymmetric responsive layout, Python](man/figures/readme-m6/lines-display-layout-py.png)
+![Asymmetric responsive layout, Python / Polars](man/figures/readme-m6/lines-display-layout-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales_region, x="month", y="amount", group="region", title="Counter takings",
   display=list(type="grid", layout=c("Harbor Harbor", "Market Garden"), widths=c(2, 1), breakpoints=list("700"=c("Harbor", "Market", "Garden"))))
 ```
 
-![Asymmetric responsive layout, R](man/figures/readme-m6/lines-display-layout-r.png)
+![Asymmetric responsive layout, R / data.table](man/figures/readme-m6/lines-display-layout-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -575,56 +830,67 @@ A layer adds a measure. R refuses layers on a long grouped chart. Group the coun
 
 Capability `lines`. Fixture `sales`. API: `Lines`, `layer`, `vi_layer`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Takings and plan")
 ```
 
-![A second measure as a layer, Python](man/figures/readme-m6/lines-layer-py.png)
+![A second measure as a layer, Python / Polars](man/figures/readme-m6/lines-layer-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Takings and plan")
 ```
 
-![A second measure as a layer, R](man/figures/readme-m6/lines-layer-r.png)
+![A second measure as a layer, R / data.table](man/figures/readme-m6/lines-layer-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
 </details>
 
-## Bars
+</details>
 
 <a id="bars"></a>
 
+<details>
+<summary>Bars</summary>
+
 Bars keep the supplied category order. Nothing is ranked unless you order the rows.
-
-![Bars](man/figures/readme-m6/bars-single-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Single series, minimal</summary>
 
 Capability `bars`. Fixture `sales`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
-![Single series, minimal, Python](man/figures/readme-m6/bars-single-minimal-py.png)
+![Single series, minimal, Python / Polars](man/figures/readme-m6/bars-single-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales, x="month", y="amount", title="Counter takings")
 ```
 
-![Single series, minimal, R](man/figures/readme-m6/bars-single-minimal-r.png)
+![Single series, minimal, R / data.table](man/figures/readme-m6/bars-single-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -635,52 +901,64 @@ chart <- Bars(sales, x="month", y="amount", title="Counter takings")
 
 Capability `bars`. Fixture `sales`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
-![Single series, labeled, Python](man/figures/readme-m6/bars-single-common-py.png)
+![Single series, labeled, Python / Polars](man/figures/readme-m6/bars-single-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
-![Single series, labeled, R](man/figures/readme-m6/bars-single-common-r.png)
+![Single series, labeled, R / data.table](man/figures/readme-m6/bars-single-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Single series, theme, zoom, and native options</summary>
+<summary>Theme, zoom, and a native legend gap</summary>
 
-`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`.
+legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
 Capability `bars`. Fixture `sales`. API: `Bars`, `customize`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=True,
-    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
+chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=True,
+    native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, Python](man/figures/readme-m6/bars-single-advanced-py.png)
+![Theme, zoom, and a native legend gap, Python / Polars](man/figures/readme-m6/bars-single-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Bars(sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=TRUE,
-  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
+chart <- Bars(sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=TRUE,
+  native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, R](man/figures/readme-m6/bars-single-advanced-r.png)
+![Theme, zoom, and a native legend gap, R / data.table](man/figures/readme-m6/bars-single-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -691,21 +969,27 @@ chart <- vi_customize(chart, legend="bottom")
 
 Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, Python](man/figures/readme-m6/bars-grouped-minimal-py.png)
+![Grouped series, minimal, Python / Polars](man/figures/readme-m6/bars-grouped-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, R](man/figures/readme-m6/bars-grouped-minimal-r.png)
+![Grouped series, minimal, R / data.table](man/figures/readme-m6/bars-grouped-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -718,21 +1002,27 @@ Python accepts several y columns in one argument. The R call uses the same y vec
 
 Capability `bars`. Fixture `sales`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
-![Several measures, or a grouped legend, Python](man/figures/readme-m6/bars-grouped-common-py.png)
+![Several measures, or a grouped legend, Python / Polars](man/figures/readme-m6/bars-grouped-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
-![Several measures, or a grouped legend, R](man/figures/readme-m6/bars-grouped-common-r.png)
+![Several measures, or a grouped legend, R / data.table](man/figures/readme-m6/bars-grouped-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -743,21 +1033,27 @@ chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Takings and plan",
 
 Capability `bars`. Fixture `sales_region`. API: `Bars`, `layer`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", stacked=True, title="Stacked counters", theme="ink")
 ```
 
-![Grouped series, stacked or layered, Python](man/figures/readme-m6/bars-grouped-advanced-py.png)
+![Grouped series, stacked or layered, Python / Polars](man/figures/readme-m6/bars-grouped-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total", title="Stacked counters", theme="ink")
 ```
 
-![Grouped series, stacked or layered, R](man/figures/readme-m6/bars-grouped-advanced-r.png)
+![Grouped series, stacked or layered, R / data.table](man/figures/readme-m6/bars-grouped-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -770,21 +1066,27 @@ group names the column. display="grid" builds one independent chart per observed
 
 Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![One chart per counter, Python](man/figures/readme-m6/bars-facet-minimal-py.png)
+![One chart per counter, Python / Polars](man/figures/readme-m6/bars-facet-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![One chart per counter, R](man/figures/readme-m6/bars-facet-minimal-r.png)
+![One chart per counter, R / data.table](man/figures/readme-m6/bars-facet-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -795,21 +1097,27 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display="grid
 
 Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 2}, title="Counter takings", y_label="Takings")
 ```
 
-![Two columns of independent charts, Python](man/figures/readme-m6/bars-facet-common-py.png)
+![Two columns of independent charts, Python / Polars](man/figures/readme-m6/bars-facet-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=2), title="Counter takings", y_label="Takings")
 ```
 
-![Two columns of independent charts, R](man/figures/readme-m6/bars-facet-common-r.png)
+![Two columns of independent charts, R / data.table](man/figures/readme-m6/bars-facet-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -820,56 +1128,67 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(
 
 Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
-![Independent charts, one column, Python](man/figures/readme-m6/bars-facet-advanced-py.png)
+![Independent charts, one column, Python / Polars](man/figures/readme-m6/bars-facet-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
-![Independent charts, one column, R](man/figures/readme-m6/bars-facet-advanced-r.png)
+![Independent charts, one column, R / data.table](man/figures/readme-m6/bars-facet-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
 </details>
 
-## Areas
+</details>
 
 <a id="areas"></a>
 
+<details>
+<summary>Areas</summary>
+
 An area is a line with a fill. The y values stay the values you supplied.
-
-![Areas](man/figures/readme-m6/areas-single-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Single series, minimal</summary>
 
 Capability `areas`. Fixture `sales`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
-![Single series, minimal, Python](man/figures/readme-m6/areas-single-minimal-py.png)
+![Single series, minimal, Python / Polars](man/figures/readme-m6/areas-single-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales, x="month", y="amount", title="Counter takings")
 ```
 
-![Single series, minimal, R](man/figures/readme-m6/areas-single-minimal-r.png)
+![Single series, minimal, R / data.table](man/figures/readme-m6/areas-single-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -880,52 +1199,64 @@ chart <- Areas(sales, x="month", y="amount", title="Counter takings")
 
 Capability `areas`. Fixture `sales`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
-![Single series, labeled, Python](man/figures/readme-m6/areas-single-common-py.png)
+![Single series, labeled, Python / Polars](man/figures/readme-m6/areas-single-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
-![Single series, labeled, R](man/figures/readme-m6/areas-single-common-r.png)
+![Single series, labeled, R / data.table](man/figures/readme-m6/areas-single-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Single series, theme, zoom, and native options</summary>
+<summary>Theme, zoom, and a native legend gap</summary>
 
-`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`.
+legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
 Capability `areas`. Fixture `sales`. API: `Areas`, `customize`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=True,
-    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
+chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=True,
+    native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, Python](man/figures/readme-m6/areas-single-advanced-py.png)
+![Theme, zoom, and a native legend gap, Python / Polars](man/figures/readme-m6/areas-single-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Areas(sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=TRUE,
-  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
+chart <- Areas(sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=TRUE,
+  native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, R](man/figures/readme-m6/areas-single-advanced-r.png)
+![Theme, zoom, and a native legend gap, R / data.table](man/figures/readme-m6/areas-single-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -936,21 +1267,27 @@ chart <- vi_customize(chart, legend="bottom")
 
 Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, Python](man/figures/readme-m6/areas-grouped-minimal-py.png)
+![Grouped series, minimal, Python / Polars](man/figures/readme-m6/areas-grouped-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, R](man/figures/readme-m6/areas-grouped-minimal-r.png)
+![Grouped series, minimal, R / data.table](man/figures/readme-m6/areas-grouped-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -963,21 +1300,27 @@ Python accepts several y columns in one argument. The R call uses the same y vec
 
 Capability `areas`. Fixture `sales`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
-![Several measures, or a grouped legend, Python](man/figures/readme-m6/areas-grouped-common-py.png)
+![Several measures, or a grouped legend, Python / Polars](man/figures/readme-m6/areas-grouped-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
-![Several measures, or a grouped legend, R](man/figures/readme-m6/areas-grouped-common-r.png)
+![Several measures, or a grouped legend, R / data.table](man/figures/readme-m6/areas-grouped-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -988,21 +1331,27 @@ chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Takings and plan"
 
 Capability `areas`. Fixture `sales_region`. API: `Areas`, `layer`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked counters", theme="ink")
 ```
 
-![Grouped series, stacked or layered, Python](man/figures/readme-m6/areas-grouped-advanced-py.png)
+![Grouped series, stacked or layered, Python / Polars](man/figures/readme-m6/areas-grouped-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked counters", theme="ink")
 ```
 
-![Grouped series, stacked or layered, R](man/figures/readme-m6/areas-grouped-advanced-r.png)
+![Grouped series, stacked or layered, R / data.table](man/figures/readme-m6/areas-grouped-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -1015,21 +1364,27 @@ group names the column. display="grid" builds one independent chart per observed
 
 Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![One chart per counter, Python](man/figures/readme-m6/areas-facet-minimal-py.png)
+![One chart per counter, Python / Polars](man/figures/readme-m6/areas-facet-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
-![One chart per counter, R](man/figures/readme-m6/areas-facet-minimal-r.png)
+![One chart per counter, R / data.table](man/figures/readme-m6/areas-facet-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -1040,21 +1395,27 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display="gri
 
 Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 2}, title="Counter takings", y_label="Takings")
 ```
 
-![Two columns of independent charts, Python](man/figures/readme-m6/areas-facet-common-py.png)
+![Two columns of independent charts, Python / Polars](man/figures/readme-m6/areas-facet-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=2), title="Counter takings", y_label="Takings")
 ```
 
-![Two columns of independent charts, R](man/figures/readme-m6/areas-facet-common-r.png)
+![Two columns of independent charts, R / data.table](man/figures/readme-m6/areas-facet-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -1065,56 +1426,67 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display=list
 
 Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
-![Independent charts, one column, Python](man/figures/readme-m6/areas-facet-advanced-py.png)
+![Independent charts, one column, Python / Polars](man/figures/readme-m6/areas-facet-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Areas(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
-![Independent charts, one column, R](man/figures/readme-m6/areas-facet-advanced-r.png)
+![Independent charts, one column, R / data.table](man/figures/readme-m6/areas-facet-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
 </details>
 
-## Points
+</details>
 
 <a id="points"></a>
 
+<details>
+<summary>Points</summary>
+
 Points plot supplied coordinates. Color and size are columns, not computed scores.
-
-![Points](man/figures/readme-m6/points-single-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Single series, minimal</summary>
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan")
 ```
 
-![Single series, minimal, Python](man/figures/readme-m6/points-single-minimal-py.png)
+![Single series, minimal, Python / Polars](man/figures/readme-m6/points-single-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", title="Tickets and plan")
 ```
 
-![Single series, minimal, R](man/figures/readme-m6/points-single-minimal-r.png)
+![Single series, minimal, R / data.table](man/figures/readme-m6/points-single-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1125,52 +1497,64 @@ chart <- Points(orders, x="amount", y="plan", title="Tickets and plan")
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")
 ```
 
-![Single series, labeled, Python](man/figures/readme-m6/points-single-common-py.png)
+![Single series, labeled, Python / Polars](man/figures/readme-m6/points-single-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")
 ```
 
-![Single series, labeled, R](man/figures/readme-m6/points-single-common-r.png)
+![Single series, labeled, R / data.table](man/figures/readme-m6/points-single-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Single series, theme, zoom, and native options</summary>
+<summary>Theme, zoom, and a native legend gap</summary>
 
-`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`.
+legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
 Capability `points`. Fixture `orders`. API: `Points`, `customize`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", theme="nocturne", x_label="Ticket", y_label="Plan", zoom=True,
-    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
+chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", theme="editorial", x_label="Ticket", y_label="Plan", zoom=True,
+    native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, Python](man/figures/readme-m6/points-single-advanced-py.png)
+![Theme, zoom, and a native legend gap, Python / Polars](man/figures/readme-m6/points-single-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Points(orders, x="amount", y="plan", title="Tickets and plan", theme="nocturne", x_label="Ticket", y_label="Plan", zoom=TRUE,
-  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
+chart <- Points(orders, x="amount", y="plan", title="Tickets and plan", theme="editorial", x_label="Ticket", y_label="Plan", zoom=TRUE,
+  native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
 ```
 
-![Single series, theme, zoom, and native options, R](man/figures/readme-m6/points-single-advanced-r.png)
+![Theme, zoom, and a native legend gap, R / data.table](man/figures/readme-m6/points-single-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1181,21 +1565,27 @@ chart <- vi_customize(chart, legend="bottom")
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, Python](man/figures/readme-m6/points-grouped-minimal-py.png)
+![Grouped series, minimal, Python / Polars](man/figures/readme-m6/points-grouped-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", group="region", title="By counter")
 ```
 
-![Grouped series, minimal, R](man/figures/readme-m6/points-grouped-minimal-r.png)
+![Grouped series, minimal, R / data.table](man/figures/readme-m6/points-grouped-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1208,21 +1598,27 @@ Python accepts several y columns in one argument. The R call uses the same y vec
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)
 ```
 
-![Several measures, or a grouped legend, Python](man/figures/readme-m6/points-grouped-common-py.png)
+![Several measures, or a grouped legend, Python / Polars](man/figures/readme-m6/points-grouped-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)
 ```
 
-![Several measures, or a grouped legend, R](man/figures/readme-m6/points-grouped-common-r.png)
+![Several measures, or a grouped legend, R / data.table](man/figures/readme-m6/points-grouped-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1233,21 +1629,27 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 
 Capability `points`. Fixture `orders`. API: `Points`, `layer`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=True)
 ```
 
-![Grouped series, stacked or layered, Python](man/figures/readme-m6/points-grouped-advanced-py.png)
+![Grouped series, stacked or layered, Python / Polars](man/figures/readme-m6/points-grouped-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=TRUE)
 ```
 
-![Grouped series, stacked or layered, R](man/figures/readme-m6/points-grouped-advanced-r.png)
+![Grouped series, stacked or layered, R / data.table](man/figures/readme-m6/points-grouped-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1260,21 +1662,27 @@ group names the column. display="grid" builds one independent chart per observed
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", display="grid", title="Tickets and plan")
 ```
 
-![One chart per counter, Python](man/figures/readme-m6/points-facet-minimal-py.png)
+![One chart per counter, Python / Polars](man/figures/readme-m6/points-facet-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", group="region", display="grid", title="Tickets and plan")
 ```
 
-![One chart per counter, R](man/figures/readme-m6/points-facet-minimal-r.png)
+![One chart per counter, R / data.table](man/figures/readme-m6/points-facet-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1285,21 +1693,27 @@ chart <- Points(orders, x="amount", y="plan", group="region", display="grid", ti
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"type": "grid", "columns": 2}, title="Tickets and plan", y_label="Plan")
 ```
 
-![Two columns of independent charts, Python](man/figures/readme-m6/points-facet-common-py.png)
+![Two columns of independent charts, Python / Polars](man/figures/readme-m6/points-facet-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", group="region", display=list(type="grid", columns=2), title="Tickets and plan", y_label="Plan")
 ```
 
-![Two columns of independent charts, R](man/figures/readme-m6/points-facet-common-r.png)
+![Two columns of independent charts, R / data.table](man/figures/readme-m6/points-facet-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1310,56 +1724,67 @@ chart <- Points(orders, x="amount", y="plan", group="region", display=list(type=
 
 Capability `points`. Fixture `orders`. API: `Points`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Tickets and plan", theme="aurora", zoom=True)
 ```
 
-![Independent charts, one column, Python](man/figures/readme-m6/points-facet-advanced-py.png)
+![Independent charts, one column, Python / Polars](man/figures/readme-m6/points-facet-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Points(orders, x="amount", y="plan", group="region", display=list(type="grid", columns=1, gap=12), title="Tickets and plan", theme="aurora", zoom=TRUE)
 ```
 
-![Independent charts, one column, R](man/figures/readme-m6/points-facet-advanced-r.png)
+![Independent charts, one column, R / data.table](man/figures/readme-m6/points-facet-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
 </details>
 
-## Pie
+</details>
 
 <a id="pie"></a>
 
+<details>
+<summary>Pie</summary>
+
 Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
-
-![Pie](man/figures/readme-m6/pie-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Slices</summary>
 
 Capability `pie`. Fixture `pie`. API: `Pie`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")
 ```
 
-![Slices, Python](man/figures/readme-m6/pie-minimal-py.png)
+![Slices, Python / Polars](man/figures/readme-m6/pie-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Pie(pie, label="name", value="n", title="Counter mix")
 ```
 
-![Slices, R](man/figures/readme-m6/pie-minimal-r.png)
+![Slices, R / data.table](man/figures/readme-m6/pie-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
 
@@ -1370,21 +1795,27 @@ chart <- Pie(pie, label="name", value="n", title="Counter mix")
 
 Capability `pie`. Fixture `pie`. API: `Pie`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix")
 ```
 
-![Donut, Python](man/figures/readme-m6/pie-common-py.png)
+![Donut, Python / Polars](man/figures/readme-m6/pie-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")
 ```
 
-![Donut, R](man/figures/readme-m6/pie-common-r.png)
+![Donut, R / data.table](man/figures/readme-m6/pie-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
 
@@ -1397,56 +1828,67 @@ A pie keeps each group in its own chart. rose is area or radius. Slice names sta
 
 Capability `pie`. Fixture `pie_desk`. API: `Pie`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")
 ```
 
-![Rose, one chart per desk, Python](man/figures/readme-m6/pie-advanced-py.png)
+![Rose, one chart per desk, Python / Polars](man/figures/readme-m6/pie-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Pie(pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")
 ```
 
-![Rose, one chart per desk, R](man/figures/readme-m6/pie-advanced-r.png)
+![Rose, one chart per desk, R / data.table](man/figures/readme-m6/pie-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
 
 </details>
 
-## Funnel
+</details>
 
 <a id="funnel"></a>
 
+<details>
+<summary>Funnel</summary>
+
 Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
-
-![Funnel](man/figures/readme-m6/funnel-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Supplied stage order</summary>
 
 Capability `funnel`. Fixture `funnel_a`. API: `Funnel`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to commits")
 ```
 
-![Supplied stage order, Python](man/figures/readme-m6/funnel-minimal-py.png)
+![Supplied stage order, Python / Polars](man/figures/readme-m6/funnel-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")
 ```
 
-![Supplied stage order, R](man/figures/readme-m6/funnel-minimal-r.png)
+![Supplied stage order, R / data.table](man/figures/readme-m6/funnel-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Funnel](#funnel) · [API index](#public-api-index)
 
@@ -1457,21 +1899,27 @@ chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")
 
 Capability `funnel`. Fixture `funnel_a`. API: `Funnel`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
 ```
 
-![Sort descending, Python](man/figures/readme-m6/funnel-common-py.png)
+![Sort descending, Python / Polars](man/figures/readme-m6/funnel-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
 ```
 
-![Sort descending, R](man/figures/readme-m6/funnel-common-r.png)
+![Sort descending, R / data.table](man/figures/readme-m6/funnel-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Funnel](#funnel) · [API index](#public-api-index)
 
@@ -1482,56 +1930,67 @@ chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Vi
 
 Capability `funnel`. Fixture `funnel_a`. API: `Funnel`, `Display`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Front"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Patio"), columns=2, titles=["Front", "Patio"])
 ```
 
-![Two funnels in one display, Python](man/figures/readme-m6/funnel-advanced-py.png)
+![Two funnels in one display, Python / Polars](man/figures/readme-m6/funnel-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Front"), Funnel(funnel_b, label="stage", value="n", title="Patio"), columns=2)
 ```
 
-![Two funnels in one display, R](man/figures/readme-m6/funnel-advanced-r.png)
+![Two funnels in one display, R / data.table](man/figures/readme-m6/funnel-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Funnel](#funnel) · [API index](#public-api-index)
 
 </details>
 
-## Gauge
+</details>
 
 <a id="gauge"></a>
 
+<details>
+<summary>Gauge</summary>
+
 One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
-
-![Gauge](man/figures/readme-m6/gauge-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>One reading</summary>
 
 Capability `gauge`. Fixture `gauge`. API: `Gauge`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster")
 ```
 
-![One reading, Python](man/figures/readme-m6/gauge-minimal-py.png)
+![One reading, Python / Polars](man/figures/readme-m6/gauge-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster")
 ```
 
-![One reading, R](man/figures/readme-m6/gauge-minimal-r.png)
+![One reading, R / data.table](man/figures/readme-m6/gauge-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Gauge](#gauge) · [API index](#public-api-index)
 
@@ -1544,21 +2003,27 @@ Several rows return a display of one gauge each.
 
 Capability `gauge`. Fixture `gauges`. API: `Gauge`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, title="Stations")
 ```
 
-![Two readings become two gauges, Python](man/figures/readme-m6/gauge-common-py.png)
+![Two readings become two gauges, Python / Polars](man/figures/readme-m6/gauge-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Stations")
 ```
 
-![Two readings become two gauges, R](man/figures/readme-m6/gauge-common-r.png)
+![Two readings become two gauges, R / data.table](man/figures/readme-m6/gauge-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Gauge](#gauge) · [API index](#public-api-index)
 
@@ -1569,56 +2034,77 @@ chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Sta
 
 Capability `gauge`. Fixture `gauge`. API: `Gauge`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})
 ```
 
-![Native axis detail on one gauge, Python](man/figures/readme-m6/gauge-advanced-py.png)
+![Native axis detail on one gauge, Python / Polars](man/figures/readme-m6/gauge-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))
 ```
 
-![Native axis detail on one gauge, R](man/figures/readme-m6/gauge-advanced-r.png)
+![Native axis detail on one gauge, R / data.table](man/figures/readme-m6/gauge-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Gauge](#gauge) · [API index](#public-api-index)
 
 </details>
 
-## Histogram
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Statistical and distribution visualizations
+
+<a id="statistical"></a>
+
+Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.
+
+[Histogram](#histogram) [Distribution](#distribution) [Boxes](#boxes) [Forest](#forest) [Diagnostics](#diagnostics)
 
 <a id="histogram"></a>
 
+<details>
+<summary>Histogram</summary>
+
 Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
-
-![Histogram](man/figures/readme-m6/histogram-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Supplied bins</summary>
 
 Capability `histogram`. Fixture `hist`. API: `Histogram`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts")
 ```
 
-![Supplied bins, Python](man/figures/readme-m6/histogram-minimal-py.png)
+![Supplied bins, Python / Polars](man/figures/readme-m6/histogram-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Histogram(hist, lower="lower", upper="upper", count="count", title="Counts")
 ```
 
-![Supplied bins, R](man/figures/readme-m6/histogram-minimal-r.png)
+![Supplied bins, R / data.table](man/figures/readme-m6/histogram-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
 
@@ -1629,21 +2115,27 @@ chart <- Histogram(hist, lower="lower", upper="upper", count="count", title="Cou
 
 Capability `histogram`. Fixture `hist`. API: `Histogram`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts").customize(x_label="Bin", y_label="Count")
 ```
 
-![Title and axis names, Python](man/figures/readme-m6/histogram-common-py.png)
+![Title and axis names, Python / Polars](man/figures/readme-m6/histogram-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count", title="Counts"), x_label="Bin", y_label="Count")
 ```
 
-![Title and axis names, R](man/figures/readme-m6/histogram-common-r.png)
+![Title and axis names, R / data.table](man/figures/readme-m6/histogram-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
 
@@ -1656,143 +2148,67 @@ Bins stay the supplied edges and counts. Each site is its own chart.
 
 Capability `histogram`. Fixture `hist_site`. API: `Histogram`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")
 ```
 
-![One histogram per site, Python](man/figures/readme-m6/histogram-facet-py.png)
+![One histogram per site, Python / Polars](man/figures/readme-m6/histogram-facet-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Histogram(hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")
 ```
 
-![One histogram per site, R](man/figures/readme-m6/histogram-facet-r.png)
+![One histogram per site, R / data.table](man/figures/readme-m6/histogram-facet-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
 
 </details>
 
-## Boxes
-
-<a id="boxes"></a>
-
-Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.
-
-![Boxes](man/figures/readme-m6/boxes-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
-
-<details>
-<summary>Five supplied numbers</summary>
-
-Capability `boxes`. Fixture `boxes`. API: `Boxes`.
-
-**Python**
-
-```python
-chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")
-```
-
-![Five supplied numbers, Python](man/figures/readme-m6/boxes-minimal-py.png)
-
-**R**
-
-```r
-chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")
-```
-
-![Five supplied numbers, R](man/figures/readme-m6/boxes-minimal-r.png)
-
-[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
-
 </details>
-
-<details>
-<summary>Axis names</summary>
-
-Capability `boxes`. Fixture `boxes`. API: `Boxes`.
-
-**Python**
-
-```python
-chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries").customize(y_label="Value")
-```
-
-![Axis names, Python](man/figures/readme-m6/boxes-common-py.png)
-
-**R**
-
-```r
-chart <- vi_customize(Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries"), y_label="Value")
-```
-
-![Axis names, R](man/figures/readme-m6/boxes-common-r.png)
-
-[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
-
-</details>
-
-<details>
-<summary>One panel per lab</summary>
-
-Each lab keeps the five numbers supplied for that lab.
-
-Capability `boxes`. Fixture `boxes_lab`. API: `Boxes`.
-
-**Python**
-
-```python
-chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
-```
-
-![One panel per lab, Python](man/figures/readme-m6/boxes-facet-py.png)
-
-**R**
-
-```r
-chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
-```
-
-![One panel per lab, R](man/figures/readme-m6/boxes-facet-r.png)
-
-[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
-
-</details>
-
-## Distribution
 
 <a id="distribution"></a>
 
-A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.
+<details>
+<summary>Distribution</summary>
 
-![Distribution](man/figures/readme-m6/distribution-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
 
 <details>
 <summary>One supplied curve</summary>
 
 Capability `distribution`. Fixture `dens`. API: `Distribution`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")
 ```
 
-![One supplied curve, Python](man/figures/readme-m6/distribution-minimal-py.png)
+![One supplied curve, Python / Polars](man/figures/readme-m6/distribution-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- vi_distribution(vi_prepare_distribution(dens, "density"), "density", title="Curve")
+chart <- Distribution(dens, x="x", y="y", kind="density", title="Curve")
 ```
 
-![One supplied curve, R](man/figures/readme-m6/distribution-minimal-r.png)
+![One supplied curve, R / data.table](man/figures/readme-m6/distribution-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Distribution](#distribution) · [API index](#public-api-index)
 
@@ -1801,19 +2217,31 @@ chart <- vi_distribution(vi_prepare_distribution(dens, "density"), "density", ti
 <details>
 <summary>Overlaid curves</summary>
 
-R vi_distribution refuses a grouped density. Build one curve per series, or use Python group.
+Both languages overlay the supplied series. Nothing is smoothed or estimated.
 
 Capability `distribution`. Fixture `dens_series`. API: `Distribution`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="density", title="Curves")
 ```
 
-![Overlaid curves, Python](man/figures/readme-m6/distribution-group-py.png)
+![Overlaid curves, Python / Polars](man/figures/readme-m6/distribution-group-py.png)
 
-R does not offer this call. The note above is the difference.
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Distribution(dens_series, x="x", y="y", group="series", kind="density", title="Curves")
+```
+
+![Overlaid curves, R / data.table](man/figures/readme-m6/distribution-group-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Distribution](#distribution) · [API index](#public-api-index)
 
@@ -1822,228 +2250,177 @@ R does not offer this call. The note above is the difference.
 <details>
 <summary>One curve per series</summary>
 
-The R prepared-density helper keeps a single series. Python display="grid" builds one curve per series.
+display="grid" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section.
 
 Capability `distribution`. Fixture `dens_series`. API: `Distribution`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")
 ```
 
-![One curve per series, Python](man/figures/readme-m6/distribution-facet-py.png)
+![One curve per series, Python / Polars](man/figures/readme-m6/distribution-facet-py.png)
 
-R does not offer this call. The note above is the difference.
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Distribution(dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")
+```
+
+![One curve per series, R / data.table](man/figures/readme-m6/distribution-facet-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Distribution](#distribution) · [API index](#public-api-index)
 
 </details>
 
-## Heatmap
+</details>
 
-<a id="heatmap"></a>
-
-Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
-
-![Heatmap](man/figures/readme-m6/heatmap-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+<a id="boxes"></a>
 
 <details>
-<summary>Supplied cells</summary>
+<summary>Boxes</summary>
 
-Capability `heatmap`. Fixture `heat`. API: `Heatmap`.
+Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
 
-**Python**
+<details>
+<summary>Five supplied numbers</summary>
+
+Capability `boxes`. Fixture `boxes`. API: `Boxes`.
+
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid")
+chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")
 ```
 
-![Supplied cells, Python](man/figures/readme-m6/heatmap-minimal-py.png)
-
-**R**
-
-```r
-chart <- Heatmap(heat, x="x", y="y", value="value", title="Grid")
-```
-
-![Supplied cells, R](man/figures/readme-m6/heatmap-minimal-r.png)
-
-[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+![Five supplied numbers, Python / Polars](man/figures/readme-m6/boxes-minimal-py.png)
 
 </details>
 
 <details>
-<summary>Axis names</summary>
-
-Capability `heatmap`. Fixture `heat`. API: `Heatmap`.
-
-**Python**
-
-```python
-chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customize(x_label="Column", y_label="Row")
-```
-
-![Axis names, Python](man/figures/readme-m6/heatmap-common-py.png)
-
-**R**
+<summary>R / data.table</summary>
 
 ```r
-chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), x_label="Column", y_label="Row")
+chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")
 ```
 
-![Axis names, R](man/figures/readme-m6/heatmap-common-r.png)
+![Five supplied numbers, R / data.table](man/figures/readme-m6/boxes-minimal-r.png)
 
-[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+</details>
+
+[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>One grid per block</summary>
+<summary>Supplied outliers</summary>
 
-Each block is its own heatmap. Cell values are not rescaled across blocks.
+Each outlier row names a box label and a supplied value. Unmatched labels are refused.
 
-Capability `heatmap`. Fixture `heat_block`. API: `Heatmap`.
-
-**Python**
-
-```python
-chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
-```
-
-![One grid per block, Python](man/figures/readme-m6/heatmap-facet-py.png)
-
-**R**
-
-```r
-chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
-```
-
-![One grid per block, R](man/figures/readme-m6/heatmap-facet-r.png)
-
-[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
-
-</details>
-
-## Candles
-
-<a id="candles"></a>
-
-Each category has one open, close, low, and high. The chart does not repair an incomplete session.
-
-![Candles](man/figures/readme-m6/candles-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+Capability `boxes`. Fixture `boxes`. API: `Boxes`.
 
 <details>
-<summary>Supplied sessions</summary>
-
-Capability `candles`. Fixture `candles`. API: `Candles`.
-
-**Python**
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Candles(data=candles, x="day", title="Sessions")
+chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", outliers=outliers, title="Summaries")
 ```
 
-![Supplied sessions, Python](man/figures/readme-m6/candles-minimal-py.png)
-
-**R**
-
-```r
-chart <- Candles(candles, x="day", title="Sessions")
-```
-
-![Supplied sessions, R](man/figures/readme-m6/candles-minimal-r.png)
-
-[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+![Supplied outliers, Python / Polars](man/figures/readme-m6/boxes-common-py.png)
 
 </details>
 
 <details>
-<summary>Named axis</summary>
-
-Capability `candles`. Fixture `candles`. API: `Candles`.
-
-**Python**
-
-```python
-chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="Price")
-```
-
-![Named axis, Python](man/figures/readme-m6/candles-common-py.png)
-
-**R**
+<summary>R / data.table</summary>
 
 ```r
-chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Price")
+chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", outliers=outliers, title="Summaries")
 ```
 
-![Named axis, R](man/figures/readme-m6/candles-common-r.png)
+![Supplied outliers, R / data.table](man/figures/readme-m6/boxes-common-r.png)
 
-[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+</details>
+
+[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>One panel per book</summary>
+<summary>One panel per lab</summary>
 
-Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused.
+Each lab keeps the five numbers supplied for that lab. group and an outlier table together are refused.
 
-Capability `candles`. Fixture `candles_book`. API: `Candles`.
+Capability `boxes`. Fixture `boxes_lab`. API: `Boxes`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", display="grid")
+chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
 ```
 
-![One panel per book, Python](man/figures/readme-m6/candles-facet-py.png)
-
-**R**
-
-```r
-chart <- Candles(candles_book, x="day", title="Sessions", group="book", display="grid")
-```
-
-![One panel per book, R](man/figures/readme-m6/candles-facet-r.png)
-
-[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+![One panel per lab, Python / Polars](man/figures/readme-m6/boxes-facet-py.png)
 
 </details>
 
-## Forest
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
+```
+
+![One panel per lab, R / data.table](man/figures/readme-m6/boxes-facet-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
+
+</details>
+
+</details>
 
 <a id="forest"></a>
 
+<details>
+<summary>Forest</summary>
+
 Each row is a supplied estimate and a supplied interval. The interval is not recalculated.
-
-![Forest](man/figures/readme-m6/forest-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Supplied intervals</summary>
 
 Capability `forest`. Fixture `forest`. API: `Forest`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
 ```
 
-![Supplied intervals, Python](man/figures/readme-m6/forest-minimal-py.png)
+![Supplied intervals, Python / Polars](man/figures/readme-m6/forest-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
 ```
 
-![Supplied intervals, R](man/figures/readme-m6/forest-minimal-r.png)
+![Supplied intervals, R / data.table](man/figures/readme-m6/forest-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
 
@@ -2054,21 +2431,27 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 
 Capability `forest`. Fixture `forest`. API: `Forest`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")
 ```
 
-![A supplied reference, Python](man/figures/readme-m6/forest-common-py.png)
+![A supplied reference, Python / Polars](man/figures/readme-m6/forest-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")
 ```
 
-![A supplied reference, R](man/figures/readme-m6/forest-common-r.png)
+![A supplied reference, R / data.table](man/figures/readme-m6/forest-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
 
@@ -2081,141 +2464,283 @@ Each set keeps the estimates and intervals supplied for that set.
 
 Capability `forest`. Fixture `forest_study`. API: `Forest`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")
 ```
 
-![One forest per set, Python](man/figures/readme-m6/forest-facet-py.png)
+![One forest per set, Python / Polars](man/figures/readme-m6/forest-facet-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Forest(forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")
 ```
 
-![One forest per set, R](man/figures/readme-m6/forest-facet-r.png)
+![One forest per set, R / data.table](man/figures/readme-m6/forest-facet-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
 
 </details>
 
-## Treemap and sunburst
+</details>
 
-<a id="hierarchy"></a>
-
-Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.
-
-![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+<a id="diagnostics"></a>
 
 <details>
-<summary>Treemap</summary>
+<summary>Diagnostics</summary>
 
-Capability `treemap`. Fixture `tree`. API: `Treemap`.
+Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
 
-**Python**
+<details>
+<summary>Residuals</summary>
+
+Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree")
+chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals")
 ```
 
-![Treemap, Python](man/figures/readme-m6/treemap-minimal-py.png)
-
-**R**
-
-```r
-chart <- Treemap(tree, roots="root", label="label", title="Tree")
-```
-
-![Treemap, R](man/figures/readme-m6/treemap-minimal-r.png)
-
-[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+![Residuals, Python / Polars](man/figures/readme-m6/diagnostics-minimal-py.png)
 
 </details>
 
 <details>
-<summary>Sunburst</summary>
-
-Capability `sunburst`. Fixture `tree`. API: `Sunburst`.
-
-**Python**
-
-```python
-chart = vi.Sunburst(data=tree, roots=["root"], label="label", title="Rings")
-```
-
-![Sunburst, Python](man/figures/readme-m6/sunburst-common-py.png)
-
-**R**
+<summary>R / data.table</summary>
 
 ```r
-chart <- Sunburst(tree, roots="root", label="label", title="Rings")
+chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals")
 ```
 
-![Sunburst, R](man/figures/readme-m6/sunburst-common-r.png)
+![Residuals, R / data.table](man/figures/readme-m6/diagnostics-minimal-r.png)
 
-[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+</details>
+
+[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Treemap with a native tooltip</summary>
+<summary>Named residual axis</summary>
 
-Capability `treemap`. Fixture `tree`. API: `Treemap`.
+Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", native={"tooltip": {"formatter": "{b}: {c}"}})
+chart = vi.Diagnostics(data=diag, x="fitted", y="residual", kind="residuals", title="Residuals").customize(x_label="Fitted", y_label="Residual")
 ```
 
-![Treemap with a native tooltip, Python](man/figures/readme-m6/treemap-advanced-py.png)
-
-**R**
-
-```r
-chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(tooltip=list(formatter="{b}: {c}")))
-```
-
-![Treemap with a native tooltip, R](man/figures/readme-m6/treemap-advanced-r.png)
-
-[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+![Named residual axis, Python / Polars](man/figures/readme-m6/diagnostics-common-py.png)
 
 </details>
 
-## Parallel coordinates
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- vi_customize(Diagnostics(diag, x="fitted", y="residual", kind="residuals", title="Residuals"), x_label="Fitted", y_label="Residual")
+```
+
+![Named residual axis, R / data.table](man/figures/readme-m6/diagnostics-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Native point size</summary>
+
+Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", native={"series": [{"symbolSize": 16}]})
+```
+
+![Native point size, Python / Polars](man/figures/readme-m6/diagnostics-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=list(series=list(list(symbolSize=16))))
+```
+
+![Native point size, R / data.table](man/figures/readme-m6/diagnostics-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Multivariate and scientific visualizations
+
+<a id="scientific"></a>
+
+Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.
+
+[Heatmap](#heatmap) [Parallel coordinates](#parallel) [Candles](#candles) [Radar](#radar) [Ternary](#ternary) [Planar vectors](#vectors) [Surface, points, and paths](#surface) [Bar3D](#bar3d)
+
+<a id="heatmap"></a>
+
+<details>
+<summary>Heatmap</summary>
+
+Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
+
+<details>
+<summary>Supplied cells</summary>
+
+Capability `heatmap`. Fixture `heat`. API: `Heatmap`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid")
+```
+
+![Supplied cells, Python / Polars](man/figures/readme-m6/heatmap-minimal-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Heatmap(heat, x="x", y="y", value="value", title="Grid")
+```
+
+![Supplied cells, R / data.table](man/figures/readme-m6/heatmap-minimal-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Axis names</summary>
+
+Capability `heatmap`. Fixture `heat`. API: `Heatmap`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customize(x_label="Column", y_label="Row")
+```
+
+![Axis names, Python / Polars](man/figures/readme-m6/heatmap-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), x_label="Column", y_label="Row")
+```
+
+![Axis names, R / data.table](man/figures/readme-m6/heatmap-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>One grid per block</summary>
+
+Each block is its own heatmap. Cell values are not rescaled across blocks.
+
+Capability `heatmap`. Fixture `heat_block`. API: `Heatmap`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
+```
+
+![One grid per block, Python / Polars](man/figures/readme-m6/heatmap-facet-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
+```
+
+![One grid per block, R / data.table](man/figures/readme-m6/heatmap-facet-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+
+</details>
+
+</details>
 
 <a id="parallel"></a>
 
+<details>
+<summary>Parallel coordinates</summary>
+
 Each variable keeps its own supplied range. Values are not normalized onto one scale.
-
-![Parallel coordinates](man/figures/readme-m6/parallel-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Four axes</summary>
 
 Capability `parallel`. Fixture `par`. API: `Parallel`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Parallel(data=par, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes")
 ```
 
-![Four axes, Python](man/figures/readme-m6/parallel-minimal-py.png)
+![Four axes, Python / Polars](man/figures/readme-m6/parallel-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes")
 ```
 
-![Four axes, R](man/figures/readme-m6/parallel-minimal-r.png)
+![Four axes, R / data.table](man/figures/readme-m6/parallel-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
 
@@ -2226,21 +2751,27 @@ chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", 
 
 Capability `parallel`. Fixture `par_group`. API: `Parallel`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", group="cohort", title="Axes")
 ```
 
-![One series per cohort, Python](man/figures/readme-m6/parallel-group-py.png)
+![One series per cohort, Python / Polars](man/figures/readme-m6/parallel-group-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", group="cohort", title="Axes")
 ```
 
-![One series per cohort, R](man/figures/readme-m6/parallel-group-r.png)
+![One series per cohort, R / data.table](man/figures/readme-m6/parallel-group-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
 
@@ -2253,143 +2784,487 @@ display="grid" builds one chart per cohort. group without display keeps those co
 
 Capability `parallel`. Fixture `par_group`. API: `Parallel`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes", group="cohort", display="grid")
 ```
 
-![One panel per cohort, Python](man/figures/readme-m6/parallel-facet-py.png)
+![One panel per cohort, Python / Polars](man/figures/readme-m6/parallel-facet-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes", group="cohort", display="grid")
 ```
 
-![One panel per cohort, R](man/figures/readme-m6/parallel-facet-r.png)
+![One panel per cohort, R / data.table](man/figures/readme-m6/parallel-facet-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
 
 </details>
 
-## Diagnostics
+</details>
 
-<a id="diagnostics"></a>
-
-Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
-
-![Diagnostics](man/figures/readme-m6/diagnostics-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+<a id="candles"></a>
 
 <details>
-<summary>Residuals</summary>
+<summary>Candles</summary>
 
-Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+Each category has one open, close, low, and high. The chart does not repair an incomplete session.
 
-**Python**
+<details>
+<summary>Supplied sessions</summary>
+
+Capability `candles`. Fixture `candles`. API: `Candles`.
+
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals")
+chart = vi.Candles(data=candles, x="day", title="Sessions")
 ```
 
-![Residuals, Python](man/figures/readme-m6/diagnostics-minimal-py.png)
-
-**R**
-
-```r
-chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals")
-```
-
-![Residuals, R](man/figures/readme-m6/diagnostics-minimal-r.png)
-
-[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+![Supplied sessions, Python / Polars](man/figures/readme-m6/candles-minimal-py.png)
 
 </details>
 
 <details>
-<summary>Named residual axis</summary>
-
-Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
-
-**Python**
-
-```python
-chart = vi.Diagnostics(data=diag, x="fitted", y="residual", kind="residuals", title="Residuals").customize(x_label="Fitted", y_label="Residual")
-```
-
-![Named residual axis, Python](man/figures/readme-m6/diagnostics-common-py.png)
-
-**R**
+<summary>R / data.table</summary>
 
 ```r
-chart <- vi_customize(Diagnostics(diag, x="fitted", y="residual", kind="residuals", title="Residuals"), x_label="Fitted", y_label="Residual")
+chart <- Candles(candles, x="day", title="Sessions")
 ```
 
-![Named residual axis, R](man/figures/readme-m6/diagnostics-common-r.png)
+![Supplied sessions, R / data.table](man/figures/readme-m6/candles-minimal-r.png)
 
-[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+</details>
+
+[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Native point size</summary>
+<summary>Named axis</summary>
 
-Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+Capability `candles`. Fixture `candles`. API: `Candles`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", native={"series": [{"symbolSize": 16}]})
+chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="Price")
 ```
 
-![Native point size, Python](man/figures/readme-m6/diagnostics-advanced-py.png)
-
-**R**
-
-```r
-chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=list(series=list(list(symbolSize=16))))
-```
-
-![Native point size, R](man/figures/readme-m6/diagnostics-advanced-r.png)
-
-[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+![Named axis, Python / Polars](man/figures/readme-m6/candles-common-py.png)
 
 </details>
 
-## Surface, points, paths, and vectors
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Price")
+```
+
+![Named axis, R / data.table](man/figures/readme-m6/candles-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>One panel per book</summary>
+
+Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused.
+
+Capability `candles`. Fixture `candles_book`. API: `Candles`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", display="grid")
+```
+
+![One panel per book, Python / Polars](man/figures/readme-m6/candles-facet-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Candles(candles_book, x="day", title="Sessions", group="book", display="grid")
+```
+
+![One panel per book, R / data.table](man/figures/readme-m6/candles-facet-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="radar"></a>
+
+<details>
+<summary>Radar</summary>
+
+One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
+
+<details>
+<summary>Two profiles</summary>
+
+Capability `radar`. Fixture `radar`. API: `Radar`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles")
+```
+
+![Two profiles, Python / Polars](man/figures/readme-m6/radar-minimal-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles")
+```
+
+![Two profiles, R / data.table](man/figures/readme-m6/radar-minimal-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Radar](#radar) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>A named theme</summary>
+
+Capability `radar`. Fixture `radar`. API: `Radar`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", theme="editorial")
+```
+
+![A named theme, Python / Polars](man/figures/readme-m6/radar-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles", theme="editorial")
+```
+
+![A named theme, R / data.table](man/figures/readme-m6/radar-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Radar](#radar) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>A wider native radius</summary>
+
+At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display="grid" when each group should be its own chart.
+
+Capability `radar`. Fixture `radar`. API: `Radar`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", native={"radar": {"radius": "68%"}})
+```
+
+![A wider native radius, Python / Polars](man/figures/readme-m6/radar-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles", native=list(radar=list(radius="68%")))
+```
+
+![A wider native radius, R / data.table](man/figures/readme-m6/radar-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Radar](#radar) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="ternary"></a>
+
+<details>
+<summary>Ternary</summary>
+
+a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
+
+<details>
+<summary>Supplied components</summary>
+
+Capability `ternary`. Fixture `tern`. API: `Ternary`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Compositions")
+```
+
+![Supplied components, Python / Polars](man/figures/readme-m6/ternary-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Ternary(tern, a="a", b="b", c="c", title="Compositions")
+```
+
+![Supplied components, R / data.table](man/figures/readme-m6/ternary-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Ternary](#ternary) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Named compositions</summary>
+
+Capability `ternary`. Fixture `tern`. API: `Ternary`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Ternary(data=tern, a="a", b="b", c="c", id="name", title="Compositions")
+```
+
+![Named compositions, Python / Polars](man/figures/readme-m6/ternary-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Ternary(tern, a="a", b="b", c="c", id="name", title="Compositions")
+```
+
+![Named compositions, R / data.table](man/figures/readme-m6/ternary-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Ternary](#ternary) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Corner labels you choose</summary>
+
+labels names the three corners. Python theme= and R design= select the same installed design.
+
+Capability `ternary`. Fixture `tern`. API: `Ternary`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Ternary(data=tern, a="a", b="b", c="c", labels=["Roast", "Water", "Milk"], title="Compositions", theme="editorial")
+```
+
+![Corner labels you choose, Python / Polars](man/figures/readme-m6/ternary-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Ternary(tern, a="a", b="b", c="c", labels=c("Roast", "Water", "Milk"), title="Compositions", design="editorial")
+```
+
+![Corner labels you choose, R / data.table](man/figures/readme-m6/ternary-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Ternary](#ternary) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="vectors"></a>
+
+<details>
+<summary>Planar vectors</summary>
+
+Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
+
+<details>
+<summary>Supplied endpoints</summary>
+
+Capability `vectors`. Fixture `plane`. API: `Vectors`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
+```
+
+![Supplied endpoints, Python / Polars](man/figures/readme-m6/vectors-planar-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
+```
+
+![Supplied endpoints, R / data.table](man/figures/readme-m6/vectors-planar-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Planar vectors](#vectors) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Named vectors</summary>
+
+id is a supplied name. It is not computed from the endpoints.
+
+Capability `vectors`. Fixture `plane`. API: `Vectors`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Vectors(data=plane.with_columns(id=pl.Series(["a", "b", "c", "d"])), x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")
+```
+
+![Named vectors, Python / Polars](man/figures/readme-m6/vectors-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Vectors(copy(plane)[, id := c("a", "b", "c", "d")], x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")
+```
+
+![Named vectors, R / data.table](man/figures/readme-m6/vectors-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Planar vectors](#vectors) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>An explicit theme</summary>
+
+Python names the installed design with theme=. R Vectors takes design= for that same name. Omitting either one applies nocturne.
+
+Capability `vectors`. Fixture `plane`. API: `Vectors`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", theme="editorial")
+```
+
+![An explicit theme, Python / Polars](man/figures/readme-m6/vectors-theme-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", design="editorial")
+```
+
+![An explicit theme, R / data.table](man/figures/readme-m6/vectors-theme-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Planar vectors](#vectors) · [API index](#public-api-index)
+
+</details>
+
+</details>
 
 <a id="surface"></a>
 
-Scientific geometry uses the coordinates you supply. Python Path3D is one trajectory. R vi_path_3d requires a path column. Planar vectors and the surface board are R constructors.
+<details>
+<summary>Surface, points, and paths</summary>
 
-![Surface, points, paths, and vectors](man/figures/readme-m6/surface-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
 <details>
 <summary>Surface</summary>
 
 Capability `surface3d`. Fixture `surf`. API: `Surface3D`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Grid")
 ```
 
-![Surface, Python](man/figures/readme-m6/surface-minimal-py.png)
+![Surface, Python / Polars](man/figures/readme-m6/surface-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")
 ```
 
-![Surface, R](man/figures/readme-m6/surface-minimal-r.png)
+![Surface, R / data.table](man/figures/readme-m6/surface-minimal-r.png)
 
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+</details>
+
+[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
 
 </details>
 
@@ -2398,171 +3273,278 @@ chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")
 
 Capability `points3d`. Fixture `surf`. API: `Points3D`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")
 ```
 
-![Points in three dimensions, Python](man/figures/readme-m6/points3d-common-py.png)
+![Points in three dimensions, Python / Polars](man/figures/readme-m6/points3d-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")
 ```
 
-![Points in three dimensions, R](man/figures/readme-m6/points3d-common-r.png)
+![Points in three dimensions, R / data.table](man/figures/readme-m6/points3d-common-r.png)
 
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+</details>
+
+[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>One supplied path</summary>
+<summary>Named paths in a supplied order</summary>
 
-Python treats the row order as one trajectory. R requires the path column.
+path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices.
 
-Capability `path3d`. Fixture `surf`. API: `Path3D`.
+Capability `path3d`. Fixture `path_course`. API: `Path3D`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Path3D(data=surf, x="x", y="y", z="z", title="Path")
+chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")
 ```
 
-![One supplied path, Python](man/figures/readme-m6/path3d-advanced-py.png)
-
-**R**
-
-```r
-chart <- vi_path_3d(surf_path, x="x", y="y", z="z", path="path", title="Path")
-```
-
-![One supplied path, R](man/figures/readme-m6/path3d-advanced-r.png)
-
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+![Named paths in a supplied order, Python / Polars](man/figures/readme-m6/path3d-advanced-py.png)
 
 </details>
 
 <details>
-<summary>One 3D vector</summary>
+<summary>R / data.table</summary>
+
+```r
+chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")
+```
+
+![Named paths in a supplied order, R / data.table](man/figures/readme-m6/path3d-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>3D vectors</summary>
 
 Capability `vectors3d`. Fixture `vecs`. API: `Vectors3D`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vector")
+chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")
 ```
 
-![One 3D vector, Python](man/figures/readme-m6/vectors3d-py.png)
-
-**R**
-
-```r
-chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vector")
-```
-
-![One 3D vector, R](man/figures/readme-m6/vectors3d-r.png)
-
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+![3D vectors, Python / Polars](man/figures/readme-m6/vectors3d-py.png)
 
 </details>
 
 <details>
-<summary>Planar vectors</summary>
-
-Planar vectors are an R constructor.
-
-Capability `vectors`. Fixture `plane`. API: `Vectors`.
-
-**R**
+<summary>R / data.table</summary>
 
 ```r
-chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
+chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")
 ```
 
-![Planar vectors, R](man/figures/readme-m6/vectors-planar-r.png)
+![3D vectors, R / data.table](man/figures/readme-m6/vectors3d-r.png)
 
-Python does not offer this call. The note above is the difference.
+</details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
 
 </details>
 
 <details>
 <summary>Surface and two sections</summary>
 
-SurfaceViews is the R board: the surface plus the supplied sections.
+The board is the supplied grid plus the cuts at the first x and the first y. Absent cells stay gaps.
 
 Capability `surface-views`. Fixture `surf`. API: `SurfaceViews`.
 
-**R**
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.SurfaceViews(data=surf, x="x", y="y", z="z")
+```
+
+![Surface and two sections, Python / Polars](man/figures/readme-m6/surface-views-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- SurfaceViews(surf, x="x", y="y", z="z")
 ```
 
-![Surface and two sections, R](man/figures/readme-m6/surface-views-r.png)
+![Surface and two sections, R / data.table](man/figures/readme-m6/surface-views-r.png)
 
-Python does not offer this call. The note above is the difference.
+</details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="bar3d"></a>
+
+<details>
+<summary>Bar3D</summary>
+
+Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
+
+<details>
+<summary>Supplied heights</summary>
+
+Capability `bar3d`. Fixture `bars3d`. API: `Bar3D`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights")
+```
+
+![Supplied heights, Python / Polars](man/figures/readme-m6/bar3d-minimal-py.png)
 
 </details>
 
 <details>
-<summary>Ternary composition</summary>
-
-Ternary is R-only. a, b, and c are the supplied components.
-
-Capability `ternary`. Fixture `tern`. API: `Ternary`.
-
-**R**
+<summary>R / data.table</summary>
 
 ```r
-chart <- Ternary(tern, a="a", b="b", c="c")
+chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights")
 ```
 
-![Ternary composition, R](man/figures/readme-m6/ternary-r.png)
-
-Python does not offer this call. The note above is the difference.
-
-[Chart gallery](#chart-gallery) · [Surface, points, paths, and vectors](#surface) · [API index](#public-api-index)
+![Supplied heights, R / data.table](man/figures/readme-m6/bar3d-minimal-r.png)
 
 </details>
 
-## Network and Sankey
+[Chart gallery](#chart-gallery) · [Bar3D](#bar3d) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Named bars</summary>
+
+Capability `bar3d`. Fixture `bars3d`. API: `Bar3D`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", id="name", title="Heights")
+```
+
+![Named bars, Python / Polars](man/figures/readme-m6/bar3d-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Bar3D(bars3d, x="x", y="y", z="z", id="name", title="Heights")
+```
+
+![Named bars, R / data.table](man/figures/readme-m6/bar3d-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Bar3D](#bar3d) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>An explicit theme</summary>
+
+The picture is a WebGL view. A static image export of the GL layer can be blank in some browsers; the page itself is the chart.
+
+Capability `bar3d`. Fixture `bars3d`. API: `Bar3D`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")
+```
+
+![An explicit theme, Python / Polars](man/figures/readme-m6/bar3d-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")
+```
+
+![An explicit theme, R / data.table](man/figures/readme-m6/bar3d-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Bar3D](#bar3d) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Relationships and hierarchies
+
+<a id="relationships"></a>
+
+Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.
+
+[Network and Sankey](#network) [Chord](#chord) [Treemap and sunburst](#hierarchy) [Tree](#tree) [Scene](#scene)
 
 <a id="network"></a>
 
+<details>
+<summary>Network and Sankey</summary>
+
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
-
-![Network and Sankey](man/figures/readme-m6/network-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Supplied routes</summary>
 
 Capability `network`. Fixture `nodes`. API: `Network`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Network(nodes, links, title="Links")
 ```
 
-![Supplied routes, Python](man/figures/readme-m6/network-minimal-py.png)
+![Supplied routes, Python / Polars](man/figures/readme-m6/network-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Network(nodes, links, title="Links")
 ```
 
-![Supplied routes, R](man/figures/readme-m6/network-minimal-r.png)
+![Supplied routes, R / data.table](man/figures/readme-m6/network-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
 
@@ -2573,21 +3555,27 @@ chart <- Network(nodes, links, title="Links")
 
 Capability `network`. Fixture `nodes`. API: `Network`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Network(nodes, links, value="value", layout="circular", title="Links")
 ```
 
-![Weights on a circle, Python](man/figures/readme-m6/network-common-py.png)
+![Weights on a circle, Python / Polars](man/figures/readme-m6/network-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Network(nodes, links, weight="value", layout="circular", title="Links")
 ```
 
-![Weights on a circle, R](man/figures/readme-m6/network-common-r.png)
+![Weights on a circle, R / data.table](man/figures/readme-m6/network-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
 
@@ -2598,81 +3586,383 @@ chart <- Network(nodes, links, weight="value", layout="circular", title="Links")
 
 Capability `sankey`. Fixture `links`. API: `Sankey`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Sankey(data=links, source="source", target="target", value="value", title="Flow")
 ```
 
-![Sankey, Python](man/figures/readme-m6/sankey-advanced-py.png)
+![Sankey, Python / Polars](man/figures/readme-m6/sankey-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Sankey(links, source="source", target="target", value="value", title="Flow")
 ```
 
-![Sankey, R](man/figures/readme-m6/sankey-advanced-r.png)
+![Sankey, R / data.table](man/figures/readme-m6/sankey-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
 
 </details>
 
-## Scene
+</details>
 
-<a id="scene"></a>
-
-A scene places the supplied process. Relationship endpoints must exist on the node table.
-
-![Scene](man/figures/readme-m6/scene-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+<a id="chord"></a>
 
 <details>
-<summary>Nodes and routes</summary>
+<summary>Chord</summary>
 
-Capability `scene`. Fixture `nodes`. API: `Scene`.
+Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
 
-**Python**
+<details>
+<summary>Supplied exchanges</summary>
+
+Every endpoint has to be a node id. A zero mass can sit beside a positive one. A negative mass is refused.
+
+Capability `chord`. Fixture `nodes`. API: `Chord`.
+
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Scene(nodes, links, title="Scene")
+chart = vi.Chord(nodes, links, title="Exchanges")
 ```
 
-![Nodes and routes, Python](man/figures/readme-m6/scene-minimal-py.png)
-
-**R**
-
-```r
-chart <- Scene(nodes, links, title="Scene")
-```
-
-![Nodes and routes, R](man/figures/readme-m6/scene-minimal-r.png)
-
-[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+![Supplied exchanges, Python / Polars](man/figures/readme-m6/chord-minimal-py.png)
 
 </details>
 
 <details>
-<summary>Show the supplied weight</summary>
+<summary>R / data.table</summary>
+
+```r
+chart <- Chord(nodes, links, title="Exchanges")
+```
+
+![Supplied exchanges, R / data.table](man/figures/readme-m6/chord-minimal-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Chord](#chord) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Two masses between the same desks</summary>
+
+hm-a and hm-b are both Harbor to Market. Distinct edge ids keep them as two ribbons. The chart does not add 12 and 4.
+
+Capability `chord`. Fixture `chord_edges`. API: `Chord`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchanges")
+```
+
+![Two masses between the same desks, Python / Polars](man/figures/readme-m6/chord-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchanges")
+```
+
+![Two masses between the same desks, R / data.table](man/figures/readme-m6/chord-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Chord](#chord) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>An explicit theme</summary>
+
+Python names the installed design with theme=. R Chord takes design= for that same name. group and display are refused. Build each chord, then compose with Display.
+
+Capability `chord`. Fixture `nodes`. API: `Chord`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Chord(nodes, links, title="Exchanges", theme="editorial")
+```
+
+![An explicit theme, Python / Polars](man/figures/readme-m6/chord-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Chord(nodes, links, title="Exchanges", design="editorial")
+```
+
+![An explicit theme, R / data.table](man/figures/readme-m6/chord-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Chord](#chord) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="hierarchy"></a>
+
+<details>
+<summary>Treemap and sunburst</summary>
+
+Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.
+
+<details>
+<summary>Treemap</summary>
+
+Capability `treemap`. Fixture `tree`. API: `Treemap`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree")
+```
+
+![Treemap, Python / Polars](man/figures/readme-m6/treemap-minimal-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Treemap(tree, roots="root", label="label", title="Tree")
+```
+
+![Treemap, R / data.table](man/figures/readme-m6/treemap-minimal-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Sunburst</summary>
+
+Capability `sunburst`. Fixture `tree`. API: `Sunburst`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Sunburst(data=tree, roots=["root"], label="label", title="Rings")
+```
+
+![Sunburst, Python / Polars](man/figures/readme-m6/sunburst-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Sunburst(tree, roots="root", label="label", title="Rings")
+```
+
+![Sunburst, R / data.table](man/figures/readme-m6/sunburst-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Treemap with a native tooltip</summary>
+
+Capability `treemap`. Fixture `tree`. API: `Treemap`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", native={"tooltip": {"formatter": "{b}: {c}"}})
+```
+
+![Treemap with a native tooltip, Python / Polars](man/figures/readme-m6/treemap-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(tooltip=list(formatter="{b}: {c}")))
+```
+
+![Treemap with a native tooltip, R / data.table](man/figures/readme-m6/treemap-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="tree"></a>
+
+<details>
+<summary>Tree</summary>
+
+Parent links are supplied. A missing parent is a root. Node values are annotations, not subtree totals. The layout is orthogonal or radial.
+
+<details>
+<summary>Parent links</summary>
+
+Capability `tree`. Fixture `tree`. API: `Tree`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", title="Menu")
+```
+
+![Parent links, Python / Polars](man/figures/readme-m6/tree-minimal-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Tree(tree, id="id", parent="parent", label="label", value="value", title="Menu")
+```
+
+![Parent links, R / data.table](man/figures/readme-m6/tree-minimal-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Tree](#tree) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Top to bottom</summary>
+
+Capability `tree`. Fixture `tree`. API: `Tree`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", orient="TB", title="Menu")
+```
+
+![Top to bottom, Python / Polars](man/figures/readme-m6/tree-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Tree(tree, id="id", parent="parent", label="label", value="value", orient="TB", title="Menu")
+```
+
+![Top to bottom, R / data.table](man/figures/readme-m6/tree-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Tree](#tree) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Radial layout</summary>
+
+orient is LR, RL, TB, or BT. layout is orthogonal or radial. A cycle or a parent that is not in the table is refused.
+
+Capability `tree`. Fixture `tree`. API: `Tree`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", layout="radial", title="Menu", theme="editorial")
+```
+
+![Radial layout, Python / Polars](man/figures/readme-m6/tree-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Tree(tree, id="id", parent="parent", label="label", value="value", layout="radial", title="Menu", theme="editorial")
+```
+
+![Radial layout, R / data.table](man/figures/readme-m6/tree-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Tree](#tree) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+<a id="scene"></a>
+
+<details>
+<summary>Scene</summary>
+
+A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
+
+<details>
+<summary>Layered ranks</summary>
+
+Layered placement is display geometry from the links. It is not a supplied coordinate.
 
 Capability `scene`. Fixture `nodes`. API: `Scene`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.Scene(nodes, links, value="value", title="Scene")
+chart = vi.Scene(nodes, links, layout="layered", title="Scene")
 ```
 
-![Show the supplied weight, Python](man/figures/readme-m6/scene-common-py.png)
+![Layered ranks, Python / Polars](man/figures/readme-m6/scene-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Scene(nodes, links, title="Scene")
+chart <- Scene(nodes, links, layout="layered", title="Scene")
 ```
 
-![Show the supplied weight, R](man/figures/readme-m6/scene-common-r.png)
+![Layered ranks, R / data.table](man/figures/readme-m6/scene-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
 
@@ -2681,60 +3971,251 @@ chart <- Scene(nodes, links, title="Scene")
 <details>
 <summary>Circular layout</summary>
 
-Python layout names include circular and force. R layout is supplied, layered, or NULL.
-
 Capability `scene`. Fixture `nodes`. API: `Scene`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")
 ```
 
-![Circular layout, Python](man/figures/readme-m6/scene-advanced-py.png)
+![Circular layout, Python / Polars](man/figures/readme-m6/scene-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Scene(nodes, links, layout="layered", title="Scene")
+chart <- Scene(nodes, links, layout="circular", title="Scene")
 ```
 
-![Circular layout, R](man/figures/readme-m6/scene-advanced-r.png)
+![Circular layout, R / data.table](man/figures/readme-m6/scene-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
 
 </details>
 
-## Transitions
+<details>
+<summary>Force layout</summary>
+
+Python's omitted layout is force when x and y are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise.
+
+Capability `scene`. Fixture `nodes`. API: `Scene`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Scene(nodes, links, value="value", layout="force", title="Scene")
+```
+
+![Force layout, Python / Polars](man/figures/readme-m6/scene-force-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Scene(nodes, links, layout="force", title="Scene")
+```
+
+![Force layout, R / data.table](man/figures/readme-m6/scene-force-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Supplied coordinates</summary>
+
+Supplied layout keeps the x and y on the node table. R reads those columns. Python names them with x and y.
+
+Capability `scene`. Fixture `scene_nodes`. API: `Scene`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Scene(scene_nodes, links, x="x", y="y", layout="supplied", title="Scene")
+```
+
+![Supplied coordinates, Python / Polars](man/figures/readme-m6/scene-supplied-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Scene(scene_nodes, links, layout="supplied", title="Scene")
+```
+
+![Supplied coordinates, R / data.table](man/figures/readme-m6/scene-supplied-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+
+</details>
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Temporal and dynamic visualization
+
+<a id="temporal"></a>
+
+Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.
+
+[Calendar](#calendar) [Transitions](#transitions) [Evolution](#evolution) [World](#world)
+
+<a id="calendar"></a>
+
+<details>
+<summary>Calendar</summary>
+
+Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
+
+<details>
+<summary>Supplied days</summary>
+
+Capability `calendar`. Fixture `calendar_days`. API: `Calendar`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January")
+```
+
+![Supplied days, Python / Polars](man/figures/readme-m6/calendar-minimal-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Calendar(calendar_days, date="day", value="n", title="January")
+```
+
+![Supplied days, R / data.table](man/figures/readme-m6/calendar-minimal-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Calendar](#calendar) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>An explicit month</summary>
+
+date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty.
+
+Capability `calendar`. Fixture `calendar_days`. API: `Calendar`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Calendar(data=calendar_days, date="day", value="n", date_range=["2026-01-01", "2026-01-31"], title="January", theme="editorial")
+```
+
+![An explicit month, Python / Polars](man/figures/readme-m6/calendar-common-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Calendar(calendar_days, date="day", value="n", date_range=c("2026-01-01", "2026-01-31"), title="January", theme="editorial")
+```
+
+![An explicit month, R / data.table](man/figures/readme-m6/calendar-common-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Calendar](#calendar) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>A native cell size</summary>
+
+Capability `calendar`. Fixture `calendar_days`. API: `Calendar`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January", native={"calendar": {"cellSize": [18, 18]}})
+```
+
+![A native cell size, Python / Polars](man/figures/readme-m6/calendar-advanced-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Calendar(calendar_days, date="day", value="n", title="January", native=list(calendar=list(cellSize=list(18, 18))))
+```
+
+![A native cell size, R / data.table](man/figures/readme-m6/calendar-advanced-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Calendar](#calendar) · [API index](#public-api-index)
+
+</details>
+
+</details>
 
 <a id="transitions"></a>
 
-Python Transitions is one directed chart, including a self-loop. Python TransitionBoard and R Transitions are the matrix-and-graph board. R can focus a state. Python's single chart does not take focus.
+<details>
+<summary>Transitions</summary>
 
-![Transitions](man/figures/readme-m6/transitions-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
 
 <details>
-<summary>Directed states</summary>
+<summary>One directed graph</summary>
 
-Capability `transitions`. Fixture `states`. API: `Transitions`.
+Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display="single".
 
-**Python**
+Capability `transitions`. Fixture `states`. API: `Transitions`, `TransitionGraph`.
+
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Transitions(states, trans, value="value", title="States")
 ```
 
-![Directed states, Python](man/figures/readme-m6/transitions-minimal-py.png)
+![One directed graph, Python / Polars](man/figures/readme-m6/transitions-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Transitions(states, trans_r)
+chart <- Transitions(states, trans_r, display="single")
 ```
 
-![Directed states, R](man/figures/readme-m6/transitions-minimal-r.png)
+![One directed graph, R / data.table](man/figures/readme-m6/transitions-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
 
@@ -2743,81 +4224,147 @@ chart <- Transitions(states, trans_r)
 <details>
 <summary>Board</summary>
 
-The Python board and the R board are the paired calls. The minimal example above is Python's single graph; R Transitions is already a board.
+display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views.
 
 Capability `transitions`. Fixture `states`. API: `TransitionBoard`, `Transitions`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
-chart = vi.TransitionBoard(states, trans, value="value", title="States")
+chart = vi.Transitions(states, trans, value="value", display="board", title="States")
 ```
 
-![Board, Python](man/figures/readme-m6/transitions-common-py.png)
+![Board, Python / Polars](man/figures/readme-m6/transitions-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
-chart <- Transitions(states, trans_r, display="tabs")
+chart <- Transitions(states, trans_r, display="board")
 ```
 
-![Board, R](man/figures/readme-m6/transitions-common-r.png)
+![Board, R / data.table](man/figures/readme-m6/transitions-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Focus one state on the R board</summary>
+<summary>Focus one state</summary>
 
-focus is an R board argument.
+focus must be a supplied state id. On a board, the same argument highlights that state in the views.
 
 Capability `transitions`. Fixture `states`. API: `Transitions`.
 
-**R**
+<details>
+<summary>Python / Polars</summary>
 
-```r
-chart <- Transitions(states, trans_r, focus="a")
+```python
+chart = vi.Transitions(states, trans, value="value", focus="a", title="States")
 ```
 
-![Focus one state on the R board, R](man/figures/readme-m6/transitions-advanced-r.png)
+![Focus one state, Python / Polars](man/figures/readme-m6/transitions-focus-py.png)
 
-Python does not offer this call. The note above is the difference.
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Transitions(states, trans_r, display="single", focus="a")
+```
+
+![Focus one state, R / data.table](man/figures/readme-m6/transitions-focus-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
 
 </details>
 
-## Evolution
+<details>
+<summary>Save the graph and reopen it</summary>
+
+The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot.
+
+Capability `transitions`. Fixture `states`. API: `Transitions`, `open_chart`, `vi_open`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import tempfile
+from pathlib import Path
+chart = vi.Transitions(states, trans, value="value", title="States")
+folder = Path(tempfile.mkdtemp())
+chart.save(folder / "states.vi")
+chart = vi.open_chart(folder / "states.vi")
+```
+
+![Save the graph and reopen it, Python / Polars](man/figures/readme-m6/transitions-reopen-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Transitions(states, trans_r, display="single")
+folder <- tempfile()
+dir.create(folder)
+archive <- file.path(folder, "states.rds")
+vi_save(chart, archive)
+chart <- vi_open(archive)
+```
+
+![Save the graph and reopen it, R / data.table](man/figures/readme-m6/transitions-reopen-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
+
+</details>
+
+</details>
 
 <a id="evolution"></a>
 
+<details>
+<summary>Evolution</summary>
+
 Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
-
-![Evolution](man/figures/readme-m6/evolution-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Supplied states</summary>
 
 Capability `evolution`. Fixture `evo`. API: `Evolution`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States")
 ```
 
-![Supplied states, Python](man/figures/readme-m6/evolution-minimal-py.png)
+![Supplied states, Python / Polars](man/figures/readme-m6/evolution-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")
 ```
 
-![Supplied states, R](man/figures/readme-m6/evolution-minimal-r.png)
+![Supplied states, R / data.table](man/figures/readme-m6/evolution-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
 
@@ -2828,21 +4375,27 @@ chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")
 
 Capability `evolution`. Fixture `evo`. API: `Evolution`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")
 ```
 
-![A bar player with a slower interval, Python](man/figures/readme-m6/evolution-common-py.png)
+![A bar player with a slower interval, Python / Polars](man/figures/readme-m6/evolution-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Evolution(evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")
 ```
 
-![A bar player with a slower interval, R](man/figures/readme-m6/evolution-common-r.png)
+![A bar player with a slower interval, R / data.table](man/figures/readme-m6/evolution-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
 
@@ -2855,35 +4408,40 @@ emphasize='change' rings a point whose supplied value differs from the previous 
 
 Capability `evolution`. Fixture `panel`. API: `Evolution`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")
 ```
 
-![Emphasize values that differ from the previous state, Python](man/figures/readme-m6/evolution-advanced-py.png)
+![Emphasize values that differ from the previous state, Python / Polars](man/figures/readme-m6/evolution-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")
 ```
 
-![Emphasize values that differ from the previous state, R](man/figures/readme-m6/evolution-advanced-r.png)
+![Emphasize values that differ from the previous state, R / data.table](man/figures/readme-m6/evolution-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
 
 </details>
 
-## World
+</details>
 
 <a id="world"></a>
 
+<details>
+<summary>World</summary>
+
 A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
-
-![World](man/figures/readme-m6/world-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Two views, one table</summary>
@@ -2892,23 +4450,29 @@ This call keeps one scenario, so each counter is a single row in a month. The ne
 
 Capability `world`. Fixture `panel`. API: `World`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 base = panel.filter(pl.col("scenario") == "base")
 chart = vi.World(base, vi.Lines(data=base, x="region", y="amount", title="Takings"), vi.Bars(data=base, x="region", y="plan", title="Plan"), time="month", keys="region")
 ```
 
-![Two views, one table, Python](man/figures/readme-m6/world-minimal-py.png)
+![Two views, one table, Python / Polars](man/figures/readme-m6/world-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 base <- panel[scenario == "base"]
 chart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Bars(base, x="region", y="plan", title="Plan"), time="month", keys="region")
 ```
 
-![Two views, one table, R](man/figures/readme-m6/world-minimal-r.png)
+![Two views, one table, R / data.table](man/figures/readme-m6/world-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [World](#world) · [API index](#public-api-index)
 
@@ -2919,21 +4483,27 @@ chart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Ba
 
 Capability `world`. Fixture `panel`. API: `World`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Takings"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
 ```
 
-![Two scenarios, Python](man/figures/readme-m6/world-common-py.png)
+![Two scenarios, Python / Polars](man/figures/readme-m6/world-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Takings"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
 ```
 
-![Two scenarios, R](man/figures/readme-m6/world-common-r.png)
+![Two scenarios, R / data.table](man/figures/readme-m6/world-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [World](#world) · [API index](#public-api-index)
 
@@ -2946,56 +4516,77 @@ The guide reads the first supplied observation of each state. It does not add a 
 
 Capability `world`. Fixture `guide_frame`. API: `World`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.World(guide_frame, vi.Points(data=guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide={"heading": "heading", "text": "note", "xlim": ["xmin", "xmax"], "ylim": ["ymin", "ymax"], "point": ["px", "py", "plabel"]})
 ```
 
-![A guide on a numeric view, Python](man/figures/readme-m6/world-advanced-py.png)
+![A guide on a numeric view, Python / Polars](man/figures/readme-m6/world-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- vi_world(guide_frame, Points(guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide=list(heading="heading", text="note", xlim=c("xmin", "xmax"), ylim=c("ymin", "ymax"), point=c("px", "py", "plabel")))
 ```
 
-![A guide on a numeric view, R](man/figures/readme-m6/world-advanced-r.png)
+![A guide on a numeric view, R / data.table](man/figures/readme-m6/world-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [World](#world) · [API index](#public-api-index)
 
 </details>
 
-## Display, tabs, and sections
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Composition and display
 
 <a id="composition"></a>
 
+group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.
+
+[Display, tabs, and sections](#composition)
+
+<a id="composition"></a>
+
+<details>
+<summary>Display, tabs, and sections</summary>
+
 Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.
-
-![Display, tabs, and sections](man/figures/readme-m6/display-minimal-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Two charts</summary>
 
 Capability `display`. Fixture `sales`. API: `Display`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Takings", "Plan"])
 ```
 
-![Two charts, Python](man/figures/readme-m6/display-minimal-py.png)
+![Two charts, Python / Polars](man/figures/readme-m6/display-minimal-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)
 ```
 
-![Two charts, R](man/figures/readme-m6/display-minimal-r.png)
+![Two charts, R / data.table](man/figures/readme-m6/display-minimal-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
 
@@ -3006,21 +4597,27 @@ chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sale
 
 Capability `display`. Fixture `sales`. API: `Display`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
 ```
 
-![A named layout, Python](man/figures/readme-m6/display-common-py.png)
+![A named layout, Python / Polars](man/figures/readme-m6/display-common-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
 ```
 
-![A named layout, R](man/figures/readme-m6/display-common-r.png)
+![A named layout, R / data.table](man/figures/readme-m6/display-common-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
 
@@ -3033,23 +4630,29 @@ This edits placement on the retained display. The charts stay the same objects. 
 
 Capability `display`. Fixture `sales`. API: `Display`, `relayout`, `vi_relayout`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
 chart = board.relayout(layout=["main", "side"], widths=None)
 ```
 
-![Stack the same two charts, Python](man/figures/readme-m6/display-relayout-py.png)
+![Stack the same two charts, Python / Polars](man/figures/readme-m6/display-relayout-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 board <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
 chart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)
 ```
 
-![Stack the same two charts, R](man/figures/readme-m6/display-relayout-r.png)
+![Stack the same two charts, R / data.table](man/figures/readme-m6/display-relayout-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
 
@@ -3062,37 +4665,52 @@ Python edit_view also accepts a zero-based index. R vi_edit_view accepts a one-b
 
 Capability `display`. Fixture `sales`. API: `Tabs`, `Sections`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Takings", "Plan"])
 chart = chart.edit_view("Takings", y_label="Takings")
 ```
 
-![Tabs, then edit one view, Python](man/figures/readme-m6/tabs-advanced-py.png)
+![Tabs, then edit one view, Python / Polars](man/figures/readme-m6/tabs-advanced-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Takings", "Plan"))
 chart <- vi_edit_view(chart, list("Takings"), y_label="Takings")
 ```
 
-![Tabs, then edit one view, R](man/figures/readme-m6/tabs-advanced-r.png)
+![Tabs, then edit one view, R / data.table](man/figures/readme-m6/tabs-advanced-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
 
 </details>
 
-## Lifecycle, discovery, parameters, and themes
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+
+## Customization and advanced APIs
+
+<a id="advanced"></a>
+
+Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.
+
+[Lifecycle, discovery, parameters, and themes](#lifecycle)
 
 <a id="lifecycle"></a>
 
+<details>
+<summary>Lifecycle, discovery, parameters, and themes</summary>
+
 The same chart object is what you customize, save, and reopen.
-
-![Lifecycle, discovery, parameters, and themes](man/figures/readme-m6/lifecycle-py.png)
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Create, customize, navigate, select, save, reopen, export</summary>
@@ -3101,7 +4719,8 @@ Python LiveSession.select uses the tokens from selection_keys. R vi_select sends
 
 Capability `lifecycle`. Fixture `sales`. API: `Lines`, `customize`, `navigate`, `selection_keys`, `save`, `open_chart`, `export`, `vi_save`, `vi_open`, `vi_navigate`, `vi_selection`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import tempfile
@@ -3118,9 +4737,12 @@ chart = chart.customize(title="After reopen")
 chart.export(folder / "amounts.html")
 ```
 
-![Create, customize, navigate, select, save, reopen, export, Python](man/figures/readme-m6/lifecycle-py.png)
+![Create, customize, navigate, select, save, reopen, export, Python / Polars](man/figures/readme-m6/lifecycle-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 chart <- Lines(sales, x="month", y="amount", title="Counter takings")
@@ -3136,7 +4758,9 @@ chart <- vi_customize(chart, title="After reopen")
 vi_save(chart, file.path(folder, "amounts.html"))
 ```
 
-![Create, customize, navigate, select, save, reopen, export, R](man/figures/readme-m6/lifecycle-r.png)
+![Create, customize, navigate, select, save, reopen, export, R / data.table](man/figures/readme-m6/lifecycle-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
 
@@ -3147,7 +4771,8 @@ vi_save(chart, file.path(folder, "amounts.html"))
 
 Capability `discovery`. Fixture `none`. API: `discover`, `capabilities`, `vi_discover`, `vi_capabilities`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 guide = vi.discover()
@@ -3155,13 +4780,18 @@ cards = vi.discover("compare amounts across regions", limit=3)
 catalog = vi.capabilities("line")
 ```
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 guide <- vi_discover()
 cards <- vi_discover("compare amounts across regions", limit=3, executable=TRUE, compact=TRUE)
 catalog <- vi_capabilities(search="line")
 ```
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
 
@@ -3170,11 +4800,12 @@ catalog <- vi_capabilities(search="line")
 <details>
 <summary>Read a parameter, then keep an unknown native property</summary>
 
-A native property that is absent from the basis tables stays on the option. High-level arguments that are not in the function signature are still refused.
+This is the pass-through for a name the basis tables do not list. Ordinary titles, labels, legends, and zoom use customize. Known ECharts fields use native with their real names, as in the chart examples.
 
 Capability `config`. Fixture `sales`. API: `config_parameters`, `config_parameter`, `config_diagnose`, `vi_config_parameters`, `vi_config_parameter`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 lines = vi.config_parameters("lines")
@@ -3184,7 +4815,10 @@ kept = chart.option["viReadmeProbe"]
 diagnosis = vi.config_diagnose(chart.option)
 ```
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 lines <- vi_config_parameters("lines")
@@ -3193,6 +4827,8 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=lis
 diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 ```
 
+</details>
+
 [Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
 
 </details>
@@ -3200,27 +4836,33 @@ diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 <details>
 <summary>Use an installed theme by name</summary>
 
-The design registry is the installed theme list. R also still accepts the legacy presets report, midnight, paper, and presentation. Bars, Lines, Areas, and Points default to theme="report" in R. Pass nocturne, studio, editorial, aurora, copper, or ink when you want one of the registry themes. Custom theme authoring stays with the theme work documented in THEMES.md.
+Omitting theme and design applies nocturne. Naming theme="nocturne" is the same installed design. Legacy presets report, midnight, paper, and presentation are accepted when you pass them. They are not the omitted-argument first call. studio is one registry theme, not the default.
 
 Capability `theme`. Fixture `sales`. API: `theme`, `designs`, `Lines`, `vi_theme`, `vi_designs`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 installed = list(vi.designs().inspect())
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ```
 
-![Use an installed theme by name, Python](man/figures/readme-m6/theme-installed-py.png)
+![Use an installed theme by name, Python / Polars](man/figures/readme-m6/theme-installed-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 installed <- names(vi_designs()$entries)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ```
 
-![Use an installed theme by name, R](man/figures/readme-m6/theme-installed-r.png)
+![Use an installed theme by name, R / data.table](man/figures/readme-m6/theme-installed-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
 
@@ -3233,7 +4875,8 @@ Python chart.update replaces the retained table and keeps the recipe. R vi_updat
 
 Capability `update`. Fixture `sales`. API: `update`, `vi_update`.
 
-**Python**
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
@@ -3241,20 +4884,29 @@ revised = sales.with_columns(pl.col("amount") + 1)
 chart = chart.update(revised, title="Revised takings")
 ```
 
-![Replace the table and keep editing, Python](man/figures/readme-m6/update-continue-py.png)
+![Replace the table and keep editing, Python / Polars](man/figures/readme-m6/update-continue-py.png)
 
-**R**
+</details>
+
+<details>
+<summary>R / data.table</summary>
 
 ```r
 revised <- copy(sales)[, amount := amount + 1]
 chart <- Lines(revised, x="month", y="amount", title="Revised takings")
 ```
 
-![Replace the table and keep editing, R](man/figures/readme-m6/update-continue-r.png)
+![Replace the table and keep editing, R / data.table](man/figures/readme-m6/update-continue-r.png)
+
+</details>
 
 [Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
 
 </details>
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
 ## Parameter discovery
 
@@ -3267,13 +4919,13 @@ Shared basis tables list the parameter, the accepted type, the constraints, the 
 - [Common ECharts surface](inst/config/basis/1.0.0/common/parameters.csv)
 - Family tables: [lines](inst/config/basis/1.0.0/lines/parameters.csv), [bars](inst/config/basis/1.0.0/bars/parameters.csv), [areas](inst/config/basis/1.0.0/areas/parameters.csv), [points](inst/config/basis/1.0.0/points/parameters.csv), [heatmap](inst/config/basis/1.0.0/heatmap/parameters.csv), [candles](inst/config/basis/1.0.0/candles/parameters.csv), [forest](inst/config/basis/1.0.0/forest/parameters.csv)
 
-Ordinary customization is `customize` / `vi_customize`: title, axis names, legend, zoom, labels, font, background. You do not need a native ECharts object for those.
+Ordinary customization is `customize` / `vi_customize`: title, axis names, legend, zoom, labels, font, background, and theme. You do not need a native ECharts object for those.
 
-Native customization is the `native` argument. Known properties are checked when you ask for a diagnosis. A property the tables do not list, such as `viReadmeProbe` in the examples above, remains on the option.
+Native customization is the `native` argument. Use a real ECharts field, such as `legend.itemGap` or `tooltip.confine`. Known properties are checked when you ask for a diagnosis. A property the tables do not list stays on the option. The parameter example keeps `viReadmeProbe` for that case only.
 
-The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes).
+The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes). Passing one of those legacy names selects it. Omitting theme does not.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
 ## Themes
 
@@ -3281,17 +4933,17 @@ The high-level theme row in `vi/parameters.csv` still names the legacy presets `
 
 Installed design-registry themes: `studio`, `nocturne`, `editorial`, `aurora`, `copper`, `ink`, `laboratory`, `fieldnotes`, `blueprint`, `observatory`, `clinical`, `journal`, `gazette`, `folio`, `atlas`, `letterpress`, `contrast-light`, `contrast-dark`, `signal`, `vellum`, `swiss`, `graphite`, `silence`, `porcelain`, `linen`, `arctic`, `slate`, `velvet`, `ember`, `circuit`, `bauhaus`, `orchid`.
 
-Use `theme="nocturne"` on a Python chart, or `theme="nocturne"` on an R chart. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a theme. `vi.designs().inspect()` and `vi_designs()` list what is installed. Save and reopen a theme as JSON through those APIs.
+Omit `theme` and both languages apply `nocturne`. Pass `theme="nocturne"`, `theme="studio"`, or any other name from the list above to select it. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a reusable theme. `chart.customize(theme="editorial")` and `vi_customize(chart, theme="editorial")` change the theme on the retained chart. Explicit `native` fields are merged after that paint, so a field you set stays.
 
-R `Bars`, `Lines`, `Areas`, and `Points` still default to the legacy preset `report`. `vi_theme()` without `extends` or `colors` still builds `report`, `midnight`, `paper`, or `presentation`.
+The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets.
 
-Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md), including the installed gallery there. This README does not keep a second theme catalog.
+Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md). This README lists the names installed in the package it was built against.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
-## Lifecycle
+## Save, reopen, and live updates
 
-<a id="lifecycle"></a>
+<a id="save-reopen"></a>
 
 The lifecycle example above is the whole loop: create, customize, navigate, record selection identity, save the editable archive, reopen it, export HTML, and keep editing.
 
@@ -3311,33 +4963,30 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 
 `chart.update` / `vi_update` replaces the retained table. `group` and `display` on a constructor build one chart, or one independent chart per group. `Display`, `Tabs`, `Sections`, and `World` / `vi_world` compose charts you already built, including different families. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
 ## Language differences
 
 <a id="language-differences"></a>
 
-- R `Ternary`, `Vectors`, and `SurfaceViews` have no Python constructor.
-- R `vi_path_3d` requires a path column. Python `Path3D` uses row order as one trajectory.
-- R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls.
-- Python `Transitions` is one directed chart. `TransitionBoard` matches the R `Transitions` board. R `focus` is on that board.
-- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, and parallel coordinates keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, and funnels keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.
-- Python `Distribution(group=, display=)` can overlay supplied curves or build one chart per series. R `vi_distribution` draws one prepared series.
-- R transition tables use `from` and `to`. Python uses `source` and `target`.
-- Python scene layouts include `circular` and `force`. R scene layout is `supplied`, `layered`, or `NULL`.
+- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.
+- Python `Path3D` may omit `path` and follow row order as one trajectory. Naming `path` and `order` matches R `vi_path_3d`. R requires the path column.
+- Python transition columns are `source` and `target`. R's single graph reads `from` and `to`. Python's default display is the single graph. R's default display is the board. Both accept `focus`. Holding and population tables require a board.
+- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, parallel coordinates, and `Distribution` keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, funnels, radar, calendars, trees, 3D bars, ternary charts, and planar vectors keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.
+- Scene layout is `supplied`, `layered`, `circular`, or `force` in both languages. R `force` and `circular` accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes. Python's omitted layout is force when `x` and `y` are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise.
 - R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.
 - Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one.
 - Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.
 - Python `World` is R `vi_world`.
-- R boxes accept a supplied outlier table. The Python `Boxes` call draws the five numbers.
-- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, and transitions are not partitioned by group, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.
+- Both languages accept a supplied box-outlier table. That table cannot be combined with `group`. Build the chart, then compose it.
+- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, chords, and transitions are not partitioned by `group`, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.
 - The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.
 
 ## What is exported, and what is not a chart
 
 The public index below is every export. Lower-level `vi_*` builders remain public. The short constructors above are the ordinary way in.
 
-These catalog rows have no chart constructor here: map, radar, tree, pictorialBar, themeRiver, calendar, matrix, chord, globe, bar3D, graphGL, map3D, scatterGL, linesGL, flowGL. `data_only_option` returns a native option dictionary for a consumer that cannot execute JavaScript. `Forest` is the retained interval chart.
+Radar, Tree, Calendar, Bar3D, and Chord are public constructors in both languages. These catalog rows still have no chart constructor: map, pictorialBar, themeRiver, matrix, globe, graphGL, map3D, scatterGL, linesGL, flowGL. `data_only_option` returns a native option dictionary for a consumer that cannot execute JavaScript. `Forest` is the retained interval chart.
 
 ```python
 option = vi.data_only_option(forest, kind="interval", label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
@@ -3354,6 +5003,34 @@ Signatures below were read from the package this README was built against. Inter
 
 <details>
 <summary>Constructors and composition</summary>
+
+`Radar(dt=None, variables=None, bounds=None, label=None, *, data=None, title=None, group=None, display=None, **settings)`
+
+One supplied row per profile; each variable requires explicit (min,max).
+
+`Tree(dt=None, id='id', parent='parent', label=None, value=None, *, data=None, orient='LR', layout='orthogonal', title=None, group=None, display=None, **settings)`
+
+Explicit parent links; node values are annotations, never inferred subtree totals.
+
+`Calendar(dt=None, date=None, value=None, *, data=None, date_range=None, domain=None, title=None, group=None, display=None, **settings)`
+
+Supplied daily cells. Missing days are absent, not zero or aggregated.
+
+`Bar3D(dt=None, x=None, y=None, z=None, *, data=None, id=None, title=None, group=None, display=None, **settings)`
+
+Exact numeric bar locations and signed heights, with native zero baseline.
+
+`Ternary(dt: 'Any' = None, a: 'str' = None, b: 'str' = None, c: 'str' = None, *, data=None, id=None, labels=None, title='Supplied compositions', point_size=11, grid=True, color=None, metadata=None, group=None, display=None, **settings)`
+
+Draw caller-supplied fractional barycentric components without changing them.
+
+`Vectors(dt: 'Any' = None, x: 'str' = None, y: 'str' = None, xend: 'str' = None, yend: 'str' = None, *, data=None, id=None, title='Supplied vectors', group=None, display=None, metadata=None, **settings)`
+
+Draw exact supplied Cartesian origins and endpoints; never integrate a field.
+
+`SurfaceViews(dt: 'Any' = None, x=None, y=None, z=None, *, data=None, x_values=None, y_values=None, at_x=None, at_y=None, domain=None, columns=2, group=None, display=None, **settings)`
+
+Compose a supplied regular grid and exact cuts; absent cells remain gaps.
 
 `VIError(...)`
 
@@ -3391,7 +5068,9 @@ Supplied surface coordinates. ``Surface3D(data, x, y, z)`` names the table eithe
 
 `Points3D(dt: 'Any' = None, x: 'str | None' = None, y: 'str | None' = None, z: 'str | None' = None, *, data=None, symbol_size: 'float' = 18, title: 'str | None' = None, native: 'dict | None' = None, **settings) -> 'Chart'`
 
-`Path3D(dt: 'Any' = None, x: 'str | None' = None, y: 'str | None' = None, z: 'str | None' = None, *, data=None, title: 'str | None' = None, native: 'dict | None' = None, **settings) -> 'Chart'`
+`Path3D(dt: 'Any' = None, x: 'str | None' = None, y: 'str | None' = None, z: 'str | None' = None, *, data=None, path: 'str | list[str] | None' = None, order: 'str | None' = None, title: 'str | None' = None, native: 'dict | None' = None, **settings) -> 'Chart'`
+
+Explicit supplied trajectories; rows within each path stay supplied unless order is named.
 
 `Vectors3D(dt: 'Any' = None, x: 'str | None' = None, y: 'str | None' = None, z: 'str | None' = None, xend: 'str | None' = None, yend: 'str | None' = None, zend: 'str | None' = None, *, data=None, id: 'str | None' = None, title=None, **settings) -> 'Chart'`
 
@@ -3405,7 +5084,7 @@ Represent supplied intervals with the common identity/tooltip lifecycle.
 
 Draw supplied density, histogram, or quantile coordinates.
 
-`Boxes(dt: 'Any' = None, LabelVar: 'str | None' = None, Lower: 'str | None' = None, Q1: 'str | None' = None, Median: 'str | None' = None, Q3: 'str | None' = None, Upper: 'str | None' = None, *, data=None, label: 'str | None' = None, lower: 'str | None' = None, q1: 'str | None' = None, median: 'str | None' = None, q3: 'str | None' = None, upper: 'str | None' = None, title=None, group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
+`Boxes(dt: 'Any' = None, LabelVar: 'str | None' = None, Lower: 'str | None' = None, Q1: 'str | None' = None, Median: 'str | None' = None, Q3: 'str | None' = None, Upper: 'str | None' = None, *, data=None, label: 'str | None' = None, lower: 'str | None' = None, q1: 'str | None' = None, median: 'str | None' = None, q3: 'str | None' = None, upper: 'str | None' = None, title=None, id: 'str | list[str] | None' = None, outliers: 'Any' = None, outlier_id: 'str | list[str] | None' = None, outlier_value: 'str' = 'value', group: 'str | None' = None, display: 'Any' = None, **settings) -> 'Chart'`
 
 Plot five supplied summaries. No quantiles or outliers are estimated.
 
@@ -3425,11 +5104,11 @@ Supplied OHLC. Missing rows stay gaps. Periods are not filled and no indicator i
 
 Supplied slice names and values. A hole is the inner radius. No share or total is computed.
 
-`Scene(nodes: 'Any', relationships: 'Any' = None, *, id: 'str' = 'id', label: 'str' = 'label', source: 'str' = 'source', target: 'str' = 'target', x: 'str | None' = None, y: 'str | None' = None, value: 'str | None' = None, layout: 'str | None' = None, title=None, selection_group: 'str | None' = None, **settings) -> 'Chart'`
+`Scene(nodes: 'Any', relationships: 'Any' = None, *, id: 'str' = 'id', label: 'str' = 'label', source: 'str' = 'source', target: 'str' = 'target', x: 'str | None' = None, y: 'str | None' = None, value: 'str | None' = None, layout: 'str | None' = None, title=None, selection_group: 'str | None' = None, relationship_id: 'str | None' = None, **settings) -> 'Chart'`
 
 `Network(nodes: 'Any', relationships: 'Any', **settings) -> 'Chart'`
 
-`Transitions(states: 'Any', transitions: 'Any', *, id: 'str' = 'id', label: 'str' = 'label', source: 'str' = 'source', target: 'str' = 'target', value: 'str | None' = None, x: 'str | None' = None, y: 'str | None' = None, layout: 'str | None' = None, title=None, selection_group: 'str | None' = None, **settings) -> 'Chart'`
+`Transitions(states: 'Any', transitions: 'Any', *, id: 'str' = 'id', label: 'str' = 'label', source: 'str' = 'source', target: 'str' = 'target', value: 'str | None' = None, x: 'str | None' = None, y: 'str | None' = None, layout: 'str | None' = None, title=None, selection_group: 'str | None' = None, display='single', focus=None, holding=None, populations=None, columns=2, relationship_id: 'str | None' = None, **settings) -> 'Chart'`
 
 Directed state changes. Self-loops stay. Weights stay the supplied column.
 
@@ -3666,7 +5345,7 @@ Identity tokens for LiveSession.select, in retained dataset order.
 
 `Chart.to_spec(self) -> 'dict'`
 
-`Chart.update(self, data: 'Any' = None, *, layers: 'Any' = unset, **settings: 'Any') -> "'Chart'"`
+`Chart.update(self, data: 'Any' = None, *, data_refs: 'dict[str, Any] | None' = None, layers: 'Any' = unset, **settings: 'Any') -> "'Chart'"`
 
 Replace supplied data and/or reusable layers through the existing spec.
 
@@ -3796,7 +5475,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `Forest` function (dt = NULL, label, estimate, lower, upper, id = NULL, kind = "supplied interval", level = NULL, reference = NULL, title = "Supplied effect intervals", x_label = estimate, color = "#2563eb", point_size = 9, line_width = 2, xlim = NULL, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL) NULL
 
-`Ternary` function (dt = NULL, a, b, c, id = NULL, labels = c(a, b, c), title = "Supplied compositions", color = "#2563eb", point_size = 11, grid = TRUE, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL) NULL
+`Ternary` function (dt = NULL, a, b, c, id = NULL, labels = c(a, b, c), title = "Supplied compositions", color = "#2563eb", point_size = 11, grid = TRUE, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL) NULL
 
 `Surface3D` function (dt = NULL, x, y, z, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, z_formatter = NULL, camera_distance = 180, data = NULL) NULL
 
@@ -3812,9 +5491,9 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `Boxes` function (dt = NULL, LabelVar = NULL, Lower = NULL, Q1 = NULL, Median = NULL, Q3 = NULL, Upper = NULL, title = "Supplied box summaries", id = NULL, outliers = NULL, outlier_id = NULL, outlier_value = "value", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, lower = NULL, q1 = NULL, median = NULL, q3 = NULL, upper = NULL, group = NULL, display = NULL) NULL
 
-`Scene` function (nodes, relationships = NULL, groups = NULL, annotations = NULL, title = NULL, layout = NULL, route = "orthogonal", selection = "multiple", node_width = 48, node_height = 6, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list()) NULL
+`Scene` function (nodes, relationships = NULL, groups = NULL, annotations = NULL, title = NULL, layout = NULL, route = "orthogonal", selection = "multiple", node_width = 48, node_height = 6, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL) NULL
 
-`Transitions` function (states, transitions, holding = NULL, populations = NULL, focus = NULL, display = c("board", "tabs"), columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list()) NULL
+`Transitions` function (states, transitions, holding = NULL, populations = NULL, focus = NULL, display = c("board", "tabs", "single", "grid", "sections"), columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list()) NULL
 
 `Parallel` function (data = NULL, variables = NULL, id = NULL, group = NULL, title = NULL, labels = NULL, line_width = 1.5, opacity = 0.45, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), dt = NULL, display = NULL) NULL
 
@@ -3830,13 +5509,29 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `Sunburst` function (nodes = NULL, roots = NULL, label = NULL, title = NULL, additive = TRUE, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
 
-`SurfaceViews` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, at_x = NULL, at_y = NULL, columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, z = NULL) NULL
+`SurfaceViews` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, at_x = NULL, at_y = NULL, columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, z = NULL, group = NULL, display = NULL, title = NULL) NULL
 
-`Vectors` function (dt = NULL, XVar = NULL, YVar = NULL, XEnd = NULL, YEnd = NULL, id = NULL, title = "Supplied vectors", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, xend = NULL, yend = NULL) NULL
+`Vectors` function (dt = NULL, XVar = NULL, YVar = NULL, XEnd = NULL, YEnd = NULL, id = NULL, title = "Supplied vectors", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, xend = NULL, yend = NULL, group = NULL, display = NULL) NULL
 
 `Sankey` function (dt = NULL, source = "source", target = "target", value = "value", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
 
 `Network` function (nodes, relationships, label = "label", x = NULL, y = NULL, weight = NULL, layout = if (is.null(x) && is.null(y)) "force" else "none", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list()) NULL
+
+`Radar` function (dt = NULL, variables = NULL, bounds = NULL, label = NULL, data = NULL, title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
+
+`Tree` function (dt = NULL, id = "id", parent = "parent", label = NULL, value = NULL, data = NULL, orient = "LR", layout = "orthogonal", title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
+
+`Calendar` function (dt = NULL, date = NULL, value = NULL, data = NULL, date_range = NULL, domain = NULL, title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
+
+`Bar3D` function (dt = NULL, x = NULL, y = NULL, z = NULL, id = NULL, data = NULL, title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
+
+`Distribution` function (dt = NULL, x = NULL, y = NULL, kind = c("density", "histogram", "qq"), data = NULL, title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
+
+`TransitionGraph` function (states, transitions, id = "id", label = "label", source = "from", target = "to", value = "value", focus = NULL, layout = "circular", x = NULL, y = NULL, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL) NULL
+
+`TransitionBoard` function (states, transitions, ..., display = "board") NULL
+
+`Chord` function (nodes, relationships, id = "id", label = "label", source = "source", target = "target", value = "value", relationship_id = NULL, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), group = NULL, display = NULL) NULL
 
 
 </details>
@@ -4124,7 +5819,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `vi_annotation` function (chart, x, y, label, series = NULL, options = list()) NULL
 
-`vi_network` function (data, label = NULL, weight = NULL, layout = c("force", "circular", "none"), x = NULL, y = NULL, node_size = 32, title = NULL, theme = vi_theme(), series_options = list(), options = list(), controls = NULL) NULL
+`vi_network` function (data, label = NULL, weight = NULL, layout = c("force", "circular", "none"), x = NULL, y = NULL, node_size = 32, title = NULL, theme = vi_theme(), series_options = list(), options = list(), controls = NULL, focus = NULL, relationship_id = NULL) NULL
 
 `vi_sankey` function (data, weight = "value", label = NULL, title = NULL, theme = vi_theme(), series_options = list(), options = list(), controls = NULL) NULL
 
@@ -4226,7 +5921,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `vi_surface_3d` function (data, x, y, z, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list()) NULL
 
-`vi_path_3d` function (data, x, y, z, path, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, colors = .vi_spatial_palette, width = 3, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL) NULL
+`vi_path_3d` function (data, x, y, z, path, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, colors = .vi_spatial_palette, width = 3, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL, order = NULL) NULL
 
 `vi_vectors_3d` function (data, x, y, z, xend, yend, zend, id = NULL, title = NULL, x_label = x, y_label = y, z_label = z, color = "#1d4e89", width = 2, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL) NULL
 
@@ -4256,7 +5951,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 </details>
 
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
 ## Limits worth knowing
 
@@ -4264,6 +5959,6 @@ Play supplied states; omitted cadence/loop retain registered settings.
 - A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.
 - A browser selection made after a static save is not in the HTML file. The editable archive keeps the selection recorded on the object.
 - Independent charts are one chart per observed group level. A later edit of the table can change which levels appear. Panel ids follow those levels.
-- No map, radar, calendar, or WebGL-only series is implemented. Do not treat concept art in older notes as a capability.
+- Map, pictorialBar, themeRiver, matrix, globe, and the WebGL-only series graphGL, map3D, scatterGL, linesGL, and flowGL have no constructor. Radar, Tree, Calendar, Bar3D, and Chord do. A static image of a WebGL chart can omit the GL layer; the HTML page is the chart.
 - Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.
 

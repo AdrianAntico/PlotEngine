@@ -195,7 +195,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
             # Catalog rows written before the public constructor still name the chart.
             # Attach the live callable instead of leaving an implemented family blank.
             if not routes:
-                public={'echarts.pie':'Pie','echarts.funnel':'Funnel','echarts.gauge':'Gauge','echarts.candlestick':'Candles','echarts.boxplot':'Boxes','echarts.treemap':'Treemap','echarts.sunburst':'Sunburst'}.get(row['id'])
+                public={'echarts.pie':'Pie','echarts.funnel':'Funnel','echarts.gauge':'Gauge','echarts.candlestick':'Candles','echarts.boxplot':'Boxes','echarts.treemap':'Treemap','echarts.sunburst':'Sunburst','echarts.radar':'Radar','echarts.tree':'Tree','echarts.calendar':'Calendar','echarts.bar3D':'Bar3D','echarts.chord':'Chord','compose.radial_tree':'Tree'}.get(row['id'])
                 fn=constructors.get(public) if public else None
                 if fn is not None:
                     routes.append(dict(kind="direct_call",callable=fn.__name__,signature=_call_signature(fn,compact)))

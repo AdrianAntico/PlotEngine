@@ -38,12 +38,12 @@ These families have public constructors. They have not had this program's visual
 | Group | Families | Parity to respect | Scientific or renderer limit |
 |---|---|---|---|
 | Time and playback | `Evolution` in both languages. | Evolution plays supplied line, bar, area, or scatter frames. | The player does not forecast. |
-| Composition | `Display`, tabs, sections, and worlds. | Already shared. | Display, tabs, sections, facets, and worlds are installed. Retained relayout returns new placement. A mounted board can change placement through `live.relayout` or `vi_relayout` with a session. |
+| Composition | `Display`, tabs, sections, and worlds. | Already shared. | Display, tabs, sections, and worlds are installed. `group` and `display` build series or one chart per group. Retained relayout returns new placement. A mounted board can change placement through `live.relayout` or `vi_relayout` with a session. |
 
 ## Catalog rows without a public chart constructor
 
-These ECharts catalog rows are unsupported chart families here. They are not unfinished visual work, and they are not a reason to add a renderer: map, radar, tree, pictorialBar, themeRiver, calendar, matrix, chord, globe, bar3D, graphGL, map3D, scatterGL, linesGL, flowGL.
+Radar, Tree, Calendar, Bar3D, and Chord now have public constructors in both languages. These ECharts catalog rows still have no chart constructor: map, pictorialBar, themeRiver, matrix, globe, graphGL, map3D, scatterGL, linesGL, flowGL.
 
 `data_only_option` is a native option for supplied interval or diagnostic coordinates. It is not a chart constructor.
 
-The six themes stay: studio, nocturne, editorial, aurora, copper, and ink. Native ECharts options stay available on the families above.
+The omitted-argument first call is nocturne. The registry contains 32 themes, including studio, nocturne, editorial, aurora, copper, and ink. Native ECharts options stay available on the families above. Explicit native fields win over the theme for the fields you set.

@@ -25,7 +25,7 @@ calls. Curated gallery and advanced native/registry controls follow.
 
 # A finished first chart
 
-Ordinary `Bars`, `Lines`, `Areas` and `Points` start with **studio** unless an explicit legacy R `theme=` is supplied. Your supplied values remain unchanged. Six native-backed profiles share the existing portable design registry; no theme-specific rendering engine is involved.
+Ordinary `Bars`, `Lines`, `Areas`, and `Points` start with **nocturne** when you omit `theme` and `design`, in both languages. Pass `theme="studio"` when you want the light studio canvas. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply only when you pass them. The installed registry has 32 themes. The six below are the original named profiles. The README lists every name installed in the package it was built against. Explicit `native` fields are merged after the theme, so a field you set stays. `customize(theme=)` / `vi_customize(chart, theme=)` changes the theme on the retained chart.
 
 | Design | Character | Fill |
 |---|---|---|

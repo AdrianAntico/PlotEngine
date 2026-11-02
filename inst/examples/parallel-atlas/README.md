@@ -106,7 +106,7 @@ At 390 pixels the five short names stay visible, including the zeros on `c` and 
 
 ## Limits
 
-- There is no Python parallel-coordinate constructor.
+- Python `Parallel` is the same supplied-axis call as R `Parallel`.
 - A missing coordinate is refused. The native lines would otherwise bridge the gap.
 - No shared scale, normalization, mean, correlation, or probability is computed.
 - A zero is drawn and can be printed only when that zero was supplied.

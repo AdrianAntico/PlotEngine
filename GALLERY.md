@@ -2355,7 +2355,7 @@ vi_save(chart, "histogram.rds")
 
 ![Supplied ternary coordinates](man/figures/product-gallery/r-ternary.png)
 
-R-only high-level constructor in this gallery; no Python parity claimed. Supplied fractions are not inferred.
+Python `Ternary` and R `Ternary` both draw supplied fractions. This gallery image is the R render. The executed Python call is in the README. Supplied fractions are not inferred.
 
 API route: **constructor**. Change the title, labels, palette and design through named arguments; use native options for deliberate advanced extensions.
 
@@ -2386,7 +2386,7 @@ vi_save(chart, "ternary.rds")
 
 ![Supplied vector geometry](man/figures/product-gallery/r-vectors2d.png)
 
-R-only named vector adapter here; no field estimation.
+Python `Vectors` and R `Vectors` both draw supplied planar endpoints. This gallery image is the R render. The executed Python call is in the README. No field is estimated.
 
 API route: **constructor**. Change the title, labels, palette and design through named arguments; use native options for deliberate advanced extensions.
 
@@ -2418,7 +2418,7 @@ vi_save(chart, "vectors2d.rds")
 
 ![Surface and cross-sections](man/figures/product-gallery/r-surfaceviews.png)
 
-R-only high-level composition. Cross-sections use supplied grid coordinates.
+Python `SurfaceViews` and R `SurfaceViews` both compose the supplied grid and its sections. This gallery image is the R render. The executed Python call is in the README. Cross-sections use supplied grid coordinates.
 
 API route: **constructor**. Change the title, labels, palette and design through named arguments; use native options for deliberate advanced extensions.
 

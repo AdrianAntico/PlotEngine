@@ -1,5 +1,7 @@
 # VisualizationIntelligence competitive research 1.0
 
+Historical research record, measured on 2026-10-24. It is not current product guidance. Later constructors include Radar, Tree, Calendar, Bar3D, Ternary, Vectors, and SurfaceViews in both languages. Current calls and restrictions are in the README. FacetRows below is an AutoPlots argument, not a VisualizationIntelligence function.
+
 This file is the Grok research record for competitive capability, human usability, ECharts 6.1.0 discovery, and the high-level API. It is source-controlled and excluded from the installed package by `.Rbuildignore` (`^tools`).
 
 The configuration candidate that this research sits beside is the dataset round-trip on `grok/configuration-0.3.0`. The parent of the commit that adds this file is `eddffbc0e6185534d66cb65c06b9629bbdd3d6f9`. Pull request https://github.com/AdrianAntico/VisualizationIntelligence/pull/12 stays open until a maintainer authorizes a merge. Codex owns chart constructors. Dots owns data preparation and scientific acceptance. This campaign does not implement the API recommendations below and does not modify those owners' branches.
