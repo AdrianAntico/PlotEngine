@@ -130,7 +130,7 @@ Area and angle are the supplied value. roots must name every parentless id. Chil
 
 ![Parallel coordinates](man/figures/readme-m6/parallel-minimal-py.png)
 
-Each variable keeps its own supplied range. Values are not normalized onto one scale.
+Each variable keeps its own supplied range. Values are not normalized onto one scale. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
 [Open Parallel coordinates](#parallel)
 
@@ -2713,7 +2713,7 @@ chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="b
 <details>
 <summary>Parallel coordinates</summary>
 
-Each variable keeps its own supplied range. Values are not normalized onto one scale.
+Each variable keeps its own supplied range. Values are not normalized onto one scale. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
 <details>
 <summary>Four axes</summary>
@@ -2770,6 +2770,39 @@ chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id=
 ```
 
 ![One series per cohort, R / data.table](man/figures/readme-m6/parallel-group-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Five axes, two cohorts</summary>
+
+Twelve observations in each cohort stay two series. Each axis keeps its own range, including the 0.004 and 14000 soluble values. On a narrower page, five or more axes alternate the axis titles, wrap long names, scroll the legend, and print an extreme value in scientific notation. Dragging an axis selects the observations in that range.
+
+Capability `parallel`. Fixture `par_dense`. API: `Parallel`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+chart = vi.Parallel(data=par_dense, variables=["density", "roast", "crema", "acidity", "soluble"], id="id", group="cohort", title="Cup profiles", labels=["Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"])
+```
+
+![Five axes, two cohorts, Python / Polars](man/figures/readme-m6/parallel-dense-py.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+chart <- Parallel(par_dense, variables=c("density", "roast", "crema", "acidity", "soluble"), id="id", group="cohort", title="Cup profiles", labels=c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"))
+```
+
+![Five axes, two cohorts, R / data.table](man/figures/readme-m6/parallel-dense-r.png)
 
 </details>
 
@@ -3271,6 +3304,8 @@ chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")
 <details>
 <summary>Points in three dimensions</summary>
 
+Python Points3D applies nocturne when theme is omitted. R vi_points_3d applies studio when design is omitted. Pass design="nocturne" on the R call for the same paper.
+
 Capability `points3d`. Fixture `surf`. API: `Points3D`.
 
 <details>
@@ -3302,7 +3337,7 @@ chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")
 <details>
 <summary>Named paths in a supplied order</summary>
 
-path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices.
+path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices. Python Path3D applies nocturne when theme is omitted. R vi_path_3d applies studio when design is omitted.
 
 Capability `path3d`. Fixture `path_course`. API: `Path3D`.
 
@@ -3334,6 +3369,8 @@ chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step",
 
 <details>
 <summary>3D vectors</summary>
+
+Python Vectors3D applies nocturne when theme is omitted. R vi_vectors_3d applies studio when design is omitted. Pass design="nocturne" on the R call for the same paper.
 
 Capability `vectors3d`. Fixture `vecs`. API: `Vectors3D`.
 
@@ -4923,7 +4960,7 @@ Ordinary customization is `customize` / `vi_customize`: title, axis names, legen
 
 Native customization is the `native` argument. Use a real ECharts field, such as `legend.itemGap` or `tooltip.confine`. Known properties are checked when you ask for a diagnosis. A property the tables do not list stays on the option. The parameter example keeps `viReadmeProbe` for that case only.
 
-The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes). Passing one of those legacy names selects it. Omitting theme does not.
+The configuration parameter `theme` accepts the legacy presets `report`, `midnight`, `paper`, and `presentation`, or a theme object. Its example value `report` is one of those presets. Omitting `theme` on a short constructor applies `nocturne`. A design-registry name is an argument of that constructor. The installed names are listed in [Themes](#themes).
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
@@ -4935,7 +4972,7 @@ Installed design-registry themes: `studio`, `nocturne`, `editorial`, `aurora`, `
 
 Omit `theme` and both languages apply `nocturne`. Pass `theme="nocturne"`, `theme="studio"`, or any other name from the list above to select it. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a reusable theme. `chart.customize(theme="editorial")` and `vi_customize(chart, theme="editorial")` change the theme on the retained chart. Explicit `native` fields are merged after that paint, so a field you set stays.
 
-The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets.
+The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets. Lower-level R builders such as `vi_treemap()`, `vi_heatmap()`, `vi_sankey()`, `vi_funnel()`, and `vi_gauge()` default to that `vi_theme()` preset. The short constructors apply nocturne when you omit the design, then you can still pass a registry name. Public `Surface3D()` applies nocturne in both languages. R `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` apply studio when `design` is omitted. Python `Points3D`, `Path3D`, and `Vectors3D` apply nocturne.
 
 Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md). This README lists the names installed in the package it was built against.
 
@@ -4969,7 +5006,7 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 
 <a id="language-differences"></a>
 
-- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.
+- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. Omitting either one applies nocturne. R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d` are the Python `Points3D`, `Path3D`, and `Vectors3D` calls, and those R constructors apply studio when `design` is omitted. The Python constructors apply nocturne. Public `Surface3D` applies nocturne in both languages. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.
 - Python `Path3D` may omit `path` and follow row order as one trajectory. Naming `path` and `order` matches R `vi_path_3d`. R requires the path column.
 - Python transition columns are `source` and `target`. R's single graph reads `from` and `to`. Python's default display is the single graph. R's default display is the board. Both accept `focus`. Holding and population tables require a board.
 - `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, parallel coordinates, and `Distribution` keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, funnels, radar, calendars, trees, 3D bars, ternary charts, and planar vectors keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.
@@ -4977,7 +5014,8 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 - R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.
 - Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one.
 - Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.
-- Python `World` is R `vi_world`.
+- Python `World` is R `vi_world`. Discovery lists `vi_world` for R and `World` for Python.
+- R short constructors attach the subtitle `Source: unspecified; currentness: unknown` when the table has no source metadata. That one line moves the toolbox from the nocturne position 74 to 81. Python does not attach that subtitle, so the toolbox stays at 74. An explicit `native` toolbox `top` replaces either number.
 - Both languages accept a supplied box-outlier table. That table cannot be combined with `group`. Build the chart, then compose it.
 - A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, chords, and transitions are not partitioned by `group`, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.
 - The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.
@@ -5159,6 +5197,14 @@ Play supplied states. `holding` names one dwell column. It is not elapsed time.
 `World(data: 'Any', *views: 'Chart', time: 'str', keys: 'str | list[str]', scenario: 'str | list[str] | None' = None, columns: 'int' = 2, titles: 'list[str] | None' = None, interval: 'int' = 1000, loop: 'bool' = False, autoplay: 'bool' = False, show_controls: 'bool' = True, index: 'int' = 1, frame_order: 'str' = 'time', playback_group: 'str | None' = None, selection_group: 'str | None' = None, linked_selection: 'bool' = True, guide: 'dict | None' = None, holding: 'str | None' = None, emphasize: 'str' = 'none', description: 'str | None' = None, caption: 'str | None' = None, height: 'int' = 460, width: 'str | int' = '100%') -> 'Composition'`
 
 Bind supplied states to ordinary chart templates in one linked display.
+
+`Chord(nodes, relationships, *, id='id', label='label', source='source', target='target', value='value', relationship_id=None, title=None, **settings)`
+
+Draw supplied edge masses; native angles are display layout, not node estimates.
+
+`TransitionGraph(states, transitions, **settings)`
+
+One directed chart; self-loops and supplied weights remain intact.
 
 `Theme(name, registry)`
 

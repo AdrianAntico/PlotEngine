@@ -9157,7 +9157,6 @@
           "vi_play",
           "vi_pause",
           "vi_world",
-          "World",
           "vi_step",
           "vi_rewind",
           "vi_snapshot"
@@ -9286,6 +9285,15 @@
               "evolving supplied states"
             ],
             "purpose": "Frames and timeline"
+          },
+          {
+            "id": "compose.timeline.world",
+            "phrases": [
+              "world board of supplied charts",
+              "vi_world",
+              "World"
+            ],
+            "purpose": "Compose supplied charts across supplied time. R calls vi_world. Python calls World."
           },
           {
             "id": "evolution-lifecycle",
@@ -9518,6 +9526,7 @@
             "vi_seek",
             "vi_play",
             "vi_pause",
+            "vi_world",
             "vi_step",
             "vi_rewind",
             "vi_snapshot"
@@ -9525,6 +9534,7 @@
           "python": [
             "Evolution",
             "Chart.evolve",
+            "World",
             "LiveSession.update",
             "LiveSession.seek",
             "LiveSession.play",
@@ -9538,7 +9548,7 @@
           "status": "public_lifecycle",
           "r": "vi_evolution(chart, frames, time=\"time\", keys=\"id\")",
           "python": "chart.evolve(data, time=\"time\", keys=\"id\", scenario=\"scenario\")",
-          "limits": "Caller supplies states and identities; no analytical interpolation or model estimation. R and Python use their existing public signatures."
+          "limits": "Caller supplies states and identities; no analytical interpolation or model estimation. R and Python use their existing public signatures. The world board is R vi_world and Python World."
         }
       }
     },

@@ -23,11 +23,11 @@ The headless Chromium in this run reported SwiftShader (`ANGLE (Google, Vulkan 1
 
 ## Same rows, three calls
 
-The minimal call passes the required columns and nothing else. Studio is the omitted theme. A second call adds only `design` in R or `theme` in Python. A third call is the explicit camera, material, axis, and color control. Omitting the theme and passing Studio produce the same Studio paper.
+The minimal call passes the required columns and nothing else. Public `Surface3D` applies nocturne in R and Python. Passing `design = "nocturne"` or `theme="nocturne"` is that same chart. Pass `studio` for the light paper. R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d` still apply studio when `design` is omitted. Python `Points3D`, `Path3D`, and `Vectors3D` apply nocturne. A second call names a theme. A third call is the explicit camera, material, axis, and color control.
 
 | Call | What it sets | What stays supplied |
 |---|---|---|
-| Minimal | Required mappings. The resolver picks Studio, perspective, alpha 24, beta 40, distance 180, a display box, mark size, realistic surface shading, and a 720-pixel stage. | Coordinates, order, missingness, and vector magnitudes. |
+| Minimal | Required mappings. Public `Surface3D` applies nocturne. The lower-level R point, path, and vector constructors apply studio. The omitted camera is perspective, alpha 24, beta 40, distance 180, plus a display box, mark size, realistic surface shading, and a 720-pixel stage. | Coordinates, order, missingness, and vector magnitudes. |
 | Theme only | One of studio, nocturne, editorial, aurora, copper, and ink. | The same coordinates. Paper, light, axis ink, and the palette change. |
 | Custom | A title, axis names, a camera, a series color, a width, or a color and size column. | The same coordinates. An authored color replaces the theme ink. An authored `viewControl` replaces the default camera. |
 
@@ -35,7 +35,7 @@ The camera, the box, the light, and the mark size come from the default resolver
 
 ```r
 minimal <- Surface3D(surface, "x", "y", "z")
-nocturne <- Surface3D(surface, "x", "y", "z", design = "nocturne")
+studio <- Surface3D(surface, "x", "y", "z", design = "studio")
 custom <- Surface3D(
   surface, "x", "y", "z", title = "Supplied elevation",
   x_label = "easting", y_label = "northing", z_label = "elevation, m",
@@ -48,7 +48,7 @@ custom <- Surface3D(
 import visualization_intelligence as vi
 
 minimal = vi.Surface3D(surface, "x", "y", "z")
-nocturne = vi.Surface3D(surface, "x", "y", "z", theme="nocturne")
+studio = vi.Surface3D(surface, "x", "y", "z", theme="studio")
 custom = vi.Surface3D(
     surface, "x", "y", "z", title="Supplied elevation",
     x_label="easting", y_label="northing", z_label="elevation, m",
@@ -90,11 +90,11 @@ The custom call names the axes, asks for camera distance 260, and sets alpha 32 
 
 At 390 pixels the color bar moves to the top and the scene uses display distance 220. The omitted widget height stays 720. The narrow layout writes a numeric viewport width and height, so the surface sits inside the GL view. Paper can remain below the box because distance 220 and the 50-degree field are the locked narrow camera. The axis-name graphics stay at the positions already locked for this media query.
 
-![Narrow Studio surface](../../../man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
+![Stored narrow surface capture](../../../man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
 
 Python's first call is the same grid. Its omitted camera distance is 180.
 
-![Python Studio surface](../../../man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png)
+![Stored Python surface minimal capture](../../../man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png)
 
 ### Points
 

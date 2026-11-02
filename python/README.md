@@ -10,7 +10,7 @@ update/selection/player interfaces. It neither loads nor defines HTMLWidgets.
 
 ## Themes and first-chart controls
 
-[Actual six-profile gallery and complete bilingual programs](../THEMES.md). New ordinary constructors use studio; choose `design="nocturne"` or derive a reusable registry with `vi.designs().register("my-lab", extends="nocturne", colors=["#FFB454", "#67D4BF"])`. `vi.option_keys("tooltip")` discovers pinned native properties; `vi.options(**{"series[1].lineStyle.width":4})` creates ordinary native options without nested dictionaries. Explicit named/native choices remain higher priority. Dense lines receive navigation; small categorical tables do not.
+[Actual six-profile gallery and complete bilingual programs](../THEMES.md). Ordinary constructors apply nocturne when you omit `theme`. Pass `theme="studio"` for the light canvas, or derive a reusable registry with `vi.designs().register("my-lab", extends="nocturne", colors=["#FFB454", "#67D4BF"])`. `data`, `x`, and `y` are the short mapping names. `dt`, `XVar`, and `YVar` remain accepted; supply each role once. `vi.option_keys("tooltip")` discovers pinned native properties; `vi.options(**{"series[1].lineStyle.width":4})` creates ordinary native options without nested dictionaries. Explicit named/native choices remain higher priority. Dense lines receive navigation; small categorical tables do not.
 
 ## Install and plot
 
@@ -89,10 +89,12 @@ Kinds `theme`, `style`, `preset`, `project` and `user`, versions and native sett
 are preserved on import/export. Replacing a name requires `replace=True`.
 Modes, preferred/monochromatic/analogous/complementary/contrasting colors,
 flat/gradient fill, minimal/professional/scientific/presentation styles, typography,
-spacing, labels, contrast and quiet interaction are available. `design()` paints
-the shared canvas, type, and axis ink: dark paper `#0f172a`, dark ink `#f1f5f9`,
-scientific Georgia at 13px, and presentation type at 18px. Compact and roomy
-spacing use the shared 24 and 64 gaps. A field you set still wins. Color harmony
+spacing, labels, contrast and quiet interaction are available. `design()` with
+no arguments is a light professional definition: system-ui at 13px, flat fill,
+and the preferred blue and amber palette. `mode="dark"` uses paper `#0f172a`
+and ink `#f1f5f9`. `style="scientific"` uses Georgia. `style="presentation"`
+uses 18px type. Compact spacing is a 24 gap and roomy spacing is 64. A field
+you set still wins. Color harmony
 stays on `design()`. Family-specific series decoration stays with each language's
 chart builder. Registry definitions are portable JSON.
 

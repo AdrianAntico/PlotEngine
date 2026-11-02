@@ -146,7 +146,7 @@ The same long names at 390 pixels break under the axes. The stored labels stay w
 
 Installed Chromium captures of HTML exported by the [atlas](inst/examples/geometry-atlas).
 
-These four are the first public call: required columns, no theme, no title, and no height. Studio is the omitted theme.
+These four are the first public call: required columns, no theme, no title, and no height. Those public constructors now apply nocturne. The pictures in this row were captured while that omission still selected Studio. The Nocturne column below is the current omitted paper.
 
 | Supplied vectors | Supplied intervals |
 |---|---|
@@ -164,7 +164,7 @@ The same vector rows on the other five themes. Coordinates stay the supplied end
 
 | Copper | Ink | Python intervals |
 |---|---|---|
-| ![Copper vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-copper.png) | ![Ink vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-ink.png) | ![Python Forest, theme omitted](man/figures/geometry-atlas/observed-py/desktop/forest-minimal.png) |
+| ![Copper vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-copper.png) | ![Ink vectors](man/figures/geometry-atlas/observed-r/desktop/vectors-theme-ink.png) | ![Stored Python Forest minimal capture](man/figures/geometry-atlas/observed-py/desktop/forest-minimal.png) |
 
 The same long interval labels at 390 pixels break, and the stored names stay whole. The reference words sit in the subtitle only when a reference was supplied, so they do not cross an interval. Python draws the interval table and prints the estimate with both endpoints on hover. Planar vectors, ternary coordinates, and the surface board are R constructors. The surface grid and its two sections share one frame. An omitted surface height draws these four cells as a 372-pixel square. An explicit height of 560 keeps the 240-pixel square. An equal-aspect square is not stretched across the page. A dispatched vector selection does not change the captured stroke. These shots are installed output, not a claim that the family matches the concept dashboard.
 
@@ -176,11 +176,11 @@ The same long interval labels at 390 pixels break, and the stored names stay who
 
 Installed Chromium captures of HTML exported by the [atlas](inst/examples/spatial3d-atlas). These PNGs are captured rendered views of the WebGL scene. They are not a native image export. The native GL PNG stays withheld because it omits the scene.
 
-The first public call passes the required columns, no theme, and no camera. Studio is the omitted theme. The saddle is the supplied grid. Twelve points stay twelve points. Two paths keep the supplied vertex order. Six vectors keep the supplied endpoints.
+The first public call passes the required columns, no theme, and no camera. Public `Surface3D` applies nocturne in R and Python. R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d` still apply studio when `design` is omitted, and the point, path, and vector pictures in this row come from those R constructors. Python `Points3D`, `Path3D`, and `Vectors3D` apply nocturne. The saddle is the supplied grid. Twelve points stay twelve points. Two paths keep the supplied vertex order. Six vectors keep the supplied endpoints. The stored surface picture was captured while the omitted surface call still selected Studio.
 
 | Supplied surface | Supplied points |
 |---|---|
-| ![Studio saddle, color scale on the right](man/figures/spatial3d-atlas/observed-r/desktop/surface-minimal.png) | ![Twelve observations, first x is signed zero](man/figures/spatial3d-atlas/observed-r/desktop/points-minimal.png) |
+| ![Stored surface capture, color scale on the right](man/figures/spatial3d-atlas/observed-r/desktop/surface-minimal.png) | ![Twelve observations, first x is signed zero](man/figures/spatial3d-atlas/observed-r/desktop/points-minimal.png) |
 
 | Supplied paths | Supplied vectors |
 |---|---|
@@ -194,7 +194,7 @@ The same surface on the other five themes. The grid values stay the supplied num
 
 | Copper | Ink | Python surface |
 |---|---|---|
-| ![Copper surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-copper.png) | ![Ink surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-ink.png) | ![Python Studio surface, distance 180](man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png) |
+| ![Copper surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-copper.png) | ![Ink surface](man/figures/spatial3d-atlas/observed-r/desktop/surface-ink.png) | ![Stored Python surface minimal capture, distance 180](man/figures/spatial3d-atlas/observed-py/desktop/surface-minimal.png) |
 
 An explicit camera, axis names, and a mass column are the customized call. The purple vectors are an authored color on Aurora. The point sizes are the supplied mass column.
 
@@ -204,7 +204,7 @@ An explicit camera, axis names, and a mass column are the customized call. The p
 
 At 390 pixels the surface stays inside the GL viewport and the color bar moves to the top. An omitted chart is 720 pixels tall. The narrow camera stays at distance 220, so paper can remain under the box. Reset view restores the authored camera.
 
-![Narrow Studio surface](man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
+![Stored narrow surface capture](man/figures/spatial3d-atlas/observed-r/narrow/surface-minimal.png)
 
 [Programs, cameras, and limitations](inst/examples/spatial3d-atlas). [Family coverage](inst/examples/visual-excellence/FAMILY-COVERAGE.md).
 

@@ -25,7 +25,10 @@ def test_only_validated_appearance_values_enter_css():
 def test_compact_header_and_quiet_grid_preserve_native_precedence():
  d=pl.DataFrame({'x':[0.,1.],'y':[1.,2.]})
  c=vi.Lines(data=d,x='x',y='y',theme='nocturne')
- assert c.option['toolbox']['top']==18
+ # Nocturne places the toolbox at 74. Python does not add the R provenance subtitle.
+ assert (c.option.get('title') or {}).get('subtext') is None
+ assert c.option['toolbox']['top']==74
+ assert c.option['toolbox']['itemGap']==12
  assert c.option['xAxis']['splitLine']['show'] is False
  assert c.option['yAxis']['splitLine']['lineStyle']['type']=='solid'
  explicit=vi.Lines(data=d,x='x',y='y',theme='nocturne',native={'toolbox':{'top':91},'xAxis':{'splitLine':{'show':True}}})

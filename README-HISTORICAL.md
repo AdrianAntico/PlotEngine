@@ -1,5 +1,7 @@
 # VisualizationIntelligence
 
+Historical product page. Not current guidance. The harbor themes `vi` and `vi-dark` below are not the installed first call. Current charts omit `theme` and apply nocturne. Use [README.md](README.md).
+
 [Editable supplied scientific worlds](inst/examples/living-worlds/README.md): reopen players and linked displays, revise supplied states or timing, retain mappings, and compare owner-produced constraint branches. Scientific and renderer limitations are explicit.
 
 [Native Python package](python/README.md): Polars/Pandas inputs, shared specifications and renderer, offline reports, scientific views and live Python updates; no R dependency.

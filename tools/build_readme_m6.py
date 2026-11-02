@@ -166,6 +166,15 @@ par_group = pl.DataFrame({
     "delta": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
     "cohort": ["Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend", "Weekend", "Weekend"],
 })
+par_dense = pl.DataFrame({
+    "id": ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24"],
+    "density": [14, 18, 22, 28, 16, 24, 31, 19, 26, 21, 35, 17, 15, 20, 27, 23, 18, 33, 29, 16, 25, 22, 30, 19],
+    "roast": [11, 9, 13, 16, 10, 12, 15, 8, 14, 11, 17, 10, 12, 10, 14, 15, 9, 16, 13, 8, 11, 12, 15, 10],
+    "crema": [4, 6, 3, 7, 5, 8, 2, 6, 4, 5, 9, 3, 5, 4, 7, 6, 3, 8, 5, 2, 6, 4, 7, 3],
+    "acidity": [6, 4, 7, 3, 5, 8, 2, 6, 4, 5, 3, 7, 5, 6, 3, 4, 8, 2, 6, 7, 4, 5, 3, 6],
+    "soluble": [19.0, 21.0, 18.0, 22.0, 20.0, 23.0, 17.0, 21.0, 19.0, 24.0, 16.0, 22.0, 20.0, 18.0, 23.0, 21.0, 19.0, 22.0, 0.004, 24.0, 18.0, 21.0, 14000.0, 20.0],
+    "cohort": ["Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend"],
+})
 diag = pl.DataFrame({
     "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
     "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
@@ -245,6 +254,7 @@ forest_study <- data.table(label=c("North","South","East","West","North","South"
 tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(100,60,40,36,24,18,22), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
 par <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), alpha=c(12,28,18,36,22,40,16,30), beta=c(48,22,36,18,44,26,40,20), gamma=c(8,16,24,14,30,12,22,28), delta=c(30,42,18,36,14,38,26,16))
 par_group <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), alpha=c(12,28,18,36,22,40,16,30), beta=c(48,22,36,18,44,26,40,20), gamma=c(8,16,24,14,30,12,22,28), delta=c(30,42,18,36,14,38,26,16), cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend"))
+par_dense <- data.table(id=c("r01","r02","r03","r04","r05","r06","r07","r08","r09","r10","r11","r12","r13","r14","r15","r16","r17","r18","r19","r20","r21","r22","r23","r24"), density=c(14,18,22,28,16,24,31,19,26,21,35,17,15,20,27,23,18,33,29,16,25,22,30,19), roast=c(11,9,13,16,10,12,15,8,14,11,17,10,12,10,14,15,9,16,13,8,11,12,15,10), crema=c(4,6,3,7,5,8,2,6,4,5,9,3,5,4,7,6,3,8,5,2,6,4,7,3), acidity=c(6,4,7,3,5,8,2,6,4,5,3,7,5,6,3,4,8,2,6,7,4,5,3,6), soluble=c(19,21,18,22,20,23,17,21,19,24,16,22,20,18,23,21,19,22,0.004,24,18,21,14000,20), cohort=c(rep("Weekday",12), rep("Weekend",12)))
 diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
 surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
 surf_path <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0), path="one")
@@ -514,13 +524,17 @@ def other_families():
            'chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", native={"tooltip": {"formatter": "{b}: {c}"}})',
            'chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(tooltip=list(formatter="{b}: {c}")))'),
     ])
-    add(dict(family="parallel", title="Parallel coordinates", blurb="Each variable keeps its own supplied range. Values are not normalized onto one scale.", hero="parallel-minimal"), [
+    add(dict(family="parallel", title="Parallel coordinates", blurb="Each variable keeps its own supplied range. Values are not normalized onto one scale. Five or more axes keep that rule and use the dense axis treatment on a narrower page.", hero="parallel-minimal"), [
         ex("parallel-minimal", "parallel", "Four axes", "minimal", "single", "parallel", "par", ["Parallel"],
            'chart = vi.Parallel(data=par, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes")',
            'chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes")'),
         ex("parallel-group", "parallel", "One series per cohort", "common", "grouped", "parallel", "par_group", ["Parallel"],
            'chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", group="cohort", title="Axes")',
            'chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", group="cohort", title="Axes")'),
+        ex("parallel-dense", "parallel", "Five axes, two cohorts", "advanced", "grouped", "parallel", "par_dense", ["Parallel"],
+           'chart = vi.Parallel(data=par_dense, variables=["density", "roast", "crema", "acidity", "soluble"], id="id", group="cohort", title="Cup profiles", labels=["Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"])',
+           'chart <- Parallel(par_dense, variables=c("density", "roast", "crema", "acidity", "soluble"), id="id", group="cohort", title="Cup profiles", labels=c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"))',
+           note="Twelve observations in each cohort stay two series. Each axis keeps its own range, including the 0.004 and 14000 soluble values. On a narrower page, five or more axes alternate the axis titles, wrap long names, scroll the legend, and print an extreme value in scientific notation. Dragging an axis selects the observations in that range."),
         ex("parallel-facet", "parallel", "One panel per cohort", "advanced", "facet", "parallel", "par_group", ["Parallel"],
            'chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes", group="cohort", display="grid")',
            'chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes", group="cohort", display="grid")',
@@ -543,14 +557,16 @@ def other_families():
            'chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")'),
         ex("points3d-common", "surface", "Points in three dimensions", "common", "analytical", "points3d", "surf", ["Points3D"],
            'chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")',
-           'chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")'),
+           'chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")',
+           note="Python Points3D applies nocturne when theme is omitted. R vi_points_3d applies studio when design is omitted. Pass design=\"nocturne\" on the R call for the same paper."),
         ex("path3d-advanced", "surface", "Named paths in a supplied order", "advanced", "analytical", "path3d", "path_course", ["Path3D"],
            'chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")',
            'chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")',
-           note="path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices."),
+           note="path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices. Python Path3D applies nocturne when theme is omitted. R vi_path_3d applies studio when design is omitted."),
         ex("vectors3d", "surface", "3D vectors", "advanced", "analytical", "vectors3d", "vecs", ["Vectors3D"],
            'chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")',
-           'chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")'),
+           'chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")',
+           note="Python Vectors3D applies nocturne when theme is omitted. R vi_vectors_3d applies studio when design is omitted. Pass design=\"nocturne\" on the R call for the same paper."),
         ex("surface-views", "surface", "Surface and two sections", "advanced", "analytical", "surface-views", "surf", ["SurfaceViews"],
            'chart = vi.SurfaceViews(data=surf, x="x", y="y", z="z")',
            'chart <- SurfaceViews(surf, x="x", y="y", z="z")',
@@ -1084,7 +1100,7 @@ def render_readme(families, themes, api_md):
     a("")
     a("Native customization is the `native` argument. Use a real ECharts field, such as `legend.itemGap` or `tooltip.confine`. Known properties are checked when you ask for a diagnosis. A property the tables do not list stays on the option. The parameter example keeps `viReadmeProbe` for that case only.")
     a("")
-    a("The high-level theme row in `vi/parameters.csv` still names the legacy presets `report`, `midnight`, `paper`, and `presentation`. The themes installed in the design registry are listed in [Themes](#themes). Passing one of those legacy names selects it. Omitting theme does not.")
+    a("The configuration parameter `theme` accepts the legacy presets `report`, `midnight`, `paper`, and `presentation`, or a theme object. Its example value `report` is one of those presets. Omitting `theme` on a short constructor applies `nocturne`. A design-registry name is an argument of that constructor. The installed names are listed in [Themes](#themes).")
     a("")
     a(NAV)
     a("")
@@ -1096,7 +1112,7 @@ def render_readme(families, themes, api_md):
     a("")
     a('Omit `theme` and both languages apply `nocturne`. Pass `theme="nocturne"`, `theme="studio"`, or any other name from the list above to select it. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a reusable theme. `chart.customize(theme="editorial")` and `vi_customize(chart, theme="editorial")` change the theme on the retained chart. Explicit `native` fields are merged after that paint, so a field you set stays.')
     a("")
-    a("The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets.")
+    a("The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets. Lower-level R builders such as `vi_treemap()`, `vi_heatmap()`, `vi_sankey()`, `vi_funnel()`, and `vi_gauge()` default to that `vi_theme()` preset. The short constructors apply nocturne when you omit the design, then you can still pass a registry name. Public `Surface3D()` applies nocturne in both languages. R `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` apply studio when `design` is omitted. Python `Points3D`, `Path3D`, and `Vectors3D` apply nocturne.")
     a("")
     a("Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md). This README lists the names installed in the package it was built against.")
     a("")
@@ -1124,7 +1140,7 @@ def render_readme(families, themes, api_md):
     a("")
     a("<a id=\"language-differences\"></a>")
     a("")
-    a("- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. R `vi_points_3d` and `vi_vectors_3d` are the Python `Points3D` and `Vectors3D` calls. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.")
+    a("- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. Omitting either one applies nocturne. R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d` are the Python `Points3D`, `Path3D`, and `Vectors3D` calls, and those R constructors apply studio when `design` is omitted. The Python constructors apply nocturne. Public `Surface3D` applies nocturne in both languages. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.")
     a("- Python `Path3D` may omit `path` and follow row order as one trajectory. Naming `path` and `order` matches R `vi_path_3d`. R requires the path column.")
     a("- Python transition columns are `source` and `target`. R's single graph reads `from` and `to`. Python's default display is the single graph. R's default display is the board. Both accept `focus`. Holding and population tables require a board.")
     a("- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, parallel coordinates, and `Distribution` keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, funnels, radar, calendars, trees, 3D bars, ternary charts, and planar vectors keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.")
@@ -1132,7 +1148,8 @@ def render_readme(families, themes, api_md):
     a("- R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.")
     a("- Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one.")
     a("- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.")
-    a("- Python `World` is R `vi_world`.")
+    a("- Python `World` is R `vi_world`. Discovery lists `vi_world` for R and `World` for Python.")
+    a("- R short constructors attach the subtitle `Source: unspecified; currentness: unknown` when the table has no source metadata. That one line moves the toolbox from the nocturne position 74 to 81. Python does not attach that subtitle, so the toolbox stays at 74. An explicit `native` toolbox `top` replaces either number.")
     a("- Both languages accept a supplied box-outlier table. That table cannot be combined with `group`. Build the chart, then compose it.")
     a("- A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, chords, and transitions are not partitioned by `group`, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.")
     a("- The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.")
