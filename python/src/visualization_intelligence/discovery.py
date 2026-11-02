@@ -12,6 +12,7 @@ def _direct_exports():
     from .data_only import data_only_option
     from .experience import Display, Tabs, Sections, Evolution, World, Composition
     from .advanced import Network, Transitions
+    from .scientific import SurfaceViews
     from .core import Chart, open_chart
     from .design import theme, Theme
     from .charts import layer
@@ -20,7 +21,7 @@ def _direct_exports():
         'vi_theme': theme, 'theme': theme, 'Theme.inspect': Theme.inspect, 'Theme.save': Theme.save,
         'Chart.customize': Chart.customize, 'layer': layer,
         'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution, 'vi_network':Network, 'vi_transition_system':Transitions,
-        'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
+        'vi_surface_views': SurfaceViews, 'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
         'vi_proxy': Chart.serve, 'vi_update': LiveSession.update,
         'vi_update_many': LiveSession.update_many, 'vi_state': LiveSession.state,
         'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,

@@ -102,6 +102,8 @@
  call_names <- names(match.call(definition = fn, call = sys.call(-1L)))
  skip <- unique(c("", "display", "group", "dt", "data", "title", "x", "y",
   "value", "label", "lower", "upper", "count", "q1", "median", "q3", roles))
+ role_alias <- c(ZVar="z", XEnd="xend", YEnd="yend")
+ skip <- unique(c(skip, unname(role_alias[intersect(names(role_alias), roles)])))
  forward <- setdiff(call_names, skip)
  base <- if ("title" %in% call_names) parent$title else NULL
  charts <- lapply(seq_along(parts), function(i) {
@@ -123,7 +125,8 @@
   return(vi_tabs(stats::setNames(charts, ids), titles = keys, height = height, label = if (is.null(extra$label)) "Grouped views" else extra$label))
  if (identical(spec$mode, "sections")) {
   if (is.null(height) || identical(height, "auto")) height <- "460px"
-  return(vi_sections(stats::setNames(charts, ids), titles = keys, height = height))
+  sections <- lapply(charts, function(chart) if (inherits(chart, "vi_board")) list(chart) else chart)
+  return(vi_sections(stats::setNames(sections, ids), titles = keys, height = height))
  }
  placement <- list(ids = ids, height = if (is.null(extra$height)) "auto" else extra$height)
  for (n in c("columns", "layout", "widths", "breakpoints", "gap", "min_column", "row_height", "aspects"))

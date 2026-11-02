@@ -163,8 +163,10 @@ Forest <- function(dt=NULL,label,estimate,lower,upper,id=NULL,
 
 Ternary <- function(dt=NULL,a,b,c,id=NULL,labels=c(a,b,c),
                        title="Supplied compositions",color="#2563eb",point_size=11,
-                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL) {
+                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL,group=NULL,display=NULL) {
  dt<-.vi_role(dt,data,"data")
+ presented<-.vi_present_groups(series=FALSE,roles=c("a","b","c"))
+ if(!is.null(presented))return(presented)
  supplied<-setdiff(names(match.call()),c("","dt","data"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_ternary)))]

@@ -372,15 +372,18 @@ Histogram <- function(dt=NULL,Lower=NULL,Upper=NULL,Count=NULL,closure="unspecif
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-SurfaceViews <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,z=NULL) {
+SurfaceViews <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,z=NULL,group=NULL,display=NULL,title=NULL) {
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  ZVar<-.vi_role(ZVar,z,"z")
+ presented<-.vi_present_groups(series=FALSE,roles=c("XVar","YVar","ZVar"))
+ if(!is.null(presented))return(presented)
  views<-vi_surface_views(dt,XVar,YVar,ZVar,at_x=at_x,at_y=at_y)
  # Omitted height uses a taller instrument so a small grid can grow. An explicit height wins.
  instrument<-is.numeric(columns)&&length(columns)==1L&&!is.na(columns)&&columns==2
  if(is.null(height)&&isTRUE(instrument)) height<-720
  settings<-mget(.vi_public_settings,envir=environment(),inherits=FALSE)
  finished<-lapply(views,function(chart)do.call(.vi_public_finish,c(list(chart=chart),settings)))
+ if(!is.null(title)) finished[["surface"]]<-vi_customize(finished[["surface"]],title=title)
  if(!isTRUE(instrument)) return(vi_board(finished,columns=columns))
  px<-function(fraction,floor_px,fallback) {
   n<-NA_real_
@@ -396,9 +399,11 @@ SurfaceViews <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,at_x=NULL,at_y=NU
  ),columns=2L,gap="0px",frame="instrument")
 }
 
-Vectors <- function(dt=NULL,XVar=NULL,YVar=NULL,XEnd=NULL,YEnd=NULL,id=NULL,title="Supplied vectors",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,xend=NULL,yend=NULL) {
+Vectors <- function(dt=NULL,XVar=NULL,YVar=NULL,XEnd=NULL,YEnd=NULL,id=NULL,title="Supplied vectors",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,xend=NULL,yend=NULL,group=NULL,display=NULL) {
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  XEnd<-.vi_role(XEnd,xend,"xend");YEnd<-.vi_role(YEnd,yend,"yend")
+ presented<-.vi_present_groups(series=FALSE,roles=c("XVar","YVar","XEnd","YEnd"))
+ if(!is.null(presented))return(presented)
  chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title,native=native)
  if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))&&nrow(dt)<=12L) height<-720
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
