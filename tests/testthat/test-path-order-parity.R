@@ -1,0 +1,12 @@
+test_that("supplied paths keep typed composite identities and explicit order", {
+ d<-data.table::data.table(a=c("a\rb","a","a\rb","a"),b=c("c","b\rc","c","b\rc"),step=c(2,2,1,1),x=c(2,20,-0,10),y=c(1,4,0,3),z=c(1.0000000000000002,5,0,4))
+ z<-vi_path_3d(d,"x","y","z",path=c("a","b"),order="step")
+ paths<-Filter(function(s)s$type=="line3D",z$option$series)
+ expect_length(paths,2L)
+ expect_equal(unname(paths[[1]]$data),matrix(c(-0,0,0,2,1,1.0000000000000002),ncol=3,byrow=TRUE))
+ expect_identical(z$metadata$geometry$paths$input_rows,list(c(3L,1L),c(4L,2L)))
+ expect_length(unique(vapply(paths,`[[`,"","id")),2L)
+ p<-tempfile(fileext=".rds");vi_save(z,p);r<-vi_open(p);expect_equal(r$option$series,z$option$series)
+ err<-expect_error(vi_path_3d(d[1:2],"x","y","z",path=c("a","b")),class="vi_data_error")
+ expect_identical(err$code,"GEOMETRY_PATH")
+})

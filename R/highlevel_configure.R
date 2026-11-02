@@ -488,6 +488,7 @@
 
 .vi_plot_option_compute <- function(x) {
   out <- if (is.null(x$specification$configuration)) .vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
+  out <- .vi_grouped_layer_overrides(out,x)
   out <- .vi_orient_option(out, x$specification[["orientation"]], if (is.null(x$specification$orientation_native)) list() else x$specification$orientation_native)
   out <- .vi_nav_apply_window(out, x$specification$navigation)
   out <- .vi_nav_strip(out)

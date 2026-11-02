@@ -122,9 +122,42 @@ def Points3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=No
     dt=_pick(dt, data, 'data');x=_pick(x, None, 'x');y=_pick(y, None, 'y');z=_pick(z, None, 'z')
     return _geometry(dt,x,y,z,'scatter3D',name='vi_points_3d',title=title,native=native,symbol_size=symbol_size,**settings)
 
-def Path3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,*,data=None,title: str | None = None,native: dict | None = None,**settings) -> Chart:
-    dt=_pick(dt, data, 'data');x=_pick(x, None, 'x');y=_pick(y, None, 'y');z=_pick(z, None, 'z')
-    return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)
+def Path3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,*,data=None,path: str | list[str] | None=None,order: str | None=None,title: str | None=None,native: dict | None=None,**settings) -> Chart:
+    """Explicit supplied trajectories; rows within each path stay supplied unless order is named.
+
+    Omitted path preserves the existing single-trajectory interface. It never
+    discovers trajectories from an unrelated identity column.
+    """
+    dt=_pick(dt,data,'data')
+    if path is None and order is None:return _geometry(dt,x,y,z,'line3D',name='vi_path_3d',title=title,native=native,**settings)
+    from .scientific import _coordinates
+    d,source=_coordinates(dt,[x,y,z]);keys=[path] if isinstance(path,str) else list(path or [])
+    if path is not None and (not keys or any(not isinstance(n,str) or n in (x,y,z) for n in keys)):raise VIError('VI_GEOMETRY_PATH: select path keys separate from coordinates')
+    columns(d,keys+([order] if order else []))
+    if any(d[n].null_count() for n in keys):raise VIError('VI_GEOMETRY_PATH: path identities must be complete')
+    if order and d[order].null_count():raise VIError('VI_GEOMETRY_ORDER: supply a complete ordering column')
+    identities=identity(d,keys,kind='path') if keys else ['vi:geometry']*d.height
+    index='__vi_path_row'
+    while index in d.columns:index+='_'
+    indexed=d.with_row_index(index)
+    parts=indexed.partition_by(keys,maintain_order=True) if keys else [indexed]
+    groups=[];series=[];rowsets=[];key_values=[]
+    for part in parts:
+        if part.height<2:raise VIError('VI_GEOMETRY_PATH: each path needs at least two supplied vertices')
+        key=identities[part[index][0]]
+        if len(keys)==1 and (d[keys[0]].dtype==pl.String or isinstance(d[keys[0]].dtype,(pl.Categorical,pl.Enum)) or d[keys[0]].dtype==pl.Categorical):key='path:'+str(part[keys[0]][0])
+        groups.append(key)
+        if order:part=part.sort(order,maintain_order=True)
+        rows=part[index].to_list()
+        rowsets.append(rows);key_values.append({n:d[n][rows[0]] for n in keys})
+        name=' / '.join(str(d[n][rows[0]]) for n in keys) if keys else 'Supplied path'
+        series.append(dict(id=key,name=name,type='line3D',coordinateSystem='cartesian3D',data=[[source[n][i] for n in (x,y,z)] for i in rows],lineStyle=dict(width=3),animation=False))
+    for field,position,symbol in [('starts',0,'circle'),('ends',-1,'diamond')]:
+        series.append(dict(id='supplied-path-'+field,name=field.title(),type='scatter3D',coordinateSystem='cartesian3D',symbol=symbol,data=[dict(name=series[i]['name'],value=[source[n][rows[position]] for n in (x,y,z)]) for i,rows in enumerate(rowsets)],animation=False))
+    settings.setdefault('height',720)
+    chart=_chart(dict(animation=False,grid3D=dict(viewControl=dict(projection='perspective')),xAxis3D=dict(type='value',name=x),yAxis3D=dict(type='value',name=y),zAxis3D=dict(type='value',name=z),series=series),'vi_path_3d',{'data':d},dict(x=x,y=y,z=z),args=dict(path=keys or None,order=order),title=title,native=native,**settings)
+    chart._metadata['geometry']=dict(type='supplied_paths',mapping=dict(x=x,y=y,z=z,path=keys,order=order),paths=dict(keys=key_values,identities=groups,input_rows=[[i+1 for i in rows] for rows in rowsets]),interpolation='visual connections only; no intermediate analytical states',ends='first and last supplied vertices')
+    return chart
 
 def Vectors3D(dt: Any=None,x: str | None=None,y: str | None=None,z: str | None=None,xend: str | None=None,yend: str | None=None,zend: str | None=None,*,data=None,id: str | None=None,title=None,**settings) -> Chart:
     """Supplied Cartesian segments plus endpoint marks, as in the R foundation.
@@ -350,6 +383,7 @@ def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=N
     else:
         extra={}
         if 'show_symbol' not in forwarded:extra['show_symbol']=False
+        if 'smooth' not in forwarded:extra['smooth']=False
         if 'line_width' not in forwarded:extra['line_width']=2.5
         c=Lines(dt, x, y, title=title, **extra, **forwarded)
     return _mark_distribution(c, kind, native)
@@ -758,7 +792,7 @@ def _paint_box(chart: Chart) -> None:
     if _native_at(user, 0, 'itemStyle', 'borderWidth') is None:style['borderWidth']=1.5
 
 
-def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str | None=None,Median: str | None=None,Q3: str | None=None,Upper: str | None=None,*,data=None,label: str | None=None,lower: str | None=None,q1: str | None=None,median: str | None=None,q3: str | None=None,upper: str | None=None,title=None,group: str | None=None,display: Any=None,**settings) -> Chart:
+def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str | None=None,Median: str | None=None,Q3: str | None=None,Upper: str | None=None,*,data=None,label: str | None=None,lower: str | None=None,q1: str | None=None,median: str | None=None,q3: str | None=None,upper: str | None=None,title=None,id: str | list[str] | None=None,outliers: Any=None,outlier_id: str | list[str] | None=None,outlier_value: str="value",group: str | None=None,display: Any=None,**settings) -> Chart:
     """Plot five supplied summaries. No quantiles or outliers are estimated.
 
     ``Boxes(data, label, lower, q1, median, q3, upper)`` is the same chart as the long names.
@@ -770,17 +804,36 @@ def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str 
     Median=_pick(Median, median, 'median')
     Q3=_pick(Q3, q3, 'q3')
     Upper=_pick(Upper, upper, 'upper')
+    if outliers is not None and group is not None:raise VIError('VI_DISPLAY: supply each box chart with its matched outlier table, then compose with Display')
     from .group_display import compose_groups
     child=dict(settings)
-    child.update(LabelVar=LabelVar, Lower=Lower, Q1=Q1, Median=Median, Q3=Q3, Upper=Upper, title=title)
+    child.update(LabelVar=LabelVar, Lower=Lower, Q1=Q1, Median=Median, Q3=Q3, Upper=Upper, title=title,id=id,outliers=outliers,outlier_id=outlier_id,outlier_value=outlier_value)
     presented=compose_groups(lambda part, **kw: Boxes(data=part, **kw), dt, group, display, child, series=False, family='Boxes', bare_title='Supplied box summaries')
     if presented is not None:
         return presented
-    d=frame(dt);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
+    from .scientific import _coordinates
+    d,_=_coordinates(dt,[Lower,Q1,Median,Q3,Upper]);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
     option=dict(grid=dict(top=126,bottom=64,left=56,right=28,containLabel=True),legend=dict(show=False),tooltip=dict(trigger='item',confine=True),xAxis=dict(type='category',data=s[LabelVar],axisLabel=dict(interval=0) if len(s[LabelVar])<=8 else {}),yAxis=dict(type='value'),
                 series=[dict(id='vi:boxes',name='Supplied summary',type='boxplot',boxWidth=[8,42],itemStyle=dict(borderWidth=1.5),emphasis=dict(focus='self'),
                              data=[list(v) for v in zip(*(s[n] for n in [Lower,Q1,Median,Q3,Upper]))])])
-    chart=_chart(option,'Boxes',{'data':d},dict(LabelVar=LabelVar,Lower=Lower,Q1=Q1,Median=Median,Q3=Q3,Upper=Upper),title=title,**settings)
+    datasets={'data':d};args={};outlier_index=None
+    if outliers is not None:
+        keys=[LabelVar] if id is None else [id] if isinstance(id,str) else list(id)
+        other_keys=keys if outlier_id is None else [outlier_id] if isinstance(outlier_id,str) else list(outlier_id)
+        o=frame(outliers);columns(d,keys);columns(o,other_keys+[outlier_value])
+        if not keys or len(keys)!=len(other_keys):raise VIError('VI_BOX_KEY_MAPPING: one corresponding outlier key per box key required')
+        if d.select(keys).is_duplicated().any():raise VIError('VI_DUPLICATE_BOX_KEY: each key identifies exactly one supplied box')
+        if not o[outlier_value].dtype.is_numeric():raise VIError('VI_GEOMETRY_TYPE: numeric outlier coordinates required')
+        index='__vi_box_row'
+        while index in d.columns or index in o.columns:index+='_'
+        try:matched=o.join(d.select(keys).with_row_index(index),left_on=other_keys,right_on=keys,how='left',validate='m:1',maintain_order='left',nulls_equal=True)
+        except Exception as e:raise VIError('VI_BOX_KEY_TYPE: compatible atomic join keys required') from e
+        if matched[index].null_count():raise VIError('VI_UNMATCHED_OUTLIER_KEY: every point must identify a supplied box')
+        outlier_index=matched[index].to_list();values=transport(o,[outlier_value])[0][outlier_value]
+        option['series'].append(dict(id='vi:outliers',type='scatter',name='Supplied outliers',data=[[i,v] for i,v in zip(outlier_index,values)]))
+        datasets['outliers']=o;args=dict(id=keys,outliers={'data_ref':'outliers'},outlier_id=other_keys,outlier_value=outlier_value)
+    chart=_chart(option,'Boxes',datasets,dict(LabelVar=LabelVar,Lower=Lower,Q1=Q1,Median=Median,Q3=Q3,Upper=Upper),args=args,title=title,**settings)
+    if outlier_index is not None:chart._metadata['geometry']=dict(type='boxplot',category_order='input',outliers=dict(category_index=outlier_index,value=outlier_value,keys=other_keys))
     _paint_box(chart)
     return chart
 

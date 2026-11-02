@@ -206,6 +206,13 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
   .vi_chart_initial_theme(out,theme)
 })
 .vi_grouped_option <- function(d,s) {
+  if(!is.null(s$required_shape)).vi_known_shape(d,s$required_shape)
+  if(!is.null(s$distribution)) {
+    shape<-s$distribution
+    if(!is.character(shape)||length(shape)!=1L||!shape%in%c("density","qq")||!identical(s$required_shape,shape)) .vi_chart_stop("INVALID_DISTRIBUTION","kind","requires the original supplied density/QQ shape")
+    expected<-if(shape=="density")c("x","y","line") else c("theoretical","observed","scatter")
+    if(!identical(s$x,expected[[1L]])||!identical(s$y,expected[[2L]])||!identical(s$type,expected[[3L]])||!identical(s$x_type,"value")) .vi_chart_stop("DISTRIBUTION_MAPPING","specification","supplied shape mappings remain authoritative")
+  }
   native<-if(identical(s$type,"area"))"line" else s$type
   .vi_plot_validate_spec(d,list(x=s$x,y=s$y,type=native,y_axis=0L,x_type=s$x_type,title=s$title,options=s$options))
   if(!s$type%in%c("line","bar","area","scatter")||length(s$type)!=1L) .vi_chart_stop("GROUP_TYPE","type","unsupported grouped representation")
@@ -253,6 +260,56 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     # unnamed empty drawing series keeps native axes/lifecycle available.
     empty<-vi_series_spec(native,encode=list(x=0L,y=1L));empty$data<-list();series<-list(empty)
   }
-  o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),vi_axis_spec("value",.vi_label_unit(d,s$y)),title=s$title,options=s$options)
+  axes<-list(vi_axis_spec("value",.vi_label_unit(d,s$y)))
+  if(length(s$layers)) {
+    layers<-.vi_create_components(s$layers)
+    if(any(vapply(layers,function(p)!is.null(p$stack),logical(1)))) .vi_chart_stop("STACK_DOMAIN","layers","independent grouped-chart layers do not infer shared stacks; use explicit wide components")
+    used<-sort(unique(c(0L,vapply(layers,`[[`,0L,"axis"))))
+    if(!identical(as.integer(used),seq.int(0L,max(used)))) .vi_chart_stop("AXIS_MAPPING","layers","use contiguous native axis indices")
+    for(p in layers) {
+      .vi_one_column(d,p$y);.vi_family_numeric(d,p$y,missing=TRUE)
+      .vi_family_intervals(d,list(vi_ref(s$x),vi_ref(p$y)))
+      kind<-if(p$type=="area")"line" else p$type
+      for(i in seq_along(groups)) {
+        at<-group_rows[[i]];xs<-d$data[[s$x]][at];ys<-d$data[[p$y]][at]
+        if(!is.null(cats)) {
+          positions<-match(cats,as.character(xs))
+          points<-lapply(seq_along(cats),function(j)list(j-1L,if(is.na(positions[j]))NA_real_ else ys[[positions[j]]]))
+        } else points<-lapply(seq_along(xs),function(j)list(xs[[j]],ys[[j]]))
+        q<-vi_series_spec(kind,name=paste(groups[[i]],p$name,sep=" / "),encode=list(x=0L,y=1L),options=p$options)
+        q$data<-points;q$yAxisIndex<-p$axis
+        if(kind=="line")q$connectNulls<-FALSE
+        if(p$type=="area")q$areaStyle<-.vi_object_merge(list(opacity=.22),q$areaStyle)
+        series<-c(series,list(q))
+      }
+      if(length(axes)<p$axis+1L)axes[[p$axis+1L]]<-vi_axis_spec("value",.vi_label_unit(d,p$y),position="right")
+    }
+    names<-vapply(series,function(q)q$name,"")
+    if(anyDuplicated(names)).vi_chart_stop("SERIES_IDENTITY","layers","base groups and layer names must be distinct")
+  }
+  o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),if(length(axes)==1L)axes[[1L]] else axes,title=s$title,options=s$options)
   .vi_finish_option(o,d,"Explicit long-series groups; categorical absences and supplied missing values are gaps; the renderer adds no aggregation or zero fill")
+}
+
+# Authored layer options use the existing typed series override interface.
+# No palette/default treatment is generated here; structural mappings must match.
+.vi_grouped_layer_overrides <- function(option,chart) {
+ s<-chart$specification
+ if(!identical(s$kind,"grouped")||!length(s$layers))return(option)
+ values<-as.character(chart$prepared$data[[s$group]])
+ groups<-.vi_category_levels(chart$prepared$data[[s$group]],"group");groups<-groups[groups%in%values]
+ patches<-list()
+ for(p in Filter(function(p)length(p$options)>0L,s$layers))for(g in groups) {
+  target<-paste(g,p$name,sep=" / ");authored<-p$options
+  target_style<-s$configuration$series[[target]]
+  if(!is.null(target_style))authored<-.vi_object_merge(authored,.vi_config_series(target_style))
+  patches<-c(patches,list(vi_series_override(target,authored,by="name")))
+ }
+ if(!length(patches))return(option)
+ native<-s$design_base_native
+ if(is.null(native))native<-s$configuration$native
+ if(is.null(native))native<-list()
+ resolved<-.vi_basis_resolve(user=native,series=patches,reusable=vi_config_reuse("admitted-grouped-layers",option),allow_unknown=TRUE,validate=TRUE)$option
+ .vi_config_mapping_check(option,resolved)
+ resolved
 }

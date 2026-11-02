@@ -284,11 +284,16 @@ vi_surface_3d <- function(data,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z
 }
 vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
                        colors=.vi_spatial_palette,width=3,xlim=NULL,ylim=NULL,zlim=NULL,
-                       native=list(),controls=NULL,metadata=list(),design=NULL) {
+                       native=list(),controls=NULL,metadata=list(),design=NULL,order=NULL) {
   zcol <- .vi_scientific_input(data,c(x,y,z),metadata);d <- zcol$data
   .vi_columns(d,path)
   if(!length(path)||any(path %in% c(x,y,z)))
     .vi_data_stop("GEOMETRY_MAPPING","path","select path keys separate from the coordinates")
+  if(any(vapply(path,function(n)anyNA(d[[n]]),logical(1)))) .vi_data_stop("GEOMETRY_PATH","path","supply complete path identities")
+  if(!is.null(order)) {
+    .vi_columns(d,order)
+    if(length(order)!=1L||anyNA(d[[order]])) .vi_data_stop("GEOMETRY_ORDER","order","supply one complete ordering column")
+  }
   color_values <- .vi_spatial_column(d,color,"color")
   authored_colors <- !missing(colors)
   if(!is.character(colors)||!length(colors)||anyNA(colors))
@@ -299,17 +304,19 @@ vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y
   series <- list();rowsets <- list();keys <- NULL
   if(nrow(d)) {
     # First appearance, not alphabetical order. Vertex order inside a path stays as supplied.
-    key <- do.call(paste,c(lapply(path,function(n)as.character(d[[n]])),list(sep="\r")))
+    key <- .vi_entity_keys(d,path,"path")
     groups <- unique(key)
-    rowsets <- lapply(groups,function(g)which(key==g))
+    rowsets <- data.table::data.table(vi_path_key=key,vi_source_row=seq_len(nrow(d)))[,list(rows=list(vi_source_row)),by="vi_path_key"]$rows
     if(any(lengths(rowsets)<2L))
       .vi_data_stop("GEOMETRY_PATH","path","each supplied path needs at least two vertices")
+    if(!is.null(order)) rowsets<-lapply(rowsets,function(r)r[base::order(d[[order]][r],method="radix")])
     first <- vapply(rowsets,`[`,integer(1),1L)
     keys <- data.table::as.data.table(stats::setNames(lapply(path,function(n)d[[n]][first]),path))
+    path_ids<-if(length(path)==1L&&(is.character(d[[path]])||is.factor(d[[path]])))paste0("path:",as.character(d[[path]][first])) else groups
     series <- lapply(seq_along(rowsets),function(i){
       r <- rowsets[[i]]
       pts <- if(is.null(color_values)).vi_spatial_matrix(d[[x]][r],d[[y]][r],d[[z]][r]) else .vi_spatial_matrix(d[[x]][r],d[[y]][r],d[[z]][r],color_values[r])
-      item <- list(id=paste0("path:", groups[[i]]),name=paste(as.character(unlist(keys[i])),collapse=" / "),
+      item <- list(id=path_ids[[i]],name=paste(as.character(unlist(keys[i])),collapse=" / "),
         type="line3D",coordinateSystem="cartesian3D",data=pts,
         lineStyle=list(width=width),animation=FALSE,animationDurationUpdate=0)
       if(isTRUE(authored_colors)) item$viAuthoredInk <- TRUE
@@ -340,8 +347,8 @@ vi_path_3d <- function(data,x,y,z,path,color=NULL,title=NULL,x_label=x,y_label=y
   path_n <- sum(vapply(series, function(s) isTRUE(startsWith(s$id, "path:")), logical(1)))
   visual <- if(is.null(color_values)||path_n<1L)NULL else .vi_spatial_visual(color_values,3L,as.list(seq_len(path_n)-1L))
   m <- zcol$metadata
-  m$geometry <- list(type="supplied_paths",mapping=list(x=x,y=y,z=z,path=path,color=color),
-    paths=list(keys=if(is.null(keys))data.table::data.table() else data.table::copy(keys),input_rows=rowsets),
+  m$geometry <- list(type="supplied_paths",mapping=list(x=x,y=y,z=z,path=path,color=color,order=order),
+    paths=list(keys=if(is.null(keys))data.table::data.table() else data.table::copy(keys),input_rows=rowsets,identities=if(nrow(d))path_ids else character()),
     interpolation="visual connections only; vertex order is supplied",
     motion="matched vertices may glide between supplied frames; that paint is visual and the frame option stays supplied",
     ends="start and end marks repeat the first and last supplied vertices")

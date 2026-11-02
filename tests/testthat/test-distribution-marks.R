@@ -35,7 +35,7 @@ test_that("a supplied density is a quiet filled curve and a quantile pair stays 
   sized <- vi_customize(vi_distribution(qq, "qq"), native=list(series=list(list(symbolSize=7))))
   expect_identical(vi_plot_option(sized)$series[[1]]$symbolSize, 7)
   grouped <- vi_prepare_distribution(data.frame(x=c(0, 1), y=c(0.1, 0.2), g=c("a", "b")), "density")
-  expect_error(vi_distribution(grouped, "density", group="g"), class="vi_chart_error")
+  expect_length(vi_plot_option(vi_distribution(grouped, "density", group="g"))$series,2L)
 })
 
 test_that("box summaries stay ordered and the quartile fill follows the theme", {

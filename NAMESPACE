@@ -295,3 +295,5 @@ export(Radar)
 export(Tree)
 export(Calendar)
 export(Bar3D)
+
+export(Distribution)

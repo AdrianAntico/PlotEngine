@@ -13,7 +13,17 @@
   aesthetics<-mget(.vi_aesthetic_names,envir=environment(),inherits=FALSE)
   create<-function(...)do.call(vi_create,c(list(...),aesthetics))
   if(length(layers)) {
-    if(!is.null(group)).vi_parameter_error("layers","cannot combine long grouping with extra layers","Use explicit wide mappings or a grouped plot")
+    if(!is.null(group)) {
+      if(length(y)!=1L||(!is.null(y_axis)&&!identical(as.integer(y_axis),0L))) .vi_parameter_error("group","grouped base uses one measure on axis0","Map independent layers to their explicit axes")
+      parts<-.vi_create_components(layers)
+      initial<-config;initial$native<-list()
+      chart<-create(data,x,y,type=type,group=group,metadata=metadata,config=initial,controls=controls,stack=stack)
+      chart$specification$configuration$native<-config$native
+      chart$specification$layers<-parts
+      chart$specification$series_options<-.vi_object_merge(style,series_options)
+      chart$specification$configuration$native_series<-series_options
+      return(.vi_resolution_store(chart))
+    }
     axes<-if(is.null(y_axis))rep(0L,length(y)) else y_axis
     if(length(axes)!=length(y)).vi_parameter_error("y_axis","requires one axis per y","Supply one index per measure")
     stack_name<-if(isTRUE(stack))"values" else if(identical(stack,FALSE))NULL else stack

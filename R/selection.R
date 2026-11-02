@@ -108,11 +108,13 @@ vi_select <- function(proxy,entities=character(),kind=c("node","relationship","g
 .vi_grouped_selection <- function(option,chart,keys) {
  d<-chart$prepared$data;s<-chart$specification;selection<-s$selection
  if(!nrow(d))return(option)
- groups<-vapply(option$series,function(q)q$name,character(1))
+ base_count<-length(option$series)%/%(1L+length(s$layers))
+ if(base_count<1L)stop("VI_SELECTION: grouped base series unavailable",call.=FALSE)
+ groups<-vapply(utils::head(option$series,base_count),function(q)q$name,character(1))
  rows<-unname(split(seq_len(nrow(d)),factor(as.character(d[[s$group]]),levels=groups)))
  categories<-if(s$x_type=="category").vi_category_levels(d[[s$x]],"x") else NULL
  for(i in seq_along(option$series)){
-  at<-rows[[i]]
+  at<-rows[[(i-1L)%%base_count+1L]]
   if(!is.null(categories))at<-at[match(categories,as.character(d[[s$x]][at]))]
   q<-option$series[[i]]
   if(length(at)!=length(q$data))stop("VI_SELECTION: grouped source rows no longer match rendered marks",call.=FALSE)

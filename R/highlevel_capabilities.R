@@ -134,7 +134,16 @@ vi_bars <- function(data,x,y,stack=FALSE,title=NULL,options=list(),controls=NULL
 #' @export
 vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,title=NULL,
                             options=list(),controls=NULL) .vi_chart_try({
-  kind <- match.arg(kind);.vi_chart_structure(data);.vi_known_shape(data,kind);.vi_single_series(data,group)
+  kind <- match.arg(kind);.vi_chart_structure(data);.vi_known_shape(data,kind)
+  if(!is.null(group)&&kind!="histogram") {
+    x<-if(kind=="density")"x" else "theoretical";y<-if(kind=="density")"y" else "observed"
+    out<-vi_create(data,x,y,type=if(kind=="density")"line" else "scatter",group=group,x_type="value",title=title,config=vi_config(native=options),controls=controls)
+    out$specification$required_shape<-kind;out$specification$distribution<-kind
+    if(kind=="density"&&length(vi_plot_option(out)$series)==1L)out<-.vi_density_presentation(out,options)
+    if(kind=="qq")out<-.vi_qq_presentation(out,options)
+    return(out)
+  }
+  .vi_single_series(data,group)
   if(kind=="histogram") return(.vi_extended_chart(data,list(kind="histogram",group=group,title=title,options=options,controls=controls)))
   x <- if(kind=="density")"x" else "theoretical";y <- if(kind=="density")"y" else "observed"
   out <- vi_plot(data,x,y,type=if(kind=="density")"line" else "scatter",x_type="value",
