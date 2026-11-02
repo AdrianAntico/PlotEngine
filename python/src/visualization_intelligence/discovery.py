@@ -48,6 +48,7 @@ def capabilities(query: str | None = None) -> list[dict]:
     for item in catalog['capabilities']:
         names=[n['name'] for n in item.get('discovery',{}).get('constructors',[])]
         routes=[(n,constructors[n],'discovery_constructor') for n in dict.fromkeys(names) if n in constructors]
+        if item['id'] in constructors:routes.append((item['id'],constructors[item['id']],'native_family_constructor'))
         bound={name for name,_,_ in routes}
         # One capability may have several public routes. An existing discovery
         # constructor must not hide another implemented catalog export.

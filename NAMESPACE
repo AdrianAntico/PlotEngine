@@ -290,3 +290,8 @@ S3method(print,vi_theme_ref)
 export(vi_layout_inspect)
 
 export(vi_relayout)
+
+export(Radar)
+export(Tree)
+export(Calendar)
+export(Bar3D)
