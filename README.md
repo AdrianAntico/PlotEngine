@@ -8,42 +8,9 @@ This README is the interface for learning the library. Every fenced example was 
 
 Regenerate this file with `python tools/build_readme_m6.py` after an API change. The example source is that script. The machine-readable record is [inst/examples/readme/MANIFEST.json](inst/examples/readme/MANIFEST.json).
 
-## Chart gallery
-
-These are installed renders, one per family. Open the family for the single, grouped, and faceted calls, in both languages where both exist.
-
-| Family | Installed render | Open |
-| --- | --- | --- |
-| [Lines](#lines) | ![Lines](man/figures/readme-m6/lines-single-common-py.png) | [Lines](#lines) |
-| [Bars](#bars) | ![Bars](man/figures/readme-m6/bars-single-common-py.png) | [Bars](#bars) |
-| [Areas](#areas) | ![Areas](man/figures/readme-m6/areas-single-common-py.png) | [Areas](#areas) |
-| [Points](#points) | ![Points](man/figures/readme-m6/points-single-common-py.png) | [Points](#points) |
-| [Pie](#pie) | ![Pie](man/figures/readme-m6/pie-common-py.png) | [Pie](#pie) |
-| [Funnel](#funnel) | ![Funnel](man/figures/readme-m6/funnel-minimal-py.png) | [Funnel](#funnel) |
-| [Gauge](#gauge) | ![Gauge](man/figures/readme-m6/gauge-minimal-py.png) | [Gauge](#gauge) |
-| [Histogram](#histogram) | ![Histogram](man/figures/readme-m6/histogram-minimal-py.png) | [Histogram](#histogram) |
-| [Boxes](#boxes) | ![Boxes](man/figures/readme-m6/boxes-minimal-py.png) | [Boxes](#boxes) |
-| [Distribution](#distribution) | ![Distribution](man/figures/readme-m6/distribution-minimal-py.png) | [Distribution](#distribution) |
-| [Heatmap](#heatmap) | ![Heatmap](man/figures/readme-m6/heatmap-minimal-py.png) | [Heatmap](#heatmap) |
-| [Candles](#candles) | ![Candles](man/figures/readme-m6/candles-minimal-py.png) | [Candles](#candles) |
-| [Forest](#forest) | ![Forest](man/figures/readme-m6/forest-minimal-py.png) | [Forest](#forest) |
-| [Treemap and sunburst](#hierarchy) | ![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png) | [Treemap and sunburst](#hierarchy) |
-| [Parallel coordinates](#parallel) | ![Parallel coordinates](man/figures/readme-m6/parallel-minimal-py.png) | [Parallel coordinates](#parallel) |
-| [Diagnostics](#diagnostics) | ![Diagnostics](man/figures/readme-m6/diagnostics-minimal-py.png) | [Diagnostics](#diagnostics) |
-| [Surface, points, paths, and vectors](#surface) | ![Surface, points, paths, and vectors](man/figures/readme-m6/surface-minimal-py.png) | [Surface, points, paths, and vectors](#surface) |
-| [Network and Sankey](#network) | ![Network and Sankey](man/figures/readme-m6/network-minimal-py.png) | [Network and Sankey](#network) |
-| [Scene](#scene) | ![Scene](man/figures/readme-m6/scene-minimal-py.png) | [Scene](#scene) |
-| [Transitions](#transitions) | ![Transitions](man/figures/readme-m6/transitions-minimal-py.png) | [Transitions](#transitions) |
-| [Evolution](#evolution) | ![Evolution](man/figures/readme-m6/evolution-minimal-py.png) | [Evolution](#evolution) |
-| [World](#world) | ![World](man/figures/readme-m6/world-minimal-py.png) | [World](#world) |
-| [Display, tabs, and sections](#composition) | ![Display, tabs, and sections](man/figures/readme-m6/display-minimal-py.png) | [Display, tabs, and sections](#composition) |
-| [Lifecycle, discovery, parameters, and themes](#lifecycle) | ![Lifecycle, discovery, parameters, and themes](man/figures/readme-m6/lifecycle-py.png) | [Lifecycle, discovery, parameters, and themes](#lifecycle) |
-
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
-
 ## Start here
 
-A line needs a table, an x column, and a y column. The title is yours.
+A line needs a table, an x column, and a y column. The table below is a supplied counter ledger for one year. The title is yours.
 
 **Python / Polars**
 
@@ -51,8 +18,12 @@ A line needs a table, an x column, and a y column. The title is yours.
 import polars as pl
 import visualization_intelligence as vi
 
-sales = pl.DataFrame({"month": ["Jan", "Feb", "Mar", "Apr"], "amount": [3.0, 5.0, 4.0, 6.0], "plan": [4.0, 4.0, 5.0, 5.0], "region": ["East", "East", "West", "West"]})
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Lines, one series, Python](man/figures/readme-m6/lines-single-minimal-py.png)
@@ -63,13 +34,211 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
 library(VisualizationIntelligence)
 library(data.table)
 
-sales <- data.table(month=c("Jan","Feb","Mar","Apr"), amount=c(3,5,4,6), plan=c(4,4,5,5), region=c("East","East","West","West"))
-chart <- Lines(sales, x="month", y="amount", title="Amounts")
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Lines, one series, R](man/figures/readme-m6/lines-single-minimal-r.png)
 
-From here: [customize and save](#lifecycle), [look up a parameter](#parameter-discovery), or pick a family below.
+From here: [the gallery](#chart-gallery), [customize and save](#lifecycle), or [look up a parameter](#parameter-discovery).
+
+[Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
+
+## Chart gallery
+
+Each picture is the lead installed render for that family, at the width of this page. Lines, Bars, Areas, Points, and Pie lead with the minimal constructor. The matching R and Python source is in the family section.
+
+### Lines
+
+![Lines](man/figures/readme-m6/lines-single-minimal-py.png)
+
+A line keeps every supplied point. A missing y stays missing.
+
+[Open Lines](#lines)
+
+### Bars
+
+![Bars](man/figures/readme-m6/bars-single-minimal-py.png)
+
+Bars keep the supplied category order. Nothing is ranked unless you order the rows.
+
+[Open Bars](#bars)
+
+### Areas
+
+![Areas](man/figures/readme-m6/areas-single-minimal-py.png)
+
+An area is a line with a fill. The y values stay the values you supplied.
+
+[Open Areas](#areas)
+
+### Points
+
+![Points](man/figures/readme-m6/points-single-minimal-py.png)
+
+Points plot supplied coordinates. Color and size are columns, not computed scores.
+
+[Open Points](#points)
+
+### Pie
+
+![Pie](man/figures/readme-m6/pie-minimal-py.png)
+
+Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
+
+[Open Pie](#pie)
+
+### Funnel
+
+![Funnel](man/figures/readme-m6/funnel-minimal-py.png)
+
+Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.
+
+[Open Funnel](#funnel)
+
+### Gauge
+
+![Gauge](man/figures/readme-m6/gauge-minimal-py.png)
+
+One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
+
+[Open Gauge](#gauge)
+
+### Histogram
+
+![Histogram](man/figures/readme-m6/histogram-minimal-py.png)
+
+Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
+
+[Open Histogram](#histogram)
+
+### Boxes
+
+![Boxes](man/figures/readme-m6/boxes-minimal-py.png)
+
+Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.
+
+[Open Boxes](#boxes)
+
+### Distribution
+
+![Distribution](man/figures/readme-m6/distribution-minimal-py.png)
+
+A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.
+
+[Open Distribution](#distribution)
+
+### Heatmap
+
+![Heatmap](man/figures/readme-m6/heatmap-minimal-py.png)
+
+Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
+
+[Open Heatmap](#heatmap)
+
+### Candles
+
+![Candles](man/figures/readme-m6/candles-minimal-py.png)
+
+Each category has one open, close, low, and high. The chart does not repair an incomplete session.
+
+[Open Candles](#candles)
+
+### Forest
+
+![Forest](man/figures/readme-m6/forest-minimal-py.png)
+
+Each row is a supplied estimate and a supplied interval. The interval is not recalculated.
+
+[Open Forest](#forest)
+
+### Treemap and sunburst
+
+![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png)
+
+Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not faceted: splitting the table would drop parents.
+
+[Open Treemap and sunburst](#hierarchy)
+
+### Parallel coordinates
+
+![Parallel coordinates](man/figures/readme-m6/parallel-minimal-py.png)
+
+Each variable keeps its own supplied range. Values are not normalized onto one scale.
+
+[Open Parallel coordinates](#parallel)
+
+### Diagnostics
+
+![Diagnostics](man/figures/readme-m6/diagnostics-minimal-py.png)
+
+Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
+
+[Open Diagnostics](#diagnostics)
+
+### Surface, points, paths, and vectors
+
+![Surface, points, paths, and vectors](man/figures/readme-m6/surface-minimal-py.png)
+
+Scientific geometry uses the coordinates you supply. Python Path3D is one trajectory. R vi_path_3d requires a path column. Planar vectors and the surface board are R constructors.
+
+[Open Surface, points, paths, and vectors](#surface)
+
+### Network and Sankey
+
+![Network and Sankey](man/figures/readme-m6/network-minimal-py.png)
+
+Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
+
+[Open Network and Sankey](#network)
+
+### Scene
+
+![Scene](man/figures/readme-m6/scene-minimal-py.png)
+
+A scene places the supplied process. Relationship endpoints must exist on the node table.
+
+[Open Scene](#scene)
+
+### Transitions
+
+![Transitions](man/figures/readme-m6/transitions-minimal-py.png)
+
+Python Transitions is one directed chart, including a self-loop. Python TransitionBoard and R Transitions are the matrix-and-graph board. R can focus a state. Python's single chart does not take focus.
+
+[Open Transitions](#transitions)
+
+### Evolution
+
+![Evolution](man/figures/readme-m6/evolution-minimal-py.png)
+
+Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
+
+[Open Evolution](#evolution)
+
+### World
+
+![World](man/figures/readme-m6/world-minimal-py.png)
+
+A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
+
+[Open World](#world)
+
+### Display, tabs, and sections
+
+![Display, tabs, and sections](man/figures/readme-m6/display-minimal-py.png)
+
+Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.
+
+[Open Display, tabs, and sections](#composition)
+
+### Lifecycle, discovery, parameters, and themes
+
+![Lifecycle, discovery, parameters, and themes](man/figures/readme-m6/lifecycle-py.png)
+
+The same chart object is what you customize, save, and reopen.
+
+[Open Lifecycle, discovery, parameters, and themes](#lifecycle)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -78,6 +247,8 @@ From here: [customize and save](#lifecycle), [look up a parameter](#parameter-di
 <a id="lines"></a>
 
 A line keeps every supplied point. A missing y stays missing.
+
+![Lines](man/figures/readme-m6/lines-single-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -89,7 +260,7 @@ Capability `lines`. Fixture `sales`. API: `Lines`.
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Single series, minimal, Python](man/figures/readme-m6/lines-single-minimal-py.png)
@@ -97,7 +268,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", title="Amounts")
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Single series, minimal, R](man/figures/readme-m6/lines-single-minimal-r.png)
@@ -114,7 +285,7 @@ Capability `lines`. Fixture `sales`. API: `Lines`.
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", x_label="Month", y_label="Amount", labels=True)
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
 ![Single series, labeled, Python](man/figures/readme-m6/lines-single-common-py.png)
@@ -122,7 +293,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", x_label="Mo
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", title="Amounts", x_label="Month", y_label="Amount", labels=TRUE)
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
 ![Single series, labeled, R](man/figures/readme-m6/lines-single-common-r.png)
@@ -141,7 +312,7 @@ Capability `lines`. Fixture `sales`. API: `Lines`, `customize`.
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=True,
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=True,
     native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
 chart = chart.customize(legend="bottom")
 ```
@@ -151,7 +322,7 @@ chart = chart.customize(legend="bottom")
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=TRUE,
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=TRUE,
   native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
 chart <- vi_customize(chart, legend="bottom")
 ```
@@ -165,12 +336,12 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `lines`. Fixture `sales`. API: `Lines`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`.
 
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", group="region", title="By region")
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, Python](man/figures/readme-m6/lines-grouped-minimal-py.png)
@@ -178,7 +349,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", group="region", title="By re
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", group="region", title="By region")
+chart <- Lines(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, R](man/figures/readme-m6/lines-grouped-minimal-r.png)
@@ -197,7 +368,7 @@ Capability `lines`. Fixture `sales`. API: `Lines`.
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Amount and plan", legend="bottom")
+chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
 ![Several measures, or a grouped legend, Python](man/figures/readme-m6/lines-grouped-common-py.png)
@@ -205,7 +376,7 @@ chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Amount and 
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Amount and plan", legend="bottom")
+chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
 ![Several measures, or a grouped legend, R](man/figures/readme-m6/lines-grouped-common-r.png)
@@ -217,12 +388,12 @@ chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Amount and plan",
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `lines`. Fixture `sales`. API: `Lines`, `layer`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`, `layer`.
 
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By region")
+chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By counter")
 ```
 
 ![Grouped series, stacked or layered, Python](man/figures/readme-m6/lines-grouped-advanced-py.png)
@@ -230,7 +401,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", group="region", smooth=True,
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By region")
+chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By counter")
 ```
 
 ![Grouped series, stacked or layered, R](man/figures/readme-m6/lines-grouped-advanced-r.png)
@@ -240,52 +411,52 @@ chart <- Lines(sales, x="month", y="amount", group="region", smooth=TRUE, line_w
 </details>
 
 <details>
-<summary>Facet by region, minimal</summary>
+<summary>Facet by counter, minimal</summary>
 
 Facet splits the chart's own table on a column you name. It does not aggregate.
 
-Capability `lines`. Fixture `sales`. API: `Lines`, `Facet`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Lines(data=sales, x="month", y="amount", title="Amounts"), by="region")
+chart = vi.Facet(vi.Lines(data=sales_region, x="month", y="amount", title="Counter takings"), by="region")
 ```
 
-![Facet by region, minimal, Python](man/figures/readme-m6/lines-facet-minimal-py.png)
+![Facet by counter, minimal, Python](man/figures/readme-m6/lines-facet-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Lines(sales, x="month", y="amount", title="Amounts"), by="region")
+chart <- Facet(Lines(sales_region, x="month", y="amount", title="Counter takings"), by="region")
 ```
 
-![Facet by region, minimal, R](man/figures/readme-m6/lines-facet-minimal-r.png)
+![Facet by counter, minimal, R](man/figures/readme-m6/lines-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by region, two columns</summary>
+<summary>Facet by counter, two columns</summary>
 
-Capability `lines`. Fixture `sales`. API: `Lines`, `Facet`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Lines(data=sales, x="month", y="amount", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart = vi.Facet(vi.Lines(data=sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, Python](man/figures/readme-m6/lines-facet-common-py.png)
+![Facet by counter, two columns, Python](man/figures/readme-m6/lines-facet-common-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Lines(sales, x="month", y="amount", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart <- Facet(Lines(sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, R](man/figures/readme-m6/lines-facet-common-r.png)
+![Facet by counter, two columns, R](man/figures/readme-m6/lines-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
 
@@ -294,12 +465,12 @@ chart <- Facet(Lines(sales, x="month", y="amount", title="Amounts", y_label="Amo
 <details>
 <summary>Facet a chart you already customized</summary>
 
-Capability `lines`. Fixture `sales`. API: `Lines`, `Facet`.
+Capability `lines`. Fixture `sales_region`. API: `Lines`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Lines(data=sales, x="month", y="amount", title="Amounts", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Facet(vi.Lines(data=sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=True), by="region", columns=1, gap=12)
 ```
 
 ![Facet a chart you already customized, Python](man/figures/readme-m6/lines-facet-advanced-py.png)
@@ -307,7 +478,7 @@ chart = vi.Facet(vi.Lines(data=sales, x="month", y="amount", title="Amounts", th
 **R**
 
 ```r
-chart <- Facet(Lines(sales, x="month", y="amount", title="Amounts", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Facet(Lines(sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=TRUE), by="region", columns=1)
 ```
 
 ![Facet a chart you already customized, R](man/figures/readme-m6/lines-facet-advanced-r.png)
@@ -319,14 +490,14 @@ chart <- Facet(Lines(sales, x="month", y="amount", title="Amounts", theme="auror
 <details>
 <summary>A second measure as a layer</summary>
 
-A layer adds a measure. R refuses layers on a long grouped chart. Group the regions in the grouped example, or add the layer on one series as shown here.
+A layer adds a measure. R refuses layers on a long grouped chart. Group the counters in the grouped example, or add the layer on one series as shown here.
 
 Capability `lines`. Fixture `sales`. API: `Lines`, `layer`, `vi_layer`.
 
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Amount and plan")
+chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Takings and plan")
 ```
 
 ![A second measure as a layer, Python](man/figures/readme-m6/lines-layer-py.png)
@@ -334,7 +505,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", typ
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Amount and plan")
+chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Takings and plan")
 ```
 
 ![A second measure as a layer, R](man/figures/readme-m6/lines-layer-r.png)
@@ -349,6 +520,8 @@ chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="
 
 Bars keep the supplied category order. Nothing is ranked unless you order the rows.
 
+![Bars](man/figures/readme-m6/bars-single-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -359,7 +532,7 @@ Capability `bars`. Fixture `sales`. API: `Bars`.
 **Python**
 
 ```python
-chart = vi.Bars(data=sales, x="month", y="amount", title="Amounts")
+chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Single series, minimal, Python](man/figures/readme-m6/bars-single-minimal-py.png)
@@ -367,7 +540,7 @@ chart = vi.Bars(data=sales, x="month", y="amount", title="Amounts")
 **R**
 
 ```r
-chart <- Bars(sales, x="month", y="amount", title="Amounts")
+chart <- Bars(sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Single series, minimal, R](man/figures/readme-m6/bars-single-minimal-r.png)
@@ -384,7 +557,7 @@ Capability `bars`. Fixture `sales`. API: `Bars`.
 **Python**
 
 ```python
-chart = vi.Bars(data=sales, x="month", y="amount", title="Amounts", x_label="Month", y_label="Amount", labels=True)
+chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
 ![Single series, labeled, Python](man/figures/readme-m6/bars-single-common-py.png)
@@ -392,7 +565,7 @@ chart = vi.Bars(data=sales, x="month", y="amount", title="Amounts", x_label="Mon
 **R**
 
 ```r
-chart <- Bars(sales, x="month", y="amount", title="Amounts", x_label="Month", y_label="Amount", labels=TRUE)
+chart <- Bars(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
 ![Single series, labeled, R](man/figures/readme-m6/bars-single-common-r.png)
@@ -411,7 +584,7 @@ Capability `bars`. Fixture `sales`. API: `Bars`, `customize`.
 **Python**
 
 ```python
-chart = vi.Bars(data=sales, x="month", y="amount", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=True,
+chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=True,
     native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
 chart = chart.customize(legend="bottom")
 ```
@@ -421,7 +594,7 @@ chart = chart.customize(legend="bottom")
 **R**
 
 ```r
-chart <- Bars(sales, x="month", y="amount", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=TRUE,
+chart <- Bars(sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=TRUE,
   native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
 chart <- vi_customize(chart, legend="bottom")
 ```
@@ -435,12 +608,12 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `bars`. Fixture `sales`. API: `Bars`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`.
 
 **Python**
 
 ```python
-chart = vi.Bars(data=sales, x="month", y="amount", group="region", title="By region")
+chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, Python](man/figures/readme-m6/bars-grouped-minimal-py.png)
@@ -448,7 +621,7 @@ chart = vi.Bars(data=sales, x="month", y="amount", group="region", title="By reg
 **R**
 
 ```r
-chart <- Bars(sales, x="month", y="amount", group="region", title="By region")
+chart <- Bars(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, R](man/figures/readme-m6/bars-grouped-minimal-r.png)
@@ -467,7 +640,7 @@ Capability `bars`. Fixture `sales`. API: `Bars`.
 **Python**
 
 ```python
-chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Amount and plan", legend="bottom")
+chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
 ![Several measures, or a grouped legend, Python](man/figures/readme-m6/bars-grouped-common-py.png)
@@ -475,7 +648,7 @@ chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Amount and p
 **R**
 
 ```r
-chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Amount and plan", legend="bottom")
+chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
 ![Several measures, or a grouped legend, R](man/figures/readme-m6/bars-grouped-common-r.png)
@@ -487,12 +660,12 @@ chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Amount and plan", 
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `bars`. Fixture `sales`. API: `Bars`, `layer`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`, `layer`.
 
 **Python**
 
 ```python
-chart = vi.Bars(data=sales, x="month", y="amount", group="region", stacked=True, title="Stacked regions", theme="ink")
+chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", stacked=True, title="Stacked counters", theme="ink")
 ```
 
 ![Grouped series, stacked or layered, Python](man/figures/readme-m6/bars-grouped-advanced-py.png)
@@ -500,7 +673,7 @@ chart = vi.Bars(data=sales, x="month", y="amount", group="region", stacked=True,
 **R**
 
 ```r
-chart <- Bars(sales, x="month", y="amount", group="region", stack="total", title="Stacked regions", theme="ink")
+chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total", title="Stacked counters", theme="ink")
 ```
 
 ![Grouped series, stacked or layered, R](man/figures/readme-m6/bars-grouped-advanced-r.png)
@@ -510,54 +683,54 @@ chart <- Bars(sales, x="month", y="amount", group="region", stack="total", title
 </details>
 
 <details>
-<summary>Facet by region, minimal</summary>
+<summary>Facet by counter, minimal</summary>
 
 Facet splits the chart's own table on a column you name. It does not aggregate. R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once.
 
-Capability `bars`. Fixture `sales`. API: `Bars`, `Facet`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Bars(data=sales, x="month", y="amount", title="Amounts"), by="region")
+chart = vi.Facet(vi.Bars(data=sales_region, x="month", y="amount", title="Counter takings"), by="region")
 ```
 
-![Facet by region, minimal, Python](man/figures/readme-m6/bars-facet-minimal-py.png)
+![Facet by counter, minimal, Python](man/figures/readme-m6/bars-facet-minimal-py.png)
 
 **R**
 
 ```r
 invisible(vi_config(trust=TRUE))
-chart <- Facet(Bars(sales, x="month", y="amount", title="Amounts"), by="region")
+chart <- Facet(Bars(sales_region, x="month", y="amount", title="Counter takings"), by="region")
 ```
 
-![Facet by region, minimal, R](man/figures/readme-m6/bars-facet-minimal-r.png)
+![Facet by counter, minimal, R](man/figures/readme-m6/bars-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by region, two columns</summary>
+<summary>Facet by counter, two columns</summary>
 
-Capability `bars`. Fixture `sales`. API: `Bars`, `Facet`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Bars(data=sales, x="month", y="amount", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart = vi.Facet(vi.Bars(data=sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, Python](man/figures/readme-m6/bars-facet-common-py.png)
+![Facet by counter, two columns, Python](man/figures/readme-m6/bars-facet-common-py.png)
 
 **R**
 
 ```r
 invisible(vi_config(trust=TRUE))
-chart <- Facet(Bars(sales, x="month", y="amount", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart <- Facet(Bars(sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, R](man/figures/readme-m6/bars-facet-common-r.png)
+![Facet by counter, two columns, R](man/figures/readme-m6/bars-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
 
@@ -568,12 +741,12 @@ chart <- Facet(Bars(sales, x="month", y="amount", title="Amounts", y_label="Amou
 
 R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once.
 
-Capability `bars`. Fixture `sales`. API: `Bars`, `Facet`.
+Capability `bars`. Fixture `sales_region`. API: `Bars`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Bars(data=sales, x="month", y="amount", title="Amounts", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Facet(vi.Bars(data=sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=True), by="region", columns=1, gap=12)
 ```
 
 ![Facet a chart you already customized, Python](man/figures/readme-m6/bars-facet-advanced-py.png)
@@ -582,7 +755,7 @@ chart = vi.Facet(vi.Bars(data=sales, x="month", y="amount", title="Amounts", the
 
 ```r
 invisible(vi_config(trust=TRUE))
-chart <- Facet(Bars(sales, x="month", y="amount", title="Amounts", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Facet(Bars(sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=TRUE), by="region", columns=1)
 ```
 
 ![Facet a chart you already customized, R](man/figures/readme-m6/bars-facet-advanced-r.png)
@@ -597,6 +770,8 @@ chart <- Facet(Bars(sales, x="month", y="amount", title="Amounts", theme="aurora
 
 An area is a line with a fill. The y values stay the values you supplied.
 
+![Areas](man/figures/readme-m6/areas-single-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -607,7 +782,7 @@ Capability `areas`. Fixture `sales`. API: `Areas`.
 **Python**
 
 ```python
-chart = vi.Areas(data=sales, x="month", y="amount", title="Amounts")
+chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Single series, minimal, Python](man/figures/readme-m6/areas-single-minimal-py.png)
@@ -615,7 +790,7 @@ chart = vi.Areas(data=sales, x="month", y="amount", title="Amounts")
 **R**
 
 ```r
-chart <- Areas(sales, x="month", y="amount", title="Amounts")
+chart <- Areas(sales, x="month", y="amount", title="Counter takings")
 ```
 
 ![Single series, minimal, R](man/figures/readme-m6/areas-single-minimal-r.png)
@@ -632,7 +807,7 @@ Capability `areas`. Fixture `sales`. API: `Areas`.
 **Python**
 
 ```python
-chart = vi.Areas(data=sales, x="month", y="amount", title="Amounts", x_label="Month", y_label="Amount", labels=True)
+chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
 ![Single series, labeled, Python](man/figures/readme-m6/areas-single-common-py.png)
@@ -640,7 +815,7 @@ chart = vi.Areas(data=sales, x="month", y="amount", title="Amounts", x_label="Mo
 **R**
 
 ```r
-chart <- Areas(sales, x="month", y="amount", title="Amounts", x_label="Month", y_label="Amount", labels=TRUE)
+chart <- Areas(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
 ![Single series, labeled, R](man/figures/readme-m6/areas-single-common-r.png)
@@ -659,7 +834,7 @@ Capability `areas`. Fixture `sales`. API: `Areas`, `customize`.
 **Python**
 
 ```python
-chart = vi.Areas(data=sales, x="month", y="amount", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=True,
+chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=True,
     native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
 chart = chart.customize(legend="bottom")
 ```
@@ -669,7 +844,7 @@ chart = chart.customize(legend="bottom")
 **R**
 
 ```r
-chart <- Areas(sales, x="month", y="amount", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=TRUE,
+chart <- Areas(sales, x="month", y="amount", title="Counter takings", theme="nocturne", x_label="Month", y_label="Takings", zoom=TRUE,
   native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
 chart <- vi_customize(chart, legend="bottom")
 ```
@@ -683,12 +858,12 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `areas`. Fixture `sales`. API: `Areas`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`.
 
 **Python**
 
 ```python
-chart = vi.Areas(data=sales, x="month", y="amount", group="region", title="By region")
+chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, Python](man/figures/readme-m6/areas-grouped-minimal-py.png)
@@ -696,7 +871,7 @@ chart = vi.Areas(data=sales, x="month", y="amount", group="region", title="By re
 **R**
 
 ```r
-chart <- Areas(sales, x="month", y="amount", group="region", title="By region")
+chart <- Areas(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, R](man/figures/readme-m6/areas-grouped-minimal-r.png)
@@ -715,7 +890,7 @@ Capability `areas`. Fixture `sales`. API: `Areas`.
 **Python**
 
 ```python
-chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Amount and plan", legend="bottom")
+chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
 ![Several measures, or a grouped legend, Python](man/figures/readme-m6/areas-grouped-common-py.png)
@@ -723,7 +898,7 @@ chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Amount and 
 **R**
 
 ```r
-chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Amount and plan", legend="bottom")
+chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
 ![Several measures, or a grouped legend, R](man/figures/readme-m6/areas-grouped-common-r.png)
@@ -735,12 +910,12 @@ chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Amount and plan",
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `areas`. Fixture `sales`. API: `Areas`, `layer`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`, `layer`.
 
 **Python**
 
 ```python
-chart = vi.Areas(data=sales, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked regions", theme="ink")
+chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked counters", theme="ink")
 ```
 
 ![Grouped series, stacked or layered, Python](man/figures/readme-m6/areas-grouped-advanced-py.png)
@@ -748,7 +923,7 @@ chart = vi.Areas(data=sales, x="month", y="amount", group="region", stacked=True
 **R**
 
 ```r
-chart <- Areas(sales, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked regions", theme="ink")
+chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked counters", theme="ink")
 ```
 
 ![Grouped series, stacked or layered, R](man/figures/readme-m6/areas-grouped-advanced-r.png)
@@ -758,52 +933,52 @@ chart <- Areas(sales, x="month", y="amount", group="region", stack="total", fill
 </details>
 
 <details>
-<summary>Facet by region, minimal</summary>
+<summary>Facet by counter, minimal</summary>
 
 Facet splits the chart's own table on a column you name. It does not aggregate.
 
-Capability `areas`. Fixture `sales`. API: `Areas`, `Facet`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Areas(data=sales, x="month", y="amount", title="Amounts"), by="region")
+chart = vi.Facet(vi.Areas(data=sales_region, x="month", y="amount", title="Counter takings"), by="region")
 ```
 
-![Facet by region, minimal, Python](man/figures/readme-m6/areas-facet-minimal-py.png)
+![Facet by counter, minimal, Python](man/figures/readme-m6/areas-facet-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Areas(sales, x="month", y="amount", title="Amounts"), by="region")
+chart <- Facet(Areas(sales_region, x="month", y="amount", title="Counter takings"), by="region")
 ```
 
-![Facet by region, minimal, R](man/figures/readme-m6/areas-facet-minimal-r.png)
+![Facet by counter, minimal, R](man/figures/readme-m6/areas-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by region, two columns</summary>
+<summary>Facet by counter, two columns</summary>
 
-Capability `areas`. Fixture `sales`. API: `Areas`, `Facet`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Areas(data=sales, x="month", y="amount", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart = vi.Facet(vi.Areas(data=sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, Python](man/figures/readme-m6/areas-facet-common-py.png)
+![Facet by counter, two columns, Python](man/figures/readme-m6/areas-facet-common-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Areas(sales, x="month", y="amount", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart <- Facet(Areas(sales_region, x="month", y="amount", title="Counter takings", y_label="Takings"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, R](man/figures/readme-m6/areas-facet-common-r.png)
+![Facet by counter, two columns, R](man/figures/readme-m6/areas-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
 
@@ -812,12 +987,12 @@ chart <- Facet(Areas(sales, x="month", y="amount", title="Amounts", y_label="Amo
 <details>
 <summary>Facet a chart you already customized</summary>
 
-Capability `areas`. Fixture `sales`. API: `Areas`, `Facet`.
+Capability `areas`. Fixture `sales_region`. API: `Areas`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Areas(data=sales, x="month", y="amount", title="Amounts", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Facet(vi.Areas(data=sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=True), by="region", columns=1, gap=12)
 ```
 
 ![Facet a chart you already customized, Python](man/figures/readme-m6/areas-facet-advanced-py.png)
@@ -825,7 +1000,7 @@ chart = vi.Facet(vi.Areas(data=sales, x="month", y="amount", title="Amounts", th
 **R**
 
 ```r
-chart <- Facet(Areas(sales, x="month", y="amount", title="Amounts", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Facet(Areas(sales_region, x="month", y="amount", title="Counter takings", theme="aurora", zoom=TRUE), by="region", columns=1)
 ```
 
 ![Facet a chart you already customized, R](man/figures/readme-m6/areas-facet-advanced-r.png)
@@ -840,17 +1015,19 @@ chart <- Facet(Areas(sales, x="month", y="amount", title="Amounts", theme="auror
 
 Points plot supplied coordinates. Color and size are columns, not computed scores.
 
+![Points](man/figures/readme-m6/points-single-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Single series, minimal</summary>
 
-Capability `points`. Fixture `sales`. API: `Points`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Points(data=sales, x="amount", y="plan", title="Amounts")
+chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan")
 ```
 
 ![Single series, minimal, Python](man/figures/readme-m6/points-single-minimal-py.png)
@@ -858,7 +1035,7 @@ chart = vi.Points(data=sales, x="amount", y="plan", title="Amounts")
 **R**
 
 ```r
-chart <- Points(sales, x="amount", y="plan", title="Amounts")
+chart <- Points(orders, x="amount", y="plan", title="Tickets and plan")
 ```
 
 ![Single series, minimal, R](man/figures/readme-m6/points-single-minimal-r.png)
@@ -870,12 +1047,12 @@ chart <- Points(sales, x="amount", y="plan", title="Amounts")
 <details>
 <summary>Single series, labeled</summary>
 
-Capability `points`. Fixture `sales`. API: `Points`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Points(data=sales, x="amount", y="plan", color_by="region", size_by="amount", title="Amount and plan", x_label="Amount", y_label="Plan")
+chart = vi.Points(data=orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")
 ```
 
 ![Single series, labeled, Python](man/figures/readme-m6/points-single-common-py.png)
@@ -883,7 +1060,7 @@ chart = vi.Points(data=sales, x="amount", y="plan", color_by="region", size_by="
 **R**
 
 ```r
-chart <- Points(sales, x="amount", y="plan", color_by="region", size_by="amount", title="Amount and plan", x_label="Amount", y_label="Plan")
+chart <- Points(orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")
 ```
 
 ![Single series, labeled, R](man/figures/readme-m6/points-single-common-r.png)
@@ -897,12 +1074,12 @@ chart <- Points(sales, x="amount", y="plan", color_by="region", size_by="amount"
 
 `viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`.
 
-Capability `points`. Fixture `sales`. API: `Points`, `customize`.
+Capability `points`. Fixture `orders`. API: `Points`, `customize`.
 
 **Python**
 
 ```python
-chart = vi.Points(data=sales, x="amount", y="plan", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=True,
+chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", theme="nocturne", x_label="Ticket", y_label="Plan", zoom=True,
     native={"legend": {"itemGap": 28}, "viReadmeProbe": True})
 chart = chart.customize(legend="bottom")
 ```
@@ -912,7 +1089,7 @@ chart = chart.customize(legend="bottom")
 **R**
 
 ```r
-chart <- Points(sales, x="amount", y="plan", title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=TRUE,
+chart <- Points(orders, x="amount", y="plan", title="Tickets and plan", theme="nocturne", x_label="Ticket", y_label="Plan", zoom=TRUE,
   native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))
 chart <- vi_customize(chart, legend="bottom")
 ```
@@ -926,12 +1103,12 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `points`. Fixture `sales`. API: `Points`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region")
+chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, Python](man/figures/readme-m6/points-grouped-minimal-py.png)
@@ -939,7 +1116,7 @@ chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By re
 **R**
 
 ```r
-chart <- Points(sales, x="amount", y="plan", group="region", title="By region")
+chart <- Points(orders, x="amount", y="plan", group="region", title="By counter")
 ```
 
 ![Grouped series, minimal, R](man/figures/readme-m6/points-grouped-minimal-r.png)
@@ -953,12 +1130,12 @@ chart <- Points(sales, x="amount", y="plan", group="region", title="By region")
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
-Capability `points`. Fixture `sales`. API: `Points`.
+Capability `points`. Fixture `orders`. API: `Points`.
 
 **Python**
 
 ```python
-chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region", legend="right", symbol_size=16)
+chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)
 ```
 
 ![Several measures, or a grouped legend, Python](man/figures/readme-m6/points-grouped-common-py.png)
@@ -966,7 +1143,7 @@ chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By re
 **R**
 
 ```r
-chart <- Points(sales, x="amount", y="plan", group="region", title="By region", legend="right", symbol_size=16)
+chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)
 ```
 
 ![Several measures, or a grouped legend, R](man/figures/readme-m6/points-grouped-common-r.png)
@@ -978,12 +1155,12 @@ chart <- Points(sales, x="amount", y="plan", group="region", title="By region", 
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `points`. Fixture `sales`. API: `Points`, `layer`.
+Capability `points`. Fixture `orders`. API: `Points`, `layer`.
 
 **Python**
 
 ```python
-chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region", theme="editorial", zoom=True)
+chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=True)
 ```
 
 ![Grouped series, stacked or layered, Python](man/figures/readme-m6/points-grouped-advanced-py.png)
@@ -991,7 +1168,7 @@ chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By re
 **R**
 
 ```r
-chart <- Points(sales, x="amount", y="plan", group="region", title="By region", theme="editorial", zoom=TRUE)
+chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=TRUE)
 ```
 
 ![Grouped series, stacked or layered, R](man/figures/readme-m6/points-grouped-advanced-r.png)
@@ -1001,52 +1178,52 @@ chart <- Points(sales, x="amount", y="plan", group="region", title="By region", 
 </details>
 
 <details>
-<summary>Facet by region, minimal</summary>
+<summary>Facet by counter, minimal</summary>
 
 Facet splits the chart's own table on a column you name. It does not aggregate.
 
-Capability `points`. Fixture `sales`. API: `Points`, `Facet`.
+Capability `points`. Fixture `orders`. API: `Points`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Points(data=sales, x="amount", y="plan", title="Amounts"), by="region")
+chart = vi.Facet(vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan"), by="region")
 ```
 
-![Facet by region, minimal, Python](man/figures/readme-m6/points-facet-minimal-py.png)
+![Facet by counter, minimal, Python](man/figures/readme-m6/points-facet-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Points(sales, x="amount", y="plan", title="Amounts"), by="region")
+chart <- Facet(Points(orders, x="amount", y="plan", title="Tickets and plan"), by="region")
 ```
 
-![Facet by region, minimal, R](man/figures/readme-m6/points-facet-minimal-r.png)
+![Facet by counter, minimal, R](man/figures/readme-m6/points-facet-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
 </details>
 
 <details>
-<summary>Facet by region, two columns</summary>
+<summary>Facet by counter, two columns</summary>
 
-Capability `points`. Fixture `sales`. API: `Points`, `Facet`.
+Capability `points`. Fixture `orders`. API: `Points`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Points(data=sales, x="amount", y="plan", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart = vi.Facet(vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", y_label="Plan"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, Python](man/figures/readme-m6/points-facet-common-py.png)
+![Facet by counter, two columns, Python](man/figures/readme-m6/points-facet-common-py.png)
 
 **R**
 
 ```r
-chart <- Facet(Points(sales, x="amount", y="plan", title="Amounts", y_label="Amount"), by="region", columns=2)
+chart <- Facet(Points(orders, x="amount", y="plan", title="Tickets and plan", y_label="Plan"), by="region", columns=2)
 ```
 
-![Facet by region, two columns, R](man/figures/readme-m6/points-facet-common-r.png)
+![Facet by counter, two columns, R](man/figures/readme-m6/points-facet-common-r.png)
 
 [Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
 
@@ -1055,12 +1232,12 @@ chart <- Facet(Points(sales, x="amount", y="plan", title="Amounts", y_label="Amo
 <details>
 <summary>Facet a chart you already customized</summary>
 
-Capability `points`. Fixture `sales`. API: `Points`, `Facet`.
+Capability `points`. Fixture `orders`. API: `Points`, `Facet`.
 
 **Python**
 
 ```python
-chart = vi.Facet(vi.Points(data=sales, x="amount", y="plan", title="Amounts", theme="aurora", zoom=True), by="region", columns=1, gap=12)
+chart = vi.Facet(vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", theme="aurora", zoom=True), by="region", columns=1, gap=12)
 ```
 
 ![Facet a chart you already customized, Python](man/figures/readme-m6/points-facet-advanced-py.png)
@@ -1068,7 +1245,7 @@ chart = vi.Facet(vi.Points(data=sales, x="amount", y="plan", title="Amounts", th
 **R**
 
 ```r
-chart <- Facet(Points(sales, x="amount", y="plan", title="Amounts", theme="aurora", zoom=TRUE), by="region", columns=1)
+chart <- Facet(Points(orders, x="amount", y="plan", title="Tickets and plan", theme="aurora", zoom=TRUE), by="region", columns=1)
 ```
 
 ![Facet a chart you already customized, R](man/figures/readme-m6/points-facet-advanced-r.png)
@@ -1083,6 +1260,8 @@ chart <- Facet(Points(sales, x="amount", y="plan", title="Amounts", theme="auror
 
 Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
 
+![Pie](man/figures/readme-m6/pie-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -1093,7 +1272,7 @@ Capability `pie`. Fixture `pie`. API: `Pie`.
 **Python**
 
 ```python
-chart = vi.Pie(data=pie, label="name", value="n", title="Shares")
+chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")
 ```
 
 ![Slices, Python](man/figures/readme-m6/pie-minimal-py.png)
@@ -1101,7 +1280,7 @@ chart = vi.Pie(data=pie, label="name", value="n", title="Shares")
 **R**
 
 ```r
-chart <- Pie(pie, label="name", value="n", title="Shares")
+chart <- Pie(pie, label="name", value="n", title="Counter mix")
 ```
 
 ![Slices, R](man/figures/readme-m6/pie-minimal-r.png)
@@ -1118,7 +1297,7 @@ Capability `pie`. Fixture `pie`. API: `Pie`.
 **Python**
 
 ```python
-chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Shares")
+chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix")
 ```
 
 ![Donut, Python](man/figures/readme-m6/pie-common-py.png)
@@ -1126,7 +1305,7 @@ chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Shares")
 **R**
 
 ```r
-chart <- Pie(pie, label="name", value="n", hole=0.55, title="Shares")
+chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")
 ```
 
 ![Donut, R](man/figures/readme-m6/pie-common-r.png)
@@ -1145,7 +1324,7 @@ Capability `pie`. Fixture `pie_desk`. API: `Pie`, `Facet`, `Display`.
 **Python**
 
 ```python
-chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Shares"), by="desk")
+chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix"), by="desk")
 ```
 
 ![Rose, then one view per desk, Python](man/figures/readme-m6/pie-advanced-py.png)
@@ -1153,7 +1332,7 @@ chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", tit
 **R**
 
 ```r
-chart <- Display(Pie(pie_desk[desk=="A"], label="name", value="n", rose="area", title="Desk A"), Pie(pie_desk[desk=="B"], label="name", value="n", rose="area", title="Desk B"), columns=2)
+chart <- Display(Pie(pie_desk[desk=="Front"], label="name", value="n", rose="area", title="Front"), Pie(pie_desk[desk=="Patio"], label="name", value="n", rose="area", title="Patio"), columns=2)
 ```
 
 ![Rose, then one view per desk, R](man/figures/readme-m6/pie-advanced-r.png)
@@ -1168,6 +1347,8 @@ chart <- Display(Pie(pie_desk[desk=="A"], label="name", value="n", rose="area", 
 
 Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.
 
+![Funnel](man/figures/readme-m6/funnel-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -1178,7 +1359,7 @@ Capability `funnel`. Fixture `funnel_a`. API: `Funnel`.
 **Python**
 
 ```python
-chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Stages")
+chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to commits")
 ```
 
 ![Supplied stage order, Python](man/figures/readme-m6/funnel-minimal-py.png)
@@ -1186,7 +1367,7 @@ chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Stages")
 **R**
 
 ```r
-chart <- Funnel(funnel_a, label="stage", value="n", title="Stages")
+chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")
 ```
 
 ![Supplied stage order, R](man/figures/readme-m6/funnel-minimal-r.png)
@@ -1203,7 +1384,7 @@ Capability `funnel`. Fixture `funnel_a`. API: `Funnel`.
 **Python**
 
 ```python
-chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Stages")
+chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
 ```
 
 ![Sort descending, Python](man/figures/readme-m6/funnel-common-py.png)
@@ -1211,7 +1392,7 @@ chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", ti
 **R**
 
 ```r
-chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Stages")
+chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
 ```
 
 ![Sort descending, R](man/figures/readme-m6/funnel-common-r.png)
@@ -1228,7 +1409,7 @@ Capability `funnel`. Fixture `funnel_a`. API: `Funnel`, `Display`.
 **Python**
 
 ```python
-chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Desk A"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Desk B"), columns=2, titles=["Desk A", "Desk B"])
+chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Front"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Patio"), columns=2, titles=["Front", "Patio"])
 ```
 
 ![Two funnels in one display, Python](man/figures/readme-m6/funnel-advanced-py.png)
@@ -1236,7 +1417,7 @@ chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Des
 **R**
 
 ```r
-chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Desk A"), Funnel(funnel_b, label="stage", value="n", title="Desk B"), columns=2)
+chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Front"), Funnel(funnel_b, label="stage", value="n", title="Patio"), columns=2)
 ```
 
 ![Two funnels in one display, R](man/figures/readme-m6/funnel-advanced-r.png)
@@ -1251,6 +1432,8 @@ chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Desk A"), Fun
 
 One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
 
+![Gauge](man/figures/readme-m6/gauge-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -1261,7 +1444,7 @@ Capability `gauge`. Fixture `gauge`. API: `Gauge`.
 **Python**
 
 ```python
-chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, title="Temperature")
+chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster")
 ```
 
 ![One reading, Python](man/figures/readme-m6/gauge-minimal-py.png)
@@ -1269,7 +1452,7 @@ chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, tit
 **R**
 
 ```r
-chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Temperature")
+chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster")
 ```
 
 ![One reading, R](man/figures/readme-m6/gauge-minimal-r.png)
@@ -1288,7 +1471,7 @@ Capability `gauge`. Fixture `gauges`. API: `Gauge`.
 **Python**
 
 ```python
-chart = vi.Gauge(data=gauges, value="reading", label="name", min=-10, max=40, title="Sites")
+chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, title="Stations")
 ```
 
 ![Two readings become two gauges, Python](man/figures/readme-m6/gauge-common-py.png)
@@ -1296,7 +1479,7 @@ chart = vi.Gauge(data=gauges, value="reading", label="name", min=-10, max=40, ti
 **R**
 
 ```r
-chart <- Gauge(gauges, value="reading", label="name", min=-10, max=40, title="Sites")
+chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Stations")
 ```
 
 ![Two readings become two gauges, R](man/figures/readme-m6/gauge-common-r.png)
@@ -1313,7 +1496,7 @@ Capability `gauge`. Fixture `gauge`. API: `Gauge`.
 **Python**
 
 ```python
-chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, title="Temperature", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})
+chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})
 ```
 
 ![Native axis detail on one gauge, Python](man/figures/readme-m6/gauge-advanced-py.png)
@@ -1321,7 +1504,7 @@ chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, tit
 **R**
 
 ```r
-chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Temperature", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))
+chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))
 ```
 
 ![Native axis detail on one gauge, R](man/figures/readme-m6/gauge-advanced-r.png)
@@ -1335,6 +1518,8 @@ chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Tem
 <a id="histogram"></a>
 
 Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
+
+![Histogram](man/figures/readme-m6/histogram-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -1415,6 +1600,8 @@ R does not offer this call. The note above is the difference.
 
 Each row is one five-number summary you already computed. R can add a table of supplied outliers. Python draws the five numbers.
 
+![Boxes](man/figures/readme-m6/boxes-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -1494,6 +1681,8 @@ R does not offer this call. The note above is the difference.
 
 A density here is a supplied curve, not a density estimated from raw points. Python can overlay curves with group. R draws one prepared curve through vi_distribution.
 
+![Distribution](man/figures/readme-m6/distribution-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -1568,6 +1757,8 @@ R does not offer this call. The note above is the difference.
 <a id="heatmap"></a>
 
 Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
+
+![Heatmap](man/figures/readme-m6/heatmap-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -1648,10 +1839,12 @@ R does not offer this call. The note above is the difference.
 
 Each category has one open, close, low, and high. The chart does not repair an incomplete session.
 
+![Candles](man/figures/readme-m6/candles-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
-<summary>Two sessions</summary>
+<summary>Supplied sessions</summary>
 
 Capability `candles`. Fixture `candles`. API: `Candles`.
 
@@ -1661,7 +1854,7 @@ Capability `candles`. Fixture `candles`. API: `Candles`.
 chart = vi.Candles(data=candles, x="day", title="Sessions")
 ```
 
-![Two sessions, Python](man/figures/readme-m6/candles-minimal-py.png)
+![Supplied sessions, Python](man/figures/readme-m6/candles-minimal-py.png)
 
 **R**
 
@@ -1669,7 +1862,7 @@ chart = vi.Candles(data=candles, x="day", title="Sessions")
 chart <- Candles(candles, x="day", title="Sessions")
 ```
 
-![Two sessions, R](man/figures/readme-m6/candles-minimal-r.png)
+![Supplied sessions, R](man/figures/readme-m6/candles-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
 
@@ -1727,10 +1920,12 @@ R does not offer this call. The note above is the difference.
 
 Each row is a supplied estimate and a supplied interval. The interval is not recalculated.
 
+![Forest](man/figures/readme-m6/forest-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
-<summary>Two intervals</summary>
+<summary>Supplied intervals</summary>
 
 Capability `forest`. Fixture `forest`. API: `Forest`.
 
@@ -1740,7 +1935,7 @@ Capability `forest`. Fixture `forest`. API: `Forest`.
 chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
 ```
 
-![Two intervals, Python](man/figures/readme-m6/forest-minimal-py.png)
+![Supplied intervals, Python](man/figures/readme-m6/forest-minimal-py.png)
 
 **R**
 
@@ -1748,7 +1943,7 @@ chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower"
 chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
 ```
 
-![Two intervals, R](man/figures/readme-m6/forest-minimal-r.png)
+![Supplied intervals, R](man/figures/readme-m6/forest-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
 
@@ -1780,7 +1975,7 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 </details>
 
 <details>
-<summary>One forest per study</summary>
+<summary>One forest per set</summary>
 
 Python Facet partitions these intervals. R Facet does not accept this forest chart.
 
@@ -1789,10 +1984,10 @@ Capability `forest`. Fixture `forest_study`. API: `Forest`, `Facet`.
 **Python**
 
 ```python
-chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="study")
+chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="set")
 ```
 
-![One forest per study, Python](man/figures/readme-m6/forest-facet-py.png)
+![One forest per set, Python](man/figures/readme-m6/forest-facet-py.png)
 
 R does not offer this call. The note above is the difference.
 
@@ -1805,6 +2000,8 @@ R does not offer this call. The note above is the difference.
 <a id="hierarchy"></a>
 
 Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not faceted: splitting the table would drop parents.
+
+![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -1889,28 +2086,30 @@ chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(to
 
 Each variable keeps its own supplied range. Values are not normalized onto one scale.
 
+![Parallel coordinates](man/figures/readme-m6/parallel-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
-<summary>Two axes</summary>
+<summary>Four axes</summary>
 
 Capability `parallel`. Fixture `par`. API: `Parallel`.
 
 **Python**
 
 ```python
-chart = vi.Parallel(data=par, variables=["alpha", "beta"], id="id", title="Axes")
+chart = vi.Parallel(data=par, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes")
 ```
 
-![Two axes, Python](man/figures/readme-m6/parallel-minimal-py.png)
+![Four axes, Python](man/figures/readme-m6/parallel-minimal-py.png)
 
 **R**
 
 ```r
-chart <- Parallel(par, variables=c("alpha", "beta"), id="id", title="Axes")
+chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes")
 ```
 
-![Two axes, R](man/figures/readme-m6/parallel-minimal-r.png)
+![Four axes, R](man/figures/readme-m6/parallel-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
 
@@ -1924,7 +2123,7 @@ Capability `parallel`. Fixture `par_group`. API: `Parallel`.
 **Python**
 
 ```python
-chart = vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", group="cohort", title="Axes")
+chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", group="cohort", title="Axes")
 ```
 
 ![One series per cohort, Python](man/figures/readme-m6/parallel-group-py.png)
@@ -1932,7 +2131,7 @@ chart = vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", group=
 **R**
 
 ```r
-chart <- Parallel(par_group, variables=c("alpha", "beta"), id="id", group="cohort", title="Axes")
+chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", group="cohort", title="Axes")
 ```
 
 ![One series per cohort, R](man/figures/readme-m6/parallel-group-r.png)
@@ -1951,7 +2150,7 @@ Capability `parallel`. Fixture `par_group`. API: `Parallel`, `Facet`.
 **Python**
 
 ```python
-chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", title="Axes"), by="cohort")
+chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes"), by="cohort")
 ```
 
 ![One panel per cohort, Python](man/figures/readme-m6/parallel-facet-py.png)
@@ -1967,6 +2166,8 @@ R does not offer this call. The note above is the difference.
 <a id="diagnostics"></a>
 
 Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
+
+![Diagnostics](man/figures/readme-m6/diagnostics-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -2050,6 +2251,8 @@ chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=l
 <a id="surface"></a>
 
 Scientific geometry uses the coordinates you supply. Python Path3D is one trajectory. R vi_path_3d requires a path column. Planar vectors and the surface board are R constructors.
+
+![Surface, points, paths, and vectors](man/figures/readme-m6/surface-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -2224,10 +2427,12 @@ Python does not offer this call. The note above is the difference.
 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
+![Network and Sankey](man/figures/readme-m6/network-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
-<summary>Three nodes</summary>
+<summary>Supplied routes</summary>
 
 Capability `network`. Fixture `nodes`. API: `Network`.
 
@@ -2237,7 +2442,7 @@ Capability `network`. Fixture `nodes`. API: `Network`.
 chart = vi.Network(nodes, links, title="Links")
 ```
 
-![Three nodes, Python](man/figures/readme-m6/network-minimal-py.png)
+![Supplied routes, Python](man/figures/readme-m6/network-minimal-py.png)
 
 **R**
 
@@ -2245,7 +2450,7 @@ chart = vi.Network(nodes, links, title="Links")
 chart <- Network(nodes, links, title="Links")
 ```
 
-![Three nodes, R](man/figures/readme-m6/network-minimal-r.png)
+![Supplied routes, R](man/figures/readme-m6/network-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
 
@@ -2306,6 +2511,8 @@ chart <- Sankey(links, source="source", target="target", value="value", title="F
 <a id="scene"></a>
 
 A scene places the supplied process. Relationship endpoints must exist on the node table.
+
+![Scene](man/figures/readme-m6/scene-minimal-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -2392,6 +2599,8 @@ chart <- Scene(nodes, links, layout="layered", title="Scene")
 
 Python Transitions is one directed chart, including a self-loop. Python TransitionBoard and R Transitions are the matrix-and-graph board. R can focus a state. Python's single chart does not take focus.
 
+![Transitions](man/figures/readme-m6/transitions-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -2473,10 +2682,12 @@ Python does not offer this call. The note above is the difference.
 
 Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
 
+![Evolution](man/figures/readme-m6/evolution-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
-<summary>Two supplied states</summary>
+<summary>Supplied states</summary>
 
 Capability `evolution`. Fixture `evo`. API: `Evolution`.
 
@@ -2486,7 +2697,7 @@ Capability `evolution`. Fixture `evo`. API: `Evolution`.
 chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States")
 ```
 
-![Two supplied states, Python](man/figures/readme-m6/evolution-minimal-py.png)
+![Supplied states, Python](man/figures/readme-m6/evolution-minimal-py.png)
 
 **R**
 
@@ -2494,7 +2705,7 @@ chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States"
 chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")
 ```
 
-![Two supplied states, R](man/figures/readme-m6/evolution-minimal-r.png)
+![Supplied states, R](man/figures/readme-m6/evolution-minimal-r.png)
 
 [Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
 
@@ -2535,7 +2746,7 @@ Capability `evolution`. Fixture `panel`. API: `Evolution`.
 **Python**
 
 ```python
-chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Amount")
+chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")
 ```
 
 ![Emphasize values that differ from the previous state, Python](man/figures/readme-m6/evolution-advanced-py.png)
@@ -2543,7 +2754,7 @@ chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="reg
 **R**
 
 ```r
-chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Amount")
+chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")
 ```
 
 ![Emphasize values that differ from the previous state, R](man/figures/readme-m6/evolution-advanced-r.png)
@@ -2558,17 +2769,22 @@ chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", s
 
 A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
 
+![World](man/figures/readme-m6/world-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
 <summary>Two views, one table</summary>
+
+This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios.
 
 Capability `world`. Fixture `panel`. API: `World`.
 
 **Python**
 
 ```python
-chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amount"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region")
+base = panel.filter(pl.col("scenario") == "base")
+chart = vi.World(base, vi.Lines(data=base, x="region", y="amount", title="Takings"), vi.Bars(data=base, x="region", y="plan", title="Plan"), time="month", keys="region")
 ```
 
 ![Two views, one table, Python](man/figures/readme-m6/world-minimal-py.png)
@@ -2576,7 +2792,8 @@ chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amou
 **R**
 
 ```r
-chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Amount"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region")
+base <- panel[scenario == "base"]
+chart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Bars(base, x="region", y="plan", title="Plan"), time="month", keys="region")
 ```
 
 ![Two views, one table, R](man/figures/readme-m6/world-minimal-r.png)
@@ -2593,7 +2810,7 @@ Capability `world`. Fixture `panel`. API: `World`.
 **Python**
 
 ```python
-chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amount"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
+chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Takings"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
 ```
 
 ![Two scenarios, Python](man/figures/readme-m6/world-common-py.png)
@@ -2601,7 +2818,7 @@ chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amou
 **R**
 
 ```r
-chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Amount"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
+chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Takings"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
 ```
 
 ![Two scenarios, R](man/figures/readme-m6/world-common-r.png)
@@ -2643,6 +2860,8 @@ chart <- vi_world(guide_frame, Points(guide_frame, x="x", y="y", title="Position
 
 Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.
 
+![Display, tabs, and sections](man/figures/readme-m6/display-minimal-py.png)
+
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
 <details>
@@ -2653,7 +2872,7 @@ Capability `display`. Fixture `sales`. API: `Display`.
 **Python**
 
 ```python
-chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Amount"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Amount", "Plan"])
+chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Takings", "Plan"])
 ```
 
 ![Two charts, Python](man/figures/readme-m6/display-minimal-py.png)
@@ -2661,7 +2880,7 @@ chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Amount"), 
 **R**
 
 ```r
-chart <- Display(Lines(sales, x="month", y="amount", title="Amount"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)
+chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)
 ```
 
 ![Two charts, R](man/figures/readme-m6/display-minimal-r.png)
@@ -2678,7 +2897,7 @@ Capability `display`. Fixture `sales`. API: `Display`.
 **Python**
 
 ```python
-chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amount"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
+chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
 ```
 
 ![A named layout, Python](man/figures/readme-m6/display-common-py.png)
@@ -2686,7 +2905,7 @@ chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amoun
 **R**
 
 ```r
-chart <- Display(main=Lines(sales, x="month", y="amount", title="Amount"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
+chart <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
 ```
 
 ![A named layout, R](man/figures/readme-m6/display-common-r.png)
@@ -2705,7 +2924,7 @@ Capability `display`. Fixture `sales`. API: `Display`, `relayout`, `vi_relayout`
 **Python**
 
 ```python
-board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amount"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
+board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
 chart = board.relayout(layout=["main", "side"], widths=None)
 ```
 
@@ -2714,7 +2933,7 @@ chart = board.relayout(layout=["main", "side"], widths=None)
 **R**
 
 ```r
-board <- Display(main=Lines(sales, x="month", y="amount", title="Amount"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
+board <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
 chart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)
 ```
 
@@ -2734,8 +2953,8 @@ Capability `display`. Fixture `sales`. API: `Tabs`, `Sections`.
 **Python**
 
 ```python
-chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Amount"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Amount", "Plan"])
-chart = chart.edit_view("Amount", y_label="Amount")
+chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Takings", "Plan"])
+chart = chart.edit_view("Takings", y_label="Takings")
 ```
 
 ![Tabs, then edit one view, Python](man/figures/readme-m6/tabs-advanced-py.png)
@@ -2743,8 +2962,8 @@ chart = chart.edit_view("Amount", y_label="Amount")
 **R**
 
 ```r
-chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Amount"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Amount", "Plan"))
-chart <- vi_edit_view(chart, list("Amount"), y_label="Amount")
+chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Takings", "Plan"))
+chart <- vi_edit_view(chart, list("Takings"), y_label="Takings")
 ```
 
 ![Tabs, then edit one view, R](man/figures/readme-m6/tabs-advanced-r.png)
@@ -2758,6 +2977,8 @@ chart <- vi_edit_view(chart, list("Amount"), y_label="Amount")
 <a id="lifecycle"></a>
 
 The same chart object is what you customize, save, and reopen.
+
+![Lifecycle, discovery, parameters, and themes](man/figures/readme-m6/lifecycle-py.png)
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [API index](#public-api-index) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Language differences](#language-differences)
 
@@ -2773,8 +2994,8 @@ Capability `lifecycle`. Fixture `sales`. API: `Lines`, `customize`, `navigate`, 
 ```python
 import tempfile
 from pathlib import Path
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", keys="month")
-chart = chart.customize(title="Revised amounts", x_label="Month", y_label="Amount", zoom=True)
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", keys="month")
+chart = chart.customize(title="Revised takings", x_label="Month", y_label="Takings", zoom=True)
 chart = chart.navigate(x=(0, 60))
 window = chart.viewport()
 tokens = chart.selection_keys()
@@ -2790,8 +3011,8 @@ chart.export(folder / "amounts.html")
 **R**
 
 ```r
-chart <- Lines(sales, x="month", y="amount", title="Amounts")
-chart <- vi_customize(chart, title="Revised amounts", x_label="Month", y_label="Amount", zoom=TRUE)
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
+chart <- vi_customize(chart, title="Revised takings", x_label="Month", y_label="Takings", zoom=TRUE)
 chart <- vi_navigate(chart, x=c(0, 60))
 chart <- vi_selection(chart, keys="month")
 folder <- tempfile()
@@ -2846,7 +3067,7 @@ Capability `config`. Fixture `sales`. API: `config_parameters`, `config_paramete
 ```python
 lines = vi.config_parameters("lines")
 title = vi.config_parameter("vi:title")
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", native={"viReadmeProbe": True})
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", native={"viReadmeProbe": True})
 kept = chart.option["viReadmeProbe"]
 diagnosis = vi.config_diagnose(chart.option)
 ```
@@ -2856,7 +3077,7 @@ diagnosis = vi.config_diagnose(chart.option)
 ```r
 lines <- vi_config_parameters("lines")
 title <- vi_config_parameter("vi:title")
-chart <- Lines(sales, x="month", y="amount", title="Amounts", native=list(viReadmeProbe=TRUE))
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=list(viReadmeProbe=TRUE))
 diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 ```
 
@@ -2875,7 +3096,7 @@ Capability `theme`. Fixture `sales`. API: `theme`, `designs`, `Lines`, `vi_theme
 
 ```python
 installed = list(vi.designs().inspect())
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", theme="nocturne")
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ```
 
 ![Use an installed theme by name, Python](man/figures/readme-m6/theme-installed-py.png)
@@ -2884,7 +3105,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", theme="noct
 
 ```r
 installed <- names(vi_designs()$entries)
-chart <- Lines(sales, x="month", y="amount", title="Amounts", theme="nocturne")
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ```
 
 ![Use an installed theme by name, R](man/figures/readme-m6/theme-installed-r.png)
@@ -2903,9 +3124,9 @@ Capability `update`. Fixture `sales`. API: `update`, `vi_update`.
 **Python**
 
 ```python
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 revised = sales.with_columns(pl.col("amount") + 1)
-chart = chart.update(revised, title="Revised amounts")
+chart = chart.update(revised, title="Revised takings")
 ```
 
 ![Replace the table and keep editing, Python](man/figures/readme-m6/update-continue-py.png)
@@ -2914,7 +3135,7 @@ chart = chart.update(revised, title="Revised amounts")
 
 ```r
 revised <- copy(sales)[, amount := amount + 1]
-chart <- Lines(revised, x="month", y="amount", title="Revised amounts")
+chart <- Lines(revised, x="month", y="amount", title="Revised takings")
 ```
 
 ![Replace the table and keep editing, R](man/figures/readme-m6/update-continue-r.png)

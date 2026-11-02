@@ -33,78 +33,205 @@ NAV = (
 
 PY_FIXTURES = r'''
 import polars as pl
-sales = pl.DataFrame({"month": ["Jan", "Feb", "Mar", "Apr"], "amount": [3.0, 5.0, 4.0, 6.0], "plan": [4.0, 4.0, 5.0, 5.0], "region": ["East", "East", "West", "West"]})
-pie = pl.DataFrame({"name": ["Kept", "Left"], "n": [3.0, 5.0]})
-pie_desk = pl.DataFrame({"name": ["Kept", "Left", "Kept", "Left"], "n": [3.0, 5.0, 2.0, 4.0], "desk": ["A", "A", "B", "B"]})
-funnel_a = pl.DataFrame({"stage": ["Inquire", "Propose", "Commit"], "n": [8.0, 5.0, 2.0]})
-funnel_b = pl.DataFrame({"stage": ["Inquire", "Propose", "Commit"], "n": [6.0, 4.0, 1.0]})
-gauge = pl.DataFrame({"name": ["Temp"], "reading": [21.5]})
-gauges = pl.DataFrame({"name": ["North", "South"], "reading": [21.5, 18.0]})
-hist = pl.DataFrame({"lower": [0.0, 1.0, 2.0], "upper": [1.0, 2.0, 3.0], "count": [2.0, 5.0, 1.0]})
-hist_site = pl.DataFrame({"lower": [0.0, 1.0, 0.0, 1.0], "upper": [1.0, 2.0, 1.0, 2.0], "count": [2.0, 5.0, 1.0, 3.0], "site": ["N", "N", "S", "S"]})
-boxes = pl.DataFrame({"label": ["A", "B"], "lower": [1.0, 2.0], "q1": [2.0, 3.0], "median": [3.0, 4.0], "q3": [4.0, 5.0], "upper": [6.0, 7.0]})
-boxes_lab = pl.DataFrame({"label": ["A", "B", "A", "B"], "lower": [1.0, 2.0, 1.5, 2.5], "q1": [2.0, 3.0, 2.2, 3.2], "median": [3.0, 4.0, 3.1, 4.1], "q3": [4.0, 5.0, 4.2, 5.2], "upper": [6.0, 7.0, 6.1, 7.1], "lab": ["One", "One", "Two", "Two"]})
-dens = pl.DataFrame({"x": [0.0, 1.0, 2.0], "y": [0.1, 0.4, 0.2]})
-dens_series = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.1, 0.4, 0.2, 0.2, 0.3, 0.1], "series": ["one", "one", "one", "two", "two", "two"]})
-heat = pl.DataFrame({"x": ["a", "a", "b"], "y": ["r", "c", "r"], "value": [1.0, 2.0, 3.0]})
-heat_block = pl.DataFrame({"x": ["a", "b", "a", "b"], "y": ["r", "r", "c", "c"], "value": [1.0, 2.0, 3.0, 4.0], "block": ["P", "P", "Q", "Q"]})
-candles = pl.DataFrame({"day": ["d1", "d2"], "open": [1.0, 2.0], "close": [1.5, 1.8], "low": [0.8, 1.6], "high": [1.7, 2.2]})
-candles_book = pl.DataFrame({"day": ["d1", "d2", "d3", "d4"], "open": [1.0, 2.0, 1.2, 1.4], "close": [1.5, 1.8, 1.1, 1.7], "low": [0.8, 1.6, 0.9, 1.3], "high": [1.7, 2.2, 1.6, 1.9], "book": ["A", "A", "B", "B"]})
-forest = pl.DataFrame({"label": ["A", "B"], "estimate": [1.2, 0.4], "lower": [0.2, -0.1], "upper": [2.0, 0.9]})
-forest_study = pl.DataFrame({"label": ["A", "B", "A", "B"], "estimate": [1.2, 0.4, 0.8, 0.2], "lower": [0.2, -0.1, 0.1, -0.2], "upper": [2.0, 0.9, 1.4, 0.7], "study": ["S1", "S1", "S2", "S2"]})
-tree = pl.DataFrame({"id": ["root", "a", "b"], "parent": [None, "root", "root"], "value": [10.0, 6.0, 4.0], "label": ["All", "A", "B"]})
-par = pl.DataFrame({"id": ["r1", "r2"], "alpha": [0.0, 1.0], "beta": [2.0, 0.0]})
-par_group = pl.DataFrame({"id": ["r1", "r2", "r3", "r4"], "alpha": [0.0, 1.0, 0.2, 0.8], "beta": [2.0, 0.0, 1.0, 1.5], "cohort": ["g", "g", "h", "h"]})
-diag = pl.DataFrame({"fitted": [1.0, 2.0, 3.0], "residual": [0.1, -0.2, 0.0]})
-surf = pl.DataFrame({"x": [0.0, 1.0, 0.0, 1.0], "y": [0.0, 0.0, 1.0, 1.0], "z": [0.0, 1.0, 1.0, 0.0]})
-vecs = pl.DataFrame({"x": [0.0], "y": [0.0], "z": [0.0], "xend": [1.0], "yend": [1.0], "zend": [0.0]})
-plane = pl.DataFrame({"x": [0.0, 1.0], "y": [0.0, 0.0], "xend": [1.0, 2.0], "yend": [1.0, 0.5]})
-nodes = pl.DataFrame({"id": ["a", "b", "c"], "label": ["A", "B", "C"]})
-links = pl.DataFrame({"source": ["a", "b"], "target": ["b", "c"], "value": [2.0, 1.0]})
-states = pl.DataFrame({"id": ["a", "b"], "label": ["A", "B"]})
-trans = pl.DataFrame({"source": ["a", "a", "b"], "target": ["b", "a", "a"], "value": [2.0, 1.0, 1.0]})
-evo = pl.DataFrame({"t": [0, 1], "id": ["a", "a"], "x": [1.0, 1.0], "y": [10.0, 40.0]})
-panel = pl.DataFrame({"month": ["Jan", "Jan", "Feb", "Feb"], "region": ["East", "West", "East", "West"], "amount": [3.0, 4.0, 5.0, 6.0], "plan": [4.0, 4.0, 5.0, 5.0], "scenario": ["base", "base", "alt", "alt"]})
-guide_frame = pl.DataFrame({"t": [1, 2], "id": ["a", "a"], "x": [0.0, 1.0], "y": [3.0, 5.0], "heading": ["Open", "Next"], "note": ["Start", "Later"], "xmin": [0.0, 0.0], "xmax": [2.0, 2.0], "ymin": [0.0, 0.0], "ymax": [8.0, 8.0], "px": [0.0, 1.0], "py": [3.0, 5.0], "plabel": ["A", "A"]})
-tern = pl.DataFrame({"a": [0.2, 0.5], "b": [0.3, 0.2], "c": [0.5, 0.3], "name": ["P", "Q"]})
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+pie = pl.DataFrame({"name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"], "n": [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+pie_desk = pl.DataFrame({
+    "name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other", "Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
+    "n": [40.0, 28.0, 18.0, 32.0, 10.0, 6.0, 46.0, 26.0, 23.0, 31.0, 12.0, 8.0],
+    "desk": ["Front", "Front", "Front", "Front", "Front", "Front", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio"],
+})
+funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
+funnel_b = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [90.0, 60.0, 33.0, 20.0, 11.0]})
+gauge = pl.DataFrame({"name": ["Roaster"], "reading": [72.0]})
+gauges = pl.DataFrame({"name": ["Roaster", "Bar"], "reading": [72.0, 64.0]})
+hist = pl.DataFrame({"lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "count": [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+hist_site = pl.DataFrame({
+    "lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0],
+    "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+    "count": [4.0, 11.0, 22.0, 30.0, 24.0, 14.0, 7.0, 3.0, 8.0, 16.0, 26.0, 28.0, 22.0, 12.0, 6.0, 2.0],
+    "site": ["North", "North", "North", "North", "North", "North", "North", "North", "South", "South", "South", "South", "South", "South", "South", "South"],
+})
+boxes = pl.DataFrame({
+    "label": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
+    "lower": [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
+    "q1": [3.5, 3.0, 4.0, 11.0, 9.0, 2.0],
+    "median": [4.5, 3.5, 5.5, 13.0, 14.0, 3.0],
+    "q3": [6.0, 4.5, 7.0, 16.0, 21.0, 5.0],
+    "upper": [9.0, 7.0, 11.0, 22.0, 36.0, 8.0],
+})
+boxes_lab = pl.DataFrame({
+    "label": ["Espresso", "Tea", "Pastry", "Lunch", "Espresso", "Tea", "Pastry", "Lunch"],
+    "lower": [2.0, 2.0, 3.0, 8.0, 2.2, 1.8, 3.4, 7.5],
+    "q1": [3.5, 3.0, 4.0, 11.0, 3.8, 2.8, 4.4, 10.5],
+    "median": [4.5, 3.5, 5.5, 13.0, 4.8, 3.6, 5.8, 12.4],
+    "q3": [6.0, 4.5, 7.0, 16.0, 6.4, 4.6, 7.4, 15.2],
+    "upper": [9.0, 7.0, 11.0, 22.0, 9.2, 6.8, 11.5, 21.0],
+    "lab": ["Morning", "Morning", "Morning", "Morning", "Evening", "Evening", "Evening", "Evening"],
+})
+dens = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
+dens_series = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
+    "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03],
+    "series": ["Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening"],
+})
+heat = pl.DataFrame({
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "y": ["Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close", "Close", "Close"],
+    "value": [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0],
+})
+heat_block = pl.DataFrame({
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri"],
+    "y": ["Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday"],
+    "value": [22.0, 24.0, 26.0, 25.0, 28.0, 41.0, 44.0, 48.0, 46.0, 52.0, 14.0, 16.0, 18.0, 17.0, 30.0, 28.0, 31.0, 33.0, 36.0, 44.0],
+    "block": ["Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio"],
+})
+candles = pl.DataFrame({
+    "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+    "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0],
+    "close": [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4],
+    "low": [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0],
+    "high": [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6],
+})
+candles_book = pl.DataFrame({
+    "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13", "d14", "d15", "d16"],
+    "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6],
+    "close": [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6, 15.4],
+    "low": [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0, 14.1, 14.4, 14.2, 14.3],
+    "high": [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6, 15.2, 15.8, 15.6, 16.0],
+    "book": ["House", "House", "House", "House", "House", "House", "House", "House", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest"],
+})
+forest = pl.DataFrame({
+    "label": ["North", "South", "East", "West", "Central", "Island"],
+    "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
+    "lower": [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],
+    "upper": [2.2, 1.5, 1.0, 0.5, 1.8, 1.1],
+})
+forest_study = pl.DataFrame({
+    "label": ["North", "South", "East", "West", "North", "South", "East", "West"],
+    "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5, 0.2, -0.4],
+    "lower": [0.6, 0.1, -0.4, -0.9, 0.3, -0.1, -0.5, -1.1],
+    "upper": [2.2, 1.5, 1.0, 0.5, 1.9, 1.1, 0.9, 0.3],
+    "set": ["One", "One", "One", "One", "Two", "Two", "Two", "Two"],
+})
+tree = pl.DataFrame({
+    "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
+    "value": [100.0, 60.0, 40.0, 36.0, 24.0, 18.0, 22.0],
+    "label": ["Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch"],
+})
+par = pl.DataFrame({
+    "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+    "alpha": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+    "beta": [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+    "gamma": [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+    "delta": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+})
+par_group = pl.DataFrame({
+    "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+    "alpha": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+    "beta": [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+    "gamma": [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+    "delta": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+    "cohort": ["Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend", "Weekend", "Weekend"],
+})
+diag = pl.DataFrame({
+    "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
+    "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
+})
+surf = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
+    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
+    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
+})
+vecs = pl.DataFrame({"x": [0.0, 0.0, 0.0], "y": [0.0, 0.0, 0.0], "z": [0.0, 0.0, 0.0], "xend": [2.0, 1.0, 1.2], "yend": [1.0, 2.0, 0.4], "zend": [0.4, 0.2, 1.5]})
+plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
+trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
+evo = pl.DataFrame({
+    "t": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+    "id": ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"],
+    "x": [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+    "y": [12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0, 30.0, 21.0],
+})
+panel = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0],
+    "plan": [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0],
+    "scenario": ["base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"],
+})
+guide_frame = pl.DataFrame({
+    "t": [1, 2, 3],
+    "id": ["a", "a", "a"],
+    "x": [0.0, 1.0, 2.0],
+    "y": [3.0, 5.0, 4.0],
+    "heading": ["Open", "Next", "Later"],
+    "note": ["Start", "Middle", "Close"],
+    "xmin": [0.0, 0.0, 0.0],
+    "xmax": [3.0, 3.0, 3.0],
+    "ymin": [0.0, 0.0, 0.0],
+    "ymax": [8.0, 8.0, 8.0],
+    "px": [0.0, 1.0, 2.0],
+    "py": [3.0, 5.0, 4.0],
+    "plabel": ["A", "A", "A"],
+})
+tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["P", "Q", "R", "S", "T", "U"]})
 '''
 
 R_FIXTURES = r'''
-sales <- data.table(month=c("Jan","Feb","Mar","Apr"), amount=c(3,5,4,6), plan=c(4,4,5,5), region=c("East","East","West","West"))
-pie <- data.table(name=c("Kept","Left"), n=c(3,5))
-pie_desk <- data.table(name=c("Kept","Left","Kept","Left"), n=c(3,5,2,4), desk=c("A","A","B","B"))
-funnel_a <- data.table(stage=c("Inquire","Propose","Commit"), n=c(8,5,2))
-funnel_b <- data.table(stage=c("Inquire","Propose","Commit"), n=c(6,4,1))
-gauge <- data.table(name="Temp", reading=21.5)
-gauges <- data.table(name=c("North","South"), reading=c(21.5, 18))
-hist <- data.table(lower=c(0,1,2), upper=c(1,2,3), count=c(2,5,1))
-hist_site <- data.table(lower=c(0,1,0,1), upper=c(1,2,1,2), count=c(2,5,1,3), site=c("N","N","S","S"))
-boxes <- data.table(label=c("A","B"), lower=c(1,2), q1=c(2,3), median=c(3,4), q3=c(4,5), upper=c(6,7))
-boxes_lab <- data.table(label=c("A","B","A","B"), lower=c(1,2,1.5,2.5), q1=c(2,3,2.2,3.2), median=c(3,4,3.1,4.1), q3=c(4,5,4.2,5.2), upper=c(6,7,6.1,7.1), lab=c("One","One","Two","Two"))
-dens <- data.table(x=c(0,1,2), y=c(0.1,0.4,0.2))
-heat <- data.table(x=c("a","a","b"), y=c("r","c","r"), value=c(1,2,3))
-heat_block <- data.table(x=c("a","b","a","b"), y=c("r","r","c","c"), value=c(1,2,3,4), block=c("P","P","Q","Q"))
-candles <- data.table(day=c("d1","d2"), open=c(1,2), close=c(1.5,1.8), low=c(0.8,1.6), high=c(1.7,2.2))
-candles_book <- data.table(day=c("d1","d2","d3","d4"), open=c(1,2,1.2,1.4), close=c(1.5,1.8,1.1,1.7), low=c(0.8,1.6,0.9,1.3), high=c(1.7,2.2,1.6,1.9), book=c("A","A","B","B"))
-forest <- data.table(label=c("A","B"), estimate=c(1.2,0.4), lower=c(0.2,-0.1), upper=c(2.0,0.9))
-forest_study <- data.table(label=c("A","B","A","B"), estimate=c(1.2,0.4,0.8,0.2), lower=c(0.2,-0.1,0.1,-0.2), upper=c(2.0,0.9,1.4,0.7), study=c("S1","S1","S2","S2"))
-tree <- data.table(id=c("root","a","b"), parent=c(NA,"root","root"), value=c(10,6,4), label=c("All","A","B"))
-par <- data.table(id=c("r1","r2"), alpha=c(0,1), beta=c(2,0))
-par_group <- data.table(id=c("r1","r2","r3","r4"), alpha=c(0,1,0.2,0.8), beta=c(2,0,1,1.5), cohort=c("g","g","h","h"))
-diag <- data.table(fitted=c(1,2,3), residual=c(0.1,-0.2,0))
-surf <- data.table(x=c(0,1,0,1), y=c(0,0,1,1), z=c(0,1,1,0))
-surf_path <- data.table(x=c(0,1,0,1), y=c(0,0,1,1), z=c(0,1,1,0), path="one")
-vecs <- data.table(x=0, y=0, z=0, xend=1, yend=1, zend=0)
-plane <- data.table(x=c(0,1), y=c(0,0), xend=c(1,2), yend=c(1,0.5))
-nodes <- data.table(id=c("a","b","c"), label=c("A","B","C"))
-links <- data.table(source=c("a","b"), target=c("b","c"), value=c(2,1))
-states <- data.table(id=c("a","b"), label=c("A","B"))
-trans <- data.table(source=c("a","a","b"), target=c("b","a","a"), value=c(2,1,1))
-trans_r <- data.table(from=c("a","a","b"), to=c("b","a","a"), value=c(2,1,1))
-evo <- data.table(t=c(0,1), id=c("a","a"), x=c(1,1), y=c(10,40))
-panel <- data.table(month=c("Jan","Jan","Feb","Feb"), region=c("East","West","East","West"), amount=c(3,4,5,6), plan=c(4,4,5,5), scenario=c("base","base","alt","alt"))
-guide_frame <- data.table(t=c(1,2), id=c("a","a"), x=c(0,1), y=c(3,5), heading=c("Open","Next"), note=c("Start","Later"), xmin=c(0,0), xmax=c(2,2), ymin=c(0,0), ymax=c(8,8), px=c(0,1), py=c(3,5), plabel=c("A","A"))
-tern <- data.table(a=c(0.2,0.5), b=c(0.3,0.2), c=c(0.5,0.3), name=c("P","Q"))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+pie <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(86,54,41,63,22,14))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+pie_desk <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other","Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(40,28,18,32,10,6,46,26,23,31,12,8), desk=c("Front","Front","Front","Front","Front","Front","Patio","Patio","Patio","Patio","Patio","Patio"))
+funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
+funnel_b <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(90,60,33,20,11))
+gauge <- data.table(name="Roaster", reading=72)
+gauges <- data.table(name=c("Roaster","Bar"), reading=c(72,64))
+hist <- data.table(lower=c(0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80), count=c(6,14,28,36,31,18,9,4))
+hist_site <- data.table(lower=c(0,10,20,30,40,50,60,70,0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80,10,20,30,40,50,60,70,80), count=c(4,11,22,30,24,14,7,3,8,16,26,28,22,12,6,2), site=c("North","North","North","North","North","North","North","North","South","South","South","South","South","South","South","South"))
+boxes <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), lower=c(2,2,3,8,4,1), q1=c(3.5,3,4,11,9,2), median=c(4.5,3.5,5.5,13,14,3), q3=c(6,4.5,7,16,21,5), upper=c(9,7,11,22,36,8))
+boxes_lab <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Espresso","Tea","Pastry","Lunch"), lower=c(2,2,3,8,2.2,1.8,3.4,7.5), q1=c(3.5,3,4,11,3.8,2.8,4.4,10.5), median=c(4.5,3.5,5.5,13,4.8,3.6,5.8,12.4), q3=c(6,4.5,7,16,6.4,4.6,7.4,15.2), upper=c(9,7,11,22,9.2,6.8,11.5,21), lab=c("Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening"))
+dens <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04))
+heat <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"), y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"), value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22))
+heat_block <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri"), y=c("Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday"), value=c(22,24,26,25,28,41,44,48,46,52,14,16,18,17,30,28,31,33,36,44), block=c("Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio"))
+candles <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6))
+candles_book <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12","d13","d14","d15","d16"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6,15.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14,14.1,14.4,14.2,14.3), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6,15.2,15.8,15.6,16), book=c("House","House","House","House","House","House","House","House","Guest","Guest","Guest","Guest","Guest","Guest","Guest","Guest"))
+forest <- data.table(label=c("North","South","East","West","Central","Island"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5), lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1), upper=c(2.2,1.5,1.0,0.5,1.8,1.1))
+forest_study <- data.table(label=c("North","South","East","West","North","South","East","West"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5,0.2,-0.4), lower=c(0.6,0.1,-0.4,-0.9,0.3,-0.1,-0.5,-1.1), upper=c(2.2,1.5,1.0,0.5,1.9,1.1,0.9,0.3), set=c("One","One","One","One","Two","Two","Two","Two"))
+tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(100,60,40,36,24,18,22), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
+par <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), alpha=c(12,28,18,36,22,40,16,30), beta=c(48,22,36,18,44,26,40,20), gamma=c(8,16,24,14,30,12,22,28), delta=c(30,42,18,36,14,38,26,16))
+par_group <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), alpha=c(12,28,18,36,22,40,16,30), beta=c(48,22,36,18,44,26,40,20), gamma=c(8,16,24,14,30,12,22,28), delta=c(30,42,18,36,14,38,26,16), cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend"))
+diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
+surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
+surf_path <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0), path="one")
+vecs <- data.table(x=c(0,0,0), y=c(0,0,0), z=c(0,0,0), xend=c(2,1,1.2), yend=c(1,2,0.4), zend=c(0.4,0.2,1.5))
+plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
+trans <- data.table(source=c("a","b","c","b","c"), target=c("b","c","d","b","b"), value=c(8,6,5,2,1))
+trans_r <- data.table(from=c("a","b","c","b","c"), to=c("b","c","d","b","b"), value=c(8,6,5,2,1))
+evo <- data.table(t=c(0,0,0,1,1,1,2,2,2,3,3,3), id=c("a","b","c","a","b","c","a","b","c","a","b","c"), x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6), y=c(12,18,9,20,16,14,28,22,18,24,30,21))
+panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
+guide_frame <- data.table(t=c(1,2,3), id=c("a","a","a"), x=c(0,1,2), y=c(3,5,4), heading=c("Open","Next","Later"), note=c("Start","Middle","Close"), xmin=c(0,0,0), xmax=c(3,3,3), ymin=c(0,0,0), ymax=c(8,8,8), px=c(0,1,2), py=c(3,5,4), plabel=c("A","A","A"))
+tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("P","Q","R","S","T","U"))
 invisible(vi_config(trust=TRUE))
 '''
 
@@ -125,90 +252,101 @@ def cartesian():
     ]
     for fam, ctor, rctor, x, y, blurb in specs:
         point = fam == "points"
-        py_xy = f'data=sales, x="{x}", y="{y}"'
-        r_xy = f'sales, x="{x}", y="{y}"'
-        out.append(dict(family=fam, title=ctor, blurb=blurb, hero=f"{fam}-single-common"))
+        table = "orders" if point else "sales"
+        grouped = "orders" if point else "sales_region"
+        series_title = "Tickets and plan" if point else "Counter takings"
+        axis_x = "Ticket" if point else "Month"
+        axis_y = "Plan" if point else "Takings"
+        py_xy = f'data={table}, x="{x}", y="{y}"'
+        r_xy = f'{table}, x="{x}", y="{y}"'
+        out.append(dict(family=fam, title=ctor, blurb=blurb, hero=f"{fam}-single-minimal"))
         out_examples = []
         out_examples.append(ex(
-            f"{fam}-single-minimal", fam, "Single series, minimal", "minimal", "single", fam, "sales", [ctor],
-            f'chart = vi.{ctor}({py_xy}, title="Amounts")',
-            f'chart <- {rctor}({r_xy}, title="Amounts")'))
+            f"{fam}-single-minimal", fam, "Single series, minimal", "minimal", "single", fam, table, [ctor],
+            f'chart = vi.{ctor}({py_xy}, title="{series_title}")',
+            f'chart <- {rctor}({r_xy}, title="{series_title}")'))
         if point:
-            py_common = f'chart = vi.Points(data=sales, x="amount", y="plan", color_by="region", size_by="amount", title="Amount and plan", x_label="Amount", y_label="Plan")'
-            r_common = 'chart <- Points(sales, x="amount", y="plan", color_by="region", size_by="amount", title="Amount and plan", x_label="Amount", y_label="Plan")'
+            py_common = 'chart = vi.Points(data=orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")'
+            r_common = 'chart <- Points(orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")'
         else:
-            py_common = f'chart = vi.{ctor}({py_xy}, title="Amounts", x_label="Month", y_label="Amount", labels=True)'
-            r_common = f'chart <- {rctor}({r_xy}, title="Amounts", x_label="Month", y_label="Amount", labels=TRUE)'
-        out_examples.append(ex(f"{fam}-single-common", fam, "Single series, labeled", "common", "single", fam, "sales", [ctor], py_common, r_common))
+            py_common = f'chart = vi.{ctor}({py_xy}, title="{series_title}", x_label="{axis_x}", y_label="{axis_y}", labels=True)'
+            r_common = f'chart <- {rctor}({r_xy}, title="{series_title}", x_label="{axis_x}", y_label="{axis_y}", labels=TRUE)'
+        out_examples.append(ex(f"{fam}-single-common", fam, "Single series, labeled", "common", "single", fam, table, [ctor], py_common, r_common))
         py_adv = (
-            f'chart = vi.{ctor}({py_xy}, title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=True,\n'
+            f'chart = vi.{ctor}({py_xy}, title="{series_title}", theme="nocturne", x_label="{axis_x}", y_label="{axis_y}", zoom=True,\n'
             '    native={"legend": {"itemGap": 28}, "viReadmeProbe": True})\n'
             'chart = chart.customize(legend="bottom")'
         )
         r_adv = (
-            f'chart <- {rctor}({r_xy}, title="Amounts", theme="nocturne", x_label="Month", y_label="Amount", zoom=TRUE,\n'
+            f'chart <- {rctor}({r_xy}, title="{series_title}", theme="nocturne", x_label="{axis_x}", y_label="{axis_y}", zoom=TRUE,\n'
             '  native=list(legend=list(itemGap=28), viReadmeProbe=TRUE))\n'
             'chart <- vi_customize(chart, legend="bottom")'
         )
-        out_examples.append(ex(f"{fam}-single-advanced", fam, "Single series, theme, zoom, and native options", "advanced", "single", fam, "sales", [ctor, "customize"], py_adv, r_adv,
+        out_examples.append(ex(f"{fam}-single-advanced", fam, "Single series, theme, zoom, and native options", "advanced", "single", fam, table, [ctor, "customize"], py_adv, r_adv,
                                 note="`viReadmeProbe` is not an ECharts property. It stays on the option and is left unverified. The native legend gap is a real ECharts field. R keeps its source subtitle, so this example does not replace `title.subtext`."))
         if point:
-            py_gmin = 'chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region")'
-            r_gmin = 'chart <- Points(sales, x="amount", y="plan", group="region", title="By region")'
-            py_gcom = 'chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region", legend="right", symbol_size=16)'
-            r_gcom = 'chart <- Points(sales, x="amount", y="plan", group="region", title="By region", legend="right", symbol_size=16)'
-            py_gadv = 'chart = vi.Points(data=sales, x="amount", y="plan", group="region", title="By region", theme="editorial", zoom=True)'
-            r_gadv = 'chart <- Points(sales, x="amount", y="plan", group="region", title="By region", theme="editorial", zoom=TRUE)'
+            py_gmin = 'chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter")'
+            r_gmin = 'chart <- Points(orders, x="amount", y="plan", group="region", title="By counter")'
+            py_gcom = 'chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)'
+            r_gcom = 'chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)'
+            py_gadv = 'chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=True)'
+            r_gadv = 'chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=TRUE)'
+            g_fixture = "orders"
         else:
-            py_gmin = f'chart = vi.{ctor}(data=sales, x="month", y="amount", group="region", title="By region")'
-            r_gmin = f'chart <- {rctor}(sales, x="month", y="amount", group="region", title="By region")'
-            py_gcom = f'chart = vi.{ctor}(data=sales, x="month", y=["amount", "plan"], title="Amount and plan", legend="bottom")'
-            r_gcom = f'chart <- {rctor}(sales, x="month", y=c("amount", "plan"), title="Amount and plan", legend="bottom")'
+            py_gmin = f'chart = vi.{ctor}(data=sales_region, x="month", y="amount", group="region", title="By counter")'
+            r_gmin = f'chart <- {rctor}(sales_region, x="month", y="amount", group="region", title="By counter")'
+            py_gcom = f'chart = vi.{ctor}(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")'
+            r_gcom = f'chart <- {rctor}(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")'
+            g_fixture = "sales_region"
             if fam == "bars":
-                py_gadv = 'chart = vi.Bars(data=sales, x="month", y="amount", group="region", stacked=True, title="Stacked regions", theme="ink")'
-                r_gadv = 'chart <- Bars(sales, x="month", y="amount", group="region", stack="total", title="Stacked regions", theme="ink")'
+                py_gadv = 'chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", stacked=True, title="Stacked counters", theme="ink")'
+                r_gadv = 'chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total", title="Stacked counters", theme="ink")'
             elif fam == "areas":
-                py_gadv = 'chart = vi.Areas(data=sales, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked regions", theme="ink")'
-                r_gadv = 'chart <- Areas(sales, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked regions", theme="ink")'
+                py_gadv = 'chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked counters", theme="ink")'
+                r_gadv = 'chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked counters", theme="ink")'
             else:
-                py_gadv = 'chart = vi.Lines(data=sales, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By region")'
-                r_gadv = 'chart <- Lines(sales, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By region")'
-        out_examples.append(ex(f"{fam}-grouped-minimal", fam, "Grouped series, minimal", "minimal", "grouped", fam, "sales", [ctor], py_gmin, r_gmin))
-        out_examples.append(ex(f"{fam}-grouped-common", fam, "Several measures, or a grouped legend", "common", "grouped", fam, "sales", [ctor], py_gcom, r_gcom,
+                py_gadv = 'chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By counter")'
+                r_gadv = 'chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By counter")'
+        out_examples.append(ex(f"{fam}-grouped-minimal", fam, "Grouped series, minimal", "minimal", "grouped", fam, g_fixture, [ctor], py_gmin, r_gmin))
+        common_fixture = "orders" if point else "sales"
+        out_examples.append(ex(f"{fam}-grouped-common", fam, "Several measures, or a grouped legend", "common", "grouped", fam, common_fixture, [ctor], py_gcom, r_gcom,
                                 note="Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does."))
-        out_examples.append(ex(f"{fam}-grouped-advanced", fam, "Grouped series, stacked or layered", "advanced", "grouped", fam, "sales", [ctor, "layer"], py_gadv, r_gadv))
-        py_base = f'vi.{ctor}({py_xy}, title="Amounts")'
-        r_base = f'{rctor}({r_xy}, title="Amounts")'
+        out_examples.append(ex(f"{fam}-grouped-advanced", fam, "Grouped series, stacked or layered", "advanced", "grouped", fam, g_fixture, [ctor, "layer"], py_gadv, r_gadv))
+        facet_table = grouped
+        py_facet = f'data={facet_table}, x="{x}", y="{y}"'
+        r_facet = f'{facet_table}, x="{x}", y="{y}"'
+        py_base = f'vi.{ctor}({py_facet}, title="{series_title}")'
+        r_base = f'{rctor}({r_facet}, title="{series_title}")'
         out_examples.append(ex(
-            f"{fam}-facet-minimal", fam, "Facet by region, minimal", "minimal", "facet", fam, "sales", [ctor, "Facet"],
+            f"{fam}-facet-minimal", fam, "Facet by counter, minimal", "minimal", "facet", fam, facet_table, [ctor, "Facet"],
             f'chart = vi.Facet({py_base}, by="region")',
             f'chart <- Facet({r_base}, by="region")',
             note="Facet splits the chart's own table on a column you name. It does not aggregate."))
         out_examples.append(ex(
-            f"{fam}-facet-common", fam, "Facet by region, two columns", "common", "facet", fam, "sales", [ctor, "Facet"],
-            f'chart = vi.Facet(vi.{ctor}({py_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)',
-            f'chart <- Facet({rctor}({r_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)'))
+            f"{fam}-facet-common", fam, "Facet by counter, two columns", "common", "facet", fam, facet_table, [ctor, "Facet"],
+            f'chart = vi.Facet(vi.{ctor}({py_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)',
+            f'chart <- Facet({rctor}({r_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)'))
         bar_trust = "invisible(vi_config(trust=TRUE))\n" if fam == "bars" else ""
         out_examples[-2] = ex(
-            f"{fam}-facet-minimal", fam, "Facet by region, minimal", "minimal", "facet", fam, "sales", [ctor, "Facet"],
+            f"{fam}-facet-minimal", fam, "Facet by counter, minimal", "minimal", "facet", fam, facet_table, [ctor, "Facet"],
             f'chart = vi.Facet({py_base}, by="region")',
             f'{bar_trust}chart <- Facet({r_base}, by="region")',
             note=("Facet splits the chart's own table on a column you name. It does not aggregate. R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once." if fam == "bars" else "Facet splits the chart's own table on a column you name. It does not aggregate."))
         out_examples[-1] = ex(
-            f"{fam}-facet-common", fam, "Facet by region, two columns", "common", "facet", fam, "sales", [ctor, "Facet"],
-            f'chart = vi.Facet(vi.{ctor}({py_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)',
-            f'{bar_trust}chart <- Facet({rctor}({r_xy}, title="Amounts", y_label="Amount"), by="region", columns=2)')
+            f"{fam}-facet-common", fam, "Facet by counter, two columns", "common", "facet", fam, facet_table, [ctor, "Facet"],
+            f'chart = vi.Facet(vi.{ctor}({py_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)',
+            f'{bar_trust}chart <- Facet({rctor}({r_facet}, title="{series_title}", y_label="{axis_y}"), by="region", columns=2)')
         out_examples.append(ex(
-            f"{fam}-facet-advanced", fam, "Facet a chart you already customized", "advanced", "facet", fam, "sales", [ctor, "Facet"],
-            f'chart = vi.Facet(vi.{ctor}({py_xy}, title="Amounts", theme="aurora", zoom=True), by="region", columns=1, gap=12)',
-            f'{bar_trust}chart <- Facet({rctor}({r_xy}, title="Amounts", theme="aurora", zoom=TRUE), by="region", columns=1)',
+            f"{fam}-facet-advanced", fam, "Facet a chart you already customized", "advanced", "facet", fam, facet_table, [ctor, "Facet"],
+            f'chart = vi.Facet(vi.{ctor}({py_facet}, title="{series_title}", theme="aurora", zoom=True), by="region", columns=1, gap=12)',
+            f'{bar_trust}chart <- Facet({rctor}({r_facet}, title="{series_title}", theme="aurora", zoom=TRUE), by="region", columns=1)',
             note="R bar facets draw a label callback, so that session calls vi_config(trust=TRUE) once." if fam == "bars" else ""))
         if fam == "lines":
             out_examples.append(ex(
                 "lines-layer", fam, "A second measure as a layer", "advanced", "grouped", fam, "sales", ["Lines", "layer", "vi_layer"],
-                'chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Amount and plan")',
-                'chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Amount and plan")',
-                note="A layer adds a measure. R refuses layers on a long grouped chart. Group the regions in the grouped example, or add the layer on one series as shown here."))
+                'chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Takings and plan")',
+                'chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Takings and plan")',
+                note="A layer adds a measure. R refuses layers on a long grouped chart. Group the counters in the grouped example, or add the layer on one series as shown here."))
         out[-1]["examples"] = out_examples
     return out
 
@@ -221,40 +359,40 @@ def other_families():
         meta["examples"] = examples
         families.append(meta)
 
-    add(dict(family="pie", title="Pie", blurb="Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.", hero="pie-common"), [
+    add(dict(family="pie", title="Pie", blurb="Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.", hero="pie-minimal"), [
         ex("pie-minimal", "pie", "Slices", "minimal", "single", "pie", "pie", ["Pie"],
-           'chart = vi.Pie(data=pie, label="name", value="n", title="Shares")',
-           'chart <- Pie(pie, label="name", value="n", title="Shares")'),
+           'chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")',
+           'chart <- Pie(pie, label="name", value="n", title="Counter mix")'),
         ex("pie-common", "pie", "Donut", "common", "single", "pie", "pie", ["Pie"],
-           'chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Shares")',
-           'chart <- Pie(pie, label="name", value="n", hole=0.55, title="Shares")'),
+           'chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix")',
+           'chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")'),
         ex("pie-advanced", "pie", "Rose, then one view per desk", "advanced", "facet", "pie", "pie_desk", ["Pie", "Facet", "Display"],
-           'chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Shares"), by="desk")',
-           'chart <- Display(Pie(pie_desk[desk=="A"], label="name", value="n", rose="area", title="Desk A"), Pie(pie_desk[desk=="B"], label="name", value="n", rose="area", title="Desk B"), columns=2)',
+           'chart = vi.Facet(vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix"), by="desk")',
+           'chart <- Display(Pie(pie_desk[desk=="Front"], label="name", value="n", rose="area", title="Front"), Pie(pie_desk[desk=="Patio"], label="name", value="n", rose="area", title="Patio"), columns=2)',
            note="Python Facet splits the pie table by desk. R Facet does not accept a pie, so the same two desks are two filtered pies in a display. rose is area or radius."),
     ])
     add(dict(family="funnel", title="Funnel", blurb="Stage names are unique and the order stays as supplied unless you set sort. A funnel cannot be faceted from a table that repeats a stage name. Put each stage list in its own funnel and compose them.", hero="funnel-minimal"), [
         ex("funnel-minimal", "funnel", "Supplied stage order", "minimal", "single", "funnel", "funnel_a", ["Funnel"],
-           'chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Stages")',
-           'chart <- Funnel(funnel_a, label="stage", value="n", title="Stages")'),
+           'chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to commits")',
+           'chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")'),
         ex("funnel-common", "funnel", "Sort descending", "common", "single", "funnel", "funnel_a", ["Funnel"],
-           'chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Stages")',
-           'chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Stages")'),
+           'chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")',
+           'chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")'),
         ex("funnel-advanced", "funnel", "Two funnels in one display", "advanced", "composition", "funnel", "funnel_a", ["Funnel", "Display"],
-           'chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Desk A"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Desk B"), columns=2, titles=["Desk A", "Desk B"])',
-           'chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Desk A"), Funnel(funnel_b, label="stage", value="n", title="Desk B"), columns=2)'),
+           'chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Front"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Patio"), columns=2, titles=["Front", "Patio"])',
+           'chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Front"), Funnel(funnel_b, label="stage", value="n", title="Patio"), columns=2)'),
     ])
     add(dict(family="gauge", title="Gauge", blurb="One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.", hero="gauge-minimal"), [
         ex("gauge-minimal", "gauge", "One reading", "minimal", "single", "gauge", "gauge", ["Gauge"],
-           'chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, title="Temperature")',
-           'chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Temperature")'),
+           'chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster")',
+           'chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster")'),
         ex("gauge-common", "gauge", "Two readings become two gauges", "common", "grouped", "gauge", "gauges", ["Gauge"],
-           'chart = vi.Gauge(data=gauges, value="reading", label="name", min=-10, max=40, title="Sites")',
-           'chart <- Gauge(gauges, value="reading", label="name", min=-10, max=40, title="Sites")',
+           'chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, title="Stations")',
+           'chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Stations")',
            note="Several rows return a display of one gauge each."),
         ex("gauge-advanced", "gauge", "Native axis detail on one gauge", "advanced", "single", "gauge", "gauge", ["Gauge"],
-           'chart = vi.Gauge(data=gauge, value="reading", label="name", min=-10, max=40, title="Temperature", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})',
-           'chart <- Gauge(gauge, value="reading", label="name", min=-10, max=40, title="Temperature", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))'),
+           'chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})',
+           'chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))'),
     ])
     add(dict(family="histogram", title="Histogram", blurb="Bins are the lower, upper, and count you supply. The chart does not bin raw observations.", hero="histogram-minimal"), [
         ex("histogram-minimal", "histogram", "Supplied bins", "minimal", "single", "histogram", "hist", ["Histogram"],
@@ -306,7 +444,7 @@ def other_families():
            note="Python Facet partitions this grid. R Facet does not treat the heatmap as a row-separable Cartesian chart."),
     ])
     add(dict(family="candles", title="Candles", blurb="Each category has one open, close, low, and high. The chart does not repair an incomplete session.", hero="candles-minimal"), [
-        ex("candles-minimal", "candles", "Two sessions", "minimal", "single", "candles", "candles", ["Candles"],
+        ex("candles-minimal", "candles", "Supplied sessions", "minimal", "single", "candles", "candles", ["Candles"],
            'chart = vi.Candles(data=candles, x="day", title="Sessions")',
            'chart <- Candles(candles, x="day", title="Sessions")'),
         ex("candles-common", "candles", "Named axis", "common", "single", "candles", "candles", ["Candles"],
@@ -318,14 +456,14 @@ def other_families():
            note="Python Facet partitions these sessions when every category in the combined table is unique. R Facet does not accept this candle chart."),
     ])
     add(dict(family="forest", title="Forest", blurb="Each row is a supplied estimate and a supplied interval. The interval is not recalculated.", hero="forest-minimal"), [
-        ex("forest-minimal", "forest", "Two intervals", "minimal", "single", "forest", "forest", ["Forest"],
+        ex("forest-minimal", "forest", "Supplied intervals", "minimal", "single", "forest", "forest", ["Forest"],
            'chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")',
            'chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")'),
         ex("forest-common", "forest", "A supplied reference", "common", "single", "forest", "forest", ["Forest"],
            'chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")',
            'chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")'),
-        ex("forest-facet", "forest", "One forest per study", "advanced", "facet", "forest", "forest_study", ["Forest", "Facet"],
-           'chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="study")',
+        ex("forest-facet", "forest", "One forest per set", "advanced", "facet", "forest", "forest_study", ["Forest", "Facet"],
+           'chart = vi.Facet(vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals"), by="set")',
            None,
            note="Python Facet partitions these intervals. R Facet does not accept this forest chart."),
     ])
@@ -341,14 +479,14 @@ def other_families():
            'chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(tooltip=list(formatter="{b}: {c}")))'),
     ])
     add(dict(family="parallel", title="Parallel coordinates", blurb="Each variable keeps its own supplied range. Values are not normalized onto one scale.", hero="parallel-minimal"), [
-        ex("parallel-minimal", "parallel", "Two axes", "minimal", "single", "parallel", "par", ["Parallel"],
-           'chart = vi.Parallel(data=par, variables=["alpha", "beta"], id="id", title="Axes")',
-           'chart <- Parallel(par, variables=c("alpha", "beta"), id="id", title="Axes")'),
+        ex("parallel-minimal", "parallel", "Four axes", "minimal", "single", "parallel", "par", ["Parallel"],
+           'chart = vi.Parallel(data=par, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes")',
+           'chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes")'),
         ex("parallel-group", "parallel", "One series per cohort", "common", "grouped", "parallel", "par_group", ["Parallel"],
-           'chart = vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", group="cohort", title="Axes")',
-           'chart <- Parallel(par_group, variables=c("alpha", "beta"), id="id", group="cohort", title="Axes")'),
+           'chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", group="cohort", title="Axes")',
+           'chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", group="cohort", title="Axes")'),
         ex("parallel-facet", "parallel", "One panel per cohort", "advanced", "facet", "parallel", "par_group", ["Parallel", "Facet"],
-           'chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta"], id="id", title="Axes"), by="cohort")',
+           'chart = vi.Facet(vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes"), by="cohort")',
            None,
            note="Python Facet partitions these axes. R Facet does not accept this parallel chart. R grouping uses group= on Parallel."),
     ])
@@ -391,7 +529,7 @@ def other_families():
            note="Ternary is R-only. a, b, and c are the supplied components."),
     ])
     add(dict(family="network", title="Network and Sankey", blurb="Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.", hero="network-minimal"), [
-        ex("network-minimal", "network", "Three nodes", "minimal", "single", "network", "nodes", ["Network"],
+        ex("network-minimal", "network", "Supplied routes", "minimal", "single", "network", "nodes", ["Network"],
            'chart = vi.Network(nodes, links, title="Links")',
            'chart <- Network(nodes, links, title="Links")'),
         ex("network-common", "network", "Weights on a circle", "common", "single", "network", "nodes", ["Network"],
@@ -427,24 +565,25 @@ def other_families():
            note="focus is an R board argument."),
     ])
     add(dict(family="evolution", title="Evolution", blurb="Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.", hero="evolution-minimal"), [
-        ex("evolution-minimal", "evolution", "Two supplied states", "minimal", "analytical", "evolution", "evo", ["Evolution"],
+        ex("evolution-minimal", "evolution", "Supplied states", "minimal", "analytical", "evolution", "evo", ["Evolution"],
            'chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States")',
            'chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")'),
         ex("evolution-common", "evolution", "A bar player with a slower interval", "common", "analytical", "evolution", "evo", ["Evolution"],
            'chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")',
            'chart <- Evolution(evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")'),
         ex("evolution-advanced", "evolution", "Emphasize values that differ from the previous state", "advanced", "analytical", "evolution", "panel", ["Evolution"],
-           'chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Amount")',
-           'chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Amount")',
+           'chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")',
+           'chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")',
            note="emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only."),
     ])
     add(dict(family="world", title="World", blurb="A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.", hero="world-minimal"), [
         ex("world-minimal", "world", "Two views, one table", "minimal", "analytical", "world", "panel", ["World"],
-           'chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amount"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region")',
-           'chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Amount"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region")'),
+           'base = panel.filter(pl.col("scenario") == "base")\nchart = vi.World(base, vi.Lines(data=base, x="region", y="amount", title="Takings"), vi.Bars(data=base, x="region", y="plan", title="Plan"), time="month", keys="region")',
+           'base <- panel[scenario == "base"]\nchart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Bars(base, x="region", y="plan", title="Plan"), time="month", keys="region")',
+           note="This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios."),
         ex("world-common", "world", "Two scenarios", "common", "analytical", "world", "panel", ["World"],
-           'chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Amount"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)',
-           'chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Amount"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)'),
+           'chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Takings"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)',
+           'chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Takings"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)'),
         ex("world-advanced", "world", "A guide on a numeric view", "advanced", "analytical", "world", "guide_frame", ["World"],
            'chart = vi.World(guide_frame, vi.Points(data=guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide={"heading": "heading", "text": "note", "xlim": ["xmin", "xmax"], "ylim": ["ymin", "ymax"], "point": ["px", "py", "plabel"]})',
            'chart <- vi_world(guide_frame, Points(guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide=list(heading="heading", text="note", xlim=c("xmin", "xmax"), ylim=c("ymin", "ymax"), point=c("px", "py", "plabel")))',
@@ -452,18 +591,18 @@ def other_families():
     ])
     add(dict(family="composition", title="Display, tabs, and sections", blurb="Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.", hero="display-minimal"), [
         ex("display-minimal", "composition", "Two charts", "minimal", "composition", "display", "sales", ["Display"],
-           'chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Amount"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Amount", "Plan"])',
-           'chart <- Display(Lines(sales, x="month", y="amount", title="Amount"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)'),
+           'chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Takings", "Plan"])',
+           'chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)'),
         ex("display-common", "composition", "A named layout", "common", "composition", "display", "sales", ["Display"],
-           'chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amount"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])',
-           'chart <- Display(main=Lines(sales, x="month", y="amount", title="Amount"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))'),
+           'chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])',
+           'chart <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))'),
         ex("display-relayout", "composition", "Stack the same two charts", "advanced", "composition", "display", "sales", ["Display", "relayout", "vi_relayout"],
-           'board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Amount"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])\nchart = board.relayout(layout=["main", "side"], widths=None)',
-           'board <- Display(main=Lines(sales, x="month", y="amount", title="Amount"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))\nchart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)',
+           'board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])\nchart = board.relayout(layout=["main", "side"], widths=None)',
+           'board <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))\nchart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)',
            note="This edits placement on the retained display. The charts stay the same objects. A page that is already open changes through live.relayout or vi_relayout(..., session=), which needs that session."),
         ex("tabs-advanced", "composition", "Tabs, then edit one view", "advanced", "composition", "display", "sales", ["Tabs", "Sections"],
-           'chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Amount"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Amount", "Plan"])\nchart = chart.edit_view("Amount", y_label="Amount")',
-           'chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Amount"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Amount", "Plan"))\nchart <- vi_edit_view(chart, list("Amount"), y_label="Amount")',
+           'chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Takings", "Plan"])\nchart = chart.edit_view("Takings", y_label="Takings")',
+           'chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Takings", "Plan"))\nchart <- vi_edit_view(chart, list("Takings"), y_label="Takings")',
            note="Python edit_view also accepts a zero-based index. R vi_edit_view accepts a one-based index or a title path."),
     ])
     return families
@@ -477,8 +616,8 @@ def lifecycle_and_reference():
         '''
 import tempfile
 from pathlib import Path
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", keys="month")
-chart = chart.customize(title="Revised amounts", x_label="Month", y_label="Amount", zoom=True)
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", keys="month")
+chart = chart.customize(title="Revised takings", x_label="Month", y_label="Takings", zoom=True)
 chart = chart.navigate(x=(0, 60))
 window = chart.viewport()
 tokens = chart.selection_keys()
@@ -489,8 +628,8 @@ chart = chart.customize(title="After reopen")
 chart.export(folder / "amounts.html")
 ''',
         '''
-chart <- Lines(sales, x="month", y="amount", title="Amounts")
-chart <- vi_customize(chart, title="Revised amounts", x_label="Month", y_label="Amount", zoom=TRUE)
+chart <- Lines(sales, x="month", y="amount", title="Counter takings")
+chart <- vi_customize(chart, title="Revised takings", x_label="Month", y_label="Takings", zoom=TRUE)
 chart <- vi_navigate(chart, x=c(0, 60))
 chart <- vi_selection(chart, keys="month")
 folder <- tempfile()
@@ -522,14 +661,14 @@ catalog <- vi_capabilities(search="line")
         '''
 lines = vi.config_parameters("lines")
 title = vi.config_parameter("vi:title")
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", native={"viReadmeProbe": True})
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", native={"viReadmeProbe": True})
 kept = chart.option["viReadmeProbe"]
 diagnosis = vi.config_diagnose(chart.option)
 ''',
         '''
 lines <- vi_config_parameters("lines")
 title <- vi_config_parameter("vi:title")
-chart <- Lines(sales, x="month", y="amount", title="Amounts", native=list(viReadmeProbe=TRUE))
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=list(viReadmeProbe=TRUE))
 diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 ''',
         shot=False,
@@ -539,24 +678,24 @@ diagnosis <- vi_config_diagnose(vi_plot_option(chart))
         ["theme", "designs", "Lines", "vi_theme", "vi_designs"],
         '''
 installed = list(vi.designs().inspect())
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts", theme="nocturne")
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ''',
         '''
 installed <- names(vi_designs()$entries)
-chart <- Lines(sales, x="month", y="amount", title="Amounts", theme="nocturne")
+chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ''',
         note="The design registry is the installed theme list. R also still accepts the legacy presets report, midnight, paper, and presentation. Bars, Lines, Areas, and Points default to theme=\"report\" in R. Pass nocturne, studio, editorial, aurora, copper, or ink when you want one of the registry themes. Custom theme authoring stays with the theme work documented in THEMES.md."))
     items.append(ex(
         "update-continue", "lifecycle", "Replace the table and keep editing", "common", "workflow", "update", "sales",
         ["update", "vi_update"],
         '''
-chart = vi.Lines(data=sales, x="month", y="amount", title="Amounts")
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 revised = sales.with_columns(pl.col("amount") + 1)
-chart = chart.update(revised, title="Revised amounts")
+chart = chart.update(revised, title="Revised takings")
 ''',
         '''
 revised <- copy(sales)[, amount := amount + 1]
-chart <- Lines(revised, x="month", y="amount", title="Revised amounts")
+chart <- Lines(revised, x="month", y="amount", title="Revised takings")
 ''',
         note="Python chart.update replaces the retained table and keeps the recipe. R vi_update does that through a live proxy. Without a session, build the chart again from the revised table. Adding 1 is part of this example. The chart does not add it."))
     return [dict(family="lifecycle", title="Lifecycle, discovery, parameters, and themes", blurb="The same chart object is what you customize, save, and reopen.", hero="lifecycle", examples=items)]
@@ -593,26 +732,13 @@ def render_readme(families, themes, api_md):
     a("")
     a("Regenerate this file with `python tools/build_readme_m6.py` after an API change. The example source is that script. The machine-readable record is [inst/examples/readme/MANIFEST.json](inst/examples/readme/MANIFEST.json).")
     a("")
-    a("## Chart gallery")
-    a("")
-    a("These are installed renders, one per family. Open the family for the single, grouped, and faceted calls, in both languages where both exist.")
-    a("")
-    a("| Family | Installed render | Open |")
-    a("| --- | --- | --- |")
-    for fam in families:
-        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
-        image = shot_name(hero, "py") or shot_name(hero, "r")
-        cell = f"![{fam['title']}]({image})" if image else ""
-        a(f"| [{fam['title']}](#{fam['family']}) | {cell} | [{fam['title']}](#{fam['family']}) |")
-    a("")
-    a(NAV)
-    a("")
     a("## Start here")
     a("")
-    a("A line needs a table, an x column, and a y column. The title is yours.")
+    a("A line needs a table, an x column, and a y column. The table below is a supplied counter ledger for one year. The title is yours.")
     a("")
     start = next(e for e in families[0]["examples"] if e["id"] == "lines-single-minimal")
     sales_row = "sales = " + PY_FIXTURES.split("sales = ", 1)[1].split("\npie = ", 1)[0].strip()
+    r_sales = "sales <- " + R_FIXTURES.split("sales <- ", 1)[1].split("\npie <- ", 1)[0].strip()
     a("**Python / Polars**")
     a("")
     a(fence("python", "import polars as pl\nimport visualization_intelligence as vi\n\n" + sales_row + "\n" + start["python"]))
@@ -622,13 +748,31 @@ def render_readme(families, themes, api_md):
         a("")
     a("**R / data.table**")
     a("")
-    a(fence("r", 'library(VisualizationIntelligence)\nlibrary(data.table)\n\nsales <- data.table(month=c("Jan","Feb","Mar","Apr"), amount=c(3,5,4,6), plan=c(4,4,5,5), region=c("East","East","West","West"))\n' + start["r"]))
+    a(fence("r", "library(VisualizationIntelligence)\nlibrary(data.table)\n\n" + r_sales + "\n" + start["r"]))
     img = shot_name(start, "r")
     if img:
         a(f"![Lines, one series, R]({img})")
         a("")
-    a("From here: [customize and save](#lifecycle), [look up a parameter](#parameter-discovery), or pick a family below.")
+    a("From here: [the gallery](#chart-gallery), [customize and save](#lifecycle), or [look up a parameter](#parameter-discovery).")
     a("")
+    a(NAV)
+    a("")
+    a("## Chart gallery")
+    a("")
+    a("Each picture is the lead installed render for that family, at the width of this page. Lines, Bars, Areas, Points, and Pie lead with the minimal constructor. The matching R and Python source is in the family section.")
+    a("")
+    for fam in families:
+        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
+        image = shot_name(hero, "py") or shot_name(hero, "r")
+        a(f"### {fam['title']}")
+        a("")
+        if image:
+            a(f"![{fam['title']}]({image})")
+            a("")
+        a(fam["blurb"])
+        a("")
+        a(f"[Open {fam['title']}](#{fam['family']})")
+        a("")
     a(NAV)
     a("")
     for fam in families:
@@ -638,6 +782,11 @@ def render_readme(families, themes, api_md):
         a("")
         a(fam["blurb"])
         a("")
+        hero = next(e for e in fam["examples"] if e["id"] == fam["hero"])
+        hero_image = shot_name(hero, "py") or shot_name(hero, "r")
+        if hero_image:
+            a(f"![{fam['title']}]({hero_image})")
+            a("")
         a(NAV)
         a("")
         for example in fam["examples"]:
@@ -1009,9 +1158,9 @@ def screenshots(py_html, r_html):
     }"""
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", args=["--disable-gpu", "--use-angle=swiftshader", "--enable-webgl"])
-        page = browser.new_page(viewport={"width": 1100, "height": 720})
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
         for html, png in jobs:
-            page.set_viewport_size({"width": 1100, "height": 720})
+            page.set_viewport_size({"width": 1280, "height": 800})
             page.goto(html.resolve().as_uri(), wait_until="load", timeout=30000)
             try:
                 page.wait_for_selector("canvas, .visualizationintelligence, svg", timeout=8000)
@@ -1020,7 +1169,7 @@ def screenshots(py_html, r_html):
             slow = any(token in html.name for token in ("surface", "points3d", "path3d", "vectors", "network", "scene", "ternary", "sankey", "world", "evolution"))
             page.wait_for_timeout(2200 if slow else 1200)
             height = page.evaluate(measure)
-            page.set_viewport_size({"width": 1100, "height": max(280, min(int(height), 2400))})
+            page.set_viewport_size({"width": 1280, "height": max(320, min(int(height), 2400))})
             page.wait_for_timeout(700)
             page.screenshot(path=str(png), full_page=False)
             print("SHOT", png.name, flush=True)
