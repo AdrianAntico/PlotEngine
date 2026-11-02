@@ -13,7 +13,7 @@
     },
     "vi-selection.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-selection.js",
-      "sha256": "3559bc74240cd7df8781321f07234a15f2a729382a3ea6979ee9b3210c549880"
+      "sha256": "e158a397c887c39f22f588bcd409d26077b8374dd36d489040ca723f8f4645fd"
     },
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",

@@ -27,7 +27,13 @@
     if(typeof key==='string'&&key)out.push({key:String(key),parent:raw&&raw.viGroup,series:s.seriesIndex,dataType:kind,index:i,name:d.getName(i),id:d.getId(i),selected:s.isSelected(i,kind)});
    }});
  });return out;}
- function state(c){var s=states.get(c);if(!s){var all=items(c);s={roots:new Set(all.filter(function(i){return i.selected;}).map(function(i){return i.key;})),active:[],mapped:all.length>0};states.set(c,s);}return s;}
+ function state(c){var s=states.get(c);if(!s){var all=items(c);s={roots:new Set(all.filter(function(i){return i.selected;}).map(function(i){return i.key;})),active:[],mapped:all.length>0};states.set(c,s);
+   // Native restore resets its selectedMap. VI identity roots are independent
+   // of viewport/legend state; reconcile them through the existing native
+   // selection path after the engine has rebuilt its current series models.
+   // Native finished remains the only paint authority. One listener per chart.
+   c.on('restore',function(){if(!c.isDisposed()&&(s.mapped||s.roots.size))select(c,Array.from(s.roots),true,true);});
+  }return s;}
  function read(c){var s=state(c);return {keys:Array.from(s.roots),active:s.active.slice(),latent:Array.from(s.roots).filter(function(k){return s.active.indexOf(k)<0;})};}
  function notify(c){c.dispatchAction({type:'viSelection',selection:read(c),escapeConnect:true});var el=c.getDom();el.dispatchEvent(new CustomEvent('vi-selection',{detail:read(c)}));}
  function apply(c,roots,shared){var s=state(c);s.roots=new Set(roots);var all=items(c),expanded=new Set(shared||roots),children=new Map();
