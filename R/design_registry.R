@@ -167,6 +167,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(option$grid3D))patch$grid3D<-list(axisLabel=list(color=fg,fontSize=size),nameTextStyle=list(color=fg,fontSize=size))
  if(!is.null(option$grid)){
   top<-.vi_caption_room(if(is.list(option$title))option$title$subtext else NULL,size,gap+20)
+  if(!identical(design$interaction,"quiet"))top<-max(top,126)
   patch$grid<-list(left=gap,right=gap,top=top,bottom=gap,containLabel=FALSE,outerBoundsMode="same",outerBoundsContain="all")
   cmap<-Filter(function(m)identical(m$id,"vi-color")&&!isFALSE(m$show),.vi_config_components(option$visualMap))
   native_grid<-if(is.list(config))config$native$grid else NULL

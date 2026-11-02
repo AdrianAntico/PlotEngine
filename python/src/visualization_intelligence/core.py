@@ -296,7 +296,11 @@ class Chart:
                 p={'name':values[n] or ''} if n.endswith('label') else {'axisLabel':{'formatter':values[n]}}
                 # ECharts' end-position default clips an ordinary horizontal
                 # axis name at the edge of a responsive panel.
-                if n=='x_label':p.update(nameLocation='middle',nameGap=32)
+                if n=='x_label':
+                    axis=self._option.get('xAxis') or {}
+                    formatter=(axis.get('axisLabel') or {}).get('formatter') if isinstance(axis,dict) else None
+                    calendar=isinstance(formatter,JS) and getattr(formatter,'_origin',None)=='library' and '/*viCalendarDate*/' in formatter.javascript
+                    p.update(nameLocation='middle',nameGap=60 if calendar else 32)
                 patch=merge(patch,{k:p})
                 if k+'3D' in self._option: patch[k+'3D']=merge(patch.get(k+'3D',{}),p)
         for n,key in [('font_size','fontSize'),('font_family','fontFamily'),('foreground','color')]:
@@ -536,6 +540,13 @@ class Chart:
             out=ensure_restore(out, authored)
             out=hold_slider_room(out, authored)
         out=native_overlay(out,merge(self._recipe.get('native',{}) if self._recipe else {},native or {}))
+        own_series=merge(self._recipe.get('native',{}) if self._recipe else {},native or {}).get('series',[])
+        if isinstance(own_series,dict):own_series=[own_series]
+        for i,s in enumerate(out.get('series') or []):
+            own=own_series[i] if isinstance(own_series,list) and i<len(own_series) else {}
+            if s.get('type')=='graph' and isinstance(own,dict) and (own.get('label') or {}).get('position'):
+                for node in s.get('data') or []:
+                    if isinstance(node,dict) and node.get('viInwardLabel') and (node.get('label') or {}).get('position')=='left':node.pop('label')
         if targeted is not None:
             out=native_overlay(out,{'series':targeted if isinstance(targeted,list) else [targeted]})
         if 'grid3D' in out:

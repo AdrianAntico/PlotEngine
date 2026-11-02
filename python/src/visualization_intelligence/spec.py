@@ -147,7 +147,10 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         args['native']=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
         args['registry']=designs
         if s.get('style') or s.get('design'):
-            args['design']=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
+            # Keep a registered theme's identity through construction. Flattening
+            # it to semantic tokens drops native family defaults (including the
+            # value-dependent line ramp) before the family is built.
+            args['design']=s['design'] if s.get('design') and not s.get('style') else merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
         _refuse_imported_handlers(args,admitted=trust_javascript)
         try:
             c=fun(**args)

@@ -23,7 +23,7 @@ def clear_theme_series_appearance(option, previous):
     for root,keys in {
         'title':('textStyle','subtextStyle'),
         'tooltip':('backgroundColor','borderColor','borderWidth','padding','textStyle','extraCssText','axisPointer'),
-        'toolbox':('iconStyle','emphasis','itemGap','itemSize','top'),
+        'toolbox':('iconStyle','emphasis','itemGap','itemSize'),
         'legend':('textStyle','pageTextStyle'),
     }.items():
         if isinstance(previous.get(root),dict):roots[root]={k:v for k,v in previous[root].items() if k in keys}

@@ -263,6 +263,15 @@
     "return out;}/*viShift*/"
   )))
 }
+.vi_calendar_date_formatter <- function() {
+  # Date-only readings use UTC components; never reinterpret a calendar day in
+  # the browser's local timezone. Keep the year visible after zooming.
+  .vi_columns_safe(.vi_js(paste0(
+    "function(v){var d=new Date(v);if(!isFinite(d.getTime()))return String(v);",
+    "return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+",
+    "String.fromCharCode(10)+d.getUTCFullYear();}/*viCalendarDate*/"
+  )))
+}
 .vi_category_wrap_formatter <- function() {
   .vi_columns_safe(.vi_js(paste0(
     "function(v){var s=v==null?'':String(v);if(s.length<=16)return s;",
@@ -421,16 +430,6 @@
 .vi_spatial_media <- function(x_label = NULL, y_label = NULL, ink = "#5c6b80",
                               font = "600 13px \"Segoe UI\", system-ui, sans-serif",
                               label_room = NULL, legend = FALSE, scale = FALSE) {
-  text_label <- function(text) is.character(text) && length(text) == 1L && !is.na(text) && nzchar(text)
-  # Media replaces the graphic array. A position-only element drops the title.
-  placed <- function(text, position) {
-    if (!text_label(text)) return(NULL)
-    c(position, list(type = "text", style = list(text = text, fill = ink, font = font)))
-  }
-  narrow_graphic <- Filter(Negate(is.null), list(
-    placed(x_label, list(left = 8, right = "auto", top = "auto", bottom = 16)),
-    placed(y_label, list(left = 8, right = "auto", top = 84, bottom = "auto"))
-  ))
   mid_left <- 72L
   narrow_left <- 100L
   if (is.numeric(label_room) && length(label_room) == 1L && is.finite(label_room)) {
@@ -446,10 +445,12 @@
   )
   phone <- list(
     grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48, viewControl = list(distance = 220)),
-    xAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
-    yAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
-    zAxis3D = list(axisLabel = list(fontSize = 10, margin = 6, hideOverlap = TRUE)),
-    graphic = if (length(narrow_graphic)) narrow_graphic else NULL,
+    xAxis3D = list(name = x_label, nameGap = 16, nameTextStyle = list(fontSize = 14), axisLabel = list(fontSize = 12, margin = 6, hideOverlap = TRUE)),
+    yAxis3D = list(name = y_label, nameGap = 16, nameTextStyle = list(fontSize = 14), axisLabel = list(fontSize = 12, margin = 6, hideOverlap = TRUE)),
+    zAxis3D = list(axisLabel = list(fontSize = 12, margin = 6, hideOverlap = TRUE)),
+    # Native axis names follow the supplied scene during rotation. Detached
+    # corner graphics have no reliable relationship to a narrow projection.
+    graphic = list(),
     title = .vi_title_wrap(268, 16)
   )
   if (isTRUE(legend)) {
