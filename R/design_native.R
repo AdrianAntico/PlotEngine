@@ -75,8 +75,8 @@
  lapply(axes, function(a) list(
   scale=TRUE,
   nameGap=gap,
-  nameTextStyle=list(color=fg, fontWeight="600", fontSize=name_size, width=name_width, overflow=if(longest>12L) "break" else "none"),
-  axisLine=list(lineStyle=list(color=quiet, width=1.25)),
+  nameTextStyle=list(color=fg, fontWeight="600", textShadowBlur=0, textShadowOffsetX=0, textShadowOffsetY=0, fontSize=name_size, width=name_width, overflow=if(longest>12L) "break" else "none"),
+  axisLine=list(show=TRUE, lineStyle=list(color=quiet, width=1.25)),
   axisTick=list(show=TRUE, lineStyle=list(color=quiet)),
   axisLabel=list(color=fg, fontSize=11, hideOverlap=TRUE, margin=10),
   splitLine=list(show=FALSE),
@@ -90,13 +90,13 @@
  text <- option$title$text
  titled <- is.character(text)&&length(text)==1L&&!is.na(text)&&nzchar(text)
  grouped <- length(.vi_config_components(option$series))>1L
- top <- if(titled) 104 else 72
+ top <- 144
  if(grouped) top <- top+28
  if(longest>16L) top <- top+22
  side <- if(longest>22L) 168 else if(longest>16L) 132 else if(longest>12L) 104 else NULL
  list(
   parallel=list(left=if(!is.null(side)) side else if(n>=8L) 44 else 68, right=if(!is.null(side)) side else if(n>=8L) 24 else 72, top=top, bottom=46),
-  legend=if(grouped) list(show=TRUE, type="scroll", top=if(titled) 58 else 28) else list(show=FALSE),
+  legend=if(grouped) list(show=TRUE, type="scroll", top=112) else list(show=FALSE),
   subtext=is.null(option$title$subtext)||identical(option$title$subtext, "Each axis keeps its supplied range")
  )
 }
@@ -141,11 +141,11 @@
  side <- if(long_names) fit$side else 32L
  list(list(query=list(maxWidth=420), option=list(
   title=list(textStyle=list(width=300, overflow="break"), subtextStyle=list(width=300, overflow="break")),
-  legend=list(show=isTRUE(grouped), type="scroll", top=58L+title_extra),
+  legend=list(show=isTRUE(grouped), type="scroll", top=112L+title_extra),
   parallel=list(
    left=side,
    right=if(long_names) side else 72L,
-   top=(if(isTRUE(grouped)) 112L else 96L)+title_extra,
+   top=(if(isTRUE(grouped)) 184L else 136L)+title_extra,
    bottom=if(long_names) max(44L, 12L+fit$lines*14L) else 40L
   ),
   parallelAxis=lapply(seq_along(axes), function(i) {
@@ -153,8 +153,8 @@
     nameLocation=if(long_names) "start" else "end",
     nameRotate=0,
     nameGap=if(long_names) 6 else 8,
-    nameTextStyle=list(fontSize=10, align="center", width=72, overflow="truncate", lineHeight=14),
-    axisLabel=list(fontSize=9, hideOverlap=TRUE, margin=6)
+    nameTextStyle=list(fontSize=11, align="center", width=72, overflow="truncate", lineHeight=14),
+    axisLabel=list(fontSize=11, hideOverlap=TRUE, margin=6)
    )
    if(long_names) axis$name <- fit$wrapped[[i]]
    axis
@@ -549,6 +549,7 @@
    font<-paste0("600 ",size,"px ",if(is.null(design$font_family))"system-ui, sans-serif" else design$font_family)
    p<-s$itemPayload;p$font<-font;p$labelShow<-design$labels!="none"
    if(s$id=="vi-scene-nodes") {
+    p$labelOutside<-fg
     fills<-vapply(s$data,function(r){col<-r$itemStyle$color;if(is.character(col)&&length(col)==1L&&!is.na(col))col else ""}, "")
     distinct<-length(unique(fills[nzchar(fills)]))>1L
     if(!distinct) {
@@ -858,12 +859,20 @@
    out$tooltip$formatter<-.vi_js("function(p){var d=p.data||{};var v=d.value;var shown=(v&&v.length>2)?v[2]:null;var name=d.name||p.name||'';if(shown===undefined||shown===null)return name;return name+': '+shown;}")
   }
  }
+ boxes<-Filter(function(s) is.list(s)&&identical(s$type,"boxplot"), ss)
+ if(length(boxes)) {
+  out$grid<-.vi_object_merge(if(is.list(out$grid))out$grid else list(),list(top=126,bottom=64,containLabel=TRUE))
+  axis<-.vi_axis_object(option$xAxis)
+  if(length(axis$data)<=8L) out$xAxis$axisLabel$interval<-0L
+  if(length(boxes)==1L)out$legend$show<-FALSE
+ }
  parallel_series<-Filter(function(s) is.list(s)&&identical(s$type,"parallel"), ss)
  if(length(parallel_series)) {
   axes<-.vi_config_components(option$parallelAxis)
   quiet<-if(isTRUE(dark)) "#d6dee8" else "#5c6b80"
   accent<-.vi_wash(if(length(colors)) colors[[1]] else "#2563eb", if(isTRUE(dark)) 0.34 else 0.2)
   frame<-.vi_parallel_frame(option, axes)
+  if(is.null(option$title$text)||!nzchar(option$title$text)) out$title<-.vi_object_merge(if(is.null(out$title)) list() else out$title, list(text="Parallel coordinates"))
   out$parallel<-frame$parallel
   out$parallelAxis<-.vi_parallel_axes(option, fg, quiet, accent, size)
   out$legend<-frame$legend

@@ -17,7 +17,7 @@
  if(!is.null(config$font_size))face$fontSize<-config$font_size
  for(key in intersect(c("xAxis3D","yAxis3D","zAxis3D","radiusAxis","angleAxis","parallelAxis"),names(option))) {
   paint<-theme$yAxis[intersect(names(theme$yAxis),c("axisLine","axisTick","splitLine","splitArea"))]
-  if(endsWith(key,"3D"))for(part in c("axisLine","axisTick")) {
+  if(endsWith(key,"3D")||identical(key,"parallelAxis"))for(part in c("axisLine","axisTick")) {
    if(!is.null(paint[[part]]))paint[[part]]$show<-NULL
    if(!length(paint[[part]]))paint[[part]]<-NULL
   }
@@ -40,6 +40,9 @@
   if(is.null(paint))paint<-list()
   if(is.null(s$areaStyle))paint$areaStyle<-NULL
   if(identical(s$type,"pie")&&!is.null(profile$label))paint$label<-profile$label
+  if(identical(s$type,"treemap"))paint$breadcrumb<-list(
+   itemStyle=list(color=theme$backgroundColor,borderColor=face$color,borderWidth=1,textStyle=face),
+   emphasis=list(itemStyle=list(color=face$color,textStyle=list(color=theme$backgroundColor))))
   for(state in intersect(c("select","blur","emphasis"),names(paint))) {
    paint[[state]]<-paint[[state]][intersect(names(paint[[state]]),c("itemStyle","lineStyle","label","areaStyle"))]
    if(!length(paint[[state]]))paint[[state]]<-NULL

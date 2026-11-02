@@ -70,7 +70,7 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
             axis=theme.get('yAxis' if root.endswith('3D') or root in ('radiusAxis','parallelAxis') else root,{})
             axis=axis if isinstance(axis,dict) else {}
             paint={k:deepcopy(v) for k,v in axis.items() if k in ('axisLine','axisTick','splitLine','splitArea')}
-            if root.endswith('3D'):
+            if root.endswith('3D') or root=='parallelAxis':
                 # GL label alignment relies on the family's visible axis line.
                 # A quiet 2D theme transfers stroke paint, not 2D visibility.
                 for key in ('axisLine','axisTick'):
@@ -107,7 +107,13 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
                 paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
                 if 'areaStyle' not in node:paint.pop('areaStyle',None)
+                if kind=='lines' and node.get('id') in ('ternary-boundary','ternary-grid','supplied-vectors'):
+                    sid=node['id'];ink=face.get('color','#334155');palette=theme.get('color') or [ink]
+                    paint['lineStyle']=dict(color=palette[0] if sid=='supplied-vectors' else ink,width=2.4 if sid=='supplied-vectors' else 1.5 if sid=='ternary-boundary' else 1,opacity=.9 if sid=='supplied-vectors' else .8 if sid=='ternary-boundary' else .18)
                 if kind=='pie' and 'label' in profile:paint['label']=deepcopy(profile['label'])
+                if kind=='treemap':
+                    paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
+                    paint['breadcrumb']=dict(itemStyle=dict(color=paper,borderColor=ink,borderWidth=1,textStyle=deepcopy(local_face)),emphasis=dict(itemStyle=dict(color=ink,textStyle=dict(color=paper))))
                 for state in ('select','blur','emphasis'):
                     if state in paint:paint[state]={k:v for k,v in paint[state].items() if k in ('itemStyle','lineStyle','label','areaStyle')}
                 for choice,field in [('line_width','width'),('line_type','type')]:

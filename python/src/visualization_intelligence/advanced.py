@@ -777,7 +777,7 @@ def Boxes(dt: Any=None,LabelVar: str | None=None,Lower: str | None=None,Q1: str 
     if presented is not None:
         return presented
     d=frame(dt);s,_=transport(d,[LabelVar,Lower,Q1,Median,Q3,Upper])
-    option=dict(tooltip=dict(trigger='item',confine=True),xAxis=dict(type='category',data=s[LabelVar]),yAxis=dict(type='value'),
+    option=dict(grid=dict(top=126,bottom=64,left=56,right=28,containLabel=True),legend=dict(show=False),tooltip=dict(trigger='item',confine=True),xAxis=dict(type='category',data=s[LabelVar],axisLabel=dict(interval=0) if len(s[LabelVar])<=8 else {}),yAxis=dict(type='value'),
                 series=[dict(id='vi:boxes',name='Supplied summary',type='boxplot',boxWidth=[8,42],itemStyle=dict(borderWidth=1.5),emphasis=dict(focus='self'),
                              data=[list(v) for v in zip(*(s[n] for n in [Lower,Q1,Median,Q3,Upper]))])])
     chart=_chart(option,'Boxes',{'data':d},dict(LabelVar=LabelVar,Lower=Lower,Q1=Q1,Median=Median,Q3=Q3,Upper=Upper),title=title,**settings)

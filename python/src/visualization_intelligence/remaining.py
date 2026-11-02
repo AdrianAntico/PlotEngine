@@ -267,15 +267,15 @@ def _parallel_media(labels: list[str], grouped: bool, title) -> list:
     axes=[]
     for i, name in enumerate(labels):
         axis=dict(nameLocation='start' if long_names else 'end', nameRotate=0, nameGap=6 if long_names else 8,
-                  nameTextStyle=dict(fontSize=10, align='center', width=72, overflow='truncate', lineHeight=14),
-                  axisLabel=dict(fontSize=9, hideOverlap=True, margin=6))
+                  nameTextStyle=dict(fontSize=11, align='center', width=72, overflow='truncate', lineHeight=14),
+                  axisLabel=dict(fontSize=11, hideOverlap=True, margin=6))
         if long_names:
             axis['name']=wrapped[i]
         axes.append(axis)
     return [dict(query=dict(maxWidth=420), option=dict(
         title=dict(textStyle=dict(width=300, overflow='break'), subtextStyle=dict(width=300, overflow='break')),
-        legend=dict(show=grouped, type='scroll', top=58+title_extra),
-        parallel=dict(left=side, right=side if long_names else 72, top=(112 if grouped else 96)+title_extra,
+        legend=dict(show=grouped, type='scroll', top=112+title_extra),
+        parallel=dict(left=side, right=side if long_names else 72, top=(184 if grouped else 136)+title_extra,
                       bottom=max(44, 12+lines*14) if long_names else 40),
         parallelAxis=axes))]
 
@@ -359,12 +359,12 @@ def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None
     gap=16 if longest>16 else 12
     side=168 if longest>22 else 132 if longest>16 else 104 if longest>12 else None
     grouped=cohorts is not None
-    top=104 if title else 72
+    top=144
     if grouped:
         top+=28
     if longest>16:
         top+=22
-    option=dict(animation=False, legend=dict(show=grouped, type='scroll', top=58 if title else 28),
+    option=dict(animation=False, legend=dict(show=grouped, type='scroll', top=112),
                 tooltip=dict(trigger='item', confine=True, formatter=library_js(
                     "function(p){var columns=%s;var labels=%s;var row=p.data;var lines=[];var head='';"
                     "if(p.seriesName)head=String(p.seriesName);if(p.name)head=head?(head+' · '+p.name):String(p.name);"
@@ -374,16 +374,17 @@ def Parallel(dt: Any=None, variables: list[str] | None=None, id: str | None=None
                     % (json.dumps(list(variables)), json.dumps(shown)))),
                 parallel=dict(left=side or (44 if n>=8 else 68), right=side or (24 if n>=8 else 72), top=top, bottom=46),
                 parallelAxis=[dict(dim=i, name=name, type='value', nameGap=gap, scale=True,
-                                   nameTextStyle=dict(fontWeight='600', fontSize=name_size, width=name_width, overflow='break' if longest>12 else 'none'),
-                                   axisLabel=dict(hideOverlap=True, margin=10), splitLine=dict(show=False))
+                                   nameTextStyle=dict(fontWeight='600', textShadowBlur=0, textShadowOffsetX=0, textShadowOffsetY=0, fontSize=name_size, width=name_width, overflow='break' if longest>12 else 'none'),
+                                   axisLine=dict(show=True, lineStyle=dict(width=1.25)),
+                                   axisTick=dict(show=True), axisLabel=dict(hideOverlap=True, margin=10), splitLine=dict(show=False))
                               for i, name in enumerate(shown)],
                 dataset=datasets, series=series,
-                title=dict(subtext='Each axis keeps its supplied range. Values are not normalized.'),
+                title=dict(text='Parallel coordinates', subtext='Each axis keeps its supplied range. Values are not normalized.'),
                 aria=dict(enabled=True, decal=dict(show=False)))
     if 'media' not in (settings.get('native') or {}):
         option['media']=_parallel_media(shown, grouped, title)
     chart=_chart(option, 'Parallel', {'data': d}, dict(variables=list(variables), id=id, group=group),
-                 args=dict(labels=shown, line_width=width, opacity=alpha), title=title, **settings)
+                 args=dict(labels=shown, line_width=width, opacity=alpha), title=title if title is not None else 'Parallel coordinates', **settings)
     return _note(chart, 'Supplied observations on native display axes; no numerical normalization')
 
 

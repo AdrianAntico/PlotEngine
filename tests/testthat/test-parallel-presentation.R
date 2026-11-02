@@ -77,7 +77,7 @@ test_that("explicit parallel weight, cohorts, long names, and missingness stay p
   title = "Long names", design = "editorial")
  expect_identical(long$option$parallelAxis[[1]]$name, "North Atlantic winter station")
  expect_identical(long$option$parallelAxis[[1]]$nameTextStyle$overflow, "break")
- expect_equal(long$option$parallel$top, 126)
+ expect_equal(long$option$parallel$top, 166)
  expect_true(long$option$parallel$left >= 132)
  expect_identical(long$option$media[[1]]$option$legend$show, FALSE)
  expect_identical(long$option$media[[1]]$option$parallelAxis[[1]]$nameLocation, "start")
@@ -128,4 +128,17 @@ test_that("parallel save and reopen keeps coordinates across a second theme", {
  expect_match(again$controls$theme, "^aurora@")
  expect_identical(again$option$title$subtext, "Each axis keeps its supplied range")
  expect_null(again$option$parallelAxis[[1]]$min)
+})
+
+
+test_that("parallel axis scaffolding survives quiet Cartesian themes", {
+ d <- data.frame(a=c(1,2),b=c(3,4))
+ for(design in c("nocturne","journal","aurora")) {
+  p <- Parallel(d,c("a","b"),title="Reading",design=design)
+  expect_true(p$option$parallelAxis[[1]]$axisLine$show)
+  expect_gte(p$option$parallel$top,144)
+  expect_identical(p$option$dataset[[1]]$source$a,d$a)
+ }
+ p <- Parallel(d,c("a","b"),native=list(parallelAxis=list(list(axisLine=list(show=FALSE)),list(axisLine=list(show=FALSE)))))
+ expect_false(p$option$parallelAxis[[1]]$axisLine$show)
 })
