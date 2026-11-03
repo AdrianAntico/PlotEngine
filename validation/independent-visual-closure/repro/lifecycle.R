@@ -1,0 +1,9 @@
+args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(VisualizationIntelligence)
+d<-data.table::data.table(x=c('a','b'),y='one',v=c(1/3,0.1+0.2))
+c<-Heatmap(d,'x','y','v');c<-vi_customize(c,theme='editorial')
+before<-vi_plot_option(c)$series[[1]]$data
+path<-file.path(args[[2]],'heat.rds');dir.create(args[[2]],recursive=TRUE,showWarnings=FALSE)
+vi_save(c,path);c<-vi_open(path);stopifnot(identical(before,vi_plot_option(c)$series[[1]]$data))
+vi_export(c,file.path(args[[2]],'reopened'))
+c<-vi_customize(c,native=list(series=list(list(label=list(formatter='Authored')))))
+vi_export(c,file.path(args[[2]],'override'))
