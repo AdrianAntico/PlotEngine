@@ -97,7 +97,11 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
      if(all(pair%in%fields)&&!any(pair%in%c("data","dt"))&&!any(pair%in%present))absent <<- union(absent,as.character(call$role))
     }
    }
-   for(child in as.list(expr)[-1L])if(!identical(child,quote(expr=)))roles(child)
+   children <- as.list(expr)[-1L]
+   for(i in seq_along(children)) {
+    # A blank subscript is a missing argument, not an expression to evaluate.
+    if(!identical(unname(children[i]),unname(alist(.=))))roles(children[[i]])
+   }
    invisible(NULL)
   }
   roles(body(fun))
