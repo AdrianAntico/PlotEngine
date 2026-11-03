@@ -175,7 +175,7 @@ Statuses:
 - Reproduction: `git diff --stat d35d7fd efa54e6`. Product files in that diff are `R/design_native.R`, `python/src/visualization_intelligence/remaining.py`, `python/src/visualization_intelligence/theme_application.py`, `python/tests/test_tree_label_reading.py`, and `tests/testthat/test-tree-label-reading.R`, plus `tools/visual_regression_v4/`.
 - Owner: Dots.
 - Current result: `d35d7fd` does not contain those label and caption edits. `efa54e6` does. This lane did not install `efa54e6`.
-- Evidence: the diff stat is 33 files, +5970/âˆ’5, and the merge parents are `d35d7fd` and `ca2188f`. `tools/visual_regression_v4/INTEGRATION.md` on that commit reports 333 focused R expectations, 36 Python tests, and eight targeted browser views. The commit message says the same focused totals.
+- Evidence: the diff stat is 33 files, +5970/−5, and the merge parents are `d35d7fd` and `ca2188f`. `tools/visual_regression_v4/INTEGRATION.md` on that commit reports 333 focused R expectations, 36 Python tests, and eight targeted browser views. The commit message says the same focused totals.
 - Closure disposition: Received, not independently qualified. Not closed on main.
 - Remaining limitation: until that merge is on the commit under test, Tree label width 84 and the dense Parallel caption measure are not part of the candidate.
 

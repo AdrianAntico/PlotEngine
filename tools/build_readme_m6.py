@@ -26,20 +26,20 @@ RSCRIPT = os.environ.get("VI_RSCRIPT", r"C:\Program Files\R\R-4.5.2\bin\Rscript.
 RLIB = os.environ.get("VI_RLIB", r"C:/Users/Bizon/AppData/Local/Temp/vi-dist-lib")
 
 NAV = (
-    "[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· "
-    "[Three levels](#three-levels) Â· "
-    "[Foundational](#foundational) Â· "
-    "[Statistical](#statistical) Â· "
-    "[Scientific](#scientific) Â· "
-    "[Relationships](#relationships) Â· "
-    "[Temporal](#temporal) Â· "
-    "[Composition](#composition) Â· "
-    "[Customization](#advanced) Â· "
-    "[Parameters](#parameter-discovery) Â· "
-    "[Themes](#themes) Â· "
-    "[Lifecycle](#lifecycle) Â· "
-    "[Save and reopen](#save-reopen) Â· "
-    "[Languages](#language-differences) Â· "
+    "[Chart gallery](#chart-gallery) · [Start here](#start-here) · "
+    "[Three levels](#three-levels) · "
+    "[Foundational](#foundational) · "
+    "[Statistical](#statistical) · "
+    "[Scientific](#scientific) · "
+    "[Relationships](#relationships) · "
+    "[Temporal](#temporal) · "
+    "[Composition](#composition) · "
+    "[Customization](#advanced) · "
+    "[Parameters](#parameter-discovery) · "
+    "[Themes](#themes) · "
+    "[Lifecycle](#lifecycle) · "
+    "[Save and reopen](#save-reopen) · "
+    "[Languages](#language-differences) · "
     "[API index](#public-api-index)"
 )
 
@@ -975,7 +975,7 @@ def emit_example(a, example, fam):
     if example["r"] and not example["python"]:
         a("Python does not offer this call. The note above is the difference.")
         a("")
-    a(f"[Chart gallery](#chart-gallery) Â· [{fam['title']}](#{fam['family']}) Â· [API index](#public-api-index)")
+    a(f"[Chart gallery](#chart-gallery) · [{fam['title']}](#{fam['family']}) · [API index](#public-api-index)")
     a("")
     a("</details>")
     a("")
