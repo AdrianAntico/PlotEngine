@@ -2,8 +2,11 @@
 
 Use the current [README](README.md) for the public API and executable examples,
 [GALLERY](GALLERY.md) for chart presentation, and [CONTRACT](CONTRACT.md) for
-representation and rendering contracts. Historical qualification records identify
-their own tested source; they do not certify later commits.
+representation and rendering contracts. The current acceptance register is
+[inst/ACCEPTANCE_LEDGER_6_0.md](inst/ACCEPTANCE_LEDGER_6_0.md). Ledgers 4.0 and 3.0
+keep their own witnesses. Historical qualification records identify their own
+tested source; they do not certify later commits. Sprint notes and product-completion
+notes under `inst/` are historical records.
 
 ## Repository map
 

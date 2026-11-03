@@ -1,3 +1,5 @@
+Historical note from Human and Agent Experience 1.0. This file is not current product guidance. Current charts and themes are in the repository README and THEMES.md. `vi-dark` is not a registered theme name. The current acceptance register is ACCEPTANCE_LEDGER_6_0.md.
+
 [Human Experience 2.0](HUMAN_EXPERIENCE_2.md) extends these interfaces with direct families, consistent native customization, profile modification and one-call evolution.
 
 # Human and agent experience 1.0

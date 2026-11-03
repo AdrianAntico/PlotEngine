@@ -1,3 +1,5 @@
+Current disposition: [the 6.0 acceptance register](ACCEPTANCE_LEDGER_6_0.md). This file keeps the 4.0 and 5.0 witnesses. The 6.0 register does not re-award the statuses below.
+
 # Acceptance ledger 4.0
 
 This file holds the 4.0 witness and the 5.0 witness. The 5.0 section is the current disposition for every contract it rechecked. Earlier sections keep the words written for that witness. It does not award a readiness score. A passing test, a catalog row, or another agent's report is not an exhaustive release qualification.

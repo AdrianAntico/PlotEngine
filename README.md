@@ -6014,5 +6014,5 @@ Play supplied states; omitted cadence/loop retain registered settings.
 - Independent charts are one chart per observed group level. A later edit of the table can change which levels appear. Panel ids follow those levels.
 - Map, pictorialBar, themeRiver, matrix, globe, and the WebGL-only series graphGL, map3D, scatterGL, linesGL, and flowGL have no constructor. Radar, Tree, Calendar, Bar3D, and Chord do. A static image of a WebGL chart can omit the GL layer; the HTML page is the chart.
 - Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.
-- A rendered example or a catalog row is not an exhaustive release qualification. Current witnesses, historical results, and open owners are in [the acceptance ledger](inst/ACCEPTANCE_LEDGER_4_0.md). The 3.0 record stays at [inst/ACCEPTANCE_LEDGER_3_0.md](inst/ACCEPTANCE_LEDGER_3_0.md).
+- A rendered example or a catalog row is not an exhaustive release qualification. Current witnesses, historical results, and open owners are in [the acceptance register](inst/ACCEPTANCE_LEDGER_6_0.md). The 4.0 and 5.0 witnesses stay at [inst/ACCEPTANCE_LEDGER_4_0.md](inst/ACCEPTANCE_LEDGER_4_0.md). The 3.0 record stays at [inst/ACCEPTANCE_LEDGER_3_0.md](inst/ACCEPTANCE_LEDGER_3_0.md).
 
