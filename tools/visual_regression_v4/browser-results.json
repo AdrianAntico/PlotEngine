@@ -1,0 +1,2635 @@
+[
+  {
+    "name": "r-parallel-dense",
+    "path": "r/parallel-dense.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 570,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 1130.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-comparison",
+    "path": "r/parallel-comparison.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 570,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 1130.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-dense",
+    "path": "r/parallel-dense.html",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          768,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 714,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 698.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-comparison",
+    "path": "r/parallel-comparison.html",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          768,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 714,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 698.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-dense",
+    "path": "r/parallel-dense.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 320.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-comparison",
+    "path": "r/parallel-comparison.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 320.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-dense",
+    "path": "r/parallel-dense.html",
+    "width": 320,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          320,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 250.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-parallel-comparison",
+    "path": "r/parallel-comparison.html",
+    "width": 320,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          320,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 250.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-dual-nocturne",
+    "path": "r/axis-nocturne-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          600
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 280.060546875,
+          "height": 80
+        },
+        "toolbox": {
+          "x": 18.35113734209449,
+          "y": 81,
+          "width": 351.6488626579055,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-dual-studio",
+    "path": "r/axis-studio-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          600
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 80
+        },
+        "toolbox": {
+          "x": 18.35113734209449,
+          "y": 81,
+          "width": 351.6488626579055,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-dual-editorial",
+    "path": "r/axis-editorial-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          600
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 18.35113734209449,
+          "y": 81,
+          "width": 351.6488626579055,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-dual-journal",
+    "path": "r/axis-journal-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          600
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 18.35113734209449,
+          "y": 81,
+          "width": 351.6488626579055,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-ternary",
+    "path": "scientific/r/ternary__journal.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          720
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 18,
+          "width": 291.859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 1130.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-ternary",
+    "path": "scientific/r/ternary__journal.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          720
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 260,
+          "height": 34
+        },
+        "toolbox": {
+          "x": 320.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-surfaceviews",
+    "path": "scientific/r/surfaceviews__nocturne.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1182,
+          562
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "heatmap"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 1139,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 1112.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      },
+      {
+        "size": [
+          591,
+          302
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 548,
+          "height": 62.8
+        },
+        "toolbox": {
+          "x": 521.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      },
+      {
+        "size": [
+          590,
+          302
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 547,
+          "height": 62.8
+        },
+        "toolbox": {
+          "x": 520.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-surfaceviews",
+    "path": "scientific/r/surfaceviews__nocturne.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          372,
+          562
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "heatmap"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 16,
+          "width": 430,
+          "height": 66
+        },
+        "toolbox": {
+          "x": 302.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      },
+      {
+        "size": [
+          372,
+          302
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 329,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 302.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      },
+      {
+        "size": [
+          372,
+          302
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 329,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 302.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-chord",
+    "path": "scientific/r/chord__editorial.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "chord"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1130.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-chord",
+    "path": "scientific/r/chord__editorial.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "chord"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 320.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-tree",
+    "path": "extra-checked/r/tree/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "tree"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1132.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-tree",
+    "path": "extra-checked/r/tree/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "tree"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 322.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-network",
+    "path": "extra-checked/r/network/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "graph"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 399.29541015625,
+          "height": 58
+        },
+        "toolbox": {
+          "x": 1132.0431032180786,
+          "y": 111,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-network",
+    "path": "extra-checked/r/network/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "graph"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 74
+        },
+        "toolbox": {
+          "x": 322.0431032180786,
+          "y": 111,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-calendar",
+    "path": "extra-checked/r/calendar/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          800
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "heatmap"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1132.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-calendar",
+    "path": "extra-checked/r/calendar/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          800
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "heatmap"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 322.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-long",
+    "path": "extra-checked/r/long/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          600
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 794.08203125,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 765.3549523612808,
+          "y": 111,
+          "width": 414.6450476387193,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-long",
+    "path": "extra-checked/r/long/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          600
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 644.4775390625,
+          "height": 104
+        },
+        "toolbox": {
+          "x": 44.35113734209449,
+          "y": 111.00000000000001,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-nested",
+    "path": "composition/r/nested.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          763,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 18,
+          "width": 258.63134765625,
+          "height": 70
+        },
+        "toolbox": {
+          "x": 373.0190762976148,
+          "y": 74,
+          "width": 369.9809237023852,
+          "height": 50
+        }
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 5,
+          "y": 74,
+          "width": 75,
+          "height": 177.82603284547585
+        }
+      },
+      {
+        "size": [
+          325,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 4.3976890465012275,
+          "y": 74,
+          "width": 300.6023109534988,
+          "height": 73.50609763108355
+        }
+      },
+      {
+        "size": [
+          325,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 4.3976890465012275,
+          "y": 74,
+          "width": 300.6023109534988,
+          "height": 73.50609763108355
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-nested",
+    "path": "composition/r/nested.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          346,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 25.397689046501227,
+          "y": 74,
+          "width": 300.6023109534988,
+          "height": 73.50609763108355
+        }
+      },
+      {
+        "size": [
+          100,
+          100
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 5,
+          "y": 74,
+          "width": 75,
+          "height": 177.82603284547585
+        }
+      },
+      {
+        "size": [
+          300,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 5.397689046501199,
+          "y": 74,
+          "width": 274.6023109534988,
+          "height": 73.82603295289141
+        }
+      },
+      {
+        "size": [
+          300,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 56
+        },
+        "toolbox": {
+          "x": 5.397689046501199,
+          "y": 74,
+          "width": 274.6023109534988,
+          "height": 73.82603295289141
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-surface",
+    "path": "spatial/r/surface-nocturne/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          720
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "surface"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-surface",
+    "path": "spatial/r/surface-nocturne/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          720
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "surface"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-dense",
+    "path": "python/parallel-dense.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 388.4580078125,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 1090.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-comparison",
+    "path": "python/parallel-comparison.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 388.4580078125,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 1090.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-dense",
+    "path": "python/parallel-dense.html",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          728,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 714,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 658.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-comparison",
+    "path": "python/parallel-comparison.html",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          728,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 714,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 658.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-dense",
+    "path": "python/parallel-dense.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 92
+        },
+        "toolbox": {
+          "x": 300.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-comparison",
+    "path": "python/parallel-comparison.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 92
+        },
+        "toolbox": {
+          "x": 300.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-dense",
+    "path": "python/parallel-dense.html",
+    "width": 320,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          300,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel",
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 92
+        },
+        "toolbox": {
+          "x": 230.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-parallel-comparison",
+    "path": "python/parallel-comparison.html",
+    "width": 320,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          300,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "axes": 0,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 336,
+          "height": 92
+        },
+        "toolbox": {
+          "x": 230.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-dual-nocturne",
+    "path": "python/axis-nocturne-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          600
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 240.767578125,
+          "height": 44
+        },
+        "toolbox": {
+          "x": 23.397689046501227,
+          "y": 74,
+          "width": 326.6023109534988,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-dual-studio",
+    "path": "python/axis-studio-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          600
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 240.767578125,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 23.397689046501227,
+          "y": 74,
+          "width": 326.6023109534988,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-dual-editorial",
+    "path": "python/axis-editorial-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          600
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 228.517578125,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 23.397689046501227,
+          "y": 74,
+          "width": 326.6023109534988,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-dual-journal",
+    "path": "python/axis-journal-bar.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          600
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 228.517578125,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 23.397689046501227,
+          "y": 74,
+          "width": 326.6023109534988,
+          "height": 75.0000003143416
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-ternary",
+    "path": "scientific/python/ternary__journal.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          720
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 291.859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 1092.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-ternary",
+    "path": "scientific/python/ternary__journal.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          720
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "lines",
+          "lines",
+          "scatter",
+          "scatter"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 291.859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 302.9068965911865,
+          "y": 74,
+          "width": 47.09310340881348,
+          "height": 49
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-surfaceviews",
+    "path": "scientific/python/surfaceviews__nocturne.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1158,
+          458
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "heatmap"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 333.1962890625,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 1088.315517425537,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      },
+      {
+        "size": [
+          569,
+          458
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 155.38671875,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 499.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      },
+      {
+        "size": [
+          569,
+          458
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 155.7353515625,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 499.3155174255371,
+          "y": 74,
+          "width": 49.68448257446289,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-surfaceviews",
+    "path": "scientific/python/surfaceviews__nocturne.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          368,
+          458
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "heatmap"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 333.1962890625,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 300.9068965911865,
+          "y": 74,
+          "width": 47.09310340881348,
+          "height": 49
+        }
+      },
+      {
+        "size": [
+          368,
+          458
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 155.38671875,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 300.9068965911865,
+          "y": 74,
+          "width": 47.09310340881348,
+          "height": 49
+        }
+      },
+      {
+        "size": [
+          368,
+          458
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line"
+        ],
+        "axes": 1,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 155.7353515625,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 300.9068965911865,
+          "y": 74,
+          "width": 47.09310340881348,
+          "height": 49
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-chord",
+    "path": "scientific/python/chord__editorial.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          460
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "chord"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1092.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-chord",
+    "path": "scientific/python/chord__editorial.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          460
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "chord"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 302.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-tree",
+    "path": "extra-checked/python/tree/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          460
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "tree"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1092.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-tree",
+    "path": "extra-checked/python/tree/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          460
+        ],
+        "paper": "#FCF8F0",
+        "types": [
+          "tree"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 302.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-network",
+    "path": "extra-checked/python/network/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "graph"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1092.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-network",
+    "path": "extra-checked/python/network/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "graph"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 302.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-calendar",
+    "path": "extra-checked/python/calendar/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          460
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "heatmap"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 1092.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-calendar",
+    "path": "extra-checked/python/calendar/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          460
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "heatmap"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 302.0431032180786,
+          "y": 74,
+          "width": 47.95689678192139,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-long",
+    "path": "extra-checked/python/long/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          600
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 794.08203125,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 725.3549523612808,
+          "y": 74,
+          "width": 414.6450476387193,
+          "height": 52
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-long",
+    "path": "extra-checked/python/long/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          600
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 794.08203125,
+          "height": 72
+        },
+        "toolbox": {
+          "x": 24.35113734209449,
+          "y": 74,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-nested",
+    "path": "composition/python/nested.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          765,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 84.005859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 375.0190762976148,
+          "y": 74,
+          "width": 369.9809237023852,
+          "height": 50
+        }
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 82.87109375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 5,
+          "y": 74,
+          "width": 75,
+          "height": 177.82603284547585
+        }
+      },
+      {
+        "size": [
+          371,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 84.005859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 25.35113734209449,
+          "y": 74,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      },
+      {
+        "size": [
+          371,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 82.87109375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 25.35113734209449,
+          "y": 74,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-nested",
+    "path": "composition/python/nested.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          368,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 84.005859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 22.35113734209449,
+          "y": 74,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      },
+      {
+        "size": [
+          100,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 82.87109375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 5,
+          "y": 74,
+          "width": 75,
+          "height": 177.82603284547585
+        }
+      },
+      {
+        "size": [
+          366,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 84.005859375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 20.35113734209449,
+          "y": 74,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      },
+      {
+        "size": [
+          366,
+          460
+        ],
+        "paper": "#FFFDF7",
+        "types": [
+          "line",
+          "bar"
+        ],
+        "dimensions": 0,
+        "axes": 2,
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 82.87109375,
+          "height": 38
+        },
+        "toolbox": {
+          "x": 20.35113734209449,
+          "y": 74,
+          "width": 325.6488626579055,
+          "height": 49.00000020692604
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-surface",
+    "path": "spatial/python/surface-nocturne/index.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1160,
+          720
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "surface"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "python-surface",
+    "path": "spatial/python/surface-nocturne/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          370,
+          720
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "surface"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 10,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "r-spatial-board",
+    "path": "spatial/r/board/index.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          348,
+          720
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "surface"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "size": [
+          348,
+          720
+        ],
+        "paper": "#FAFCFF",
+        "types": [
+          "scatter3D"
+        ],
+        "title": {
+          "x": 24,
+          "y": 22,
+          "width": 278,
+          "height": 10
+        },
+        "toolbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "autoplots-parallel",
+    "path": "autoplots/parallel-dark.html",
+    "width": 1200,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          1200,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "title": {
+          "x": 0,
+          "y": 12,
+          "width": 109.373046875,
+          "height": 32
+        },
+        "toolbox": {
+          "x": 882.4982423284986,
+          "y": 0,
+          "width": 317.5017576715014,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "autoplots-parallel",
+    "path": "autoplots/parallel-dark.html",
+    "width": 768,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          768,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "title": {
+          "x": 0,
+          "y": 12,
+          "width": 109.373046875,
+          "height": 32
+        },
+        "toolbox": {
+          "x": 450.4982423284986,
+          "y": 0,
+          "width": 317.5017576715014,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "autoplots-parallel",
+    "path": "autoplots/parallel-dark.html",
+    "width": 390,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          390,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "title": {
+          "x": 0,
+          "y": 12,
+          "width": 109.373046875,
+          "height": 32
+        },
+        "toolbox": {
+          "x": 72.49824232849858,
+          "y": 0,
+          "width": 317.5017576715014,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "autoplots-parallel",
+    "path": "autoplots/parallel-dark.html",
+    "width": 320,
+    "overflow": false,
+    "charts": [
+      {
+        "size": [
+          320,
+          650
+        ],
+        "paper": "#100C2A",
+        "types": [
+          "parallel"
+        ],
+        "dimensions": 10,
+        "title": {
+          "x": 0,
+          "y": 12,
+          "width": 109.373046875,
+          "height": 32
+        },
+        "toolbox": {
+          "x": 2.498242328498577,
+          "y": 0,
+          "width": 317.5017576715014,
+          "height": 50
+        }
+      }
+    ],
+    "errors": []
+  }
+]

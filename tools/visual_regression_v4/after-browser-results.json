@@ -1,0 +1,1094 @@
+[
+  {
+    "host": "r",
+    "name": "tree-nocturne",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#DEEAFC",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#100C2A",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#DEEAFC",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#100C2A",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-nocturne",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#DEEAFC",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#100C2A",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#DEEAFC",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#100C2A",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-nocturne",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#DEEAFC",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#100C2A",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#DEEAFC",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#100C2A",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-studio",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#193044",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FAFCFF",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#193044",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FAFCFF",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-studio",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#193044",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FAFCFF",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#193044",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FAFCFF",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-studio",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#193044",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FAFCFF",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#193044",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FAFCFF",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-editorial",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#302836",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FCF8F0",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#302836",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FCF8F0",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-editorial",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#302836",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FCF8F0",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#302836",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FCF8F0",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-editorial",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#302836",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FCF8F0",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#302836",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FCF8F0",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-journal",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#292620",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FFFDF7",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#292620",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FFFDF7",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-journal",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#292620",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FFFDF7",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#292620",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FFFDF7",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "tree-journal",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#292620",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FFFDF7",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#292620",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FFFDF7",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "parallel",
+    "width": 1200,
+    "dimensions": 10,
+    "label": {
+      "show": false
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "parallel",
+    "width": 390,
+    "dimensions": 10,
+    "label": {
+      "show": false
+    },
+    "overflow": false
+  },
+  {
+    "host": "r",
+    "name": "parallel",
+    "width": 320,
+    "dimensions": 10,
+    "label": {
+      "show": false
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-nocturne",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#DEEAFC",
+      "fontFamily": "Segoe UI, system-ui, sans-serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#100C2A",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#DEEAFC",
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#100C2A",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-nocturne",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#DEEAFC",
+      "fontFamily": "Segoe UI, system-ui, sans-serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#100C2A",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#DEEAFC",
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#100C2A",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-nocturne",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#DEEAFC",
+      "fontFamily": "Segoe UI, system-ui, sans-serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#100C2A",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#DEEAFC",
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#100C2A",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-studio",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#193044",
+      "fontFamily": "system-ui, sans-serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FAFCFF",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#193044",
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FAFCFF",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-studio",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#193044",
+      "fontFamily": "system-ui, sans-serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FAFCFF",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#193044",
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FAFCFF",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-studio",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#193044",
+      "fontFamily": "system-ui, sans-serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FAFCFF",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#193044",
+        "fontFamily": "system-ui, sans-serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FAFCFF",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-editorial",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#302836",
+      "fontFamily": "Georgia, serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FCF8F0",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#302836",
+        "fontFamily": "Georgia, serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FCF8F0",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-editorial",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#302836",
+      "fontFamily": "Georgia, serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FCF8F0",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#302836",
+        "fontFamily": "Georgia, serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FCF8F0",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-editorial",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#302836",
+      "fontFamily": "Georgia, serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FCF8F0",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#302836",
+        "fontFamily": "Georgia, serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FCF8F0",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-journal",
+    "width": 1200,
+    "label": {
+      "show": true,
+      "color": "#292620",
+      "fontFamily": "Georgia, serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FFFDF7",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#292620",
+        "fontFamily": "Georgia, serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FFFDF7",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-journal",
+    "width": 390,
+    "label": {
+      "show": true,
+      "color": "#292620",
+      "fontFamily": "Georgia, serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FFFDF7",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#292620",
+        "fontFamily": "Georgia, serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FFFDF7",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "tree-journal",
+    "width": 320,
+    "label": {
+      "show": true,
+      "color": "#292620",
+      "fontFamily": "Georgia, serif",
+      "fontSize": 14,
+      "position": "top",
+      "distance": 7,
+      "backgroundColor": "#FFFDF7",
+      "padding": [
+        2,
+        4
+      ],
+      "borderRadius": 3,
+      "width": 84,
+      "overflow": "break",
+      "lineHeight": 17.5,
+      "align": "center"
+    },
+    "leaf": {
+      "label": {
+        "show": true,
+        "color": "#292620",
+        "fontFamily": "Georgia, serif",
+        "fontSize": 14,
+        "position": "top",
+        "distance": 7,
+        "backgroundColor": "#FFFDF7",
+        "padding": [
+          2,
+          4
+        ],
+        "borderRadius": 3,
+        "width": 84,
+        "overflow": "break",
+        "lineHeight": 17.5,
+        "align": "center"
+      }
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "parallel",
+    "width": 1200,
+    "dimensions": 10,
+    "label": {
+      "show": false
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "parallel",
+    "width": 390,
+    "dimensions": 10,
+    "label": {
+      "show": false
+    },
+    "overflow": false
+  },
+  {
+    "host": "python",
+    "name": "parallel",
+    "width": 320,
+    "dimensions": 10,
+    "label": {
+      "show": false
+    },
+    "overflow": false
+  }
+]

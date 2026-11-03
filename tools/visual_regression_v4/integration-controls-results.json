@@ -1,0 +1,241 @@
+[
+  {
+    "host": "r",
+    "kind": "camera",
+    "changed": true,
+    "sameInstance": true,
+    "dataUnchanged": true,
+    "before": {
+      "projection": "perspective",
+      "autoRotate": false,
+      "damping": 0.82,
+      "rotateSensitivity": 1,
+      "zoomSensitivity": 1,
+      "panSensitivity": 1,
+      "alpha": 24,
+      "beta": 40,
+      "distance": 230,
+      "minDistance": 40,
+      "maxDistance": 480,
+      "center": [
+        0,
+        -16,
+        0
+      ],
+      "autoRotateDirection": "cw",
+      "autoRotateSpeed": 10,
+      "autoRotateAfterStill": 3,
+      "panMouseButton": "middle",
+      "rotateMouseButton": "left",
+      "orthographicSize": 150,
+      "maxOrthographicSize": 400,
+      "minOrthographicSize": 20,
+      "minAlpha": -90,
+      "maxAlpha": 90
+    },
+    "dragged": {
+      "projection": "perspective",
+      "autoRotate": false,
+      "damping": 0.82,
+      "rotateSensitivity": 1,
+      "zoomSensitivity": 1,
+      "panSensitivity": 1,
+      "alpha": 31.032568353531442,
+      "beta": 21.246484390582836,
+      "distance": 230,
+      "minDistance": 40,
+      "maxDistance": 480,
+      "center": [
+        0,
+        -16,
+        0
+      ],
+      "autoRotateDirection": "cw",
+      "autoRotateSpeed": 10,
+      "autoRotateAfterStill": 3,
+      "panMouseButton": "middle",
+      "rotateMouseButton": "left",
+      "orthographicSize": 150,
+      "maxOrthographicSize": 400,
+      "minOrthographicSize": 20,
+      "minAlpha": -90,
+      "maxAlpha": 90
+    },
+    "after": {
+      "projection": "perspective",
+      "autoRotate": false,
+      "damping": 0.82,
+      "rotateSensitivity": 1,
+      "zoomSensitivity": 1,
+      "panSensitivity": 1,
+      "alpha": 24,
+      "beta": 40,
+      "distance": 230,
+      "minDistance": 40,
+      "maxDistance": 480,
+      "center": [
+        0,
+        -16,
+        0
+      ],
+      "autoRotateDirection": "cw",
+      "autoRotateSpeed": 10,
+      "autoRotateAfterStill": 3,
+      "panMouseButton": "middle",
+      "rotateMouseButton": "left",
+      "orthographicSize": 150,
+      "maxOrthographicSize": 400,
+      "minOrthographicSize": 20,
+      "minAlpha": -90,
+      "maxAlpha": 90
+    }
+  },
+  {
+    "host": "r",
+    "kind": "dates",
+    "zoom": [
+      [
+        20,
+        70
+      ],
+      [
+        20,
+        70
+      ]
+    ],
+    "restored": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "dataUnchanged": true,
+    "image": true
+  },
+  {
+    "host": "python",
+    "kind": "camera",
+    "changed": true,
+    "sameInstance": true,
+    "dataUnchanged": true,
+    "before": {
+      "projection": "perspective",
+      "autoRotate": false,
+      "damping": 0.82,
+      "rotateSensitivity": 1,
+      "zoomSensitivity": 1,
+      "panSensitivity": 1,
+      "alpha": 24,
+      "beta": 40,
+      "minDistance": 40,
+      "maxDistance": 480,
+      "distance": 230,
+      "center": [
+        0,
+        -16,
+        0
+      ],
+      "autoRotateDirection": "cw",
+      "autoRotateSpeed": 10,
+      "autoRotateAfterStill": 3,
+      "panMouseButton": "middle",
+      "rotateMouseButton": "left",
+      "orthographicSize": 150,
+      "maxOrthographicSize": 400,
+      "minOrthographicSize": 20,
+      "minAlpha": -90,
+      "maxAlpha": 90
+    },
+    "dragged": {
+      "projection": "perspective",
+      "autoRotate": false,
+      "damping": 0.82,
+      "rotateSensitivity": 1,
+      "zoomSensitivity": 1,
+      "panSensitivity": 1,
+      "alpha": 31.35580482605369,
+      "beta": 21.40616002303096,
+      "minDistance": 40,
+      "maxDistance": 480,
+      "distance": 230,
+      "center": [
+        0,
+        -16,
+        0
+      ],
+      "autoRotateDirection": "cw",
+      "autoRotateSpeed": 10,
+      "autoRotateAfterStill": 3,
+      "panMouseButton": "middle",
+      "rotateMouseButton": "left",
+      "orthographicSize": 150,
+      "maxOrthographicSize": 400,
+      "minOrthographicSize": 20,
+      "minAlpha": -90,
+      "maxAlpha": 90
+    },
+    "after": {
+      "projection": "perspective",
+      "autoRotate": false,
+      "damping": 0.82,
+      "rotateSensitivity": 1,
+      "zoomSensitivity": 1,
+      "panSensitivity": 1,
+      "alpha": 24,
+      "beta": 40,
+      "minDistance": 40,
+      "maxDistance": 480,
+      "distance": 230,
+      "center": [
+        0,
+        -16,
+        0
+      ],
+      "autoRotateDirection": "cw",
+      "autoRotateSpeed": 10,
+      "autoRotateAfterStill": 3,
+      "panMouseButton": "middle",
+      "rotateMouseButton": "left",
+      "orthographicSize": 150,
+      "maxOrthographicSize": 400,
+      "minOrthographicSize": 20,
+      "minAlpha": -90,
+      "maxAlpha": 90
+    }
+  },
+  {
+    "host": "python",
+    "kind": "dates",
+    "zoom": [
+      [
+        20,
+        70
+      ],
+      [
+        20,
+        70
+      ]
+    ],
+    "restored": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "dataUnchanged": true,
+    "image": true
+  },
+  {
+    "kind": "board",
+    "charts": 2,
+    "overflow": false
+  }
+]
