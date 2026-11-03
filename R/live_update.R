@@ -198,21 +198,70 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   } else if(identical(ack$status,"refused")&&sequence>=proxy$pending_sequence)proxy$chart<-proxy$applied_chart
   invisible(proxy)
 }
-.vi_live_wire <- function(x) {
-  # One admission/publication walk, instead of three independent full walks.
-  # Authorization is still checked on every JS value before its attrs leave R.
-  publish<-function(value) {
-    if(inherits(value,"JS_EVAL"))return(.vi_publish_javascript(.vi_authorize_handler(value)))
-    if(is.list(value)&&!is.data.frame(value)&&!inherits(value,"POSIXlt")) {
-      out<-lapply(value,publish);mostattributes(out)<-attributes(value);return(out)
-    }
-    vi_reject_nonfinite(value);value
+.vi_live_wire <- local({
+  # Derived JSON fragments only: never receipts, scientific state or admission.
+  # Bound both keys and retained size; reuse requires exact published R values.
+  cache <- new.env(parent=emptyenv())
+  keys <- character(); bytes <- 0
+  blocked <- c("data", "dataset", "source", "metadata", "spec", "frames", "tables", "registerSeries")
+  plain <- function(v) is.list(v) && !is.object(v) &&
+    !length(attributes(v)[setdiff(names(attributes(v)), "names")])
+  presentation <- function(v) {
+    if (!plain(v)) return(!is.list(v) && !is.function(v))
+    n <- names(v)
+    if (length(n) && any(n %in% c(blocked, "series"))) return(FALSE)
+    all(vapply(v, presentation, logical(1)))
   }
-  x<-publish(x)
-  attr(x,"TOJSON_ARGS")<-vi_json_args()
-  # Same serializer and explicit JS path mechanism as the owned htmlwidget.
-  as.character(htmlwidgets:::toJSON(list(x=x,evals=htmlwidgets::JSEvals(x))))
-}
+  fragments <- function(v, path="x", depth=0L) {
+    if (!plain(v) || depth >= 12L) return(v)
+    eligible <- grepl("^x/widget/(option/|controls/)", path) &&
+      !grepl("/series(/[0-9]+)?$", path)
+    hit <- cache[[path]]
+    if (eligible && !is.null(hit) && identical(hit$value, v))
+      return(structure(hit$json, class="json"))
+    if (eligible && (identical(path,"x/widget/controls/registerTheme") || presentation(v))) {
+      # The wrapper preserves ordinary FIELD scalar/array semantics. The same
+      # htmlwidgets/jsonlite serializer supplies every byte, including escaping.
+      wrapper <- list(v=v); attr(wrapper,"TOJSON_ARGS") <- vi_json_args()
+      text <- as.character(htmlwidgets:::toJSON(list(x=wrapper)))
+      fragment <- substr(text, 11L, nchar(text)-2L) # {"x":{"v": ... }}
+      size <- nchar(fragment,type="bytes") + as.numeric(object.size(v))
+      if (size <= 131072) {
+        if (!is.null(hit)) { bytes <<- bytes-hit$size; rm(list=path,envir=cache); keys <<- setdiff(keys,path) }
+        while(length(keys) && (length(keys)>=64L || bytes+size>524288)) {
+          old <- keys[[1L]]; bytes <<- bytes-cache[[old]]$size
+          rm(list=old,envir=cache); keys <<- keys[-1L]
+        }
+        cache[[path]] <- list(value=v,json=fragment,size=size)
+        keys <<- c(keys,path); bytes <<- bytes+size
+      }
+      return(structure(fragment,class="json"))
+    }
+    out <- v
+    for (i in seq_along(v)) {
+      name <- if(length(names(v))) names(v)[[i]] else as.character(i)
+      if (name %in% blocked) next
+      out[i] <- list(fragments(v[[i]],paste0(path,"/",name),depth+1L))
+    }
+    out
+  }
+  function(x) {
+    # Every invocation still checks callbacks and nonfinite leaves. Published
+    # fragments cannot confer authorization on a later changed caller script.
+    publish <- function(value) {
+      if(inherits(value,"JS_EVAL"))return(.vi_publish_javascript(.vi_authorize_handler(value)))
+      if(is.list(value)&&!is.data.frame(value)&&!inherits(value,"POSIXlt")) {
+        out<-lapply(value,publish);mostattributes(out)<-attributes(value);return(out)
+      }
+      vi_reject_nonfinite(value);value
+    }
+    x <- publish(x)
+    evals <- htmlwidgets::JSEvals(x)
+    x <- fragments(x)
+    attr(x,"TOJSON_ARGS") <- vi_json_args()
+    as.character(htmlwidgets:::toJSON(list(x=x,evals=evals)))
+  }
+})
 .vi_send <- function(proxy,op,...) {
   .vi_proxy_check(proxy)
   request<-proxy$sequence+1L
@@ -311,8 +360,9 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
   if(is.null(chart))chart<-proxy$chart
   if(is.null(chart))stop("VI_UPDATE: supply chart or a proxy chart template",call.=FALSE)
   if(!is.null(data)&&inherits(chart,"vi_process_scene")) {
-    old<-chart$controls$on
-    chart<-.vi_process_scene_build(data,1L,chart$scene);chart$controls$on<-old
+    old<-chart$controls
+    chart<-.vi_process_scene_build(data,1L,chart$scene)
+    chart$controls<-old;chart$scene$initialization_controls<-old
     if("metadata"%in%provided){.vi_hl_named(metadata,"metadata");chart$metadata<-data.table::copy(metadata)}
   } else if(!is.null(data)) {
     if(!inherits(chart,"vi_visualization"))stop("VI_UPDATE: direct data requires a retained chart template",call.=FALSE)

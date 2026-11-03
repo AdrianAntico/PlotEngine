@@ -1,5 +1,5 @@
 .vi_display_grid <- function(padding,legend_bottom=FALSE) {
- if(!is.numeric(padding)||!length(padding)%in%c(1L,4L)||anyNA(padding)||any(!is.finite(padding))||any(padding<0))stop("padding requires one or four nonnegative finite numbers",call.=FALSE)
+ if(!is.numeric(padding)||!length(padding)%in%c(1L,4L)||anyNA(padding)||any(!is.finite(padding))||any(padding<0))stop("INVALID_CHART_SPEC: padding requires one or four nonnegative finite numbers",call.=FALSE)
  p<-rep(padding,length.out=4L)
  list(left=p[[4L]]+40,right=p[[2L]],top=p[[1L]]+20,bottom=p[[3L]]+if(legend_bottom)40 else 0,containLabel=FALSE,outerBoundsMode="same",outerBoundsContain="all")
 }

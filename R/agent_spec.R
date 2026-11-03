@@ -77,7 +77,30 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
   if(length(bad))stop("SPEC_ARGUMENT: unknown constructor arguments: ",paste(bad,collapse=", "),call.=FALSE)
   required<-fields[vapply(formals(fun),function(x)identical(x,quote(expr=)),logical(1))]
   required<-setdiff(required,c("data","dt"))
-  absent<-setdiff(required,c(names(spec$mapping),names(spec$args)))
+  supplied <- c(spec$mapping,spec$args)
+  present <- names(supplied)[!vapply(supplied,is.null,logical(1))]
+  absent <- setdiff(required,present)
+  # Public aliases made formals nullable, not the scientific roles optional.
+  # Read the constructor's existing .vi_role calls rather than duplicating a
+  # family/schema table. No constructor execution or observation access here.
+  roles <- function(expr) {
+   if(!is.call(expr))return(invisible(NULL))
+   if(identical(expr[[1L]],as.name(".vi_mapping_aliases"))) {
+    tryCatch(.vi_mapping_aliases(spec$data,supplied$XVar,supplied$YVar,NULL,supplied$x,supplied$y),
+     error=function(e)stop("SPEC_MAPPING: missing required or conflicting data/x/y inputs: ",conditionMessage(e),call.=FALSE))
+   }
+   if(identical(expr[[1L]],as.name(".vi_role")) && length(expr)>=4L) {
+    call <- match.call(.vi_role,expr)
+    canonical <- call$canonical; alias <- call$alias
+    if(is.symbol(canonical)&&is.symbol(alias)&&!identical(call$required,FALSE)) {
+     pair <- c(as.character(canonical),as.character(alias))
+     if(all(pair%in%fields)&&!any(pair%in%c("data","dt"))&&!any(pair%in%present))absent <<- union(absent,as.character(call$role))
+    }
+   }
+   for(child in as.list(expr)[-1L])if(!identical(child,quote(expr=)))roles(child)
+   invisible(NULL)
+  }
+  roles(body(fun))
   if(length(absent))stop("SPEC_MAPPING: missing required inputs: ",paste(absent,collapse=", "),call.=FALSE)
   if(is.null(spec$data)&&any(c("data","dt")%in%fields))stop("SPEC_DATA: constructor requires an external data reference",call.=FALSE)
   if(!is.null(data)&&!is.null(spec$data)) {
