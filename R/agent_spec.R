@@ -86,7 +86,7 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
   roles <- function(expr) {
    if(!is.call(expr))return(invisible(NULL))
    if(identical(expr[[1L]],as.name(".vi_mapping_aliases"))) {
-    tryCatch(.vi_mapping_aliases(spec$data,supplied$XVar,supplied$YVar,NULL,supplied$x,supplied$y),
+    tryCatch(.vi_mapping_aliases(spec$data,supplied[["XVar"]],supplied[["YVar"]],NULL,supplied[["x"]],supplied[["y"]]),
      error=function(e)stop("SPEC_MAPPING: missing required or conflicting data/x/y inputs: ",conditionMessage(e),call.=FALSE))
    }
    if(identical(expr[[1L]],as.name(".vi_role")) && length(expr)>=4L) {

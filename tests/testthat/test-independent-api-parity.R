@@ -28,3 +28,15 @@ test_that("Sankey endpoint aliases preserve supplied flows and refuse ambiguity"
   expect_error(Sankey(edges,source="from",from="from",to="to",value="weight"),"supply source or from")
   expect_error(Sankey(edges,from="from",target="to",to="to",value="weight"),"supply target or to")
 })
+
+
+test_that("public specification roles never partially match presentation arguments", {
+  spec<-vi_spec("Bars",data="supplied",mapping=list(XVar="x",YVar="y"),args=list(x_label="Category",y_label="Value"))
+  d<-data.table::data.table(x=c("A","B"),y=c(-0,1.0000000000000002))
+  chart<-vi_spec_render(spec,list(supplied=d),render=FALSE)
+  expect_identical(chart$prepared$data,d)
+  expect_identical(vi_plot_option(chart)$xAxis$name,"Category")
+  expect_identical(vi_plot_option(chart)$yAxis$name,"Value")
+  expect_error(vi_spec("Bars",data="supplied",mapping=list(XVar="x",x="other",YVar="y")),"supply each data/x/y role once")
+  expect_error(vi_spec("Bars",data="supplied",args=list(x_label="Category",y_label="Value")),"SPEC_MAPPING")
+})
