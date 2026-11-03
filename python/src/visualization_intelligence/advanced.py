@@ -228,6 +228,8 @@ def Forest(dt: Any=None,label: str | None=None,estimate: str | None=None,lower: 
     mapped=[estimate,label,lower,upper];extras=[n for n in dict.fromkeys(tooltip_fields or []) if n not in mapped]
     columns(d,key_cols);source,schema=transport(d,mapped+extras)
     rows=[list(v) for v in zip(*(source[n] for n in mapped+extras))]
+    if any((row[2] is None) != (row[3] is None) for row in rows):
+        raise VIError("VI_FOREST_ONE_SIDED: one-sided bounds need a supported open-ended glyph; supply both endpoints or both missing")
     encoded=identity(d,key_cols) if key_cols else []
     if key_cols and selection_scope=='row' and len(set(encoded))!=len(encoded):
         raise VIError("VI_SELECTION: duplicate row identities; use selection_scope='entity' for repeated entities")

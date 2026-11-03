@@ -244,10 +244,15 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         d=d.with_columns(pl.Series(key_dimension,encoded))
     schema={n:str(d.schema[n]) for n in dict.fromkeys(cols)}
     axis_type='category' if kind=='bar' or not d[XVar].dtype.is_numeric() else 'value'
+    instant = isinstance(d[XVar].dtype, pl.Datetime) and d[XVar].dtype.time_zone is not None
+    if kind != 'bar' and instant:
+        axis_type = 'time'
+
     selected=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else None
     base=design_option(selected)
     option=merge(dict(tooltip=dict(trigger='axis' if kind!='scatter' else 'item'),legend=dict(show=len(ls)>1 or group is not None),
                          grid=dict(top=75,right=28,bottom=65,left=56,containLabel=True),xAxis=dict(type=axis_type),yAxis=dict(type='value',nameLocation='middle',nameRotate=90,nameGap=42)),base)
+    if axis_type == 'time':option.setdefault('useUTC',True)
     if d[XVar].dtype == pl.Date:
         # Presentation only: retain the category domain and exact ISO source.
         # Explicit native formatters are applied by the final customization.

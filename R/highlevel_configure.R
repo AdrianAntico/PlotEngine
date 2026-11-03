@@ -402,7 +402,20 @@
   }
   family<-vi_config_family(option=ordinary)
   if(length(native_shared))family<-vi_config_family(option=list(series=native_shared),extends=family)
-  resolved<-.vi_basis_resolve(user=config$native,family=family,reusable=vi_config_reuse("admitted-chart",base),
+  # A retained native presentation patch does not replace the admitted series
+  # collection. The basis resolver deliberately treats component arrays as whole
+  # arrays; supply type-only positional patches for untouched retained series here.
+  # Explicit replacement/clear and structural edits still reach the same guard.
+  user_native<-config$native
+  own_parts<-user_native$series
+  if(is.list(own_parts)&&length(own_parts)&&!inherits(own_parts,c("vi_replace","vi_clear","vi_null"))) {
+    parts<-.vi_config_components(own_parts)
+    if(length(parts)<length(series)) {
+      parts<-c(parts,lapply(series[seq.int(length(parts)+1L,length(series))],function(s)list(type=s$type)))
+      user_native$series<-parts
+    }
+  }
+  resolved<-.vi_basis_resolve(user=user_native,family=family,reusable=vi_config_reuse("admitted-chart",base),
     theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE,validate=TRUE)
   # Native label layout moves ink only; node values and supplied positions stay
   # byte-for-byte unchanged. Authored label positions/layouts remain authoritative.
@@ -466,7 +479,15 @@
 
 .vi_option_stamp <- function(x) {
   spec <- x$specification
-  if (is.list(spec)) spec$design_recipe <- NULL
+  if (is.list(spec)) {
+    spec$design_recipe <- NULL
+    # NULL and the explicit vertical default both leave native axes untouched.
+    # Bars records that default after design compilation; it is not an edit.
+    if(identical(spec$orientation,"vertical"))spec$orientation<-NULL
+    # Event handlers are published independently in widget controls. They do
+    # not change the resolved native option; admission still runs at publication.
+    if (is.list(spec$controls)) spec$controls$on <- NULL
+  }
   .vi_cfg_fingerprint(list(prepared = x$prepared, specification = spec))
 }
 
@@ -496,6 +517,8 @@
   out <- .vi_nav_room(out, if (is.list(config)) config$native else NULL)
   out <- .vi_nav_ensure_restore(out)
   out <- .vi_lift_dark_text(out, native = if (is.list(config)) config$native else NULL, foreground = if (is.list(config)) config$foreground else NULL)
+  # Serialized time instants use UTC. Native useUTC=FALSE remains explicit intent.
+  if(is.null(out$useUTC)&&any(vapply(.vi_config_components(out$xAxis),function(a)identical(a$type,"time"),logical(1))))out$useUTC<-TRUE
   .vi_relation_present(.vi_sunburst_present(out))
 }
 
@@ -574,15 +597,42 @@
   frame <- parent.frame()
   if (!is.null(frame$registry)) return(empty)
   caller <- sys.function(-1L)
-  key <- tryCatch(
-    .vi_cfg_fingerprint(list(
-      family = family,
-      supplied = sort(names(match.call(definition = caller, call = sys.call(-1L)))),
-      args = mget(names(formals(caller)), envir = frame)
-    )),
-    error = function(e) NULL
-  )
-  list(key = key, chart = .vi_design_cache_get(key))
+  supplied <- sort(names(match.call(definition = caller, call = sys.call(-1L))))
+  args <- mget(names(formals(caller)), envir = frame)
+  key <- tryCatch(.vi_cfg_fingerprint(list(family=family,supplied=supplied,args=args)),error=function(e)NULL)
+  if(is.null(key))return(empty)
+  # Keep the existing eight owned entries. A template key contains call intent,
+  # never observations; the existing reading guard determines safe reuse.
+  template <- if(family%in%c("Bars","Lines","Areas","Points"))
+    .vi_cfg_fingerprint(list(family=family,supplied=setdiff(supplied,c("dt","data","title")),args=args[setdiff(names(args),c("dt","data","title"))])) else NULL
+  if(!is.null(template))attr(key,"vi_template")<-template
+  hit <- .vi_design_cache_get(key)
+  if(!is.null(hit))return(list(key=key,chart=hit))
+  data <- if(is.null(args$data))args$dt else if(is.null(args$dt))args$data else NULL
+  if(is.null(template)||!is.data.frame(data)||inherits(data,"vi_prepared_data"))return(list(key=key,chart=NULL))
+  slots <- .vi_cfg_env$design_slots
+  if(!is.list(slots))return(list(key=key,chart=NULL))
+  for(slot in slots) {
+    prior <- slot$chart
+    if(!identical(attr(slot$key,"vi_template"),template)||!inherits(prior,"vi_visualization")||
+       !is.null(prior$specification$theme_value)||!is.null(prior$specification$configuration$native$title[["text"]]))next
+    before <- .vi_update_presentation_key(prior)
+    if(is.null(before))next
+    candidate <- .vi_design_cache_copy(prior)
+    candidate$prepared <- .vi_chart_input(data,prior$specification$x,prior$specification$y,metadata=args$metadata)
+    after <- .vi_update_presentation_key(candidate)
+    if(is.null(after)||!identical(before,after))next
+    # Numeric observations are transported separately by the existing compiler.
+    # Reuse only an encode-based option with no inline data or owned dataset.
+    option <- vi_plot_option(prior)
+    series <- .vi_config_components(option$series)
+    if(!is.null(option$dataset)||!length(series)||!all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))next
+    candidate <- .vi_resolution_store(candidate,option=option)
+    if(!identical(args$title,prior$specification$configuration$title))
+      candidate <- vi_customize(candidate,title=args$title)
+    return(list(key=key,chart=.vi_design_cache_put(key,candidate)))
+  }
+  list(key=key,chart=NULL)
 }
 
 # Validate the named branches of an already-resolved option. Series rows are

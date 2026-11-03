@@ -106,7 +106,9 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   controls <- vi_controls_for_widget(spec[["controls"]])
   vi_reject_nonfinite(option)
   vi_reject_nonfinite(controls)
-  data <- .vi_publish_javascript(.vi_admit_javascript(list(option = option, controls = controls)))
+  admitted <- .vi_admit_javascript(list(option = option, controls = controls))
+  callbacks <- .vi_message_callbacks(admitted)
+  data <- .vi_publish_javascript(admitted)
   # htmlwidgets 1.6.4 reads TOJSON_ARGS only from a child named x.
   # createPayload(widget) is that object. Do not replace htmlwidgets:::toJSON.
   attr(data, "TOJSON_ARGS") <- vi_json_args()
@@ -128,5 +130,8 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
     )
   )
   widget<-vi_live(widget,chart$metadata)
+  # Same sparse, byte-exact inventory as retained widgets. Publication strips
+  # private callback attributes; subsequent edits may restore only admitted code.
+  attr(widget,"vi_message_callbacks") <- callbacks
   widget
 }

@@ -119,6 +119,18 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     }
     provided<-setdiff(provided,c("series","line_width","line_type","show_symbol","symbol_size"))
   } else if("line_type"%in%provided)stop("VI_SERIES: use series= with line_type",call.=FALSE)
+  if("native"%in%provided&&inherits(chart,"vi_visualization")&&is.list(native$series)&&length(native$series)&&
+     !inherits(native$series,c("vi_replace","vi_clear","vi_null"))) {
+    current<-.vi_config_components(vi_plot_option(chart)$series)
+    parts<-.vi_config_components(native$series)
+    if(length(parts)<length(current)) {
+      # Keep the admitted component slots in authored intent before it is merged
+      # into generated design arrays. Type-only untouched slots inherit paint
+      # from the active design; no generated color is frozen as caller intent.
+      parts<-c(parts,lapply(current[seq.int(length(parts)+1L,length(current))],function(s)list(type=s$type)))
+      native$series<-parts
+    }
+  }
   values<-mget(setdiff(names(formals(vi_customize)),"chart"),envir=environment(),inherits=FALSE)
   aesthetic_fields<-intersect(provided,.vi_aesthetic_names)
   if(inherits(chart,"vi_chart")&&length(aesthetic_fields))stop("VI_AESTHETICS: use a retained data chart for column mappings",call.=FALSE)
@@ -151,7 +163,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
   # Later named edits must refresh those generated leaves as well as the config.
   # Only caller-authored native leaves in the existing base keep higher priority.
   axis_edits<-c(x_label="xAxis.name",y_label="yAxis.name",x_min="xAxis.min",x_max="xAxis.max",y_min="yAxis.min",y_max="yAxis.max")
-  if(chart$specification$kind%in%c("cartesian","grouped")&&!is.null(chart$specification$design_base_native))for(field in intersect(names(axis_edits),provided)) {
+  if(isTRUE(chart$specification$kind%in%c("cartesian","grouped"))&&!is.null(chart$specification$design_base_native))for(field in intersect(names(axis_edits),provided)) {
     parts<-strsplit(axis_edits[[field]],".",fixed=TRUE)[[1L]];key<-parts[[1L]];slot<-parts[[2L]]
     authored<-chart$specification$design_base_native
     if("native"%in%provided)authored<-.vi_presentation_merge(authored,values$native)
@@ -191,7 +203,11 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
    title_layout<-is.list(title_node)&&any(c("top","bottom","left","right","width","height","overflow","padding","itemGap")%in%names(title_node))
    style_layout<-is.list(title_node$textStyle)&&any(c("width","height","overflow")%in%names(title_node$textStyle))
    layout_native<-"native"%in%provided&&(title_layout||style_layout||"grid"%in%names(values$native))
-   if(any(c("zoom","padding","legend")%in%provided)||layout_native)out<-.vi_design_refresh(out)
+   # A partial native series array replaces generated theme leaves in config.
+   # Reapply the existing retained design recipe after recording authored intent,
+   # so untouched series retain their theme through live edits and reopening.
+   series_native<-"native"%in%provided&&"series"%in%names(values$native)
+   if(any(c("zoom","padding","legend")%in%provided)||layout_native||series_native)out<-.vi_design_refresh(out)
   }
   if("zoom"%in%provided&&is.list(out$specification$navigation)) {
    if(.vi_zoom_off(values$zoom)) out$specification$navigation<-NULL else {

@@ -31,11 +31,84 @@ def _label(value: Any) -> str:
     return str(value)
 
 
+def _chart_option(chart: Any) -> dict:
+    # An explicit export profile, never the option used by VI's interactive runtime.
+    from .core import JS
+    family = (chart._recipe or {}).get("family")
+    if family not in {"Bars", "Lines", "Areas", "Points", "Surface3D", "Sankey", "vi_sankey", "Forest"}:
+        raise VIError("VI_DATA_ONLY: this retained chart family has no data-only export contract")
+    option = chart.option
+
+    def clean(value: Any, path: tuple = ()) -> Any:
+        if isinstance(value, JS):
+            raise VIError("VI_DATA_ONLY: executable content at " + ".".join(map(str, path)))
+        if isinstance(value, dict):
+            out = {}
+            for key, item in value.items():
+                here = path + (key,)
+                if key in ("formatter", "valueFormatter"):
+                    if isinstance(item, JS):
+                        if getattr(item, "_origin", None) != "library" or "tooltip" not in path:
+                            raise VIError("VI_DATA_ONLY: caller or non-tooltip callback cannot be discarded")
+                    elif item is not None and not isinstance(item, str):
+                        raise VIError("VI_DATA_ONLY: unsupported formatter value")
+                    elif isinstance(item, str) and any(s in item.lower() for s in ("function", "javascript:", "<script")):
+                        raise VIError("VI_DATA_ONLY: executable formatter text cannot be discarded")
+                    # The consumer profile uses native unformatted tooltips/labels.
+                    continue
+                if key == "renderItem":
+                    if family != "Forest" or not isinstance(item, JS) or getattr(item, "_origin", None) != "library":
+                        raise VIError("VI_DATA_ONLY: unsupported custom geometry cannot be discarded")
+                    continue
+                out[key] = clean(item, here)
+            return out
+        if isinstance(value, list):
+            return [clean(item, path + (i,)) for i, item in enumerate(value)]
+        if isinstance(value, str) and (value.strip().startswith("function") or any(s in value.lower() for s in ("javascript:", "<script"))):
+            raise VIError("VI_DATA_ONLY: executable text is not data")
+        return value
+
+    cleaned = clean(option)
+    if family != "Forest":
+        return cleaned
+    series = option.get("series", [])
+    intervals = [s for s in series if s.get("id") == "vi:interval" and s.get("type") == "custom"]
+    guides = [s for s in series if s.get("id") == "vi:reference" and s.get("type") == "line"]
+    if len(intervals) != 1 or len(guides) > 1 or len(series) != len(intervals) + len(guides):
+        raise VIError("VI_DATA_ONLY: unsupported Forest layers; export explicit prepared intervals")
+    mapping = chart._recipe["mapping"]
+    table = chart.data()
+    columns = [mapping[n] for n in ("estimate", "label", "lower", "upper")]
+    supplied, _ = transport(table, columns)
+    expected = [list(row) for row in zip(*(supplied[n] for n in columns))]
+    actual = [row.get("value") if isinstance(row, dict) else row for row in intervals[0].get("data", [])]
+    if any(row[:4] != wanted for row, wanted in zip(actual, expected)) or len(actual) != len(expected):
+        raise VIError("VI_DATA_ONLY: native Forest data differ from retained inputs; export explicit prepared intervals")
+    reference = None
+    if guides:
+        marks = (guides[0].get("markLine") or {}).get("data", [])
+        if len(marks) != 1 or "xAxis" not in marks[0]:
+            raise VIError("VI_DATA_ONLY: unsupported Forest reference geometry")
+        reference = marks[0]["xAxis"]
+    out = data_only_option(table, label=mapping["label"], estimate=mapping["estimate"],
+                           lower=mapping["lower"], upper=mapping["upper"], reference=reference)
+    if "title" in cleaned:
+        out["title"] = cleaned["title"]
+    return clean(out)
+
+
 def data_only_option(data: Any, *, kind: str = "interval", label: str | None = None,
                      estimate: str | None = None, lower: str | None = None, upper: str | None = None,
                      x: str | None = None, y: str | None = None, reference: int | float | None = None,
                      title: str | None = None) -> dict:
     """Return one native option. No formatter and no renderItem are added.
+
+    A retained Chart may be supplied instead of a table. Supported Cartesian,
+    Surface3D and Sankey options retain their native data/mappings. Forest uses
+    the existing native lines/scatter interval representation and current
+    supplied reference. This explicit consumer profile omits package tooltip
+    callbacks and declarative text formatters; caller callbacks refuse. It does
+    not modify the ordinary interactive chart or promise identical appearance.
 
     ``interval`` draws each supplied lower-to-upper segment and the supplied
     estimate. A null endpoint omits the entire segment, never a partial-bound glyph.
@@ -46,6 +119,11 @@ def data_only_option(data: Any, *, kind: str = "interval", label: str | None = N
     pairs in the supplied order. Calibration and ROC coordinates are not
     forced into 0 to 1. ``reference``, when supplied, is an interval line at that number.
     """
+    from .core import Chart
+    if isinstance(data, Chart):
+        if kind != "interval" or any(v is not None for v in (label, estimate, lower, upper, x, y, reference, title)):
+            raise VIError("VI_DATA_ONLY: chart export takes its retained mappings; do not supply table-role arguments")
+        return _chart_option(data)
     if kind not in _KINDS:
         raise VIError("VI_DATA_ONLY: kind must be interval, residuals, calibration, or roc")
     if kind != "interval" and reference is not None:

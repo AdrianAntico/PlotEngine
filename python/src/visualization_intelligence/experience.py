@@ -141,6 +141,8 @@ def Display(*charts: Chart, columns: int | None=2, titles: list[str] | None=None
     Breakpoints map maximum container pixels to complete diagrams; phones stack.
     Nested Display/Tabs/Sections remain ordinary children. No data is transformed.
     """
+    if isinstance(panels.get('link'), bool):
+        raise VIError("VI_LINK: use explicit matching keys and selection_group on compatible charts; Display does not infer observation relationships")
     if panels:
         if charts or ids is not None:raise VIError('VI_LAYOUT: use positional charts plus ids, or named panels')
         charts=tuple(panels.values());ids=list(panels)

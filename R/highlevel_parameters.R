@@ -61,6 +61,7 @@ vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL,name_gap=
 #' @return Reusable vi_legend settings.
 #' @export
 vi_legend <- function(position="auto") {
+  if(identical(position,FALSE))position<-"none"
   .vi_parameter_choice(position,c("auto","top","bottom","left","right","none"),"legend position")
   structure(list(position=position),class="vi_legend")
 }

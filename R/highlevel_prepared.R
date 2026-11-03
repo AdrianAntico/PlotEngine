@@ -161,6 +161,22 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   if(inherits(x,"vi_chart"))return(vi_render(x,width=width,height=height,elementId=elementId))
   .vi_widget_option(x,vi_plot_option(x),width,height,transport,elementId)
 }
+# The live chart protocol sends x only, not htmlwidget dependencies or hooks.
+# Use exactly the existing selection, table and control adapters; publication
+# and native paint authority remain in the ordinary live bridge.
+.vi_chart_message_payload <- function(x,option=NULL,transport="auto") {
+  if(is.null(option))option<-vi_plot_option(x)
+  option<-.vi_selection_option(option,x)
+  payload<-.vi_chart_payload(x,option,transport)
+  selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
+  admitted<-vi_chart(option,x$specification$controls)
+  option<-admitted$option
+  if(!is.null(payload))option<-vi_attach_payload(option,payload)
+  option<-.vi_selection_dataset(option,selection)
+  option<-.vi_aesthetic_dataset(option,x)
+  list(option=option,controls=vi_controls_for_widget(admitted$controls))
+}
+
 .vi_widget_option <- function(x,option,width=NULL,height=NULL,transport="auto",elementId=NULL) {
   if(is.null(width))width<-x$display$width
   if(is.null(height))height<-x$display$height

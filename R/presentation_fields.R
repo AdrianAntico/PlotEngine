@@ -1,6 +1,8 @@
 # Named presentation conveniences compile to the existing option resolver.
 .vi_presentation_patch <- function(option,values,provided,complete=TRUE) {
  if(!any(c("x_formatter","y_formatter","secondary_formatter","z_formatter","z_label","z_min","z_max","label_overlap","label_width","symbol_size","show_symbol","line_width")%in%provided))return(list())
+ for(n in intersect(provided,c("x_formatter","y_formatter","z_formatter","secondary_formatter")))
+  if(identical(values[[n]],"currency"))stop("VI_FORMATTER: currency requires an explicit supplied unit; use a template such as '{value} USD' or a trusted formatter",call.=FALSE)
  out<-list()
  component<-function(key,patch,at=NULL) {
   old<-out[[key]]

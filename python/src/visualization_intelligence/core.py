@@ -290,6 +290,9 @@ class Chart:
                 controls['registerTheme']=dict(name=values['design'],theme=record.get('native') or {})
             else:
                 controls['theme']=theme_name(d.get('mode') if isinstance(d,dict) else None)
+        for field in ('x_formatter','y_formatter','z_formatter','secondary_formatter'):
+            if isinstance(values.get(field), str) and values[field] == 'currency':
+                raise VIError("VI_FORMATTER: currency requires an explicit supplied unit; use a template such as '{value} USD' or a trusted formatter")
         if title is not _UNSET: patch=merge(patch,{'title':{'text':title or ''}})
         for n,k in [('x_label','xAxis'),('y_label','yAxis'),('x_formatter','xAxis'),('y_formatter','yAxis'),('z_label','zAxis3D'),('z_formatter','zAxis3D')]:
             if n in values:

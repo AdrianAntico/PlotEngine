@@ -567,6 +567,8 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
       idx<-match(shown,cats)-1L
     }
     a<-d$data[[m$open]];b<-d$data[[m$close]];lo<-d$data[[m$low]];hi<-d$data[[m$high]]
+    for(n in cols) if(any(is.nan(d$data[[n]]) | is.infinite(d$data[[n]])))
+      .vi_chart_stop("NONFINITE",n,"NaN/Infinity cannot be transported losslessly; supply ordinary NA for an explicit gap")
     finite<-is.finite(a)&is.finite(b)&is.finite(lo)&is.finite(hi)
     if(any(finite&(lo>pmin(a,b)|hi<pmax(a,b)|lo>hi))) .vi_chart_stop("OHLC_ORDER","data","low<=open/close<=high required; no correction or estimation")
     .vi_family_intervals(d,lapply(cols,vi_ref))

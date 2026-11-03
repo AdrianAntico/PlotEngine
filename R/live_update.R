@@ -33,7 +33,9 @@
 }
 .vi_chart_message <- function(chart,reset,preserve,transport,widget=NULL,option=NULL) {
   if(inherits(chart,"vi_visualization")) {
-    w<-if(!is.null(widget))widget else if(!is.null(option)).vi_widget_option(chart,option,transport=transport) else vi_widget(chart,transport=transport);metadata<-chart$prepared$metadata;known<-TRUE
+    metadata<-chart$prepared$metadata;known<-TRUE
+    if(is.null(widget))return(list(widget=.vi_chart_message_payload(chart,option,transport),metadata=metadata,metadata_known=known,reset=reset,preserve=preserve))
+    w<-widget
   } else {
     w<-if(!is.null(widget))widget else if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
     if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
@@ -197,8 +199,16 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   invisible(proxy)
 }
 .vi_live_wire <- function(x) {
-  x <- .vi_publish_javascript(.vi_admit_javascript(x))
-  vi_reject_nonfinite(x)
+  # One admission/publication walk, instead of three independent full walks.
+  # Authorization is still checked on every JS value before its attrs leave R.
+  publish<-function(value) {
+    if(inherits(value,"JS_EVAL"))return(.vi_publish_javascript(.vi_authorize_handler(value)))
+    if(is.list(value)&&!is.data.frame(value)&&!inherits(value,"POSIXlt")) {
+      out<-lapply(value,publish);mostattributes(out)<-attributes(value);return(out)
+    }
+    vi_reject_nonfinite(value);value
+  }
+  x<-publish(x)
   attr(x,"TOJSON_ARGS")<-vi_json_args()
   # Same serializer and explicit JS path mechanism as the owned htmlwidget.
   as.character(htmlwidgets:::toJSON(list(x=x,evals=htmlwidgets::JSEvals(x))))
