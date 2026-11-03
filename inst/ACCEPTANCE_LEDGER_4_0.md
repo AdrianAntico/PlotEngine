@@ -13,7 +13,7 @@ Statuses:
 - **Historical, not rerun.** The cited result belongs to an older commit or to another worktree. It is not a current witness.
 - **Received, not independently qualified.** Another owner reported the result. This ledger does not rerun that suite, and the commit is not on `origin/main`.
 
-The commit that adds this file is the current witness. Its parent is `fe29cf1ce193c81b4f96694fb907e740abe05e82` (tree `12ae4c9b14f5a3282f590e497b2d05e6014ec83a`). Package versions stay R 0.3.0 and Python 0.1.0. `shared-assets.json` `source_sha` stays `3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a`.
+The array-member correction is commit `99a8b4eed0c976fdd6034883840997025ae145a0` (tree `12a7778695bd6b86f52f54fe77900b73c7c291cc`, parent `fe29cf1ce193c81b4f96694fb907e740abe05e82`, tree `12ae4c9b14f5a3282f590e497b2d05e6014ec83a`). While that commit was unpushed, `origin/main` advanced to `820821fedacaf438c13dc7293557a2c3525a519b`, Dots' merge of `fe29cf1` and `3115f3cd7f05f5388f4c15a99d6683d5502be0d7`. The publish merges that main into the correction. This lane did not edit the theme implementation. Package versions stay R 0.3.0 and Python 0.1.0. `shared-assets.json` `source_sha` stays `3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a`.
 
 Host for the checks below: Windows, R 4.5.2, Python 3.12. R was installed from this worktree into `C:/Users/Bizon/AppData/Local/Temp/vi-consistency-lib`, with dependencies from `vi-dist-lib`. Python was installed with `pip install --no-deps --target C:/Users/Bizon/AppData/Local/Temp/vi-consistency-py`. The basis tests imported that installed `basis.py`.
 
@@ -95,9 +95,9 @@ Rechecked refusals and differences on this install:
 
 Codex integrated acceptance at `19a4be48cacc24a64887440ea1902e5f63d46119` is the receipt in ledger 3.0 (issue #1, comment `6588182949`). Full-suite counts from that handoff stay historical, not rerun. No all-suite-green claim follows.
 
-Codex local branch `codex/vi-runtime-closure-4.0` was at `760c27e` during this witness, with uncommitted edits in `R/highlevel_configure.R`, `R/highlevel_customize.R`, and `tests/testthat/test-runtime-closure-4.R`. It is ahead of `origin/main` and was not merged. Commits `d8594b6`, `8246693`, and `3d12dba` are on that branch only. Their tests expect R `legend=FALSE` to hide the legend, `y_formatter="currency"` to raise `VI_FORMATTER`, and Python `Display(..., link=True)` to raise `VI_LINK`. Those expectations are not the behavior of this witness. Received, not independently qualified.
+Codex local branch `codex/vi-runtime-closure-4.0` was at `760c27e` during this witness, with uncommitted edits in `R/highlevel_configure.R`, `R/highlevel_customize.R`, and `tests/testthat/test-runtime-closure-4.R`. It was not on `origin/main`. Commits `d8594b6`, `8246693`, and `3d12dba` are on that branch only. Their tests expect R `legend=FALSE` to hide the legend, `y_formatter="currency"` to raise `VI_FORMATTER`, and Python `Display(..., link=True)` to raise `VI_LINK`. Those expectations are not the behavior of this witness. Received, not independently qualified.
 
-Dots local branch `dots/theme-integrity-v3` was at `820821fedacaf438c13dc7293557a2c3525a519b`, a merge of `fe29cf1` and `3115f3cd7f05f5388f4c15a99d6683d5502be0d7`. It is not on `origin/main`. `tools/theme_integrity_v3/HANDOFF.md` on that branch says the mixed `zAxis3D` container was painted as real axis components, and that Cartesian Date axes keep nameGap 60 while an explicit native nameGap still wins. The handoff also leaves camera clipping of the four-row Surface3D witness open, and it does not claim every theme or family. Received, not independently qualified. The `zAxis3D` failure recorded in ledger 3.0 is not marked closed. Calendar `nameGap` 60 is not a documented product default.
+Dots' `820821f` is now an ancestor of this publish. `tools/theme_integrity_v3/HANDOFF.md` and `tools/theme_integrity_v3/integration/INTEGRATION.md` report a mixed `zAxis3D` repair, Cartesian Date-axis nameGap 60, 1333 R expectations, 82 Python tests, lifecycle fixtures, and a bounded browser camera run. This lane reran only `tests/testthat/test-theme-integrity-v3.R` on the merged install. It passed. That file is current evidence for three cases: a 3D reading keeps a `zAxis3D` object or array and still carries the supplied min, max, and formatter; `Surface3D` then design apply, customize, design apply, save, and reopen keeps one axis, the supplied scale, the formatter, the label, and the series data; `Lines` on a Date column uses nameGap 60 for nocturne, studio, and editorial, keeps 60 after `theme="journal"`, and keeps an explicit native nameGap 79. Those three cases are verified closed on this install. The test title says calendar; the call is `Lines` on a date column, not the calendar heatmap. Calendar `nameGap` 60 is not a documented product default. The handoff's 1333 R expectations, 82 Python tests, fixtures, and browser run were not rerun here. The handoff still leaves four-row Surface3D camera clipping open. That limit stays received, not independently qualified.
 
 Grok Bot issue #13, comment `6560960000`, run 2026-11-01 at `130d3d3`, stays historical, not rerun. Scores at `7b7f005` stay historical. The Guide tracker at `11825c355817a73592008312ff4d0f76dcd2d85e` was not rewritten.
 
@@ -115,8 +115,8 @@ The README generator and `README.md` now state the flat-array member rule and po
 
 ## Still open before an independent evaluation
 
-- Codex runtime, scientific, performance, and safe-export work is not on `origin/main` and was not rerun. `y_formatter="currency"` still stores the word.
-- Dots theme-integrity work is not on `origin/main` and was not rerun. The mixed `zAxis3D` container is not verified closed.
+- Codex runtime, scientific, performance, and safe-export work is not in this publish and was not rerun. `y_formatter="currency"` still stores the word.
+- Dots' broader theme claim, beyond the three passed checks in `test-theme-integrity-v3.R`, was not rerun. Camera clipping of the four-row Surface3D witness remains their open limit.
 - Forest, Surface3D, and Sankey tooltip formatters against ReportIntelligence were not rerun.
-- The gallery and its screenshots were not regenerated onto a combined main.
+- The gallery and its screenshots were not regenerated. Codex's runtime branch is still outside this main.
 - This ledger assigns no readiness score.
