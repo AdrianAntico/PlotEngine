@@ -44,3 +44,32 @@ def test_corrected_cards_name_the_callable_and_the_link_contract():
     assert world["id"] == "compose.timeline"
     assert any(route["callable"] == "World" for route in world["routes"])
     assert all(route["callable"] != "vi_world" for route in world["routes"])
+
+
+# Novel prompts recovered from VI_FINAL_INDEPENDENT_EVAL_1_0, checkpoint 2.
+# The first eight were already first-choice. The next five were the misses.
+NOVEL = (
+    ("candlestick", "echarts.candlestick"),
+    ("calendar", "echarts.calendar"),
+    ("treemap", "echarts.treemap"),
+    ("network", "echarts.graph"),
+    ("gauge", "echarts.gauge"),
+    ("funnel", "echarts.funnel"),
+    ("radar", "echarts.radar"),
+    ("facets", "compose.facets"),
+    ("donut", "echarts.pie"),
+    ("kaplan meier survival curve", "analytical.event_time"),
+    ("control chart with limits", "echarts.line"),
+    ("compare many numeric columns", "echarts.parallel"),
+    ("correlation with trend", "echarts.scatter"),
+)
+
+
+def test_novel_intents_rank_the_public_card_first():
+    ids = [vi.discover(prompt, limit=1)[0]["id"] for prompt, _expected in NOVEL]
+    assert ids == [expected for _prompt, expected in NOVEL]
+
+
+def test_unimplemented_map_and_word_cloud_stay_empty():
+    assert vi.discover("word cloud", limit=1) == []
+    assert vi.discover("map", limit=1) == []
