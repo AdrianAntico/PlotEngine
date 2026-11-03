@@ -1,3 +1,21 @@
+# Keep public option rows unchanged. Only the widget wire packs long plain
+# numeric coordinate pairs into an ordinary matrix: jsonlite writes the same
+# nested JSON arrays in one vectorized pass. Named items, selection keys,
+# callbacks, dates and other classes retain their existing serialization.
+.vi_compact_coordinate_rows <- function(option) {
+  for(i in seq_along(option$series)) {
+    rows<-option$series[[i]]$data
+    if(!is.list(rows)||length(rows)<256L||!is.null(names(rows)))next
+    plain<-vapply(rows,function(row) {
+      if(!is.list(row)||length(row)!=2L||!is.null(names(row)))return(FALSE)
+      a<-row[[1L]];b<-row[[2L]]
+      length(a)==1L&&length(b)==1L&&typeof(a)%in%c("integer","double")&&typeof(b)%in%c("integer","double")&&is.null(attributes(a))&&is.null(attributes(b))
+    },logical(1))
+    if(all(plain))option$series[[i]]$data<-matrix(unlist(rows,use.names=FALSE),ncol=2L,byrow=TRUE)
+  }
+  option
+}
+
 # 17 significant digits is the jsonlite maximum that round-trips binary64.
 # The default 16-digit spelling of double.xmax parses as Infinity.
 # POSIXct uses six fractional digits; instants below one microsecond can move.
@@ -99,7 +117,7 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
     return(vi_widget(chart,width=width,height=height,elementId=elementId))
   }
   spec <- vi_as_chart(chart)
-  option <- spec[["option"]]
+  option <- .vi_compact_coordinate_rows(spec[["option"]])
   if (!is.null(payload)) {
     option <- vi_attach_payload(option, payload)
   }

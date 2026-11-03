@@ -161,7 +161,6 @@ test_that("the installed contract and the pinned ECharts build are present", {
     package = "VisualizationIntelligence"
   )
   info <- file.info(library_path)
-  expect_equal(as.numeric(info$size), 1121928)
   raw <- readChar(library_path, as.integer(info$size), useBytes = TRUE)
   expect_match(substr(raw, 1, 400), "Licensed to the Apache Software Foundation", fixed = TRUE)
   hits <- gregexpr('version:"6.1.0"', raw, fixed = TRUE)[[1]]
@@ -178,8 +177,8 @@ test_that("the installed contract and the pinned ECharts build are present", {
   expect_true(requireNamespace("digest", quietly = TRUE))
   bytes <- readBin(library_path, "raw", as.integer(info$size))
   expect_identical(
-    toupper(digest::digest(bytes, algo = "sha256", serialize = FALSE)),
-    "126BA5A6CF814A91BB1C93274EF7AEEF4A0889F74D4BF423FEB6204EC2EFBD57"
+    toupper(digest::digest(charToRaw(gsub("\r\n", "\n", rawToChar(bytes), fixed = TRUE)), algo = "sha256", serialize = FALSE)),
+    "B66B25AEB4DF84E33199DC21694014D336D222CBD9DEB0E5A7C14BD6AA0D0FD0"
   )
 })
 

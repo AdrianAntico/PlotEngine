@@ -33,7 +33,11 @@ test_that("declared analytical requests lead with the package experience", {
 test_that("ranking, structure, survey, and forecast projections keep returned values and accept a presentation change", {
   source_example <- function(file) {
     env <- new.env(parent = globalenv())
-    sys.source(system.file("examples", file, package = "VisualizationIntelligence"), env)
+    path <- system.file("examples", file, package = "VisualizationIntelligence")
+    imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
+    packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
+    for(package in packages) skip_if_not_installed(package)
+    sys.source(path, env)
     env
   }
   ranking <- source_example("ranking-stability.R")
@@ -116,7 +120,11 @@ test_that("a financial field list is copied without becoming a package result", 
 test_that("probability, decision, measurement, network, and inquiry returns render through discovery", {
   source_example <- function(file) {
     env <- new.env(parent = globalenv())
-    sys.source(system.file("examples", file, package = "VisualizationIntelligence"), env)
+    path <- system.file("examples", file, package = "VisualizationIntelligence")
+    imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
+    packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
+    for(package in packages) skip_if_not_installed(package)
+    sys.source(path, env)
     env
   }
   render_board <- function(intent, id, tables) {

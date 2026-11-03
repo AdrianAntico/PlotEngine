@@ -184,6 +184,7 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   option <- .vi_selection_option(option,x)
   payload <- .vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
+  option<-.vi_compact_coordinate_rows(option)
   admitted<-vi_chart(option,x$specification$controls)
   callbacks<-.vi_message_callbacks(list(option=admitted$option,controls=vi_controls_for_widget(admitted$controls)))
   widget<-vi_render(admitted, payload,width=width,height=height,elementId=elementId)

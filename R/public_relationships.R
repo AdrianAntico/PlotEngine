@@ -8,8 +8,12 @@
 #' @export
 Sankey <- function(dt=NULL,source="source",target="target",value="value",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,
- font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),data=NULL) {
+ font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),data=NULL,theme=NULL,from=NULL,to=NULL) {
+ if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
+
  dt<-.vi_role(dt, data, "data")
+ if(!is.null(from)){if(!missing(source))stop("VI_ARGUMENT: supply source or from, not both",call.=FALSE);source<-from}
+ if(!is.null(to)){if(!missing(target))stop("VI_ARGUMENT: supply target or to, not both",call.=FALSE);target<-to}
  d<-.vi_raw_read(dt);.vi_columns(d,c(source,target,value))
  # Only endpoint/index structure is derived, never scientific flow values.
  links<-d[,c(source,target,value),with=FALSE]
@@ -30,7 +34,9 @@ Sankey <- function(dt=NULL,source="source",target="target",value="value",title=N
 Network <- function(nodes,relationships,label="label",x=NULL,y=NULL,weight=NULL,
  layout=if(is.null(x)&&is.null(y))"force" else "none",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,
- font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL) {
+ font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL,theme=NULL) {
+ if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
+
  chart<-vi_network(vi_prepare_network(nodes,relationships),label=label,weight=weight,layout=layout,x=x,y=y,title=title,relationship_id=relationship_id)
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design","registry","palette","legend","labels","font_size","font_family","padding","background","foreground","width","height","native"),envir=environment(),inherits=FALSE)))
 }

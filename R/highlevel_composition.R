@@ -205,6 +205,11 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
   out<-.vi_extended_chart(data,list(kind="grouped",x=x,y=y,group=group,type=match.arg(type),x_type=match.arg(x_type),stack=stack,series_options=series_options,title=title,options=options,controls=controls),compile=FALSE)
   .vi_chart_initial_theme(out,theme)
 })
+.vi_coordinate_rows <- function(x,y) {
+  # data.table transposes supplied scalar columns in C. List columns retain
+  # integer/double distinctions, missingness, dates and their scalar attributes.
+  data.table::transpose(list(unname(as.list(x)),unname(as.list(y))))
+}
 .vi_grouped_option <- function(d,s) {
   if(!is.null(s$required_shape)).vi_known_shape(d,s$required_shape)
   if(!is.null(s$distribution)) {
@@ -244,7 +249,7 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     if(s$x_type=="category") {
       positions<-match(cats,as.character(xs));points<-lapply(seq_along(cats),function(i)list(i-1L,if(is.na(positions[i]))NA_real_ else ys[[positions[i]]]))
     } else {
-      points<-lapply(seq_along(xs),function(i)list(xs[[i]],ys[[i]]))
+      points<-.vi_coordinate_rows(xs,ys)
     }
     # Typed coordinates have passed prepared-data admission; retain them for the
     # owned serializer rather than sending them through raw native-data admission.
@@ -275,7 +280,7 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
         if(!is.null(cats)) {
           positions<-match(cats,as.character(xs))
           points<-lapply(seq_along(cats),function(j)list(j-1L,if(is.na(positions[j]))NA_real_ else ys[[positions[j]]]))
-        } else points<-lapply(seq_along(xs),function(j)list(xs[[j]],ys[[j]]))
+        } else points<-.vi_coordinate_rows(xs,ys)
         q<-vi_series_spec(kind,name=paste(groups[[i]],p$name,sep=" / "),encode=list(x=0L,y=1L),options=p$options)
         q$data<-points;q$yAxisIndex<-p$axis
         if(kind=="line")q$connectNulls<-FALSE

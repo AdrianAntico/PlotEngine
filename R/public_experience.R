@@ -143,13 +143,16 @@ Forest <- function(dt=NULL,label,estimate,lower,upper,id=NULL,
                       kind="supplied interval",level=NULL,reference=NULL,
                       title="Supplied effect intervals",x_label=estimate,
                       color="#2563eb",point_size=9,line_width=2,xlim=NULL,
-                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL,group=NULL,display=NULL) {
+                      metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL,group=NULL,display=NULL,theme=NULL) {
+ if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
+
  dt<-.vi_role(dt,data,"data")
  .vi_repeat<-.vi_public_recall("Forest")
  if(!is.null(.vi_repeat$chart))return(.vi_repeat$chart)
  presented<-.vi_present_groups(series=FALSE, roles=c("label","estimate","lower","upper"))
  if(!is.null(presented))return(presented)
  supplied<-setdiff(names(match.call()),c("","dt","data"))
+ if(!is.null(theme))supplied<-union(supplied,c("design","registry"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_forest)))]
  core$data<-dt
@@ -163,11 +166,14 @@ Forest <- function(dt=NULL,label,estimate,lower,upper,id=NULL,
 
 Ternary <- function(dt=NULL,a,b,c,id=NULL,labels=c(a,b,c),
                        title="Supplied compositions",color="#2563eb",point_size=11,
-                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL,group=NULL,display=NULL) {
+                       grid=TRUE,metadata=list(),native=list(),controls=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,data=NULL,group=NULL,display=NULL,theme=NULL) {
+ if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
+
  dt<-.vi_role(dt,data,"data")
  presented<-.vi_present_groups(series=FALSE,roles=c("a","b","c"))
  if(!is.null(presented))return(presented)
  supplied<-setdiff(names(match.call()),c("","dt","data"))
+ if(!is.null(theme))supplied<-union(supplied,c("design","registry"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_ternary)))]
  core$data<-dt
@@ -179,9 +185,12 @@ Ternary <- function(dt=NULL,a,b,c,id=NULL,labels=c(a,b,c),
 }
 
 Surface3D <- function(dt=NULL,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=180,data=NULL) {
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=180,data=NULL,theme=NULL) {
+ if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
+
  dt<-.vi_role(dt,data,"data")
  supplied<-setdiff(names(match.call()),c("","dt","data"))
+ if(!is.null(theme))supplied<-union(supplied,c("design","registry"))
  values<-mget(supplied,envir=environment(),inherits=FALSE)
  core<-values[intersect(names(values),names(formals(vi_surface_3d)))]
  .vi_parameter_number(camera_distance,"camera_distance",40,480)
