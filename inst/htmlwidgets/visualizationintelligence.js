@@ -851,7 +851,16 @@ var viDefinition={
       // media header remains the author's layout, not a competing fit policy.
       var custom=media.some(function(branch){
         var o=branch.option || {}, w=o.title && o.title.textStyle && o.title.textStyle.width;
-        var generated=w===620 || w===268 || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
+        // The existing quickstart chrome query has no title/dataZoom. Match
+        // only its exact generated leaves; arbitrary media layouts stay owned.
+        var q=branch.query || {}, g=o.grid || {}, t=o.toolbox || {}, l=o.legend || {};
+        var chrome=q.maxWidth===480 && Object.keys(q).length===1 &&
+          Object.keys(o).every(function(k){return ['grid','toolbox','legend'].includes(k);}) &&
+          Object.keys(g).every(function(k){return k==='top' ? g[k]===156 : (k==='bottom' && [40,44,65,96,112].includes(g[k])) || (k==='right' && [56,72].includes(g[k]));}) &&
+          Object.keys(t).every(function(k){return k==='itemSize' ? t[k]===14 : (k==='itemGap' && t[k]===7) || ['iconStyle','emphasis'].includes(k);}) &&
+          Object.keys(l).every(function(k){return k==='top' ? l[k]==='auto' : (k==='bottom' && [12,50,56].includes(l[k])) || ['textStyle','pageTextStyle','icon','itemWidth','itemHeight','itemGap'].includes(k);}) &&
+          (g.top===156 || t.itemSize===14 || t.itemGap===7);
+        var generated=chrome || w===620 || w===268 || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
         return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
       });
       if (custom) return;
@@ -864,7 +873,7 @@ var viDefinition={
         var update=Object.assign({},patch);
         if (media.length) update.media=media.map(function(branch){
           var out=Object.assign({},branch), options=Object.assign({},branch.option || {});
-          ['title','grid','legend'].forEach(function(k){if(patch[k])options[k]=mergeHeader(options[k],patch[k]);});
+          ['title','grid','legend','toolbox'].forEach(function(k){if(patch[k])options[k]=mergeHeader(options[k],patch[k]);});
           out.option=options;return out;
         });
         // Header geometry is another real native paint, not the earlier
@@ -894,14 +903,14 @@ var viDefinition={
       var texts=textRects(), main=texts[0] && texts[0].rect;
       if (!main) return;
       var toolbox=singleComponent(sourceOption.toolbox), tool=null;
-      if (toolbox && toolbox.show!==false && (toolbox.top===18 || toolbox.top===48) && toolbox.right===20 && (toolbox.orient==null || toolbox.orient==='horizontal')) {
+      if (toolbox && toolbox.show!==false && [18,48,74,81,111].includes(toolbox.top) && toolbox.right===20 && (toolbox.orient==null || toolbox.orient==='horizontal')) {
         var model=chart.getModel().getComponent('toolbox'),view=model && chart.getViewOfComponentModel(model);
         tool=view && rect(view.group);
       }
       var full=Math.max(96,Math.floor(width-main.x-24)), measure=full;
       if (tool && tool.width>0 && tool.x>main.x && tool.y<main.y+main.height && tool.y+tool.height>main.y) measure=Math.max(96,Math.floor(tool.x-main.x-12));
       var style=title.textStyle || {}, sub=title.subtextStyle || {}, patch={title:{}};
-      var defaultGap=title.itemGap==null || title.itemGap===4 || title.itemGap===10;
+      var defaultGap=title.itemGap==null || title.itemGap===4 || title.itemGap===8 || title.itemGap===10;
       var baseGap=title.itemGap==null ? 10 : title.itemGap;
       if(defaultGap)patch.title.itemGap=baseGap;
       if (typeof style.width!=='number' && (style.overflow==null || style.overflow==='break')) patch.title.textStyle={width:measure,overflow:'break'};
@@ -909,7 +918,7 @@ var viDefinition={
       // Measure the native wrapped text, rather than estimating characters/lines.
       if (Object.keys(patch.title).length) applyHeader(patch);
       texts=textRects();var bottom=0, gapDelta=0;
-      if(defaultGap && tool && title.subtext && texts[0]) {
+      if(defaultGap && tool && toolbox.top<=48 && title.subtext && texts[0]) {
         var m=texts[0].rect, gap=Math.max(baseGap,Math.ceil(tool.y+tool.height+8-m.y-m.height));
         gapDelta=gap-baseGap;patch.title.itemGap=gap;
       }
@@ -924,12 +933,17 @@ var viDefinition={
         view.group.traverse(function(node){if(node.type==='text' && node.style.text===name)clearance=Math.max(clearance,(Number(axis.get('nameGap')) || 0)+node.getBoundingRect().height+8);});
       });
       var next={}, top=typeof grid.top==='number' ? grid.top : 72;
+      if(tool && toolbox.top>=74) {
+        var toolTop=Math.max(toolbox.top,Math.ceil(bottom+12));
+        next.toolbox={top:toolTop};
+        bottom=Math.max(bottom,toolTop+tool.height);
+      }
       // The existing default-header range excludes explicit large/custom insets.
       if (top>=64 && top<=200) next.grid={top:Math.max(top,Math.min(Math.ceil(bottom+clearance),Math.round(height*0.46)))};
       var legend=singleComponent(sourceOption.legend);
       if (legend && (legend.top===44 || legend.top===62)) next.legend={top:Math.max(legend.top,Math.ceil(bottom+8))};
       captionApplied=true;
-      if (Object.keys(next).length) {if(next.grid)patch.grid=next.grid;if(next.legend)patch.legend=next.legend;applyHeader(patch);}
+      if (Object.keys(next).length) {if(next.grid)patch.grid=next.grid;if(next.legend)patch.legend=next.legend;if(next.toolbox)patch.toolbox=next.toolbox;applyHeader(patch);}
     }
 
     function fitHeaderPatch(patch,beforeLayout) {

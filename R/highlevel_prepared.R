@@ -169,12 +169,13 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   option<-.vi_selection_option(option,x)
   payload<-.vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
-  admitted<-vi_chart(option,x$specification$controls)
-  option<-admitted$option
+  # This internal payload is published only by .vi_live_wire, which admits
+  # every callback and nonfinite leaf before sending. Do not repeat vi_chart's
+  # full admission walk here; native controls still use their ordinary adapter.
   if(!is.null(payload))option<-vi_attach_payload(option,payload)
   option<-.vi_selection_dataset(option,selection)
   option<-.vi_aesthetic_dataset(option,x)
-  list(option=option,controls=vi_controls_for_widget(admitted$controls))
+  list(option=option,controls=vi_controls_for_widget(x$specification$controls))
 }
 
 .vi_widget_option <- function(x,option,width=NULL,height=NULL,transport="auto",elementId=NULL) {
