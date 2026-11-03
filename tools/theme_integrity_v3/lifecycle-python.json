@@ -1,0 +1,698 @@
+{
+  "surface-nocturne": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#ABD5FF",
+        "fontFamily": "Georgia",
+        "fontSize": 14,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "formatter": "{value} m",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#DEEAFC",
+        "fontFamily": "Georgia",
+        "fontSize": 20,
+        "fontWeight": 700,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 8,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#4E4F69",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#363448",
+          "type": "solid",
+          "width": 1
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "surface-studio": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "formatter": "{value} m",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#B6BFC7",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DADFE5",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "surface-editorial": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "formatter": "{value} m",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#BFBAB8",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DFDBD6",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "points-nocturne": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#ABD5FF",
+        "fontFamily": "Georgia",
+        "fontSize": 14,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#DEEAFC",
+        "fontFamily": "Georgia",
+        "fontSize": 20,
+        "fontWeight": 700,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 8,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#4E4F69",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#363448",
+          "type": "solid",
+          "width": 1
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "points-studio": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#B6BFC7",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DADFE5",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "points-editorial": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#BFBAB8",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DFDBD6",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "path-nocturne": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#ABD5FF",
+        "fontFamily": "Georgia",
+        "fontSize": 14,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#DEEAFC",
+        "fontFamily": "Georgia",
+        "fontSize": 20,
+        "fontWeight": 700,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 8,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#4E4F69",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#363448",
+          "type": "solid",
+          "width": 1
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "path-studio": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#B6BFC7",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DADFE5",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "path-editorial": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#BFBAB8",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DFDBD6",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 3,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "vectors-nocturne": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#ABD5FF",
+        "fontFamily": "Georgia",
+        "fontSize": 14,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#DEEAFC",
+        "fontFamily": "Georgia",
+        "fontSize": 20,
+        "fontWeight": 700,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 8,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#4E4F69",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#363448",
+          "type": "solid",
+          "width": 1
+        }
+      },
+      "min": -1,
+      "max": 4,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "vectors-studio": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#586978",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#B6BFC7",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DADFE5",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 4,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "vectors-editorial": {
+    "status": "passed",
+    "axis": {
+      "axisLabel": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 12,
+        "margin": 14,
+        "hideOverlap": true,
+        "fontWeight": "600",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0
+      },
+      "nameTextStyle": {
+        "color": "#69626A",
+        "fontFamily": "Georgia",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "textShadowColor": "#5298FF",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "type": "value",
+      "name": "Supplied depth (m)",
+      "scale": true,
+      "nameGap": 18,
+      "nameLocation": "middle",
+      "axisLine": {
+        "lineStyle": {
+          "color": "#BFBAB8",
+          "width": 1
+        },
+        "show": false
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#DFDBD6",
+          "type": "solid",
+          "width": 0.7
+        }
+      },
+      "min": -1,
+      "max": 4,
+      "axisTick": {
+        "show": false
+      }
+    }
+  },
+  "dates-nocturne": {
+    "gap": 60
+  },
+  "dates-studio": {
+    "gap": 60
+  },
+  "dates-editorial": {
+    "gap": 60
+  }
+}

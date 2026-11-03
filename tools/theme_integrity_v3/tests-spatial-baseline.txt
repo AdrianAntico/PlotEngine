@@ -1,0 +1,18 @@
+spatial-presentation: .1..................................................................................................................................2...................
+
+== Failed ======================================================================
+-- 1. Failure ('test-spatial-presentation.R:15:3'): point, path, and vector defa
+Expected `minimal$option$series[[1]]$itemStyle$color` to be identical to "#2458A6".
+Differences:
+`actual`:   "#147D92"
+`expected`: "#2458A6"
+
+
+-- 2. Failure ('test-spatial-presentation.R:114:3'): a surface theme and an expl
+Expected `identical(night$option$grid3D$environment, plain$option$grid3D$environment)` to be FALSE.
+Differences:
+`actual`:   TRUE
+`expected`: FALSE
+
+
+== DONE ========================================================================
