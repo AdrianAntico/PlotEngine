@@ -54,3 +54,16 @@ test_that("literal registered-theme reuse cannot confer callback admission", {
  expect_error(wire(bad),"cannot be JSON")
  expect_identical(wire(theme),original)
 })
+
+
+test_that("literal theme snapshots are isolated from by-reference attribute edits", {
+ prior<-VisualizationIntelligence:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE)
+ vi_config(trust=FALSE)
+ theme<-list(name="closure6-byref",theme=list(tooltip=list(formatter="function(){return 847;}")))
+ wire<-function(t)VisualizationIntelligence:::.vi_live_wire(list(widget=list(controls=list(registerTheme=t))))
+ original<-wire(theme)
+ data.table::setattr(theme$theme$tooltip$formatter,"class","JS_EVAL")
+ expect_error(wire(theme),"VI_CALLBACK")
+ restored<-list(name="closure6-byref",theme=list(tooltip=list(formatter="function(){return 847;}")))
+ expect_identical(wire(restored),original)
+})

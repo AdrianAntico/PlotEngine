@@ -206,6 +206,10 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   blocked <- c("data", "dataset", "source", "metadata", "spec", "frames", "tables", "registerSeries")
   plain <- function(v) is.list(v) && !is.object(v) &&
     !length(attributes(v)[setdiff(names(attributes(v)), "names")])
+  literal <- function(v) {
+    if(plain(v))return(all(vapply(v,literal,logical(1))))
+    is.null(v)||(!is.object(v)&&is.atomic(v)&&is.null(attributes(v)))
+  }
   presentation <- function(v) {
     if (!plain(v)) return(!is.list(v) && !is.function(v))
     n <- names(v)
@@ -232,8 +236,11 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
           old <- keys[[1L]]; bytes <<- bytes-cache[[old]]$size
           rm(list=old,envir=cache); keys <<- keys[-1L]
         }
-        cache[[path]] <- list(value=v,json=fragment,size=size,
-          literal_theme=identical(path,"x/widget/controls/registerTheme") && !length(htmlwidgets::JSEvals(v)))
+        pure_theme<-identical(path,"x/widget/controls/registerTheme") && literal(v)
+        # The exact-value guard needs an owned snapshot even if the caller uses
+        # by-reference attribute mutation. Objects/environments never qualify.
+        cache[[path]] <- list(value=if(pure_theme)data.table::copy(v) else v,json=fragment,size=size,
+          literal_theme=pure_theme)
         keys <<- c(keys,path); bytes <<- bytes+size
       }
       return(structure(fragment,class="json"))
