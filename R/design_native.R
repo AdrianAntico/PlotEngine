@@ -527,12 +527,23 @@
   face <- if(is.list(explicit)) explicit$textStyle$fontSize else NULL
   if(is.list(option$textStyle)&&(is.null(face)||(is.numeric(face)&&length(face)==1L&&face==13))) option$textStyle$fontSize <- 16
   for(key in c("xAxis3D","yAxis3D","zAxis3D")) {
-    if(!is.list(option[[key]])||isTRUE(held(key))) next
-    option[[key]]$axisLabel$fontSize <- 16
-    option[[key]]$axisLabel$margin <- 12
-    option[[key]]$axisLabel$fontWeight <- "600"
-    option[[key]]$nameTextStyle$fontSize <- 18
-    option[[key]]$nameTextStyle$fontWeight <- "650"
+    source <- option[[key]]
+    if(!is.list(source)||!length(source)) next
+    axes <- .vi_config_components(source)
+    own <- .vi_config_components(if(is.list(explicit)) explicit[[key]] else NULL)
+    for(i in seq_along(axes)) {
+      authored <- if(i<=length(own)) own[[i]] else list()
+      # Paint the actual component, never the array containing it. Resolve
+      # authored typography last, independently for every supplied axis.
+      paint <- list(axisLabel=list(fontSize=16,margin=12,fontWeight="600"),
+                    nameTextStyle=list(fontSize=18,fontWeight="650"))
+      for(part in c("axisLabel","nameTextStyle")) {
+        base <- axes[[i]][[part]]
+        axes[[i]][[part]] <- .vi_object_merge(if(is.null(base))list() else base,paint[[part]])
+        if(!is.null(authored[[part]])) axes[[i]][[part]] <- .vi_object_merge(axes[[i]][[part]],authored[[part]])
+      }
+    }
+    option[[key]] <- if(is.null(names(source))) axes else axes[[1L]]
   }
   if(is.list(option$grid3D$axisLabel)&&!isTRUE(held("grid3D"))) option$grid3D$axisLabel$fontSize <- 16
   vm <- option$visualMap

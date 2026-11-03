@@ -10,6 +10,11 @@
 
 # Theme paint targets only existing components. Data, geometry, domains and
 # supplied data rectangles never enter this patch; native presentation resolves afterwards.
+.vi_theme_calendar_gap <- function(axis) {
+ formatter<-axis$axisLabel$formatter
+ if(identical(axis$type,"time")&&is.character(formatter)&&length(formatter)==1L&&
+    grepl("viCalendarDate",formatter,fixed=TRUE)) axis$nameGap else NULL
+}
 .vi_theme_axis_options <- function(option,theme) {
  # ECharts themes describe an axis style once. A resolved chart can contain
  # several independent axes; a singleton option must not replace that array.
@@ -22,6 +27,8 @@
   paints<-lapply(seq_along(axes),function(i) {
    template<-templates[[min(i,length(templates))]]
    paint<-template[intersect(names(template),keys)]
+   gap<-.vi_theme_calendar_gap(axes[[i]])
+   if(!is.null(gap))paint$nameGap<-gap
    if(!is.null(axes[[i]]$id))paint$id<-axes[[i]]$id
    paint
   })
