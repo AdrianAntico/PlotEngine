@@ -1,8 +1,10 @@
 # Acceptance ledger 4.0
 
-This is the current source-backed acceptance record for product API, schema, discovery, documentation, and the open qualification items. It does not award a readiness score. A passing test, a catalog row, or another agent's report is not an exhaustive release qualification.
+This file holds the 4.0 witness and the 5.0 witness. The 5.0 section is the current disposition for every contract it rechecked. Earlier sections keep the words written for that witness. It does not award a readiness score. A passing test, a catalog row, or another agent's report is not an exhaustive release qualification.
 
-`inst/ACCEPTANCE_LEDGER_3_0.md` stays the historical record for the schema-evidence closure. Its statements describe that witness. This file is the current disposition.
+`inst/ACCEPTANCE_LEDGER_3_0.md` stays the historical record for the schema-evidence closure. Its statements describe that witness.
+
+The 4.0 sections below were written before Codex runtime closure `78eb39e6a84faf538aeb03dc46940b317f0caac2`. A 4.0 row that says `legend=FALSE` is refused, or that `y_formatter="currency"` stores the word, is the `6926551f1f1a2c688401b7a58048ec6de02e06db` witness. The 5.0 section is the installed result on `78eb39e`.
 
 Statuses:
 
@@ -11,7 +13,9 @@ Statuses:
 - **Environment-limited.** The check could not be completed here.
 - **Intentionally unsupported.** The product refuses the call on purpose.
 - **Historical, not rerun.** The cited result belongs to an older commit or to another worktree. It is not a current witness.
-- **Received, not independently qualified.** Another owner reported the result. This ledger does not rerun that suite, and the commit is not on `origin/main`.
+- **Received, not independently qualified.** Another owner reported the result. This ledger does not rerun that suite.
+
+Statuses in the 4.0 sections refer to the install described in the 4.0 host paragraph. Statuses in the 5.0 section refer to the 5.0 install.
 
 The array-member correction is commit `99a8b4eed0c976fdd6034883840997025ae145a0` (tree `12a7778695bd6b86f52f54fe77900b73c7c291cc`, parent `fe29cf1ce193c81b4f96694fb907e740abe05e82`, tree `12ae4c9b14f5a3282f590e497b2d05e6014ec83a`). While that commit was unpushed, `origin/main` advanced to `820821fedacaf438c13dc7293557a2c3525a519b`, Dots' merge of `fe29cf1` and `3115f3cd7f05f5388f4c15a99d6683d5502be0d7`. The publish merges that main into the correction. This lane did not edit the theme implementation. Package versions stay R 0.3.0 and Python 0.1.0. `shared-assets.json` `source_sha` stays `3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a`.
 
@@ -120,3 +124,85 @@ The README generator and `README.md` now state the flat-array member rule and po
 - Forest, Surface3D, and Sankey tooltip formatters against ReportIntelligence were not rerun.
 - The gallery and its screenshots were not regenerated. Codex's runtime branch is still outside this main.
 - This ledger assigns no readiness score.
+
+## Release witness 5.0
+
+Installed runtime: `78eb39e6a84faf538aeb03dc46940b317f0caac2` (tree `bb57704d941f31e7857bf61036899f64352c7da5`, parent `6926551f1f1a2c688401b7a58048ec6de02e06db`). Subject: "Close retained runtime and scientific interoperability regressions." That commit is `origin/main` and `origin/codex/vi-runtime-closure-4.0`. This documentation section is a child of that commit. It is not inside `78eb39e`.
+
+Host: Windows, R 4.5.2, Python 3.12. R package 0.3.0 was installed from this worktree into `C:/Users/Bizon/AppData/Local/Temp/vi-consistency5-lib`, with dependencies from `vi-dist-lib`. Python 0.1.0 was installed with `pip install --no-deps --target C:/Users/Bizon/AppData/Local/Temp/vi-consistency5-py`. `basis.py` and `visualization_intelligence` imported from that target.
+
+Installed tests, all passing on that pair of libraries:
+
+- Python `tests/test_basis.py`, `tests/test_intent_benchmark.py`, and `tests/test_runtime_closure4.py`: 19 passed.
+- Python `tests/test_native.py::test_asset_provenance_and_discovery`: 1 passed.
+- R `tests/testthat/test-config-basis.R`, `test-intent-benchmark.R`, `test-theme-integrity-v3.R`, and `test-runtime-closure-4.R`: completed without failure.
+
+The original 15 prompts still return the same first cards in both languages. `world board of supplied charts` still ranks `compose.timeline` first. No discovery alias was added. The linked-chart catalog sentence stays `Display(chart_a, chart_b). Python Display has no link argument; charts that accept selection_group share that group id.` Python `Display` still has no formal `link` parameter. A boolean `link=True` is refused before composition, and the README states that refusal. Changing the catalog sentence would change `capabilities.json` and the shared-asset hash without advertising a supported operation, so both catalog copies and `source_sha` stay put.
+
+`capabilities.json` sha256 remains `156e01cf10c2e52bd7f68f75a6fc5635b8c294e80095f81e46e24bbba21dc4d7` (1,276,334 bytes) in `inst/catalog/visualization-capabilities-0.3.0.json` and in the packaged copy. `source_sha` remains `3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a`. Player sha256 remains `022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081`. The packaged schema `echarts-option-6.1.0.json` remains 659,697 bytes, sha256 `59d8ba4969af727a672306c27ec3d3f0a47523fa95c42fa706935388131aea46`. The inst checkout of that schema is 659,698 bytes, sha256 `ef13b3d70c63958d3190eff580a0d8874f72ebd7336270964ae017acf15f1bed`, and matches the packaged file after one carriage return is normalized. The schema text was not rewritten.
+
+Active guidance checked on this tree: `README.md`, `tools/build_readme_m6.py`, `THEMES.md`, `GALLERY.md`, `python/README.md`, `inst/CONFIGURATION_0_3_0.md`, and the installed example note `inst/examples/supplied-system/README.md`. Local markdown targets: 526 links and 293 README images, none missing. `GALLERY-HISTORICAL.md`, ledger 3.0, and the older `inst/PRODUCT_*` notes were not rewritten. `inst/HUMAN_AGENT_EXPERIENCE.md` still names `vi` and `vi-dark` as base renderer themes. That sentence is historical and was left in place. `THEMES.md` still matches this install for omitted nocturne `#100C2A`, the 32-name registry, toolbox 74 and 81, and explicit native top 91. `GALLERY.md` does not teach `Facet` or `vi-dark`. Screenshots were not regenerated. The README examples do not call `legend=FALSE`, `y_formatter="currency"`, or `useUTC`, so this runtime commit does not change those images. GitHub's private Markdown renderer was not opened.
+
+Seven-category README structure, nested language details, and the three API levels stay. Package versions stay R 0.3.0 and Python 0.1.0.
+
+### Rechecked contracts
+
+| Contract | Evidence on this install | Disposition |
+|---|---|---|
+| Flat primitive array members | Basis tests passed in both languages | Verified closed |
+| Original 15 first-choice intents | Intent benchmarks passed. Card ids unchanged | Verified closed |
+| `legend=FALSE` / `legend=False` | R `vi_plot_option(...)$legend$show` is FALSE. Python `legend.show` is false | Verified closed |
+| Omitted nocturne background and toolbox | Both languages use `#100C2A`. Python toolbox top 74, item size 17, item gap 12, no provenance subtitle. R top 81 with subtitle `Source: unspecified; currentness: unknown`. Explicit native top 91 wins | Verified closed |
+| Asset pin | Hashes above. Packaged provenance test passed | Verified closed |
+| Theme integrity, three cases | `test-theme-integrity-v3.R` passed again after `78eb39e` | Verified closed |
+| `y_formatter="currency"` | Both languages raise `VI_FORMATTER: currency requires an explicit supplied unit; use a template such as '{value} USD' or a trusted formatter`. `{value} USD` is stored | Verified closed |
+| Focused runtime closure | The R and Python runtime-closure tests passed: UTC `Lines`, OHLC non-finite refusal, live-payload wire identity, retained series styling, one-sided forest refusal, and the Python chart export | Verified closed |
+| R `Bars(..., layers=list(vi_layer("visits", type="line", axis="right")))` | Returns two series, `bar` and `line`, and two y axes. The `130d3d3` refusal `cannot replace admitted` was not reproduced | Verified closed for this call |
+| R `vi_customize(Candles(...), theme="nocturne")` | The call succeeds. Background is `#100C2A`. Controls theme is `nocturne@1.0`. The `130d3d3` `CONFIG_INVALID` refusal was not reproduced | Verified closed for this call |
+| `Bars(..., controls=vi_controls(theme="vi-dark"))` | Stored controls theme and widget controls theme are `nocturne@1.0`. Background is `#100C2A` | Verified closed against the published rule that the applied design replaces the token |
+| ReportIntelligence interactive bar, two-series bar, mixed bar and line, and line | See the import table. Same split as ledger 3.0 | Verified closed for that split |
+| ReportIntelligence table `data_only_option(kind="interval")` | `assert_data_only` passes. `read_chart` returns family `interval`, office `table`. `chart_points` refuses it | Verified closed for those checks |
+| Python `data_only_option(chart)` for Forest, Surface3D, and Sankey | `assert_data_only`, `read_chart`, and `chart_from_visualization` accept the export. `chart_points` refuses it | Verified closed for those three functions |
+| R `Display(..., link=TRUE)` | `` `link` must be a single non-empty string or NULL. `` | Deliberately unsupported |
+| Python `Display(..., link=True)` | `VI_LINK: use explicit matching keys and selection_group on compatible charts; Display does not infer observation relationships` | Deliberately unsupported |
+| `vi-dark` | R lists the same 32 names and does not include it. Python `design` and `theme` raise `VI_DESIGN: unknown registered name 'vi-dark'` | Deliberately unsupported |
+| Currency name and the tokens `usd`, `eur`, `gbp`, `jpy`, `cny`, `dollar`, `dollars`, `euro`, `euros` | `currency` is refused. `usd` is stored as the text `usd` | Deliberately unsupported as currency formats |
+| R `data_only_option` on a chart | `VI_DATA_ONLY: supply a data.frame` | Deliberately unsupported. Python has the chart export. Parity is not claimed |
+| R `Sankey` on columns `from`, `to`, `value` with the default arguments | `columns: source, target`. `Sankey(data, source="from", target="to")` succeeds | Deliberately unsupported as an implicit alias |
+| One forest endpoint without the other | R message: `interval: one-sided bounds need a supported open-ended glyph; supply both endpoints or both missing`. Python raises `VI_FOREST_ONE_SIDED` with the same requirement. Source stop code in R is `FOREST_ONE_SIDED` | Deliberately unsupported |
+| ReportIntelligence `chart_points` beyond one category bar or line | Refuses two-series, mixed, forest, surface, sankey, and the interval export | Deliberately unsupported by that function. `read_chart` is the multi-series reader |
+| Interactive Forest, Surface3D, and Sankey options | Still contain `tooltip.formatter`. Forest also contains `series[0].renderItem` and a mark-line label formatter. Sankey also contains link tooltip formatters. ReportIntelligence raises `ARBITRARY_SCRIPT` | Verified. The interactive option is not the consumer profile. The Python export of the same three charts is the row above |
+
+The contract table has 14 verified-closed rows, 8 deliberately-unsupported rows, and 1 verified interactive refusal. Verified open: 0. Environment-limited: 0. The next table has 6 historical rows and 1 received row. This ledger assigns no readiness score.
+
+### ReportIntelligence import
+
+ReportIntelligence was imported from `C:/Users/Bizon/Documents/GitHub/ReportIntelligence-architecture/python`, commit `01cca6cd1d68fccd6d47f5c3654b1247edb3b134` (tree `56253dff2fec4f7a3e3b96661ab98b9b2df05fcc`). That commit is `origin/main`. The local branch is `grok/report-product` at the same commit. This lane did not modify it. `assert_data_only` is `reportintelligence.trust.assert_data_only`. `chart_points` is `reportintelligence.spec.chart_points`. `read_chart` and `chart_from_visualization` are `reportintelligence.vi_ingest`. HTML was not rendered. Office files were not written.
+
+The seven charts use the same shapes as the earlier witness: one revenue bar, two bar series, a bar plus a line layer, one line, `Forest` with `reference=1.0`, `Surface3D`, and `Sankey`. VisualizationIntelligence is the installed 0.1.0 from `78eb39e`.
+
+| Case | Interactive `assert_data_only` | Interactive `chart_points` | Interactive `read_chart` | Python `data_only_option(chart)` |
+|---|---|---|---|---|
+| bar | OK | OK, 3 points | cartesian, native, 1 series | same three results |
+| bar_two_series | OK | refused: not a single bar or line | cartesian, native, 2 series | same three results |
+| mixed_bar_line | OK | refused: not a single bar or line | cartesian, native, 2 series | same three results |
+| line | OK | OK, 3 points | cartesian, native, 1 series | same three results |
+| forest | `ARBITRARY_SCRIPT` on `tooltip.formatter` | same refusal | same refusal | `assert_data_only` OK; `chart_points` refused; `read_chart` family `interval`, office `table`; `chart_from_visualization` OK |
+| surface3d | `ARBITRARY_SCRIPT` on `tooltip.formatter` | same refusal | same refusal | `assert_data_only` OK; `chart_points` refused; `read_chart` family `surface`, office `table`; `chart_from_visualization` OK |
+| sankey | `ARBITRARY_SCRIPT` on `tooltip.formatter` | same refusal | same refusal | `assert_data_only` OK; `chart_points` refused; `read_chart` family `sankey`, office `table`; `chart_from_visualization` OK |
+
+`chart_from_visualization` on an interactive chart copies `chart.option`, so it follows the interactive `read_chart` column: it accepts the four Cartesian charts and raises `ARBITRARY_SCRIPT` for Forest, Surface3D, and Sankey. The interactive column repeats the ledger 3.0 result against the current pair of commits. The export column is new. It is Python only. R `data_only_option` does not accept a chart. Acceptance by `assert_data_only` and `read_chart` is not an HTML render, and it is not a claim that every VI chart is a ReportIntelligence chart. Areas and Points are in the Python export gate and were not part of this seven-chart import.
+
+### Not rerun
+
+| Item | Disposition |
+|---|---|
+| Codex issue #1 full suite at `19a4be48`, including the auto-legend assertion left failing | Historical, not rerun. The focused runtime-closure file on `78eb39e` is the rerun, not that suite |
+| Grok Bot issue #13, comment `6560960000`, run `130d3d3`, and scores at `7b7f005` | Historical, not rerun |
+| Live-update throughput | Historical, not rerun. The live-payload wire identity in `test-runtime-closure-4.R` passed. That is not a throughput measurement |
+| Narrow-header overlap at 390 px | Historical, not rerun. Owner Dots |
+| `test-human-agent-experience.R` and `test-human-experience-2.R` | Historical, not rerun. The `axis="right"` row above is one call, not those files |
+| Full ordered scientific-channel comparison from the issue #1 handoff | Historical, not rerun |
+| Dots handoff counts of 1333 R expectations, 82 Python tests, lifecycle fixtures, and the bounded browser run, plus four-row Surface3D camera clipping | Received, not independently qualified. The three cases in `test-theme-integrity-v3.R` passed. Camera clipping stays their stated open limit |
+
+`test-human-agent-experience.R` was not weakened. No runtime semantic was changed to match the documentation. Gallery screenshots were not regenerated. The Guide tracker was not rewritten. This witness assigns no readiness score.

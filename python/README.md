@@ -121,8 +121,12 @@ not calculate quantiles, intervals, residuals, ROC/AUC or distributions.
 for supplied diagnostic coordinates, with those numbers on series `data`. It
 does not add `formatter` or `renderItem`, and it does not estimate an interval,
 a residual, or a reference line. Pass `reference` only when that number was
-supplied. A null interval endpoint is omitted rather than drawn as zero.
-Calibration and ROC coordinates must lie on the closed interval from 0 to 1.
+supplied. A null interval endpoint omits that segment rather than drawing it as zero.
+Calibration and ROC coordinates are drawn as supplied. They are not forced into 0 to 1.
+A retained `Bars`, `Lines`, `Areas`, `Points`, `Surface3D`, `Sankey`, or `Forest`
+may be passed instead of a table. That export drops library tooltip formatters and a
+Forest library `renderItem`. A caller callback is refused. The interactive chart is unchanged.
+R `data_only_option` still requires a data.frame.
 `capabilities("data_only_option")` lists catalog id `scientific.data_only_option`
 with Python route `direct_call`. That row names the existing function. It is
 not a second chart constructor, and `from_spec` does not call it.
