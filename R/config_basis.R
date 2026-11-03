@@ -257,7 +257,36 @@ vi_config_inspect <- function(chart, path = NULL) {
   NA_character_
 }
 
-.vi_basis_push <- function(rows, path, value_type, element_type, value_length, value_text, value_number, finite, hostile) {
+.vi_basis_member_kinds <- function(value) {
+  kinds <- character()
+  for (el in value) {
+    if (is.null(el)) next
+    kind <- .vi_basis_kind(el)
+    if (is.na(kind) || !nzchar(kind)) kind <- "object"
+    if (!kind %in% kinds) kinds <- c(kinds, kind)
+  }
+  paste(kinds, collapse = "|")
+}
+
+.vi_basis_members_ok <- function(member_kinds, accepts_string, accepts_number, accepts_boolean, accepts_function, accepts_object) {
+  ok <- rep(TRUE, length(member_kinds))
+  hit <- !is.na(member_kinds) & nzchar(member_kinds)
+  if (!any(hit)) return(ok)
+  for (i in which(hit)) {
+    parts <- strsplit(member_kinds[[i]], "|", fixed = TRUE)[[1L]]
+    flags <- c(
+      string = isTRUE(accepts_string[[i]]),
+      number = isTRUE(accepts_number[[i]]),
+      boolean = isTRUE(accepts_boolean[[i]]),
+      object = isTRUE(accepts_object[[i]])
+    )
+    flags[["function"]] <- isTRUE(accepts_function[[i]])
+    ok[[i]] <- all(vapply(parts, function(part) isTRUE(flags[[part]]), logical(1)))
+  }
+  ok
+}
+
+.vi_basis_push <- function(rows, path, value_type, element_type, value_length, value_text, value_number, finite, hostile, member_kinds = "") {
   rows[[length(rows) + 1L]] <- list(
     path = path,
     value_type = value_type,
@@ -266,7 +295,8 @@ vi_config_inspect <- function(chart, path = NULL) {
     value_text = value_text,
     value_number = value_number,
     finite = finite,
-    hostile = if (is.null(hostile)) "" else hostile
+    hostile = if (is.null(hostile)) "" else hostile,
+    member_kinds = if (is.null(member_kinds)) "" else member_kinds
   )
   rows
 }
@@ -301,11 +331,21 @@ vi_config_inspect <- function(chart, path = NULL) {
     if (is.na(kind)) kind <- "array"
     return(.vi_basis_push(rows, path, kind, "any", length(value), paste0("array(", length(value), ")"), NA_real_, NA, ""))
   }
-  if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) {
-    sample <- if (.vi_cfg_is_tuple_grid(value)) unlist(value, use.names = FALSE) else value[[1L]]
+  if (.vi_cfg_is_tuple_grid(value)) {
+    sample <- unlist(value, use.names = FALSE)
     element <- .vi_basis_kind(sample)
     if (is.na(element)) element <- "object"
     return(.vi_basis_push(rows, path, "array", element, length(value), paste0("array(", length(value), ")"), NA_real_, .vi_basis_finite(value), ""))
+  }
+  if (.vi_cfg_is_scalar_array(value)) {
+    sample <- value[[1L]]
+    element <- .vi_basis_kind(sample)
+    if (is.na(element)) element <- "object"
+    # Each list member keeps its own kind. unlist() would coerce a number beside a string.
+    return(.vi_basis_push(
+      rows, path, "array", element, length(value), paste0("array(", length(value), ")"),
+      NA_real_, .vi_basis_finite(value), "", .vi_basis_member_kinds(value)
+    ))
   }
   if (.vi_cfg_is_object(value)) {
     rows <- .vi_basis_push(rows, path, "object", "", length(value), "object", NA_real_, NA, "")
@@ -324,7 +364,7 @@ vi_config_inspect <- function(chart, path = NULL) {
       for (i in seq_along(value)) rows <- .vi_basis_flatten(value[[i]], paste0(path, "[", i - 1L, "]"), rows)
       return(rows)
     }
-    kind <- if (length(value)) .vi_basis_kind(value[[1L]]) else "array"
+    kind <- if (length(value)) .vi_basis_kind(value[[1L]]) else ""
     return(.vi_basis_push(rows, path, "array", if (is.na(kind)) "object" else kind, length(value), paste0("array(", length(value), ")"), NA_real_, .vi_basis_finite(value), ""))
   }
   kind <- .vi_basis_kind(value)
@@ -343,6 +383,8 @@ vi_config_inspect <- function(chart, path = NULL) {
 #' \code{dataset.source} are one opaque leaf each: cells are not schema
 #' rules, and a finite-number rule is not applied to them. Configuration
 #' scalars and configuration arrays still refuse non-finite numbers.
+#' A flat array is valid when every member kind is an accepted non-array
+#' type. An empty array stays valid. Nested arrays stay one row.
 #' A path absent from the registry is \code{unverified}. It is passed through
 #' and is not invalid. \code{allow_unknown} is retained for callers and does
 #' not reject a native omission. Strict schema refusal of unknown keys remains
@@ -395,6 +437,8 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   path <- flags$path
   value_type <- flags$value_type
   element_type <- flags$element_type
+  member_kinds <- if ("member_kinds" %in% names(flags)) flags$member_kinds else rep("", nrow(flags))
+  member_kinds[is.na(member_kinds)] <- ""
   value_length <- flags$value_length
   value_text <- flags$value_text
   value_number <- flags$value_number
@@ -447,6 +491,12 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   reason[keep(open & known_id & primitive & value_length <= 1 & !type_match)] <- "value does not match the option schema"
   open <- is.na(reason)
   reason[keep(open & known_id & value_type == "array" & (accepts_array | accepts_any) & !element_match & !accepts_any)] <- "value does not match the option schema"
+  open <- is.na(reason)
+  members_ok <- .vi_basis_members_ok(member_kinds, accepts_string, accepts_number, accepts_boolean, accepts_function, accepts_object)
+  reason[keep(open & known_id & value_type == "array" & nzchar(member_kinds) & !accepts_any & !members_ok)] <- "value does not match the option schema"
+  open <- is.na(reason)
+  # An atomic vector longer than one becomes a JSON array. Its kind is homogeneous.
+  reason[keep(open & known_id & single & value_length > 1 & accepts_array & !accepts_any & !element_match)] <- "value does not match the option schema"
   open <- is.na(reason)
   min_ok <- !is.na(minimum) & nzchar(minimum)
   min_hit <- open & known_id & value_type == "number" & value_length == 1 & min_ok & value_number < as.numeric(minimum)

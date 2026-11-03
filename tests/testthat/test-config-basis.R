@@ -58,6 +58,54 @@ test_that("diagnosis refuses known bad values and keeps unknown native fields", 
   expect_true(any(grepl("cannot exceed", span$reason)))
 })
 
+test_that("flat primitive array members match the accepted kinds", {
+  icons <- vi_config_diagnose(list(toolbox = list(feature = list(
+    magicType = list(type = c("line", "bar", "stack")),
+    brush = list(type = list("rect", "polygon", "keep", "clear")),
+    dataZoom = list(type = c("zoom", "back"))
+  ))))
+  expect_false(any(nzchar(icons$reason)))
+  mixed <- vi_config_diagnose(list(toolbox = list(feature = list(magicType = list(type = list("line", 1))))))
+  expect_true(any(mixed$path == "toolbox.feature.magicType.type" & mixed$reason == "value does not match the option schema"))
+  numbers <- vi_config_diagnose(list(toolbox = list(feature = list(magicType = list(type = c(1, 2))))))
+  expect_true(any(numbers$path == "toolbox.feature.magicType.type" & numbers$reason == "value does not match the option schema"))
+  brush <- vi_config_diagnose(list(toolbox = list(feature = list(brush = list(type = list(1))))))
+  expect_true(any(brush$path == "toolbox.feature.brush.type" & brush$reason == "value does not match the option schema"))
+  padding <- vi_config_diagnose(list(title = list(padding = c(8, 12, 8, 12))))
+  expect_false(any(padding$path == "title.padding" & nzchar(padding$reason)))
+  padding_list <- vi_config_diagnose(list(title = list(padding = list(8, 12, 8, 12))))
+  expect_false(any(padding_list$path == "title.padding" & nzchar(padding_list$reason)))
+  bad_padding <- vi_config_diagnose(list(title = list(padding = list(8, "12"))))
+  expect_true(any(bad_padding$path == "title.padding" & bad_padding$reason == "value does not match the option schema"))
+  bad_atomic <- vi_config_diagnose(list(title = list(padding = c("8", "12"))))
+  expect_true(any(bad_atomic$path == "title.padding" & bad_atomic$reason == "value does not match the option schema"))
+  names <- vi_config_diagnose(list(brush = list(yAxisName = list("price", 1))))
+  expect_false(any(names$path == "brush.yAxisName" & nzchar(names$reason)))
+  bad_names <- vi_config_diagnose(list(brush = list(yAxisName = list("price", TRUE))))
+  expect_true(any(bad_names$path == "brush.yAxisName" & bad_names$reason == "value does not match the option schema"))
+  wide <- vi_config_diagnose(list(series = list(list(symbolSize = list(1, "native")))))
+  expect_false(any(grepl("symbolSize", wide$path) & nzchar(wide$reason)))
+  nested <- vi_config_diagnose(list(toolbox = list(feature = list(magicType = list(type = list(list("line")))))))
+  expect_false(any(nested$path == "toolbox.feature.magicType.type" & nzchar(nested$reason)))
+  empty <- vi_config_diagnose(list(toolbox = list(feature = list(magicType = list(type = list())))))
+  expect_false(any(empty$path == "toolbox.feature.magicType.type" & nzchar(empty$reason)))
+  data <- vi_config_diagnose(list(series = list(list(data = c(1, Inf, NA)))))
+  expect_false(any(nzchar(data$reason)))
+  expect_false(any(grepl("^series\\[0\\]\\.data\\[", data$path)))
+  dt <- data.table::data.table(x = 1:2, y = c(1, 2))
+  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  before <- vi_plot_option(chart)
+  expect_error(
+    vi_customize(chart, native = list(toolbox = list(feature = list(magicType = list(type = list("line", 1)))))),
+    "CONFIG_INVALID"
+  )
+  expect_identical(vi_plot_option(chart), before)
+  kept <- vi_customize(chart, native = list(toolbox = list(feature = list(magicType = list(type = c("line", "bar"))))))
+  expect_identical(unlist(vi_plot_option(kept)$toolbox$feature$magicType$type), c("line", "bar"))
+  padded <- vi_customize(chart, native = list(title = list(padding = c(8, 12, 8, 12))))
+  expect_identical(as.numeric(unlist(vi_plot_option(padded)$title$padding)), c(8, 12, 8, 12))
+})
+
 test_that("unknown native options pass through and known mistakes still refuse", {
   dt <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
   chart <- Lines(dt, x = "x", y = "y", title = "Line")

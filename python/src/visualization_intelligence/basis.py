@@ -213,14 +213,24 @@ def _flatten(value: Any, path: str, rows: list[dict[str, Any]]) -> None:
             for index, item in enumerate(value):
                 _flatten(item, f"{path}[{index}]", rows)
             return
+        # number[][] and other nested arrays stay one row. Their cells are not
+        # primitive members, and this check does not treat the inner array as an object.
+        if any(isinstance(item, (list, tuple)) for item in value):
+            sample = next((item for item in value if item is not None), None)
+            element = _kind(sample) or "object"
+            rows.append(_row(path, "array", element, len(value), f"array({len(value)})", None, _finite(value), ""))
+            return
         sample = next((item for item in value if item is not None), None)
         element = _kind(sample) or "object"
-        rows.append(_row(path, "array", element, len(value), f"array({len(value)})", None, _finite(value), ""))
+        rows.append(_row(
+            path, "array", element, len(value), f"array({len(value)})", None, _finite(value), "",
+            _member_kinds(value),
+        ))
         return
     rows.append(_row(path, "hostile", "", 0, "", None, None, "this value cannot be an ECharts option"))
 
 
-def _row(path, value_type, element_type, value_length, value_text, value_number, finite, hostile):
+def _row(path, value_type, element_type, value_length, value_text, value_number, finite, hostile, member_kinds=""):
     return {
         "path": path,
         "value_type": value_type,
@@ -230,7 +240,41 @@ def _row(path, value_type, element_type, value_length, value_text, value_number,
         "value_number": value_number,
         "finite": finite,
         "hostile": hostile,
+        "member_kinds": member_kinds,
     }
+
+
+def _member_kinds(value: list | tuple) -> str:
+    """Distinct scalar kinds in one flat array. Nested arrays are not members."""
+    kinds: list[str] = []
+    for item in value:
+        if item is None:
+            continue
+        kind = _kind(item) or "object"
+        if kind not in kinds:
+            kinds.append(kind)
+    return "|".join(kinds)
+
+
+def _members_ok(
+    kinds: str,
+    accepts_any: bool,
+    accepts_string: bool,
+    accepts_number: bool,
+    accepts_boolean: bool,
+    accepts_function: bool,
+    accepts_object: bool,
+) -> bool:
+    if accepts_any or not kinds:
+        return True
+    accepted = {
+        "string": accepts_string,
+        "number": accepts_number,
+        "boolean": accepts_boolean,
+        "function": accepts_function,
+        "object": accepts_object,
+    }
+    return all(accepted.get(kind, False) for kind in kinds.split("|"))
 
 
 def _property(path: str) -> str:
@@ -252,6 +296,8 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
 
     A path the registry does not list has status ``unverified`` and an empty
     reason. ``allow_unknown`` is retained for callers and does not reject it.
+    A flat array is valid when every member kind is one of the accepted
+    non-array types. Empty arrays stay valid. Nested arrays are one row.
     """
     if not isinstance(allow_unknown, bool):
         raise VIError("CONFIG_BASIS: allow_unknown must be TRUE or FALSE.")
@@ -274,6 +320,7 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         "value_number": pl.Float64,
         "finite": pl.Boolean,
         "hostile": pl.Utf8,
+        "member_kinds": pl.Utf8,
     }).with_columns([
         pl.col("path").map_elements(_property, return_dtype=pl.Utf8).alias("property_path"),
         pl.col("path").map_elements(_index_key, return_dtype=pl.Utf8).alias("index_key"),
@@ -285,6 +332,22 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         "accepts_number", "accepts_boolean", "accepts_function",
     ]
     flags = flags.with_columns([pl.col(name).fill_null(False) for name in flag_names])
+    member_rows = flags.select([
+        "member_kinds", "accepts_any", "accepts_string", "accepts_number",
+        "accepts_boolean", "accepts_function", "accepts_object",
+    ]).iter_rows(named=True)
+    flags = flags.with_columns(pl.Series("members_ok", [
+        _members_ok(
+            row["member_kinds"] or "",
+            bool(row["accepts_any"]),
+            bool(row["accepts_string"]),
+            bool(row["accepts_number"]),
+            bool(row["accepts_boolean"]),
+            bool(row["accepts_function"]),
+            bool(row["accepts_object"]),
+        )
+        for row in member_rows
+    ]))
     flags = flags.with_columns(
         (
             pl.col("accepts_any")
@@ -314,6 +377,8 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         .when(known_row & (pl.col("value_type") == "object") & ~pl.col("accepts_object") & ~pl.col("accepts_any"))
         .then(pl.lit("value does not match the option schema"))
         .when(known_row & pl.col("value_type").is_in(["string", "number", "boolean", "function"]) & (pl.col("value_length") <= 1) & ~pl.col("type_match"))
+        .then(pl.lit("value does not match the option schema"))
+        .when(known_row & (pl.col("value_type") == "array") & ~pl.col("members_ok"))
         .then(pl.lit("value does not match the option schema"))
         .when(known_row & (pl.col("value_type") == "number") & (pl.col("value_length") == 1) & minimum.is_not_null() & (pl.col("value_number") < minimum))
         .then(pl.format("is below {}", pl.col("minimum")))

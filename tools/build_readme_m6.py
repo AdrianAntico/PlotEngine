@@ -1150,7 +1150,7 @@ def render_readme(families, themes, api_md):
     a("- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.")
     a("- Python `World` is R `vi_world`. Discovery lists `vi_world` for R and `World` for Python.")
     a("- R short constructors attach the subtitle `Source: unspecified; currentness: unknown` when the table has no source metadata. That one line moves the toolbox from the nocturne position 74 to 81. Python does not attach that subtitle, so the toolbox stays at 74. An explicit `native` toolbox `top` replaces either number.")
-    a("- A toolbox `magicType.type` value is one string or an array of strings. The rendered line, bar, and stack icons use `line`, `bar`, and `stack`. A number or an object is refused. An explicit native `type` replaces the default list in both languages.")
+    a("- A flat native array is valid when every member is a kind that property accepts. `magicType.type`, brush `type`, and dataZoom `type` accept strings. A number inside one of those arrays is refused, and so is a scalar number or an object. `title.padding` accepts numbers. `brush.yAxisName` accepts strings and numbers. An empty array stays valid. The rendered line, bar, and stack icons use `line`, `bar`, and `stack`. An explicit native `magicType.type` replaces the default list in both languages.")
     a("- R `Bars` legend values are `auto`, `top`, `bottom`, `left`, `right`, and `none`. `legend=FALSE` is refused on that constructor. Python `Bars` accepts a boolean legend.")
     a("- R `Display` `link` is one non-empty group id, or it is omitted. `link=TRUE` is refused. `link_mode` is `all` or `selection`. Python `Display` has no `link` argument. Charts that accept `selection_group` share that group id.")
     a("- `y_formatter=\"currency\"` is not a currency format. Python writes that word onto the axis formatter. R's widget option leaves the formatter unset, and `vi_plot_option` still returns the word. The adaptive tokens `usd`, `eur`, `gbp`, `jpy`, `cny`, `dollar`, `dollars`, `euro`, and `euros` are not connected to this argument.")
@@ -1185,7 +1185,7 @@ def render_readme(families, themes, api_md):
     a("- Independent charts are one chart per observed group level. A later edit of the table can change which levels appear. Panel ids follow those levels.")
     a("- Map, pictorialBar, themeRiver, matrix, globe, and the WebGL-only series graphGL, map3D, scatterGL, linesGL, and flowGL have no constructor. Radar, Tree, Calendar, Bar3D, and Chord do. A static image of a WebGL chart can omit the GL layer; the HTML page is the chart.")
     a("- Additional installed atlases live under [GALLERY.md](GALLERY.md). Where an older sentence disagrees with a call on this page, this page is the one that was executed.")
-    a("- A rendered example or a catalog row is not an exhaustive release qualification. Current witnesses, historical results, and open owners are in [the acceptance ledger](inst/ACCEPTANCE_LEDGER_3_0.md).")
+    a("- A rendered example or a catalog row is not an exhaustive release qualification. Current witnesses, historical results, and open owners are in [the acceptance ledger](inst/ACCEPTANCE_LEDGER_4_0.md). The 3.0 record stays at [inst/ACCEPTANCE_LEDGER_3_0.md](inst/ACCEPTANCE_LEDGER_3_0.md).")
     a("")
     return "\n".join(lines) + "\n"
 

@@ -73,6 +73,56 @@ def test_toolbox_icon_unions_admit_native_strings():
     assert set(row["accepted_types"]) == {"string", "array"}
 
 
+def test_flat_primitive_array_members_match_accepted_types():
+    icons = config_diagnose({
+        "toolbox": {"feature": {
+            "magicType": {"type": ["line", "bar", "stack"]},
+            "brush": {"type": ["rect", "polygon", "keep", "clear"]},
+            "dataZoom": {"type": ["zoom", "back"]},
+        }}
+    })
+    assert icons.filter(pl.col("reason") != "").height == 0
+    mixed = config_diagnose({"toolbox": {"feature": {"magicType": {"type": ["line", 1]}}}})
+    assert mixed.filter(pl.col("path") == "toolbox.feature.magicType.type").get_column("reason").to_list() == [
+        "value does not match the option schema"
+    ]
+    brush = config_diagnose({"toolbox": {"feature": {"brush": {"type": [1]}}}})
+    assert brush.filter(pl.col("path") == "toolbox.feature.brush.type").get_column("reason").to_list() == [
+        "value does not match the option schema"
+    ]
+    padding = config_diagnose({"title": {"padding": [8, 12, 8, 12]}})
+    assert padding.filter(pl.col("path") == "title.padding").height == 0
+    bad_padding = config_diagnose({"title": {"padding": [8, "12"]}})
+    assert bad_padding.filter(pl.col("path") == "title.padding").get_column("reason").to_list() == [
+        "value does not match the option schema"
+    ]
+    names = config_diagnose({"brush": {"yAxisName": ["price", 1]}})
+    assert names.filter(pl.col("reason") != "").height == 0
+    bad_names = config_diagnose({"brush": {"yAxisName": ["price", True]}})
+    assert bad_names.filter(pl.col("path") == "brush.yAxisName").get_column("reason").to_list() == [
+        "value does not match the option schema"
+    ]
+    wide = config_diagnose({"series": [{"symbolSize": [1, "native"]}]})
+    assert wide.filter(pl.col("path").str.contains("symbolSize") & (pl.col("reason") != "")).height == 0
+    nested = config_diagnose({"toolbox": {"feature": {"magicType": {"type": [["line"]]}}}})
+    assert nested.filter(pl.col("reason") != "").height == 0
+    empty = config_diagnose({"toolbox": {"feature": {"magicType": {"type": []}}}})
+    assert empty.filter(pl.col("reason") != "").height == 0
+    data = config_diagnose({"series": [{"data": [1, math.inf, None]}]})
+    assert data.filter(pl.col("reason") != "").height == 0
+    assert not any(path.startswith("series[0].data[") for path in data.get_column("path").to_list())
+    frame = pl.DataFrame({"x": [1, 2], "y": [1, 2]})
+    chart = Lines(frame, x="x", y="y", title="Line")
+    before = chart.option
+    with pytest.raises(VIError, match="toolbox.feature.magicType.type value does not match the option schema"):
+        chart.customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", 1]}}}})
+    assert chart.option == before
+    kept = chart.customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", "bar"]}}}})
+    assert kept.option["toolbox"]["feature"]["magicType"]["type"] == ["line", "bar"]
+    padded = chart.customize(native={"title": {"padding": [8, 12, 8, 12]}})
+    assert padded.option["title"]["padding"] == [8, 12, 8, 12]
+
+
 def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
     frame = pl.DataFrame({"x": [1, 2, 3, 4], "y": [1, 2, 3, 4]})
     with pytest.raises(TypeError):
