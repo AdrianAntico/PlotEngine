@@ -609,6 +609,10 @@
   if(identical(s$type,"bar3D"))pseries<-.vi_object_merge(pseries,list(barSize=8,itemStyle=list(color=col,opacity=1),emphasis=list(itemStyle=list(color=colors[[min(2,length(colors))]]))))
   if(design$labels!="auto")pseries$label<-list(show=design$labels=="all",color=fg,fontSize=size)
   if(identical(s$type,"heatmap"))pseries$label<-.vi_object_merge(if(is.null(pseries$label))list() else pseries$label,list(color=vi_null(),textBorderWidth=0))
+  if(identical(s$type,"heatmap")&&is.character(s$label$formatter)&&length(s$label$formatter)==1L&&
+     ((grepl("/*viReading*/",s$label$formatter,fixed=TRUE)&&grepl('kind="number"',s$label$formatter,fixed=TRUE))||grepl("/*viHeatCell*/",s$label$formatter,fixed=TRUE))) {
+   pseries$label$formatter<-.vi_heat_cell_formatter()
+  }
   if(identical(s$type,"bar")&&!identical(design$labels,"none"))pseries$labelLayout<-.vi_label_layout()
   if(identical(s$type,"graph"))pseries$labelLayout<-list(hideOverlap=TRUE)
   if(identical(s$type,"boxplot")) {
@@ -1040,8 +1044,8 @@
    }
    if(is.null(option$media)&&is.null(out$media)) out$media<-list(
     list(query=list(maxWidth=980), option=list(grid=box(420, 64), graphic=.vi_geometry_stage(420, 420, 64, accent, dark))),
-    list(query=list(maxWidth=700), option=list(grid=box(360, 60), graphic=.vi_geometry_stage(360, 360, 60, accent, dark))),
-    list(query=list(maxWidth=420), option=list(grid=box(300, 56), graphic=.vi_geometry_stage(300, 300, 56, accent, dark), series=list(list(symbolSize=14, lineStyle=list(width=2.2)))))
+    list(query=list(maxWidth=700), option=list(grid=box(360, 124), graphic=.vi_geometry_stage(360, 360, 124, accent, dark))),
+    list(query=list(maxWidth=420), option=list(grid=box(280, 124), graphic=.vi_geometry_stage(280, 280, 124, accent, dark), series=list(list(symbolSize=14, lineStyle=list(width=2.2)))))
    )
   } else {
    out$grid$containLabel<-TRUE
@@ -1121,8 +1125,8 @@
   out$tooltip$confine<-TRUE
   if(is.null(option$media)&&is.null(out$media)) out$media<-list(
    list(query=list(maxWidth=1100), option=list(grid=box(480, 64), graphic=.vi_geometry_stage(480, as.integer(round(480/ratio)), 64, accent, dark), title=.vi_title_wrap(420, 18))),
-   list(query=list(maxWidth=700), option=list(grid=box(420, 68), graphic=.vi_geometry_stage(420, as.integer(round(420/ratio)), 68, accent, dark), title=.vi_title_wrap(360, 18))),
-   list(query=list(maxWidth=420), option=list(grid=box(300, 64), graphic=.vi_geometry_stage(300, as.integer(round(300/ratio)), 64, accent, dark), title=.vi_title_wrap(250, 16)))
+   list(query=list(maxWidth=700), option=list(grid=box(420, 124), graphic=.vi_geometry_stage(420, as.integer(round(420/ratio)), 124, accent, dark), title=.vi_title_wrap(360, 18))),
+   list(query=list(maxWidth=420), option=list(grid=box(300, 124), graphic=.vi_geometry_stage(300, as.integer(round(300/ratio)), 124, accent, dark), title=.vi_title_wrap(250, 16)))
   )
  }
  if(is.null(option$grid3D)&&any(vapply(ss,function(s) is.list(s)&&identical(s$id,"supplied-surface"), logical(1)))) {

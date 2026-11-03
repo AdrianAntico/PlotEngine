@@ -46,3 +46,32 @@ test_that("corrected cards name the callable and the link contract", {
   expect_true("vi_world" %in% unlist(world$public_api$r))
   expect_false("World" %in% unlist(world$public_api$r))
 })
+
+# Novel prompts recovered from VI_FINAL_INDEPENDENT_EVAL_1_0, checkpoint 2.
+
+test_that("novel intents rank the public card first", {
+  expected <- c(
+    "candlestick" = "echarts.candlestick",
+    "calendar" = "echarts.calendar",
+    "treemap" = "echarts.treemap",
+    "network" = "echarts.graph",
+    "gauge" = "echarts.gauge",
+    "funnel" = "echarts.funnel",
+    "radar" = "echarts.radar",
+    "facets" = "compose.facets",
+    "donut" = "echarts.pie",
+    "kaplan meier survival curve" = "analytical.event_time",
+    "control chart with limits" = "echarts.line",
+    "compare many numeric columns" = "echarts.parallel",
+    "correlation with trend" = "echarts.scatter"
+  )
+  ids <- vapply(names(expected), function(prompt) {
+    vi_discover(prompt, limit = 1L)[[1L]]$id
+  }, character(1))
+  expect_identical(unname(ids), unname(expected))
+})
+
+test_that("map and word cloud stay undiscoverable when unimplemented", {
+  expect_length(vi_discover("word cloud", limit = 1L), 0L)
+  expect_length(vi_discover("map", limit = 1L), 0L)
+})

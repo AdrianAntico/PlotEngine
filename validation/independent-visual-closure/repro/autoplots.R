@@ -1,0 +1,7 @@
+library(AutoPlots);library(data.table)
+d<-data.table(x=rep(c('A','B','C'),3),y=rep(c('One','Two','Three'),each=3),value=c(1/3,0.1+0.2,1.2345678901234567,1e-10,1e12,-1/7,0,5e-324,NA_real_))
+p<-AutoPlots::HeatMap(copy(d),PreAgg=FALSE,XVar='x',YVar='y',ZVar='value',Height=720)
+dir.create('.qualification/closure/browser/autoplots',recursive=TRUE,showWarnings=FALSE)
+htmlwidgets::saveWidget(p,'.qualification/closure/browser/autoplots/index.html',selfcontained=FALSE)
+writeLines(capture.output(sessionInfo()),'.qualification/closure/autoplots-session.txt')
+writeLines(jsonlite::toJSON(p$x,auto_unbox=TRUE,null='null',digits=NA),'.qualification/closure/autoplots-options.json')

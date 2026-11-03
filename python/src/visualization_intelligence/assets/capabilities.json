@@ -238,7 +238,8 @@
           }
         ],
         "remaining_gaps": [
-          "Canonical publication is governed separately; unrestricted option parity not claimed."
+          "Canonical publication is governed separately; unrestricted option parity not claimed.",
+          "A control chart here is the supplied series. A limit is a supplied native markLine, or vi_reference in R. Control limits are not estimated."
         ],
         "prepared_constructor_status": "IMPLEMENTED_BOUNDED",
         "history_0_1_1": {
@@ -300,7 +301,8 @@
             "phrases": [
               "supplied time series",
               "forecast trajectory",
-              "mathematical solution trajectory"
+              "mathematical solution trajectory",
+              "control chart with limits"
             ],
             "purpose": "Line"
           }
@@ -834,7 +836,8 @@
         ],
         "remaining_gaps": [
           "Dots prepared-data constructors and durable metadata wrapper are not implemented by generic native helpers.",
-          "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap."
+          "Whole-family qualification and maintained AutoPlots parity remain explicit roadmap.",
+          "Public Pie(data, label, value, hole=) draws the supplied slices. hole makes a donut. No share is computed."
         ],
         "prepared_constructor_status": "NOT_IMPLEMENTED"
       },
@@ -854,7 +857,16 @@
         "groups": [
           "pie"
         ],
-        "intents": [],
+        "intents": [
+          {
+            "id": "echarts.pie.intent",
+            "phrases": [
+              "donut",
+              "donut chart"
+            ],
+            "purpose": "A donut is Pie with hole= and the supplied slice values. No share is computed."
+          }
+        ],
         "constructors": [],
         "construction_status": "CATALOG_ONLY",
         "workflows": [],
@@ -982,7 +994,8 @@
         ],
         "remaining_gaps": [
           "Native HTML/Shiny payload uses owner-scoped17significant-digit serialization; direct private widget$x serializer retains its historical16digit behavior. Exact-source release qualification and scientific/time domain limits are recorded separately.",
-          "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap."
+          "No grouping/faceting/implicit aggregation; attached mapped x/y uncertainty refuses until supported; family variants and full AutoPlots parity remain roadmap.",
+          "Points draws the supplied pairs. A trend line has to be another supplied series. This card does not fit a correlation or a regression."
         ],
         "prepared_constructor_status": "IMPLEMENTED_PRIMARY_TABLE_CARTESIAN_SUBSET"
       },
@@ -1008,7 +1021,8 @@
             "phrases": [
               "parameter relationship",
               "decision frontier",
-              "paired observations"
+              "paired observations",
+              "correlation with trend"
             ],
             "purpose": "Scatter"
           },
@@ -2836,7 +2850,8 @@
         ],
         "remaining_gaps": [
           "No persistent reorder selection or parallel-brush linking claim.",
-          "Large ensemble performance remains unqualified."
+          "Large ensemble performance remains unqualified.",
+          "Each column is a supplied dimension on its own axis. Nothing is rescaled unless the table already is."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE",
         "history_before_accelerated_development": {
@@ -2883,7 +2898,8 @@
             "phrases": [
               "parameter relationships",
               "parameter ensemble",
-              "multidimensional comparison"
+              "multidimensional comparison",
+              "compare many numeric columns"
             ],
             "purpose": "Parallel"
           }
@@ -19291,7 +19307,8 @@
           }
         ],
         "remaining_gaps": [
-          "Exact supplied time alignment required; interpolation and risk estimation not provided."
+          "Exact supplied time alignment required; interpolation and risk estimation not provided.",
+          "Kaplan-Meier and incidence values must already be in the table. vi_event_time_views draws that supplied curve in R. Python has no event-time constructor; Lines can draw a supplied curve. Neither call estimates a survival curve."
         ],
         "prepared_constructor_status": "IMPLEMENTED_SCOPED_PUBLIC_ROUTE"
       },
@@ -19312,7 +19329,8 @@
               "survival curves",
               "cumulative incidence",
               "event time",
-              "holding time distribution"
+              "holding time distribution",
+              "kaplan meier survival curve"
             ],
             "purpose": "Supplied event-time curves and risk views"
           },
@@ -19436,7 +19454,21 @@
           }
         },
         "ecosystem": [],
-        "related": []
+        "related": [],
+        "public_api": {
+          "r": [
+            "vi_event_time_views"
+          ],
+          "python": [
+            "Lines"
+          ]
+        },
+        "lifecycle": {
+          "status": "supplied_curve",
+          "r": "vi_event_time_views(data, time, value)",
+          "python": "Lines(data, x, y) draws a supplied curve. Python has no vi_event_time_views. Neither call estimates a Kaplan-Meier curve.",
+          "limits": "The time and value columns are supplied. No survival estimator is applied."
+        }
       }
     },
     {

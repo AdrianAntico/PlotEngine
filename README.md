@@ -1,8 +1,14 @@
 # VisualizationIntelligence
 
-Prepared tables in. A chart you can title, zoom, group, save, and reopen.
+VisualizationIntelligence draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.
 
-This README is the interface for learning the library. Every fenced example was executed against the installed package. The picture beside a fenced block is the render of that block.
+Ordinary chart wrappers often choose the statistic, the aggregation, or the theme for you. This library does not estimate, bin, smooth, or roll a hierarchy up. A forest interval, a histogram count, a survival curve, and a node annotation are columns in the table. The chart preserves them. The work of computing those values stays with you, or with the analytical package that produced the table.
+
+The same idea is available from R with data.table and from Python with Polars. A short constructor names the table and the columns. `customize` / `vi_customize` edits the chart you already hold. `native` merges a real ECharts field when the short argument does not cover it, and `Chart` / `vi_chart` accepts an option you already built. `group` and `display` build series or one chart per group. `Display`, tabs, and sections place charts you already built. `save` / `vi_save` writes an editable archive, and opening that archive returns the chart.
+
+Thirty-two installed themes change the paper, the type, and the palette. They do not change the data. A name that is not in that registry is refused in Python. R still accepts the older presets `report`, `midnight`, `paper`, and `presentation` when you pass them.
+
+This README is the interface for learning the library. Every example in the family sections was executed against the installed package, in its own session, with the data constructed in that example. The picture beside a rendered block is the render of that block. Copy one example. You do not need another example, a hidden table, or a file from this repository. One later snippet opens a live browser session. It contains its own table and chart, and the README build does not start that session.
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
@@ -114,7 +120,7 @@ Each category has one open, close, low, and high. The chart does not repair an i
 
 ![Forest](man/figures/readme-m6/forest-minimal-py.png)
 
-Each row is a supplied estimate and a supplied interval. The interval is not recalculated.
+Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
 
 [Open Forest](#forest)
 
@@ -122,7 +128,7 @@ Each row is a supplied estimate and a supplied interval. The interval is not rec
 
 ![Treemap and sunburst](man/figures/readme-m6/treemap-minimal-py.png)
 
-Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.
+id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
 [Open Treemap and sunburst](#hierarchy)
 
@@ -130,7 +136,7 @@ Area and angle are the supplied value. roots must name every parentless id. Chil
 
 ![Parallel coordinates](man/figures/readme-m6/parallel-minimal-py.png)
 
-Each variable keeps its own supplied range. Values are not normalized onto one scale. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
+Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
 [Open Parallel coordinates](#parallel)
 
@@ -210,7 +216,7 @@ Each row is one supplied day and one supplied value. Missing days stay missing. 
 
 ![Tree](man/figures/readme-m6/tree-minimal-py.png)
 
-Parent links are supplied. A missing parent is a root. Node values are annotations, not subtree totals. The layout is orthogonal or radial.
+id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
 
 [Open Tree](#tree)
 
@@ -268,19 +274,19 @@ The same chart object is what you customize, save, and reopen.
 
 <a id="start-here"></a>
 
-A line needs a table, an x column, and a y column. The table below is the same counter ledger for one year. The title is yours. Omit theme and the installed design is nocturne.
+A line needs a table, an x column, and a y column. The block below builds one year of counter takings, prints that table, and draws it. The title is yours. Omit theme and the installed design is nocturne.
 
 **Python / Polars**
 
 ```python
 import polars as pl
 import visualization_intelligence as vi
-
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
     "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
 })
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -291,8 +297,9 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 ```r
 library(VisualizationIntelligence)
 library(data.table)
-
+invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -303,7 +310,7 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 <a id="three-levels"></a>
 <a id="levels"></a>
 
-The first call above is the whole of level one: name the table and the columns. Omit `theme` and both languages apply the installed design `nocturne`. Pass `theme="studio"`, `theme="editorial"`, or another registry name when you want that design instead. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply only when you pass them.
+The first call above is the whole of level one: name the table and the columns. Omit `theme` and both languages apply the installed design `nocturne`. Pass `theme="studio"`, `theme="editorial"`, or another registry name when you want that design instead. The legacy presets `report`, `midnight`, `paper`, and `presentation` apply in R only when you pass them. Python raises `VI_DESIGN` for those names.
 
 Level two is a retained edit. `customize` / `vi_customize` changes the title, axis names, legend, zoom, labels, font, or theme on the chart you already hold. `spec` / `vi_spec` records the same construction. `from_spec` / `vi_spec_render` builds it again from that record, and the chart can still be customized.
 
@@ -316,12 +323,20 @@ Level three is the native ECharts option. `native` merges real fields such as `l
 
 customize and vi_customize edit the retained chart. The series are not rebuilt from the table.
 
-Capability `customize`. Fixture `sales`. API: `Lines`, `customize`, `vi_customize`.
+Capability `customize`. API: `Lines`, `customize`, `vi_customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 chart = chart.customize(x_label="Month", y_label="Takings", legend="bottom", zoom=True, theme="editorial")
 ```
@@ -334,6 +349,11 @@ chart = chart.customize(x_label="Month", y_label="Takings", legend="bottom", zoo
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 chart <- vi_customize(chart, x_label="Month", y_label="Takings", legend="bottom", zoom=TRUE, theme="editorial")
 ```
@@ -351,12 +371,20 @@ chart <- vi_customize(chart, x_label="Month", y_label="Takings", legend="bottom"
 
 spec and vi_spec record the construction. from_spec and vi_spec_render build the chart. Python uses the installed registry when designs is omitted. R passes designs=vi_designs() when the specification names a registry theme. The following customize is the same retained edit as the previous example.
 
-Capability `spec`. Fixture `sales`. API: `spec`, `from_spec`, `vi_spec`, `vi_spec_render`, `customize`.
+Capability `spec`. API: `spec`, `from_spec`, `vi_spec`, `vi_spec_render`, `customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 recipe = vi.spec("Lines", data="sales", mapping={"x": "month", "y": "amount"}, args={"title": "Counter takings"}, design="nocturne")
 chart = vi.from_spec(recipe, {"sales": sales})
 chart = chart.customize(y_label="Takings")
@@ -370,6 +398,11 @@ chart = chart.customize(y_label="Takings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 recipe <- vi_spec("Lines", data="sales", mapping=list(x="month", y="amount"), args=list(title="Counter takings"), design="nocturne")
 chart <- vi_spec_render(recipe, data=list(sales=sales), designs=vi_designs(), render=FALSE)
 chart <- vi_customize(chart, y_label="Takings")
@@ -388,12 +421,20 @@ chart <- vi_customize(chart, y_label="Takings")
 
 legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line.
 
-Capability `native`. Fixture `sales`. API: `Lines`, `customize`, `vi_customize`.
+Capability `native`. API: `Lines`, `customize`, `vi_customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(y_label="Takings", legend="bottom")
 ```
@@ -406,6 +447,11 @@ chart = chart.customize(y_label="Takings", legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, y_label="Takings", legend="bottom")
 ```
@@ -438,12 +484,20 @@ A line keeps every supplied point. A missing y stays missing.
 <details>
 <summary>Single series, minimal</summary>
 
-Capability `lines`. Fixture `sales`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -455,6 +509,11 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -469,12 +528,20 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 <details>
 <summary>Single series, labeled</summary>
 
-Capability `lines`. Fixture `sales`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
@@ -486,6 +553,11 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", x_l
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
@@ -502,12 +574,20 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings", x_label="M
 
 legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
-Capability `lines`. Fixture `sales`. API: `Lines`, `customize`.
+Capability `lines`. API: `Lines`, `customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=True,
     native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
@@ -521,6 +601,11 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=TRUE,
   native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
@@ -537,12 +622,20 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
@@ -554,6 +647,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
@@ -570,12 +668,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", title="By co
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
-Capability `lines`. Fixture `sales`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
@@ -587,6 +693,11 @@ chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Takings and
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
@@ -601,12 +712,20 @@ chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Takings and plan"
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`, `layer`.
+Capability `lines`. API: `Lines`, `layer`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", smooth=True, line_width=4, theme="editorial", title="By counter")
 ```
 
@@ -618,6 +737,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", smoot
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE, line_width=4, theme="editorial", title="By counter")
 ```
 
@@ -634,12 +758,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE,
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
@@ -651,6 +783,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
@@ -665,12 +802,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="gri
 <details>
 <summary>Three columns of independent charts</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 3}, title="Counter takings", y_label="Takings")
 ```
 
@@ -682,6 +827,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=3), title="Counter takings", y_label="Takings")
 ```
 
@@ -696,12 +846,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display=list
 <details>
 <summary>Independent charts, one column</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
@@ -713,6 +871,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
@@ -729,12 +892,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display=list
 
 Each tab is its own chart, with its own zoom, legend, and toolbox.
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="tabs", title="Counter takings")
 ```
 
@@ -746,6 +917,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", display="tabs", title="Counter takings")
 ```
 
@@ -760,12 +936,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="tab
 <details>
 <summary>Independent charts in sections</summary>
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", display="sections", title="Counter takings")
 ```
 
@@ -777,6 +961,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", display="sections", title="Counter takings")
 ```
 
@@ -793,12 +982,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="sec
 
 The layout names are the group levels. At 700px the span clears and the three charts stack.
 
-Capability `lines`. Fixture `sales_region`. API: `Lines`.
+Capability `lines`. API: `Lines`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title="Counter takings",
     display={"type": "grid", "layout": ["Harbor Harbor", "Market Garden"], "widths": [2, 1], "breakpoints": {700: ["Harbor", "Market", "Garden"]}})
 ```
@@ -811,6 +1008,11 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Lines(sales_region, x="month", y="amount", group="region", title="Counter takings",
   display=list(type="grid", layout=c("Harbor Harbor", "Market Garden"), widths=c(2, 1), breakpoints=list("700"=c("Harbor", "Market", "Garden"))))
 ```
@@ -828,12 +1030,20 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", title="Count
 
 A layer adds a measure. R refuses layers on a long grouped chart. Group the counters in the grouped example, or add the layer on one series as shown here.
 
-Capability `lines`. Fixture `sales`. API: `Lines`, `layer`, `vi_layer`.
+Capability `lines`. API: `Lines`, `layer`, `vi_layer`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", type="line", line_type="dashed", name="Plan")], title="Takings and plan")
 ```
 
@@ -845,6 +1055,11 @@ chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", typ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="line", line_type="dashed", name="Plan")), title="Takings and plan")
 ```
 
@@ -868,12 +1083,20 @@ Bars keep the supplied category order. Nothing is ranked unless you order the ro
 <details>
 <summary>Single series, minimal</summary>
 
-Capability `bars`. Fixture `sales`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -885,6 +1108,11 @@ chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Bars(sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -899,12 +1127,20 @@ chart <- Bars(sales, x="month", y="amount", title="Counter takings")
 <details>
 <summary>Single series, labeled</summary>
 
-Capability `bars`. Fixture `sales`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
@@ -916,6 +1152,11 @@ chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", x_la
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Bars(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
@@ -932,12 +1173,20 @@ chart <- Bars(sales, x="month", y="amount", title="Counter takings", x_label="Mo
 
 legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
-Capability `bars`. Fixture `sales`. API: `Bars`, `customize`.
+Capability `bars`. API: `Bars`, `customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=True,
     native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
@@ -951,6 +1200,11 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Bars(sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=TRUE,
   native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
@@ -967,12 +1221,20 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
@@ -984,6 +1246,11 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", title=
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Bars(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
@@ -1000,12 +1267,20 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", title="By cou
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
-Capability `bars`. Fixture `sales`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
@@ -1017,6 +1292,11 @@ chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Takings and 
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
@@ -1031,12 +1311,20 @@ chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Takings and plan",
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`, `layer`.
+Capability `bars`. API: `Bars`, `layer`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", stacked=True, title="Stacked counters", theme="ink")
 ```
 
@@ -1048,6 +1336,11 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", stacke
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total", title="Stacked counters", theme="ink")
 ```
 
@@ -1064,12 +1357,20 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total"
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
@@ -1081,6 +1382,11 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", displa
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Bars(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
@@ -1095,12 +1401,20 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display="grid
 <details>
 <summary>Two columns of independent charts</summary>
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 2}, title="Counter takings", y_label="Takings")
 ```
 
@@ -1112,6 +1426,11 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", displa
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=2), title="Counter takings", y_label="Takings")
 ```
 
@@ -1126,12 +1445,20 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(
 <details>
 <summary>Independent charts, one column</summary>
 
-Capability `bars`. Fixture `sales_region`. API: `Bars`.
+Capability `bars`. API: `Bars`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
@@ -1143,6 +1470,11 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", displa
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
@@ -1166,12 +1498,20 @@ An area is a line with a fill. The y values stay the values you supplied.
 <details>
 <summary>Single series, minimal</summary>
 
-Capability `areas`. Fixture `sales`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -1183,6 +1523,11 @@ chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Areas(sales, x="month", y="amount", title="Counter takings")
 ```
 
@@ -1197,12 +1542,20 @@ chart <- Areas(sales, x="month", y="amount", title="Counter takings")
 <details>
 <summary>Single series, labeled</summary>
 
-Capability `areas`. Fixture `sales`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=True)
 ```
 
@@ -1214,6 +1567,11 @@ chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", x_l
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Areas(sales, x="month", y="amount", title="Counter takings", x_label="Month", y_label="Takings", labels=TRUE)
 ```
 
@@ -1230,12 +1588,20 @@ chart <- Areas(sales, x="month", y="amount", title="Counter takings", x_label="M
 
 legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
-Capability `areas`. Fixture `sales`. API: `Areas`, `customize`.
+Capability `areas`. API: `Areas`, `customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=True,
     native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
@@ -1249,6 +1615,11 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Areas(sales, x="month", y="amount", title="Counter takings", theme="editorial", x_label="Month", y_label="Takings", zoom=TRUE,
   native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
@@ -1265,12 +1636,20 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
@@ -1282,6 +1661,11 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", title
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Areas(sales_region, x="month", y="amount", group="region", title="By counter")
 ```
 
@@ -1298,12 +1682,20 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", title="By co
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
-Capability `areas`. Fixture `sales`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Takings and plan", legend="bottom")
 ```
 
@@ -1315,6 +1707,11 @@ chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Takings and
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Takings and plan", legend="bottom")
 ```
 
@@ -1329,12 +1726,20 @@ chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Takings and plan"
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`, `layer`.
+Capability `areas`. API: `Areas`, `layer`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", stacked=True, fill_opacity=0.45, title="Stacked counters", theme="ink")
 ```
 
@@ -1346,6 +1751,11 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", stack
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total", fill_opacity=0.45, title="Stacked counters", theme="ink")
 ```
 
@@ -1362,12 +1772,20 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
@@ -1379,6 +1797,11 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Areas(sales_region, x="month", y="amount", group="region", display="grid", title="Counter takings")
 ```
 
@@ -1393,12 +1816,20 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display="gri
 <details>
 <summary>Two columns of independent charts</summary>
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 2}, title="Counter takings", y_label="Takings")
 ```
 
@@ -1410,6 +1841,11 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Areas(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=2), title="Counter takings", y_label="Takings")
 ```
 
@@ -1424,12 +1860,20 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display=list
 <details>
 <summary>Independent charts, one column</summary>
 
-Capability `areas`. Fixture `sales_region`. API: `Areas`.
+Capability `areas`. API: `Areas`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales_region = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0],
+})
+print(sales_region)
 chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Counter takings", theme="aurora", zoom=True)
 ```
 
@@ -1441,6 +1885,11 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
+print(sales_region)
 chart <- Areas(sales_region, x="month", y="amount", group="region", display=list(type="grid", columns=1, gap=12), title="Counter takings", theme="aurora", zoom=TRUE)
 ```
 
@@ -1464,12 +1913,20 @@ Points plot supplied coordinates. Color and size are columns, not computed score
 <details>
 <summary>Single series, minimal</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan")
 ```
 
@@ -1481,6 +1938,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", title="Tickets and plan")
 ```
 
@@ -1495,12 +1957,20 @@ chart <- Points(orders, x="amount", y="plan", title="Tickets and plan")
 <details>
 <summary>Single series, labeled</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")
 ```
 
@@ -1512,6 +1982,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", color_by="region", size_by=
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", color_by="region", size_by="amount", title="Tickets and plan", x_label="Ticket", y_label="Plan")
 ```
 
@@ -1528,12 +2003,20 @@ chart <- Points(orders, x="amount", y="plan", color_by="region", size_by="amount
 
 legend.itemGap and tooltip.confine are ECharts fields. customize then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
-Capability `points`. Fixture `orders`. API: `Points`, `customize`.
+Capability `points`. API: `Points`, `customize`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan", theme="editorial", x_label="Ticket", y_label="Plan", zoom=True,
     native={"legend": {"itemGap": 28}, "tooltip": {"confine": True}})
 chart = chart.customize(legend="bottom")
@@ -1547,6 +2030,11 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", title="Tickets and plan", theme="editorial", x_label="Ticket", y_label="Plan", zoom=TRUE,
   native=list(legend=list(itemGap=28), tooltip=list(confine=TRUE)))
 chart <- vi_customize(chart, legend="bottom")
@@ -1563,12 +2051,20 @@ chart <- vi_customize(chart, legend="bottom")
 <details>
 <summary>Grouped series, minimal</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter")
 ```
 
@@ -1580,6 +2076,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By c
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", group="region", title="By counter")
 ```
 
@@ -1596,12 +2097,20 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)
 ```
 
@@ -1613,6 +2122,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By c
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", legend="right", symbol_size=16)
 ```
 
@@ -1627,12 +2141,20 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 <details>
 <summary>Grouped series, stacked or layered</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`, `layer`.
+Capability `points`. API: `Points`, `layer`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=True)
 ```
 
@@ -1644,6 +2166,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By c
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", group="region", title="By counter", theme="editorial", zoom=TRUE)
 ```
 
@@ -1660,12 +2187,20 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", display="grid", title="Tickets and plan")
 ```
 
@@ -1677,6 +2212,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", display="gr
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", group="region", display="grid", title="Tickets and plan")
 ```
 
@@ -1691,12 +2231,20 @@ chart <- Points(orders, x="amount", y="plan", group="region", display="grid", ti
 <details>
 <summary>Two columns of independent charts</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"type": "grid", "columns": 2}, title="Tickets and plan", y_label="Plan")
 ```
 
@@ -1708,6 +2256,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"t
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", group="region", display=list(type="grid", columns=2), title="Tickets and plan", y_label="Plan")
 ```
 
@@ -1722,12 +2275,20 @@ chart <- Points(orders, x="amount", y="plan", group="region", display=list(type=
 <details>
 <summary>Independent charts, one column</summary>
 
-Capability `points`. Fixture `orders`. API: `Points`.
+Capability `points`. API: `Points`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+orders = pl.DataFrame({
+    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
+    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
+    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
+})
+print(orders)
 chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"type": "grid", "columns": 1, "gap": 12}, title="Tickets and plan", theme="aurora", zoom=True)
 ```
 
@@ -1739,6 +2300,11 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"t
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
+print(orders)
 chart <- Points(orders, x="amount", y="plan", group="region", display=list(type="grid", columns=1, gap=12), title="Tickets and plan", theme="aurora", zoom=TRUE)
 ```
 
@@ -1762,12 +2328,16 @@ Slice size is the supplied value. A hole makes a donut. A rose keeps one outer r
 <details>
 <summary>Slices</summary>
 
-Capability `pie`. Fixture `pie`. API: `Pie`.
+Capability `pie`. API: `Pie`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+pie = pl.DataFrame({"name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"], "n": [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+print(pie)
 chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")
 ```
 
@@ -1779,6 +2349,11 @@ chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+pie <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(86,54,41,63,22,14))
+print(pie)
 chart <- Pie(pie, label="name", value="n", title="Counter mix")
 ```
 
@@ -1793,12 +2368,16 @@ chart <- Pie(pie, label="name", value="n", title="Counter mix")
 <details>
 <summary>Donut</summary>
 
-Capability `pie`. Fixture `pie`. API: `Pie`.
+Capability `pie`. API: `Pie`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+pie = pl.DataFrame({"name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"], "n": [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+print(pie)
 chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix")
 ```
 
@@ -1810,6 +2389,11 @@ chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix"
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+pie <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(86,54,41,63,22,14))
+print(pie)
 chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")
 ```
 
@@ -1826,12 +2410,20 @@ chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")
 
 A pie keeps each group in its own chart. rose is area or radius. Slice names stay unique inside a desk.
 
-Capability `pie`. Fixture `pie_desk`. API: `Pie`.
+Capability `pie`. API: `Pie`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+pie_desk = pl.DataFrame({
+    "name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other", "Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
+    "n": [40.0, 28.0, 18.0, 32.0, 10.0, 6.0, 46.0, 26.0, 23.0, 31.0, 12.0, 8.0],
+    "desk": ["Front", "Front", "Front", "Front", "Front", "Front", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio"],
+})
+print(pie_desk)
 chart = vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")
 ```
 
@@ -1843,6 +2435,11 @@ chart = vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Count
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+pie_desk <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other","Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(40,28,18,32,10,6,46,26,23,31,12,8), desk=c("Front","Front","Front","Front","Front","Front","Patio","Patio","Patio","Patio","Patio","Patio"))
+print(pie_desk)
 chart <- Pie(pie_desk, label="name", value="n", rose="area", title="Counter mix", group="desk", display="grid")
 ```
 
@@ -1866,12 +2463,16 @@ Stage names are unique inside one funnel and the order stays as supplied unless 
 <details>
 <summary>Supplied stage order</summary>
 
-Capability `funnel`. Fixture `funnel_a`. API: `Funnel`.
+Capability `funnel`. API: `Funnel`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
+print(funnel_a)
 chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to commits")
 ```
 
@@ -1883,6 +2484,11 @@ chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to comm
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
+print(funnel_a)
 chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")
 ```
 
@@ -1897,12 +2503,16 @@ chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")
 <details>
 <summary>Sort descending</summary>
 
-Capability `funnel`. Fixture `funnel_a`. API: `Funnel`.
+Capability `funnel`. API: `Funnel`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
+print(funnel_a)
 chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
 ```
 
@@ -1914,6 +2524,11 @@ chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", ti
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
+print(funnel_a)
 chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
 ```
 
@@ -1928,12 +2543,18 @@ chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Vi
 <details>
 <summary>Two funnels in one display</summary>
 
-Capability `funnel`. Fixture `funnel_a`. API: `Funnel`, `Display`.
+Capability `funnel`. API: `Funnel`, `Display`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
+funnel_b = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [90.0, 60.0, 33.0, 20.0, 11.0]})
+print(funnel_a)
+print(funnel_b)
 chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Front"), vi.Funnel(data=funnel_b, label="stage", value="n", title="Patio"), columns=2, titles=["Front", "Patio"])
 ```
 
@@ -1945,6 +2566,13 @@ chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Fro
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
+funnel_b <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(90,60,33,20,11))
+print(funnel_a)
+print(funnel_b)
 chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Front"), Funnel(funnel_b, label="stage", value="n", title="Patio"), columns=2)
 ```
 
@@ -1968,12 +2596,16 @@ One row is one gauge. min and max are the scale you supply. The value is not cli
 <details>
 <summary>One reading</summary>
 
-Capability `gauge`. Fixture `gauge`. API: `Gauge`.
+Capability `gauge`. API: `Gauge`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+gauge = pl.DataFrame({"name": ["Roaster"], "reading": [72.0]})
+print(gauge)
 chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster")
 ```
 
@@ -1985,6 +2617,11 @@ chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, titl
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+gauge <- data.table(name="Roaster", reading=72)
+print(gauge)
 chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster")
 ```
 
@@ -2001,12 +2638,16 @@ chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roas
 
 Several rows return a display of one gauge each.
 
-Capability `gauge`. Fixture `gauges`. API: `Gauge`.
+Capability `gauge`. API: `Gauge`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+gauges = pl.DataFrame({"name": ["Roaster", "Bar"], "reading": [72.0, 64.0]})
+print(gauges)
 chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, title="Stations")
 ```
 
@@ -2018,6 +2659,11 @@ chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, tit
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+gauges <- data.table(name=c("Roaster","Bar"), reading=c(72,64))
+print(gauges)
 chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Stations")
 ```
 
@@ -2032,12 +2678,16 @@ chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Sta
 <details>
 <summary>Native axis detail on one gauge</summary>
 
-Capability `gauge`. Fixture `gauge`. API: `Gauge`.
+Capability `gauge`. API: `Gauge`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+gauge = pl.DataFrame({"name": ["Roaster"], "reading": [72.0]})
+print(gauge)
 chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})
 ```
 
@@ -2049,6 +2699,11 @@ chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, titl
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+gauge <- data.table(name="Roaster", reading=72)
+print(gauge)
 chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roaster", native=list(series=list(list(axisLine=list(lineStyle=list(width=14))))))
 ```
 
@@ -2082,12 +2737,16 @@ Bins are the lower, upper, and count you supply. The chart does not bin raw obse
 <details>
 <summary>Supplied bins</summary>
 
-Capability `histogram`. Fixture `hist`. API: `Histogram`.
+Capability `histogram`. API: `Histogram`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+hist = pl.DataFrame({"lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "count": [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+print(hist)
 chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts")
 ```
 
@@ -2099,6 +2758,11 @@ chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", tit
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+hist <- data.table(lower=c(0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80), count=c(6,14,28,36,31,18,9,4))
+print(hist)
 chart <- Histogram(hist, lower="lower", upper="upper", count="count", title="Counts")
 ```
 
@@ -2113,12 +2777,16 @@ chart <- Histogram(hist, lower="lower", upper="upper", count="count", title="Cou
 <details>
 <summary>Title and axis names</summary>
 
-Capability `histogram`. Fixture `hist`. API: `Histogram`.
+Capability `histogram`. API: `Histogram`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+hist = pl.DataFrame({"lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "count": [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+print(hist)
 chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts").customize(x_label="Bin", y_label="Count")
 ```
 
@@ -2130,6 +2798,11 @@ chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", tit
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+hist <- data.table(lower=c(0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80), count=c(6,14,28,36,31,18,9,4))
+print(hist)
 chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count", title="Counts"), x_label="Bin", y_label="Count")
 ```
 
@@ -2146,12 +2819,21 @@ chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count
 
 Bins stay the supplied edges and counts. Each site is its own chart.
 
-Capability `histogram`. Fixture `hist_site`. API: `Histogram`.
+Capability `histogram`. API: `Histogram`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+hist_site = pl.DataFrame({
+    "lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0],
+    "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+    "count": [4.0, 11.0, 22.0, 30.0, 24.0, 14.0, 7.0, 3.0, 8.0, 16.0, 26.0, 28.0, 22.0, 12.0, 6.0, 2.0],
+    "site": ["North", "North", "North", "North", "North", "North", "North", "North", "South", "South", "South", "South", "South", "South", "South", "South"],
+})
+print(hist_site)
 chart = vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")
 ```
 
@@ -2163,6 +2845,11 @@ chart = vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count"
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+hist_site <- data.table(lower=c(0,10,20,30,40,50,60,70,0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80,10,20,30,40,50,60,70,80), count=c(4,11,22,30,24,14,7,3,8,16,26,28,22,12,6,2), site=c("North","North","North","North","North","North","North","North","South","South","South","South","South","South","South","South"))
+print(hist_site)
 chart <- Histogram(hist_site, lower="lower", upper="upper", count="count", title="Counts", group="site", display="grid")
 ```
 
@@ -2186,12 +2873,16 @@ A density here is a supplied curve, not a density estimated from raw points. kin
 <details>
 <summary>One supplied curve</summary>
 
-Capability `distribution`. Fixture `dens`. API: `Distribution`.
+Capability `distribution`. API: `Distribution`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+dens = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
+print(dens)
 chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")
 ```
 
@@ -2203,6 +2894,11 @@ chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+dens <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04))
+print(dens)
 chart <- Distribution(dens, x="x", y="y", kind="density", title="Curve")
 ```
 
@@ -2219,12 +2915,20 @@ chart <- Distribution(dens, x="x", y="y", kind="density", title="Curve")
 
 Both languages overlay the supplied series. Nothing is smoothed or estimated.
 
-Capability `distribution`. Fixture `dens_series`. API: `Distribution`.
+Capability `distribution`. API: `Distribution`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+dens_series = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
+    "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03],
+    "series": ["Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening"],
+})
+print(dens_series)
 chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="density", title="Curves")
 ```
 
@@ -2236,6 +2940,11 @@ chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="de
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+dens_series <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03), series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening"))
+print(dens_series)
 chart <- Distribution(dens_series, x="x", y="y", group="series", kind="density", title="Curves")
 ```
 
@@ -2252,12 +2961,20 @@ chart <- Distribution(dens_series, x="x", y="y", group="series", kind="density",
 
 display="grid" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section.
 
-Capability `distribution`. Fixture `dens_series`. API: `Distribution`.
+Capability `distribution`. API: `Distribution`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+dens_series = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
+    "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03],
+    "series": ["Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Morning", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening", "Evening"],
+})
+print(dens_series)
 chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")
 ```
 
@@ -2269,6 +2986,11 @@ chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="C
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+dens_series <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03), series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening"))
+print(dens_series)
 chart <- Distribution(dens_series, x="x", y="y", kind="density", title="Curve", group="series", display="grid")
 ```
 
@@ -2292,12 +3014,23 @@ Each row is one five-number summary you already computed. Outliers are a second 
 <details>
 <summary>Five supplied numbers</summary>
 
-Capability `boxes`. Fixture `boxes`. API: `Boxes`.
+Capability `boxes`. API: `Boxes`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+boxes = pl.DataFrame({
+    "label": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
+    "lower": [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
+    "q1": [3.5, 3.0, 4.0, 11.0, 9.0, 2.0],
+    "median": [4.5, 3.5, 5.5, 13.0, 14.0, 3.0],
+    "q3": [6.0, 4.5, 7.0, 16.0, 21.0, 5.0],
+    "upper": [9.0, 7.0, 11.0, 22.0, 36.0, 8.0],
+})
+print(boxes)
 chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")
 ```
 
@@ -2309,6 +3042,11 @@ chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="medi
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+boxes <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), lower=c(2,2,3,8,4,1), q1=c(3.5,3,4,11,9,2), median=c(4.5,3.5,5.5,13,14,3), q3=c(6,4.5,7,16,21,5), upper=c(9,7,11,22,36,8))
+print(boxes)
 chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries")
 ```
 
@@ -2325,12 +3063,25 @@ chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3
 
 Each outlier row names a box label and a supplied value. Unmatched labels are refused.
 
-Capability `boxes`. Fixture `boxes`. API: `Boxes`.
+Capability `boxes`. API: `Boxes`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+boxes = pl.DataFrame({
+    "label": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
+    "lower": [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
+    "q1": [3.5, 3.0, 4.0, 11.0, 9.0, 2.0],
+    "median": [4.5, 3.5, 5.5, 13.0, 14.0, 3.0],
+    "q3": [6.0, 4.5, 7.0, 16.0, 21.0, 5.0],
+    "upper": [9.0, 7.0, 11.0, 22.0, 36.0, 8.0],
+})
+outliers = pl.DataFrame({"label": ["Espresso", "Retail"], "value": [12.0, 40.0]})
+print(boxes)
+print(outliers)
 chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", outliers=outliers, title="Summaries")
 ```
 
@@ -2342,6 +3093,13 @@ chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="medi
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+boxes <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), lower=c(2,2,3,8,4,1), q1=c(3.5,3,4,11,9,2), median=c(4.5,3.5,5.5,13,14,3), q3=c(6,4.5,7,16,21,5), upper=c(9,7,11,22,36,8))
+outliers <- data.table(label=c("Espresso","Retail"), value=c(12,40))
+print(boxes)
+print(outliers)
 chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", outliers=outliers, title="Summaries")
 ```
 
@@ -2358,12 +3116,24 @@ chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3
 
 Each lab keeps the five numbers supplied for that lab. group and an outlier table together are refused.
 
-Capability `boxes`. Fixture `boxes_lab`. API: `Boxes`.
+Capability `boxes`. API: `Boxes`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+boxes_lab = pl.DataFrame({
+    "label": ["Espresso", "Tea", "Pastry", "Lunch", "Espresso", "Tea", "Pastry", "Lunch"],
+    "lower": [2.0, 2.0, 3.0, 8.0, 2.2, 1.8, 3.4, 7.5],
+    "q1": [3.5, 3.0, 4.0, 11.0, 3.8, 2.8, 4.4, 10.5],
+    "median": [4.5, 3.5, 5.5, 13.0, 4.8, 3.6, 5.8, 12.4],
+    "q3": [6.0, 4.5, 7.0, 16.0, 6.4, 4.6, 7.4, 15.2],
+    "upper": [9.0, 7.0, 11.0, 22.0, 9.2, 6.8, 11.5, 21.0],
+    "lab": ["Morning", "Morning", "Morning", "Morning", "Evening", "Evening", "Evening", "Evening"],
+})
+print(boxes_lab)
 chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
 ```
 
@@ -2375,6 +3145,11 @@ chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+boxes_lab <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Espresso","Tea","Pastry","Lunch"), lower=c(2,2,3,8,2.2,1.8,3.4,7.5), q1=c(3.5,3,4,11,3.8,2.8,4.4,10.5), median=c(4.5,3.5,5.5,13,4.8,3.6,5.8,12.4), q3=c(6,4.5,7,16,6.4,4.6,7.4,15.2), upper=c(9,7,11,22,9.2,6.8,11.5,21), lab=c("Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening"))
+print(boxes_lab)
 chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median", q3="q3", upper="upper", title="Summaries", group="lab", display="grid")
 ```
 
@@ -2393,18 +3168,29 @@ chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median"
 <details>
 <summary>Forest</summary>
 
-Each row is a supplied estimate and a supplied interval. The interval is not recalculated.
+Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
 
 <details>
 <summary>Supplied intervals</summary>
 
-Capability `forest`. Fixture `forest`. API: `Forest`.
+label names the study. estimate, lower, and upper are the supplied interval. Nothing is pooled.
+
+Capability `forest`. API: `Forest`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
+import polars as pl
+import visualization_intelligence as vi
+forest = pl.DataFrame({
+    "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022", "Ford 2023"],
+    "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
+    "lower": [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],
+    "upper": [2.2, 1.5, 1.0, 0.5, 1.8, 1.1],
+})
+print(forest)
+chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Supplied effects")
 ```
 
 ![Supplied intervals, Python / Polars](man/figures/readme-m6/forest-minimal-py.png)
@@ -2415,7 +3201,12 @@ chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower"
 <summary>R / data.table</summary>
 
 ```r
-chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+forest <- data.table(label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Ellis 2022","Ford 2023"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5), lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1), upper=c(2.2,1.5,1.0,0.5,1.8,1.1))
+print(forest)
+chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", title="Supplied effects")
 ```
 
 ![Supplied intervals, R / data.table](man/figures/readme-m6/forest-minimal-r.png)
@@ -2429,12 +3220,21 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 <details>
 <summary>A supplied reference</summary>
 
-Capability `forest`. Fixture `forest`. API: `Forest`.
+Capability `forest`. API: `Forest`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+forest = pl.DataFrame({
+    "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022", "Ford 2023"],
+    "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
+    "lower": [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],
+    "upper": [2.2, 1.5, 1.0, 0.5, 1.8, 1.1],
+})
+print(forest)
 chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")
 ```
 
@@ -2446,6 +3246,11 @@ chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower"
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+forest <- data.table(label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Ellis 2022","Ford 2023"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5), lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1), upper=c(2.2,1.5,1.0,0.5,1.8,1.1))
+print(forest)
 chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper="upper", reference=0, title="Intervals")
 ```
 
@@ -2462,12 +3267,22 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 
 Each set keeps the estimates and intervals supplied for that set.
 
-Capability `forest`. Fixture `forest_study`. API: `Forest`.
+Capability `forest`. API: `Forest`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+forest_study = pl.DataFrame({
+    "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021"],
+    "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5, 0.2, -0.4],
+    "lower": [0.6, 0.1, -0.4, -0.9, 0.3, -0.1, -0.5, -1.1],
+    "upper": [2.2, 1.5, 1.0, 0.5, 1.9, 1.1, 0.9, 0.3],
+    "set": ["One", "One", "One", "One", "Two", "Two", "Two", "Two"],
+})
+print(forest_study)
 chart = vi.Forest(data=forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")
 ```
 
@@ -2479,6 +3294,11 @@ chart = vi.Forest(data=forest_study, label="label", estimate="estimate", lower="
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+forest_study <- data.table(label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Adams 2019","Berg 2020","Chen 2021","Diaz 2021"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5,0.2,-0.4), lower=c(0.6,0.1,-0.4,-0.9,0.3,-0.1,-0.5,-1.1), upper=c(2.2,1.5,1.0,0.5,1.9,1.1,0.9,0.3), set=c("One","One","One","One","Two","Two","Two","Two"))
+print(forest_study)
 chart <- Forest(forest_study, label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals", group="set", display="grid")
 ```
 
@@ -2502,12 +3322,19 @@ Residuals, calibration, and ROC views plot the coordinates you supply. The kind 
 <details>
 <summary>Residuals</summary>
 
-Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+Capability `diagnostics`. API: `Diagnostics`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+diag = pl.DataFrame({
+    "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
+    "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
+})
+print(diag)
 chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals")
 ```
 
@@ -2519,6 +3346,11 @@ chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
+print(diag)
 chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals")
 ```
 
@@ -2533,12 +3365,19 @@ chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals")
 <details>
 <summary>Named residual axis</summary>
 
-Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+Capability `diagnostics`. API: `Diagnostics`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+diag = pl.DataFrame({
+    "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
+    "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
+})
+print(diag)
 chart = vi.Diagnostics(data=diag, x="fitted", y="residual", kind="residuals", title="Residuals").customize(x_label="Fitted", y_label="Residual")
 ```
 
@@ -2550,6 +3389,11 @@ chart = vi.Diagnostics(data=diag, x="fitted", y="residual", kind="residuals", ti
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
+print(diag)
 chart <- vi_customize(Diagnostics(diag, x="fitted", y="residual", kind="residuals", title="Residuals"), x_label="Fitted", y_label="Residual")
 ```
 
@@ -2564,12 +3408,19 @@ chart <- vi_customize(Diagnostics(diag, x="fitted", y="residual", kind="residual
 <details>
 <summary>Native point size</summary>
 
-Capability `diagnostics`. Fixture `diag`. API: `Diagnostics`.
+Capability `diagnostics`. API: `Diagnostics`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+diag = pl.DataFrame({
+    "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
+    "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
+})
+print(diag)
 chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", native={"series": [{"symbolSize": 16}]})
 ```
 
@@ -2581,6 +3432,11 @@ chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", n
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
+print(diag)
 chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=list(series=list(list(symbolSize=16))))
 ```
 
@@ -2614,12 +3470,20 @@ Each cell is a supplied x, y, and value. The color scale is display, not a norma
 <details>
 <summary>Supplied cells</summary>
 
-Capability `heatmap`. Fixture `heat`. API: `Heatmap`.
+Capability `heatmap`. API: `Heatmap`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+heat = pl.DataFrame({
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "y": ["Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close", "Close", "Close"],
+    "value": [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0],
+})
+print(heat)
 chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid")
 ```
 
@@ -2631,6 +3495,11 @@ chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+heat <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"), y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"), value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22))
+print(heat)
 chart <- Heatmap(heat, x="x", y="y", value="value", title="Grid")
 ```
 
@@ -2645,12 +3514,20 @@ chart <- Heatmap(heat, x="x", y="y", value="value", title="Grid")
 <details>
 <summary>Axis names</summary>
 
-Capability `heatmap`. Fixture `heat`. API: `Heatmap`.
+Capability `heatmap`. API: `Heatmap`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+heat = pl.DataFrame({
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "y": ["Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close", "Close", "Close"],
+    "value": [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0],
+})
+print(heat)
 chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customize(x_label="Column", y_label="Row")
 ```
 
@@ -2662,6 +3539,11 @@ chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customi
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+heat <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"), y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"), value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22))
+print(heat)
 chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), x_label="Column", y_label="Row")
 ```
 
@@ -2678,12 +3560,21 @@ chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), 
 
 Each block is its own heatmap. Cell values are not rescaled across blocks.
 
-Capability `heatmap`. Fixture `heat_block`. API: `Heatmap`.
+Capability `heatmap`. API: `Heatmap`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+heat_block = pl.DataFrame({
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri"],
+    "y": ["Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday"],
+    "value": [22.0, 24.0, 26.0, 25.0, 28.0, 41.0, 44.0, 48.0, 46.0, 52.0, 14.0, 16.0, 18.0, 17.0, 30.0, 28.0, 31.0, 33.0, 36.0, 44.0],
+    "block": ["Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio"],
+})
+print(heat_block)
 chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
 ```
 
@@ -2695,6 +3586,11 @@ chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", g
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+heat_block <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri"), y=c("Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday"), value=c(22,24,26,25,28,41,44,48,46,52,14,16,18,17,30,28,31,33,36,44), block=c("Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio"))
+print(heat_block)
 chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="block", display="grid")
 ```
 
@@ -2713,18 +3609,30 @@ chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="b
 <details>
 <summary>Parallel coordinates</summary>
 
-Each variable keeps its own supplied range. Values are not normalized onto one scale. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
+Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
 <details>
 <summary>Four axes</summary>
 
-Capability `parallel`. Fixture `par`. API: `Parallel`.
+id names the observation. ticket, wait, remake, and score are supplied. A wait of 48 and a score of 30 stay on different scales.
+
+Capability `parallel`. API: `Parallel`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Parallel(data=par, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes")
+import polars as pl
+import visualization_intelligence as vi
+par = pl.DataFrame({
+    "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+    "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+    "wait": [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+    "remake": [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+    "score": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+})
+print(par)
+chart = vi.Parallel(data=par, variables=["ticket", "wait", "remake", "score"], id="id", title="Service measures")
 ```
 
 ![Four axes, Python / Polars](man/figures/readme-m6/parallel-minimal-py.png)
@@ -2735,7 +3643,12 @@ chart = vi.Parallel(data=par, variables=["alpha", "beta", "gamma", "delta"], id=
 <summary>R / data.table</summary>
 
 ```r
-chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+par <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), ticket=c(12,28,18,36,22,40,16,30), wait=c(48,22,36,18,44,26,40,20), remake=c(8,16,24,14,30,12,22,28), score=c(30,42,18,36,14,38,26,16))
+print(par)
+chart <- Parallel(par, variables=c("ticket", "wait", "remake", "score"), id="id", title="Service measures")
 ```
 
 ![Four axes, R / data.table](man/figures/readme-m6/parallel-minimal-r.png)
@@ -2749,13 +3662,24 @@ chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", 
 <details>
 <summary>One series per cohort</summary>
 
-Capability `parallel`. Fixture `par_group`. API: `Parallel`.
+Capability `parallel`. API: `Parallel`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", group="cohort", title="Axes")
+import polars as pl
+import visualization_intelligence as vi
+par_group = pl.DataFrame({
+    "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+    "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+    "wait": [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+    "remake": [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+    "score": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+    "cohort": ["Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend", "Weekend", "Weekend"],
+})
+print(par_group)
+chart = vi.Parallel(data=par_group, variables=["ticket", "wait", "remake", "score"], id="id", group="cohort", title="Service measures")
 ```
 
 ![One series per cohort, Python / Polars](man/figures/readme-m6/parallel-group-py.png)
@@ -2766,7 +3690,12 @@ chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"
 <summary>R / data.table</summary>
 
 ```r
-chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", group="cohort", title="Axes")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+par_group <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), ticket=c(12,28,18,36,22,40,16,30), wait=c(48,22,36,18,44,26,40,20), remake=c(8,16,24,14,30,12,22,28), score=c(30,42,18,36,14,38,26,16), cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend"))
+print(par_group)
+chart <- Parallel(par_group, variables=c("ticket", "wait", "remake", "score"), id="id", group="cohort", title="Service measures")
 ```
 
 ![One series per cohort, R / data.table](man/figures/readme-m6/parallel-group-r.png)
@@ -2782,12 +3711,24 @@ chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id=
 
 Twelve observations in each cohort stay two series. Each axis keeps its own range, including the 0.004 and 14000 soluble values. On a narrower page, five or more axes alternate the axis titles, wrap long names, scroll the legend, and print an extreme value in scientific notation. Dragging an axis selects the observations in that range.
 
-Capability `parallel`. Fixture `par_dense`. API: `Parallel`.
+Capability `parallel`. API: `Parallel`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+par_dense = pl.DataFrame({
+    "id": ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24"],
+    "density": [14, 18, 22, 28, 16, 24, 31, 19, 26, 21, 35, 17, 15, 20, 27, 23, 18, 33, 29, 16, 25, 22, 30, 19],
+    "roast": [11, 9, 13, 16, 10, 12, 15, 8, 14, 11, 17, 10, 12, 10, 14, 15, 9, 16, 13, 8, 11, 12, 15, 10],
+    "crema": [4, 6, 3, 7, 5, 8, 2, 6, 4, 5, 9, 3, 5, 4, 7, 6, 3, 8, 5, 2, 6, 4, 7, 3],
+    "acidity": [6, 4, 7, 3, 5, 8, 2, 6, 4, 5, 3, 7, 5, 6, 3, 4, 8, 2, 6, 7, 4, 5, 3, 6],
+    "soluble": [19.0, 21.0, 18.0, 22.0, 20.0, 23.0, 17.0, 21.0, 19.0, 24.0, 16.0, 22.0, 20.0, 18.0, 23.0, 21.0, 19.0, 22.0, 0.004, 24.0, 18.0, 21.0, 14000.0, 20.0],
+    "cohort": ["Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend", "Weekend"],
+})
+print(par_dense)
 chart = vi.Parallel(data=par_dense, variables=["density", "roast", "crema", "acidity", "soluble"], id="id", group="cohort", title="Cup profiles", labels=["Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"])
 ```
 
@@ -2799,6 +3740,11 @@ chart = vi.Parallel(data=par_dense, variables=["density", "roast", "crema", "aci
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+par_dense <- data.table(id=c("r01","r02","r03","r04","r05","r06","r07","r08","r09","r10","r11","r12","r13","r14","r15","r16","r17","r18","r19","r20","r21","r22","r23","r24"), density=c(14,18,22,28,16,24,31,19,26,21,35,17,15,20,27,23,18,33,29,16,25,22,30,19), roast=c(11,9,13,16,10,12,15,8,14,11,17,10,12,10,14,15,9,16,13,8,11,12,15,10), crema=c(4,6,3,7,5,8,2,6,4,5,9,3,5,4,7,6,3,8,5,2,6,4,7,3), acidity=c(6,4,7,3,5,8,2,6,4,5,3,7,5,6,3,4,8,2,6,7,4,5,3,6), soluble=c(19,21,18,22,20,23,17,21,19,24,16,22,20,18,23,21,19,22,0.004,24,18,21,14000,20), cohort=c(rep("Weekday",12), rep("Weekend",12)))
+print(par_dense)
 chart <- Parallel(par_dense, variables=c("density", "roast", "crema", "acidity", "soluble"), id="id", group="cohort", title="Cup profiles", labels=c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"))
 ```
 
@@ -2815,13 +3761,24 @@ chart <- Parallel(par_dense, variables=c("density", "roast", "crema", "acidity",
 
 display="grid" builds one chart per cohort. group without display keeps those cohorts as series on one chart.
 
-Capability `parallel`. Fixture `par_group`. API: `Parallel`.
+Capability `parallel`. API: `Parallel`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"], id="id", title="Axes", group="cohort", display="grid")
+import polars as pl
+import visualization_intelligence as vi
+par_group = pl.DataFrame({
+    "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+    "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+    "wait": [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+    "remake": [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+    "score": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+    "cohort": ["Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend", "Weekend", "Weekend"],
+})
+print(par_group)
+chart = vi.Parallel(data=par_group, variables=["ticket", "wait", "remake", "score"], id="id", title="Service measures", group="cohort", display="grid")
 ```
 
 ![One panel per cohort, Python / Polars](man/figures/readme-m6/parallel-facet-py.png)
@@ -2832,7 +3789,12 @@ chart = vi.Parallel(data=par_group, variables=["alpha", "beta", "gamma", "delta"
 <summary>R / data.table</summary>
 
 ```r
-chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id="id", title="Axes", group="cohort", display="grid")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+par_group <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), ticket=c(12,28,18,36,22,40,16,30), wait=c(48,22,36,18,44,26,40,20), remake=c(8,16,24,14,30,12,22,28), score=c(30,42,18,36,14,38,26,16), cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend"))
+print(par_group)
+chart <- Parallel(par_group, variables=c("ticket", "wait", "remake", "score"), id="id", title="Service measures", group="cohort", display="grid")
 ```
 
 ![One panel per cohort, R / data.table](man/figures/readme-m6/parallel-facet-r.png)
@@ -2855,12 +3817,22 @@ Each category has one open, close, low, and high. The chart does not repair an i
 <details>
 <summary>Supplied sessions</summary>
 
-Capability `candles`. Fixture `candles`. API: `Candles`.
+Capability `candles`. API: `Candles`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+candles = pl.DataFrame({
+    "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+    "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0],
+    "close": [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4],
+    "low": [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0],
+    "high": [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6],
+})
+print(candles)
 chart = vi.Candles(data=candles, x="day", title="Sessions")
 ```
 
@@ -2872,6 +3844,11 @@ chart = vi.Candles(data=candles, x="day", title="Sessions")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+candles <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6))
+print(candles)
 chart <- Candles(candles, x="day", title="Sessions")
 ```
 
@@ -2886,12 +3863,22 @@ chart <- Candles(candles, x="day", title="Sessions")
 <details>
 <summary>Named axis</summary>
 
-Capability `candles`. Fixture `candles`. API: `Candles`.
+Capability `candles`. API: `Candles`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+candles = pl.DataFrame({
+    "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+    "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0],
+    "close": [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4],
+    "low": [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0],
+    "high": [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6],
+})
+print(candles)
 chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="Price")
 ```
 
@@ -2903,6 +3890,11 @@ chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="P
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+candles <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6))
+print(candles)
 chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Price")
 ```
 
@@ -2919,12 +3911,23 @@ chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Pric
 
 Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused.
 
-Capability `candles`. Fixture `candles_book`. API: `Candles`.
+Capability `candles`. API: `Candles`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+candles_book = pl.DataFrame({
+    "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13", "d14", "d15", "d16"],
+    "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6],
+    "close": [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6, 15.4],
+    "low": [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0, 14.1, 14.4, 14.2, 14.3],
+    "high": [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6, 15.2, 15.8, 15.6, 16.0],
+    "book": ["House", "House", "House", "House", "House", "House", "House", "House", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest"],
+})
+print(candles_book)
 chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", display="grid")
 ```
 
@@ -2936,6 +3939,11 @@ chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", d
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+candles_book <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12","d13","d14","d15","d16"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6,15.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14,14.1,14.4,14.2,14.3), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6,15.2,15.8,15.6,16), book=c("House","House","House","House","House","House","House","House","Guest","Guest","Guest","Guest","Guest","Guest","Guest","Guest"))
+print(candles_book)
 chart <- Candles(candles_book, x="day", title="Sessions", group="book", display="grid")
 ```
 
@@ -2959,12 +3967,16 @@ One row is one profile. Every variable needs an explicit min and max, and every 
 <details>
 <summary>Two profiles</summary>
 
-Capability `radar`. Fixture `radar`. API: `Radar`.
+Capability `radar`. API: `Radar`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
+print(radar)
 chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles")
 ```
 
@@ -2976,6 +3988,11 @@ chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "spe
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
+print(radar)
 chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles")
 ```
 
@@ -2990,12 +4007,16 @@ chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), 
 <details>
 <summary>A named theme</summary>
 
-Capability `radar`. Fixture `radar`. API: `Radar`.
+Capability `radar`. API: `Radar`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
+print(radar)
 chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", theme="editorial")
 ```
 
@@ -3007,6 +4028,11 @@ chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "spe
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
+print(radar)
 chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles", theme="editorial")
 ```
 
@@ -3023,12 +4049,16 @@ chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), 
 
 At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display="grid" when each group should be its own chart.
 
-Capability `radar`. Fixture `radar`. API: `Radar`.
+Capability `radar`. API: `Radar`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
+print(radar)
 chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", native={"radar": {"radius": "68%"}})
 ```
 
@@ -3040,6 +4070,11 @@ chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "spe
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
+print(radar)
 chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), bounds=list(clarity=c(0, 10), coverage=c(0, 10), stability=c(0, 10), speed=c(0, 10)), label="profile", title="Profiles", native=list(radar=list(radius="68%")))
 ```
 
@@ -3063,13 +4098,19 @@ a, b, and c are supplied fractional components. The chart does not check that th
 <details>
 <summary>Supplied components</summary>
 
-Capability `ternary`. Fixture `tern`. API: `Ternary`.
+a, b, and c are roast, water, and milk as supplied fractions. Each of these six rows sums to 1. The chart does not check or normalize that sum.
+
+Capability `ternary`. API: `Ternary`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Compositions")
+import polars as pl
+import visualization_intelligence as vi
+tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
+print(tern)
+chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Cup compositions")
 ```
 
 ![Supplied components, Python / Polars](man/figures/readme-m6/ternary-py.png)
@@ -3080,7 +4121,12 @@ chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Compositions")
 <summary>R / data.table</summary>
 
 ```r
-chart <- Ternary(tern, a="a", b="b", c="c", title="Compositions")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino"))
+print(tern)
+chart <- Ternary(tern, a="a", b="b", c="c", title="Cup compositions")
 ```
 
 ![Supplied components, R / data.table](man/figures/readme-m6/ternary-r.png)
@@ -3094,12 +4140,16 @@ chart <- Ternary(tern, a="a", b="b", c="c", title="Compositions")
 <details>
 <summary>Named compositions</summary>
 
-Capability `ternary`. Fixture `tern`. API: `Ternary`.
+Capability `ternary`. API: `Ternary`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
+print(tern)
 chart = vi.Ternary(data=tern, a="a", b="b", c="c", id="name", title="Compositions")
 ```
 
@@ -3111,6 +4161,11 @@ chart = vi.Ternary(data=tern, a="a", b="b", c="c", id="name", title="Composition
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino"))
+print(tern)
 chart <- Ternary(tern, a="a", b="b", c="c", id="name", title="Compositions")
 ```
 
@@ -3127,12 +4182,16 @@ chart <- Ternary(tern, a="a", b="b", c="c", id="name", title="Compositions")
 
 labels names the three corners. Python theme= and R design= select the same installed design.
 
-Capability `ternary`. Fixture `tern`. API: `Ternary`.
+Capability `ternary`. API: `Ternary`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
+print(tern)
 chart = vi.Ternary(data=tern, a="a", b="b", c="c", labels=["Roast", "Water", "Milk"], title="Compositions", theme="editorial")
 ```
 
@@ -3144,6 +4203,11 @@ chart = vi.Ternary(data=tern, a="a", b="b", c="c", labels=["Roast", "Water", "Mi
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino"))
+print(tern)
 chart <- Ternary(tern, a="a", b="b", c="c", labels=c("Roast", "Water", "Milk"), title="Compositions", design="editorial")
 ```
 
@@ -3167,12 +4231,16 @@ Each row is a supplied origin and endpoint on a plane. The segment is the two po
 <details>
 <summary>Supplied endpoints</summary>
 
-Capability `vectors`. Fixture `plane`. API: `Vectors`.
+Capability `vectors`. API: `Vectors`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
+print(plane)
 chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
 ```
 
@@ -3184,6 +4252,11 @@ chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Ve
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
+print(plane)
 chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
 ```
 
@@ -3200,12 +4273,16 @@ chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
 
 id is a supplied name. It is not computed from the endpoints.
 
-Capability `vectors`. Fixture `plane`. API: `Vectors`.
+Capability `vectors`. API: `Vectors`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
+print(plane)
 chart = vi.Vectors(data=plane.with_columns(id=pl.Series(["a", "b", "c", "d"])), x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")
 ```
 
@@ -3217,6 +4294,11 @@ chart = vi.Vectors(data=plane.with_columns(id=pl.Series(["a", "b", "c", "d"])), 
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
+print(plane)
 chart <- Vectors(copy(plane)[, id := c("a", "b", "c", "d")], x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")
 ```
 
@@ -3233,12 +4315,16 @@ chart <- Vectors(copy(plane)[, id := c("a", "b", "c", "d")], x="x", y="y", xend=
 
 Python names the installed design with theme=. R Vectors takes design= for that same name. Omitting either one applies nocturne.
 
-Capability `vectors`. Fixture `plane`. API: `Vectors`.
+Capability `vectors`. API: `Vectors`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
+print(plane)
 chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", theme="editorial")
 ```
 
@@ -3250,6 +4336,11 @@ chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Ve
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
+print(plane)
 chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", design="editorial")
 ```
 
@@ -3273,13 +4364,23 @@ Scientific geometry uses the coordinates you supply. Path identity and order are
 <details>
 <summary>Surface</summary>
 
-Capability `surface3d`. Fixture `surf`. API: `Surface3D`.
+x is the minute, y is the station, and z is the supplied temperature. The ridge in the middle is in the table. A missing cell would stay a gap.
+
+Capability `surface3d`. API: `Surface3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Grid")
+import polars as pl
+import visualization_intelligence as vi
+surf = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
+    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
+    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
+})
+print(surf)
+chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Brew temperature")
 ```
 
 ![Surface, Python / Polars](man/figures/readme-m6/surface-minimal-py.png)
@@ -3290,7 +4391,12 @@ chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Grid")
 <summary>R / data.table</summary>
 
 ```r
-chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
+print(surf)
+chart <- Surface3D(surf, x="x", y="y", z="z", title="Brew temperature")
 ```
 
 ![Surface, R / data.table](man/figures/readme-m6/surface-minimal-r.png)
@@ -3306,12 +4412,20 @@ chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")
 
 Python Points3D applies nocturne when theme is omitted. R vi_points_3d applies studio when design is omitted. Pass design="nocturne" on the R call for the same paper.
 
-Capability `points3d`. Fixture `surf`. API: `Points3D`.
+Capability `points3d`. API: `Points3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+surf = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
+    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
+    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
+})
+print(surf)
 chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")
 ```
 
@@ -3323,6 +4437,11 @@ chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
+print(surf)
 chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")
 ```
 
@@ -3339,12 +4458,16 @@ chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")
 
 path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices. Python Path3D applies nocturne when theme is omitted. R vi_path_3d applies studio when design is omitted.
 
-Capability `path3d`. Fixture `path_course`. API: `Path3D`.
+Capability `path3d`. API: `Path3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+path_course = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0], "y": [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0], "z": [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5], "path": ["east", "east", "east", "east", "west", "west", "west"], "step": [3, 1, 2, 4, 2, 1, 3]})
+print(path_course)
 chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")
 ```
 
@@ -3356,6 +4479,11 @@ chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="ste
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+path_course <- data.table(x=c(0,1,2,3,0,1,2), y=c(0,1,1,0,2,2,3), z=c(0,2,1,0.5,1,2.5,1.5), path=c("east","east","east","east","west","west","west"), step=c(3,1,2,4,2,1,3))
+print(path_course)
 chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")
 ```
 
@@ -3372,12 +4500,16 @@ chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step",
 
 Python Vectors3D applies nocturne when theme is omitted. R vi_vectors_3d applies studio when design is omitted. Pass design="nocturne" on the R call for the same paper.
 
-Capability `vectors3d`. Fixture `vecs`. API: `Vectors3D`.
+Capability `vectors3d`. API: `Vectors3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+vecs = pl.DataFrame({"x": [0.0, 0.0, 0.0], "y": [0.0, 0.0, 0.0], "z": [0.0, 0.0, 0.0], "xend": [2.0, 1.0, 1.2], "yend": [1.0, 2.0, 0.4], "zend": [0.4, 0.2, 1.5]})
+print(vecs)
 chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")
 ```
 
@@ -3389,6 +4521,11 @@ chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", z
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+vecs <- data.table(x=c(0,0,0), y=c(0,0,0), z=c(0,0,0), xend=c(2,1,1.2), yend=c(1,2,0.4), zend=c(0.4,0.2,1.5))
+print(vecs)
 chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")
 ```
 
@@ -3405,12 +4542,20 @@ chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend
 
 The board is the supplied grid plus the cuts at the first x and the first y. Absent cells stay gaps.
 
-Capability `surface-views`. Fixture `surf`. API: `SurfaceViews`.
+Capability `surface-views`. API: `SurfaceViews`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+surf = pl.DataFrame({
+    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
+    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
+    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
+})
+print(surf)
 chart = vi.SurfaceViews(data=surf, x="x", y="y", z="z")
 ```
 
@@ -3422,6 +4567,11 @@ chart = vi.SurfaceViews(data=surf, x="x", y="y", z="z")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
+print(surf)
 chart <- SurfaceViews(surf, x="x", y="y", z="z")
 ```
 
@@ -3445,12 +4595,16 @@ Each bar is a supplied x, y, and signed height. Duplicate positions are refused.
 <details>
 <summary>Supplied heights</summary>
 
-Capability `bar3d`. Fixture `bars3d`. API: `Bar3D`.
+Capability `bar3d`. API: `Bar3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
+print(bars3d)
 chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights")
 ```
 
@@ -3462,6 +4616,11 @@ chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+print(bars3d)
 chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights")
 ```
 
@@ -3476,12 +4635,16 @@ chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights")
 <details>
 <summary>Named bars</summary>
 
-Capability `bar3d`. Fixture `bars3d`. API: `Bar3D`.
+Capability `bar3d`. API: `Bar3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
+print(bars3d)
 chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", id="name", title="Heights")
 ```
 
@@ -3493,6 +4656,11 @@ chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", id="name", title="Heights")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+print(bars3d)
 chart <- Bar3D(bars3d, x="x", y="y", z="z", id="name", title="Heights")
 ```
 
@@ -3509,12 +4677,16 @@ chart <- Bar3D(bars3d, x="x", y="y", z="z", id="name", title="Heights")
 
 The picture is a WebGL view. A static image export of the GL layer can be blank in some browsers; the page itself is the chart.
 
-Capability `bar3d`. Fixture `bars3d`. API: `Bar3D`.
+Capability `bar3d`. API: `Bar3D`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
+print(bars3d)
 chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")
 ```
 
@@ -3526,6 +4698,11 @@ chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights", theme="edito
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+print(bars3d)
 chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")
 ```
 
@@ -3559,13 +4736,21 @@ Nodes and links are the rows you supply. A zero weight stays zero. Nothing is ba
 <details>
 <summary>Supplied routes</summary>
 
-Capability `network`. Fixture `nodes`. API: `Network`.
+The node id is the structural identity. source and target on a link must be those ids. value is the supplied crate count on that route.
+
+Capability `network`. API: `Network`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Network(nodes, links, title="Links")
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
+chart = vi.Network(nodes, links, title="Cafe routes")
 ```
 
 ![Supplied routes, Python / Polars](man/figures/readme-m6/network-minimal-py.png)
@@ -3576,7 +4761,14 @@ chart = vi.Network(nodes, links, title="Links")
 <summary>R / data.table</summary>
 
 ```r
-chart <- Network(nodes, links, title="Links")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
+chart <- Network(nodes, links, title="Cafe routes")
 ```
 
 ![Supplied routes, R / data.table](man/figures/readme-m6/network-minimal-r.png)
@@ -3590,12 +4782,18 @@ chart <- Network(nodes, links, title="Links")
 <details>
 <summary>Weights on a circle</summary>
 
-Capability `network`. Fixture `nodes`. API: `Network`.
+Capability `network`. API: `Network`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
 chart = vi.Network(nodes, links, value="value", layout="circular", title="Links")
 ```
 
@@ -3607,6 +4805,13 @@ chart = vi.Network(nodes, links, value="value", layout="circular", title="Links"
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
 chart <- Network(nodes, links, weight="value", layout="circular", title="Links")
 ```
 
@@ -3621,13 +4826,19 @@ chart <- Network(nodes, links, weight="value", layout="circular", title="Links")
 <details>
 <summary>Sankey</summary>
 
-Capability `sankey`. Fixture `links`. API: `Sankey`.
+source, target, and value are the supplied flow. Dock sends 12 to Storage. Storage sends 8, 6, and 3 onward, which is 17. The chart draws each link and does not balance the node.
+
+Capability `sankey`. API: `Sankey`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Sankey(data=links, source="source", target="target", value="value", title="Flow")
+import polars as pl
+import visualization_intelligence as vi
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(links)
+chart = vi.Sankey(data=links, source="source", target="target", value="value", title="Crate flow")
 ```
 
 ![Sankey, Python / Polars](man/figures/readme-m6/sankey-advanced-py.png)
@@ -3638,7 +4849,12 @@ chart = vi.Sankey(data=links, source="source", target="target", value="value", t
 <summary>R / data.table</summary>
 
 ```r
-chart <- Sankey(links, source="source", target="target", value="value", title="Flow")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(links)
+chart <- Sankey(links, source="source", target="target", value="value", title="Crate flow")
 ```
 
 ![Sankey, R / data.table](man/figures/readme-m6/sankey-advanced-r.png)
@@ -3661,15 +4877,21 @@ Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The
 <details>
 <summary>Supplied exchanges</summary>
 
-Every endpoint has to be a node id. A zero mass can sit beside a positive one. A negative mass is refused.
+Each ribbon is one supplied link value. The chart does not add those values into a node total. Every endpoint has to be a node id. A negative mass is refused.
 
-Capability `chord`. Fixture `nodes`. API: `Chord`.
+Capability `chord`. API: `Chord`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Chord(nodes, links, title="Exchanges")
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
+chart = vi.Chord(nodes, links, title="Route mass")
 ```
 
 ![Supplied exchanges, Python / Polars](man/figures/readme-m6/chord-minimal-py.png)
@@ -3680,7 +4902,14 @@ chart = vi.Chord(nodes, links, title="Exchanges")
 <summary>R / data.table</summary>
 
 ```r
-chart <- Chord(nodes, links, title="Exchanges")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
+chart <- Chord(nodes, links, title="Route mass")
 ```
 
 ![Supplied exchanges, R / data.table](man/figures/readme-m6/chord-minimal-r.png)
@@ -3696,12 +4925,18 @@ chart <- Chord(nodes, links, title="Exchanges")
 
 hm-a and hm-b are both Harbor to Market. Distinct edge ids keep them as two ribbons. The chart does not add 12 and 4.
 
-Capability `chord`. Fixture `chord_edges`. API: `Chord`.
+Capability `chord`. API: `Chord`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+chord_nodes = pl.DataFrame({"id": ["Harbor", "Market", "Garden"], "label": ["Harbor", "Market", "Garden"]})
+chord_edges = pl.DataFrame({"edge": ["hm-a", "hm-b", "mg", "gh"], "source": ["Harbor", "Harbor", "Market", "Garden"], "target": ["Market", "Market", "Garden", "Harbor"], "value": [12.0, 4.0, 9.0, 7.0]})
+print(chord_nodes)
+print(chord_edges)
 chart = vi.Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchanges")
 ```
 
@@ -3713,6 +4948,13 @@ chart = vi.Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchan
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+chord_nodes <- data.table(id=c("Harbor","Market","Garden"), label=c("Harbor","Market","Garden"))
+chord_edges <- data.table(edge=c("hm-a","hm-b","mg","gh"), source=c("Harbor","Harbor","Market","Garden"), target=c("Market","Market","Garden","Harbor"), value=c(12,4,9,7))
+print(chord_nodes)
+print(chord_edges)
 chart <- Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchanges")
 ```
 
@@ -3729,12 +4971,18 @@ chart <- Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchange
 
 Python names the installed design with theme=. R Chord takes design= for that same name. group and display are refused. Build each chord, then compose with Display.
 
-Capability `chord`. Fixture `nodes`. API: `Chord`.
+Capability `chord`. API: `Chord`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
 chart = vi.Chord(nodes, links, title="Exchanges", theme="editorial")
 ```
 
@@ -3746,6 +4994,13 @@ chart = vi.Chord(nodes, links, title="Exchanges", theme="editorial")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
 chart <- Chord(nodes, links, title="Exchanges", design="editorial")
 ```
 
@@ -3764,18 +5019,29 @@ chart <- Chord(nodes, links, title="Exchanges", design="editorial")
 <details>
 <summary>Treemap and sunburst</summary>
 
-Area and angle are the supplied value. roots must name every parentless id. Child values may not exceed the parent. These charts are not partitioned by group: splitting the table would drop parents.
+id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
 <details>
 <summary>Treemap</summary>
 
-Capability `treemap`. Fixture `tree`. API: `Treemap`.
+Menu is 240. Drinks and Food are 90 and 80. Those children sum to 170, which is below the parent, and the chart still draws 240. Espresso and Tea are 40 and 28 under Drinks. Pastry and Lunch are 32 and 36 under Food.
+
+Capability `treemap`. API: `Treemap`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree")
+import polars as pl
+import visualization_intelligence as vi
+tree = pl.DataFrame({
+    "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
+    "value": [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
+    "label": ["Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch"],
+})
+print(tree)
+chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Shelf area")
 ```
 
 ![Treemap, Python / Polars](man/figures/readme-m6/treemap-minimal-py.png)
@@ -3786,7 +5052,12 @@ chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree")
 <summary>R / data.table</summary>
 
 ```r
-chart <- Treemap(tree, roots="root", label="label", title="Tree")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(240,90,80,40,28,32,36), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
+print(tree)
+chart <- Treemap(tree, roots="root", label="label", title="Shelf area")
 ```
 
 ![Treemap, R / data.table](man/figures/readme-m6/treemap-minimal-r.png)
@@ -3800,12 +5071,21 @@ chart <- Treemap(tree, roots="root", label="label", title="Tree")
 <details>
 <summary>Sunburst</summary>
 
-Capability `sunburst`. Fixture `tree`. API: `Sunburst`.
+Capability `sunburst`. API: `Sunburst`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+tree = pl.DataFrame({
+    "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
+    "value": [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
+    "label": ["Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch"],
+})
+print(tree)
 chart = vi.Sunburst(data=tree, roots=["root"], label="label", title="Rings")
 ```
 
@@ -3817,6 +5097,11 @@ chart = vi.Sunburst(data=tree, roots=["root"], label="label", title="Rings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(240,90,80,40,28,32,36), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
+print(tree)
 chart <- Sunburst(tree, roots="root", label="label", title="Rings")
 ```
 
@@ -3831,12 +5116,21 @@ chart <- Sunburst(tree, roots="root", label="label", title="Rings")
 <details>
 <summary>Treemap with a native tooltip</summary>
 
-Capability `treemap`. Fixture `tree`. API: `Treemap`.
+Capability `treemap`. API: `Treemap`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+tree = pl.DataFrame({
+    "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
+    "value": [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
+    "label": ["Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch"],
+})
+print(tree)
 chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", native={"tooltip": {"formatter": "{b}: {c}"}})
 ```
 
@@ -3848,6 +5142,11 @@ chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", nativ
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(240,90,80,40,28,32,36), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
+print(tree)
 chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(tooltip=list(formatter="{b}: {c}")))
 ```
 
@@ -3866,18 +5165,29 @@ chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(to
 <details>
 <summary>Tree</summary>
 
-Parent links are supplied. A missing parent is a root. Node values are annotations, not subtree totals. The layout is orthogonal or radial.
+id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
 
 <details>
 <summary>Parent links</summary>
 
-Capability `tree`. Fixture `tree`. API: `Tree`.
+Owner is 1. The espresso bar is 4 and the lunch line is 5. Those annotations are not added into the owner. A cycle or a parent that is not in the table is refused.
+
+Capability `tree`. API: `Tree`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", title="Menu")
+import polars as pl
+import visualization_intelligence as vi
+org = pl.DataFrame({
+    "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
+    "label": ["Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station", "Pastry bench", "Lunch line"],
+    "value": [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
+})
+print(org)
+chart = vi.Tree(data=org, id="id", parent="parent", label="label", value="value", title="Cafe roles")
 ```
 
 ![Parent links, Python / Polars](man/figures/readme-m6/tree-minimal-py.png)
@@ -3888,7 +5198,12 @@ chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value
 <summary>R / data.table</summary>
 
 ```r
-chart <- Tree(tree, id="id", parent="parent", label="label", value="value", title="Menu")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+org <- data.table(id=c("owner","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"owner","owner","drinks","drinks","food","food"), label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"), value=c(1,1,1,4,2,3,5))
+print(org)
+chart <- Tree(org, id="id", parent="parent", label="label", value="value", title="Cafe roles")
 ```
 
 ![Parent links, R / data.table](man/figures/readme-m6/tree-minimal-r.png)
@@ -3902,13 +5217,22 @@ chart <- Tree(tree, id="id", parent="parent", label="label", value="value", titl
 <details>
 <summary>Top to bottom</summary>
 
-Capability `tree`. Fixture `tree`. API: `Tree`.
+Capability `tree`. API: `Tree`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", orient="TB", title="Menu")
+import polars as pl
+import visualization_intelligence as vi
+org = pl.DataFrame({
+    "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
+    "label": ["Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station", "Pastry bench", "Lunch line"],
+    "value": [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
+})
+print(org)
+chart = vi.Tree(data=org, id="id", parent="parent", label="label", value="value", orient="TB", title="Cafe roles")
 ```
 
 ![Top to bottom, Python / Polars](man/figures/readme-m6/tree-common-py.png)
@@ -3919,7 +5243,12 @@ chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value
 <summary>R / data.table</summary>
 
 ```r
-chart <- Tree(tree, id="id", parent="parent", label="label", value="value", orient="TB", title="Menu")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+org <- data.table(id=c("owner","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"owner","owner","drinks","drinks","food","food"), label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"), value=c(1,1,1,4,2,3,5))
+print(org)
+chart <- Tree(org, id="id", parent="parent", label="label", value="value", orient="TB", title="Cafe roles")
 ```
 
 ![Top to bottom, R / data.table](man/figures/readme-m6/tree-common-r.png)
@@ -3933,15 +5262,24 @@ chart <- Tree(tree, id="id", parent="parent", label="label", value="value", orie
 <details>
 <summary>Radial layout</summary>
 
-orient is LR, RL, TB, or BT. layout is orthogonal or radial. A cycle or a parent that is not in the table is refused.
+orient is LR, RL, TB, or BT. layout is orthogonal or radial.
 
-Capability `tree`. Fixture `tree`. API: `Tree`.
+Capability `tree`. API: `Tree`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value", layout="radial", title="Menu", theme="editorial")
+import polars as pl
+import visualization_intelligence as vi
+org = pl.DataFrame({
+    "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
+    "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
+    "label": ["Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station", "Pastry bench", "Lunch line"],
+    "value": [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
+})
+print(org)
+chart = vi.Tree(data=org, id="id", parent="parent", label="label", value="value", layout="radial", title="Cafe roles", theme="editorial")
 ```
 
 ![Radial layout, Python / Polars](man/figures/readme-m6/tree-advanced-py.png)
@@ -3952,7 +5290,12 @@ chart = vi.Tree(data=tree, id="id", parent="parent", label="label", value="value
 <summary>R / data.table</summary>
 
 ```r
-chart <- Tree(tree, id="id", parent="parent", label="label", value="value", layout="radial", title="Menu", theme="editorial")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+org <- data.table(id=c("owner","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"owner","owner","drinks","drinks","food","food"), label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"), value=c(1,1,1,4,2,3,5))
+print(org)
+chart <- Tree(org, id="id", parent="parent", label="label", value="value", layout="radial", title="Cafe roles", theme="editorial")
 ```
 
 ![Radial layout, R / data.table](man/figures/readme-m6/tree-advanced-r.png)
@@ -3977,12 +5320,18 @@ A scene places the supplied process. Relationship endpoints must exist on the no
 
 Layered placement is display geometry from the links. It is not a supplied coordinate.
 
-Capability `scene`. Fixture `nodes`. API: `Scene`.
+Capability `scene`. API: `Scene`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
 chart = vi.Scene(nodes, links, layout="layered", title="Scene")
 ```
 
@@ -3994,6 +5343,13 @@ chart = vi.Scene(nodes, links, layout="layered", title="Scene")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
 chart <- Scene(nodes, links, layout="layered", title="Scene")
 ```
 
@@ -4008,12 +5364,18 @@ chart <- Scene(nodes, links, layout="layered", title="Scene")
 <details>
 <summary>Circular layout</summary>
 
-Capability `scene`. Fixture `nodes`. API: `Scene`.
+Capability `scene`. API: `Scene`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
 chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")
 ```
 
@@ -4025,6 +5387,13 @@ chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
 chart <- Scene(nodes, links, layout="circular", title="Scene")
 ```
 
@@ -4041,12 +5410,18 @@ chart <- Scene(nodes, links, layout="circular", title="Scene")
 
 Python's omitted layout is force when x and y are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise.
 
-Capability `scene`. Fixture `nodes`. API: `Scene`.
+Capability `scene`. API: `Scene`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(nodes)
+print(links)
 chart = vi.Scene(nodes, links, value="value", layout="force", title="Scene")
 ```
 
@@ -4058,6 +5433,13 @@ chart = vi.Scene(nodes, links, value="value", layout="force", title="Scene")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(nodes)
+print(links)
 chart <- Scene(nodes, links, layout="force", title="Scene")
 ```
 
@@ -4074,12 +5456,18 @@ chart <- Scene(nodes, links, layout="force", title="Scene")
 
 Supplied layout keeps the x and y on the node table. R reads those columns. Python names them with x and y.
 
-Capability `scene`. Fixture `scene_nodes`. API: `Scene`.
+Capability `scene`. API: `Scene`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+scene_nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"], "x": [0.0, 1.0, 2.0, 2.0, 3.0, 4.0, 4.0], "y": [0.0, 0.0, 1.0, -1.0, 1.0, -1.0, 0.0]})
+links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+print(scene_nodes)
+print(links)
 chart = vi.Scene(scene_nodes, links, x="x", y="y", layout="supplied", title="Scene")
 ```
 
@@ -4091,6 +5479,13 @@ chart = vi.Scene(scene_nodes, links, x="x", y="y", layout="supplied", title="Sce
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+scene_nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"), x=c(0,1,2,2,3,4,4), y=c(0,0,1,-1,1,-1,0))
+links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
+print(scene_nodes)
+print(links)
 chart <- Scene(scene_nodes, links, layout="supplied", title="Scene")
 ```
 
@@ -4124,12 +5519,16 @@ Each row is one supplied day and one supplied value. Missing days stay missing. 
 <details>
 <summary>Supplied days</summary>
 
-Capability `calendar`. Fixture `calendar_days`. API: `Calendar`.
+Capability `calendar`. API: `Calendar`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+print(calendar_days)
 chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January")
 ```
 
@@ -4141,6 +5540,11 @@ chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
+print(calendar_days)
 chart <- Calendar(calendar_days, date="day", value="n", title="January")
 ```
 
@@ -4157,12 +5561,16 @@ chart <- Calendar(calendar_days, date="day", value="n", title="January")
 
 date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty.
 
-Capability `calendar`. Fixture `calendar_days`. API: `Calendar`.
+Capability `calendar`. API: `Calendar`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+print(calendar_days)
 chart = vi.Calendar(data=calendar_days, date="day", value="n", date_range=["2026-01-01", "2026-01-31"], title="January", theme="editorial")
 ```
 
@@ -4174,6 +5582,11 @@ chart = vi.Calendar(data=calendar_days, date="day", value="n", date_range=["2026
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
+print(calendar_days)
 chart <- Calendar(calendar_days, date="day", value="n", date_range=c("2026-01-01", "2026-01-31"), title="January", theme="editorial")
 ```
 
@@ -4188,12 +5601,16 @@ chart <- Calendar(calendar_days, date="day", value="n", date_range=c("2026-01-01
 <details>
 <summary>A native cell size</summary>
 
-Capability `calendar`. Fixture `calendar_days`. API: `Calendar`.
+Capability `calendar`. API: `Calendar`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+print(calendar_days)
 chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January", native={"calendar": {"cellSize": [18, 18]}})
 ```
 
@@ -4205,6 +5622,11 @@ chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January", 
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
+print(calendar_days)
 chart <- Calendar(calendar_days, date="day", value="n", title="January", native=list(calendar=list(cellSize=list(18, 18))))
 ```
 
@@ -4230,12 +5652,18 @@ The single display is one directed graph, including a self-loop. The board displ
 
 Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display="single".
 
-Capability `transitions`. Fixture `states`. API: `Transitions`, `TransitionGraph`.
+Capability `transitions`. API: `Transitions`, `TransitionGraph`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
+trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
+print(states)
+print(trans)
 chart = vi.Transitions(states, trans, value="value", title="States")
 ```
 
@@ -4247,6 +5675,13 @@ chart = vi.Transitions(states, trans, value="value", title="States")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
+trans_r <- data.table(from=c("a","b","c","b","c"), to=c("b","c","d","b","b"), value=c(8,6,5,2,1))
+print(states)
+print(trans_r)
 chart <- Transitions(states, trans_r, display="single")
 ```
 
@@ -4263,12 +5698,18 @@ chart <- Transitions(states, trans_r, display="single")
 
 display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views.
 
-Capability `transitions`. Fixture `states`. API: `TransitionBoard`, `Transitions`.
+Capability `transitions`. API: `TransitionBoard`, `Transitions`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
+trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
+print(states)
+print(trans)
 chart = vi.Transitions(states, trans, value="value", display="board", title="States")
 ```
 
@@ -4280,6 +5721,13 @@ chart = vi.Transitions(states, trans, value="value", display="board", title="Sta
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
+trans_r <- data.table(from=c("a","b","c","b","c"), to=c("b","c","d","b","b"), value=c(8,6,5,2,1))
+print(states)
+print(trans_r)
 chart <- Transitions(states, trans_r, display="board")
 ```
 
@@ -4296,12 +5744,18 @@ chart <- Transitions(states, trans_r, display="board")
 
 focus must be a supplied state id. On a board, the same argument highlights that state in the views.
 
-Capability `transitions`. Fixture `states`. API: `Transitions`.
+Capability `transitions`. API: `Transitions`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
+trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
+print(states)
+print(trans)
 chart = vi.Transitions(states, trans, value="value", focus="a", title="States")
 ```
 
@@ -4313,6 +5767,13 @@ chart = vi.Transitions(states, trans, value="value", focus="a", title="States")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
+trans_r <- data.table(from=c("a","b","c","b","c"), to=c("b","c","d","b","b"), value=c(8,6,5,2,1))
+print(states)
+print(trans_r)
 chart <- Transitions(states, trans_r, display="single", focus="a")
 ```
 
@@ -4329,12 +5790,18 @@ chart <- Transitions(states, trans_r, display="single", focus="a")
 
 The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot.
 
-Capability `transitions`. Fixture `states`. API: `Transitions`, `open_chart`, `vi_open`.
+Capability `transitions`. API: `Transitions`, `open_chart`, `vi_open`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
+trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
+print(states)
+print(trans)
 import tempfile
 from pathlib import Path
 chart = vi.Transitions(states, trans, value="value", title="States")
@@ -4351,6 +5818,13 @@ chart = vi.open_chart(folder / "states.vi")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
+trans_r <- data.table(from=c("a","b","c","b","c"), to=c("b","c","d","b","b"), value=c(8,6,5,2,1))
+print(states)
+print(trans_r)
 chart <- Transitions(states, trans_r, display="single")
 folder <- tempfile()
 dir.create(folder)
@@ -4379,13 +5853,24 @@ Playback walks supplied states. time and keys are required. The player does not 
 <details>
 <summary>Supplied states</summary>
 
-Capability `evolution`. Fixture `evo`. API: `Evolution`.
+t is the supplied state, 0 through 3. id is Harbor, Market, or Garden. x and y are the supplied position in that state. The player does not insert a state between them.
+
+Capability `evolution`. API: `Evolution`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
-chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States")
+import polars as pl
+import visualization_intelligence as vi
+evo = pl.DataFrame({
+    "t": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+    "id": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "x": [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+    "y": [12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0, 30.0, 21.0],
+})
+print(evo)
+chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="Counter positions")
 ```
 
 ![Supplied states, Python / Polars](man/figures/readme-m6/evolution-minimal-py.png)
@@ -4396,7 +5881,12 @@ chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="States"
 <summary>R / data.table</summary>
 
 ```r
-chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+evo <- data.table(t=c(0,0,0,1,1,1,2,2,2,3,3,3), id=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6), y=c(12,18,9,20,16,14,28,22,18,24,30,21))
+print(evo)
+chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="Counter positions")
 ```
 
 ![Supplied states, R / data.table](man/figures/readme-m6/evolution-minimal-r.png)
@@ -4410,12 +5900,21 @@ chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")
 <details>
 <summary>A bar player with a slower interval</summary>
 
-Capability `evolution`. Fixture `evo`. API: `Evolution`.
+Capability `evolution`. API: `Evolution`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+evo = pl.DataFrame({
+    "t": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+    "id": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "x": [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+    "y": [12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0, 30.0, 21.0],
+})
+print(evo)
 chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")
 ```
 
@@ -4427,6 +5926,11 @@ chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", type="bar", in
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+evo <- data.table(t=c(0,0,0,1,1,1,2,2,2,3,3,3), id=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6), y=c(12,18,9,20,16,14,28,22,18,24,30,21))
+print(evo)
 chart <- Evolution(evo, x="x", y="y", time="t", keys="id", type="bar", interval=1500, title="States")
 ```
 
@@ -4443,12 +5947,22 @@ chart <- Evolution(evo, x="x", y="y", time="t", keys="id", type="bar", interval=
 
 emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only.
 
-Capability `evolution`. Fixture `panel`. API: `Evolution`.
+Capability `evolution`. API: `Evolution`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+panel = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0],
+    "plan": [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0],
+    "scenario": ["base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"],
+})
+print(panel)
 chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")
 ```
 
@@ -4460,6 +5974,11 @@ chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="reg
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
+print(panel)
 chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", scenario="scenario", emphasize="change", title="Takings")
 ```
 
@@ -4485,12 +6004,22 @@ A world binds one supplied table to ordinary chart templates and returns a displ
 
 This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios.
 
-Capability `world`. Fixture `panel`. API: `World`.
+Capability `world`. API: `World`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+panel = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0],
+    "plan": [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0],
+    "scenario": ["base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"],
+})
+print(panel)
 base = panel.filter(pl.col("scenario") == "base")
 chart = vi.World(base, vi.Lines(data=base, x="region", y="amount", title="Takings"), vi.Bars(data=base, x="region", y="plan", title="Plan"), time="month", keys="region")
 ```
@@ -4503,6 +6032,11 @@ chart = vi.World(base, vi.Lines(data=base, x="region", y="amount", title="Taking
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
+print(panel)
 base <- panel[scenario == "base"]
 chart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Bars(base, x="region", y="plan", title="Plan"), time="month", keys="region")
 ```
@@ -4518,12 +6052,22 @@ chart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Ba
 <details>
 <summary>Two scenarios</summary>
 
-Capability `world`. Fixture `panel`. API: `World`.
+Capability `world`. API: `World`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+panel = pl.DataFrame({
+    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
+    "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
+    "amount": [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0],
+    "plan": [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0],
+    "scenario": ["base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "base", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"],
+})
+print(panel)
 chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Takings"), vi.Bars(data=panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
 ```
 
@@ -4535,6 +6079,11 @@ chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Taki
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
+print(panel)
 chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Takings"), Bars(panel, x="region", y="plan", title="Plan"), time="month", keys="region", scenario="scenario", columns=2)
 ```
 
@@ -4551,12 +6100,30 @@ chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Takings"), 
 
 The guide reads the first supplied observation of each state. It does not add a state.
 
-Capability `world`. Fixture `guide_frame`. API: `World`.
+Capability `world`. API: `World`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+guide_frame = pl.DataFrame({
+    "t": [1, 2, 3],
+    "id": ["a", "a", "a"],
+    "x": [0.0, 1.0, 2.0],
+    "y": [3.0, 5.0, 4.0],
+    "heading": ["Open", "Next", "Later"],
+    "note": ["Start", "Middle", "Close"],
+    "xmin": [0.0, 0.0, 0.0],
+    "xmax": [3.0, 3.0, 3.0],
+    "ymin": [0.0, 0.0, 0.0],
+    "ymax": [8.0, 8.0, 8.0],
+    "px": [0.0, 1.0, 2.0],
+    "py": [3.0, 5.0, 4.0],
+    "plabel": ["A", "A", "A"],
+})
+print(guide_frame)
 chart = vi.World(guide_frame, vi.Points(data=guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide={"heading": "heading", "text": "note", "xlim": ["xmin", "xmax"], "ylim": ["ymin", "ymax"], "point": ["px", "py", "plabel"]})
 ```
 
@@ -4568,6 +6135,11 @@ chart = vi.World(guide_frame, vi.Points(data=guide_frame, x="x", y="y", title="P
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+guide_frame <- data.table(t=c(1,2,3), id=c("a","a","a"), x=c(0,1,2), y=c(3,5,4), heading=c("Open","Next","Later"), note=c("Start","Middle","Close"), xmin=c(0,0,0), xmax=c(3,3,3), ymin=c(0,0,0), ymax=c(8,8,8), px=c(0,1,2), py=c(3,5,4), plabel=c("A","A","A"))
+print(guide_frame)
 chart <- vi_world(guide_frame, Points(guide_frame, x="x", y="y", title="Position"), time="t", keys="id", guide=list(heading="heading", text="note", xlim=c("xmin", "xmax"), ylim=c("ymin", "ymax"), point=c("px", "py", "plabel")))
 ```
 
@@ -4591,8 +6163,6 @@ group and display on a constructor build series or one chart per group. Display,
 
 [Display, tabs, and sections](#composition)
 
-<a id="composition"></a>
-
 <details>
 <summary>Display, tabs, and sections</summary>
 
@@ -4601,12 +6171,20 @@ Display places charts you already built. Tabs and sections keep those same chart
 <details>
 <summary>Two charts</summary>
 
-Capability `display`. Fixture `sales`. API: `Display`.
+Capability `display`. API: `Display`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), columns=2, titles=["Takings", "Plan"])
 ```
 
@@ -4618,6 +6196,11 @@ chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Takings"),
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan"), columns=2)
 ```
 
@@ -4632,12 +6215,20 @@ chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sale
 <details>
 <summary>A named layout</summary>
 
-Capability `display`. Fixture `sales`. API: `Display`.
+Capability `display`. API: `Display`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
 ```
 
@@ -4649,6 +6240,11 @@ chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takin
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
 ```
 
@@ -4665,12 +6261,20 @@ chart <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side
 
 This edits placement on the retained display. The charts stay the same objects. A page that is already open changes through live.relayout or vi_relayout(..., session=), which needs that session.
 
-Capability `display`. Fixture `sales`. API: `Display`, `relayout`, `vi_relayout`.
+Capability `display`. API: `Display`, `relayout`, `vi_relayout`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 board = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takings"), side=vi.Bars(data=sales, x="month", y="plan", title="Plan"), layout=["main main side"], widths=[1, 1, 1])
 chart = board.relayout(layout=["main", "side"], widths=None)
 ```
@@ -4683,6 +6287,11 @@ chart = board.relayout(layout=["main", "side"], widths=None)
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 board <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side=Bars(sales, x="month", y="plan", title="Plan"), layout=c("main main side"), widths=c(1, 1, 1))
 chart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)
 ```
@@ -4700,12 +6309,20 @@ chart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)
 
 Python edit_view also accepts a zero-based index. R vi_edit_view accepts a one-based index or a title path.
 
-Capability `display`. Fixture `sales`. API: `Tabs`, `Sections`.
+Capability `display`. API: `Tabs`, `Sections`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Tabs(vi.Lines(data=sales, x="month", y="amount", title="Takings"), vi.Bars(data=sales, x="month", y="plan", title="Plan"), titles=["Takings", "Plan"])
 chart = chart.edit_view("Takings", y_label="Takings")
 ```
@@ -4718,6 +6335,11 @@ chart = chart.edit_view("Takings", y_label="Takings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- vi_tabs(list(Lines(sales, x="month", y="amount", title="Takings"), Bars(sales, x="month", y="plan", title="Plan")), titles=c("Takings", "Plan"))
 chart <- vi_edit_view(chart, list("Takings"), y_label="Takings")
 ```
@@ -4754,12 +6376,20 @@ The same chart object is what you customize, save, and reopen.
 
 Python LiveSession.select uses the tokens from selection_keys. R vi_select sends the supplied key, such as a month name, through a live proxy. The archive is the editable file. The HTML file is a snapshot.
 
-Capability `lifecycle`. Fixture `sales`. API: `Lines`, `customize`, `navigate`, `selection_keys`, `save`, `open_chart`, `export`, `vi_save`, `vi_open`, `vi_navigate`, `vi_selection`.
+Capability `lifecycle`. API: `Lines`, `customize`, `navigate`, `selection_keys`, `save`, `open_chart`, `export`, `vi_save`, `vi_open`, `vi_navigate`, `vi_selection`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 import tempfile
 from pathlib import Path
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", keys="month")
@@ -4782,6 +6412,11 @@ chart.export(folder / "amounts.html")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 chart <- vi_customize(chart, title="Revised takings", x_label="Month", y_label="Takings", zoom=TRUE)
 chart <- vi_navigate(chart, x=c(0, 60))
@@ -4806,14 +6441,17 @@ vi_save(chart, file.path(folder, "amounts.html"))
 <details>
 <summary>Ask what the library can draw</summary>
 
-Capability `discovery`. Fixture `none`. API: `discover`, `capabilities`, `vi_discover`, `vi_capabilities`.
+Capability `discovery`. API: `discover`, `capabilities`, `vi_discover`, `vi_capabilities`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
 guide = vi.discover()
 cards = vi.discover("compare amounts across regions", limit=3)
+print(cards)
 catalog = vi.capabilities("line")
 ```
 
@@ -4823,8 +6461,12 @@ catalog = vi.capabilities("line")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
 guide <- vi_discover()
 cards <- vi_discover("compare amounts across regions", limit=3, executable=TRUE, compact=TRUE)
+print(cards)
 catalog <- vi_capabilities(search="line")
 ```
 
@@ -4839,12 +6481,20 @@ catalog <- vi_capabilities(search="line")
 
 This is the pass-through for a name the basis tables do not list. Ordinary titles, labels, legends, and zoom use customize. Known ECharts fields use native with their real names, as in the chart examples.
 
-Capability `config`. Fixture `sales`. API: `config_parameters`, `config_parameter`, `config_diagnose`, `vi_config_parameters`, `vi_config_parameter`.
+Capability `config`. API: `config_parameters`, `config_parameter`, `config_diagnose`, `vi_config_parameters`, `vi_config_parameter`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 lines = vi.config_parameters("lines")
 title = vi.config_parameter("vi:title")
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", native={"viReadmeProbe": True})
@@ -4858,6 +6508,11 @@ diagnosis = vi.config_diagnose(chart.option)
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 lines <- vi_config_parameters("lines")
 title <- vi_config_parameter("vi:title")
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", native=list(viReadmeProbe=TRUE))
@@ -4873,14 +6528,22 @@ diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 <details>
 <summary>Use an installed theme by name</summary>
 
-Omitting theme and design applies nocturne. Naming theme="nocturne" is the same installed design. Legacy presets report, midnight, paper, and presentation are accepted when you pass them. They are not the omitted-argument first call. studio is one registry theme, not the default.
+Omitting theme and design applies nocturne. Naming theme="nocturne" is the same installed design. R also accepts the older presets report, midnight, paper, and presentation when you pass them. Python raises VI_DESIGN for those four names. studio is one registry theme, not the default.
 
-Capability `theme`. Fixture `sales`. API: `theme`, `designs`, `Lines`, `vi_theme`, `vi_designs`.
+Capability `theme`. API: `theme`, `designs`, `Lines`, `vi_theme`, `vi_designs`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 installed = list(vi.designs().inspect())
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ```
@@ -4893,6 +6556,11 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", the
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 installed <- names(vi_designs()$entries)
 chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="nocturne")
 ```
@@ -4910,12 +6578,20 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="noc
 
 Python chart.update replaces the retained table and keeps the recipe. R vi_update does that through a live proxy. Without a session, build the chart again from the revised table. Adding 1 is part of this example. The chart does not add it.
 
-Capability `update`. Fixture `sales`. API: `update`, `vi_update`.
+Capability `update`. API: `update`, `vi_update`.
 
 <details>
 <summary>Python / Polars</summary>
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
+    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
+})
+print(sales)
 chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 revised = sales.with_columns(pl.col("amount") + 1)
 chart = chart.update(revised, title="Revised takings")
@@ -4929,11 +6605,59 @@ chart = chart.update(revised, title="Revised takings")
 <summary>R / data.table</summary>
 
 ```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
+print(sales)
 revised <- copy(sales)[, amount := amount + 1]
 chart <- Lines(revised, x="month", y="amount", title="Revised takings")
 ```
 
 ![Replace the table and keep editing, R / data.table](man/figures/readme-m6/update-continue-r.png)
+
+</details>
+
+[Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
+
+</details>
+
+<details>
+<summary>Data-only interval option</summary>
+
+The option keeps the supplied estimates and endpoints. It does not add a tooltip formatter or a renderItem. R data_only_option requires a data.frame. The interactive Forest chart is a different object.
+
+Capability `data_only`. API: `data_only_option`.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+import visualization_intelligence as vi
+forest = pl.DataFrame({
+    "label": ["Adams 2019", "Berg 2020"],
+    "estimate": [1.4, 0.8],
+    "lower": [0.6, 0.1],
+    "upper": [2.2, 1.5],
+})
+print(forest)
+option = vi.data_only_option(forest, kind="interval", label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
+```
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(VisualizationIntelligence)
+library(data.table)
+invisible(vi_config(trust=TRUE))
+forest <- data.table(label=c("Adams 2019","Berg 2020"), estimate=c(1.4,0.8), lower=c(0.6,0.1), upper=c(2.2,1.5))
+print(forest)
+option <- data_only_option(forest, kind="interval", label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
+```
 
 </details>
 
@@ -4960,7 +6684,7 @@ Ordinary customization is `customize` / `vi_customize`: title, axis names, legen
 
 Native customization is the `native` argument. Use a real ECharts field, such as `legend.itemGap` or `tooltip.confine`. Known properties are checked when you ask for a diagnosis. A property the tables do not list stays on the option. The parameter example keeps `viReadmeProbe` for that case only.
 
-The configuration parameter `theme` accepts the legacy presets `report`, `midnight`, `paper`, and `presentation`, or a theme object. Its example value `report` is one of those presets. Omitting `theme` on a short constructor applies `nocturne`. A design-registry name is an argument of that constructor. The installed names are listed in [Themes](#themes).
+The shared basis lists the legacy presets `report`, `midnight`, `paper`, and `presentation`. R accepts those names on `theme=`. Python resolves a theme string through the design registry, which does not include those four names, and raises `VI_DESIGN`. Omitting `theme` on a short constructor applies `nocturne` in both languages. A design-registry name is an argument of that constructor. The installed names are listed in [Themes](#themes).
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
@@ -4970,11 +6694,349 @@ The configuration parameter `theme` accepts the legacy presets `report`, `midnig
 
 Installed design-registry themes: `studio`, `nocturne`, `editorial`, `aurora`, `copper`, `ink`, `laboratory`, `fieldnotes`, `blueprint`, `observatory`, `clinical`, `journal`, `gazette`, `folio`, `atlas`, `letterpress`, `contrast-light`, `contrast-dark`, `signal`, `vellum`, `swiss`, `graphite`, `silence`, `porcelain`, `linen`, `arctic`, `slate`, `velvet`, `ember`, `circuit`, `bauhaus`, `orchid`.
 
-Omit `theme` and both languages apply `nocturne`. Pass `theme="nocturne"`, `theme="studio"`, or any other name from the list above to select it. `vi.theme("name", extends="nocturne")` and `vi_theme("name", extends="nocturne")` derive a reusable theme. `chart.customize(theme="editorial")` and `vi_customize(chart, theme="editorial")` change the theme on the retained chart. Explicit `native` fields are merged after that paint, so a field you set stays.
+Omit `theme` and both languages apply `nocturne`. Pass `theme="nocturne"`, `theme="studio"`, or any other name from the catalog to select it. The same call in R is `theme="studio"` on a short constructor that has that argument. `Ternary`, `Vectors`, and `Chord` take `design=` in R and `theme=` in Python for that same name.
 
-The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepted when you pass them. They are not the omitted-argument first call. `vi_theme()` without `extends` or `colors` still builds one of those four presets. Lower-level R builders such as `vi_treemap()`, `vi_heatmap()`, `vi_sankey()`, `vi_funnel()`, and `vi_gauge()` default to that `vi_theme()` preset. The short constructors apply nocturne when you omit the design, then you can still pass a registry name. Public `Surface3D()` applies nocturne in both languages. R `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` apply studio when `design` is omitted. Python `Points3D`, `Path3D`, and `Vectors3D` apply nocturne.
+Derive a theme with `vi.theme("research", extends="nocturne", colors=["#FFB454", "#67D4BF"], font_size=15)` or `vi_theme("research", extends="nocturne", colors=c("#FFB454", "#67D4BF"), font_size=15)`, then pass that object as `theme=`. `chart.customize(theme="editorial")` and `vi_customize(chart, theme="editorial")` change the theme on a retained chart that accepts it. Explicit `native` fields are merged after that paint, so a field you set stays.
 
-Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md). This README lists the names installed in the package it was built against.
+R `vi_theme()` without `extends` or `colors` still builds one of `report`, `midnight`, `paper`, or `presentation`. Those four names are not registry entries. Lower-level R builders such as `vi_treemap()`, `vi_heatmap()`, `vi_sankey()`, `vi_funnel()`, and `vi_gauge()` default to that `vi_theme()` preset. The short constructors apply nocturne when you omit the design. Public `Surface3D()` applies nocturne in both languages. R `vi_points_3d()`, `vi_path_3d()`, and `vi_vectors_3d()` apply studio when `design` is omitted. Python `Points3D`, `Path3D`, and `Vectors3D` apply nocturne.
+
+The pictures below are one `Bars` chart of the same counter takings and plan, exported from the installed Python package with `theme=` set to each registry name. Mode, style, fill, type, palette, and background are the values on that installed design. R applies the same registry entry. An R short constructor also adds the source subtitle described under language differences, so the toolbox sits lower on that page.
+
+### Light professional
+
+#### `studio`
+
+light professional. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#FAFCFF`.
+
+Palette: `#147D92`, `#AD5426`, `#6A66B5`, `#358068`, `#B95276`, `#707A37`.
+
+Python `theme="studio"`. R `theme="studio"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="studio"`.
+
+![studio](man/figures/readme-m6/theme-studio.png)
+
+#### `journal`
+
+light professional. Fill `flat`. Type `Georgia, serif` at 14. Background `#FFFDF7`.
+
+Palette: `#8D3038`, `#376978`, `#726431`, `#725E90`.
+
+Python `theme="journal"`. R `theme="journal"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="journal"`.
+
+![journal](man/figures/readme-m6/theme-journal.png)
+
+#### `gazette`
+
+light professional. Fill `flat`. Type `Georgia, serif` at 14. Background `#F0EFE9`.
+
+Palette: `#283B45`, `#A14729`, `#5A6835`, `#7A4E68`.
+
+Python `theme="gazette"`. R `theme="gazette"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="gazette"`.
+
+![gazette](man/figures/readme-m6/theme-gazette.png)
+
+#### `folio`
+
+light professional. Fill `flat`. Type `Georgia, serif` at 14. Background `#FAF4EF`.
+
+Palette: `#8D426A`, `#276D67`, `#A45B29`, `#5D5695`.
+
+Python `theme="folio"`. R `theme="folio"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="folio"`.
+
+![folio](man/figures/readme-m6/theme-folio.png)
+
+#### `atlas`
+
+light professional. Fill `flat`. Type `Georgia, serif` at 14. Background `#EEF3EC`.
+
+Palette: `#2B6B58`, `#AF542A`, `#3C6A99`, `#8B5678`.
+
+Python `theme="atlas"`. R `theme="atlas"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="atlas"`.
+
+![atlas](man/figures/readme-m6/theme-atlas.png)
+
+#### `letterpress`
+
+light professional. Fill `flat`. Type `Consolas, monospace` at 14. Background `#F7F1DE`.
+
+Palette: `#5E4630`, `#9B342C`, `#346D66`, `#7A5A8C`.
+
+Python `theme="letterpress"`. R `theme="letterpress"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="letterpress"`.
+
+![letterpress](man/figures/readme-m6/theme-letterpress.png)
+
+#### `contrast-light`
+
+light professional. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#FFFFFF`.
+
+Palette: `#003F77`, `#9C3100`, `#006338`, `#702B91`.
+
+Python `theme="contrast-light"`. R `theme="contrast-light"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="contrast-light"`.
+
+![contrast-light](man/figures/readme-m6/theme-contrast-light.png)
+
+#### `porcelain`
+
+light professional. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#F3F6FF`.
+
+Palette: `#385EA0`, `#AE573D`, `#4B7A69`, `#87549E`.
+
+Python `theme="porcelain"`. R `theme="porcelain"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="porcelain"`.
+
+![porcelain](man/figures/readme-m6/theme-porcelain.png)
+
+#### `linen`
+
+light professional. Fill `gradient`. Type `Georgia, serif` at 14. Background `#F7F5ED`.
+
+Palette: `#677738`, `#A75D39`, `#407784`, `#885D83`.
+
+Python `theme="linen"`. R `theme="linen"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="linen"`.
+
+![linen](man/figures/readme-m6/theme-linen.png)
+
+#### `arctic`
+
+light professional. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#EFF9FC`.
+
+Palette: `#146A96`, `#A84C55`, `#397D66`, `#6B5AB1`.
+
+Python `theme="arctic"`. R `theme="arctic"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="arctic"`.
+
+![arctic](man/figures/readme-m6/theme-arctic.png)
+
+#### `bauhaus`
+
+light professional. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#FFF6E5`.
+
+Palette: `#B32D35`, `#265AA8`, `#8D6C00`, `#286C51`.
+
+Python `theme="bauhaus"`. R `theme="bauhaus"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="bauhaus"`.
+
+![bauhaus](man/figures/readme-m6/theme-bauhaus.png)
+
+#### `orchid`
+
+light professional. Fill `gradient`. Type `Georgia, serif` at 14. Background `#F8EFFC`.
+
+Palette: `#8539A1`, `#227A7B`, `#B04D5C`, `#727229`.
+
+Python `theme="orchid"`. R `theme="orchid"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="orchid"`.
+
+![orchid](man/figures/readme-m6/theme-orchid.png)
+
+### Dark professional
+
+#### `nocturne`
+
+dark professional. Fill `gradient`. Type `Segoe UI, system-ui, sans-serif` at 14. Background `#100C2A`.
+
+Palette: `#4992FF`, `#7CFFB2`, `#FDDD60`, `#FF6E76`, `#58D9F9`, `#DD79FF`.
+
+Python `theme="nocturne"`. R `theme="nocturne"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="nocturne"`.
+
+![nocturne](man/figures/readme-m6/theme-nocturne.png)
+
+#### `contrast-dark`
+
+dark professional. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#000000`.
+
+Palette: `#6FDFFF`, `#FFD468`, `#AAEF90`, `#F4A6DF`.
+
+Python `theme="contrast-dark"`. R `theme="contrast-dark"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="contrast-dark"`.
+
+![contrast-dark](man/figures/readme-m6/theme-contrast-dark.png)
+
+#### `signal`
+
+dark professional. Fill `flat`. Type `Consolas, monospace` at 14. Background `#171C22`.
+
+Palette: `#FFD35C`, `#88D8FF`, `#F5A5BD`, `#B3E5A0`.
+
+Python `theme="signal"`. R `theme="signal"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="signal"`.
+
+![signal](man/figures/readme-m6/theme-signal.png)
+
+#### `slate`
+
+dark professional. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#222B36`.
+
+Palette: `#8DC8FF`, `#F5BC80`, `#9AD4BD`, `#D2B7F3`.
+
+Python `theme="slate"`. R `theme="slate"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="slate"`.
+
+![slate](man/figures/readme-m6/theme-slate.png)
+
+#### `velvet`
+
+dark professional. Fill `gradient`. Type `Georgia, serif` at 14. Background `#2B1B30`.
+
+Palette: `#E6AFE5`, `#FFCA94`, `#95DCC9`, `#A7CAFF`.
+
+Python `theme="velvet"`. R `theme="velvet"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="velvet"`.
+
+![velvet](man/figures/readme-m6/theme-velvet.png)
+
+#### `ember`
+
+dark professional. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#281D21`.
+
+Palette: `#FFAD84`, `#D2BDFF`, `#8ED8C9`, `#F2D77D`.
+
+Python `theme="ember"`. R `theme="ember"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="ember"`.
+
+![ember](man/figures/readme-m6/theme-ember.png)
+
+#### `circuit`
+
+dark professional. Fill `gradient`. Type `Consolas, monospace` at 14. Background `#0E2723`.
+
+Palette: `#81E5B0`, `#EBD28A`, `#96C8FF`, `#ECA6C6`.
+
+Python `theme="circuit"`. R `theme="circuit"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="circuit"`.
+
+![circuit](man/figures/readme-m6/theme-circuit.png)
+
+### Light scientific
+
+#### `editorial`
+
+light scientific. Fill `flat`. Type `Georgia, serif` at 14. Background `#FCF8F0`.
+
+Palette: `#773F66`, `#277A78`, `#9C6634`, `#4B5E87`.
+
+Python `theme="editorial"`. R `theme="editorial"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="editorial"`.
+
+![editorial](man/figures/readme-m6/theme-editorial.png)
+
+#### `laboratory`
+
+light scientific. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#FFFFFF`.
+
+Palette: `#006783`, `#AE4D18`, `#5A6D16`, `#765491`.
+
+Python `theme="laboratory"`. R `theme="laboratory"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="laboratory"`.
+
+![laboratory](man/figures/readme-m6/theme-laboratory.png)
+
+#### `fieldnotes`
+
+light scientific. Fill `flat`. Type `Georgia, serif` at 14. Background `#F4F2E7`.
+
+Palette: `#3E663D`, `#96552A`, `#426F83`, `#815878`.
+
+Python `theme="fieldnotes"`. R `theme="fieldnotes"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="fieldnotes"`.
+
+![fieldnotes](man/figures/readme-m6/theme-fieldnotes.png)
+
+#### `clinical`
+
+light scientific. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#F3FAFA`.
+
+Palette: `#006D77`, `#934F36`, `#695CA6`, `#467833`.
+
+Python `theme="clinical"`. R `theme="clinical"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="clinical"`.
+
+![clinical](man/figures/readme-m6/theme-clinical.png)
+
+### Dark presentation
+
+#### `aurora`
+
+dark presentation. Fill `gradient`. Type `system-ui, sans-serif` at 14. Background `#08242C`.
+
+Palette: `#57F2CF`, `#9AA8FF`, `#FFC77A`, `#F98DB8`.
+
+Python `theme="aurora"`. R `theme="aurora"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="aurora"`.
+
+![aurora](man/figures/readme-m6/theme-aurora.png)
+
+### Dark scientific
+
+#### `copper`
+
+dark scientific. Fill `gradient`. Type `Georgia, serif` at 14. Background `#251E1A`.
+
+Palette: `#EAA76C`, `#8FD3CD`, `#E9D4A4`, `#A4AEF0`.
+
+Python `theme="copper"`. R `theme="copper"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="copper"`.
+
+![copper](man/figures/readme-m6/theme-copper.png)
+
+#### `blueprint`
+
+dark scientific. Fill `flat`. Type `Consolas, monospace` at 14. Background `#102F50`.
+
+Palette: `#85DFFF`, `#FFCF85`, `#ADE0B0`, `#D1B6FF`.
+
+Python `theme="blueprint"`. R `theme="blueprint"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="blueprint"`.
+
+![blueprint](man/figures/readme-m6/theme-blueprint.png)
+
+#### `observatory`
+
+dark scientific. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#141422`.
+
+Palette: `#B3B4FF`, `#FFBC98`, `#85DDD3`, `#E3A9D5`.
+
+Python `theme="observatory"`. R `theme="observatory"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="observatory"`.
+
+![observatory](man/figures/readme-m6/theme-observatory.png)
+
+### Light minimal
+
+#### `ink`
+
+light minimal. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#FFFFFF`.
+
+Palette: `#223047`, `#64748B`, `#6C7786`, `#475569`.
+
+Python `theme="ink"`. R `theme="ink"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="ink"`.
+
+![ink](man/figures/readme-m6/theme-ink.png)
+
+#### `vellum`
+
+light minimal. Fill `flat`. Type `Georgia, serif` at 14. Background `#FFFEFA`.
+
+Palette: `#4A625E`, `#9A6341`, `#655E8C`, `#3F7085`.
+
+Python `theme="vellum"`. R `theme="vellum"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="vellum"`.
+
+![vellum](man/figures/readme-m6/theme-vellum.png)
+
+#### `swiss`
+
+light minimal. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#FFFFFF`.
+
+Palette: `#C52E32`, `#205C8C`, `#45814D`, `#7754A1`.
+
+Python `theme="swiss"`. R `theme="swiss"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="swiss"`.
+
+![swiss](man/figures/readme-m6/theme-swiss.png)
+
+#### `graphite`
+
+light minimal. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#EFF0F2`.
+
+Palette: `#414C60`, `#6D5A45`, `#456A67`, `#785F7E`.
+
+Python `theme="graphite"`. R `theme="graphite"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="graphite"`.
+
+![graphite](man/figures/readme-m6/theme-graphite.png)
+
+### Dark minimal
+
+#### `silence`
+
+dark minimal. Fill `flat`. Type `system-ui, sans-serif` at 14. Background `#15181B`.
+
+Palette: `#CBD5DF`, `#DCC2A5`, `#AED2C7`, `#C9B9D8`.
+
+Python `theme="silence"`. R `theme="silence"` on a short constructor that takes `theme=`. R `Ternary`, `Vectors`, and `Chord` use `design="silence"`.
+
+![silence](man/figures/readme-m6/theme-silence.png)
+
+Derivation, registration, save, and reopen are written out in [THEMES.md](THEMES.md). The pictures there are these same renders.
 
 [Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
 
@@ -4987,6 +7049,14 @@ The lifecycle example above is the whole loop: create, customize, navigate, reco
 Python selection tokens come from `chart.selection_keys()` after you pass `keys=` to Lines, Bars, Areas, or Points. A running session applies them with `live.select`:
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+sales = pl.DataFrame({
+    "month": ["Jan", "Feb", "Mar"],
+    "amount": [42.0, 39.0, 48.0],
+})
+chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", keys="month")
+tokens = chart.selection_keys()
 live = chart.serve()
 live.wait_ready()
 live.select([tokens[0]], replace=True)
@@ -5006,26 +7076,48 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 
 <a id="language-differences"></a>
 
-- `Ternary`, `Vectors`, `SurfaceViews`, and `Chord` exist in both languages. R `Vectors`, `Ternary`, and `Chord` select an installed design with `design=`. Python uses `theme=` on those calls. Omitting either one applies nocturne. R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d` are the Python `Points3D`, `Path3D`, and `Vectors3D` calls, and those R constructors apply studio when `design` is omitted. The Python constructors apply nocturne. Public `Surface3D` applies nocturne in both languages. A chord keeps each supplied mass. It does not publish a node total. Two edges with the same endpoints need distinct relationship ids.
+### Equivalent capabilities, different syntax
+
+- `Ternary`, `Vectors`, and `Chord` select an installed design with `design=` in R and `theme=` in Python. Omitting either argument applies nocturne. `SurfaceViews` is the same composition in both languages.
+- Python `Points3D`, `Path3D`, and `Vectors3D` are R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d`.
 - Python `Path3D` may omit `path` and follow row order as one trajectory. Naming `path` and `order` matches R `vi_path_3d`. R requires the path column.
-- Python transition columns are `source` and `target`. R's single graph reads `from` and `to`. Python's default display is the single graph. R's default display is the board. Both accept `focus`. Holding and population tables require a board.
-- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, parallel coordinates, and `Distribution` keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, funnels, radar, calendars, trees, 3D bars, ternary charts, and planar vectors keep each group in its own chart, so use `grid`, `tabs`, or `sections`. Each of those charts has its own scale, zoom, legend, and toolbox.
-- Scene layout is `supplied`, `layered`, `circular`, or `force` in both languages. R `force` and `circular` accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes. Python's omitted layout is force when `x` and `y` are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise.
-- R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.
-- Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one.
-- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.
+- Python transition columns are `source` and `target`. R's single graph reads `from` and `to`. Pass `display="single"` in R when you want the graph rather than the board.
+- Python `edit_view` indexes from zero. R `vi_edit_view` indexes from one. Both also accept the view title.
 - Python `World` is R `vi_world`. Discovery lists `vi_world` for R and `World` for Python.
-- R short constructors attach the subtitle `Source: unspecified; currentness: unknown` when the table has no source metadata. That one line moves the toolbox from the nocturne position 74 to 81. Python does not attach that subtitle, so the toolbox stays at 74. An explicit `native` toolbox `top` replaces either number.
-- A flat native array is valid when every member is a kind that property accepts. `magicType.type`, brush `type`, and dataZoom `type` accept strings. A number inside one of those arrays is refused, and so is a scalar number or an object. `title.padding` accepts numbers. `brush.yAxisName` accepts strings and numbers. An empty array stays valid. The rendered line, bar, and stack icons use `line`, `bar`, and `stack`. An explicit native `magicType.type` replaces the default list in both languages.
-- R `Bars` legend values are `auto`, `top`, `bottom`, `left`, `right`, and `none`. `legend=FALSE` is position `none`, and the legend `show` flag is false. Python `Bars(..., legend=False)` also hides the legend.
+- A column list in Python is a vector in R. The parallel and radar examples show `variables=[...]` and `variables=c(...)`.
+- The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.
+- `group` names one column. `display` is `single`, `grid`, `tabs`, or `sections`, or a grid layout list. Lines, bars, areas, points, parallel coordinates, and `Distribution` keep `single` as several series in one chart. Pies, histograms, boxes, heatmaps, candles, forests, funnels, radar, calendars, trees, 3D bars, ternary charts, and planar vectors keep each group in its own chart, so use `grid`, `tabs`, or `sections`.
+
+### Intentional host behavior
+
+- R short constructors attach the subtitle `Source: unspecified; currentness: unknown` when the table has no source metadata. That line moves the toolbox from the nocturne position 74 to 81. Python does not attach that subtitle, so the toolbox stays at 74. An explicit `native` toolbox `top` replaces either number.
+- R `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d` apply studio when `design` is omitted. The Python constructors apply nocturne. Public `Surface3D` applies nocturne in both languages.
+- Scene layout is `supplied`, `layered`, `circular`, or `force` in both languages. Python's omitted layout is force when `x` and `y` are omitted. R's omitted layout uses supplied centers when every node has them, and layers otherwise. R `force` and `circular` accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
+- Python's default transition display is the single graph. R's default display is the board. Both accept `focus`. Holding and population tables require a board.
+- R refuses extra layers on a long grouped line. Add the layer to one series, or pass several y columns.
+- R `vi_theme()` without `extends` or `colors` builds `report`, `midnight`, `paper`, or `presentation`, and `.vi_public_theme` accepts those four names. Python's registry `get` raises `VI_DESIGN` for a name that is not one of the 32 installed designs. `vi-dark` is the native ECharts token for a dark canvas, not a registry name. Passing it leaves the nocturne background `#100C2A`.
+- `vi_controls(theme=)` stores a widget theme token. A short constructor that applies a design replaces that token.
+- Retained relayout returns a new display. Python `live.relayout` and R `vi_relayout(..., session=)` apply that placement on a mounted board.
+
+### Genuine remaining differences
+
+- R `Forest` selects a design with `design=`. Its formals do not include `theme=`. Python `Forest` accepts `theme=` and `chart.customize`.
+- R `data_only_option` requires a data.frame. Python also accepts a retained `Bars`, `Lines`, `Areas`, `Points`, `Surface3D`, `Sankey`, or `Forest`, drops library tooltip formatters and a Forest library `renderItem`, and refuses a caller callback.
 - R `Display` `link` is one non-empty group id, or it is omitted. `link=TRUE` is refused. `link_mode` is `all` or `selection`. Python `Display` has no `link` parameter. `Display(..., link=True)` raises `VI_LINK` and does not infer which observations match. Charts that accept `selection_group` share that group id.
-- `y_formatter="currency"` is refused in both languages with `VI_FORMATTER`. An explicit template such as `{value} USD` is stored. The tokens `usd`, `eur`, `gbp`, `jpy`, `cny`, `dollar`, `dollars`, `euro`, and `euros` are stored as that text. They are not currency formats.
-- A forest with one endpoint and a missing endpoint is refused in both languages. Both endpoints missing, a missing estimate, or endpoints supplied out of numeric order stay as supplied. The interval is not estimated or reordered.
+- `vi_event_time_views` is the R constructor for a supplied event-time curve. Python has no event-time constructor. `Lines` can draw a supplied curve. Neither call estimates a Kaplan-Meier curve.
+- Chord refuses a repeated endpoint pair unless `relationship_id` makes the relationship ids distinct. Network draws those endpoint pairs when the relationship table has no id column, because Scene checks relationship ids only when that column is present.
+- R `Heatmap` refuses numeric x and y with `CATEGORY_IDENTITY`. Python `Heatmap` accepts numeric coordinates.
+
+### The same rule in both languages
+
+- A flat native array is valid when every member is a kind that property accepts. `magicType.type`, brush `type`, and dataZoom `type` accept strings. A number inside one of those arrays is refused, and so is a scalar number or an object. `title.padding` accepts numbers. `brush.yAxisName` accepts strings and numbers. An empty array stays valid. The rendered line, bar, and stack icons use `line`, `bar`, and `stack`. An explicit native `magicType.type` replaces the default list.
+- R `Bars` legend values are `auto`, `top`, `bottom`, `left`, `right`, and `none`. `legend=FALSE` is position `none`, and the legend `show` flag is false. Python `Bars(..., legend=False)` also hides the legend.
+- `y_formatter="currency"` is refused with `VI_FORMATTER`. An explicit template such as `{value} USD` is stored. The tokens `usd`, `eur`, `gbp`, `jpy`, `cny`, `dollar`, `dollars`, `euro`, and `euros` are stored as that text. They are not currency formats.
+- A forest with one endpoint and a missing endpoint is refused. Both endpoints missing, a missing estimate, or endpoints supplied out of numeric order stay as supplied. The interval is not estimated or reordered.
 - Timezone-aware Python datetimes and R `POSIXct` values on `Lines` set `useUTC` to true unless native `useUTC` is false. The prepared instants stay the supplied values. A naive Python datetime stays on a category axis.
-- `vi_controls(theme=)` stores a widget theme token. A short constructor that applies a design replaces that token. `vi-dark` is not a design-registry name, and passing it leaves the nocturne background `#100C2A`.
 - Both languages accept a supplied box-outlier table. That table cannot be combined with `group`. Build the chart, then compose it.
 - A funnel refuses repeated stage names inside one chart. Use `group` and `display` when each group has unique stages, or compose separate funnels with `Display`. Hierarchies, gauges, networks, chords, and transitions are not partitioned by `group`, because a split would drop parents or misread the table. Build those charts, then compose them with `Display`.
-- The editable archive is `.vi` in Python and RDS in R. HTML is a snapshot either way. R writes a `lib/` directory beside the HTML.
+- A chord keeps each supplied mass. It does not publish a node total.
 
 ## What is exported, and what is not a chart
 
@@ -5034,6 +7126,15 @@ The public index below is every export. Lower-level `vi_*` builders remain publi
 Radar, Tree, Calendar, Bar3D, and Chord are public constructors in both languages. These catalog rows still have no chart constructor: map, pictorialBar, themeRiver, matrix, globe, graphGL, map3D, scatterGL, linesGL, flowGL. `data_only_option` on a table returns a native option and does not add a formatter or a renderItem. Python also accepts a retained `Bars`, `Lines`, `Areas`, `Points`, `Surface3D`, `Sankey`, or `Forest`. That export drops library tooltip formatters and a Forest library `renderItem`, and it refuses a caller callback. The interactive chart is unchanged. R `data_only_option` still requires a data.frame. Rendering a chart does not establish that a data-only consumer accepts it. The acceptance ledger records the ReportIntelligence result for the interactive option and for this Python export. `Forest` is the retained interval chart.
 
 ```python
+import polars as pl
+import visualization_intelligence as vi
+forest = pl.DataFrame({
+    "label": ["Adams 2019", "Berg 2020"],
+    "estimate": [1.4, 0.8],
+    "lower": [0.6, 0.1],
+    "upper": [2.2, 1.5],
+})
+print(forest)
 option = vi.data_only_option(forest, kind="interval", label="label", estimate="estimate", lower="lower", upper="upper", title="Intervals")
 ```
 
@@ -5042,12 +7143,72 @@ option = vi.data_only_option(forest, kind="interval", label="label", estimate="e
 
 <a id="public-api-index"></a>
 
-Signatures below were read from the package this README was built against. Internal helpers that are not exported are omitted.
+The matrix is the map between the two languages. The signature lists under it are the exact formals of this installed package. Ordinary constructors are separated from lower-level builders.
+
+| Capability | R API | Python API | Notes |
+|---|---|---|---|
+| **Chart family** | | | |
+| Line | `Lines` | `Lines` | Supplied x and y. |
+| Bars | `Bars` | `Bars` | Supplied x and y. |
+| Areas | `Areas` | `Areas` | Supplied x and y. |
+| Points | `Points` | `Points` | Supplied pairs. |
+| Pie and donut | `Pie` | `Pie` | hole= is the donut. Slice size is supplied. |
+| Funnel | `Funnel` | `Funnel` | Stage order stays as supplied unless sort is set. |
+| Gauge | `Gauge` | `Gauge` | One row is one gauge. |
+| Histogram | `Histogram` | `Histogram` | Bins are supplied. |
+| Boxes | `Boxes` | `Boxes` | Five supplied numbers. |
+| Distribution | `Distribution` | `Distribution` | The curve is supplied. |
+| Heatmap | `Heatmap` | `Heatmap` | Each cell is supplied. |
+| Candles | `Candles` | `Candles` | Open, close, low, and high are supplied. |
+| Forest | `Forest` | `Forest` | R uses design=. Python uses theme= and customize. |
+| Treemap | `Treemap` | `Treemap` | Child values may not exceed the supplied parent. |
+| Sunburst | `Sunburst` | `Sunburst` | The same supplied hierarchy as treemap. |
+| Parallel | `Parallel` | `Parallel` | Each variable keeps its own range. |
+| Radar | `Radar` | `Radar` | Bounds are supplied. |
+| Calendar | `Calendar` | `Calendar` | Missing days stay missing. |
+| Tree | `Tree` | `Tree` | Values are annotations, not subtree totals. |
+| Bar3D | `Bar3D` | `Bar3D` | Signed heights are supplied. |
+| Network | `Network` | `Network` | Nodes and links are supplied. |
+| Sankey | `Sankey` | `Sankey` | Flows are supplied and are not balanced. |
+| Chord | `Chord` | `Chord` | R uses design=. Python uses theme=. |
+| **Scientific geometry** | | | |
+| Surface | `Surface3D` | `Surface3D` | Coordinates and height are supplied. |
+| Points in 3D | `vi_points_3d` | `Points3D` | Omitted design: R studio, Python nocturne. |
+| Path in 3D | `vi_path_3d` | `Path3D` | R requires the path column. |
+| Vectors in 3D | `vi_vectors_3d` | `Vectors3D` | Omitted design: R studio, Python nocturne. |
+| Planar vectors | `Vectors` | `Vectors` | R uses design=. Python uses theme=. |
+| Ternary | `Ternary` | `Ternary` | Components are not normalized. |
+| Diagnostics | `Diagnostics` | `Diagnostics` | Coordinates are supplied. |
+| Scene | `Scene` | `Scene` | Layout is supplied, layered, circular, or force. |
+| Transitions | `Transitions` | `Transitions` | R reads from and to. Python reads source and target. |
+| Evolution | `Evolution` | `Evolution` | States are supplied. Nothing is interpolated. |
+| Event-time curve | `vi_event_time_views` | `Lines` | Python has no event-time constructor. Neither estimates a curve. |
+| **Composition** | | | |
+| World | `vi_world` | `World` | One supplied table bound to chart templates. |
+| Display | `Display` | `Display` | Python has no link argument. |
+| Tabs | `vi_tabs` | `Tabs` |  |
+| Sections | `vi_sections` | `Sections` |  |
+| Relayout | `vi_relayout` | `Composition.relayout` | Python method on the display object. |
+| **Customization** | | | |
+| Customize | `vi_customize` | `Chart.customize` | Edits the retained chart. |
+| Derive a theme | `vi_theme` | `theme` | extends= copies a registry parent. |
+| List themes | `vi_designs` | `designs` | The 32 installed names. |
+| **Lifecycle** | | | |
+| Save | `vi_save` | `Chart.save` | RDS in R, .vi in Python. |
+| Reopen | `vi_open` | `open_chart` |  |
+| Replace the table | `vi_update` | `Chart.update` | R vi_update goes through a live proxy. Without a session, build the chart again. |
+| Navigate | `vi_navigate` | `Chart.navigate` |  |
+| Discover | `vi_discover` | `discover` | Ranks catalog cards. It does not choose a statistical method. |
+| **Native control** | | | |
+| Option you already hold | `vi_chart` | `Chart` |  |
+| Native path helper | `vi_options` | `options` | Zero-based component indexes. |
+| Parameter tables | `vi_config_parameters` | `config_parameters` | Shared basis files. |
+| Data-only option | `data_only_option` | `data_only_option` | R requires a data.frame. Python also accepts the retained charts named in the language section. |
 
 ### Python
 
 <details>
-<summary>Constructors and composition</summary>
+<summary>Ordinary public constructors</summary>
 
 `Radar(dt=None, variables=None, bounds=None, label=None, *, data=None, title=None, group=None, display=None, **settings)`
 
@@ -5516,7 +7677,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 ### R
 
 <details>
-<summary>Short constructors</summary>
+<summary>Ordinary public constructors</summary>
 
 `Bars` function (dt = NULL, XVar = NULL, YVar = NULL, bar_width = NULL, stack = NULL, group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, orientation = c("vertical", "horizontal"), description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL, display = NULL) NULL
 
@@ -5526,49 +7687,49 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `Points` function (dt = NULL, XVar = NULL, YVar = NULL, symbol_size = 12, symbol = "circle", group = NULL, y_axis = NULL, title = TRUE, theme = "report", palette = NULL, x_label = NULL, y_label = NULL, x_min = NULL, x_max = NULL, y_min = NULL, y_max = NULL, legend = "auto", zoom = NULL, labels = NULL, font_size = NULL, background = NULL, foreground = NULL, native = list(), series_options = list(), metadata = list(), controls = NULL, layers = list(), secondary_label = NULL, x_rotate = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, label_by = NULL, tooltip_fields = NULL, color_by = NULL, size_by = NULL, color_limits = NULL, size_limits = NULL, size_range = c(6, 24), color_scale = NULL, design = NULL, padding = NULL, font_family = NULL, registry = NULL, width = NULL, height = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, description = NULL, data = NULL, x = NULL, y = NULL, viewport = NULL, display = NULL) NULL
 
-`Forest` function (dt = NULL, label, estimate, lower, upper, id = NULL, kind = "supplied interval", level = NULL, reference = NULL, title = "Supplied effect intervals", x_label = estimate, color = "#2563eb", point_size = 9, line_width = 2, xlim = NULL, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL) NULL
+`Forest` function (dt = NULL, label, estimate, lower, upper, id = NULL, kind = "supplied interval", level = NULL, reference = NULL, title = "Supplied effect intervals", x_label = estimate, color = "#2563eb", point_size = 9, line_width = 2, xlim = NULL, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Ternary` function (dt = NULL, a, b, c, id = NULL, labels = c(a, b, c), title = "Supplied compositions", color = "#2563eb", point_size = 11, grid = TRUE, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL) NULL
+`Ternary` function (dt = NULL, a, b, c, id = NULL, labels = c(a, b, c), title = "Supplied compositions", color = "#2563eb", point_size = 11, grid = TRUE, metadata = list(), native = list(), controls = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, data = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Surface3D` function (dt = NULL, x, y, z, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, z_formatter = NULL, camera_distance = 180, data = NULL) NULL
+`Surface3D` function (dt = NULL, x, y, z, color = NULL, title = NULL, x_label = x, y_label = y, z_label = z, xlim = NULL, ylim = NULL, zlim = NULL, native = list(), controls = NULL, metadata = list(), design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, z_formatter = NULL, camera_distance = 180, data = NULL, theme = NULL) NULL
 
 `Heatmap` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, title = NULL, domain = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, value = NULL, theme = NULL, cell_border_width = 0.5, cell_border_color = NULL, group = NULL, display = NULL) NULL
 
-`Candles` function (dt = NULL, XVar = NULL, Open = "open", Close = "close", Low = "low", High = "high", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), viewport = NULL, data = NULL, x = NULL, group = NULL, display = NULL) NULL
+`Candles` function (dt = NULL, XVar = NULL, Open = "open", Close = "close", Low = "low", High = "high", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), viewport = NULL, data = NULL, x = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Funnel` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, title = NULL, sort = "none", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL, group = NULL, display = NULL) NULL
+`Funnel` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, title = NULL, sort = "none", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Gauge` function (dt = NULL, ValueVar = NULL, min = NULL, max = NULL, LabelVar = NULL, title = NULL, columns = 3, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, value = NULL, label = NULL) NULL
+`Gauge` function (dt = NULL, ValueVar = NULL, min = NULL, max = NULL, LabelVar = NULL, title = NULL, columns = 3, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, value = NULL, label = NULL, theme = NULL) NULL
 
-`Diagnostics` function (dt = NULL, XVar = NULL, YVar = NULL, kind = "residuals", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL) NULL
+`Diagnostics` function (dt = NULL, XVar = NULL, YVar = NULL, kind = "residuals", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, theme = NULL) NULL
 
-`Boxes` function (dt = NULL, LabelVar = NULL, Lower = NULL, Q1 = NULL, Median = NULL, Q3 = NULL, Upper = NULL, title = "Supplied box summaries", id = NULL, outliers = NULL, outlier_id = NULL, outlier_value = "value", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, lower = NULL, q1 = NULL, median = NULL, q3 = NULL, upper = NULL, group = NULL, display = NULL) NULL
+`Boxes` function (dt = NULL, LabelVar = NULL, Lower = NULL, Q1 = NULL, Median = NULL, Q3 = NULL, Upper = NULL, title = "Supplied box summaries", id = NULL, outliers = NULL, outlier_id = NULL, outlier_value = "value", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, lower = NULL, q1 = NULL, median = NULL, q3 = NULL, upper = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Scene` function (nodes, relationships = NULL, groups = NULL, annotations = NULL, title = NULL, layout = NULL, route = "orthogonal", selection = "multiple", node_width = 48, node_height = 6, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL) NULL
+`Scene` function (nodes, relationships = NULL, groups = NULL, annotations = NULL, title = NULL, layout = NULL, route = "orthogonal", selection = "multiple", node_width = 48, node_height = 6, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL, theme = NULL) NULL
 
-`Transitions` function (states, transitions, holding = NULL, populations = NULL, focus = NULL, display = c("board", "tabs", "single", "grid", "sections"), columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list()) NULL
+`Transitions` function (states, transitions, holding = NULL, populations = NULL, focus = NULL, display = c("board", "tabs", "single", "grid", "sections"), columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
 
-`Parallel` function (data = NULL, variables = NULL, id = NULL, group = NULL, title = NULL, labels = NULL, line_width = 1.5, opacity = 0.45, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), dt = NULL, display = NULL) NULL
+`Parallel` function (data = NULL, variables = NULL, id = NULL, group = NULL, title = NULL, labels = NULL, line_width = 1.5, opacity = 0.45, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), dt = NULL, display = NULL, theme = NULL) NULL
 
-`Evolution` function (dt = NULL, XVar = NULL, YVar = NULL, time = NULL, keys = NULL, scenario = NULL, type = c("line", "bar", "area", "scatter"), layers = list(), interval = 1000, loop = FALSE, autoplay = FALSE, playback_group = NULL, frame_registry = NULL, index = 1L, navigation = "auto", frame_order = "time", selection = TRUE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), holding = NULL, emphasize = c("none", "change"), data = NULL, x = NULL, y = NULL) NULL
+`Evolution` function (dt = NULL, XVar = NULL, YVar = NULL, time = NULL, keys = NULL, scenario = NULL, type = c("line", "bar", "area", "scatter"), layers = list(), interval = 1000, loop = FALSE, autoplay = FALSE, playback_group = NULL, frame_registry = NULL, index = 1L, navigation = "auto", frame_order = "time", selection = TRUE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), holding = NULL, emphasize = c("none", "change"), data = NULL, x = NULL, y = NULL, theme = NULL) NULL
 
-`Display` function (..., columns = NULL, height = "auto", design = NULL, registry = NULL, link = NULL, link_mode = c("selection", "all"), gap = "18px", layout = NULL, widths = NULL, breakpoints = list(), ids = NULL, min_column = 280, row_height = 220, aspects = list()) NULL
+`Display` function (..., columns = NULL, height = "auto", design = NULL, registry = NULL, link = NULL, link_mode = c("selection", "all"), gap = "18px", layout = NULL, widths = NULL, breakpoints = list(), ids = NULL, min_column = 280, row_height = 220, aspects = list(), theme = NULL) NULL
 
-`Pie` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, hole = 0, rose = FALSE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL, group = NULL, display = NULL) NULL
+`Pie` function (dt = NULL, LabelVar = NULL, ValueVar = NULL, hole = 0, rose = FALSE, title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, label = NULL, value = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Histogram` function (dt = NULL, Lower = NULL, Upper = NULL, Count = NULL, closure = "unspecified", ClosureVar = NULL, title = "Supplied histogram", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, lower = NULL, upper = NULL, count = NULL, group = NULL, display = NULL) NULL
+`Histogram` function (dt = NULL, Lower = NULL, Upper = NULL, Count = NULL, closure = "unspecified", ClosureVar = NULL, title = "Supplied histogram", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, lower = NULL, upper = NULL, count = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Treemap` function (nodes = NULL, roots = NULL, label = NULL, title = NULL, additive = TRUE, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
+`Treemap` function (nodes = NULL, roots = NULL, label = NULL, title = NULL, additive = TRUE, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, theme = NULL) NULL
 
-`Sunburst` function (nodes = NULL, roots = NULL, label = NULL, title = NULL, additive = TRUE, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
+`Sunburst` function (nodes = NULL, roots = NULL, label = NULL, title = NULL, additive = TRUE, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, theme = NULL) NULL
 
-`SurfaceViews` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, at_x = NULL, at_y = NULL, columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, z = NULL, group = NULL, display = NULL, title = NULL) NULL
+`SurfaceViews` function (dt = NULL, XVar = NULL, YVar = NULL, ZVar = NULL, at_x = NULL, at_y = NULL, columns = 2, design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, z = NULL, group = NULL, display = NULL, title = NULL, theme = NULL) NULL
 
-`Vectors` function (dt = NULL, XVar = NULL, YVar = NULL, XEnd = NULL, YEnd = NULL, id = NULL, title = "Supplied vectors", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, xend = NULL, yend = NULL, group = NULL, display = NULL) NULL
+`Vectors` function (dt = NULL, XVar = NULL, YVar = NULL, XEnd = NULL, YEnd = NULL, id = NULL, title = "Supplied vectors", design = NULL, registry = NULL, palette = NULL, legend = NULL, zoom = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, tooltip_digits = NULL, tooltip_formatter = NULL, description = NULL, on_click = NULL, on_hover = NULL, x_formatter = NULL, y_formatter = NULL, secondary_formatter = NULL, label_overlap = NULL, label_width = NULL, width = NULL, height = NULL, native = list(), data = NULL, x = NULL, y = NULL, xend = NULL, yend = NULL, group = NULL, display = NULL, theme = NULL) NULL
 
-`Sankey` function (dt = NULL, source = "source", target = "target", value = "value", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
+`Sankey` function (dt = NULL, source = "source", target = "target", value = "value", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), data = NULL, theme = NULL, from = NULL, to = NULL) NULL
 
-`Network` function (nodes, relationships, label = "label", x = NULL, y = NULL, weight = NULL, layout = if (is.null(x) && is.null(y)) "force" else "none", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL) NULL
+`Network` function (nodes, relationships, label = "label", x = NULL, y = NULL, weight = NULL, layout = if (is.null(x) && is.null(y)) "force" else "none", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL, theme = NULL) NULL
 
 `Radar` function (dt = NULL, variables = NULL, bounds = NULL, label = NULL, data = NULL, title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
 
@@ -5760,7 +7921,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 
 <details>
-<summary>Other exported functions</summary>
+<summary>Lower-level compatibility builders</summary>
 
 `vi_array` function (x) NULL
 

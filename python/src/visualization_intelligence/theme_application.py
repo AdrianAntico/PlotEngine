@@ -173,6 +173,12 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 for choice,field in [('line_width','width'),('line_type','type')]:
                     if choices.get(choice) is not None and kind=='line':paint.setdefault('lineStyle',{})[field]=choices[choice]
                 if kind=='heatmap':
+                    # Only the generated cartesian heatmap reading is replaced.
+                    # Authored native formatters are reapplied by the resolver.
+                    formatter=(node.get('label') or {}).get('formatter')
+                    if recipe.get('family')=='Heatmap' and (formatter=='{@[2]}' or '/*viHeatCell*/' in str(formatter)):
+                        from .theme_readings import heat_cell_formatter
+                        paint.setdefault('label',{})['formatter']=heat_cell_formatter()
                     for choice,field in [('cell_border_width','borderWidth'),('cell_border_color','borderColor')]:
                         if choices.get(choice) is not None and 'itemStyle' in paint:paint['itemStyle'].pop(field,None)
                 label={k:v for k,v in local_face.items() if kind!='heatmap' or k!='color'}
