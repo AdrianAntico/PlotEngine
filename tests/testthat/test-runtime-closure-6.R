@@ -31,3 +31,26 @@ test_that("full live payload remains authoritative without duplicate admission",
  expect_error(vi_update(p,chart=bad),"cannot be JSON")
  expect_identical(sent,0L)
 })
+
+
+test_that("literal registered-theme reuse cannot confer callback admission", {
+ prior<-VisualizationIntelligence:::.vi_trust_enabled()
+ on.exit(vi_config(trust=prior),add=TRUE)
+ vi_config(trust=TRUE)
+ theme<-list(name="closure6-pure",theme=list(backgroundColor="#123456",textStyle=list(fontSize=12)))
+ wire<-function(t)VisualizationIntelligence:::.vi_live_wire(list(widget=list(controls=list(registerTheme=t))))
+ original<-wire(theme);expect_identical(wire(theme),original)
+ changed<-theme;changed$theme$textStyle$fontSize<-14
+ expect_false(identical(wire(changed),original))
+ script<-theme;script$theme$tooltip<-list(formatter=htmlwidgets::JS("function(){return 1;}"))
+ wire(script)
+ vi_config(trust=FALSE)
+ expect_error(wire(script),"VI_CALLBACK")
+ # Re-prime the literal slot, then change a leaf or insert a script.
+ expect_identical(wire(theme),original)
+ script2<-theme;script2$theme$tooltip<-list(formatter=htmlwidgets::JS("function(){return 2;}"))
+ expect_error(wire(script2),"VI_CALLBACK")
+ bad<-theme;bad$theme$textStyle$fontSize<-Inf
+ expect_error(wire(bad),"cannot be JSON")
+ expect_identical(wire(theme),original)
+})

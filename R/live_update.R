@@ -232,7 +232,8 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
           old <- keys[[1L]]; bytes <<- bytes-cache[[old]]$size
           rm(list=old,envir=cache); keys <<- keys[-1L]
         }
-        cache[[path]] <- list(value=v,json=fragment,size=size)
+        cache[[path]] <- list(value=v,json=fragment,size=size,
+          literal_theme=identical(path,"x/widget/controls/registerTheme") && !length(htmlwidgets::JSEvals(v)))
         keys <<- c(keys,path); bytes <<- bytes+size
       }
       return(structure(fragment,class="json"))
@@ -246,7 +247,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
     out
   }
   function(x) {
-    # Every invocation still checks callbacks and nonfinite leaves. Published
+    # Callbacks and changed values always pass ordinary admission. Published
     # fragments cannot confer authorization on a later changed caller script.
     publish <- function(value) {
       if(inherits(value,"JS_EVAL"))return(.vi_publish_javascript(.vi_authorize_handler(value)))
@@ -255,6 +256,13 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
       }
       vi_reject_nonfinite(value);value
     }
+    # An exact previously published, script-free registration is already a
+    # validated JSON literal. Reuse its existing bounded fragment, not admission
+    # for callbacks or observations. Changed values/classes/attributes miss.
+    theme <- cache[["x/widget/controls/registerTheme"]]
+    if(is.list(x$widget)&&is.list(x$widget$controls)&&!is.null(theme)&&
+       isTRUE(theme$literal_theme)&&identical(x$widget$controls$registerTheme,theme$value))
+      x$widget$controls$registerTheme <- structure(theme$json,class="json")
     x <- publish(x)
     evals <- htmlwidgets::JSEvals(x)
     x <- fragments(x)
