@@ -1,0 +1,547 @@
+[
+  {
+    "file": "after-python-parallel-1200.png",
+    "sha256": "81adc139ecfd89b41d04db78bfb23a3ac04c4d43e3883ccd53389dbd3ea11564",
+    "bytes": 789032
+  },
+  {
+    "file": "after-python-parallel-320.png",
+    "sha256": "b1cb0e66c282eb14d97a3b98f4973e01ca60a3f5db80811ad3e81ce551336ad8",
+    "bytes": 162175
+  },
+  {
+    "file": "after-python-parallel-390.png",
+    "sha256": "68cfa9a56976e8c5f7b53adc76aee93c877d1b55caa3b072b72b5b2b001fa063",
+    "bytes": 222016
+  },
+  {
+    "file": "after-python-tree-editorial-1200.png",
+    "sha256": "1d854f45ded19e52adaf5303f4bd26b1f23c9c65d60507e78f144205c222a353",
+    "bytes": 17685
+  },
+  {
+    "file": "after-python-tree-editorial-320.png",
+    "sha256": "fec09150a54b7edb74db706130e249efce936a3b38d363ab71b3fadfbe74a7a0",
+    "bytes": 12061
+  },
+  {
+    "file": "after-python-tree-editorial-390.png",
+    "sha256": "b6aa6c7867fd644dbe397be25227b38e13ccbb2e2da8f25c4ef10adf482f93e1",
+    "bytes": 12948
+  },
+  {
+    "file": "after-python-tree-journal-1200.png",
+    "sha256": "08e7b698ad1a212a88d7c788bb3b9efc13a8ffec29652cd4ec31b1218f0e5ceb",
+    "bytes": 17179
+  },
+  {
+    "file": "after-python-tree-journal-320.png",
+    "sha256": "f1a97f9a2a3b54723451e82a560e821d980f0a9376445f4a9d55330dd37812ea",
+    "bytes": 11824
+  },
+  {
+    "file": "after-python-tree-journal-390.png",
+    "sha256": "2fdb7da90c0b39f6f8937c73ee47b25ab3b78f2b9d504e4a953fb2301917c732",
+    "bytes": 12680
+  },
+  {
+    "file": "after-python-tree-nocturne-1200.png",
+    "sha256": "66495fb61fc15d746075650cc473bf5d918e30aa378fa393bbb20f7d2b632f45",
+    "bytes": 16827
+  },
+  {
+    "file": "after-python-tree-nocturne-320.png",
+    "sha256": "c70907a8260b42af48fd59a6ea66eb44ce6d02f82c8c84518028f9933af2aece",
+    "bytes": 11510
+  },
+  {
+    "file": "after-python-tree-nocturne-390.png",
+    "sha256": "3b39653b188060ba4bac22f67719e213b2203660cabb289a56f994f679bde294",
+    "bytes": 12439
+  },
+  {
+    "file": "after-python-tree-studio-1200.png",
+    "sha256": "08b0a60b3523618a3ad3395c3e47e36e94d41429f7b5663b273437104510b658",
+    "bytes": 16812
+  },
+  {
+    "file": "after-python-tree-studio-320.png",
+    "sha256": "a9f3abd20e0643ceb852e85a952dff91d78b592e5787ca179c7828431c2b3030",
+    "bytes": 11422
+  },
+  {
+    "file": "after-python-tree-studio-390.png",
+    "sha256": "a5445aa7f96fcb6bd4e05c7ebed33de16b22d78e1aaef9e014d9027bf7c37a14",
+    "bytes": 12221
+  },
+  {
+    "file": "after-r-parallel-1200.png",
+    "sha256": "ae960dafdd40356f80a7242aa7fee4a4a06fa89f12af4cfa89ace8bb80061116",
+    "bytes": 825062
+  },
+  {
+    "file": "after-r-parallel-320.png",
+    "sha256": "479f0161ef5cb70c15659d3390e224d78cfa8be2ee6aa9c88584eecea089a34b",
+    "bytes": 150673
+  },
+  {
+    "file": "after-r-parallel-390.png",
+    "sha256": "43f6ef1d40c15802ac9c43cd1b7d1c1ed7455cc28fad01bbef3886e83f3d391d",
+    "bytes": 208842
+  },
+  {
+    "file": "after-r-tree-editorial-1200.png",
+    "sha256": "0efb53705339079ec700b0f36a00ce284d4e583ee00c7895858e77172c3f0722",
+    "bytes": 25747
+  },
+  {
+    "file": "after-r-tree-editorial-320.png",
+    "sha256": "d5cdbb4438103e0c21ab9d7c13b119211afa6dc7ef40d86b599886ec229dfe04",
+    "bytes": 12867
+  },
+  {
+    "file": "after-r-tree-editorial-390.png",
+    "sha256": "894e0b1c56a4460905226b51d3e45eefe9e0eba7bd05e7a95d857ce6a4e34989",
+    "bytes": 13608
+  },
+  {
+    "file": "after-r-tree-journal-1200.png",
+    "sha256": "32747f0f30549e00b20082d0f21018dddb7aa864db0c596ba9702aea955db89d",
+    "bytes": 25412
+  },
+  {
+    "file": "after-r-tree-journal-320.png",
+    "sha256": "50e8c55490621794cde65f6a6c52ed1b8caa9d45a69b05388487854f1277f8c4",
+    "bytes": 12501
+  },
+  {
+    "file": "after-r-tree-journal-390.png",
+    "sha256": "992e1fef90b60d1226894bc918a09be5380f4bd1263f7e8059ebcfda6ccad4c1",
+    "bytes": 13277
+  },
+  {
+    "file": "after-r-tree-nocturne-1200.png",
+    "sha256": "4e7eb00bd0685da078bf9921616fc8cee901e5832edb4c54d1293cdeb3c963bc",
+    "bytes": 25424
+  },
+  {
+    "file": "after-r-tree-nocturne-320.png",
+    "sha256": "5a3217d4b3bc11803d580bdae7ba46d5ebe904f1f761a47673dac81d2db33db7",
+    "bytes": 12274
+  },
+  {
+    "file": "after-r-tree-nocturne-390.png",
+    "sha256": "e5307dac34efa2470a911f1047f9563ff73b0e8bec34a573b2f4dfeae7fad902",
+    "bytes": 13076
+  },
+  {
+    "file": "after-r-tree-studio-1200.png",
+    "sha256": "3454df8f5d1afa662592c273a91419c418f662b7c198b97f419f6054906c19ad",
+    "bytes": 25024
+  },
+  {
+    "file": "after-r-tree-studio-320.png",
+    "sha256": "c4ad12130fe7fe20d45498040178ede3c7ea735f322f7a20238b87ff762a19aa",
+    "bytes": 12250
+  },
+  {
+    "file": "after-r-tree-studio-390.png",
+    "sha256": "e3687759019dd2b6e1ffb345c2f3db64855eaa8834ca8450c9726ae86d5252f0",
+    "bytes": 13021
+  },
+  {
+    "file": "autoplots-parallel-1200.png",
+    "sha256": "d8ae12ac9a39403813d5a0e9c635e3e4d419f911bc1c3cc3abf404add7c34f74",
+    "bytes": 568743
+  },
+  {
+    "file": "autoplots-parallel-320.png",
+    "sha256": "430e0912eaadea31d64373d884b064e7600cba4a23b9f50b9a0070f40e64b27a",
+    "bytes": 108221
+  },
+  {
+    "file": "autoplots-parallel-390.png",
+    "sha256": "5198956365e06e847bcf8992990a33a7d00226af824c6a83891f975edfb93f7d",
+    "bytes": 151977
+  },
+  {
+    "file": "autoplots-parallel-768.png",
+    "sha256": "fea06e9f924aca6ca04931724e83c0a8ee6399aa1d64f6bd7ae57b978812c731",
+    "bytes": 347854
+  },
+  {
+    "file": "complete-autoplots-parallel-1200.png",
+    "sha256": "c8bbd570b368487fe4f3ade519a019393ecd58a829310246f9b2ddc3bae2eccd",
+    "bytes": 890000
+  },
+  {
+    "file": "complete-autoplots-parallel-320.png",
+    "sha256": "fba2fd007c9eaab7bf38f342cb1cfbcbec31c36d250805c3f4b3e91681c4ec3c",
+    "bytes": 157577
+  },
+  {
+    "file": "complete-autoplots-parallel-390.png",
+    "sha256": "d13200ac6c695f4d5c0d25200e0582b76f8208112b81948d5fe10d93e978a943",
+    "bytes": 220640
+  },
+  {
+    "file": "complete-autoplots-parallel-768.png",
+    "sha256": "db08c555c6474793a09fe6c5941c32983b19d2ba243dc7e73f904db733cb0702",
+    "bytes": 554601
+  },
+  {
+    "file": "complete-python-parallel-1200.png",
+    "sha256": "81adc139ecfd89b41d04db78bfb23a3ac04c4d43e3883ccd53389dbd3ea11564",
+    "bytes": 789032
+  },
+  {
+    "file": "complete-python-parallel-320.png",
+    "sha256": "73a1923eb051de7ae41b07c64621951f5203c28c279eac428f7af899d0d0ebdf",
+    "bytes": 161984
+  },
+  {
+    "file": "complete-python-parallel-390.png",
+    "sha256": "cfa38c61effbb0d798e5302ccd52f5f8ecdb178045e3aa187caaf125300c4f19",
+    "bytes": 221937
+  },
+  {
+    "file": "complete-python-parallel-768.png",
+    "sha256": "3efe52623813bced5a0bb8ab7076695f11382f04d5e737682343f1aa4ff8578d",
+    "bytes": 529556
+  },
+  {
+    "file": "complete-r-parallel-1200.png",
+    "sha256": "ae960dafdd40356f80a7242aa7fee4a4a06fa89f12af4cfa89ace8bb80061116",
+    "bytes": 825062
+  },
+  {
+    "file": "complete-r-parallel-320.png",
+    "sha256": "479f0161ef5cb70c15659d3390e224d78cfa8be2ee6aa9c88584eecea089a34b",
+    "bytes": 150673
+  },
+  {
+    "file": "complete-r-parallel-390.png",
+    "sha256": "43f6ef1d40c15802ac9c43cd1b7d1c1ed7455cc28fad01bbef3886e83f3d391d",
+    "bytes": 208842
+  },
+  {
+    "file": "complete-r-parallel-768.png",
+    "sha256": "065a884dde7e9bd0da369f8a1ee6106026cc8c63f0bfaacc80e09be516e873dc",
+    "bytes": 553863
+  },
+  {
+    "file": "provenance-python-parallel-390.png",
+    "sha256": "cfa38c61effbb0d798e5302ccd52f5f8ecdb178045e3aa187caaf125300c4f19",
+    "bytes": 221937
+  },
+  {
+    "file": "provenance-r-parallel-390.png",
+    "sha256": "43f6ef1d40c15802ac9c43cd1b7d1c1ed7455cc28fad01bbef3886e83f3d391d",
+    "bytes": 208842
+  },
+  {
+    "file": "python-calendar-1200.png",
+    "sha256": "d3a098807725b58aef96ce8a9ed3226f8965d0f00a9315933e548aedd5862253",
+    "bytes": 10537
+  },
+  {
+    "file": "python-calendar-390.png",
+    "sha256": "5940d4846544f8f3bfea5c02d771bedfd75d8065dd843b8656b8995d34952468",
+    "bytes": 8630
+  },
+  {
+    "file": "python-chord-1200.png",
+    "sha256": "d22e608f3d90f6eb0f49e81cfeed96b4887cd41885131672667423b2abe2b5a9",
+    "bytes": 20797
+  },
+  {
+    "file": "python-chord-390.png",
+    "sha256": "e1c7bdc81d0392d0f8b536c63ac8de4d9998114d94b401bcb827f9836894713f",
+    "bytes": 15477
+  },
+  {
+    "file": "python-dual-editorial-390.png",
+    "sha256": "c52e815d89a207709346fd8833cd47be6d3dfe7d99cf6775e8ef24bcf68f771b",
+    "bytes": 24450
+  },
+  {
+    "file": "python-dual-journal-390.png",
+    "sha256": "a01f94b6c47a20a82711194ba63394f55947301052bd3f54b72bf7d3061a55a0",
+    "bytes": 23603
+  },
+  {
+    "file": "python-dual-nocturne-390.png",
+    "sha256": "14e5a7184ac588a2c42bc4d671e4a4fa490b69d808494a460ed6999da684a6cf",
+    "bytes": 63920
+  },
+  {
+    "file": "python-dual-studio-390.png",
+    "sha256": "af6b78be1d40524107c26881308362f27e9d6d08873ac0f09a779af970f5bd5e",
+    "bytes": 42290
+  },
+  {
+    "file": "python-long-1200.png",
+    "sha256": "a2b88bb926fc334e760d1d6cb3265ced410ed5f4194b55fb9ad37f3f43d5259d",
+    "bytes": 120173
+  },
+  {
+    "file": "python-long-390.png",
+    "sha256": "e1d2062448b35f01e0e9c4ed8b5cf2e7e270a6d63f9577a72041f7a3ad1f27c0",
+    "bytes": 64201
+  },
+  {
+    "file": "python-nested-1200.png",
+    "sha256": "d05f78546542deab48fdc4b9acefc858dc6f466f347dd2647dd28d5e58197835",
+    "bytes": 58498
+  },
+  {
+    "file": "python-nested-390.png",
+    "sha256": "1f32fd49f6d3799d9d40f8a56de54bc5ebf721a3a0234830bb7d0ffbc2606be1",
+    "bytes": 53052
+  },
+  {
+    "file": "python-network-1200.png",
+    "sha256": "2aceb6ada972b1dc96c294193e26f84b022d175cb32ee2d3a2692750941ebd0e",
+    "bytes": 21820
+  },
+  {
+    "file": "python-network-390.png",
+    "sha256": "1361395731dd2291afecdf1abbc911e5c1c1b97049d54772587b16787669a245",
+    "bytes": 16236
+  },
+  {
+    "file": "python-parallel-comparison-1200.png",
+    "sha256": "81adc139ecfd89b41d04db78bfb23a3ac04c4d43e3883ccd53389dbd3ea11564",
+    "bytes": 789032
+  },
+  {
+    "file": "python-parallel-comparison-320.png",
+    "sha256": "73a1923eb051de7ae41b07c64621951f5203c28c279eac428f7af899d0d0ebdf",
+    "bytes": 161984
+  },
+  {
+    "file": "python-parallel-comparison-390.png",
+    "sha256": "cfa38c61effbb0d798e5302ccd52f5f8ecdb178045e3aa187caaf125300c4f19",
+    "bytes": 221937
+  },
+  {
+    "file": "python-parallel-comparison-768.png",
+    "sha256": "3efe52623813bced5a0bb8ab7076695f11382f04d5e737682343f1aa4ff8578d",
+    "bytes": 529556
+  },
+  {
+    "file": "python-parallel-dense-1200.png",
+    "sha256": "6238b747ae084d22135f22bb9d8795c34d79c0f4397f8ccd6eb0c0536f8b9e4b",
+    "bytes": 824922
+  },
+  {
+    "file": "python-parallel-dense-320.png",
+    "sha256": "b974fdc5b58fe56b7cd75537868e8ac76daec27e0c99158a22a3348facae3279",
+    "bytes": 168867
+  },
+  {
+    "file": "python-parallel-dense-390.png",
+    "sha256": "d9b7189912e24a63291eb2133e485d8c8ae4bd057ece03ab1f9a978febe23f56",
+    "bytes": 233944
+  },
+  {
+    "file": "python-parallel-dense-768.png",
+    "sha256": "6c2869edb705cc56b3d06a6c5b21e747da0facb9cfb9571b2121e4f37d0911db",
+    "bytes": 536370
+  },
+  {
+    "file": "python-surface-1200.png",
+    "sha256": "de9084d211532014cacf7b59197f7a8b92b36fe47c3d18ebb231399e33728ae5",
+    "bytes": 62650
+  },
+  {
+    "file": "python-surface-390.png",
+    "sha256": "63f13c20e05109e4b623a9691842436f1fc9c8b7d04a77f3ca43adb6c226ac2c",
+    "bytes": 25314
+  },
+  {
+    "file": "python-surfaceviews-1200.png",
+    "sha256": "8e0d542fe635387b985bc657bd4f559326085cb9b81cfef9a31649bb82b0990e",
+    "bytes": 61909
+  },
+  {
+    "file": "python-surfaceviews-390.png",
+    "sha256": "1ee0a11cf9e16cc4f22688f5ea3b722a414e51f5da65c305d097e65bfa6ced27",
+    "bytes": 51021
+  },
+  {
+    "file": "python-ternary-1200.png",
+    "sha256": "15d5fdf44dac07f9eea539142c10cc3af2fda3c3080b76ae7ec3fd3695f6c3cc",
+    "bytes": 33674
+  },
+  {
+    "file": "python-ternary-390.png",
+    "sha256": "a3bff7d58a4d104cfac3deeae367aab2c9ee1662bd94614b6c9dfdaa43e1bcf0",
+    "bytes": 18583
+  },
+  {
+    "file": "python-tree-1200.png",
+    "sha256": "c36237529720f1f33797c77e9c024eaeff364d024db6fe3c94196fd656e31fd2",
+    "bytes": 15967
+  },
+  {
+    "file": "python-tree-390.png",
+    "sha256": "abc0deedb977d85cd5cc7e5fcc7122b87d8ccbab62b49cdf82e1f2982c0def71",
+    "bytes": 12080
+  },
+  {
+    "file": "r-calendar-1200.png",
+    "sha256": "a66f3da2c3009e1a3a1259cddca8ad4c0e69d1277729815e8fd5b279a299112c",
+    "bytes": 10526
+  },
+  {
+    "file": "r-calendar-390.png",
+    "sha256": "3ba6b9fa26a4072beccc872a0bb096cbd918fe254b137e3efa1f4875a625a533",
+    "bytes": 8585
+  },
+  {
+    "file": "r-chord-1200.png",
+    "sha256": "51da2f10d94ff6b24d3a01274b23a36a4e84035c9fd5beaf94514497f28e8a86",
+    "bytes": 38847
+  },
+  {
+    "file": "r-chord-390.png",
+    "sha256": "01544d426845bb6ff141b51a4354eabf2cc0fd3672bf486c45b43cd92b3bab7b",
+    "bytes": 15591
+  },
+  {
+    "file": "r-dual-editorial-390.png",
+    "sha256": "2ffa952ecdef8e8156e8dde9f476fc6b8a3c5e59f39f5aca377d51b97ea29089",
+    "bytes": 26095
+  },
+  {
+    "file": "r-dual-journal-390.png",
+    "sha256": "6275fdf1de15f296a22b8c51e62b8b9028df4297490891c49c6b859affad4d1f",
+    "bytes": 25077
+  },
+  {
+    "file": "r-dual-nocturne-390.png",
+    "sha256": "4840df13f6e51b1968fb0d0a7bb2dc698e4fa8d2955d4703d378b451f6c7b26a",
+    "bytes": 60331
+  },
+  {
+    "file": "r-dual-studio-390.png",
+    "sha256": "3c7c553770e9d5b365484c482543bdd5a58c66140010877153b788f1f185e648",
+    "bytes": 41406
+  },
+  {
+    "file": "r-long-1200.png",
+    "sha256": "9c5fa0e7badef25279e3d3cf356fc334d350cde03b98146a3d9c4cdd781d07e8",
+    "bytes": 105528
+  },
+  {
+    "file": "r-long-390.png",
+    "sha256": "980ec0b763709f6d3aca742012241c6c4b5ba99e3d2ff25b3946ca389d3678e3",
+    "bytes": 66051
+  },
+  {
+    "file": "r-nested-1200.png",
+    "sha256": "5772c73c6646eeb9bf4905f0e8b418887adb51ab5167ff7eb58e3ab5f8dc46e8",
+    "bytes": 64766
+  },
+  {
+    "file": "r-nested-390.png",
+    "sha256": "6e124cfd24eaf566673d248b7750cb6641b3d55523b584c82f2b43329f8c8f25",
+    "bytes": 58501
+  },
+  {
+    "file": "r-network-1200.png",
+    "sha256": "60205d777f114b2cd5ee75ac2e2ae775ea464950ac0a1462c4aabc142957406e",
+    "bytes": 30142
+  },
+  {
+    "file": "r-network-390.png",
+    "sha256": "162420b65b06f1c4d02c925692554e3fb2e0506df230acfcbd7222aef6444e23",
+    "bytes": 23640
+  },
+  {
+    "file": "r-parallel-comparison-1200.png",
+    "sha256": "76fa5f4819b6b326d8175d40004f659b53185ed6d430fc5feae2caa7a1b43ba8",
+    "bytes": 517717
+  },
+  {
+    "file": "r-parallel-comparison-320.png",
+    "sha256": "e7be18f423a926a6bbcc841672fef141fbca14f7be7d9f09a6bc3760a449a68d",
+    "bytes": 101953
+  },
+  {
+    "file": "r-parallel-comparison-390.png",
+    "sha256": "b7bf4e92679d29364cd8a030f289b935d52495815b571db16163f479f5edb5d4",
+    "bytes": 138337
+  },
+  {
+    "file": "r-parallel-comparison-768.png",
+    "sha256": "8b45cb4999959a8655fe46b875f285089265e9d30e5ad57046ae25e8b9a10854",
+    "bytes": 340730
+  },
+  {
+    "file": "r-parallel-dense-1200.png",
+    "sha256": "38bea9f753e6d06f22c631d946f5d535fb42bb0c0bc1ab8a9542350626b1716c",
+    "bytes": 545730
+  },
+  {
+    "file": "r-parallel-dense-320.png",
+    "sha256": "e5b80923b27e4eaaaf2817e2b0a34d7ee2d640d2fb3464ef792fc5ac4cefa81f",
+    "bytes": 105978
+  },
+  {
+    "file": "r-parallel-dense-390.png",
+    "sha256": "50edda1d7f6d33cff523fd9d43420d9b1716b24749f95d03b753847d95913e37",
+    "bytes": 146281
+  },
+  {
+    "file": "r-parallel-dense-768.png",
+    "sha256": "a0d8dbe312816a9ef4e224604cf6ea64dd40a80defa9b8cec5c8509a1cf00421",
+    "bytes": 338612
+  },
+  {
+    "file": "r-spatial-board-390.png",
+    "sha256": "c15a5e785ef12060e241e9fcc0eaa9bd94d5f3c53e84fdde9a6d14ff38b8b53a",
+    "bytes": 41071
+  },
+  {
+    "file": "r-surface-1200.png",
+    "sha256": "4f18d72ce53436ee5f0f969f78507d8ddaf01cf1dd5c4a80e768d876b150c27f",
+    "bytes": 57052
+  },
+  {
+    "file": "r-surface-390.png",
+    "sha256": "94ddf71a14a0efa81c7620282c5565abc4666fd36850e88f3857b423b4c39163",
+    "bytes": 27106
+  },
+  {
+    "file": "r-surfaceviews-1200.png",
+    "sha256": "ae91d29e91d919f55acde119586af1909af779de3bae93e347d5b4cfcb922343",
+    "bytes": 56256
+  },
+  {
+    "file": "r-surfaceviews-390.png",
+    "sha256": "4bc28f772c94126793fcf4aed084fe3f835b6b968455da9e1980696c24d9dfa9",
+    "bytes": 44552
+  },
+  {
+    "file": "r-ternary-1200.png",
+    "sha256": "08818887f42da6454047d582e3c6e465174bfafb30712d25e89a909e38e468bb",
+    "bytes": 59388
+  },
+  {
+    "file": "r-ternary-390.png",
+    "sha256": "f5f7f0484e5690a924b71a3a5ce56e6944483964cb796c47d8a500a3486dc894",
+    "bytes": 25105
+  },
+  {
+    "file": "r-tree-1200.png",
+    "sha256": "8769c5a271cfdaa7241a1d417c8e07c12aa4b2bc8104009dd91fd4d0238f015f",
+    "bytes": 24203
+  },
+  {
+    "file": "r-tree-390.png",
+    "sha256": "f027d4b73d0d9e22338f283fd9953faaaa7d6a031d5ccea2b552df2024353d46",
+    "bytes": 13209
+  }
+]

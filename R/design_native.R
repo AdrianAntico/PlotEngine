@@ -168,7 +168,7 @@
  labels<-.vi_parallel_names(axes);n<-length(labels)
  make<-function(viewport,query) {
   if(viewport<=420L&&n>=8L)return(list(query=query,option=list(
-   title=list(textStyle=list(width=viewport-64,overflow="break"),subtextStyle=list(width=viewport-64,overflow="break")),
+   title=list(textStyle=list(width=viewport-64,overflow="break"),subtextStyle=list(width=min(viewport-64,256),overflow="break")),
    legend=list(show=isTRUE(grouped),type="scroll",top=112L,left=24,right=24),
    parallel=list(layout="vertical",left=154,right=28,top=190,bottom=38),
    parallelAxis=lapply(labels,function(label)list(
@@ -597,7 +597,14 @@
   if(identical(s$type,"radar"))pseries<-.vi_object_merge(pseries,list(lineStyle=list(width=2.25),itemStyle=list(borderColor=paper,borderWidth=1),emphasis=list(lineStyle=list(width=3.5))))
   if(identical(s$type,"tree")) {
    label<-list(color=fg,fontSize=size,position="top",distance=7,backgroundColor=paper,padding=list(2,4),borderRadius=3)
-   pseries<-.vi_object_merge(pseries,list(symbolSize=9,label=label,leaves=list(label=label),lineStyle=list(color=.vi_wash(fg,.5),width=1.5),itemStyle=list(color=col,borderColor=paper,borderWidth=1.5)))
+   leaf<-label
+   if(!identical(s$layout,"radial")&&(is.null(s$orient)||s$orient%in%c("LR","RL"))) {
+    # Keep complete labels inside their horizontal tier without moving nodes.
+    label$width<-84;label$overflow<-"break";label$lineHeight<-max(16,size*1.25)
+    label$align<-"center"
+    leaf<-label
+   }
+   pseries<-.vi_object_merge(pseries,list(symbolSize=9,label=label,leaves=list(label=leaf),lineStyle=list(color=.vi_wash(fg,.5),width=1.5),itemStyle=list(color=col,borderColor=paper,borderWidth=1.5)))
   }
   if(identical(s$type,"bar3D"))pseries<-.vi_object_merge(pseries,list(barSize=8,itemStyle=list(color=col,opacity=1),emphasis=list(itemStyle=list(color=colors[[min(2,length(colors))]]))))
   if(design$labels!="auto")pseries$label<-list(show=design$labels=="all",color=fg,fontSize=size)

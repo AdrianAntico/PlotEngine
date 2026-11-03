@@ -290,7 +290,7 @@ def _parallel_dense_media(labels,grouped,title):
     def make(viewport,query):
         if viewport<=420 and len(labels)>=8:
             return dict(query=query,option=dict(
-                title=dict(textStyle=dict(width=viewport-64,overflow='break'),subtextStyle=dict(width=viewport-64,overflow='break')),
+                title=dict(textStyle=dict(width=viewport-64,overflow='break'),subtextStyle=dict(width=min(viewport-64,256),overflow='break')),
                 legend=dict(show=grouped,type='scroll',top=112,left=24,right=24),
                 parallel=dict(layout='vertical',left=154,right=28,top=190,bottom=38),
                 parallelAxis=[dict(name=_wrap_name(name,17),nameLocation='start',nameRotate=0,nameGap=28,

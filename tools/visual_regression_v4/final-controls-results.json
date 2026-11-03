@@ -1,0 +1,21 @@
+{
+  "out": [
+    {
+      "host": "r",
+      "kind": "tree-click",
+      "toggled": true,
+      "restored": true,
+      "sameInstance": true,
+      "dataUnchanged": true
+    },
+    {
+      "host": "python",
+      "kind": "tree-click",
+      "toggled": true,
+      "restored": true,
+      "sameInstance": true,
+      "dataUnchanged": true
+    }
+  ],
+  "errors": []
+}

@@ -154,9 +154,14 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 if kind=='radar':
                     paint=merge(paint,dict(lineStyle=dict(width=2.25),itemStyle=dict(borderColor=paper,borderWidth=1),emphasis=dict(lineStyle=dict(width=3.5))))
                 if kind=='tree':
+                    label=merge(local_face,dict(position='top',distance=7,backgroundColor=paper,padding=[2,4],borderRadius=3))
+                    leaf=deepcopy(label)
+                    if node.get('layout')!='radial' and node.get('orient','LR') in ('LR','RL'):
+                        label.update(width=84,overflow='break',lineHeight=max(16,local_face.get('fontSize',13)*1.25),align='center')
+                        leaf=deepcopy(label)
                     paint=merge(paint,dict(symbolSize=9,
-                        label=merge(local_face,dict(position='top',distance=7,backgroundColor=paper,padding=[2,4],borderRadius=3)),
-                        leaves=dict(label=merge(local_face,dict(position='top',distance=7,backgroundColor=paper,padding=[2,4],borderRadius=3))),
+                        label=label,
+                        leaves=dict(label=leaf),
                         lineStyle=dict(color=_rgba(ink,.5),width=1.5),itemStyle=dict(color=(theme.get('color') or [ink])[0],borderColor=paper,borderWidth=1.5)))
                 if kind=='bar3D':
                     paint=merge(paint,dict(barSize=8,itemStyle=dict(color=(theme.get('color') or [ink])[0],opacity=1),emphasis=dict(itemStyle=dict(color=(theme.get('color') or [ink])[1 % len(theme.get('color') or [ink])]))))
