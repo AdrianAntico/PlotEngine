@@ -21,7 +21,7 @@ def test_forest_keeps_supplied_rows_and_adapts_ink():
     assert chart.option["yAxis"]["data"] == ["alpha", "signed"]
     assert chart.option["yAxis"]["inverse"] is True
     assert chart.option["animation"] is False
-    assert series["itemStyle"]["color"].lower() == "#2458a6"
+    assert series["itemStyle"]["color"].lower() == vi.designs().get("studio")["colors"][0].lower()
     assert "dataInsideLength" in str(series["renderItem"])
     assert "n>80" in str(series["renderItem"])
     assert "palette" in str(series["renderItem"])
@@ -87,9 +87,10 @@ def test_omitted_forest_arguments_use_the_public_defaults():
     assert _interval(bare)["data"][2][2] is None
     assert all(item.get("id") != "vi:reference" for item in bare.option["series"])
     assert _interval(studio)["data"] == _interval(bare)["data"]
-    assert _interval(studio)["itemStyle"]["color"].lower() == _interval(bare)["itemStyle"]["color"].lower()
+    assert _interval(studio)["itemStyle"]["color"].lower() == vi.designs().get("studio")["colors"][0].lower()
+    assert _interval(bare)["itemStyle"]["color"] == _interval(night)["itemStyle"]["color"]
     assert _interval(night)["data"] == _interval(bare)["data"]
-    assert _interval(night)["itemStyle"]["color"].lower() == "#63d5ff"
+    assert _interval(night)["itemStyle"]["color"].lower() == vi.designs().get("nocturne")["colors"][0].lower()
     pinned = vi.Forest(
         rows, "label", "estimate", "lower", "upper",
         reference=0, title="Supplied intervals", height=520, x_label="effect, supplied units",

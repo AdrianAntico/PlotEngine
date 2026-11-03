@@ -51,10 +51,10 @@ def test_theme_tokens_paint_rise_and_fall_and_explicit_color_wins():
     studio = vi.Candles(dt, 'day', title='Supplied OHLC')
     nocturne = vi.Candles(dt, 'day', theme='nocturne')
     ink = vi.Candles(dt, 'day', theme='ink')
-    assert studio.option['series'][0]['itemStyle']['color'] == '#128C83'
-    assert studio.option['series'][0]['itemStyle']['color0'] == '#E58B42'
-    assert nocturne.option['series'][0]['itemStyle']['color'] == '#5DE4C7'
-    assert nocturne.option['series'][0]['itemStyle']['color0'] == '#FFBC70'
+    assert studio.option['series'][0]['itemStyle']['color'] == vi.designs().get('nocturne')['colors'][2]
+    assert studio.option['series'][0]['itemStyle']['color0'] == vi.designs().get('nocturne')['colors'][1]
+    assert nocturne.option['series'][0]['itemStyle']['color'] == vi.designs().get('nocturne')['colors'][2]
+    assert nocturne.option['series'][0]['itemStyle']['color0'] == vi.designs().get('nocturne')['colors'][1]
     assert ink.option['series'][0]['itemStyle']['color'] == '#FFFFFF'
     assert ink.option['series'][0]['itemStyle']['color0'] == '#223047'
     custom = vi.Candles(dt, 'day', native={'series': [{'itemStyle': {'color': '#112233', 'color0': '#445566'}}]})

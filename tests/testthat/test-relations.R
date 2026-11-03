@@ -58,7 +58,7 @@ test_that("network and sankey keep supplied endpoints and paint only the display
   expect_identical(vapply(reopened_option$series[[1]]$links, `[[`, numeric(1), "value"), c(7.25, 2, 0, 4))
   expect_false(identical(series$data[[1]]$itemStyle[["color"]], series$data[[2]]$itemStyle[["color"]]))
   expect_identical(series$emphasis$focus, "adjacency")
-  expect_true(grepl("dataType", as.character(net$tooltip$formatter), fixed = TRUE))
+  expect_true(grepl("VIGraphRelations.tooltip", as.character(net$tooltip$formatter), fixed = TRUE))
   expect_identical(series$edgeLabel$formatter, "{c}")
   expect_false(isTRUE(net$aria$decal$show))
   expect_false(grepl("centrality|community|probability", net$title$subtext, ignore.case = TRUE))

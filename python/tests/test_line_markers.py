@@ -4,7 +4,7 @@ import pytest
 import visualization_intelligence as vi
 
 @pytest.mark.parametrize('theme',['studio','nocturne','editorial','aurora','copper','ink'])
-@pytest.mark.parametrize('count,expected',[(8,True),(48,True),(49,False),(120,False)])
+@pytest.mark.parametrize('count,expected',[(8,False),(48,False),(49,False),(120,False)])
 def test_automatic_marker_density_preserves_all_supplied_points(theme,count,expected,tmp_path):
  d=pl.DataFrame({'x':list(range(count)),'y':[-0.,1.0000000000000002]+[None if i==47 else float(i)for i in range(2,count)]})
  c=vi.Lines(data=d,x='x',y='y',theme=theme)
@@ -46,4 +46,5 @@ def test_keyed_selection_and_group_local_density_are_preserved():
  assert c.option['series'][0]['viKeyDimension']
  grouped=pl.DataFrame({'x':list(range(40))*2,'y':list(range(40))*2,'g':['a']*40+['b']*40})
  q=vi.Lines(data=grouped,x='x',y='y',group='g')
- assert all(s['showSymbol'] is True for s in q.option['series'])
+ assert all(s['showSymbol'] is False for s in q.option['series'])
+ assert q.data().equals(grouped)

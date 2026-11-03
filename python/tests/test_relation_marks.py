@@ -60,4 +60,5 @@ def test_circular_network_rotates_labels_without_inventing_weights():
     series = chart.option["series"][0]
     assert series["circular"]["rotateLabel"] is True
     assert "value" not in series["links"][0]
-    assert series["links"][0]["tooltip"]["formatter"] == "a -> b"
+    assert "VIGraphRelations.tooltip" in chart.option["tooltip"]["formatter"].javascript
+    assert series["links"][0]["source"] == "a" and series["links"][0]["target"] == "b"

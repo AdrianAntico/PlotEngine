@@ -12,7 +12,7 @@ test_that("point, path, and vector defaults follow the theme without moving coor
   pts <- data.table::data.table(id = c("a", "b"), x = c(neg, 2), y = c(0, 1), z = c(3, 4))
   minimal <- vi_points_3d(pts, "x", "y", "z")
   expect_equal(minimal$option$series[[1]]$symbolSize, 16)
-  expect_identical(minimal$option$series[[1]]$itemStyle$color, "#2458A6")
+  expect_identical(minimal$option$series[[1]]$itemStyle$color, vi_design_inspect(vi_designs(),"studio")$settings$colors[[1]])
   held <- minimal$option$series[[1]]$data[1, 1]
   expect_true(held == 0 && is.infinite(1 / held) && 1 / held < 0)
   expect_equal(vi_points_3d(pts, "x", "y", "z", point_size = 10)$option$series[[1]]$symbolSize, 10)
@@ -111,7 +111,8 @@ test_that("a surface theme and an explicit camera leave the supplied grid alone"
     expect_equal(themed_scale$max, base_scale$max)
   }
   night <- Surface3D(d, "x", "y", "z", design = "nocturne")
-  expect_false(identical(night$option$grid3D$environment, plain$option$grid3D$environment))
+  expect_identical(night$option$grid3D$environment, plain$option$grid3D$environment)
+  expect_false(identical(night$option$grid3D$environment, Surface3D(d,"x","y","z",design="studio")$option$grid3D$environment))
   custom <- Surface3D(d, "x", "y", "z", camera_distance = 280, native = list(grid3D = list(viewControl = list(alpha = 12, beta = 18, distance = 300))))
   expect_equal(custom$option$grid3D$viewControl$alpha, 12)
   expect_equal(custom$option$grid3D$viewControl$beta, 18)

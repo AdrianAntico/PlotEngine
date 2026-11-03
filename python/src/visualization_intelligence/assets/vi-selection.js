@@ -95,5 +95,5 @@
  });});
  function shown(v){return typeof v==='number'&&Object.is(v,-0)?'-0':String(v);}
  function escape(v){return shown(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
- root.VIGraphRelations={tooltip:function(p){var d=p.data||{};if(p.dataType==='edge')return (d.viLabel!=null?escape(d.viLabel)+'<br>':'')+escape(d.source)+' ? '+escape(d.target)+(d.value!=null?': '+escape(d.value):'');return escape(d.name||p.name||'');}};
+ root.VIGraphRelations={tooltip:function(p){var d=p.data||{};if(p.dataType==='edge')return (d.viLabel!=null?escape(d.viLabel)+'<br>':'')+escape(d.source)+' -> '+escape(d.target)+(d.value!=null?': '+escape(d.value):'');return escape(d.name||p.name||'');}};
 })(window);

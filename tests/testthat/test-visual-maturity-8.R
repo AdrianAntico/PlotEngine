@@ -5,20 +5,24 @@ media_at <- function(option, width) {
 
 test_that("dark canvases lift shared ink and keep explicit colors and encodings", {
   rows <- data.frame(region = c("North", "South"), orders = c(42, 68))
+  nocturne <- vi_design_inspect(vi_designs(),"nocturne")$native
+  contrast <- function(ink,paper){a<-VisualizationIntelligence:::.vi_hex_luminance(ink);b<-VisualizationIntelligence:::.vi_hex_luminance(paper);(max(a,b)+.05)/(min(a,b)+.05)}
   dark <- vi_plot_option(Bars(rows, "region", "orders", title = "Orders", y_label = "orders", background = "#0f172a"))
-  expect_identical(axis_of(dark$yAxis)$axisLabel$color, "#f1f5f9")
-  expect_identical(axis_of(dark$yAxis)$nameTextStyle$color, "#d6dee8")
-  expect_identical(dark$title$textStyle$color, "#f1f5f9")
-  expect_identical(dark$legend$textStyle$color, "#f1f5f9")
-  expect_identical(dark$tooltip$backgroundColor, "rgba(15,23,42,0.96)")
-  expect_identical(dark$tooltip$textStyle$color, "#f1f5f9")
-  expect_identical(dark$series[[1]]$select$itemStyle$borderWidth, 2)
-  expect_identical(dark$series[[1]]$select$itemStyle$borderColor, "#f8fafc")
+  expect_identical(axis_of(dark$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
+  expect_identical(axis_of(dark$yAxis)$nameTextStyle$color, nocturne$yAxis$nameTextStyle$color)
+  expect_identical(dark$title$textStyle$color, nocturne$textStyle$color)
+  expect_identical(dark$legend$textStyle$color, nocturne$textStyle$color)
+  expect_identical(dark$tooltip$backgroundColor, "#0f172a")
+  expect_identical(dark$tooltip$textStyle$color, nocturne$textStyle$color)
+  expect_identical(dark$series[[1]]$select$itemStyle$borderWidth, nocturne$bar$select$itemStyle$borderWidth)
+  expect_identical(dark$series[[1]]$select$itemStyle$borderColor, nocturne$bar$select$itemStyle$borderColor)
+  expect_gte(contrast(axis_of(dark$yAxis)$axisLabel$color,dark$backgroundColor),4.5)
+  expect_gte(contrast(dark$tooltip$textStyle$color,dark$tooltip$backgroundColor),4.5)
   expect_true("axisLabel" %in% names(dark$yAxis) || "axisLabel" %in% names(dark$yAxis[[1L]]))
 
   light <- vi_plot_option(Bars(rows, "region", "orders", title = "Orders", y_label = "orders"))
-  expect_identical(axis_of(light$yAxis)$axisLabel$color, "#18263b")
-  expect_null(light$series[[1]]$select)
+  expect_identical(axis_of(light$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
+  expect_identical(light$series[[1]]$select$itemStyle,nocturne$bar$select$itemStyle)
 
   held <- vi_plot_option(Bars(rows, "region", "orders", background = "#0f172a", foreground = "#18263b"))
   expect_identical(axis_of(held$yAxis)$axisLabel$color, "#18263b")
@@ -33,7 +37,9 @@ test_that("dark canvases lift shared ink and keep explicit colors and encodings"
   expect_true("#38bdf8" %in% unlist(encoded$color))
 
   themed <- vi_plot_option(Bars(rows, "region", "orders", y_label = "orders", native = vi_theme_options("dark")))
-  expect_identical(axis_of(themed$yAxis)$axisLabel$color, "#f1f5f9")
+  expect_identical(axis_of(themed$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
+  expect_identical(themed$backgroundColor,vi_theme_options("dark")$backgroundColor)
+  expect_identical(themed$textStyle$color,vi_theme_options("dark")$textStyle$color)
   expect_false(identical(themed$tooltip$backgroundColor, "rgba(255,255,255,0.98)"))
 
   midnight <- vi_plot_option(Bars(rows, "region", "orders", y_label = "orders", theme = "midnight"))
@@ -52,7 +58,7 @@ test_that("background-only restyle lifts ink through presentation ops", {
   ops <- VisualizationIntelligence:::.vi_style_delta(before, after)
   expect_false(is.null(ops))
   painted <- VisualizationIntelligence:::.vi_style_apply_r(before, ops)
-  expect_identical(axis_of(painted$yAxis)$axisLabel$color, "#f1f5f9")
+  expect_identical(axis_of(painted$yAxis)$axisLabel$color, axis_of(after$yAxis)$axisLabel$color)
   expect_identical(painted$series[[1]]$data, before$series[[1]]$data)
   expect_identical(painted$color, before$color)
 })
@@ -117,7 +123,7 @@ test_that("narrow color bars, dark boards, and focus targets reflow without shri
   expect_match(tabs, "vi-composition-dark", fixed = TRUE)
   expect_match(tabs, "min-height:40px", fixed = TRUE)
   expect_match(tabs, "min-height:44px", fixed = TRUE)
-  light_tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(Bars(rows, "region", "orders"))))), collapse = " ")
+  light_tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(Bars(rows, "region", "orders",theme="studio"))))), collapse = " ")
   expect_false(grepl("vi-composition-dark", light_tabs, fixed = TRUE))
 
   js <- paste(readLines(system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence")), collapse = "\n")

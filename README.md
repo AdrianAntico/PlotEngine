@@ -4,7 +4,7 @@ Prepared tables in. A chart you can title, zoom, group, save, and reopen.
 
 This README is the interface for learning the library. Every fenced example was executed against the installed package. The picture beside a fenced block is the render of that block.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 Regenerate this file with `python tools/build_readme_m6.py` after an API change. The example source is that script. The machine-readable record is [inst/examples/readme/MANIFEST.json](inst/examples/readme/MANIFEST.json).
 
@@ -262,7 +262,7 @@ The same chart object is what you customize, save, and reopen.
 
 [Open Lifecycle, discovery, parameters, and themes](#lifecycle)
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Start here
 
@@ -342,7 +342,7 @@ chart <- vi_customize(chart, x_label="Month", y_label="Takings", legend="bottom"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Three levels of control](#levels) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Three levels of control](#levels) Â· [API index](#public-api-index)
 
 </details>
 
@@ -379,7 +379,7 @@ chart <- vi_customize(chart, y_label="Takings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Three levels of control](#levels) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Three levels of control](#levels) Â· [API index](#public-api-index)
 
 </details>
 
@@ -414,11 +414,11 @@ chart <- vi_customize(chart, y_label="Takings", legend="bottom")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Three levels of control](#levels) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Three levels of control](#levels) Â· [API index](#public-api-index)
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Foundational visualizations
 
@@ -462,7 +462,7 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -493,7 +493,7 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings", x_label="M
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -530,7 +530,7 @@ chart <- vi_customize(chart, legend="bottom")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -561,7 +561,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", title="By co
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -594,7 +594,7 @@ chart <- Lines(sales, x="month", y=c("amount", "plan"), title="Takings and plan"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -625,7 +625,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", smooth=TRUE,
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -658,7 +658,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="gri
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -689,7 +689,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display=list
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -720,7 +720,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display=list
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -753,7 +753,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="tab
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -784,7 +784,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", display="sec
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -819,7 +819,7 @@ chart <- Lines(sales_region, x="month", y="amount", group="region", title="Count
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -852,7 +852,7 @@ chart <- Lines(sales, x="month", y="amount", layers=list(vi_layer("plan", type="
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lines](#lines) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lines](#lines) Â· [API index](#public-api-index)
 
 </details>
 
@@ -892,7 +892,7 @@ chart <- Bars(sales, x="month", y="amount", title="Counter takings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -923,7 +923,7 @@ chart <- Bars(sales, x="month", y="amount", title="Counter takings", x_label="Mo
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -960,7 +960,7 @@ chart <- vi_customize(chart, legend="bottom")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -991,7 +991,7 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", title="By cou
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1024,7 +1024,7 @@ chart <- Bars(sales, x="month", y=c("amount", "plan"), title="Takings and plan",
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1055,7 +1055,7 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", stack="total"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1088,7 +1088,7 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display="grid
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1119,7 +1119,7 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1150,7 +1150,7 @@ chart <- Bars(sales_region, x="month", y="amount", group="region", display=list(
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bars](#bars) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bars](#bars) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1190,7 +1190,7 @@ chart <- Areas(sales, x="month", y="amount", title="Counter takings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1221,7 +1221,7 @@ chart <- Areas(sales, x="month", y="amount", title="Counter takings", x_label="M
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1258,7 +1258,7 @@ chart <- vi_customize(chart, legend="bottom")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1289,7 +1289,7 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", title="By co
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1322,7 +1322,7 @@ chart <- Areas(sales, x="month", y=c("amount", "plan"), title="Takings and plan"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1353,7 +1353,7 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", stack="total
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1386,7 +1386,7 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display="gri
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1417,7 +1417,7 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display=list
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1448,7 +1448,7 @@ chart <- Areas(sales_region, x="month", y="amount", group="region", display=list
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Areas](#areas) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Areas](#areas) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1488,7 +1488,7 @@ chart <- Points(orders, x="amount", y="plan", title="Tickets and plan")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1519,7 +1519,7 @@ chart <- Points(orders, x="amount", y="plan", color_by="region", size_by="amount
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1556,7 +1556,7 @@ chart <- vi_customize(chart, legend="bottom")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1587,7 +1587,7 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1620,7 +1620,7 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1651,7 +1651,7 @@ chart <- Points(orders, x="amount", y="plan", group="region", title="By counter"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1684,7 +1684,7 @@ chart <- Points(orders, x="amount", y="plan", group="region", display="grid", ti
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1715,7 +1715,7 @@ chart <- Points(orders, x="amount", y="plan", group="region", display=list(type=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1746,7 +1746,7 @@ chart <- Points(orders, x="amount", y="plan", group="region", display=list(type=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Points](#points) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Points](#points) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1786,7 +1786,7 @@ chart <- Pie(pie, label="name", value="n", title="Counter mix")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Pie](#pie) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1817,7 +1817,7 @@ chart <- Pie(pie, label="name", value="n", hole=0.55, title="Counter mix")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Pie](#pie) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1850,7 +1850,7 @@ chart <- Pie(pie_desk, label="name", value="n", rose="area", title="Counter mix"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Pie](#pie) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Pie](#pie) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1890,7 +1890,7 @@ chart <- Funnel(funnel_a, label="stage", value="n", title="Visits to commits")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Funnel](#funnel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Funnel](#funnel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1921,7 +1921,7 @@ chart <- Funnel(funnel_a, label="stage", value="n", sort="descending", title="Vi
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Funnel](#funnel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Funnel](#funnel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1952,7 +1952,7 @@ chart <- Display(Funnel(funnel_a, label="stage", value="n", title="Front"), Funn
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Funnel](#funnel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Funnel](#funnel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -1992,7 +1992,7 @@ chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roas
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Gauge](#gauge) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Gauge](#gauge) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2025,7 +2025,7 @@ chart <- Gauge(gauges, value="reading", label="name", min=0, max=100, title="Sta
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Gauge](#gauge) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Gauge](#gauge) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2056,13 +2056,13 @@ chart <- Gauge(gauge, value="reading", label="name", min=0, max=100, title="Roas
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Gauge](#gauge) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Gauge](#gauge) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Statistical and distribution visualizations
 
@@ -2106,7 +2106,7 @@ chart <- Histogram(hist, lower="lower", upper="upper", count="count", title="Cou
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Histogram](#histogram) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2137,7 +2137,7 @@ chart <- vi_customize(Histogram(hist, lower="lower", upper="upper", count="count
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Histogram](#histogram) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2170,7 +2170,7 @@ chart <- Histogram(hist_site, lower="lower", upper="upper", count="count", title
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Histogram](#histogram) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Histogram](#histogram) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2210,7 +2210,7 @@ chart <- Distribution(dens, x="x", y="y", kind="density", title="Curve")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Distribution](#distribution) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Distribution](#distribution) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2243,7 +2243,7 @@ chart <- Distribution(dens_series, x="x", y="y", group="series", kind="density",
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Distribution](#distribution) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Distribution](#distribution) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2276,7 +2276,7 @@ chart <- Distribution(dens_series, x="x", y="y", kind="density", title="Curve", 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Distribution](#distribution) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Distribution](#distribution) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2316,7 +2316,7 @@ chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Boxes](#boxes) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2349,7 +2349,7 @@ chart <- Boxes(boxes, label="label", lower="lower", q1="q1", median="median", q3
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Boxes](#boxes) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2382,7 +2382,7 @@ chart <- Boxes(boxes_lab, label="label", lower="lower", q1="q1", median="median"
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Boxes](#boxes) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Boxes](#boxes) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2422,7 +2422,7 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Forest](#forest) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2453,7 +2453,7 @@ chart <- Forest(forest, label="label", estimate="estimate", lower="lower", upper
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Forest](#forest) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2486,7 +2486,7 @@ chart <- Forest(forest_study, label="label", estimate="estimate", lower="lower",
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Forest](#forest) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Forest](#forest) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2526,7 +2526,7 @@ chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Diagnostics](#diagnostics) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2557,7 +2557,7 @@ chart <- vi_customize(Diagnostics(diag, x="fitted", y="residual", kind="residual
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Diagnostics](#diagnostics) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2588,13 +2588,13 @@ chart <- Diagnostics(diag, x="fitted", y="residual", title="Residuals", native=l
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Diagnostics](#diagnostics) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Diagnostics](#diagnostics) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Multivariate and scientific visualizations
 
@@ -2638,7 +2638,7 @@ chart <- Heatmap(heat, x="x", y="y", value="value", title="Grid")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Heatmap](#heatmap) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2669,7 +2669,7 @@ chart <- vi_customize(Heatmap(heat, x="x", y="y", value="value", title="Grid"), 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Heatmap](#heatmap) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2702,7 +2702,7 @@ chart <- Heatmap(heat_block, x="x", y="y", value="value", title="Grid", group="b
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Heatmap](#heatmap) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Heatmap](#heatmap) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2742,7 +2742,7 @@ chart <- Parallel(par, variables=c("alpha", "beta", "gamma", "delta"), id="id", 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Parallel coordinates](#parallel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2773,7 +2773,7 @@ chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Parallel coordinates](#parallel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2806,7 +2806,7 @@ chart <- Parallel(par_dense, variables=c("density", "roast", "crema", "acidity",
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Parallel coordinates](#parallel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2839,7 +2839,7 @@ chart <- Parallel(par_group, variables=c("alpha", "beta", "gamma", "delta"), id=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Parallel coordinates](#parallel) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Parallel coordinates](#parallel) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2879,7 +2879,7 @@ chart <- Candles(candles, x="day", title="Sessions")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Candles](#candles) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2910,7 +2910,7 @@ chart <- vi_customize(Candles(candles, x="day", title="Sessions"), y_label="Pric
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Candles](#candles) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2943,7 +2943,7 @@ chart <- Candles(candles_book, x="day", title="Sessions", group="book", display=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Candles](#candles) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Candles](#candles) Â· [API index](#public-api-index)
 
 </details>
 
@@ -2983,7 +2983,7 @@ chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Radar](#radar) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Radar](#radar) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3014,7 +3014,7 @@ chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Radar](#radar) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Radar](#radar) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3047,7 +3047,7 @@ chart <- Radar(radar, variables=c("clarity", "coverage", "stability", "speed"), 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Radar](#radar) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Radar](#radar) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3087,7 +3087,7 @@ chart <- Ternary(tern, a="a", b="b", c="c", title="Compositions")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Ternary](#ternary) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Ternary](#ternary) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3118,7 +3118,7 @@ chart <- Ternary(tern, a="a", b="b", c="c", id="name", title="Compositions")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Ternary](#ternary) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Ternary](#ternary) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3151,7 +3151,7 @@ chart <- Ternary(tern, a="a", b="b", c="c", labels=c("Roast", "Water", "Milk"), 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Ternary](#ternary) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Ternary](#ternary) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3191,7 +3191,7 @@ chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Planar vectors](#vectors) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Planar vectors](#vectors) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3224,7 +3224,7 @@ chart <- Vectors(copy(plane)[, id := c("a", "b", "c", "d")], x="x", y="y", xend=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Planar vectors](#vectors) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Planar vectors](#vectors) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3257,7 +3257,7 @@ chart <- Vectors(plane, x="x", y="y", xend="xend", yend="yend", title="Vectors",
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Planar vectors](#vectors) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Planar vectors](#vectors) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3297,7 +3297,7 @@ chart <- Surface3D(surf, x="x", y="y", z="z", title="Grid")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Surface, points, and paths](#surface) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3330,7 +3330,7 @@ chart <- vi_points_3d(surf, x="x", y="y", z="z", title="Points")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Surface, points, and paths](#surface) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3363,7 +3363,7 @@ chart <- vi_path_3d(path_course, x="x", y="y", z="z", path="path", order="step",
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Surface, points, and paths](#surface) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3396,7 +3396,7 @@ chart <- vi_vectors_3d(vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Surface, points, and paths](#surface) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3429,7 +3429,7 @@ chart <- SurfaceViews(surf, x="x", y="y", z="z")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Surface, points, and paths](#surface) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Surface, points, and paths](#surface) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3469,7 +3469,7 @@ chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bar3D](#bar3d) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bar3D](#bar3d) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3500,7 +3500,7 @@ chart <- Bar3D(bars3d, x="x", y="y", z="z", id="name", title="Heights")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bar3D](#bar3d) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bar3D](#bar3d) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3533,13 +3533,13 @@ chart <- Bar3D(bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Bar3D](#bar3d) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Bar3D](#bar3d) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Relationships and hierarchies
 
@@ -3583,7 +3583,7 @@ chart <- Network(nodes, links, title="Links")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Network and Sankey](#network) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3614,7 +3614,7 @@ chart <- Network(nodes, links, weight="value", layout="circular", title="Links")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Network and Sankey](#network) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3645,7 +3645,7 @@ chart <- Sankey(links, source="source", target="target", value="value", title="F
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Network and Sankey](#network) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Network and Sankey](#network) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3687,7 +3687,7 @@ chart <- Chord(nodes, links, title="Exchanges")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Chord](#chord) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Chord](#chord) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3720,7 +3720,7 @@ chart <- Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchange
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Chord](#chord) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Chord](#chord) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3753,7 +3753,7 @@ chart <- Chord(nodes, links, title="Exchanges", design="editorial")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Chord](#chord) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Chord](#chord) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3793,7 +3793,7 @@ chart <- Treemap(tree, roots="root", label="label", title="Tree")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Treemap and sunburst](#hierarchy) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3824,7 +3824,7 @@ chart <- Sunburst(tree, roots="root", label="label", title="Rings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Treemap and sunburst](#hierarchy) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3855,7 +3855,7 @@ chart <- Treemap(tree, roots="root", label="label", title="Tree", native=list(to
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Treemap and sunburst](#hierarchy) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Treemap and sunburst](#hierarchy) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3895,7 +3895,7 @@ chart <- Tree(tree, id="id", parent="parent", label="label", value="value", titl
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Tree](#tree) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Tree](#tree) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3926,7 +3926,7 @@ chart <- Tree(tree, id="id", parent="parent", label="label", value="value", orie
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Tree](#tree) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Tree](#tree) Â· [API index](#public-api-index)
 
 </details>
 
@@ -3959,7 +3959,7 @@ chart <- Tree(tree, id="id", parent="parent", label="label", value="value", layo
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Tree](#tree) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Tree](#tree) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4001,7 +4001,7 @@ chart <- Scene(nodes, links, layout="layered", title="Scene")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Scene](#scene) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4032,7 +4032,7 @@ chart <- Scene(nodes, links, layout="circular", title="Scene")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Scene](#scene) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4065,7 +4065,7 @@ chart <- Scene(nodes, links, layout="force", title="Scene")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Scene](#scene) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4098,13 +4098,13 @@ chart <- Scene(scene_nodes, links, layout="supplied", title="Scene")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Scene](#scene) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Scene](#scene) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Temporal and dynamic visualization
 
@@ -4148,7 +4148,7 @@ chart <- Calendar(calendar_days, date="day", value="n", title="January")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Calendar](#calendar) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Calendar](#calendar) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4181,7 +4181,7 @@ chart <- Calendar(calendar_days, date="day", value="n", date_range=c("2026-01-01
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Calendar](#calendar) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Calendar](#calendar) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4212,7 +4212,7 @@ chart <- Calendar(calendar_days, date="day", value="n", title="January", native=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Calendar](#calendar) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Calendar](#calendar) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4254,7 +4254,7 @@ chart <- Transitions(states, trans_r, display="single")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Transitions](#transitions) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4287,7 +4287,7 @@ chart <- Transitions(states, trans_r, display="board")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Transitions](#transitions) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4320,7 +4320,7 @@ chart <- Transitions(states, trans_r, display="single", focus="a")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Transitions](#transitions) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4363,7 +4363,7 @@ chart <- vi_open(archive)
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Transitions](#transitions) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Transitions](#transitions) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4403,7 +4403,7 @@ chart <- Evolution(evo, x="x", y="y", time="t", keys="id", title="States")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Evolution](#evolution) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4434,7 +4434,7 @@ chart <- Evolution(evo, x="x", y="y", time="t", keys="id", type="bar", interval=
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Evolution](#evolution) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4467,7 +4467,7 @@ chart <- Evolution(panel, x="region", y="amount", time="month", keys="region", s
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Evolution](#evolution) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Evolution](#evolution) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4511,7 +4511,7 @@ chart <- vi_world(base, Lines(base, x="region", y="amount", title="Takings"), Ba
 
 </details>
 
-[Chart gallery](#chart-gallery) · [World](#world) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [World](#world) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4542,7 +4542,7 @@ chart <- vi_world(panel, Lines(panel, x="region", y="amount", title="Takings"), 
 
 </details>
 
-[Chart gallery](#chart-gallery) · [World](#world) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [World](#world) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4575,13 +4575,13 @@ chart <- vi_world(guide_frame, Points(guide_frame, x="x", y="y", title="Position
 
 </details>
 
-[Chart gallery](#chart-gallery) · [World](#world) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [World](#world) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Composition and display
 
@@ -4625,7 +4625,7 @@ chart <- Display(Lines(sales, x="month", y="amount", title="Takings"), Bars(sale
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Display, tabs, and sections](#composition) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4656,7 +4656,7 @@ chart <- Display(main=Lines(sales, x="month", y="amount", title="Takings"), side
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Display, tabs, and sections](#composition) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4691,7 +4691,7 @@ chart <- vi_relayout(board, layout=c("main", "side"), widths=NULL)
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Display, tabs, and sections](#composition) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4726,13 +4726,13 @@ chart <- vi_edit_view(chart, list("Takings"), y_label="Takings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Display, tabs, and sections](#composition) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Display, tabs, and sections](#composition) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Customization and advanced APIs
 
@@ -4799,7 +4799,7 @@ vi_save(chart, file.path(folder, "amounts.html"))
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lifecycle, discovery, parameters, and themes](#lifecycle) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4830,7 +4830,7 @@ catalog <- vi_capabilities(search="line")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lifecycle, discovery, parameters, and themes](#lifecycle) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4866,7 +4866,7 @@ diagnosis <- vi_config_diagnose(vi_plot_option(chart))
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lifecycle, discovery, parameters, and themes](#lifecycle) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4901,7 +4901,7 @@ chart <- Lines(sales, x="month", y="amount", title="Counter takings", theme="noc
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lifecycle, discovery, parameters, and themes](#lifecycle) Â· [API index](#public-api-index)
 
 </details>
 
@@ -4937,13 +4937,13 @@ chart <- Lines(revised, x="month", y="amount", title="Revised takings")
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Lifecycle, discovery, parameters, and themes](#lifecycle) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Lifecycle, discovery, parameters, and themes](#lifecycle) Â· [API index](#public-api-index)
 
 </details>
 
 </details>
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Parameter discovery
 
@@ -4962,7 +4962,7 @@ Native customization is the `native` argument. Use a real ECharts field, such as
 
 The configuration parameter `theme` accepts the legacy presets `report`, `midnight`, `paper`, and `presentation`, or a theme object. Its example value `report` is one of those presets. Omitting `theme` on a short constructor applies `nocturne`. A design-registry name is an argument of that constructor. The installed names are listed in [Themes](#themes).
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Themes
 
@@ -4976,7 +4976,7 @@ The legacy presets `report`, `midnight`, `paper`, and `presentation` are accepte
 
 Theme construction, palettes, inheritance, and chart-specific styling are documented in [THEMES.md](THEMES.md). This README lists the names installed in the package it was built against.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Save, reopen, and live updates
 
@@ -5000,7 +5000,7 @@ R records the identity columns with `vi_selection(chart, keys="month")`. `vi_sel
 
 `chart.update` / `vi_update` replaces the retained table. `group` and `display` on a constructor build one chart, or one independent chart per group. `Display`, `Tabs`, `Sections`, and `World` / `vi_world` compose charts you already built, including different families. Retained `relayout` / `vi_relayout` returns new placement; export or mount that object. On a board that is already open, `live.relayout(layout=[...])` and `vi_relayout(display, layout=, session=session)` update placement without replacing the charts. Those session calls are not in the rendered batch.
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Language differences
 
@@ -5568,7 +5568,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `Sankey` function (dt = NULL, source = "source", target = "target", value = "value", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), data = NULL) NULL
 
-`Network` function (nodes, relationships, label = "label", x = NULL, y = NULL, weight = NULL, layout = if (is.null(x) && is.null(y)) "force" else "none", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list()) NULL
+`Network` function (nodes, relationships, label = "label", x = NULL, y = NULL, weight = NULL, layout = if (is.null(x) && is.null(y)) "force" else "none", title = NULL, design = NULL, registry = NULL, palette = NULL, legend = NULL, labels = NULL, font_size = NULL, font_family = NULL, padding = NULL, background = NULL, foreground = NULL, width = NULL, height = NULL, native = list(), relationship_id = NULL) NULL
 
 `Radar` function (dt = NULL, variables = NULL, bounds = NULL, label = NULL, data = NULL, title = NULL, group = NULL, display = NULL, design = NULL, registry = NULL, width = NULL, height = NULL, native = list(), theme = NULL) NULL
 
@@ -6004,9 +6004,13 @@ Play supplied states; omitted cadence/loop retain registered settings.
 </details>
 
 
-[Chart gallery](#chart-gallery) · [Start here](#start-here) · [Three levels](#three-levels) · [Foundational](#foundational) · [Statistical](#statistical) · [Scientific](#scientific) · [Relationships](#relationships) · [Temporal](#temporal) · [Composition](#composition) · [Customization](#advanced) · [Parameters](#parameter-discovery) · [Themes](#themes) · [Lifecycle](#lifecycle) · [Save and reopen](#save-reopen) · [Languages](#language-differences) · [API index](#public-api-index)
+[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· [Three levels](#three-levels) Â· [Foundational](#foundational) Â· [Statistical](#statistical) Â· [Scientific](#scientific) Â· [Relationships](#relationships) Â· [Temporal](#temporal) Â· [Composition](#composition) Â· [Customization](#advanced) Â· [Parameters](#parameter-discovery) Â· [Themes](#themes) Â· [Lifecycle](#lifecycle) Â· [Save and reopen](#save-reopen) Â· [Languages](#language-differences) Â· [API index](#public-api-index)
 
 ## Limits worth knowing
+
+- Default plain Cartesian headers fit the full title, scientific caption, and generated toolbar to the current panel. Explicit/rich/multiple-title/custom layouts remain caller-owned; this is not general collision avoidance.
+- R full-chart delivery remains synchronous. The final source-specific original 200-update witness was 7.617 seconds median (7.5012–7.9168 across three runs), with genuine final native completion and exact supplied values. The under-five-second target remains unmet; this is not a general frame-rate guarantee.
+- Windows R verification uses a consistently built and loaded UTF-8 package. Switching a C-built installed namespace to UTF-8 in-process is not qualified.
 
 - A static HTML file does not receive a later relayout. Export the retained object again, or call `live.relayout` / `vi_relayout(..., session=)` on the mounted board.
 - A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.

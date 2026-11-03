@@ -26,20 +26,20 @@ RSCRIPT = os.environ.get("VI_RSCRIPT", r"C:\Program Files\R\R-4.5.2\bin\Rscript.
 RLIB = os.environ.get("VI_RLIB", r"C:/Users/Bizon/AppData/Local/Temp/vi-dist-lib")
 
 NAV = (
-    "[Chart gallery](#chart-gallery) · [Start here](#start-here) · "
-    "[Three levels](#three-levels) · "
-    "[Foundational](#foundational) · "
-    "[Statistical](#statistical) · "
-    "[Scientific](#scientific) · "
-    "[Relationships](#relationships) · "
-    "[Temporal](#temporal) · "
-    "[Composition](#composition) · "
-    "[Customization](#advanced) · "
-    "[Parameters](#parameter-discovery) · "
-    "[Themes](#themes) · "
-    "[Lifecycle](#lifecycle) · "
-    "[Save and reopen](#save-reopen) · "
-    "[Languages](#language-differences) · "
+    "[Chart gallery](#chart-gallery) Â· [Start here](#start-here) Â· "
+    "[Three levels](#three-levels) Â· "
+    "[Foundational](#foundational) Â· "
+    "[Statistical](#statistical) Â· "
+    "[Scientific](#scientific) Â· "
+    "[Relationships](#relationships) Â· "
+    "[Temporal](#temporal) Â· "
+    "[Composition](#composition) Â· "
+    "[Customization](#advanced) Â· "
+    "[Parameters](#parameter-discovery) Â· "
+    "[Themes](#themes) Â· "
+    "[Lifecycle](#lifecycle) Â· "
+    "[Save and reopen](#save-reopen) Â· "
+    "[Languages](#language-differences) Â· "
     "[API index](#public-api-index)"
 )
 
@@ -975,7 +975,7 @@ def emit_example(a, example, fam):
     if example["r"] and not example["python"]:
         a("Python does not offer this call. The note above is the difference.")
         a("")
-    a(f"[Chart gallery](#chart-gallery) · [{fam['title']}](#{fam['family']}) · [API index](#public-api-index)")
+    a(f"[Chart gallery](#chart-gallery) Â· [{fam['title']}](#{fam['family']}) Â· [API index](#public-api-index)")
     a("")
     a("</details>")
     a("")
@@ -1180,6 +1180,10 @@ def render_readme(families, themes, api_md):
     a(NAV)
     a("")
     a("## Limits worth knowing")
+    a("")
+    a("- Default plain Cartesian headers fit the full title, scientific caption, and generated toolbar to the current panel. Explicit/rich/multiple-title/custom layouts remain caller-owned; this is not general collision avoidance.")
+    a("- R full-chart delivery remains synchronous. The final source-specific original 200-update witness was 7.617 seconds median (7.5012–7.9168 across three runs), with genuine final native completion and exact supplied values. The under-five-second target remains unmet; this is not a general frame-rate guarantee.")
+    a("- Windows R verification uses a consistently built and loaded UTF-8 package. Switching a C-built installed namespace to UTF-8 in-process is not qualified.")
     a("")
     a("- A static HTML file does not receive a later relayout. Export the retained object again, or call `live.relayout` / `vi_relayout(..., session=)` on the mounted board.")
     a("- A display does not add a merged legend or a single playback control for every cell. Each Evolution or world cell keeps its own player. Cells that contain those controls leave the controls clickable.")

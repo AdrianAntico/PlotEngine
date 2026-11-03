@@ -3,7 +3,7 @@ test_that('automatic Line markers respect supplied density across curated themes
   d<-data.table::data.table(x=seq_len(n),y=c(-0,1.0000000000000002,seq_len(n-2)))
   if(n>47)d$y[[48]]<-NA_real_
   p<-Lines(data=d,x='x',y='y',theme=theme);o<-vi_plot_option(p)
-  expect_identical(o$series[[1]]$showSymbol,n<=48L)
+  expect_false(o$series[[1]]$showSymbol)
   expect_identical(lapply(p$prepared$data,serialize,NULL),lapply(d,serialize,NULL))
  }
 })

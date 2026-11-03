@@ -4,7 +4,7 @@ test_that('point marks keep supplied rows and follow the six themes', {
   p <- Points(data = d, x = 'x', y = 'y', theme = theme, title = 'Supplied points')
   o <- vi_plot_option(p)
   expect_identical(o$series[[1]]$symbolSize, 12)
-  expect_identical(o$series[[1]]$itemStyle$borderWidth, 1)
+  expect_identical(o$series[[1]]$itemStyle$borderWidth, vi_design_inspect(vi_designs(),theme)$native$scatter$itemStyle$borderWidth)
   expect_identical(o$series[[1]]$itemStyle$borderColor, o$backgroundColor)
   expect_identical(o$series[[1]]$itemStyle$opacity, 1)
   expect_identical(o$series[[1]]$emphasis$scale, 1.45)

@@ -29,7 +29,7 @@ test_that('explicit Heatmap texture and label treatments retain priority', {
   expect_equal(o$series[[1]]$label$color,'#ff00ff')
   expect_equal(o$series[[1]]$label$textBorderWidth,2)
  }
- b<-Bars(data=d,x='x',y='v');expect_true(vi_plot_option(b)$aria$decal$show)
+ b<-Bars(data=d,x='x',y='v');expect_false(vi_plot_option(b)$aria$decal$show)
  q<-Heatmap(data=d,x='x',y='y',value='v',native=list(yAxis=list(nameGap=90)))
  expect_equal(vi_plot_option(q)$yAxis$nameGap,90)
 })

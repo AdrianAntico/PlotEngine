@@ -1,3 +1,34 @@
+# Integrated closure ? final candidate
+
+The historical ledger below is preserved verbatim. Its failure counts and unmerged-Dots statements describe its original source, not this integrated candidate.
+
+Dots' verified `efa54e62` Tree and Parallel changes were merged with main `175e6806`, preserving both histories, in `ce7b7c4ef95a75d677a453ad02b123e451e76a00` (tree `584d8b497e8cb418cbb0453c9b9cceb7d69e6589`). This successor preserves the three-level API, Group + Display, Nocturne defaults, native precedence, scientific geometry, identities and runtime optimizations.
+
+## Contract closure
+
+- R retained palette customization now refreshes generated gradients through the existing design refresh. Supplied observations and explicit native colors remain authoritative.
+- Shared relationship tooltips preserve literal escaped endpoints, directed edges, absent versus zero weights, signed zero and binary64 values. No selection or paint authority changes.
+- Historical tests now protect the current curated palette, quiet unkeyed lines, keyed marker visibility, effective partial media queries, theme scatter outlines and minimal theme-option contract. Scientific, explicit-native, security and persistence assertions remain.
+- Windows R build and test execution use the same supported UTF-8 locale. The three original encoding failures were reproduced as a build/runtime-locale mismatch, including failure with the unchanged installed parent. Switching a C-built namespace to UTF-8 in-process is not qualified.
+- No RI production code or `assert_data_only` protection changed. Seven original VI data-only exports pass safe import and supplied-row decoding; RI native visualization rendering and publication remain separate qualification, not inferred from import.
+
+## Actual browser and documentation scope
+
+Current installed R/Python packages exercise essential Cartesian families, Tree/Parallel at phone widths, scientific/3D charts, Group + Display, linked selections, targeted live edits, theme changes and save/reopen. Original supplied fixtures are reused. Native completion, chart identities and exact values are checked; these are not compositor, accessibility or production-load claims.
+
+The existing README generator executes the R/Python examples and retains seven expandable categories and three-level teaching. Paint-affected Tree/Parallel and R customized-palette images are regenerated from installed packages; unchanged images retain their earlier provenance. Private GitHub signed-in Markdown rendering is not claimed.
+
+The final report binds the exact published commit/tree to the complete installed-suite totals, individual failure dispositions and browser evidence. Historical counts below must not be reused as final results.
+
+## Bounded limitations
+
+- Original synchronous R 200-full-update workload: 7.617 seconds median, range 7.5012?7.9168, over three runs. Same engine, no remount, exact final values and genuine final native completion; this does not mean 200 separately painted frames. The under-five-second target remains unmet. A bounded literal-fragment cache experiment did not establish a useful benefit and was not retained.
+- Captures represent last observed paused native-painted state, not atomic camera/zoom/native-edit/tab/focus capture.
+- Explicit/rich/multiple headers, custom layouts and very small/dense scientific panels remain caller-owned. Native 3D export and camera projection limitations are not generalized away by bounded browser tests.
+- No self-awarded score or cross-platform, general performance, RSS, accessibility, superiority or publication claim.
+
+---
+
 # Acceptance ledger 6.0
 
 This is the current acceptance register. It is organized by underlying issue. Ledgers 4.0 and 3.0 keep the words written for those witnesses. This file does not award a readiness score. A passing focused test is not a full-suite qualification, and another agent's report is not an independent rerun.
@@ -144,7 +175,7 @@ Statuses:
 - Reproduction: `git diff --stat d35d7fd efa54e6`. Product files in that diff are `R/design_native.R`, `python/src/visualization_intelligence/remaining.py`, `python/src/visualization_intelligence/theme_application.py`, `python/tests/test_tree_label_reading.py`, and `tests/testthat/test-tree-label-reading.R`, plus `tools/visual_regression_v4/`.
 - Owner: Dots.
 - Current result: `d35d7fd` does not contain those label and caption edits. `efa54e6` does. This lane did not install `efa54e6`.
-- Evidence: the diff stat is 33 files, +5970/−5, and the merge parents are `d35d7fd` and `ca2188f`. `tools/visual_regression_v4/INTEGRATION.md` on that commit reports 333 focused R expectations, 36 Python tests, and eight targeted browser views. The commit message says the same focused totals.
+- Evidence: the diff stat is 33 files, +5970/âˆ’5, and the merge parents are `d35d7fd` and `ca2188f`. `tools/visual_regression_v4/INTEGRATION.md` on that commit reports 333 focused R expectations, 36 Python tests, and eight targeted browser views. The commit message says the same focused totals.
 - Closure disposition: Received, not independently qualified. Not closed on main.
 - Remaining limitation: until that merge is on the commit under test, Tree label width 84 and the dense Parallel caption measure are not part of the candidate.
 

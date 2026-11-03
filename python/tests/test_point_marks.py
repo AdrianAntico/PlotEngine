@@ -25,7 +25,7 @@ def test_point_defaults_keep_supplied_rows_and_follow_the_theme(theme, tmp_path)
     assert series['type'] == 'scatter'
     assert series['symbolSize'] == 12
     assert series['symbol'] == 'circle'
-    assert series['itemStyle']['borderWidth'] == 1
+    assert series["itemStyle"]["borderWidth"] == vi.designs().inspect(theme)["native"]["scatter"]["itemStyle"]["borderWidth"]
     assert series['itemStyle']['borderColor'] == c.option['backgroundColor']
     assert series['itemStyle']['opacity'] == 1
     assert c.height == 460
@@ -47,7 +47,7 @@ def test_dense_overlap_fades_marks_without_dropping_rows():
     assert c.data().height == 60
     explicit = vi.Points(d, 'x', 'y', native={'series': [{'itemStyle': {'opacity': 1}}]})
     assert explicit.option['series'][0]['itemStyle']['opacity'] == 1
-    assert explicit.option['series'][0]['itemStyle']['borderWidth'] == 1
+    assert explicit.option['series'][0]['itemStyle']['borderWidth'] == vi.designs().inspect('nocturne')['native']['scatter']['itemStyle']['borderWidth']
 
 def test_supplied_color_and_size_are_scales_not_new_columns(tmp_path):
     d = table()

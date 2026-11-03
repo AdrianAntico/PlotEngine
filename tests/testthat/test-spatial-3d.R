@@ -23,7 +23,7 @@ test_that("points keep supplied coordinates, identities and a visual size scale"
  c$option$series[[1]]$data[[1]]$value[[1]] <- 99
  expect_equal(d,before)
  plain <- vi_points_3d(d,"x","y","z")
- expect_identical(plain$option$series[[1]]$itemStyle$color,"#2458A6")
+ expect_identical(plain$option$series[[1]]$itemStyle$color,vi_design_inspect(vi_designs(),"studio")$settings$colors[[1]])
  expect_null(plain$option$visualMap)
  expect_equal(vi_points_3d(d[0],"x","y","z")$option$xAxis3D$min,0)
  d$x[1] <- NA_real_
