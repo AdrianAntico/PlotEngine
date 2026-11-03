@@ -32,7 +32,7 @@ def test_targeted_edit_replay_identity_and_native(tmp_path):
  c=chart();before=c.option
  q=c.customize(series='Plan',line_width=4,line_type='dotted',symbol_size=7,title='Revised')
  assert q.option['series'][0]==before['series'][0]
- assert q.option['series'][1]['lineStyle']==dict(width=4,type='dotted')
+ assert q.option['series'][1]['lineStyle']=={**before['series'][1]['lineStyle'], 'width':4, 'type':'dotted'}
  assert q.option['series'][1]['id']==before['series'][1]['id']
  q.save(tmp_path/'q.vi');o=vi.open_chart(tmp_path/'q.vi');assert o.option==q.option
  r=o.update(data());assert r.option==o.option
@@ -53,7 +53,8 @@ def test_layer_refusals(kw):
 
 def test_layer_native_precedence():
  c=vi.Bars(data=data(),x='month',y='revenue',layers=[vi.layer('plan',line_width=6,line_type='dashed',native={'lineStyle':{'width':8}})])
- assert c.option['series'][1]['lineStyle']==dict(width=8,type='dashed')
+ baseline=vi.Bars(data=data(),x='month',y='revenue',layers=[vi.layer('plan',line_width=6,line_type='dashed')])
+ assert c.option['series'][1]['lineStyle']=={**baseline.option['series'][1]['lineStyle'], 'width':8}
 
 def test_named_group_target_survives_changed_input_group_order(tmp_path):
  d=pl.concat([data().with_columns(pl.lit(g).alias('cohort')) for g in ('A','B')])

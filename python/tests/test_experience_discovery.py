@@ -47,7 +47,11 @@ def test_named_size_and_legend_survive_retained_lifecycle_and_native_overrides()
     assert c.option['legend']['bottom']==0 and c.option['legend']['show']
     assert c.customize(legend='none').option['legend']['show'] is False
     assert c.customize(legend='right').option['legend']['right']==0
-    assert c.customize(legend='auto').option['legend']==c.option['legend']
+    automatic=c.customize(legend='auto')
+    fresh=vi.Points(d,'x','y',symbol_size=16).option['legend']
+    assert automatic.option['legend']=={**fresh, 'orient':'horizontal', 'right':None}
+    assert automatic.option['legend']['show'] is False
+    assert automatic.option['series']==c.option['series']
     assert vi.Points(d,'x','y',legend='bottom',native={'legend':{'bottom':19}}).option['legend']['bottom']==19
     with tempfile.TemporaryDirectory() as tmp:
         restored=vi.open_chart(c.save(Path(tmp)/'points.vi'))

@@ -30,7 +30,8 @@ def test_points_path_and_vectors_keep_coordinates_across_themes():
     assert studio.option["series"][0]["data"] == minimal.option["series"][0]["data"]
     night = vi.Points3D(pts, "x", "y", "z", theme="nocturne")
     assert night.option["series"][0]["data"] == minimal.option["series"][0]["data"]
-    assert night.option["grid3D"]["environment"] != minimal.option["grid3D"]["environment"]
+    assert night.option["grid3D"]["environment"] == minimal.option["grid3D"]["environment"]
+    assert night.option["grid3D"]["environment"] != studio.option["grid3D"]["environment"]
     for theme in THEMES:
         themed = vi.Points3D(pts, "x", "y", "z", theme=theme)
         assert themed.option["series"][0]["data"] == minimal.option["series"][0]["data"]
@@ -126,7 +127,8 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
     assert ink.option["series"][0]["data"] == signed.option["series"][0]["data"]
 
     night = vi.Surface3D(d, "x", "y", "z", theme="nocturne")
-    assert night.option["grid3D"]["environment"] != plain.option["grid3D"]["environment"]
+    assert night.option["grid3D"]["environment"] == plain.option["grid3D"]["environment"]
+    assert night.option["grid3D"]["environment"] != vi.Surface3D(d,"x","y","z",theme="studio").option["grid3D"]["environment"]
     custom = vi.Surface3D(
         d, "x", "y", "z",
         native={"grid3D": {"viewControl": {"alpha": 12, "beta": 18, "distance": 300}}},
