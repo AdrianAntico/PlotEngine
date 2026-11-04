@@ -8,6 +8,8 @@ parser.add_argument('--r-formals',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--source',action='store_true')
 parser.add_argument('--write-inventory',action='store_true')
+parser.add_argument('--r-roundtrips',type=Path,help='Existing schema-bound exported R constructor roundtrip results')
+parser.add_argument('--r-cases',type=Path,help='Optional typed constructor samples for the R runtime audit; does not execute native rendering')
 a=parser.parse_args();root=a.root.resolve()
 if a.source:sys.path.insert(0,str(root/'python/src'))
 import plotengine as pe
@@ -95,6 +97,15 @@ def root_cause(spec,unresolved,failure):
 def plain(v):
  if isinstance(v,(date,datetime)):return v.isoformat()
  return v.native() if isinstance(v,Configuration) else [plain(x) for x in v] if isinstance(v,(tuple,list)) else {k:plain(x) for k,x in v.items()} if isinstance(v,dict) else v
+def r_value(value):
+    if isinstance(value,Configuration):return {'kind':'configuration','constructor':value._name,'values':{k:r_value(v) for k,v in value._values.items()}}
+    if isinstance(value,pe.JS):return {'kind':'javascript','value':value.javascript}
+    if isinstance(value,(date,datetime)):return {'kind':'date','value':value.isoformat()}
+    if value is None:return {'kind':'null'}
+    if isinstance(value,(list,tuple)):return {'kind':'array','values':[r_value(v) for v in value]}
+    if isinstance(value,dict):return {'kind':'record','values':{k:r_value(v) for k,v in value.items()}}
+    return {'kind':'scalar','value':value}
+r_cases=[]
 annotation_checks={}
 for name in PUBLIC:
  try:typing.get_type_hints(getattr(pe,name).__init__);annotation_checks[name]=True
@@ -114,6 +125,7 @@ with pe.Trust(True):
     try:
         value='audit' if target and key!='index' else 0 if target else getattr(pe,key)() if key in rec.get('components',{}) else sample(spec.get('accepted_shapes',[]))
         values={'series':'audit'} if ctor=='SeriesStyle' else {}
+        if a.r_cases:r_cases.append({'id':ctor+'.'+key,'constructor':ctor,'property':key,'native_path':path,'target':target,'input':r_value(value)})
         values[public]=value;config=getattr(pe,ctor)(**values)
         if target:assert key not in config.native()
         else:
@@ -180,6 +192,17 @@ for row_id,old in checkpoint_by_id.items():
 assert len(original_closure)==1137,'Original unresolved denominator changed'
 
 report={'mode':'source' if a.source else 'installed','package_path':pe.__file__,'schema_sha256':hashlib.sha256((Path(pe.__file__).parent/'assets/echarts-option-6.1.0.json').read_bytes()).hexdigest(),'mapping_count':len(results),'baseline_mapping_count':10360,'additional_mappings':len(results)-10360,'summary':summary,'original_mapping_summary':original_summary,'baseline_commit':baseline_commit,'original_mapping_identities_preserved':not missing,'original_mappings_all_accounted':all(row_id in active_by_id or row_id in retired_by_id for row_id in original_ids),'checkpoint_commit':checkpoint_commit,'checkpoint_mapping_count':len(checkpoint_by_id),'checkpoint_mapping_summary':checkpoint_summary,'checkpoint_mappings_all_accounted':len(checkpoint_by_id)==len([i for i in checkpoint_by_id if i in active_by_id])+len(superseded),'superseded_rows':superseded,'original_unresolved_closure':{'count':len(original_closure),'root_causes':dict(collections.Counter(row['root_cause'] for row in original_closure)),'dispositions':dict(collections.Counter(row['current_status'] for row in original_closure)),'rows':original_closure},'root_cause_summary':dict(collections.Counter(row['root_cause'] for row in results)),'scope':{'R':'actual exported formals and help; focused runtime cases separately','Python':'actual signatures, resolved annotations, per-row native serialization roundtrip','browser':'not performed by this audit'},'rows':results,'complete':False}
+if a.r_roundtrips:
+    rr=json.loads(a.r_roundtrips.read_text(encoding='utf-8-sig'))
+    assert rr['schema_sha256']==report['schema_sha256'],'R roundtrips are bound to a different schema'
+    by_id={row['id']:row for row in rr['rows']}
+    assert set(by_id)=={row['id'] for row in results},'R roundtrip denominator differs'
+    for row in results:
+        row['R_constructor_roundtrip']=by_id[row['id']]['status']
+        row['R_constructor_failure']=by_id[row['id']]['failure']
+    report['R_constructor_roundtrip_summary']={**dict(collections.Counter(row['R_constructor_roundtrip'] for row in results)),'clear_only_declarations_included':summary.get('native_declaration_clear_only',0)}
+    report['scope']['R']='actual exported formals/help and one sampled constructor admission/native readback per mapping; often empty containers; not exhaustive union-arm, installed-package, serialization transport or native/browser execution'
+    report['R_constructor_evidence_sha256']=hashlib.sha256(a.r_roundtrips.read_bytes()).hexdigest()
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2),encoding='utf-8')
 if a.write_inventory:
     for row,result in zip(inventory['properties'],results):row['audit']=result
@@ -188,4 +211,6 @@ if a.write_inventory:
     inventory['superseded_mappings']=superseded
     inventory['complete']=False
     inventory_path.write_text(json.dumps(inventory,indent=2),encoding='utf-8')
+if a.r_cases:
+    a.r_cases.write_text(json.dumps({'schema_sha256':report['schema_sha256'],'scope':'One sampled constructor roundtrip per active mapping, often using empty containers. No exhaustive union-arm, R serialization transport or native/browser execution claim.','cases':r_cases},indent=2),encoding='utf-8')
 print(json.dumps({k:v for k,v in report.items() if k not in ('rows','original_unresolved_closure','superseded_rows')},indent=2))

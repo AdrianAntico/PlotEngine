@@ -20,3 +20,17 @@ test_that('typed native header and grid intent outrank generated responsive bran
  }
  expect_identical(PlotOption(base),before)
 })
+
+
+test_that('empty typed native configurations are objects and explicit arrays remain arrays', {
+ empty<-.pe_native(TitleTextStyle())
+ expect_identical(names(empty),character())
+ expect_identical(as.character(jsonlite::toJSON(empty,auto_unbox=TRUE)),"{}")
+ title<-.pe_native(TitleStyle(textStyle=TitleTextStyle()))
+ expect_identical(as.character(jsonlite::toJSON(title,auto_unbox=TRUE)),"{\"textStyle\":{}}")
+ rich<-.pe_native(TitleStyle(rich=list(note=TextCommonStyle())))
+ expect_identical(as.character(jsonlite::toJSON(rich,auto_unbox=TRUE)),"{\"textStyle\":{\"rich\":{\"note\":{}}}}")
+ expect_identical(.pe_native(TitleStyle(textStyle=NULL))$textStyle,NULL)
+ expect_identical(as.character(jsonlite::toJSON(.pe_native(LineSeriesStyle(data=list())),auto_unbox=TRUE)),"{\"data\":[]}")
+ expect_error(TitleStyle(textStyle=GridStyle(left=1)),'compatible|union')
+})

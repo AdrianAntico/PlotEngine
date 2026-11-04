@@ -133,7 +133,7 @@
  if(inherits(value,'Date'))return(as.character(value))
  if(inherits(value,'POSIXt'))return(as.numeric(value)*1000)
  if(inherits(value,'pe_configuration')) {
-  rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];out<-list()
+  rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];out<-stats::setNames(list(),character())
   for(k in names(value)) {
    if(k%in%unlist(rec$targets))next
    path<-rec$mappings[[k]];if(is.null(path))path<-rec$components[[k]];if(is.null(path))path<-k
