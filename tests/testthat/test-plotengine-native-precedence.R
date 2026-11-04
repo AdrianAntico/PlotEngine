@@ -46,3 +46,14 @@ test_that('native runtime accepts recovered data unions and preserves rejection 
  gradient<-LinearGradientObjectStyle(x=0,y=0,x2=0,y2=1,colorStops=list(GradientColorStopStyle(offset=0,color='red'),GradientColorStopStyle(offset=1,color='blue')))
  expect_identical(.pe_native(gradient)$colorStops[[1L]]$offset,0)
 })
+
+
+test_that('source-declared opaque custom data still rejects hostile and nonfinite values', {
+ o<-list(series=list(list(type='custom',data=list(list(value=list(1,2),name='supplied')),select=list(itemStyle=list(borderWidth=2)))))
+ expect_silent(vi_config_validate(o))
+ bad<-o;bad$series[[1]]$data[[1]]$value<-list(1,Inf);expect_error(vi_config_validate(bad),'non-finite')
+ bad<-o;bad$series[[1]]$select$itemStyle<-new.env();expect_error(vi_config_validate(bad),'environment|R value|option schema')
+ bad<-o;bad$series[[1]]$select$itemStyle<-list(borderWidth=Inf);expect_error(vi_config_validate(bad),'non-finite')
+ expect_true(.pe_authority()$nodes[['CustomSeriesOption.select']]$open)
+ expect_false(.pe_authority()$nodes[['TitleOption']]$open)
+})

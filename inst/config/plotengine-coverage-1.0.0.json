@@ -1,5 +1,5 @@
 {
-  "source_schema_sha256": "41b8e9fe43e494646f16c43c08566134b3a564961800d6cf7deb2076052add6c",
+  "source_schema_sha256": "1c526cec78ab17acc0cdf13787bcbf7b129748f12904926070dba38dc5025148",
   "native_nodes": 1074,
   "native_property_declarations": 13769,
   "configuration_constructors": 980,
@@ -1021816,7 +1021816,7 @@
   },
   "audit": {
     "mode": "source",
-    "schema_sha256": "41b8e9fe43e494646f16c43c08566134b3a564961800d6cf7deb2076052add6c",
+    "schema_sha256": "1c526cec78ab17acc0cdf13787bcbf7b129748f12904926070dba38dc5025148",
     "mapping_count": 14226,
     "baseline_mapping_count": 10360,
     "additional_mappings": 3866,
@@ -1021826,10 +1021826,10 @@
     },
     "original_mapping_summary": {
       "supported_static_and_constructor_roundtrip": 10342,
-      "engine_type_not_configuration_constructor": 10,
       "corrected_method_parameter_artifact": 5,
-      "unsupported_inert_native_default": 2,
-      "native_declaration_clear_only": 1
+      "native_declaration_clear_only": 1,
+      "engine_type_not_configuration_constructor": 10,
+      "unsupported_inert_native_default": 2
     },
     "baseline_commit": "31e592123be046d2198919ee592ad7d37b3edc16",
     "original_mapping_identities_preserved": false,
@@ -1035405,7 +1035405,7 @@
       "passed": 14226,
       "clear_only_declarations_included": 1
     },
-    "R_constructor_evidence_sha256": "fdfd8d6c00c003993b71cf7ff29fb98993dbee89d9022613e4e264b05349b361",
+    "R_constructor_evidence_sha256": "85409dd2eac75be47bc2302e5d8029af32fb0b3de620a363806bb366062a0de7",
     "package_path": "python/src/plotengine/__init__.py"
   },
   "superseded_mappings": [

@@ -290,6 +290,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     }
     if (is.null(spec)) {
       if (open || allow_unknown) {
+        if(open).vi_cfg_validate_value(value[[nm]],list(any=TRUE),schema,child,report,allow_unknown,nm)
         report$unknown <- c(report$unknown, child)
       } else {
         .vi_cfg_push(report, "invalid", list(path = child, reason = "unknown option"))
@@ -304,6 +305,10 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_nonfinite <- function(value) {
   if (is.atomic(value) && any(is.infinite(value) | is.nan(value))) {
     return("non-finite numbers are refused")
+  }
+  if (is.list(value)) for (element in value) {
+    reason <- .vi_cfg_nonfinite(element)
+    if (!is.null(reason)) return(reason)
   }
   NULL
 }
@@ -614,7 +619,8 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     .vi_cfg_push(report, "invalid", list(path = path, reason = "non-finite numbers are refused"))
     return(invisible(NULL))
   }
-  if (isTRUE(spec$any) && !length(.node_names_for(schema, spec))) {
+  native_value<-any(vapply(spec$accepted_shapes,function(shape)identical(shape$kind,'native_value'),logical(1)))
+  if ((isTRUE(spec$any) || native_value) && !length(.node_names_for(schema, spec))) {
     if (is.list(value) && !.vi_cfg_is_atomic_list(value)) {
       .vi_cfg_validate_unchecked(value, schema, path, report, allow_unknown)
     }

@@ -416,11 +416,13 @@ test_that("nested arrays and object arrays keep their declared shape", {
     ),
     "non-finite numbers are refused"
   )
-  missing <- vi_resolve_config(
+  # A geographic bounding rectangle is numeric geometry, not a missing data row.
+  expect_error(vi_resolve_config(
     defaults = FALSE,
     user = list(geo = list(boundingCoords = list(c(-180, NA_real_), c(180, -90))))
-  )
-  expect_identical(missing$option$geo$boundingCoords[[1]][[2]], NA_real_)
+  ), "geo.boundingCoords")
+  finite <- vi_resolve_config(defaults=FALSE,user=list(geo=list(boundingCoords=list(c(-180,90),c(180,-90)))))
+  expect_identical(finite$option$geo$boundingCoords,list(c(-180,90),c(180,-90)))
 })
 
 test_that("resolved index arrays survive the 17-digit widget payload", {

@@ -1,7 +1,7 @@
 # Explicit public names preserve the existing Transitions default.
 TransitionBoard <- function(states,transitions,...,display="board") {
  if(!display%in%c("board","grid","tabs","sections"))stop("VI_DISPLAY: TransitionBoard requires a composition display",call.=FALSE)
- Transitions(states,transitions,...,display=display)
+ .pe_family_engines$Transitions(states,transitions,...,display=display)
 }
 TransitionGraph <- function(states,transitions,id="id",label="label",source="from",target="to",value="value",focus=NULL,
  layout="circular",x=NULL,y=NULL,title=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL) {

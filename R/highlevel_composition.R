@@ -32,8 +32,9 @@ vi_series <- function(y,type=c("line","bar","area","scatter","effectScatter","ca
    out$native_y<-native_y
   } else if(!is.null(native_y)) .vi_chart_stop('LAYER_MAPPING','native_y','only native-dimensional series use multiple Y dimensions')
   if(!is.null(stackStrategy)) {
-   domain<-unlist(.vi_cfg_schema()$public_api$constructors$SeriesStyle$properties$stackStrategy$value_domains$string,use.names=FALSE)
-   if(!is.character(stackStrategy)||length(stackStrategy)!=1L||is.na(stackStrategy)||!stackStrategy%in%domain) .vi_chart_stop('STACK_DOMAIN','stackStrategy','use a native declared strategy')
+   schema<-.vi_cfg_schema();node<-schema$series_types[[.vi_component_base_type(type)]]
+   shapes<-schema$nodes[[node]]$keys$stackStrategy$accepted_shapes
+   if(!is.character(stackStrategy)||length(stackStrategy)!=1L||is.na(stackStrategy)||!length(shapes)||!.pe_shape_matches(stackStrategy,shapes)) .vi_chart_stop('STACK_DOMAIN','stackStrategy','use a native declared strategy')
    out$stackStrategy<-stackStrategy
   }
   structure(out,class=c("vi_series_component","list"))

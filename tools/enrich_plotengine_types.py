@@ -311,7 +311,10 @@ def materialize_generic(expr,name,owner,field,depth=0):
  fields=generics.properties(expr)
  if not fields:return None
  keys={}
- node={'keys':keys,'open':False,'native_generic_instance':{'owner':owner,'property':field,'source':'echarts@6.1.0/types/dist/shared.d.ts'}}
+ # Only a top-level `any` intersection has TypeScript's open semantics.
+ # Dictionary<any> and nested members are not top-level any arms.
+ any_arm=any(parser.unwrap_parens(arm.strip())=='any' for arm in parser.split_top(expr,'&'))
+ node={'keys':keys,'open':any_arm,'native_generic_instance':{'owner':owner,'property':field,'source':'echarts@6.1.0/types/dist/shared.d.ts'}}
  s['nodes'][name]=node
  for key,native in fields.items():
   native=generics.expand(native)
