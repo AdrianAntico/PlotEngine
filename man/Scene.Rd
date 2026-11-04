@@ -51,6 +51,17 @@
   `MarkPointStyle`=.pe_missing,
   `SeriesTooltipStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
+  `GraphSeriesOptionBlurStyle`=.pe_missing,
+  `GraphCategoryItemStyle`=.pe_missing,
+  `GraphSeriesOptionCircularStyle`=.pe_missing,
+  `SeriesLineLabelStyle`=.pe_missing,
+  `GraphEdgeItemStyle`=.pe_missing,
+  `GraphSeriesOptionEmphasisStyle`=.pe_missing,
+  `GraphSeriesOptionForceStyle`=.pe_missing,
+  `SeriesLabelStyle`=.pe_missing,
+  `LineStyle`=.pe_missing,
+  `RoamOptionMixinScaleLimitStyle`=.pe_missing,
+  `GraphSeriesOptionSelectStyle`=.pe_missing,
   `AxisStyle`=.pe_missing,
   `SeriesStyle`=.pe_missing,
   `animation`=.pe_missing,
@@ -107,7 +118,31 @@
   `legacyMinMaxDontInverseAxis`=.pe_missing,
   `legacyViewCoordSysCenterBase`=.pe_missing,
   `options`=.pe_missing,
-  `useUTC`=.pe_missing
+  `useUTC`=.pe_missing,
+  `autoCurveness`=.pe_missing,
+  `bottom`=.pe_missing,
+  `center`=.pe_missing,
+  `draggable`=.pe_missing,
+  `edgeSymbol`=.pe_missing,
+  `edgeSymbolSize`=.pe_missing,
+  `focusNodeAdjacency`=.pe_missing,
+  `layout`=.pe_missing,
+  `left`=.pe_missing,
+  `nodeScaleRatio`=.pe_missing,
+  `nodes`=.pe_missing,
+  `preserveAspect`=.pe_missing,
+  `preserveAspectAlign`=.pe_missing,
+  `preserveAspectVerticalAlign`=.pe_missing,
+  `right`=.pe_missing,
+  `roam`=.pe_missing,
+  `roamTrigger`=.pe_missing,
+  `symbol`=.pe_missing,
+  `symbolKeepAspect`=.pe_missing,
+  `symbolOffset`=.pe_missing,
+  `symbolRotate`=.pe_missing,
+  `symbolSize`=.pe_missing,
+  `top`=.pe_missing,
+  `zoom`=.pe_missing
 )}
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
@@ -158,6 +193,17 @@
 \item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphSeriesOptionBlurStyle}{Typed GraphSeriesOptionBlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphCategoryItemStyle}{Typed GraphCategoryItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphSeriesOptionCircularStyle}{Typed GraphSeriesOptionCircularStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SeriesLineLabelStyle}{Typed SeriesLineLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphEdgeItemStyle}{Typed GraphEdgeItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphSeriesOptionEmphasisStyle}{Typed GraphSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphSeriesOptionForceStyle}{Typed GraphSeriesOptionForceStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineStyle}{Typed LineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{RoamOptionMixinScaleLimitStyle}{Typed RoamOptionMixinScaleLimitStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GraphSeriesOptionSelectStyle}{Typed GraphSeriesOptionSelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AxisStyle}{Typed AxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesStyle}{Typed SeriesStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{animation}{Canonical native animation property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -215,6 +261,30 @@
 \item{legacyViewCoordSysCenterBase}{Canonical native legacyViewCoordSysCenterBase property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{options}{Canonical native options property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{useUTC}{Canonical native useUTC property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{autoCurveness}{Canonical native autoCurveness property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{bottom}{Canonical native bottom property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{center}{Canonical native center property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{draggable}{Canonical native draggable property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{edgeSymbol}{Canonical native edgeSymbol property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{edgeSymbolSize}{Canonical native edgeSymbolSize property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{focusNodeAdjacency}{Canonical native focusNodeAdjacency property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{layout}{Canonical native layout property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{left}{Canonical native left property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{nodeScaleRatio}{Canonical native nodeScaleRatio property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{nodes}{Canonical native nodes property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{preserveAspect}{Canonical native preserveAspect property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{preserveAspectAlign}{Canonical native preserveAspectAlign property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{preserveAspectVerticalAlign}{Canonical native preserveAspectVerticalAlign property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{right}{Canonical native right property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{roam}{Canonical native roam property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{roamTrigger}{Canonical native roamTrigger property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{symbol}{Canonical native symbol property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{symbolKeepAspect}{Canonical native symbolKeepAspect property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{symbolOffset}{Canonical native symbolOffset property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{symbolRotate}{Canonical native symbolRotate property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{symbolSize}{Canonical native symbolSize property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{top}{Canonical native top property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{zoom}{Canonical native zoom property; accepted declaration and applicability come from the pinned ECharts authority.}
 }
 \value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}
 \details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}

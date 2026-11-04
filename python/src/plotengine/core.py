@@ -198,8 +198,8 @@ def _compile_data_update(chart, specification, datasets):
             key=before._frames['keys'][before._frames['index']-1]
             try:position=after._frames['keys'].index(key)+1
             except (ValueError,KeyError,TypeError):
-                raise VIError('VI_UPDATE_POSITION: retained typed supplied state is absent; use chart.evolve(data=..., index=...) to choose an explicit supplied position') from None
-            after=after.evolve(index=position)
+                raise VIError('VI_UPDATE_POSITION: retained typed supplied state is absent; use chart._evolve(data=..., index=...) to choose an explicit supplied position') from None
+            after=after._evolve(index=position)
         after.width=before.width;after.height=before.height
         return after
     return reconcile(chart,result)
@@ -245,7 +245,7 @@ class Chart:
                     mapping=deepcopy(self._recipe.get('mapping',{})) if self._recipe else {},
                     native_keys=list(self._option),design=self._recipe.get('design') if self._recipe else None,
                     handlers=[v['event'] for v in self._controls.get('on',[])])
-    def customize(self, *, title: Any = _UNSET, x_label: Any = _UNSET, y_label: Any = _UNSET,
+    def _customize(self, *, title: Any = _UNSET, x_label: Any = _UNSET, y_label: Any = _UNSET,
                   secondary_label: Any = _UNSET, z_label: Any = _UNSET, legend: Any = _UNSET, tooltip: Any = _UNSET,
                   palette: Any = _UNSET, font_size: Any = _UNSET, font_family: Any = _UNSET,
                   background: Any = _UNSET, foreground: Any = _UNSET, padding: Any = _UNSET,
@@ -611,7 +611,7 @@ class Chart:
         result._selection_keys=self._selection_keys
         if 'design' in values and self._recipe:
             persistent={k:v for k,v in self._recipe.get('args',{}).items() if k in ('fill_opacity','area_gradient','palette','font_size','font_family','background','foreground','padding','legend','zoom','labels','tooltip','x_formatter','y_formatter','z_formatter','secondary_formatter','tooltip_formatter','tooltip_digits') and k not in values}
-            if persistent:result=result.customize(**persistent)
+            if persistent:result=result._customize(**persistent)
         if result._recipe and zoom is not _UNSET:
             args=result._recipe.setdefault('args',{})
             view=dict(args.get('viewport') or {})
@@ -622,9 +622,9 @@ class Chart:
             else: args.pop('viewport', None)
         authored=(result._recipe or {}).get('args',{}).get('viewport') if result._recipe else None
         if (zoom is not _UNSET or 'design' in values) and isinstance(authored, dict) and (authored.get('x') is not None or authored.get('y') is not None):
-            result=result.navigate(x=authored.get('x'), y=authored.get('y'))
+            result=result._navigate(x=authored.get('x'), y=authored.get('y'))
         return result
-    def navigate(self, *, x=None, y=None) -> 'Chart':
+    def _navigate(self, *, x=None, y=None) -> 'Chart':
         """Commit an authored percent window. Supplied rows and axis limits stay put."""
         from .navigation import apply_window
         option=apply_window(self._option, x=x, y=y)
@@ -666,7 +666,9 @@ class Chart:
         value=deepcopy(self._recipe) if self._recipe else dict(contract='plotengine.spec',version='1.0',family='native',native=self.option,interactions=deepcopy(self._controls))
         if not self._recipe:
             value['interactions']={dict(registerTheme='register_theme',registerSeries='register_series').get(k,k):v for k,v in value['interactions'].items()}
-        args=value.get('args',{})
+        args=value.setdefault('args',{})
+        args.update(width=self.width,height=self.height)
+        if getattr(self,'_fixed_size',()):args['_fixed_size']=list(self._fixed_size)
         # Accept Python names at construction, but emit existing shared names.
         value['family']={'Points3D':'vi_points_3d','Path3D':'vi_path_3d','Vectors3D':'vi_vectors_3d','Sankey':'vi_sankey'}.get(value['family'],value['family'])
         if value['family'] in ('vi_points_3d','echarts.scatter3D') and 'symbol_size' in args:
@@ -697,14 +699,14 @@ class Chart:
             raise VIError('VI_DATA_REF: choose an existing retained table from chart.data_refs; no live browser capture is implied')
         return self._datasets[data_ref].clone()
 
-    def update(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, layers: Any = _UNSET, **settings: Any) -> 'Chart':
+    def _replace_data(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, layers: Any = _UNSET, **settings: Any) -> 'Chart':
         """Replace supplied data and/or reusable layers through the existing spec.
 
         Omitted layers remain unchanged; [] explicitly removes added layers.
         Current authored frame index, mappings, designs and identity roots remain.
         This edits a retained chart; live application is explicit.
         """
-        if data is None and data_refs is None and layers is _UNSET:return self.customize(**settings)
+        if data is None and data_refs is None and layers is _UNSET:return self._customize(**settings)
         if not self._recipe:raise VIError('VI_UPDATE: retained recipe required')
         if (data is not None or layers is not _UNSET) and not self._recipe.get('data'):raise VIError('VI_UPDATE: retained recipe has no primary data mapping')
         if data_refs is not None:
@@ -725,11 +727,11 @@ class Chart:
             # admission. Only existing JS objects or current explicit trust pass.
             admitted=_refs(deepcopy(layers),datasets,trust_javascript=trust_enabled())
             specification['layers']=[{('options' if k=='native' else k):v for k,v in l.items()} for l in admitted]
-        result=(_compile_data_update(self,specification,datasets) if (data is not None or data_refs) and self._frames else from_spec(specification,datasets,designs=self._designs,trust_javascript=True)).customize(**settings)
+        result=(_compile_data_update(self,specification,datasets) if (data is not None or data_refs) and self._frames else from_spec(specification,datasets,designs=self._designs,trust_javascript=True))._customize(**settings)
         result.width=self.width;result.height=self.height
         result._selection_keys=self._selection_keys
         return result
-    def evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,
+    def _evolve(self, data: Any = None, *, time: str | None = None, keys: str | list[str] | None = None,
                scenario: Any = _UNSET, data_ref: str | None = None,
                interval: Any = _UNSET, loop: Any = _UNSET, autoplay: Any = _UNSET,
                playback_group: Any = _UNSET, frame_order: Any = _UNSET,

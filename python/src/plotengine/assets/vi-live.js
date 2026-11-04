@@ -5,6 +5,35 @@
   var states = new WeakMap(), jobs = [], queueTimer = null, pumping = false, registered = null;
   var mountTimeout = 5000, maxPending = 256;
   function clock(){return root.performance&&root.performance.now?root.performance.now():Date.now();}
+  function replacementMedia(t,option,settings) {
+    var keys=settings && settings.replaceMerge;
+    if(typeof keys==='string')keys=[keys];
+    if(!Array.isArray(keys)||!keys.length)return option;
+    var source=t.widget.getSuppliedOption && t.widget.getSuppliedOption();
+    var media=Object.prototype.hasOwnProperty.call(option,'media')?option.media:source && source.media;
+    if(!Array.isArray(media)||!media.length)return option;
+    function overlay(base,patch) {
+      if(patch==null || typeof patch!=='object')return patch;
+      if(Array.isArray(patch))return patch.map(function(v,i){return overlay(Array.isArray(base)?base[i]:base,v);});
+      var out=Object.assign({},base && !Array.isArray(base)?base:{});
+      Object.keys(patch).forEach(function(k){if(!['__proto__','constructor','prototype'].includes(k))out[k]=overlay(out[k],patch[k]);});
+      return out;
+    }
+    // Native replaceMerge applies to every matched media option too. An absent
+    // component there otherwise retires the component just added at the root.
+    // Carry root defaults into each existing branch; authored branch leaves win.
+    var out=Object.assign({},option);
+    out.media=media.map(function(branch){
+      var b=Object.assign({},branch),o=Object.assign({},branch.option || {});
+      keys.forEach(function(k){
+        var value=option[k];
+        if(!Object.prototype.hasOwnProperty.call(option,k))return;
+        if(!Object.prototype.hasOwnProperty.call(o,k))o[k]=value;
+        else if(Array.isArray(value))o[k]=value.length?value.map(function(v,i){var overrides=Array.isArray(o[k])?o[k][i]:o[k];return overlay(v,overrides || {});}):o[k];
+        else o[k]=overlay(value,o[k]);
+      });b.option=o;return b;
+    });return out;
+  }
   function object(value, label) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(label + ": object required");
   }
@@ -100,7 +129,7 @@
     if(root.VISelection&&!['disposed','unmounted'].includes(s.status))try{selection=root.VISelection.read(t.chart);}catch(e){selectionError=String(e.message||e);}
     var phase=s.needsRecovery||['disposed','unmounted'].includes(s.status)?'unavailable':t.el.__viMotionPhase==='visual'?'interpolating':'supplied';
     var out={visual_state:{phase:phase,progress:phase==='interpolating'?t.el.__viMotionT:phase==='supplied'?1:null,native_coordinates:phase==='interpolating'?'intermediate':phase==='supplied'?'supplied':'unknown'},revision:s.revision,request:s.request || null,status:s.status,stage:s.stage,
-      chart_id:t.chart.id,metadata_status:s.metadata_status,metadata:copy(s.metadata),
+      chart_id:t.chart.id,dimensions:{width:t.chart.getWidth(),height:t.chart.getHeight(),cssWidth:t.el.style.width,cssHeight:t.el.style.height},metadata_status:s.metadata_status,metadata:copy(s.metadata),
       handlers:Number(t.el.getAttribute('data-vi-handlers') || 0),state_policy:s.policy || null,error:s.error || null,render:t.el.getAttribute('data-vi-render') || null,selection:selection,selection_error:selectionError,batch:s.batch || null,
       recovery_required:!!s.needsRecovery,recovery:s.recovery || null,rejection:s.rejection || null,delivery:copy(s.delivery||null),superseded:copy(s.superseded||null),disposal:copy(s.disposal||null),playback:['disposed','unmounted'].includes(s.status)?null:root.VIPlayer?root.VIPlayer.state(t.el):null};
     if (includeOption) {
@@ -198,6 +227,18 @@
     } catch (e) { e.vi_packet = x; throw e; }
     return x;
   }
+  function hostSize(value) {
+    if(value==null)return null;
+    object(value,'PE_UPDATE_SIZE');var result={};
+    Object.keys(value).forEach(function(key){
+      if(key!=='width'&&key!=='height')throw new Error('PE_UPDATE_SIZE: width/height only');
+      var item=value[key];
+      if(typeof item==='number'){if(!isFinite(item)||item<=0)throw new Error('PE_UPDATE_SIZE: positive finite size required');item=String(item)+'px';}
+      if(typeof item!=='string'||!item.trim()||/[;{}<>\x00-\x1f]/.test(item)||(root.CSS&&root.CSS.supports&&!root.CSS.supports(key,item)))throw new Error('PE_UPDATE_SIZE: invalid CSS '+key);
+      result[key]=item;
+    });
+    return result;
+  }
   function watch(t,s) {
     if(s.finish){t.chart.off('finished',s.finish);if(s.paint_revision!=null)s.superseded={revision:s.paint_revision,request:s.paint_request,state:'superseded'};}
     var revision=null,done=false;
@@ -244,6 +285,7 @@
     s.request={token:x.token || null,sequence:x.request || null};
     if(delivery)s.delivery=Object.assign({},delivery,{state:'applying',request:s.request});
     try {
+    var sizing=hostSize(x.size);
     if(x.token && Number.isInteger(x.request)) {
       s.tokens[x.token]=x.request;
     }
@@ -314,10 +356,11 @@
         checkEngine(t,s,ec);complete=watch(t,s);mutating=true;t.widget.renderValue({option:{},controls:ec});s.controls=ec;
       } else if(x.op==='patch') {
         object(x.option,'VI_UPDATE_OPTION');object(x.settings || {},'VI_UPDATE_SETTINGS');
+        var nativePatch=replacementMedia(t,x.option,x.settings || {});
         if(x.metadata_known || ['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})){s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';}
         // Cancel old paint attribution before settling an opt-in visual glide.
         complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
-        complete=watch(t,s);t.chart.setOption(x.option,x.settings || {});
+        complete=watch(t,s);t.chart.setOption(nativePatch,x.settings || {});
         if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);});
         if(root.PlotEngine.assessPaint && x.option){
           var paint=root.PlotEngine.assessPaint(t.chart,x.option);
@@ -338,6 +381,14 @@
         object(x.action,'VI_ACTION');if(typeof x.action.type!=='string')throw new Error('VI_ACTION: type required');
         complete=watch(t,s);mutating=true;var identityAction=root.VISelection&&root.VISelection.has(t.chart)&&['select','unselect','toggleSelect'].indexOf(x.action.type)>=0;var action=identityAction?Object.assign({},x.action,{escapeConnect:true}):x.action;t.chart.dispatchAction(action,x.options);if(identityAction)root.VISelection.adopt(t.chart);
       } else throw new Error('VI_UPDATE_OPERATION: unsupported command');
+      if(sizing&&Object.keys(sizing).length) {
+        root.PlotEngine.setHostSize(t.el,sizing);
+        var width=t.el.clientWidth,height=t.el.clientHeight;
+        if(width<=0||height<=0||width!==t.chart.getWidth()||height!==t.chart.getHeight()) {
+          complete=watch(t,s);mutating=true;
+          if(width>0&&height>0)t.widget.resize(width,height);
+        }
+      }
       // Frame operations delegate painting to the existing batch lifecycle.
       // Keep its revision so its finished listener remains attributable to this paint.
       var renderState=t.el.getAttribute('data-vi-render');

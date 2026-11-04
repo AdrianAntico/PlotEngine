@@ -409,14 +409,14 @@ Histogram <- function(dt=NULL,Lower=NULL,Upper=NULL,Count=NULL,closure="unspecif
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-SurfaceViews <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,at_x=NULL,at_y=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,z=NULL,group=NULL,display=NULL,title=NULL,theme=NULL) {
+SurfaceViews <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,at_x=NULL,at_y=NULL,x_values=NULL,y_values=NULL,domain=NULL,columns=2,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,z=NULL,group=NULL,display=NULL,title=NULL,theme=NULL) {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  ZVar<-.vi_role(ZVar,z,"z")
  presented<-.vi_present_groups(series=FALSE,roles=c("XVar","YVar","ZVar"))
  if(!is.null(presented))return(presented)
- views<-vi_surface_views(dt,XVar,YVar,ZVar,at_x=at_x,at_y=at_y)
+ views<-vi_surface_views(dt,XVar,YVar,ZVar,x_values=x_values,y_values=y_values,at_x=at_x,at_y=at_y,domain=domain)
  # Omitted height uses a taller instrument so a small grid can grow. An explicit height wins.
  instrument<-is.numeric(columns)&&length(columns)==1L&&!is.na(columns)&&columns==2
  if(is.null(height)&&isTRUE(instrument)) height<-720

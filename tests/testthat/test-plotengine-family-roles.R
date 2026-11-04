@@ -26,3 +26,30 @@ test_that('network roles map explicit columns without changing supplied weights'
  expect_true(nzchar(s$links[[1L]]$viKey))
  f<-tempfile(fileext='.rds');Save(c,f);expect_equal(PlotOption(Open(f)),PlotOption(c))
 })
+
+
+test_that('supplied SurfaceViews registries and native Scene graph layouts are public', {
+ d<-data.table::data.table(x=c(0,1,0,1),y=c(0,0,1,1),z=c(-0,1.0000000000000002,3,4))
+ c<-SurfaceViews(d,x='x',y='y',z='z',x_values=c(0,1),y_values=c(0,1),domain=c(-2,5))
+ opts<-lapply(c$panels,function(p)PlotOption(p$widget))
+ expect_equal(vapply(opts,function(o)o$series[[1]]$type,character(1)),c('heatmap','line','line'))
+ vm<-.vi_config_components(opts[[1]]$visualMap)[[1]];expect_equal(vm$min,-2);expect_equal(vm$max,5)
+ f<-tempfile(fileext='.rds');Save(c,f);expect_equal(PlotOption(Open(f)),PlotOption(c))
+ nodes<-data.table::data.table(id=c('A','B'),label=c('Alpha','Beta'))
+ edges<-data.table::data.table(source='A',target='B')
+ scene<-Scene(nodes,relationships=edges,layout='force',roam=TRUE)
+ expect_equal(PlotOption(scene)$series[[1]]$type,'graph');expect_equal(PlotOption(scene)$series[[1]]$layout,'force')
+ expect_true(PlotOption(scene)$series[[1]]$roam)
+})
+
+
+test_that('inapplicable common configuration refuses while mixed shared styles work', {
+ d<-data.table::data.table(x=c(1,2),y=c(2,3))
+ line<-Lines(d,x='x',y='y');points<-Points(d,x='x',y='y')
+ expect_error(Update(line,roam=TRUE),'not applicable')
+ board<-Display(list(line,points));edited<-Update(board,LineStyle=LineStyle(width=8))
+ opts<-PlotOption(edited)
+ expect_equal(opts[[1]]$series[[1]]$lineStyle$width,8)
+ expect_equal(opts[[2]]$series,PlotOption(points)$series)
+ expect_error(Update(board,roam=TRUE),'not applicable')
+})

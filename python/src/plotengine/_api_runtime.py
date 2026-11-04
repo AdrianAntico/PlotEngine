@@ -2,7 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from copy import deepcopy, copy
-import re
+import re, math
 from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration
 from .design import merge, native_overlay
 
@@ -46,7 +46,7 @@ def _series(option):
 def _patch(option,values,components):
     values=_present(values);root={};common={};axes=[];targeted=[]
     for k,v in values.items():
-        if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement'):continue
+        if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement','replaceMerge','_applicable_types','columns','widths','breakpoints','min_column','row_height','aspects'):continue
         if k=='AxisStyle':
             if v is None:raise ValueError('Clear an axis property using AxisStyle(axis=...,index=...,name=None), not an unspecified axis')
             axes.extend(_items(v,'AxisStyle'));continue
@@ -68,6 +68,10 @@ def _patch(option,values,components):
         elif k in SCHEMA['nodes']['EChartsOption']['keys']:
             root[k]=_native(_configuration('EChartsStyle',{k:v})[k])
         else:common[k]=_native(v)
+    applicable=values.get('_applicable_types') or [s.get('type') for s in _series(option)]
+    allowed_common=set().union(*(set(SCHEMA['nodes'].get(SCHEMA['series_types'].get(t),{}).get('keys',{})) for t in applicable))
+    bad=set(common)-allowed_common
+    if bad:raise ValueError('Configuration properties not applicable to existing series: '+','.join(sorted(bad)))
     entries={}
     for i,s in enumerate(_series(option)):
         native=SCHEMA['series_types'].get(s.get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
@@ -108,11 +112,52 @@ def _nested_presentations(patch):
         if isinstance(branch,dict) and isinstance(branch.get('option'),dict):yield branch['option']
 
 
-def _updated_chart(chart,patch,*,constructing=False):
+def _host_dimensions(values):
+    sizes={}
+    for key,default in (('width','100%'),('height',460)):
+        value=values.get(key,UNSET)
+        if value is UNSET:continue
+        if value is None:value=default
+        if type(value) in (int,float):
+            if not math.isfinite(value) or value<=0:raise ValueError('Update.'+key+' requires a positive finite size')
+        elif not isinstance(value,str) or not value.strip() or re.search(r'[;{}<>\x00-\x1f]',value):raise ValueError('Update.'+key+' requires a supported CSS length')
+        sizes[key]=value
+    return sizes
+
+
+def _component_replacement(patch, requested=UNSET):
+    components={k for k,v in SCHEMA['nodes']['EChartsOption']['keys'].items() if v.get('component_array')}|{'timeline'}
+    if requested is UNSET or requested is None:requested=[]
+    if isinstance(requested,str):requested=[requested]
+    if not isinstance(requested,(list,tuple)) or any(not isinstance(k,str) or k not in components for k in requested):raise ValueError('replaceMerge requires canonical native component names')
+    patch=dict(patch);keys=list(dict.fromkeys(requested))
+    for k,v in list(patch.items()):
+        if k in components and (v is None or isinstance(v,list) and not v):
+            patch[k]=[]
+            if k not in keys:keys.append(k)
+    for k in keys:patch.setdefault(k,[])
+    return patch,keys
+
+
+def _replacement_overlay(base,patch,keys):
+    if not keys:return native_overlay(base,patch,copy_on_write=True)
+    patch=dict(patch)
+    for key in keys:
+        incoming=patch.get(key,[]);incoming=incoming if isinstance(incoming,list) else [incoming]
+        prior=base.get(key,[]);prior=prior if isinstance(prior,list) else [prior]
+        resolved=[]
+        for item in incoming:
+            old=next((v for v in prior if isinstance(v,dict) and isinstance(item,dict) and 'id' in item and v.get('id')==item['id']),{})
+            resolved.append(merge(old,item) if isinstance(item,dict) else item)
+        patch[key]=resolved
+    return native_overlay({k:v for k,v in base.items() if k not in keys},patch,copy_on_write=True)
+
+
+def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     from .basis import refuse as _refuse_native
     _refuse_native(patch)
     result=copy(chart)
-    result._option=native_overlay(chart._option,patch,copy_on_write=True)
+    result._option=_replacement_overlay(chart._option,patch,replace_merge)
     from .core import presentation_patch
     before=chart._option
     if constructing:
@@ -123,7 +168,20 @@ def _updated_chart(chart,patch,*,constructing=False):
         for deeper in _nested_presentations(nested):presentation_patch(before,native_overlay(before,deeper,copy_on_write=True))
     if chart._recipe is not None:
         result._recipe=dict(chart._recipe)
-        result._recipe['native']=native_overlay(chart._recipe.get('native',{}),patch,copy_on_write=True)
+        result._recipe['native']=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)
+    count=lambda value:len(value) if isinstance(value,list) else 1 if isinstance(value,dict) else 0
+    component_shape=any(spec.get('component_array') and key in patch and count(chart._option.get(key))!=count(result._option.get(key)) for key,spec in SCHEMA['nodes']['EChartsOption']['keys'].items())
+    if (replace_merge or component_shape) and result._recipe is not None and not chart._frames:
+        # Component shape changes resolve through the same canonical compiler
+        # used after reopening, locally. The live patch still contains no data.
+        from .spec import from_spec
+        canonical=from_spec(result._recipe,result._datasets,designs=result._designs,trust_javascript=True)
+        if 'dataset' in chart._option:canonical._option['dataset']=chart._option['dataset']
+        canonical._datasets=chart._datasets;canonical._controls=result._controls
+        canonical.width=result.width;canonical.height=result.height
+        canonical._selection_keys=result._selection_keys
+        canonical._fixed_size=getattr(result,'_fixed_size',())
+        result=canonical
     if chart._frames:
         structural={'data','encode','datasetIndex','datasetId','id','type','nodes','links','edges','dimensions'}
         if 'dataset' in patch or any(set(x)-{'id'} & structural for x in patch.get('series',[])):
@@ -184,7 +242,7 @@ def _construct(family,values):
         native=merge(l.option,{'id':l.id} if l.id is not None else {})
         if multiple:native=merge(native,dict(type={'CandlestickLayer':'candlestick','BoxplotLayer':'boxplot'}[l.family],encode=dict(x=x,y=list(l.y))))
         encoded.append(dict(y=l.y[0] if multiple else l.y,type={'LineLayer':'line','BarLayer':'bar','AreaLayer':'area','ScatterLayer':'scatter','EffectScatterLayer':'scatter','CandlestickLayer':'scatter','BoxplotLayer':'scatter'}[l.family],axis=0,name=l.name or (' / '.join(l.y) if multiple else l.y),native=native))
-    initial=_patch({'series':[]},{k:v for k,v in values.items() if k not in ('AxisStyle','SeriesStyle')},SCHEMA['public_api']['charts'][family]['components'])
+    initial=_patch({'series':[]},dict({k:v for k,v in values.items() if k not in ('AxisStyle','SeriesStyle')},_applicable_types=[SCHEMA['public_api']['charts'][family]['native']]+[SCHEMA['public_api']['charts'][l.family]['native'] for l in layers]),SCHEMA['public_api']['charts'][family]['components'])
     def validate_branches(parent):
         for branch in _nested_presentations(parent):
             protected=set(SCHEMA['representation_policy']['scientific_series_fields'])|{'id'}
@@ -226,12 +284,29 @@ def _update(chart,values):
     from .live import LiveSession
     components={}
     for rec in SCHEMA['public_api']['charts'].values():components.update(rec['components'])
+    sizes=_host_dimensions(values)
+    from .experience import Composition
+    layout_target=chart.chart if isinstance(chart,LiveSession) else chart
+    if values.get('view') is not None and isinstance(layout_target,Composition):
+        path=values['view']
+        while isinstance(layout_target,Composition):
+            at,tail=layout_target._view_child(path);layout_target=layout_target.charts[at]
+            if not tail:break
+            path=tail
+    placement={k:v for k,v in values.items() if k in ('columns','widths','breakpoints','min_column','row_height','aspects') and v is not UNSET}
+    if isinstance(layout_target,Composition) and values.get('gap',UNSET) is not UNSET:placement['gap']=values['gap']
+    if values.get('layout',UNSET) is not UNSET and not isinstance(values['layout'],str):placement['layout']=values['layout']
+    if isinstance(chart,LiveSession) and placement:
+        other={k:v for k,v in _present(values).items() if k not in set(placement)|{'chart','view','timeout'}}
+        if other:raise ValueError('Update live layout and leaf presentation are separate acknowledged operations; target leaf configuration in the next Update')
+        from .core import _UNSET
+        return chart._relayout(view=_UNSET if values.get('view') is None else values['view'],timeout=values.get('timeout',10.0),**placement)
     if isinstance(chart,LiveSession):
         index=0 if values.get('view') is None else chart._view_index(values['view'],0);template=chart._templates.get(index)
         if template is None:raise ValueError('Update requires acknowledged retained live context')
         if values.get('data',UNSET) is not UNSET or values.get('replacement',UNSET) is not UNSET:
             edited=_keep_mounted_initialization(_update(template,dict(values,view=None)),template)
-            return chart.update(edited,index=index,timeout=values.get('timeout',10.0))
+            return chart._replace_chart(edited,index=index,timeout=values.get('timeout',10.0))
 
         if values.get('theme',UNSET) is not UNSET:
             from .core import presentation_patch
@@ -239,13 +314,28 @@ def _update(chart,values):
             patch=presentation_patch(template._option,edited._option)
         else:
             patch=_patch(template._option,values,components)
-            edited=_updated_chart(template,patch)
-        if template._frames:return chart._send('frame_style',index=index,timeout=values.get('timeout',10.0),ops=edited._frame_ops,_retain={index:edited},_expected={index:template})
-        return chart._send('style',index=index,timeout=values.get('timeout',10.0),option=patch,metadata=edited._metadata,_retain={index:edited},_expected={index:template})
+            patch,replaced=_component_replacement(patch,values.get('replaceMerge',UNSET))
+            edited=_updated_chart(template,patch,replace_merge=replaced)
+        patch,replaced=_component_replacement(patch,values.get('replaceMerge',UNSET))
+        for key in replaced:patch[key]=edited._option.get(key,[])
+        if sizes:
+            edited=copy(edited)
+            for key,value in sizes.items():setattr(edited,key,value)
+            edited._fixed_size=tuple(dict.fromkeys((*getattr(edited,'_fixed_size',()),*sizes)))
+        if template._frames:return chart._send('frame_style',index=index,timeout=values.get('timeout',10.0),ops=edited._frame_ops,size=sizes,_retain={index:edited},_expected={index:template})
+        return chart._send('style',index=index,timeout=values.get('timeout',10.0),option=patch,settings={'replaceMerge':replaced} if replaced else {},size=sizes,metadata=edited._metadata,_retain={index:edited},_expected={index:template})
     from .experience import Composition
     if isinstance(chart,Composition):
         selector=values.get('view')
         if selector is None:
+            if placement:
+                if chart.kind!='board':raise ValueError('Layout placement belongs to a board; nest a board inside tabs or sections')
+                chart=chart._relayout(**placement)
+                values={k:v for k,v in values.items() if k not in placement}
+            def types(node):
+                if isinstance(node,Composition):return [t for c in node.charts for t in types(c)]
+                return [s.get('type') for s in _series(node._option)]
+            values=dict(values,_applicable_types=values.get('_applicable_types') or types(chart))
             charts=[_update(child,dict(values,view=None)) for child in chart.charts]
             if all(a is b for a,b in zip(charts,chart.charts)):return chart
             return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,**chart._placement_args)
@@ -254,6 +344,7 @@ def _update(chart,values):
         charts=list(chart.charts);charts[at]=_update(charts[at],child_values)
         return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,**chart._placement_args)
     if not isinstance(chart,Chart):raise TypeError('Update requires an existing chart or mounted live handle')
+    if placement:raise ValueError('Layout placement requires an existing composition')
     if values.get('view') is not None:raise ValueError('view targets a mounted composition; use an explicit chart leaf here')
     if values.get('replacement',UNSET) is not UNSET:
         replacement=values['replacement']
@@ -261,12 +352,12 @@ def _update(chart,values):
         chart=replacement
     if values.get('data',UNSET) is not UNSET:
         if values['data'] is None:raise ValueError('Update.data requires explicitly supplied observations')
-        chart=chart.update(values['data'])
+        chart=chart._replace_data(values['data'])
 
     if values.get('theme',UNSET) is not UNSET:
         if values['theme'] is None:raise ValueError('Choose an explicit theme value or built-in name')
         previous=chart
-        chart=chart.customize(theme=values['theme'])
+        chart=chart._customize(theme=values['theme'])
         if chart._recipe and not chart._frames:
             # Theme replacement affects the whole target's appearance. Resolve it
             # through the canonical shared-spec compiler, not a second theme model.
@@ -276,8 +367,13 @@ def _update(chart,values):
             canonical.width=chart.width;canonical.height=chart.height
             canonical._selection_keys=chart._selection_keys
             chart=canonical
+    if sizes:
+        chart=copy(chart)
+        for key,value in sizes.items():setattr(chart,key,value)
+        chart._fixed_size=tuple(dict.fromkeys((*getattr(chart,'_fixed_size',()),*sizes)))
     patch=_patch(chart._option,values,components)
-    return _updated_chart(chart,patch) if patch else chart
+    patch,replaced=_component_replacement(patch,values.get('replaceMerge',UNSET))
+    return _updated_chart(chart,patch,replace_merge=replaced) if patch else chart
 
 
 def _construct_family(family,values):
@@ -299,6 +395,7 @@ def _construct_family(family,values):
     elif family=='Transitions':args['states']=data
     elif family in ('Treemap','Sunburst'):args['dt']=data
     else:args['data']=data
+    if family in ('Network','Scene') and values.get('layout') is not None:args['layout']=values['layout']
     if family=='Transitions':
         args['display']=values.get('display') or 'single'
         if values.get('layout') is not None:args['layout']=values['layout']

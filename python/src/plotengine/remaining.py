@@ -729,4 +729,4 @@ def _transition_view(states,transitions,*,part=0,title=None,**settings):
     board=TransitionBoard(states,transitions,**settings)
     if type(part) is not int or not 0<=part<len(board.charts):
         raise VIError('VI_TRANSITION: unavailable supplied view')
-    return board.charts[part].customize(title=title) if title is not None else board.charts[part]
+    return board.charts[part]._customize(title=title) if title is not None else board.charts[part]

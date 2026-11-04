@@ -44,9 +44,9 @@ class Composition(Chart):
                 entries[name]=value
         self._datasets=datasets;self._designs=DesignRegistry(dict(contract='plotengine.designs',version='1.0',entries=entries))
         self._recipe=dict(contract='plotengine.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label,**self._placement_args),children=children)
-    def customize(self,**settings):
-        return Composition([c.customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label,**self._placement_args)
-    def update(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, **settings) -> 'Composition':
+    def _customize(self,**settings):
+        return Composition([c._customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label,**self._placement_args)
+    def _replace_data(self, data: Any = None, *, data_refs: dict[str,Any] | None = None, **settings) -> 'Composition':
         """Return an edited retained display; no browser update is implied.
 
         One prepared table can replace every child's primary table. For a
@@ -61,12 +61,12 @@ class Composition(Chart):
             datasets=dict(self._datasets);datasets.update({k:frame(v) for k,v in data_refs.items()})
             result=_compile_data_update(self,self.to_spec(),datasets)
             result=_restore_archive_view_state(result,_archive_view_state(self))
-            return result.customize(**settings) if settings else result
-        if data is None:return self.customize(**settings)
+            return result._customize(**settings) if settings else result
+        if data is None:return self._customize(**settings)
         supplied=frame(data)
-        return Composition([c.update(supplied,**settings) for c in self.charts],kind=self.kind,columns=self.columns,
+        return Composition([c._replace_data(supplied,**settings) for c in self.charts],kind=self.kind,columns=self.columns,
                            titles=self.titles,height=self.height,width=self.width,label=self.label,**self._placement_args)
-    def evolve(self, data: Any = None, *, interval: Any = _UNSET, loop: Any = _UNSET,
+    def _evolve(self, data: Any = None, *, interval: Any = _UNSET, loop: Any = _UNSET,
                autoplay: Any = _UNSET, playback_group: Any = _UNSET,
                frame_order: Any = _UNSET, show_controls: Any = _UNSET,
                index: Any = _UNSET) -> 'Composition':
@@ -78,7 +78,7 @@ class Composition(Chart):
         is a retained edit, not live application or browser-position capture.
         """
         settings={k:v for k,v in locals().items() if k not in ('self','data') and v is not _UNSET}
-        if data is not None:return self.update(data).evolve(**settings)
+        if data is not None:return self._replace_data(data)._evolve(**settings)
         found=0
         def visit(node):
             nonlocal found
@@ -86,7 +86,7 @@ class Composition(Chart):
                 return Composition([visit(c) for c in node.charts],kind=node.kind,columns=node.columns,
                                    titles=node.titles,height=node.height,width=node.width,label=node.label,**node._placement_args)
             if node._frames:
-                found+=1;return node.evolve(**settings)
+                found+=1;return node._evolve(**settings)
             return node
         result=visit(self)
         if not found:raise VIError('VI_EVOLUTION: display has no existing supplied-frame player')
@@ -105,7 +105,7 @@ class Composition(Chart):
         elif type(view) is int and 0<=view<len(self.charts):at=view
         else:raise VIError('VI_VIEW: supply a valid zero-based index or unique display title')
         return at,path[1:]
-    def edit_view(self, view: int | str | tuple, *, data: Any = None, layers: Any = _UNSET, **settings) -> 'Composition':
+    def _edit_view(self, view: int | str | tuple, *, data: Any = None, layers: Any = _UNSET, **settings) -> 'Composition':
         """Edit an immediate view, or follow an explicit tuple/list of view selectors.
 
         Untouched charts retain their existing objects and preloaded frames.
@@ -115,15 +115,15 @@ class Composition(Chart):
         charts=list(self.charts)
         if tail:
             if not isinstance(charts[at],Composition):raise VIError('VI_VIEW: path continues beyond a chart')
-            charts[at]=charts[at].edit_view(tail,data=data,layers=layers,**settings)
+            charts[at]=charts[at]._edit_view(tail,data=data,layers=layers,**settings)
         else:
             if layers is not _UNSET:
                 if isinstance(charts[at],Composition):raise VIError('VI_LAYER: select one mapped chart for layer edits')
-                charts[at]=charts[at].update(data,layers=layers,**settings)
-            else:charts[at]=charts[at].update(data,**settings) if data is not None else charts[at].customize(**settings)
+                charts[at]=charts[at]._replace_data(data,layers=layers,**settings)
+            else:charts[at]=charts[at]._replace_data(data,**settings) if data is not None else charts[at]._customize(**settings)
         return Composition(charts,kind=self.kind,columns=self.columns,titles=self.titles,
                            height=self.height,width=self.width,label=self.label,**self._placement_args)
-    def relayout(self, *, columns=_UNSET, **placement):
+    def _relayout(self, *, columns=_UNSET, **placement):
         """Edit only retained placement; leaves/tables/frames keep their objects.
         Live DOM restructuring is not implied; export or mount this result.
         """
@@ -152,7 +152,7 @@ def Display(*charts: Chart, columns: int | None=2, titles: list[str] | None=None
     if design is not None or theme is not None:
         from .design import _theme_design, Theme, designs
         selected,registry=_theme_design(theme,design,registry)
-        result=result.customize(theme=Theme(selected,registry or designs())) if isinstance(selected,str) else result.customize(design=selected)
+        result=result._customize(theme=Theme(selected,registry or designs())) if isinstance(selected,str) else result._customize(design=selected)
     return result
 
 def Tabs(*charts: Chart,titles: list[str] | None=None,height=460,label='Analytical views') -> Composition:
@@ -384,7 +384,7 @@ def World(data: Any, *views: Chart, time: str, keys: str | list[str],
         # before frame partitioning.
         from copy import copy
         template=copy(view);template._recipe=s;template._datasets=datasets
-        player=template.evolve(supplied,time=time,keys=keys,scenario=scenario,
+        player=template._evolve(supplied,time=time,keys=keys,scenario=scenario,
             interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,
             index=index,frame_order=frame_order,playback_group=group,guide=guide,
             holding=holding,emphasize=emphasize)

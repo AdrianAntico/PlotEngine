@@ -113,9 +113,9 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
         ident='vi-python-'+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
-        h='100%' if fill else str(c.height)+'px' if isinstance(c.height,(int,float)) else str(c.height)
+        h='100%' if fill and 'height' not in getattr(c,'_fixed_size',()) else str(c.height)+'px' if isinstance(c.height,(int,float)) else str(c.height)
         w=str(c.width)+'px' if isinstance(c.width,(int,float)) else str(c.width)
-        return '<div class="plotengine" id="'+ident+'" style="width:'+escape(w,quote=True)+';height:'+escape(h,quote=True)+';min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
+        return '<div class="plotengine" id="'+ident+'" style="width:'+escape(w,quote=True)+'!important;height:'+escape(h,quote=True)+('!important' if 'height' in getattr(c,'_fixed_size',()) else '')+';min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
     body=node(chart)
     if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
     scripts=list(_BASE)

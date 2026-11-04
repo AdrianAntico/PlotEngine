@@ -1,5 +1,14 @@
 .pe_missing <- new.env(parent=emptyenv())
 .pe_authority <- function() .vi_cfg_schema()
+.pe_nested_compatible <- function(value,spec,element=FALSE) {
+ if(!inherits(value,'pe_configuration'))return(TRUE)
+ refs<-c(if(element)unlist(spec$array_refs) else unlist(spec$refs),spec$node)
+ nodes<-.pe_authority()$nodes
+ candidates<-Filter(function(n)length(n$keys)>0L,nodes[intersect(refs,names(nodes))])
+ if(!length(candidates))return(TRUE) # Native opaque/undeclared unions remain audit items.
+ actual<-names(.pe_native(value))
+ any(vapply(candidates,function(n)isTRUE(n$open)||!is.null(n$native_index_signature)||all(actual%in%names(n$keys)),logical(1)))
+}
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
  for(k in names(values)) {
@@ -20,6 +29,11 @@
    if(isTRUE(spec$array)||isTRUE(spec$nested))kinds<-union(kinds,'array')
    if(!is.null(spec$node))kinds<-union(kinds,'object')
    if(!is.null(v)) {
+    elements<-if(inherits(v,'pe_configuration'))list(v) else if(is.list(v))v else list(v)
+    nested_spec<-spec
+    if(!is.null(spec$object_values_ref)&&is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v)))nested_spec$refs<-list(spec$object_values_ref)
+    element<-is.list(v)&&!inherits(v,'pe_configuration')&&is.null(names(v))
+    if(any(!vapply(elements,.pe_nested_compatible,logical(1),spec=nested_spec,element=element)))stop(name,'.',k,' requires a structurally compatible native configuration',call.=FALSE)
     actual<-if(inherits(v,'pe_configuration'))'object' else if(is.function(v)||inherits(v,'JS_EVAL'))'function' else if(is.logical(v)&&length(v)==1L)'boolean' else if(is.numeric(v)&&length(v)==1L)'number' else if(is.character(v)&&length(v)==1L)'string' else if(is.list(v)||is.atomic(v))'array' else 'other'
     if(is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v))) {
      if(!all(vapply(v,inherits,logical(1),'pe_configuration')))stop(name,'.',k,' requires typed nested constructors',call.=FALSE)

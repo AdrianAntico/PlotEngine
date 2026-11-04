@@ -19,13 +19,13 @@
   if(!id)throw Error('VI_TARGET: chart index unavailable');
   if(command.op==='chart'){const x=revive(command.chart,command.chart.evals);vi.updateMany([{id:id,option:x.option,controls:updateControls(vi,id,x.controls),metadata:x.metadata,preserve:true}]);installFrames(id,x);}
   else if(command.op==='many'){vi.updateMany(command.charts.map(c=>{const x=revive(c.chart,c.chart.evals);return{id:ids[c.index],option:x.option,controls:updateControls(vi,ids[c.index],x.controls),metadata:x.metadata,preserve:true};}));command.charts.forEach(c=>installFrames(ids[c.index],c.chart));const outputs=command.charts.map(c=>({index:c.index,state:vi.state(ids[c.index],!!command.include_option)}));return Object.assign({},outputs[0].state,{index:outputs[0].index,outputs:outputs});}
-  else if(command.op==='frame_style')vi.restyleFrames(id,{contract:'plotengine.update',version:'1.0.0',op:'frame_style',ops:command.ops});
+  else if(command.op==='frame_style')vi.restyleFrames(id,{contract:'plotengine.update',version:'1.0.0',op:'frame_style',ops:command.ops,size:command.size});
   else if(command.op==='style'){
    let option=command.option;
    // ECharts retains its previous media list for []. A neutral, always-matched
    // query retires that list through its public option API, without a reset.
    if(Array.isArray(option.media)&&option.media.length===0)option=Object.assign({},option,{media:[{query:{minWidth:0},option:{}}]});
-   vi.apply({contract:'plotengine.update',version:'1.0.0',id:id,op:'patch',option:option,settings:command.settings||{},metadata_known:command.metadata!=null,metadata:command.metadata});
+   vi.apply({contract:'plotengine.update',version:'1.0.0',id:id,op:'patch',option:option,settings:command.settings||{},size:command.size,metadata_known:command.metadata!=null,metadata:command.metadata});
   }
   else if(command.op==='events')vi.apply({contract:'plotengine.update',version:'1.0.0',id:id,op:'events',on:command.on});
   else if(command.op==='patch')vi.update(id,revive(command.option),command.settings||{});

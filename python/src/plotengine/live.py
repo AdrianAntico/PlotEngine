@@ -321,7 +321,7 @@ class LiveSession:
                 index=offset;break
         if not self._valid_index(index):raise VIError('VI_INDEX: mounted integer chart index required')
         return index
-    def relayout(self, *, view: Any=_UNSET, timeout: float=10, **placement) -> dict:
+    def _relayout(self, *, view: Any=_UNSET, timeout: float=10, **placement) -> dict:
         """Change one mounted board's placement without replacing any chart.
 
         view is a stable nested path to a board. Leaves, panel order, aspect
@@ -340,7 +340,7 @@ class LiveSession:
             if not isinstance(node,Composition):raise VIError('VI_LAYOUT: view must select a board')
             index,tail=node._view_child(part);indices.append(index);node=node.charts[index]
         if not isinstance(node,Composition) or node.kind!='board':raise VIError('VI_LAYOUT: select a mounted board')
-        edited=node.relayout(**placement)
+        edited=node._relayout(**placement)
         def replace(parent,remaining):
             if not remaining:return edited
             index=remaining[0];children=list(parent.charts);children[index]=replace(children[index],remaining[1:])
@@ -362,7 +362,7 @@ class LiveSession:
         return self._send('layout',timeout=timeout,_layout_update=(source,updated),
                           placement=dict(id=key,panels=edited.ids,css=css,timeout_ms=max(1,int(timeout*900))))
 
-    def update(self,chart: Chart,*,index: int=0,view: Any=_UNSET,timeout: float=10) -> dict:
+    def _replace_chart(self,chart: Chart,*,index: int=0,view: Any=_UNSET,timeout: float=10) -> dict:
         """Update one chart, or all leaves of the same mounted display layout.
 
         view selects one nested leaf from a same-layout retained display (or
@@ -377,7 +377,7 @@ class LiveSession:
         if isinstance(chart,Composition):
             if (view is _UNSET and index!=0) or _layout_signature(chart)!=self._layout:
                 raise VIError('VI_DISPLAY_LAYOUT: update the same mounted layout at index 0; use a new session for layout or panel-title changes')
-            if view is _UNSET:return self.update_many(dict(enumerate(_flatten_charts(chart))),timeout=timeout)
+            if view is _UNSET:return self._replace_many(dict(enumerate(_flatten_charts(chart))),timeout=timeout)
             chart=_flatten_charts(chart)[target]
         return self._send('chart',index=target,timeout=timeout,chart=chart_payload(chart),_retain={target:chart})
     def snapshot(self, *, capture_position: bool = False, timeout: float = 10) -> Chart:
@@ -423,7 +423,7 @@ class LiveSession:
                 actual=(state.get('metadata') or {}).get('frame')
                 if state.get('metadata_status')!='current' or actual!=expected or playback.get('key')!=chart._frames['keys'][position-1]:
                     raise VIError('VI_SNAPSHOT_CONTEXT: browser frame does not match the retained supplied recipe')
-                captured.append(chart.evolve(index=position,autoplay=False))
+                captured.append(chart._evolve(index=position,autoplay=False))
             else:captured.append(copy(chart))
         for chart,state in zip(captured,first):
             selection=state.get('selection')
@@ -438,11 +438,11 @@ class LiveSession:
             if self._inflight or self._template_versions!=versions or any(self._templates.get(i) is not c for i,c in enumerate(leaves)):
                 raise VIError('VI_SNAPSHOT_CHANGED: retained recipe changed during capture; retry after completion')
         return _retained_display(self.chart,captured)
-    def update_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
+    def _replace_many(self,charts: dict[int,Chart],*,timeout: float=10) -> dict:
         charts=dict(charts)
         if not charts or not all(self._valid_index(i) for i in charts):raise VIError('VI_INDEX: nonempty mapping of mounted integer chart indices required')
         return self._send('many',timeout=timeout,charts=[dict(index=i,chart=chart_payload(c)) for i,c in charts.items()],_retain=charts)
-    def customize(self,*,index: int=0,view: Any=_UNSET,timeout: float=10,title: Any=_UNSET,font_size: Any=_UNSET,
+    def _customize(self,*,index: int=0,view: Any=_UNSET,timeout: float=10,title: Any=_UNSET,font_size: Any=_UNSET,
                   font_family: Any=_UNSET,palette: Any=_UNSET,background: Any=_UNSET,foreground: Any=_UNSET,**settings) -> dict:
         """Apply Chart.customize settings without retransmitting mapped data.
 
@@ -458,7 +458,7 @@ class LiveSession:
         for k,v in dict(title=title,font_size=font_size,font_family=font_family,palette=palette,background=background,foreground=foreground).items():
             if v is not _UNSET:settings[k]=v
         if settings.get('native') and any(k in settings['native'] for k in ('dataset','series')):raise VIError('VI_LIVE_STYLE: use update/patch for native data or series changes')
-        edited=template.customize(**settings);receipt=None
+        edited=template._customize(**settings);receipt=None
         # Presentation changes do not change the live engine's init contract.
         # Standalone edited charts may choose a new theme on their next mount.
         for field in ('theme','renderer','registerTheme','init'):
@@ -519,7 +519,7 @@ class LiveSession:
             remaining=end-time.monotonic()
             if remaining<=0:raise TimeoutError('VI_TIMEOUT: supplied target paint not acknowledged')
             time.sleep(min(.01,remaining))
-    def patch(self,option: dict,*,index: int=0,settings: dict | None=None,timeout: float=10) -> dict:
+    def _patch_native(self,option: dict,*,index: int=0,settings: dict | None=None,timeout: float=10) -> dict:
         settings=settings or {}
         replaced=settings.get('replaceMerge')
         if not isinstance(replaced,(str,list,tuple)):replaced=()

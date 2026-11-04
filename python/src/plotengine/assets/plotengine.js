@@ -1858,6 +1858,7 @@ var viDefinition={
 
     var instance = {
       renderValue: function(x) {
+        if(x&&x.size)viApplyHostSize(el,x.size);
         markFocusable();
         captionKey = "";
         captionApplied = false;
@@ -2381,8 +2382,27 @@ function viLiftDarkText(option, native, foreground) {
   }
 }
 
+function viApplyHostSize(el, size) {
+  if(!size)return;
+  var values={};
+  Object.keys(size).forEach(function(key){
+    if(key!=='width'&&key!=='height')throw Error('PE_UPDATE_SIZE: width/height only');
+    var v=size[key];if(typeof v==='number'){if(!isFinite(v)||v<=0)throw Error('PE_UPDATE_SIZE: positive finite size required');v=String(v)+'px';}
+    if(typeof v!=='string'||!v.trim()||/[;{}<>\x00-\x1f]/.test(v)||(window.CSS&&CSS.supports&&!CSS.supports(key,v)))throw Error('PE_UPDATE_SIZE: invalid CSS '+key);
+    values[key]=v;
+  });
+  Object.keys(values).forEach(function(key){el.style.setProperty(key,values[key],'important');});
+  if(values.height) {
+    var panel=el.parentElement;
+    if(panel&&(panel.hasAttribute('data-vi-panel')||panel.classList.contains('vi-board-cell'))) {
+      var span=getComputedStyle(panel).gridRowEnd;
+      if(!span||span==='auto'||span==='span 1')panel.style.minHeight=el.getBoundingClientRect().height+'px';
+    }
+  }
+}
 var viShared = window.PlotEngine || {};
 viShared.mount = viMount;
+viShared.setHostSize = viApplyHostSize;
 viShared.instance = viInstanceOf;
 viShared.designPatch = viDesignPatch;
 viShared.formatSupplied = viFormatSupplied;

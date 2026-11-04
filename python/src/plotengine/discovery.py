@@ -19,18 +19,18 @@ def _direct_exports():
     from .live import LiveSession
     return {
         'vi_theme': theme, 'theme': theme, 'Theme.inspect': Theme.inspect, 'Theme.save': Theme.save,
-        'Chart.customize': Chart.customize, 'layer': layer,
+        'Chart._customize': Chart._customize, 'layer': layer,
         'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution, 'vi_network':Network, 'vi_transition_system':Transitions,
         'vi_surface_views': SurfaceViews, 'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
         'vi_proxy': Chart.serve, 'vi_update': LiveSession.update,
-        'vi_update_many': LiveSession.update_many, 'vi_state': LiveSession.state,
+        'vi_update_many': LiveSession._replace_many, 'vi_state': LiveSession.state,
         'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
         'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
         'vi_step': LiveSession.step, 'vi_rewind': LiveSession.rewind, 'vi_snapshot': LiveSession.snapshot,
         'vi_world': World, 'World': World,
-        'Composition.edit_view': Composition.edit_view,
-        'Chart.evolve': Chart.evolve,
+        'Composition._edit_view': Composition._edit_view,
+        'Chart._evolve': Chart._evolve,
         'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
         'LiveSession.step': LiveSession.step, 'LiveSession.rewind': LiveSession.rewind, 'LiveSession.snapshot': LiveSession.snapshot,
         'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,
@@ -132,7 +132,7 @@ def _spec_arguments_fit(route, fn):
             return False
         if any(p.kind==p.VAR_KEYWORD for p in signature.parameters.values()):
             from .core import Chart
-            allowed=set(inspect.signature(Chart.customize).parameters)|{'registry'}
+            allowed=set(inspect.signature(Chart._customize).parameters)|{'registry'}
             if set(args)-set(signature.parameters)-allowed:return False
         return True
     except TypeError:return False
@@ -157,7 +157,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
     if type(executable) is not bool or type(compact) is not bool:raise VIError("VI_DISCOVERY: executable/compact require booleans")
     if intent is None:
         guide=_catalog()["discovery_contract"]
-        return [dict(workflow="Create: Bars(data=..., x=..., y=..., theme=...). Customize: chart.customize(series=exact_name_or_id, line_width=...). Save: chart.save/open_chart. Reusable themes: theme(name, extends=..., colors=..., font_size=...).inspect/save; theme(path.json). layers: layer(y=..., name=..., line_width=..., line_type=..., symbol_size=...). Native/registry APIs remain advanced.",data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),world="World(data, *chart_templates, time=..., keys=..., scenario=...) returns ordinary editable Display",guide="World(..., guide={heading: column, text: column, xlim: [min_column,max_column], ylim: [min_column,max_column], point: [x_column,y_column,text_column]}); first supplied observation per state supplies reversible presentation only",start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart.customize(...)",persist="chart.save(path); open_chart(path)",frames="chart.evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot(); live.pause(); live.seek(time=supplied_time, scenario=supplied_scenario); live.step(); live.rewind()",scope="Supplied results only. Available callables are not independent qualification.")]
+        return [dict(workflow="Create: Bars(data=..., x=..., y=..., theme=...). Customize: chart._customize(series=exact_name_or_id, line_width=...). Save: chart.save/open_chart. Reusable themes: theme(name, extends=..., colors=..., font_size=...).inspect/save; theme(path.json). layers: layer(y=..., name=..., line_width=..., line_type=..., symbol_size=...). Native/registry APIs remain advanced.",data="chart.data() or chart.data(name); chart.data_refs lists retained tables",experience_choices=deepcopy(guide.get("experience_choices",[])),experience_limits=guide.get("experience_limits"),world="World(data, *chart_templates, time=..., keys=..., scenario=...) returns ordinary editable Display",guide="World(..., guide={heading: column, text: column, xlim: [min_column,max_column], ylim: [min_column,max_column], point: [x_column,y_column,text_column]}); first supplied observation per state supplies reversible presentation only",start="discover(analytical_intent)",construct="from_spec(card['spec'], external_data) or the named callable",modify="chart._customize(...)",persist="chart.save(path); open_chart(path)",frames="chart._evolve(data, time=..., keys=...)",live="live = chart.serve(); live.show(); live.wait_ready(); receipt = live.update(chart); live.wait_painted(receipt); live.snapshot(); live.pause(); live.seek(time=supplied_time, scenario=supplied_scenario); live.step(); live.rewind()",scope="Supplied results only. Available callables are not independent qualification.")]
     if not isinstance(intent,str) or not intent.strip():raise VIError("VI_DISCOVERY: intent requires nonempty text")
     roles=_names(roles,"roles");required_interactions=_names(interactions,"interactions");references=_names(data_refs,"data_refs")
     catalog=_catalog();query=_tokens(intent)
@@ -203,7 +203,7 @@ def discover(intent: str | None = None, *, limit: int = 3, roles: list[str] | No
         if executable and not available:continue
         lifecycle=discovery.get('lifecycle') or {}
         card=dict(id=row['id'],label=row['label'],available=available,routes=routes,
-                  workflow=dict(layout="Display(main=a, side=b, layout=[\'main main side\']); display.relayout(...); display.edit_view(\'side\', ...); Lines(data, x, y, group=, display=\'grid\'|\'tabs\'|\'sections\'|layout dict); Display() composes charts the caller already built",data="chart.data() or chart.data(name); chart.data_refs",modify="chart.customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart.evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
+                  workflow=dict(layout="Display(main=a, side=b, layout=[\'main main side\']); display._relayout(...); display._edit_view(\'side\', ...); Lines(data, x, y, group=, display=\'grid\'|\'tabs\'|\'sections\'|layout dict); Display() composes charts the caller already built",data="chart.data() or chart.data(name); chart.data_refs",modify="chart._customize(...)",save="chart.save(path); restored = open_chart(path)",evolve="chart._evolve(data, time=..., keys=..., scenario=...)",native="native={...}; imported JavaScript requires host authorization"),
                   limits=deepcopy(row.get('implementation',{}).get('remaining_gaps',[])))
         if lifecycle.get('python'):card['call']=lifecycle['python']
         if lifecycle.get('limits'):card['contract']=lifecycle['limits']

@@ -60,3 +60,32 @@ def test_network_column_roles_and_relationship_identity(tmp_path):
  assert s['links'][0]['value']==edges['weight'][0] and s['links'][0]['viKey']
  path=tmp_path/'network.json';pe.Save(c,path)
  assert pe.PlotOption(pe.Open(path))==pe.PlotOption(c)
+
+
+def test_surface_views_exposes_existing_supplied_registry_and_domain(tmp_path):
+    d=pl.DataFrame({'x':[0.,1.,0.,1.],'y':[0.,0.,1.,1.],'z':[-0.,1.0000000000000002,3.,4.]})
+    c=pe.SurfaceViews(d,x='x',y='y',z='z',x_values=[0.,1.],y_values=[0.,1.],domain=[-2.,5.])
+    assert [ch._option['series'][0]['type'] for ch in c.charts]==['heatmap','line','line']
+    vm=c.charts[0]._option['visualMap'];vm=vm[0] if isinstance(vm,list) else vm
+    assert (vm['min'],vm['max'])==(-2.,5.)
+    pe.Save(c,tmp_path/'surface.json')
+    assert pe.PlotOption(pe.Open(tmp_path/'surface.json'))==pe.PlotOption(c)
+
+
+def test_scene_explicit_native_graph_layout():
+    nodes=pl.DataFrame({'id':['A','B'],'label':['Alpha','Beta']})
+    edges=pl.DataFrame({'source':['A'],'target':['B']})
+    c=pe.Scene(nodes,relationships=edges,layout='force',roam=True)
+    assert c._option['series'][0]['type']=='graph'
+    assert c._option['series'][0]['layout']=='force' and c._option['series'][0]['roam'] is True
+
+
+def test_inapplicable_common_configuration_refuses_but_mixed_shared_style_works():
+    d=pl.DataFrame({'x':[1.,2.],'y':[2.,3.]})
+    line=pe.Lines(d,x='x',y='y');points=pe.Points(d,x='x',y='y')
+    with pytest.raises(ValueError,match='not applicable'):pe.Update(line,roam=True)
+    board=pe.Display([line,points])
+    edited=pe.Update(board,LineStyle=pe.LineStyle(width=8))
+    assert edited.charts[0]._option['series'][0]['lineStyle']['width']==8
+    assert edited.charts[1]._option['series']==points._option['series']
+    with pytest.raises(ValueError,match='not applicable'):pe.Update(board,roam=True)

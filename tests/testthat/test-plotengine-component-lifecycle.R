@@ -1,0 +1,17 @@
+test_that('clear replace and reintroduce native components preserve scientific tables', {
+ d<-data.table::data.table(x=c('A','B'),a=c(1.0000000000000002,-0),b=c(3,4))
+ c<-Lines(d,x='x',y=c('a','b'),LegendStyle=list(LegendStyle(id='first',data='a'),LegendStyle(id='second',data='b',orient='vertical')))
+ before<-PlotOption(c)
+ cleared<-Update(c,LegendStyle=NULL);expect_equal(PlotOption(cleared)$legend,list())
+ expect_identical(cleared$prepared$data,c$prepared$data)
+ expect_equal(PlotOption(cleared)$series,before$series)
+ replaced<-Update(c,LegendStyle=list(LegendStyle(id='second',right=12)),replaceMerge='legend')
+ expect_equal(length(PlotOption(replaced)$legend),1L)
+ expect_equal(PlotOption(replaced)$legend[[1L]]$id,'second')
+ expect_equal(PlotOption(replaced)$legend[[1L]]$orient,'vertical')
+ restored<-Update(cleared,LegendStyle=LegendStyle(id='new',show=TRUE))
+ expect_equal(.vi_config_components(PlotOption(restored)$legend)[[1L]]$id,'new')
+ for(chart in list(cleared,replaced,restored)) {f<-tempfile(fileext='.rds');Save(chart,f);expect_equal(PlotOption(Open(f)),PlotOption(chart))}
+ expect_error(Update(c,replaceMerge='notAComponent'),'canonical native')
+ expect_error(Update(c,TitleStyle=NULL),'source context')
+})

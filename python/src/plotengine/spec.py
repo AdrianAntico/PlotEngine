@@ -114,11 +114,12 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
     if family=='native':
         if s.get('data') or s.get('mapping') or s.get('layers'):raise VIError('SPEC_NATIVE: use external data_ref inside native options')
         native=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
-        c=Chart(native,designs=designs)
+        host=s.get('args') or {}
+        c=Chart(native,designs=designs,width=host.get('width','100%'),height=host.get('height',460))
         if s.get('style') or s.get('design'):
             resolved=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
             # The same presentation editor, then explicit native intent wins.
-            c=c.customize(design=resolved).customize(native=native)
+            c=c._customize(design=resolved)._customize(native=native)
     else:
         constructors=_constructors()
         if family not in constructors:
@@ -126,7 +127,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             names={n['name'] for row in capabilities() if row['id']==family for n in row.get('discovery',{}).get('constructors',[]) if n['name'] in constructors}
             if len(names)!=1:raise VIError(f'SPEC_FAMILY: {family!r} is unavailable or ambiguous in Python; inspect capabilities()')
             family=next(iter(names))
-        fun=constructors[family];args=_refs(s.get('args') or {},data,trust_javascript=trust_javascript);mapping=deepcopy(s.get('mapping') or {})
+        fun=constructors[family];args=_refs(s.get('args') or {},data,trust_javascript=trust_javascript);args.pop('_fixed_size',None);mapping=deepcopy(s.get('mapping') or {})
         if family in ('vi_bar','vi_line','vi_area','vi_scatter'):
             mapping={dict(x='XVar',y='YVar').get(k,k):v for k,v in mapping.items()}
         if s.get('data'):
@@ -160,9 +161,9 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             # Constructor None defaults mean unspecified; shared specs record
             # explicit NULL intent. Reapply those named edits to retain clears
             # when an editable chart is reopened, including inherited designs.
-            fields=set(inspect.signature(Chart.customize).parameters)-{'self','native'}
+            fields=set(inspect.signature(Chart._customize).parameters)-{'self','native'}
             clears={k:None for k,v in args.items() if v is None and k in fields}
-            if clears:c=c.customize(**clears)
+            if clears:c=c._customize(**clears)
         except TypeError as e:raise VIError(f'SPEC_ARGUMENT: unsupported Python constructor argument: {e}') from e
     if s.get('design'):
         entry=designs.inspect(s['design'])
@@ -186,6 +187,9 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
     for key in ('renderer','group','connect','on','theme','init','register_theme','register_series'):
         if key in interactions:c._controls[{'register_theme':'registerTheme','register_series':'registerSeries'}.get(key,key)]=interactions[key]
     if set(interactions)-{'renderer','group','connect','on','selection','theme','init','register_theme','register_series'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')
+    flags=(s.get('args') or {}).get('_fixed_size',[])
+    if not isinstance(flags,list) or any(k not in ('width','height') for k in flags) or len(set(flags))!=len(flags):raise VIError('SPEC_LAYOUT: invalid authored host-size intent')
+    c._fixed_size=tuple(flags)
     c._recipe=deepcopy(s);c._designs=designs
     # Keep external references, not a JSON copy of observations.
     used=set()

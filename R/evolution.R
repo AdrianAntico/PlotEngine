@@ -285,7 +285,7 @@ vi_play <- function(proxy,interval=NULL,loop=NULL){.vi_parameter_number(interval
 vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
 
 # Presentation edits reuse the supplied collection and its exact key navigation.
-.vi_proxy_restyle <- function(proxy,values=list(),design=NULL,registry=NULL,native=list(),transform_override=NULL) {
+.vi_proxy_restyle <- function(proxy,values=list(),design=NULL,registry=NULL,native=list(),transform_override=NULL,host_size=NULL) {
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
  transform<-function(x) {
   before<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls
@@ -344,7 +344,7 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
    prior_template<-proxy$frame_template;prior_widget<-proxy$frame_widget
    next_widget<-if(is.null(prior_widget))NULL else .vi_widget_transform(prior_widget,transform)
    proxy$chart<-next_chart;proxy$frame_template<-template
-   .vi_send(proxy,"frame_style",ops=ops,collection=proxy$frame_collection)
+   .vi_send(proxy,"frame_style",ops=ops,collection=proxy$frame_collection,size=host_size)
    proxy$frame_widget<-next_widget;proxy$frame_style_prior_widget<-prior_widget;proxy$frame_style_prior_template<-prior_template;proxy$frame_style_pending_sequence<-proxy$sequence;return(invisible(proxy))
   }
  }

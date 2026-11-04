@@ -18,6 +18,8 @@ def Export(chart, path: str | Path, overwrite: bool=False):
     return chart.export(path,overwrite=overwrite)
 
 def PlotOption(chart):
+    from .experience import Composition
+    if isinstance(chart,Composition):return [PlotOption(child) for child in chart.charts]
     return chart.option
 
 def Live(chart, host: str='127.0.0.1', port: int=0):

@@ -12,9 +12,12 @@ parser.classify_type=classify
 comment_pattern=r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|/\*.*?\*/|//[^\r\n]*'
 masked=re.sub(comment_pattern,lambda m:m.group(1) if m.group(1) is not None else ''.join('\n' if c=='\n' else ' ' for c in m.group(0)),text,flags=re.S)
 original_object=parser.parse_object_body
+index_signatures={}
 
 def object_body(body,anon_nodes,owner):
  node=original_object(body,anon_nodes,owner);offset=masked.find(body)
+ index=re.search(r'\[\s*[A-Za-z_$][A-Za-z0-9_$]*\s*:\s*(string|number)\s*\]\s*:',body)
+ if index:index_signatures[owner]=index.group(1)
  if offset>=0:
   cursor=0
   for part in parser.split_top(body,';'):
@@ -61,6 +64,7 @@ p=root/'inst/schema/echarts-option-6.1.0.json';s=json.loads(p.read_text(encoding
 for name,node in s['nodes'].items():
  if node.get('extension_source') or node.get('public_projection_of'):continue
  declaration=raw.get(name,{})
+ if name in index_signatures:node['native_index_signature']=index_signatures[name]
  for spec in node.get('keys',{}).values():
   for field in ('native_type','value_domains','description','array_kinds','array_refs','object_values_ref'):spec.pop(field,None)
  for key,spec in node.get('keys',{}).items():

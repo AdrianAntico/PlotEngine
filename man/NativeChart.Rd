@@ -63,13 +63,6 @@
   `GraphSeriesOptionSelectStyle`=.pe_missing,
   `CustomSeriesOptionEmphasisStyle`=.pe_missing,
   `LabelStyle`=.pe_missing,
-  `ComponentShadingMixinOptionColorMaterialStyle`=.pe_missing,
-  `SurfaceSeriesOptionEquationStyle`=.pe_missing,
-  `ComponentShadingMixinOptionHatchingMaterialStyle`=.pe_missing,
-  `LambertMaterialStyle`=.pe_missing,
-  `SurfaceSeriesOptionParametricEquationStyle`=.pe_missing,
-  `RealisticMaterialStyle`=.pe_missing,
-  `SurfaceSeriesOptionWireframeStyle`=.pe_missing,
   `PieItemStyle`=.pe_missing,
   `PieLabelStyle`=.pe_missing,
   `PieLabelLineStyle`=.pe_missing,
@@ -92,6 +85,13 @@
   `GaugeSeriesOptionSplitLineStyle`=.pe_missing,
   `TitleVariant1Style`=.pe_missing,
   `AreaStyle`=.pe_missing,
+  `ComponentShadingMixinOptionColorMaterialStyle`=.pe_missing,
+  `SurfaceSeriesOptionEquationStyle`=.pe_missing,
+  `ComponentShadingMixinOptionHatchingMaterialStyle`=.pe_missing,
+  `LambertMaterialStyle`=.pe_missing,
+  `SurfaceSeriesOptionParametricEquationStyle`=.pe_missing,
+  `RealisticMaterialStyle`=.pe_missing,
+  `SurfaceSeriesOptionWireframeStyle`=.pe_missing,
   `Scatter3DSeriesOptionEmphasisStyle`=.pe_missing,
   `Scatter3DSeriesOptionLabelStyle`=.pe_missing,
   `Bar3DSeriesOptionEmphasisStyle`=.pe_missing,
@@ -205,10 +205,6 @@
   `zoom`=.pe_missing,
   `itemPayload`=.pe_missing,
   `renderItem`=.pe_missing,
-  `dataShape`=.pe_missing,
-  `grid3DIndex`=.pe_missing,
-  `parametric`=.pe_missing,
-  `shading`=.pe_missing,
   `blurSize`=.pe_missing,
   `itemStyle`=.pe_missing,
   `maxOpacity`=.pe_missing,
@@ -273,6 +269,10 @@
   `boxWidth`=.pe_missing,
   `radarId`=.pe_missing,
   `radarIndex`=.pe_missing,
+  `dataShape`=.pe_missing,
+  `grid3DIndex`=.pe_missing,
+  `parametric`=.pe_missing,
+  `shading`=.pe_missing,
   `geo3DIndex`=.pe_missing,
   `globeIndex`=.pe_missing,
   `bevelSize`=.pe_missing,
@@ -345,13 +345,6 @@
 \item{GraphSeriesOptionSelectStyle}{Typed GraphSeriesOptionSelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{CustomSeriesOptionEmphasisStyle}{Typed CustomSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LabelStyle}{Typed LabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ComponentShadingMixinOptionColorMaterialStyle}{Typed ComponentShadingMixinOptionColorMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SurfaceSeriesOptionEquationStyle}{Typed SurfaceSeriesOptionEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ComponentShadingMixinOptionHatchingMaterialStyle}{Typed ComponentShadingMixinOptionHatchingMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LambertMaterialStyle}{Typed LambertMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SurfaceSeriesOptionParametricEquationStyle}{Typed SurfaceSeriesOptionParametricEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{RealisticMaterialStyle}{Typed RealisticMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SurfaceSeriesOptionWireframeStyle}{Typed SurfaceSeriesOptionWireframeStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PieItemStyle}{Typed PieItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PieLabelStyle}{Typed PieLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PieLabelLineStyle}{Typed PieLabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -374,6 +367,13 @@
 \item{GaugeSeriesOptionSplitLineStyle}{Typed GaugeSeriesOptionSplitLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{TitleVariant1Style}{Typed TitleVariant1Style configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AreaStyle}{Typed AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ComponentShadingMixinOptionColorMaterialStyle}{Typed ComponentShadingMixinOptionColorMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SurfaceSeriesOptionEquationStyle}{Typed SurfaceSeriesOptionEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ComponentShadingMixinOptionHatchingMaterialStyle}{Typed ComponentShadingMixinOptionHatchingMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LambertMaterialStyle}{Typed LambertMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SurfaceSeriesOptionParametricEquationStyle}{Typed SurfaceSeriesOptionParametricEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{RealisticMaterialStyle}{Typed RealisticMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SurfaceSeriesOptionWireframeStyle}{Typed SurfaceSeriesOptionWireframeStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Scatter3DSeriesOptionEmphasisStyle}{Typed Scatter3DSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Scatter3DSeriesOptionLabelStyle}{Typed Scatter3DSeriesOptionLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Bar3DSeriesOptionEmphasisStyle}{Typed Bar3DSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -487,10 +487,6 @@
 \item{zoom}{Canonical native zoom property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{itemPayload}{Canonical native itemPayload property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{renderItem}{Canonical native renderItem property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{dataShape}{Canonical native dataShape property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{grid3DIndex}{Canonical native grid3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{parametric}{Canonical native parametric property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{shading}{Canonical native shading property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blurSize}{Canonical native blurSize property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{itemStyle}{Canonical native itemStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{maxOpacity}{Canonical native maxOpacity property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -555,6 +551,10 @@
 \item{boxWidth}{Canonical native boxWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{radarId}{Canonical native radarId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{radarIndex}{Canonical native radarIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{dataShape}{Canonical native dataShape property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{grid3DIndex}{Canonical native grid3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{parametric}{Canonical native parametric property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{shading}{Canonical native shading property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{geo3DIndex}{Canonical native geo3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{globeIndex}{Canonical native globeIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{bevelSize}{Canonical native bevelSize property; accepted declaration and applicability come from the pinned ECharts authority.}

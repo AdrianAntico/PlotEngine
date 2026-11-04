@@ -442,10 +442,10 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if isinstance(design,str) and registry and registry.inspect(design)['kind']=='theme':controls.update(theme=design,registerTheme=dict(name=design,theme=registry.inspect(design).get('native') or {}))
     c=Chart(option,controls=controls,metadata=dict(contract='plotengine.payload',version='0.1.1',roles=dict(x=XVar,y=ys),schema=schema),
             recipe=recipe,datasets={'data':original},width=width,height=height,designs=registry)
-    c=c.customize(native=native,**settings)
+    c=c._customize(native=native,**settings)
     if viewport is not None:
         if not isinstance(viewport, dict): raise VIError('VI_NAVIGATE: viewport requires x and y percent windows')
-        c=c.navigate(x=viewport.get('x'), y=viewport.get('y'))
+        c=c._navigate(x=viewport.get('x'), y=viewport.get('y'))
     return c
 
 

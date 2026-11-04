@@ -1,0 +1,10 @@
+test_that('Update owns retained layout while canonical native gap remains valid', {
+ d<-data.table::data.table(x=c(1,2),y=c(2,3))
+ a<-Lines(d,x='x',y='y');board<-Display(list(main=a,side=a),columns=2)
+ edited<-Update(board,columns=1,gap=12,layout=c('main','side'))
+ expect_equal(edited$columns,1);expect_equal(edited$layout_options$gap,12)
+ expect_identical(PlotOption(edited),PlotOption(board))
+ f<-tempfile(fileext='.rds');Save(edited,f);expect_equal(PlotOption(Open(f)),PlotOption(edited))
+ funnel<-Funnel(data.table::data.table(label=c('A','B'),value=c(2,1)),label='label',value='value')
+ expect_equal(PlotOption(Update(funnel,gap=7))$series[[1]]$gap,7)
+})

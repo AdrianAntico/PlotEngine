@@ -130,6 +130,8 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   # createPayload(widget) is that object. Do not replace htmlwidgets:::toJSON.
   attr(data, "TOJSON_ARGS") <- vi_json_args()
   attr(data, "vi_presentation_native") <- chart$presentation_native
+  if(!is.null(chart$display$width))data$size$width<-chart$display$width
+  for(key in chart$display$fixed_size)data$size[key]<-list(chart$display[[key]])
   widget <- htmlwidgets::createWidget(
     name = "plotengine",
     x = data,

@@ -69,7 +69,7 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='plotengine.payload',version='0.1.1',supplied=True),**placement)
     if isinstance(d,str) and registry and registry.inspect(d)['kind']=='theme':c._controls.update(theme=d,registerTheme=dict(name=d,theme=registry.inspect(d).get('native') or {}))
-    return c.customize(native=native,**settings)
+    return c._customize(native=native,**settings)
 
 
 def _grid_shape(rows):
@@ -513,7 +513,7 @@ def Candles(dt: Any=None,XVar: str | None=None,Open: str='open',Close: str='clos
     if viewport is not None:
         if not isinstance(viewport, dict):
             raise VIError('VI_NAVIGATE: viewport requires x and y percent windows')
-        chart=chart.navigate(x=viewport.get('x'), y=viewport.get('y'))
+        chart=chart._navigate(x=viewport.get('x'), y=viewport.get('y'))
     return chart
 
 

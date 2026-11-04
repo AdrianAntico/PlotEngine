@@ -51,6 +51,17 @@ def _freeze(value):
     if isinstance(value,(list,tuple)):return tuple(_freeze(v) for v in value)
     return value
 
+def _nested_compatible(value,spec,*,element=False):
+    """TypeScript's structural object compatibility, against pinned native nodes."""
+    if not isinstance(value,Configuration):return True
+    refs=spec.get('array_refs',[]) if element else spec.get('refs',[])
+    refs=list(refs)+([spec['node']] if spec.get('node') else [])
+    candidates=[SCHEMA['nodes'][r] for r in refs if r in SCHEMA['nodes'] and SCHEMA['nodes'][r].get('keys')]
+    if not candidates:return True  # Native opaque/undeclared union: audit separately.
+    actual=value.native()
+    return any(node.get('open') or node.get('native_index_signature') or set(actual)<=set(node['keys']) for node in candidates)
+
+
 def _configuration(name,values):
     from .core import JS
     rec=PUBLIC[name];out={}
@@ -66,6 +77,9 @@ def _configuration(name,values):
             if key not in rec['properties']:raise TypeError('Unknown '+name+' property '+key)
             if value is not None:
                 spec=rec['properties'][key];kinds=_kinds(spec)
+                nested=value.values() if isinstance(value,Mapping) else value if isinstance(value,(list,tuple)) else [value]
+                nested_spec=dict(spec,refs=[spec['object_values_ref']]) if spec.get('object_values_ref') and isinstance(value,Mapping) else spec
+                if any(not _nested_compatible(v,nested_spec,element=isinstance(value,(list,tuple))) for v in nested):raise TypeError(name+'.'+key+' requires a structurally compatible native configuration')
                 actual='boolean' if type(value) is bool else 'number' if isinstance(value,(int,float)) else 'string' if isinstance(value,str) else 'object' if isinstance(value,Configuration) else 'array' if isinstance(value,(list,tuple)) else 'function' if isinstance(value,JS) else 'other'
                 if isinstance(value,Mapping):
                     if not all(isinstance(v,Configuration) for v in value.values()):raise TypeError(name+'.'+key+' requires typed nested values, not an opaque dictionary')

@@ -288,6 +288,14 @@ vi_config_update <- function(config,...) {
 }
 .vi_config_mapping_check <- function(before,after,visual_domains=FALSE) {
   a<-.vi_config_projection(before);b<-.vi_config_projection(after)
+  # A numeric Cartesian scale is presentation. Switching value/log changes
+  # neither the supplied observations nor their admitted native axis binding.
+  # Custom analytical painters retain their fixed scale contract.
+  ordinary<-all(vapply(.vi_config_components(before$series),function(s)!identical(s$type,"custom")&&is.null(s$renderItem),logical(1)))
+  if(ordinary)for(key in c("xAxis","yAxis"))if(length(a[[key]])==length(b[[key]]))for(i in seq_along(a[[key]])) {
+    left<-a[[key]][[i]];right<-b[[key]][[i]]
+    if(is.null(left$data)&&is.null(right$data)&&left$type%in%c("value","log")&&right$type%in%c("value","log"))b[[key]][[i]]$type<-left$type
+  }
   if(visual_domains)for(n in c("a","b")){p<-get(n);p$visualMap<-lapply(p$visualMap,function(m){m$min<-NULL;m$max<-NULL;m});assign(n,p)}
   if(!identical(a,b))
     .vi_parameter_error("native options","cannot replace admitted data, roles, axes or analytical geometry",
