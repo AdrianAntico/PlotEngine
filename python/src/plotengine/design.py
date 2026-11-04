@@ -426,7 +426,7 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             title={}
         sub=title.get('subtext')
         if not isinstance(sub, str) or 'Reference' not in sub:
-            title['subtext']=(sub+' Â· '+ref_words) if isinstance(sub, str) and sub else 'supplied interval; level unspecified Â· '+ref_words
+            title['subtext']=(sub+' Ã‚Â· '+ref_words) if isinstance(sub, str) and sub else 'supplied interval; level unspecified Ã‚Â· '+ref_words
             style=dict(title.get('subtextStyle') or {})
             style.setdefault('fontSize', 13)
             style.setdefault('width', 560)
@@ -1153,7 +1153,10 @@ def native_overlay(option: dict, patch: dict, *, copy_on_write: bool=False) -> d
                     if identity in part:
                         hits=[j for j,x in enumerate(existing) if isinstance(x,dict) and x.get(identity)==part[identity]]
                         if len(hits)==1:at=hits[0];break
-            if at is None:at=i
+            if at is None:
+                structural=key in ('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D')
+                named_new=isinstance(part,dict) and 'id' in part and any(isinstance(x,dict) and 'id' in x for x in existing)
+                at=len(existing) if named_new and not structural else i
             while len(existing)<=at:existing.append({})
             existing[at]=combine(existing[at],part) if isinstance(existing[at],dict) and isinstance(part,dict) else deepcopy(part)
         out[key]=existing if was_list or isinstance(value,list) else existing[0]

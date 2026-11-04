@@ -232,7 +232,13 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     settings.setdefault('x_label',XVar)
     settings.setdefault('y_label',caption)
     ls=[dict(layer(y,kind,stack='total' if stacked else None),**line_settings) for y in ys]+deepcopy(layers or [])
-    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
+    # Additional typed native-dimensional layers bind supplied columns through
+    # the existing layer native encode. Transport those roles on every replay.
+    layer_columns=[]
+    for l in ls:
+        for role in l.get('native',{}).get('encode',{}).values():
+            layer_columns.extend([role] if isinstance(role,str) else [v for v in role if isinstance(v,str)] if isinstance(role,(list,tuple)) else [])
+    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+layer_columns+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     columns(d,cols+key_cols)
     original=d;key_dimension='.vi_selection_key'

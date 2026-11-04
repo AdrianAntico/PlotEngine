@@ -1,6 +1,6 @@
 # PlotEngine API reference
 
-The public model is **construct → configure with typed values → Update existing objects**. Constructors never inspect an existing chart and silently turn into updates.
+The public model is **construct Ã¢â€ â€™ configure with typed values Ã¢â€ â€™ Update existing objects**. Constructors never inspect an existing chart and silently turn into updates.
 
 ## Constructors
 
@@ -18,9 +18,9 @@ Axis indexes are native zero-based indexes. `SeriesStyle(series=...)` chooses an
 
 ## Layers and composition
 
-`LineLayer`, `BarLayer`, `AreaLayer`, `ScatterLayer` and `EffectScatterLayer` carry supplied-column and native-axis roles. Additional native layer/application coverage remains part of the full migration; it is not declared complete.
+`LineLayer`, `BarLayer`, `AreaLayer`, `ScatterLayer`, `EffectScatterLayer`, `CandlestickLayer` and `BoxplotLayer` carry supplied-column and native-axis roles. Candlestick Y columns are ordered open, close, lowest, highest; boxplot columns are minimum, Q1, median, Q3, maximum. All dimensions are supplied, never estimated. Additional native layer/application coverage remains part of the full migration; it is not declared complete.
 
-`Display(charts, columns=2)` makes an automatic grid. Named charts provide stable selectors; layout rows, spans, nesting and breakpoints reuse the existing composition implementation. `Update(board, view=...)` targets an explicit child/path. Shared retained styling omits the view selector. Grouped construction uses `group` and `display`.
+`Display(charts, columns=2)` makes an automatic grid. `kind="tabs"` and `kind="sections"` preserve the existing alternate composition modes; grid placement is expressed by a nested board, never silently ignored. Named charts provide stable selectors; layout rows, spans, nesting and breakpoints reuse the existing composition implementation. `Update(board, view=...)` targets an explicit child/path. Shared retained styling omits the view selector. Grouped construction uses `group` and `display`.
 
 ## Retained and application updates
 

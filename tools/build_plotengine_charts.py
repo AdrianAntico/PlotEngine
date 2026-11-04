@@ -4,22 +4,26 @@ import json,keyword
 ROOT=Path(__file__).resolve().parents[1]
 p=ROOT/'inst/schema/echarts-option-6.1.0.json';s=json.loads(p.read_text());pub=s['public_api']['constructors'];nodes=s['nodes']
 by_node={v['node']:k for k,v in pub.items()}
-root=nodes['EChartsOption']['keys'];root_components={}
+root=nodes['EChartsOption']['keys'];root_components={};root_candidates={}
 for native,sp in root.items():
  if native in ['series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis']:continue
  refs=sp.get('refs',[])+([sp['node']] if sp.get('node') else [])
  choices=[by_node[r] for r in refs if r in by_node]
- if choices:root_components[choices[0]]=native
+ domains=set(sp.get('value_domains',{}))
+ if choices and (sp.get('component_array') or domains=={'object'}):root_candidates[native]=choices[0]
+# Ambiguous flattening retains canonical property names and typed nested values.
+for native,constructor in root_candidates.items():
+ if list(root_candidates.values()).count(constructor)==1:root_components[constructor]=native
 root_components.update({'TitleStyle':'title','LegendStyle':'legend','TooltipStyle':'tooltip','ToolboxStyle':'toolbox','DataZoomStyle':'dataZoom','TextStyle':'textStyle'})
 core={'Lines':'line','Bars':'bar','Areas':'line','Points':'scatter'}
 # Supplied mathematical role contracts are separate from canonical native properties.
 families={
- 'Network':('graph',{'relationships':None}),
+ 'Network':('graph',{'relationships':None,'id':'id','label':'label','source':'source','target':'target','x':None,'y':None,'value':None,'relationship_id':None}),
  'Scene':('custom',{'relationships':None}),
  'Chord':('custom',{'relationships':None,'id':'id','label':'label','source':'source','target':'target','value':'value'}),
- 'Transitions':('custom',{'transitions':None,'id':'id','label':'label','source':'source','target':'target','value':None}),
- 'SurfaceViews':('surface',{'x':None,'y':None,'z':None,'at_x':None,'at_y':None}),
- 'Heatmap':('heatmap',{'x':None,'y':None,'value':None}),
+ 'Transitions':('graph',{'transitions':None,'id':'id','label':'label','source':'source','target':'target','value':None,'x':None,'y':None,'focus':None,'holding':None,'populations':None,'columns':2,'relationship_id':None}),
+ 'SurfaceViews':('surface',{'x':None,'y':None,'z':None,'at_x':None,'at_y':None,'columns':2}),
+ 'Heatmap':('heatmap',{'x':None,'y':None,'value':None,'domain':None}),
  'Candles':('candlestick',{'x':None,'open':'open','close':'close','low':'low','high':'high'}),
  'Pie':('pie',{'label':None,'value':None}),
  'Sankey':('sankey',{'source':'source','target':'target','value':'value'}),
@@ -28,16 +32,16 @@ families={
  'Sunburst':('sunburst',{'roots':None,'label':None,'additive':True}),
  'Parallel':('parallel',{'variables':None,'id':None}),
  'Funnel':('funnel',{'label':None,'value':None}),
- 'Gauge':('gauge',{'value':None,'label':None,'min':None,'max':None}),
+ 'Gauge':('gauge',{'value':None,'label':None,'min':None,'max':None,'columns':3}),
  'Histogram':('bar',{'lower':None,'upper':None,'count':None,'closure':'unspecified'}),
- 'Boxes':('boxplot',{'label':None,'lower':None,'q1':None,'median':None,'q3':None,'upper':None}),
+ 'Boxes':('boxplot',{'label':None,'lower':None,'q1':None,'median':None,'q3':None,'upper':None,'id':None,'outliers':None,'outlier_id':None,'outlier_value':'value'}),
  'Diagnostics':('scatter',{'x':None,'y':None,'kind':'residuals'}),
  'Distribution':('line',{'x':None,'y':None,'kind':'density'}),
  'Calendar':('heatmap',{'date':None,'value':None,'date_range':None,'domain':None}),
  'Radar':('radar',{'variables':None,'bounds':None,'label':None}),
  'Forest':('custom',{'label':None,'estimate':None,'lower':None,'upper':None,'reference':None}),
  'Vectors':('custom',{'x':None,'y':None,'xend':None,'yend':None,'id':None}),
- 'Ternary':('scatter',{'a':None,'b':None,'c':None,'id':None}),
+ 'Ternary':('scatter',{'a':None,'b':None,'c':None,'id':None,'labels':None,'metadata':None}),
  'Surface3D':('surface',{'x':None,'y':None,'z':None}),
  'Points3D':('scatter3D',{'x':None,'y':None,'z':None}),
  'Path3D':('line3D',{'x':None,'y':None,'z':None,'path':None,'order':None}),
@@ -55,11 +59,11 @@ def surface(kind,include_root=True):
   else:native_props[k]=sp
  if include_root:
   for k,sp in root.items():
-   if k not in root_components.values() and k not in ['series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','baseOption','media','options']:native_props.setdefault(k,sp)
+   if k not in root_components.values() and k not in ['series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis']:native_props.setdefault(k,sp)
  return components,native_props
 surfaces={family:{'native':kind,'components':surface(kind)[0],'properties':surface(kind)[1]} for family,kind in core.items()}
 for family,(kind,roles) in families.items():surfaces[family]={'native':kind,'roles':roles,'components':surface(kind)[0],'properties':surface(kind)[1],'extension_pending':kind not in s['series_types']}
-layerfamilies={'LineLayer':'line','BarLayer':'bar','AreaLayer':'line','ScatterLayer':'scatter','EffectScatterLayer':'effectScatter'}
+layerfamilies={'LineLayer':'line','BarLayer':'bar','AreaLayer':'line','ScatterLayer':'scatter','EffectScatterLayer':'effectScatter','CandlestickLayer':'candlestick','BoxplotLayer':'boxplot'}
 for name,kind in layerfamilies.items():surfaces[name]={'native':kind,'components':surface(kind,False)[0],'properties':surface(kind,False)[1]}
 s['public_api']['family_roles']={k:v[1] for k,v in families.items()};s['public_api']['charts']=surfaces;s['public_api']['root_components']=root_components
 p.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n');(ROOT/'python/src/plotengine/assets'/p.name).write_bytes(p.read_bytes())
@@ -69,6 +73,11 @@ r_formals={}
 exports=[];all_components={'AxisStyle':'axis','SeriesStyle':'series'};all_props={}
 from plotengine_codegen import python_annotation
 def annotation(sp):return python_annotation(sp,nodes,by_node)
+def component_annotation(name):
+ native=root_components.get(name)
+ multiple=name in ('AxisStyle','SeriesStyle') or (native is not None and (root[native].get('array') or root[native].get('component_array')))
+ return name+(' | Sequence['+name+']' if multiple else '')+' | None'
+
 for family,rec in surfaces.items():
  layer=family.endswith('Layer');components=rec['components'];props=rec['properties']
  all_components.update(components);all_props.update(props)
@@ -84,12 +93,12 @@ for family,rec in surfaces.items():
   elif k=='width':ann='str | int';default="'100%'"
   elif k=='height':ann='str | int';default='460'
   if k in rec.get('roles',{}):
-   value=rec['roles'][k];default=repr(value);ann='bool' if isinstance(value,bool) else 'str | Sequence[str] | float | None'
+   value=rec['roles'][k];default=repr(value);ann='object' if k in ('relationships','transitions','holding','populations','outliers','metadata') else 'int' if k=='columns' else 'Sequence[float] | None' if k=='domain' else 'bool' if isinstance(value,bool) else 'str | Sequence[str] | float | None'
   params.append(k+': '+ann+' = '+default)
   rd='NULL' if default=='None' else '0L' if default=='0' else 'list()' if k=='layers' else json.dumps('nocturne') if k=='theme' else json.dumps('100%') if k=='width' else '460' if k=='height' else '.pe_missing';rd=('TRUE' if value is True else 'FALSE' if value is False else 'NULL' if value is None else json.dumps(value)) if k in rec.get('roles',{}) else rd;rp.append('`'+k+'`='+rd)
  if not layer:components=dict(components,AxisStyle='axis',SeriesStyle='series')
  for k in components:
-  if k not in base:params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET');rp.append('`'+k+'`=.pe_missing')
+  if k not in base:params.append(k+': '+component_annotation(k)+' = UNSET');rp.append('`'+k+'`=.pe_missing')
  for k in props:
   if k not in base and k not in components:
    pk=k+'_' if keyword.iskeyword(k) else k;params.append(pk+': '+annotation(props[k])+' = UNSET');rp.append('`'+k+'`=.pe_missing')
@@ -98,7 +107,7 @@ for family,rec in surfaces.items():
  r_formals[family]=rp
  exports.append(family)
 params=['chart: object','data: object = UNSET','replacement: object = UNSET','theme: str | object = UNSET','view: str | int | Sequence[int] | None = None','timeout: float = 10.0']
-for k in all_components:params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET')
+for k in all_components:params.append(k+': '+component_annotation(k)+' = UNSET')
 for k in all_props:
  if k not in all_components:params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')
 py.append('def Update(\n    '+params[0]+',\n    *,\n    '+',\n    '.join(params[1:])+'\n):\n    """Incrementally update an existing chart with the construction vocabulary. Omitted values are unchanged; None clears. No unchanged datasets are sent."""\n    return _update(chart, locals())\n')
@@ -106,7 +115,7 @@ r.append('Update <- function(chart,data=.pe_missing,replacement=.pe_missing,them
 native_components=dict(all_components)
 if 'DatasetStyle' in pub:native_components['DatasetStyle']='dataset'
 native_params=['series: Sequence[object]',"theme: str | object = 'nocturne'","width: str | int = '100%'",'height: str | int = 460','metadata: object = None',"renderer: str = 'canvas'"]
-for k in native_components:native_params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET')
+for k in native_components:native_params.append(k+': '+component_annotation(k)+' = UNSET')
 for k in all_props:
  if k not in native_components and k not in ('series','theme','width','height','metadata','renderer'):native_params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')
 py.append('def NativeChart(\n    '+native_params[0]+',\n    *,\n    '+',\n    '.join(native_params[1:])+'\n):\n    """Create an expert native chart from typed native series and explicit typed options, never an opaque option dictionary."""\n    from ._api_runtime import _native_chart\n    return _native_chart(locals())\n')
@@ -115,7 +124,7 @@ r.append('NativeChart <- function('+','.join(native_r)+') .pe_native_chart(as.li
 r_formals['NativeChart']=native_r
 exports.append('NativeChart')
 theme_params=["name: str = 'nocturne'",'extends: object = None']
-for k in all_components:theme_params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET')
+for k in all_components:theme_params.append(k+': '+component_annotation(k)+' = UNSET')
 for k in all_props:
  if k not in all_components and k not in ('name','extends'):theme_params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')
 py.append('def Theme(\n    '+theme_params[0]+',\n    *,\n    '+',\n    '.join(theme_params[1:])+'\n):\n    """Inspect or derive a portable immutable theme with canonical typed native configuration. No global registration."""\n    from ._api_runtime import _theme\n    return _theme(locals())\n')
@@ -131,7 +140,7 @@ public_names=list(pub)+exports+['Save','Open','Export','PlotOption','Live','Stat
 namespace.write_text('\n'.join(lines+[f'export({name})' for name in dict.fromkeys(public_names)])+'\n',encoding='utf-8',newline='\n')
 coverage=ROOT/'inst/config/plotengine-coverage-1.0.0.json'
 import hashlib
-inventory=json.loads(coverage.read_text(encoding='utf-8'));inventory['source_schema_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();inventory['chart_constructors']=len(surfaces)-len(layerfamilies)
+inventory=json.loads(coverage.read_text(encoding='utf-8'));inventory['source_schema_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();inventory['chart_constructors']=len(surfaces)-len(layerfamilies);inventory['typed_layer_constructors']=list(layerfamilies);inventory['native_layer_dimensions']={'CandlestickLayer':['open','close','lowest','highest'],'BoxplotLayer':['minimum','Q1','median','Q3','maximum']}
 inventory['uncovered_extension']='GL source-backed defaults added; accepted unions, axes, inherited semantics and complete native get-path audit pending'
 coverage.write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf-8',newline='\n')
 
@@ -145,6 +154,7 @@ for name,formals in r_formals.items():
  for formal in formals:
   key=formal.split('=')[0].strip('`')
   desc=role_help.get(key,'Typed '+key+' configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.' if key in all_components else 'Canonical native '+key+' property; accepted declaration and applicability come from the pinned ECharts authority.' if key in all_props else 'Explicit supplied-data role for this chart family; values are retained, never estimated.')
+  if key=='y' and name in ('CandlestickLayer','BoxplotLayer'):desc='Ordered supplied column names: '+('open, close, lowest, highest.' if name=='CandlestickLayer' else 'minimum, Q1, median, Q3, maximum.')+' No quartiles, bounds or values are calculated.'
   rd.append('\\item{'+key.replace('_','\\_')+'}{'+desc+'}')
  rd+=['}','\\value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}','\\details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}','\\seealso{\\code{TitleStyle}, \\code{LineStyle}, \\code{AxisStyle}, \\code{SeriesStyle}}']
  (ROOT/'man'/(name+'.Rd')).write_text('\n'.join(rd)+'\n',encoding='utf-8',newline='\n')

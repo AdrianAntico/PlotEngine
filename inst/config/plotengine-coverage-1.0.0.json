@@ -1,5 +1,5 @@
 {
-  "source_schema_sha256": "77d3c8f8c61c81d48d777b39405d6f5ddcf04c52fbc67df90afc766353dd08d7",
+  "source_schema_sha256": "b53be89229a3b4fdcb930b8287214bb9fa467e151673b068266a8db9a39dc599",
   "native_nodes": 664,
   "native_property_declarations": 10003,
   "configuration_constructors": 565,
@@ -429023,5 +429023,29 @@
     "SeriesOption": "Common base properties inherited into native series constructors and SeriesStyle target union"
   },
   "complete": false,
-  "chart_constructors": 33
+  "chart_constructors": 33,
+  "typed_layer_constructors": [
+    "LineLayer",
+    "BarLayer",
+    "AreaLayer",
+    "ScatterLayer",
+    "EffectScatterLayer",
+    "CandlestickLayer",
+    "BoxplotLayer"
+  ],
+  "native_layer_dimensions": {
+    "CandlestickLayer": [
+      "open",
+      "close",
+      "lowest",
+      "highest"
+    ],
+    "BoxplotLayer": [
+      "minimum",
+      "Q1",
+      "median",
+      "Q3",
+      "maximum"
+    ]
+  }
 }

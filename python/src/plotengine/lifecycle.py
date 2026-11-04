@@ -1,5 +1,6 @@
 """Prefix-free access to the existing archive and live lifecycle."""
 from pathlib import Path
+from typing import Literal
 
 def Save(chart, path: str | Path, overwrite: bool=False):
     return chart.save(path,overwrite=overwrite)
@@ -27,13 +28,17 @@ def State(handle):
     return handle.state()
 
 
-def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects=None, theme=None, height='auto', width='100%'):
-    from .experience import Display as _display
+def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None):
+    from .experience import Display as _display, Composition
+    if kind not in ('board','tabs','sections'):raise ValueError('Display.kind is board, tabs or sections')
+    if kind!='board' and any(v is not None for v in (layout,widths,breakpoints,aspects)):raise ValueError('Grid placement belongs to a board; nest Display(kind=board) inside tabs/sections')
     if isinstance(charts,dict):
         if ids is not None:raise ValueError('Named charts already provide stable ids')
         ids=list(charts);charts=list(charts.values())
     if not isinstance(charts,(list,tuple)):charts=[charts]
-    return _display(*charts,columns=columns,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width)
+    board=_display(*charts,columns=columns,titles=titles or ids,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width)
+    if kind=='board':return board
+    return Composition(list(board.charts),kind=kind,columns=columns,titles=board.titles,height=height,width=width,**board._placement_args)
 
 
 def Trust(enabled: bool=True):

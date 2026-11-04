@@ -61,7 +61,7 @@ def _configuration(name,values):
             if key in ('series','axis') and (not isinstance(value,str) or not value):raise ValueError(name+'.'+key+' requires a nonempty target')
             if key=='index' and (type(value) is not int or value<0):raise ValueError('AxisStyle.index is a zero-based nonnegative integer')
         elif key in rec.get('components',{}):
-            if not isinstance(value,Configuration):raise TypeError(name+'.'+key+' requires a typed '+key+' value')
+            if value is not None and (not isinstance(value,Configuration) or value._name!=key):raise TypeError(name+'.'+key+' requires a typed '+key+' value')
         else:
             if key not in rec['properties']:raise TypeError('Unknown '+name+' property '+key)
             if value is not None:

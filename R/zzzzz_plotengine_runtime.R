@@ -1,7 +1,29 @@
+.pe_typed_merge <- function(base,patch) {
+ expanded<-patch
+ schema<-.pe_authority()$nodes$EChartsOption$keys
+ skip<-c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','options','media')
+ for(key in setdiff(intersect(names(patch),names(schema)),skip)) {
+  if(!isTRUE(schema[[key]]$component_array)||is.null(patch[[key]])||!length(patch[[key]]))next
+  old<-.vi_config_components(base[[key]]);incoming<-.vi_config_components(patch[[key]])
+  for(i in seq_along(incoming)) {
+   part<-incoming[[i]];at<-integer()
+   identity<-if(!is.null(part$id))'id' else if(!is.null(part$name))'name' else NULL
+   if(!is.null(identity))at<-which(vapply(old,function(x)identical(x[[identity]],part[[identity]]),logical(1)))
+   if(length(at)>1L)stop('Ambiguous native component identity: ',part[[identity]],call.=FALSE)
+   if(!length(at))at<-if(identical(identity,'id')&&any(vapply(old,function(x)!is.null(x$id),logical(1))))length(old)+1L else i
+   while(length(old)<at)old[[length(old)+1L]]<-list()
+   old[[at]]<-.vi_presentation_merge(old[[at]],part)
+  }
+  as_array<-is.null(names(base[[key]]))||is.null(names(patch[[key]]))||length(old)>1L
+  expanded[key]<-list(if(as_array)unname(old) else old[[1L]])
+ }
+ .vi_presentation_merge(base,expanded)
+}
+
 # Typed presentation patches use the existing retained configuration and option cache.
 .pe_retained_patch <- function(chart,patch,constructing=FALSE) {
  before<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
- option<-.vi_presentation_merge(before,patch)
+ option<-.pe_typed_merge(before,patch)
  if(!constructing) {
   a<-.vi_config_components(before$series);b<-.vi_config_components(option$series)
   if(length(a)!=length(b)||any(vapply(seq_along(a),function(i)!identical(a[[i]]$id,b[[i]]$id),logical(1))))stop('UPDATE_IDENTITY: a presentation update cannot replace an existing native component id',call.=FALSE)
@@ -10,21 +32,47 @@
   ss<-.vi_config_components(before$series);after<-.vi_config_components(option$series)
   for(i in seq_along(ss))for(k in c('stack','stackStrategy'))if(!is.null(after[[i]][[k]]))ss[[i]][k]<-list(after[[i]][[k]])
   before$series<-ss
+  if(inherits(chart,'vi_visualization')&&length(chart$specification$composition$series)) {
+   for(i in seq_along(chart$specification$composition$series)) {
+    component<-chart$specification$composition$series[[i]]
+    if(length(after)>=i&&!is.null(after[[i]]$stackStrategy))component$stackStrategy<-after[[i]]$stackStrategy
+    chart$specification$composition$series[[i]]<-component
+    if(length(after)>=i&&!identical(component$stack,after[[i]]$stack)) {
+     component['stack']<-list(after[[i]]$stack)
+     chart$specification$composition$series[[i]]<-component
+    }
+   }
+  }
  }
  .vi_config_mapping_check(before,option)
+ check_nested<-function(p) {
+  branches<-c(if(is.list(p$baseOption))list(p$baseOption) else list(),p$options,lapply(p$media,function(m)m$option))
+  for(branch in branches)if(is.list(branch)) {
+   .vi_config_mapping_check(before,.vi_presentation_merge(before,branch))
+   check_nested(branch)
+  }
+ }
+ check_nested(patch)
  if(inherits(chart,'vi_chart')) {
   chart$option<-option
-  chart$presentation_native<-.vi_presentation_merge(chart$presentation_native,patch)
+  chart$presentation_native<-.pe_typed_merge(chart$presentation_native,patch)
   return(chart)
  }
- chart$specification$configuration$native<-.vi_presentation_merge(chart$specification$configuration$native,patch)
- chart$specification$design_base_native<-.vi_presentation_merge(chart$specification$design_base_native,patch)
+ chart$specification$configuration$native<-.pe_typed_merge(chart$specification$configuration$native,patch)
+ chart$specification$design_base_native<-.pe_typed_merge(chart$specification$design_base_native,patch)
  chart$resolution<-NULL
- .vi_resolution_store(chart,option=option)
+ # Multiple native root instances must resolve through the canonical compiler
+ # immediately, as they do after archive reopening. Cached generated placement
+ # is not a second persistence authority.
+ schema<-.pe_authority()$nodes$EChartsOption$keys
+ roots<-setdiff(names(Filter(function(sp)isTRUE(sp$component_array),schema)),c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D'))
+ multiple<-any(vapply(roots,function(key)length(.vi_config_components(chart$specification$configuration$native[[key]]))>1L,logical(1)))
+ if(multiple).vi_resolution_store(chart) else .vi_resolution_store(chart,option=option)
 }
 .pe_layer <- function(family,values) {
  values<-values[!vapply(values,identical,logical(1),.pe_missing)]
- y<-values$y;if(!is.character(y)||length(y)!=1L||!nzchar(y))stop('Layer y requires a supplied column',call.=FALSE)
+ y<-values$y;dimensions<-switch(family,CandlestickLayer=4L,BoxplotLayer=5L,1L)
+ if(!is.character(y)||length(y)!=dimensions||anyNA(y)||any(!nzchar(y))||anyDuplicated(y))stop('Layer y requires ',dimensions,' distinct supplied column(s) in native order',call.=FALSE)
  axis<-values$axis;if(is.null(axis))axis<-0L
  if(!is.numeric(axis)||length(axis)!=1L||!is.finite(axis)||axis<0||axis!=as.integer(axis))stop('Layer axis is a native zero-based integer',call.=FALSE)
  rec<-.pe_authority()$public_api$charts[[family]];option<-list()
@@ -45,13 +93,25 @@
    if(!is.list(items)||!all(vapply(items,inherits,logical(1),'pe_configuration')))stop(k,' needs typed configuration objects',call.=FALSE)
    if(k=='AxisStyle')axes<-c(axes,items) else targeted<-c(targeted,items)
   } else if(k%in%names(.pe_authority()$public_api$root_components)) {
-   if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(k,' requires ',k,'(...)',call.=FALSE)
-   root[.pe_authority()$public_api$root_components[[k]]]<-list(.pe_native(v))
+   native<-.pe_authority()$public_api$root_components[[k]];spec<-.pe_authority()$nodes$EChartsOption$keys[[native]]
+   if(is.null(v))root[native]<-list(NULL) else if(inherits(v,'pe_configuration')) {
+    if(!identical(attr(v,'pe_constructor'),k))stop(k,' requires ',k,'(...)',call.=FALSE)
+    value<-.pe_native(v)
+    if(identical(names(spec$value_domains),'array'))value<-list(value)
+    root[native]<-list(value)
+   } else {
+    multiple<-isTRUE(spec$array)||isTRUE(spec$component_array)
+    if(!multiple||!is.list(v)||!all(vapply(v,function(c)inherits(c,'pe_configuration')&&identical(attr(c,'pe_constructor'),k),logical(1))))stop(k,' requires ',k,'(...) or a supported ordered typed collection',call.=FALSE)
+    root[native]<-list(unname(lapply(v,.pe_native)))
+   }
   } else if(k%in%names(components)) {
    if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(k,' requires ',k,'(...)',call.=FALSE)
    common[components[[k]]]<-list(.pe_native(v))
   }
-  else if(k%in%names(.pe_authority()$nodes$EChartsOption$keys))root[k]<-list(.pe_native(v))
+  else if(k%in%names(.pe_authority()$nodes$EChartsOption$keys)) {
+   validated<-.pe_configuration('EChartsStyle',stats::setNames(list(v),k))
+   root[k]<-list(.pe_native(validated[[k]]))
+  }
   else common[k]<-list(.pe_native(v))
  }
  entries<-lapply(ss,function(s)list(type=s$type));changed<-logical(length(ss))
@@ -96,9 +156,10 @@
  if(length(axes)!=length(y)||anyNA(axes)||any(axes<0)||any(axes!=as.integer(axes)))stop('y_axis needs native zero-based integer indexes',call.=FALSE)
  layers<-values$layers;if(is.null(layers))layers<-list()
  if(!is.list(layers)||!all(vapply(layers,inherits,logical(1),'pe_layer')))stop('layers require typed layer constructors',call.=FALSE)
- encoded<-lapply(layers,function(l){type<-switch(l$family,LineLayer='line',BarLayer='bar',AreaLayer='area',ScatterLayer='scatter',EffectScatterLayer='effectScatter');opt<-l$option;if(!is.null(l$id))opt$id<-l$id;vi_series(l$y,type=type,axis=l$axis,name=l$name,options=opt)})
+ encoded<-lapply(layers,function(l){type<-switch(l$family,LineLayer='line',BarLayer='bar',AreaLayer='area',ScatterLayer='scatter',EffectScatterLayer='effectScatter',CandlestickLayer='candlestick',BoxplotLayer='boxplot');opt<-l$option;if(!is.null(l$id))opt$id<-l$id;vi_series(l$y[[1L]],type=type,axis=l$axis,name=if(is.null(l$name)&&length(l$y)>1L)paste(l$y,collapse=' / ') else l$name,options=opt,native_y=if(length(l$y)>1L)l$y else NULL)})
  fn<-switch(family,Lines=vi_line,Bars=vi_bar,Areas=vi_area,Points=vi_scatter)
  args<-list(data=data,x=x,y=y,y_axis=as.integer(axes),layers=encoded)
+ if(!is.null(values$group)&&is.null(values$display)&&any(vapply(layers,function(l)length(l$y)>1L,logical(1))))stop('Native-dimensional layers require independent supplied series; use group with an explicit display',call.=FALSE)
  if(!is.null(values$group))args$group<-values$group
  if(!is.null(values$selection_group))args$controls<-vi_controls(group=values$selection_group,connect=FALSE)
  if(!is.null(values$display)) {
@@ -117,7 +178,7 @@
   controls<-args$controls
   if(!is.null(values$group)) {
    if(length(y)!=1L||any(axes!=0L))stop('Grouped base requires one supplied measure on native axis zero',call.=FALSE)
-   chart<-vi_create(data,x,y,type=type,group=values$group,controls=controls)
+   chart<-vi_create(data,x,y,type=type,group=values$group,controls=controls,stack=values$stack)
    if(length(encoded)){chart$specification$layers<-encoded;chart$resolution<-NULL;chart<-.vi_resolution_store(chart)}
   } else {
    base<-lapply(seq_along(y),function(i)vi_series(y[[i]],type=type,axis=as.integer(axes[[i]])))
@@ -212,8 +273,18 @@ Trust <- function(enabled=TRUE,session=NULL) {
 }
 
 .pe_display_engine <- Display
-Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=list(),ids=NULL,gap=18,min_column=280,row_height=220,aspects=list(),theme=NULL,height="auto") {
- if(!is.list(charts))charts<-list(charts)
+Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=list(),ids=NULL,gap=18,min_column=280,row_height=220,aspects=list(),theme=NULL,height="auto",kind=c("board","tabs","sections"),titles=NULL) {
+ kind<-match.arg(kind)
+ if(!is.list(charts)||inherits(charts,c('vi_visualization','vi_chart','htmlwidget','vi_board','vi_tabs','vi_sections')))charts<-list(charts)
+ if(kind!='board') {
+  if(!is.null(layout)||!is.null(widths)||length(breakpoints)||length(aspects))stop('Grid placement belongs to a board; nest Display(kind=board) inside tabs/sections',call.=FALSE)
+  if(!is.null(theme))charts<-lapply(charts,function(chart)vi_design_apply(chart,theme))
+  if(is.null(titles))titles<-if(!is.null(ids))ids else names(charts)
+  if(kind=='tabs')return(vi_tabs(charts,titles=titles,height=if(is.numeric(height))paste0(height,'px') else height))
+  section_height<-if(identical(height,'auto'))'400px' else if(is.numeric(height))paste0(height,'px') else height
+  return(vi_sections(charts,titles=titles,columns=columns,height=section_height,gap=if(is.numeric(gap))paste0(gap,'px') else gap))
+ }
+ if(!is.null(titles))names(charts)<-titles
  do.call(.pe_display_engine,c(charts,list(columns=columns,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height)))
 }
 Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi_panel(chart,row=row,col=col,rowspan=rowspan,colspan=colspan,height=height)
@@ -232,6 +303,48 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  accepted<-names(formals(engine))
  for(k in intersect(c('group','display','theme','width','height'),accepted))if(!is.null(values[[k]]))args[k]<-list(values[[k]])
  if(family%in%c('Treemap','Sunburst','Network','Scene','Chord'))args$nodes<-data else if(family=='Transitions')args$states<-data else args$data<-data
+ if(family=='Network') {
+  # Supply canonical table roles to the existing network admission, retaining
+  # original columns and refusing conflicting canonical columns.
+  copy_roles<-function(table,mapping) {
+   .vi_columns(table,unname(mapping));out<-data.table::copy(table)
+   for(k in names(mapping))if(!identical(k,mapping[[k]])) {
+    if(k%in%names(out)&&!identical(out[[k]],out[[mapping[[k]]]]))stop('Conflicting canonical supplied role: ',k,call.=FALSE)
+    data.table::set(out,j=k,value=out[[mapping[[k]]]])
+   }
+   out
+  }
+  args$nodes<-copy_roles(.vi_raw_read(data),c(id=values$id))
+  args$relationships<-copy_roles(.vi_raw_read(values$relationships),c(source=values$source,target=values$target))
+  args$weight<-values$value;args$id<-NULL;args$source<-NULL;args$target<-NULL;args$value<-NULL
+  if(!is.null(values$layout))args$layout<-values$layout
+ }
+ if(family=='Transitions') {
+  mode<-if(is.null(values$display))'single' else values$display
+  if(identical(mode,'single')) {
+   if(!is.null(values$holding)||!is.null(values$populations))stop('Supplied holding/population views require a board display',call.=FALSE)
+   engine<-.pe_transition_graph
+   args<-args[intersect(names(args),names(formals(engine)))]
+   if(!is.null(values$layout))args$layout<-values$layout
+   args$design<-values$theme
+  } else {
+   if(!is.null(values$x)||!is.null(values$y)||!is.null(values$layout)||!is.null(values$relationship_id))stop('Graph coordinates/layout/relationship identity require display=single',call.=FALSE)
+   # Existing board preparation owns these canonical mathematical roles.
+   # Copy columns; do not aggregate, normalize or alter supplied observations.
+   nodes<-.vi_raw_read(data);edges<-.vi_raw_read(values$transitions)
+   copy_roles<-function(table,mapping) {
+    .vi_columns(table,unname(mapping));out<-data.table::copy(table)
+    for(k in names(mapping))if(!identical(k,mapping[[k]])) {
+     if(k%in%names(out)&&!identical(out[[k]],out[[mapping[[k]]]]))stop('Conflicting canonical supplied role: ',k,call.=FALSE)
+     data.table::set(out,j=k,value=out[[mapping[[k]]]])
+    }
+    out
+   }
+   nodes<-copy_roles(nodes,c(id=values$id,label=values$label))
+   edges<-copy_roles(edges,c(from=values$source,to=values$target,value=if(is.null(values$value))'value' else values$value))
+   args<-args[intersect(names(args),names(formals(engine)))];args$states<-nodes;args$transitions<-edges;args$display<-mode
+  }
+ }
  chart<-do.call(engine,args)
  if(family%in%c('Points3D','Path3D','Vectors3D'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)

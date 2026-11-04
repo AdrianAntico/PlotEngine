@@ -7,6 +7,7 @@
   `x`=NULL,
   `y`=NULL,
   `value`=NULL,
+  `domain`=NULL,
   `group`=.pe_missing,
   `display`=NULL,
   `keys`=.pe_missing,
@@ -16,8 +17,6 @@
   `height`=460,
   `AriaStyle`=.pe_missing,
   `AxisPointerStyle`=.pe_missing,
-  `ZRColorStyle`=.pe_missing,
-  `EChartsStyle`=.pe_missing,
   `BrushStyle`=.pe_missing,
   `CalendarStyle`=.pe_missing,
   `DataZoomStyle`=.pe_missing,
@@ -103,9 +102,11 @@
   `z`=.pe_missing,
   `zlevel`=.pe_missing,
   `backgroundColor`=.pe_missing,
+  `baseOption`=.pe_missing,
   `darkMode`=.pe_missing,
   `legacyMinMaxDontInverseAxis`=.pe_missing,
   `legacyViewCoordSysCenterBase`=.pe_missing,
+  `options`=.pe_missing,
   `useUTC`=.pe_missing
 )}
 \arguments{
@@ -113,6 +114,7 @@
 \item{x}{Supplied X column.}
 \item{y}{One or more supplied Y columns, or the family-specific supplied Y role.}
 \item{value}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{domain}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{group}{One supplied group column.}
 \item{display}{single, grid, tabs or sections. Partitioning requires an explicit group column.}
 \item{keys}{Supplied persistent identity columns.}
@@ -122,8 +124,6 @@
 \item{height}{Existing host height, in pixels or a supported CSS measure.}
 \item{AriaStyle}{Typed AriaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AxisPointerStyle}{Typed AxisPointerStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ZRColorStyle}{Typed ZRColorStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{EChartsStyle}{Typed EChartsStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{BrushStyle}{Typed BrushStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{CalendarStyle}{Typed CalendarStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{DataZoomStyle}{Typed DataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -209,9 +209,11 @@
 \item{z}{Canonical native z property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{zlevel}{Canonical native zlevel property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{backgroundColor}{Canonical native backgroundColor property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{baseOption}{Canonical native baseOption property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{darkMode}{Canonical native darkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legacyMinMaxDontInverseAxis}{Canonical native legacyMinMaxDontInverseAxis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legacyViewCoordSysCenterBase}{Canonical native legacyViewCoordSysCenterBase property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{options}{Canonical native options property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{useUTC}{Canonical native useUTC property; accepted declaration and applicability come from the pinned ECharts authority.}
 }
 \value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}

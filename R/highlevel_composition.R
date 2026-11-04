@@ -1,3 +1,4 @@
+.vi_component_base_type <- function(type)if(type=="area")"line" else if(type%in%c("candlestick","boxplot"))"scatter" else type
 # Codex-owned prepared Cartesian composition; transformations/statistics stay with Dots.
 .vi_structural_series_fields <- function() unlist(.vi_cfg_schema()$representation_policy$scientific_series_fields,use.names=FALSE)
 .vi_axis_indices <- function(axis,field="axis") {
@@ -17,13 +18,25 @@
 #'   Analytical unit compatibility is supplied by the upstream consumer.
 #' @param options Distinct native series fields; data/encode/type/axis are reserved.
 #' @return Reusable vi_series_component consumed by vi_compose().
-vi_series <- function(y,type=c("line","bar","area","scatter","effectScatter"),axis=0L,name=NULL,stack=NULL,options=list()) .vi_chart_try({
+vi_series <- function(y,type=c("line","bar","area","scatter","effectScatter","candlestick","boxplot"),axis=0L,name=NULL,stack=NULL,options=list(),native_y=NULL,stackStrategy=NULL) .vi_chart_try({
   .vi_hl_text(y,"y",FALSE);.vi_hl_text(name,"name");.vi_hl_text(stack,"stack")
   axis<-.vi_axis_indices(axis)
   .vi_hl_index(axis,"axis");if(length(axis)!=1L) .vi_chart_stop("AXIS_MAPPING","axis","one native index required")
   type <- match.arg(type);.vi_hl_named(options,"options")
   if(length(intersect(names(options),.vi_structural_series_fields()))) .vi_chart_stop("SERIES_MAPPING","options","use explicit mapping/stack fields")
-  structure(list(y=y,type=type,axis=as.integer(axis),name=if(is.null(name))y else name,stack=stack,options=options),class=c("vi_series_component","list"))
+  out<-list(y=y,type=type,axis=as.integer(axis),name=if(is.null(name))y else name,stack=stack,options=options)
+  if(type%in%c('candlestick','boxplot')) {
+   count<-if(type=='candlestick')4L else 5L
+   if(!is.character(native_y)||length(native_y)!=count||anyNA(native_y)||any(!nzchar(native_y))||anyDuplicated(native_y)||!identical(y,native_y[[1L]])) .vi_chart_stop('LAYER_MAPPING','native_y','distinct supplied columns in native dimension order required')
+   if(!is.null(stack)) .vi_chart_stop('STACK_DOMAIN','stack','native-dimensional layers do not stack')
+   out$native_y<-native_y
+  } else if(!is.null(native_y)) .vi_chart_stop('LAYER_MAPPING','native_y','only native-dimensional series use multiple Y dimensions')
+  if(!is.null(stackStrategy)) {
+   domain<-unlist(.vi_cfg_schema()$public_api$constructors$SeriesStyle$properties$stackStrategy$value_domains$string,use.names=FALSE)
+   if(!is.character(stackStrategy)||length(stackStrategy)!=1L||is.na(stackStrategy)||!stackStrategy%in%domain) .vi_chart_stop('STACK_DOMAIN','stackStrategy','use a native declared strategy')
+   out$stackStrategy<-stackStrategy
+  }
+  structure(out,class=c("vi_series_component","list"))
 })
 #' Reusable supplied interval component
 #' @param y Prepared target column.
@@ -40,11 +53,15 @@ vi_interval <- function(y,interval,connect=FALSE) .vi_chart_try({
   if(!is.list(c)||!is.list(c$series)||!length(c$series)||!is.list(c$intervals)) .vi_chart_stop("INVALID_COMPOSITION","composition","use vi_compose()")
   for(p in c$series) {
     if(!inherits(p,"vi_series_component")) .vi_chart_stop("INVALID_COMPONENT","series","use vi_series()")
-    check <- vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
+    check <- vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options,native_y=p$native_y,stackStrategy=p$stackStrategy)
     if(!identical(unclass(check),unclass(p))) .vi_chart_stop("INVALID_COMPONENT","series","mutated component fields")
   }
-  ys <- vapply(c$series,`[[`,"","y");types <- vapply(c$series,function(z)if(z$type=="area")"line" else z$type,"");axes <- vapply(c$series,`[[`,0L,"axis")
+  ys <- vapply(c$series,`[[`,"","y");types <- vapply(c$series,function(z).vi_component_base_type(z$type),"");axes <- vapply(c$series,`[[`,0L,"axis")
   if(!identical(ys,s$y)||!identical(types,s$type)||!identical(axes,s$y_axis)||anyDuplicated(vapply(c$series,`[[`,"","name"))) .vi_chart_stop("COMPOSITION_MAPPING","series","retained component and chart mappings must agree, with unique names")
+  for(p in c$series)if(!is.null(p$native_y)) {
+   .vi_columns(d$data,p$native_y,'layer mapping')
+   if(!all(vapply(d$data[,p$native_y,with=FALSE],is.numeric,logical(1)))) .vi_chart_stop('LAYER_MAPPING','native_y','supplied numeric columns required')
+  }
   .vi_single_series(d)
   for(p in c$intervals) {
     if(!inherits(p,"vi_interval_component")) .vi_chart_stop("INVALID_INTERVAL_COMPONENT","intervals","use vi_interval()")
@@ -55,7 +72,7 @@ vi_interval <- function(y,interval,connect=FALSE) .vi_chart_try({
   stacks <- unique(Filter(Negate(is.null),lapply(c$series,`[[`,"stack")))
   for(stack in stacks) {
     parts <- Filter(function(p)identical(p$stack,stack),c$series)
-    if(any(!vapply(parts,function(p)p$type%in%c("bar","line","area"),logical(1)))||length(unique(vapply(parts,`[[`,0L,"axis")))!=1L||length(unique(vapply(parts,function(p)if(p$type=="area")"line" else p$type,"")))!=1L) .vi_chart_stop("STACK_DOMAIN","stack","stack members require compatible type and same native axis")
+    if(any(!vapply(parts,function(p)p$type%in%c("bar","line","area"),logical(1)))||length(unique(vapply(parts,`[[`,0L,"axis")))!=1L||length(unique(vapply(parts,function(p).vi_component_base_type(p$type),"")))!=1L) .vi_chart_stop("STACK_DOMAIN","stack","stack members require compatible type and same native axis")
     # Stacking/axis intent is explicit; supplied analytical units are upstream-owned.
   }
   invisible(c)
@@ -80,7 +97,7 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
   if(!is.list(series)||!length(series)||!all(vapply(series,inherits,logical(1),"vi_series_component"))) .vi_chart_stop("INVALID_COMPONENT","series","supply list(vi_series(...),...)")
   if(!is.list(intervals)) .vi_chart_stop("INVALID_INTERVAL_COMPONENT","intervals","supply list(vi_interval(...),...)")
   series<-unname(series);intervals<-unname(intervals)
-  s <- list(kind="cartesian",x=x,y=vapply(series,`[[`,"","y"),type=vapply(series,function(p)if(p$type=="area")"line" else p$type,""),y_axis=vapply(series,`[[`,0L,"axis"),x_type=match.arg(x_type),title=title,options=options,controls=controls,composition=list(series=unname(series),intervals=unname(intervals)))
+  s <- list(kind="cartesian",x=x,y=vapply(series,`[[`,"","y"),type=vapply(series,function(p).vi_component_base_type(p$type),""),y_axis=vapply(series,`[[`,0L,"axis"),x_type=match.arg(x_type),title=title,options=options,controls=controls,composition=list(series=unname(series),intervals=unname(intervals)))
   out <- .vi_extended_chart(data,s,compile=FALSE)
   .vi_chart_initial_theme(out,theme)
 })
@@ -89,8 +106,10 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
   .vi_components_validate(d,s)
   for(i in seq_along(s$composition$series)) {
     p <- s$composition$series[[i]];q <- option$series[[i]];q$name <- p$name
+    if(!is.null(p$native_y)) {q$type<-p$type;q$encode$y<-as.list(p$native_y)}
     if(p$type=="area")q$areaStyle <- list(opacity=.22)
     if(!is.null(p$stack)){q$stack<-p$stack;q$stackStrategy<-"samesign"}
+    if(!is.null(p$stackStrategy))q$stackStrategy<-p$stackStrategy
     if(q$type=="line")q$connectNulls<-FALSE
     option$series[[i]] <- .vi_object_merge(q,p$options)
   }

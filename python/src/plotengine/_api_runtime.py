@@ -3,13 +3,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from copy import deepcopy, copy
 import re
-from ._configuration import UNSET,Configuration,SCHEMA,_native
+from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration
 from .design import merge, native_overlay
 
 @dataclass(frozen=True)
 class _Layer:
     family:str
-    y:str
+    y:str|tuple[str,...]
     axis:int
     id:str|None
     name:str|None
@@ -24,7 +24,11 @@ def _present(values):return {k:v for k,v in values.items() if v is not UNSET}
 
 def _layer(family,values):
     values=_present(values);y=values.pop('y',None);axis=values.pop('axis',0);identity=values.pop('id',None);name=values.pop('name',None)
-    if not isinstance(y,str) or not y:raise ValueError(family+'.y requires one supplied column')
+    dimensions={'CandlestickLayer':4,'BoxplotLayer':5}.get(family)
+    if dimensions:
+        if not isinstance(y,(list,tuple)) or len(y)!=dimensions or any(not isinstance(v,str) or not v for v in y) or len(set(y))!=dimensions:raise ValueError(family+'.y requires '+str(dimensions)+' distinct supplied columns in native order')
+        y=tuple(y)
+    elif not isinstance(y,str) or not y:raise ValueError(family+'.y requires one supplied column')
     if type(axis) is not int or axis<0:raise ValueError('Layer axis uses a native zero-based nonnegative integer')
     if identity is not None and not isinstance(identity,str):raise TypeError('Layer id must be a stable string')
     rec=SCHEMA['public_api']['charts'][family];option={}
@@ -48,12 +52,21 @@ def _patch(option,values,components):
             axes.extend(_items(v,'AxisStyle'));continue
         if k=='SeriesStyle':targeted.extend(_items(v,'SeriesStyle'));continue
         if k in SCHEMA['public_api']['root_components']:
-            if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
-            root[SCHEMA['public_api']['root_components'][k]]=None if v is None else v.native();continue
+            native=SCHEMA['public_api']['root_components'][k];spec=SCHEMA['nodes']['EChartsOption']['keys'][native]
+            if v is None:root[native]=None;continue
+            if isinstance(v,Configuration):
+                if v._name!=k:raise TypeError(k+' requires '+k+'(...)')
+                root[native]=[v.native()] if set(spec.get('value_domains',{}))=={'array'} else v.native()
+            elif isinstance(v,(list,tuple)) and (spec.get('array') or spec.get('component_array')):
+                if not all(isinstance(c,Configuration) and c._name==k for c in v):raise TypeError(k+' requires an ordered collection of '+k+'(...)')
+                root[native]=[c.native() for c in v]
+            else:raise TypeError(k+' requires '+k+'(...)'+(' or an ordered typed collection' if spec.get('array') else ''))
+            continue
         if k in components:
             if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
             common[components[k]]=None if v is None else v.native()
-        elif k in SCHEMA['nodes']['EChartsOption']['keys']:root[k]=_native(v)
+        elif k in SCHEMA['nodes']['EChartsOption']['keys']:
+            root[k]=_native(_configuration('EChartsStyle',{k:v})[k])
         else:common[k]=_native(v)
     entries={}
     for i,s in enumerate(_series(option)):
@@ -84,6 +97,17 @@ def _patch(option,values,components):
         result[index]=merge(result[index],config.native())
     return root
 
+def _nested_presentations(patch):
+    base=patch.get('baseOption')
+    if isinstance(base,dict):yield base
+    for option in patch.get('options') or []:
+        if isinstance(option,dict):yield option
+    media=patch.get('media') or []
+    if isinstance(media,dict):media=[media]
+    for branch in media:
+        if isinstance(branch,dict) and isinstance(branch.get('option'),dict):yield branch['option']
+
+
 def _updated_chart(chart,patch,*,constructing=False):
     from .basis import refuse as _refuse_native
     _refuse_native(patch)
@@ -94,6 +118,9 @@ def _updated_chart(chart,patch,*,constructing=False):
     if constructing:
         before=dict(before,series=[dict(old,id=new.get('id'),**{k:new.get(k) for k in ('stack','stackStrategy') if k in new}) for old,new in zip(_series(before),_series(result._option))])
     presentation_patch(before,result._option)
+    for nested in _nested_presentations(patch):
+        presentation_patch(before,native_overlay(before,nested,copy_on_write=True))
+        for deeper in _nested_presentations(nested):presentation_patch(before,native_overlay(before,deeper,copy_on_write=True))
     if chart._recipe is not None:
         result._recipe=dict(chart._recipe)
         result._recipe['native']=native_overlay(chart._recipe.get('native',{}),patch,copy_on_write=True)
@@ -151,8 +178,20 @@ def _construct(family,values):
     composed=compose_groups(build_group,data,values.get('group'),values.get('display'),{},series=True,family=family)
     if composed is not None:return composed
     kind={'Lines':'line','Bars':'bar','Areas':'area','Points':'scatter'}[family]
-    encoded=[dict(y=l.y,type={'LineLayer':'line','BarLayer':'bar','AreaLayer':'area','ScatterLayer':'scatter','EffectScatterLayer':'scatter'}[l.family],axis=0,name=l.name or l.y,native=merge(l.option,{'id':l.id} if l.id is not None else {})) for l in layers]
-    chart=_cartesian(data,x,ys,kind=kind,layers=encoded,group=values.get('group') or None,keys=values.get('keys') or None,selection_group=values.get('selection_group') or None,theme=values.get('theme','nocturne'),width=values.get('width','100%'),height=values.get('height',460))
+    encoded=[]
+    for l in layers:
+        multiple=isinstance(l.y,tuple)
+        native=merge(l.option,{'id':l.id} if l.id is not None else {})
+        if multiple:native=merge(native,dict(type={'CandlestickLayer':'candlestick','BoxplotLayer':'boxplot'}[l.family],encode=dict(x=x,y=list(l.y))))
+        encoded.append(dict(y=l.y[0] if multiple else l.y,type={'LineLayer':'line','BarLayer':'bar','AreaLayer':'area','ScatterLayer':'scatter','EffectScatterLayer':'scatter','CandlestickLayer':'scatter','BoxplotLayer':'scatter'}[l.family],axis=0,name=l.name or (' / '.join(l.y) if multiple else l.y),native=native))
+    initial=_patch({'series':[]},{k:v for k,v in values.items() if k not in ('AxisStyle','SeriesStyle')},SCHEMA['public_api']['charts'][family]['components'])
+    def validate_branches(parent):
+        for branch in _nested_presentations(parent):
+            protected=set(SCHEMA['representation_policy']['scientific_series_fields'])|{'id'}
+            if 'dataset' in branch or any(set(s)&protected for s in _series(branch)):raise ValueError('Presentation mapping/data changed in a nested native option; supply explicit scientific replacement')
+            validate_branches(branch)
+    validate_branches(initial)
+    chart=_cartesian(data,x,ys,kind=kind,layers=encoded,native=initial,group=values.get('group') or None,keys=values.get('keys') or None,selection_group=values.get('selection_group') or None,theme=values.get('theme','nocturne'),width=values.get('width','100%'),height=values.get('height',460))
     axes=axes+[l.axis for l in layers];count=max(axes)+1;old=chart._option['yAxis'];base=old[0] if isinstance(old,list) else old
     # Native zero-based axes; scientific data is untouched and no new values are estimated.
     native_axes=[merge(deepcopy(base),dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64)) for i in range(count)]
@@ -260,6 +299,9 @@ def _construct_family(family,values):
     elif family=='Transitions':args['states']=data
     elif family in ('Treemap','Sunburst'):args['dt']=data
     else:args['data']=data
+    if family=='Transitions':
+        args['display']=values.get('display') or 'single'
+        if values.get('layout') is not None:args['layout']=values['layout']
     chart=engine(**args)
     from .experience import Composition
     if isinstance(chart,Composition):return _update(chart,{k:v for k,v in values.items() if k not in roles and k!='data'})

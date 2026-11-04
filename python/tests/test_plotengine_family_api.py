@@ -28,3 +28,35 @@ def test_family(family,data,roles,native,tmp_path):
     path=tmp_path/(family+'.json')
     pe.Save(changed,path)
     assert pe.PlotOption(pe.Open(path))==pe.PlotOption(changed)
+
+
+def test_supplied_family_roles_are_explicit_and_preserved(tmp_path):
+ states=pl.DataFrame({'state':['A','B'],'caption':['Start','End']})
+ edges=pl.DataFrame({'origin':['A','B'],'destination':['B','B'],'weight':[1.0000000000000002,-0.0],'edge':['ab','bb']})
+ c=pe.Transitions(states,transitions=edges,id='state',label='caption',source='origin',target='destination',value='weight',relationship_id='edge')
+ o=pe.PlotOption(c);s=o['series'][0]
+ assert s['type']=='graph'
+ assert [x['value'] for x in s['links']]==edges['weight'].to_list()
+ assert len(s['links'])==2 and s['links'][1]['source']==s['links'][1]['target']
+ assert all(x.get('viKey') for x in s['links'])
+ pe.Save(c,tmp_path/'transitions.json')
+ assert pe.PlotOption(pe.Open(tmp_path/'transitions.json'))==o
+ h=pe.Heatmap(pl.DataFrame({'x':['A','B'],'y':['U','V'],'v':[1.,2.]}),x='x',y='y',value='v',domain=[-2.,4.])
+ vm=pe.PlotOption(h)['visualMap'];vm=vm[0] if isinstance(vm,list) else vm
+ assert vm['min']==-2. and vm['max']==4.
+ t=pe.Ternary(pl.DataFrame({'a':[.2],'b':[.3],'c':[.5]}),a='a',b='b',c='c',labels=['Alpha','Beta','Gamma'])
+ assert all(x in str(pe.PlotOption(t)) for x in ['Alpha','Beta','Gamma'])
+ b=pe.Boxes(pl.DataFrame({'box_id':['A'],'lo':[1.],'q1':[2.],'mid':[3.],'q3':[4.],'hi':[5.]}),label='box_id',id='box_id',lower='lo',q1='q1',median='mid',q3='q3',upper='hi',outliers=pl.DataFrame({'box_id':['A'],'oid':['o1'],'value':[8.]}),outlier_id='box_id')
+ assert len(pe.PlotOption(b)['series'])==2
+
+
+def test_network_column_roles_and_relationship_identity(tmp_path):
+ nodes=pl.DataFrame({'entity':['A','B'],'caption':['Alpha','Beta']})
+ edges=pl.DataFrame({'origin':['A'],'destination':['B'],'weight':[1.0000000000000002],'edge':['ab']})
+ c=pe.Network(nodes,relationships=edges,id='entity',label='caption',source='origin',target='destination',value='weight',relationship_id='edge')
+ s=pe.PlotOption(c)['series'][0]
+ assert s['type']=='graph'
+ assert [n['name'] for n in s['data']]==['Alpha','Beta']
+ assert s['links'][0]['value']==edges['weight'][0] and s['links'][0]['viKey']
+ path=tmp_path/'network.json';pe.Save(c,path)
+ assert pe.PlotOption(pe.Open(path))==pe.PlotOption(c)

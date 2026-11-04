@@ -272,7 +272,7 @@ vi_config_update <- function(config,...) {
   if(is.list(x)&&length(x)&&!is.null(names(x))&&all(nzchar(names(x))))return(list(x))
   if(is.list(x)&&!is.data.frame(x))return(x)
   .vi_parameter_error("native options","invalid component container",
-    "Keep the admitted chart structure or use the explicit native vi_chart() route")
+    "Keep the admitted chart structure or construct an explicit NativeChart with typed configuration")
 }
 .vi_config_projection <- function(option) {
   take<-function(x,keys){out<-lapply(keys,function(k)x[[k]]);names(out)<-keys;out}
@@ -291,10 +291,11 @@ vi_config_update <- function(config,...) {
   if(visual_domains)for(n in c("a","b")){p<-get(n);p$visualMap<-lapply(p$visualMap,function(m){m$min<-NULL;m$max<-NULL;m});assign(n,p)}
   if(!identical(a,b))
     .vi_parameter_error("native options","cannot replace admitted data, roles, axes or analytical geometry",
-      "Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification")
+      "Use explicit constructor/composition/domain arguments or Update(replacement=...)")
   # Required source/currentness and analytical qualifications may have a local
   # subtitle prepended, but cannot be silently replaced by ordinary styling.
-  required<-before$title[["subtext"]]
+  for(original_title in .vi_config_components(before$title)) {
+  required<-original_title[["subtext"]]
   if(!is.null(required)&&nzchar(required)) {
     titles<-.vi_config_components(after$title)
     # Required analytical context is not an optional decorative subtitle. Native
@@ -318,7 +319,7 @@ vi_config_update <- function(config,...) {
       # native title component for freely positioned decorative text instead.
       for(key in c("top","bottom","left","right")) {
         position<-t[[key]]
-        if(!is.null(position)&&!identical(position,before$title[[key]])&&
+        if(!is.null(position)&&!identical(position,original_title[[key]])&&
            !(is.numeric(position)&&position>=0&&position<=24)&&
            !(is.character(position)&&position%in%c("left","top","center","auto")))return(FALSE)
       }
@@ -328,6 +329,7 @@ vi_config_update <- function(config,...) {
       !is.na(t[["subtext"]])&&grepl(required,t[["subtext"]],fixed=TRUE)&&visible(t),logical(1))
     if(!any(retained)) .vi_parameter_error("source context","cannot hide the retained source/currentness or analytical qualification",
       "Customize the title or prepend a subtitle while retaining its required context")
+  }
   }
   invisible(after)
 }

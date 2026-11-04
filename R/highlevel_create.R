@@ -4,8 +4,8 @@
      !all(vapply(components,inherits,logical(1),"vi_series_component")))
     .vi_parameter_error("components","requires reusable supplied series","Use list(vi_series(...),...)")
 out<-lapply(components,function(p) {
-      .vi_parameter_fields(p,c("y","type","axis","name","stack","options"),"component")
-      q<-vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options)
+      .vi_parameter_fields(p,c("y","type","axis","name","stack","options","native_y","stackStrategy"),"component")
+      q<-vi_series(p$y,p$type,p$axis,p$name,p$stack,p$options,native_y=p$native_y,stackStrategy=p$stackStrategy)
       if(!identical(unclass(q),unclass(p)))
         .vi_parameter_error("components","retained fields do not match vi_series()",
           "Recreate the component with its public constructor")
@@ -65,7 +65,7 @@ out<-lapply(components,function(p) {
     .vi_hl_index(y_axis,"y_axis")
     components<-lapply(seq_along(y),function(i)vi_series(y[[i]],type[[i]],axis=y_axis[[i]],stack=stack))
   }
-  .vi_extended_chart(prepared,list(kind="cartesian",x=x,y=y,type=vapply(components,function(p)if(p$type=="area")"line" else p$type,""),y_axis=vapply(components,`[[`,0L,"axis"),x_type=x_type,title=NULL,options=list(),controls=NULL,composition=list(series=unname(components),intervals=unname(intervals))),owned=TRUE,compile=compile)
+  .vi_extended_chart(prepared,list(kind="cartesian",x=x,y=y,type=vapply(components,function(p).vi_component_base_type(p$type),""),y_axis=vapply(components,`[[`,0L,"axis"),x_type=x_type,title=NULL,options=list(),controls=NULL,composition=list(series=unname(components),intervals=unname(intervals))),owned=TRUE,compile=compile)
 }
 
 

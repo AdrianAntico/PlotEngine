@@ -8,7 +8,7 @@
    if(k%in%c('series','axis')&&(!is.character(v)||length(v)!=1L||is.na(v)||!nzchar(v)))stop(name,'.',k,' requires one target',call.=FALSE)
    if(k=='index'&&(!is.numeric(v)||length(v)!=1L||!is.finite(v)||v<0||v!=as.integer(v)))stop('AxisStyle.index is a zero-based integer',call.=FALSE)
   } else if(k%in%names(rec$components)) {
-   if(!inherits(v,'pe_configuration'))stop(name,'.',k,' requires a typed ',k,' value',call.=FALSE)
+   if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(name,'.',k,' requires a typed ',k,' value',call.=FALSE)
   } else {
    spec<-rec$properties[[k]];if(is.null(spec))stop('Unknown ',name,' property ',k,call.=FALSE)
    kinds<-unlist(spec$kinds)
@@ -67,3 +67,5 @@
 .pe_family_engines<-c(.pe_family_engines,mget(c("Network","Scene","Chord","Transitions","SurfaceViews"),inherits=TRUE))
 
 .pe_family_engines<-c(.pe_family_engines,mget(c("Lines","Bars","Areas","Points"),inherits=TRUE))
+
+.pe_transition_graph <- TransitionGraph
