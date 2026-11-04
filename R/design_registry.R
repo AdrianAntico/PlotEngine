@@ -139,6 +139,13 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   textStyle=list(color=fg),title=list(width="92%",textStyle=list(color=fg,overflow="break",lineHeight=20,textShadowBlur=0,textShadowColor="transparent",textShadowOffsetX=0,textShadowOffsetY=0),subtextStyle=list(color=if(dark)"#e2e8f0" else "#52657a",overflow="break",lineHeight=16)),
   legend=list(textStyle=list(color=fg)),tooltip=list(backgroundColor=if(dark)"#172337" else "#ffffff",textStyle=list(color=fg)),
   toolbox=list(show=TRUE,right=20,top=18,itemSize=15,feature=list(saveAsImage=list(title="Save image",pixelRatio=2))))
+ # Generated wrapping follows the resolved theme font; authored metrics are
+ # merged later and remain authoritative.
+ if(exists("entry",inherits=FALSE)&&entry$kind=="theme") {
+  face<-entry$native$title$textStyle
+  if(is.numeric(face$fontSize)&&length(face$fontSize)==1L&&is.finite(face$fontSize))
+   patch$title$textStyle$lineHeight<-if(is.null(face$lineHeight))face$fontSize*1.2 else face$lineHeight
+ }
  paper<-if(!is.null(config$background))config$background else if(dark)"#0f172a" else "#ffffff"
  if(is.character(design$native$backgroundColor)&&length(design$native$backgroundColor)==1L&&!is.na(design$native$backgroundColor)&&nzchar(design$native$backgroundColor))paper<-design$native$backgroundColor
  if(is.list(native)&&is.character(native$backgroundColor)&&length(native$backgroundColor)==1L&&!is.na(native$backgroundColor)&&nzchar(native$backgroundColor))paper<-native$backgroundColor

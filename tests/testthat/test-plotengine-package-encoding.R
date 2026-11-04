@@ -21,3 +21,13 @@ test_that('graphic native Pick properties have explicit typed R formals', {
   expect_error(fn(ignore='yes'),'ignore')
  }
 })
+
+test_that("Forest generated heading metrics and reference caption follow the resolved theme", {
+ d<-data.table::data.table(term=c("A","B"),estimate=c(1.2,.8),lower=c(.8,.4),upper=c(1.7,1.2))
+ c<-Forest(d,label="term",estimate="estimate",lower="lower",upper="upper",reference=1,theme="editorial")
+ o<-PlotOption(c)
+ expect_gte(o$title$textStyle$lineHeight,o$title$textStyle$fontSize)
+ expect_true(grepl("\u00b7 Reference 1",o$title$subtext,fixed=TRUE))
+ explicit<-Update(c,TitleStyle=TitleStyle(textStyle=TitleTextStyle(lineHeight=42)))
+ expect_identical(PlotOption(explicit)$title$textStyle$lineHeight,42)
+})

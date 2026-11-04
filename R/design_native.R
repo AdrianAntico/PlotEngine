@@ -940,7 +940,7 @@
   ref_text<-.vi_reference_text(s$markLine$data[[1]]$xAxis)
   sub<-if(is.list(option$title)) option$title$subtext else NULL
   if(!is.null(ref_text)&&is.character(sub)&&length(sub)==1L&&!is.na(sub)&&!grepl("Reference", sub, fixed=TRUE)) {
-   out$title$subtext<-paste0(sub, " Ã‚Â· Reference ", ref_text)
+   out$title$subtext<-paste0(sub, " \u00b7 Reference ", ref_text)
    out$title$subtextStyle<-list(fontSize=13, fontWeight="500", color=geo_quiet, width=560, overflow="break")
   }
  }
