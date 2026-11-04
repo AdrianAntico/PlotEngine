@@ -46,8 +46,8 @@ out<-lapply(components,function(p) {
       "Choose bar, line, area or scatter")
   if(!is.list(intervals)||is.data.frame(intervals))
     .vi_parameter_error("intervals","requires supplied interval components","Use list(vi_interval(...))")
-  if(!is.null(group)&&(length(y)!=1L||length(intervals)||!is.null(y_axis)))
-    .vi_parameter_error("group","requires one measure with its common axis and no interval components",
+  if(!is.null(group)&&(length(y)!=1L||length(intervals)||(!is.null(y_axis)&&length(y_axis)!=1L)))
+    .vi_parameter_error("group","requires one measure with one common native axis and no interval components",
       "Use vi_grouped() for explicit grouped stacks, or prepare wide components for mixed axes/intervals")
   prepared<-.vi_chart_input(data,x,y,group,metadata,data_settings)
   if(is.null(x_type)) {
@@ -55,7 +55,7 @@ out<-lapply(components,function(p) {
     x_type<-if(inherits(v,c("Date","POSIXct")))"time" else if(is.character(v)||is.factor(v))"category" else "value"
   }
   .vi_parameter_choice(x_type,c("category","value","time"),"x_type")
-  if(!is.null(group))return(.vi_extended_chart(prepared,list(kind="grouped",x=x,y=y,group=group,type=type[[1L]],x_type=x_type,stack=!is.null(stack),stack_name=stack,series_options=list(),title=NULL,options=list(),controls=NULL),owned=TRUE,compile=compile))
+  if(!is.null(group))return(.vi_extended_chart(prepared,list(kind="grouped",x=x,y=y,y_axis=if(is.null(y_axis))0L else as.integer(y_axis),group=group,type=type[[1L]],x_type=x_type,stack=!is.null(stack),stack_name=stack,series_options=list(),title=NULL,options=list(),controls=NULL),owned=TRUE,compile=compile))
   if(is.null(components)) {
     if(length(type)==1L)type<-rep(type,length(y))
     if(is.null(y_axis))y_axis<-rep(0L,length(y))

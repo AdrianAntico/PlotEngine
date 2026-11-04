@@ -18,3 +18,23 @@ def test_editable_discovery_calls_existing_runtime_lifecycle():
         assert restored.option==chart.option
         assert restored._customize(title="Restored").option["title"]["text"]=="Restored"
         assert restored.option==chart.option
+
+
+def test_current_agent_guidance_uses_only_real_public_operations(tmp_path):
+    import inspect
+    import plotengine as pe
+    from plotengine.discovery import discover
+    guide=discover()[0]
+    assert 'Update(' in guide['workflow'] and 'Save(' in guide['workflow']
+    assert '._customize' not in str(guide) and '._evolve' not in str(guide)
+    assert 'live.update(' not in str(guide) and 'open_chart(' not in str(guide)
+    cards=discover('compare supplied effect intervals',compact=False)
+    route=next(r for card in cards for r in card['public_api'] if r['callable']=='Forest')
+    assert route['signature']==str(inspect.signature(pe.Forest))
+    d=pl.DataFrame({'term':['A'],'estimate':[1.0000000000000002],'lower':[-0.],'upper':[2.]})
+    chart=getattr(pe,route['callable'])(d,label='term',estimate='estimate',lower='lower',upper='upper')
+    changed=pe.Update(chart,TitleStyle=pe.TitleStyle(text='Supplied bounds'))
+    pe.Save(changed,tmp_path/'discovered.json')
+    assert pe.PlotOption(pe.Open(tmp_path/'discovered.json'))==pe.PlotOption(changed)
+    for card in cards:
+        for r in card['public_api']:assert r['callable'] in pe.__all__

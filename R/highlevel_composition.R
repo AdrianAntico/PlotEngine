@@ -233,7 +233,10 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     if(!identical(s$x,expected[[1L]])||!identical(s$y,expected[[2L]])||!identical(s$type,expected[[3L]])||!identical(s$x_type,"value")) .vi_chart_stop("DISTRIBUTION_MAPPING","specification","supplied shape mappings remain authoritative")
   }
   native<-if(identical(s$type,"area"))"line" else s$type
-  .vi_plot_validate_spec(d,list(x=s$x,y=s$y,type=native,y_axis=0L,x_type=s$x_type,title=s$title,options=s$options))
+  axis<-if(is.null(s$y_axis))0L else s$y_axis
+  .vi_hl_index(axis,"y_axis")
+  if(length(axis)!=1L||axis>=10000L).vi_chart_stop("AXIS_MAPPING","y_axis","one bounded native index is required for the grouped measure")
+  .vi_plot_validate_spec(d,list(x=s$x,y=s$y,type=native,y_axis=axis,retained_axis_count=axis+1L,x_type=s$x_type,title=s$title,options=s$options))
   if(!s$type%in%c("line","bar","area","scatter")||length(s$type)!=1L) .vi_chart_stop("GROUP_TYPE","type","unsupported grouped representation")
   .vi_one_column(d,s$group);.vi_one_column(d,s$y);.vi_family_numeric(d,s$y,missing=TRUE)
   if(s$group%in%c(s$x,s$y)) .vi_chart_stop("GROUP_MAPPING","group","group and coordinates must be distinct")
@@ -268,7 +271,7 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     # Typed coordinates have passed prepared-data admission; retain them for the
     # owned serializer rather than sending them through raw native-data admission.
     q<-vi_series_spec(native,name=g,encode=list(x=0L,y=1L),options=s$series_options)
-    q$data<-points
+    q$data<-points;q$yAxisIndex<-as.integer(axis)
     if(s$type=="area"&&is.null(q$areaStyle))q$areaStyle<-list(opacity=.22)
     if(native=="line")q$connectNulls<-FALSE
     if(s$stack){q$stack<-if(is.null(s$stack_name))"supplied-groups" else s$stack_name;q$stackStrategy<-"samesign"}
@@ -277,14 +280,15 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
   if(!length(series)){
     # A registered empty state has no supplied groups or observations. One
     # unnamed empty drawing series keeps native axes/lifecycle available.
-    empty<-vi_series_spec(native,encode=list(x=0L,y=1L));empty$data<-list();series<-list(empty)
+    empty<-vi_series_spec(native,encode=list(x=0L,y=1L));empty$data<-list();empty$yAxisIndex<-as.integer(axis);series<-list(empty)
   }
-  axes<-list(vi_axis_spec("value",.vi_label_unit(d,s$y)))
+  axes<-lapply(seq.int(0L,axis),function(i)vi_axis_spec("value",if(i==axis).vi_label_unit(d,s$y) else NULL,position=if(i==0L)"left" else "right"))
   if(length(s$layers)) {
     layers<-.vi_create_components(s$layers)
     if(any(vapply(layers,function(p)!is.null(p$stack),logical(1)))) .vi_chart_stop("STACK_DOMAIN","layers","independent grouped-chart layers do not infer shared stacks; use explicit wide components")
-    used<-sort(unique(c(0L,vapply(layers,`[[`,0L,"axis"))))
-    if(!identical(as.integer(used),seq.int(0L,max(used)))) .vi_chart_stop("AXIS_MAPPING","layers","use contiguous native axis indices")
+    used<-sort(unique(c(axis,vapply(layers,`[[`,0L,"axis"))))
+    if(max(used)>=10000L).vi_chart_stop("AXIS_MAPPING","layers","native axis index exceeds the retained axis bound")
+    if(length(axes)<max(used)+1L)for(i in seq.int(length(axes),max(used)))axes[[i+1L]]<-vi_axis_spec("value",position=if(i==0L)"left" else "right")
     for(p in layers) {
       dimensions<-if(is.null(p$native_y))p$y else p$native_y
       .vi_family_numeric(d,dimensions,missing=TRUE)
@@ -305,10 +309,10 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
         q<-vi_series_spec(kind,name=paste(groups[[i]],p$name,sep=" / "),encode=list(x=0L,y=if(length(dimensions)==1L)1L else as.list(seq_along(dimensions))),options=options)
         q$data<-points;q$yAxisIndex<-p$axis;q$dimensions<-as.list(c(s$x,dimensions))
         if(kind=="line")q$connectNulls<-FALSE
-        if(p$type=="area")q$areaStyle<-.vi_object_merge(list(opacity=.22),q$areaStyle)
+        if(p$type=="area")q$areaStyle<-.vi_object_merge(list(opacity=.22),if(is.null(q$areaStyle))list() else q$areaStyle)
         series<-c(series,list(q))
       }
-      if(length(axes)<p$axis+1L)axes[[p$axis+1L]]<-vi_axis_spec("value",.vi_label_unit(d,p$y),position="right")
+      if(p$axis!=axis&&is.null(axes[[p$axis+1L]]$name))axes[[p$axis+1L]]<-vi_axis_spec("value",.vi_label_unit(d,p$y),position=if(p$axis==0L)"left" else "right")
     }
     names<-vapply(series,function(q)q$name,"")
     if(anyDuplicated(names)).vi_chart_stop("SERIES_IDENTITY","layers","base groups and layer names must be distinct")

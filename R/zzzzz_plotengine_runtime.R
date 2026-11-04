@@ -65,6 +65,18 @@
 }
 
 # Typed presentation patches use the existing retained configuration and option cache.
+.pe_forest_native_media <- function(option,native) {
+ if(!is.list(native)||'media'%in%names(native)||!'grid'%in%names(native))return(option)
+ series<-.vi_config_components(option$series)
+ if(!any(vapply(series,function(s)identical(s$id,'supplied-effect-estimates'),logical(1))))return(option)
+ grid<-.vi_basis_materialize(native$grid)
+ if(!is.list(grid)||is.null(names(grid)))return(option)
+ option$media<-lapply(option$media,function(m) {
+  if(is.list(m$option))m$option$grid<-.vi_object_merge(if(is.list(m$option$grid))m$option$grid else list(),grid)
+  m
+ })
+ option
+}
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
  before<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  option<-.pe_typed_merge(before,patch,replace_merge)
@@ -98,8 +110,9 @@
  }
  check_nested(patch)
  if(inherits(chart,'vi_chart')) {
-  chart$option<-option
   chart$presentation_native<-.pe_typed_merge(chart$presentation_native,patch,replace_merge,intent=TRUE)
+  if('grid'%in%names(patch))option<-.pe_forest_native_media(option,chart$presentation_native)
+  chart$option<-option
   return(chart)
  }
  chart$specification$configuration$native<-.pe_typed_merge(chart$specification$configuration$native,patch,intent=TRUE)
@@ -252,8 +265,7 @@
   type<-switch(family,Lines='line',Bars='bar',Areas='area',Points='scatter')
   controls<-args$controls
   if(!is.null(values$group)) {
-   if(axes[[1L]]!=0L)stop('The first grouped measure requires native axis zero; additional measures may use independently configured axes',call.=FALSE)
-   chart<-vi_create(data,x,y[[1L]],type=type,group=values$group,controls=controls,stack=values$stack)
+   chart<-vi_create(data,x,y[[1L]],type=type,group=values$group,y_axis=as.integer(axes[[1L]]),controls=controls,stack=values$stack)
    additional<-if(length(y)>1L)lapply(seq.int(2L,length(y)),function(i)vi_series(y[[i]],type=type,axis=as.integer(axes[[i]]))) else list()
    components<-c(additional,encoded)
    if(length(components)){chart$specification$layers<-components;chart$resolution<-NULL;chart<-.vi_resolution_store(chart)}
@@ -332,6 +344,9 @@
   }
   patch<-.pe_patch(PlotOption(chart$chart),values,components)
   edited<-transform(chart$chart)
+  # Derived responsive presentation belongs to the same style patch, without
+  # resending supplied observations or replacing the retained native instance.
+  if('grid'%in%names(patch)&&!'media'%in%names(patch)&&!identical(PlotOption(chart$chart)$media,PlotOption(edited)$media))patch$media<-PlotOption(edited)$media
   if('theme'%in%names(values)&&!identical(values$theme,.pe_missing))patch<-.pe_theme_presentation(PlotOption(chart$chart),PlotOption(edited))
   metadata<-if(inherits(edited,'vi_visualization'))edited$prepared$metadata else edited$metadata
   plan<-.pe_component_replacement(patch,values$replaceMerge)

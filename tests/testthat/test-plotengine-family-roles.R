@@ -62,10 +62,48 @@ test_that('generated Forest media restores its inspector space and keeps native 
   o<-PlotOption(c);fallback<-Filter(function(m)is.null(m$query)||!length(m$query),o$media)
   expect_length(fallback,1L);expect_identical(fallback[[1]]$option$grid$right,o$grid$right)
   expect_identical(fallback[[1]]$option$graphic,o$graphic)
-  expect_identical(PlotOption(Update(c,GridStyle=GridStyle(right=72)))$grid$right,72)
+  edited<-Update(c,GridStyle=GridStyle(right=72));eo<-PlotOption(edited)
+  expect_identical(eo$grid$right,72)
+  expect_true(all(vapply(eo$media,function(m)identical(m$option$grid$right,72),logical(1))))
+  saved<-tempfile(fileext='.rds');Save(edited,saved)
+  expect_identical(PlotOption(Open(saved))$media,eo$media)
+  direct<-Update(c,MediaUnitStyle=MediaUnitStyle(query=MediaQueryStyle(maxWidth=500),option=EChartsStyle(grid=GridStyle(right=9))))
+  expect_identical(PlotOption(Update(direct,GridStyle=GridStyle(right=72)))$media,PlotOption(direct)$media)
   estimates<-Filter(function(s)identical(s$id,'supplied-effect-estimates'),o$series)[[1]]$data
   expect_identical(vapply(estimates,`[[`,0,'viEstimate'),d$estimate)
   expect_identical(vapply(estimates,`[[`,0,'viLower'),d$lower)
   expect_identical(vapply(estimates,`[[`,0,'viUpper'),d$upper)
  }
+})
+
+
+test_that('grouped public measures retain caller-selected native axes in supplied order', {
+ d<-data.table::data.table(x=c(1,2,1,2),g=c('A','A','B','B'),a=c(-0,1.0000000000000002,3,4),b=c(10,20,30,40))
+ for(family in list(Lines,Bars,Areas,Points))for(indices in list(c(1L,0L),c(2L,0L))) {
+  c<-family(d,x='x',y=c('a','b'),group='g',y_axis=indices)
+  o<-PlotOption(c)
+  expect_equal(vapply(o$series,`[[`,0L,'yAxisIndex'),rep(indices,each=2L))
+  expect_length(o$yAxis,max(indices)+1L)
+  values<-unlist(lapply(o$series,function(s)lapply(s$data,`[[`,2L)),use.names=FALSE)
+  expect_identical(writeBin(as.double(values),raw(),size=8),writeBin(c(d$a,d$b),raw(),size=8))
+  edited<-Update(c,ItemStyle=ItemStyle(opacity=.7))
+  expect_identical(lapply(PlotOption(edited)$series,`[[`,'data'),lapply(o$series,`[[`,'data'))
+  saved<-tempfile(fileext='.rds');Save(edited,saved)
+  expect_identical(PlotOption(Open(saved)),PlotOption(edited))
+ }
+ expect_error(Lines(d,x='x',y='a',group='g',y_axis=10000L),'bound|axis')
+})
+
+
+test_that('live Forest grid style sends derived media without observations', {
+ d<-data.table::data.table(term=c('A','B'),estimate=c(1,2),lower=c(.5,1.5),upper=c(1.5,2.5))
+ c<-Forest(d,label='term',estimate='estimate',lower='lower',upper='upper')
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)session$wire<-message
+ proxy<-Live('chart',session,chart=c)
+ Update(proxy,GridStyle=GridStyle(right=72))
+ wire<-jsonlite::fromJSON(session$wire,simplifyVector=FALSE)$x
+ expect_identical(wire$op,'patch')
+ expect_false(any(c('series','dataset')%in%names(wire$option)))
+ expect_true(all(vapply(wire$option$media,function(m)identical(m$option$grid$right,72L),logical(1))))
+ expect_identical(PlotOption(proxy$chart)$series,PlotOption(c)$series)
 })
