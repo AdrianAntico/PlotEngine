@@ -394,7 +394,7 @@ for node in s['nodes'].values():
     node['keys'][key]=inherited
 callables={name for name,decl in raw.items() if 'function' in decl.get('alias_spec',{}).get('kinds',[])}
 for name,node in s['nodes'].items():
- if any(name==callback or name.startswith(callback+'.') for callback in callables):node['native_callback_input']=True
+ if name in ('CallbackDataParams','TooltipPositionCallbackParams') or any(name==callback or name.startswith(callback+'.') for callback in callables):node['native_callback_input']=True
 for node in s['nodes'].values():
  for spec in node.get('keys',{}).values():
   if spec.get('native_type')=='Date':spec['accepted_shapes']=[{'kind':'date'}]

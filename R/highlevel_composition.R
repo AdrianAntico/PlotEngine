@@ -285,17 +285,24 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     used<-sort(unique(c(0L,vapply(layers,`[[`,0L,"axis"))))
     if(!identical(as.integer(used),seq.int(0L,max(used)))) .vi_chart_stop("AXIS_MAPPING","layers","use contiguous native axis indices")
     for(p in layers) {
-      .vi_one_column(d,p$y);.vi_family_numeric(d,p$y,missing=TRUE)
+      dimensions<-if(is.null(p$native_y))p$y else p$native_y
+      .vi_family_numeric(d,dimensions,missing=TRUE)
       .vi_family_intervals(d,list(vi_ref(s$x),vi_ref(p$y)))
       kind<-if(p$type=="area")"line" else p$type
+      identities<-if(is.null(p$options$id))NULL else .vi_entity_keys(data.table::data.table(layer=rep(p$options$id,length(groups)),group=groups),c("layer","group"),"series")
       for(i in seq_along(groups)) {
-        at<-group_rows[[i]];xs<-d$data[[s$x]][at];ys<-d$data[[p$y]][at]
+        at<-group_rows[[i]];xs<-d$data[[s$x]][at]
+        supplied<-lapply(dimensions,function(column)d$data[[column]][at])
         if(!is.null(cats)) {
           positions<-match(cats,as.character(xs))
-          points<-lapply(seq_along(cats),function(j)list(j-1L,if(is.na(positions[j]))NA_real_ else ys[[positions[j]]]))
-        } else points<-.vi_coordinate_rows(xs,ys)
-        q<-vi_series_spec(kind,name=paste(groups[[i]],p$name,sep=" / "),encode=list(x=0L,y=1L),options=p$options)
-        q$data<-points;q$yAxisIndex<-p$axis
+          coordinates<-seq_along(cats)-1L
+          supplied<-lapply(supplied,function(column)column[positions])
+        } else coordinates<-xs
+        points<-data.table::transpose(c(list(unname(as.list(coordinates))),lapply(supplied,function(column)unname(as.list(column)))))
+        options<-p$options
+        if(!is.null(identities))options$id<-identities[[i]]
+        q<-vi_series_spec(kind,name=paste(groups[[i]],p$name,sep=" / "),encode=list(x=0L,y=if(length(dimensions)==1L)1L else as.list(seq_along(dimensions))),options=options)
+        q$data<-points;q$yAxisIndex<-p$axis;q$dimensions<-as.list(c(s$x,dimensions))
         if(kind=="line")q$connectNulls<-FALSE
         if(p$type=="area")q$areaStyle<-.vi_object_merge(list(opacity=.22),q$areaStyle)
         series<-c(series,list(q))
@@ -319,6 +326,11 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
  patches<-list()
  for(p in Filter(function(p)length(p$options)>0L,s$layers))for(g in groups) {
   target<-paste(g,p$name,sep=" / ");authored<-p$options
+  if(!is.null(authored$id)) {
+   target_index<-which(vapply(option$series,function(q)identical(q$name,target),logical(1)))
+   if(length(target_index)!=1L).vi_chart_stop("SERIES_IDENTITY","layers","grouped layer target must be unique")
+   authored$id<-option$series[[target_index]]$id
+  }
   target_style<-s$configuration$series[[target]]
   if(!is.null(target_style))authored<-.vi_object_merge(authored,.vi_config_series(target_style))
   patches<-c(patches,list(vi_series_override(target,authored,by="name")))

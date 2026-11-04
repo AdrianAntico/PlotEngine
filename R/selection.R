@@ -117,9 +117,12 @@ vi_select <- function(proxy,entities=character(),kind=c("node","relationship","g
   q<-option$series[[i]]
   if(length(at)!=length(q$data))stop("VI_SELECTION: grouped source rows no longer match rendered marks",call.=FALSE)
   q$data<-lapply(seq_along(at),function(j)c(q$data[[j]],list(if(is.na(at[j]))NA_character_ else keys[at[j]])))
-  q$dimensions<-list("coordinate","value",".vi_selection_key")
-  q$viKeyDimension<-2L;q$selectedMode<-if(selection$mode=="none")FALSE else selection$mode
-  if(is.null(q$encode$tooltip))q$encode$tooltip<-list(1L)
+  dimensions<-q$dimensions
+  if(is.null(dimensions))dimensions<-list("coordinate","value")
+  q$viKeyDimension<-length(dimensions)
+  q$dimensions<-c(dimensions,list(".vi_selection_key"))
+  q$selectedMode<-if(selection$mode=="none")FALSE else selection$mode
+  if(is.null(q$encode$tooltip))q$encode$tooltip<-if(is.null(q$encode$y))list(1L) else as.list(unlist(q$encode$y,use.names=FALSE))
   option$series[[i]]<-q
  }
  option

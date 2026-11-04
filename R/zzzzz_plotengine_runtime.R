@@ -225,7 +225,6 @@
  encoded<-lapply(layers,function(l){type<-switch(l$family,LineLayer='line',BarLayer='bar',AreaLayer='area',ScatterLayer='scatter',EffectScatterLayer='effectScatter',CandlestickLayer='candlestick',BoxplotLayer='boxplot');opt<-l$option;if(!is.null(l$id))opt$id<-l$id;vi_series(l$y[[1L]],type=type,axis=l$axis,name=if(is.null(l$name)&&length(l$y)>1L)paste(l$y,collapse=' / ') else l$name,options=opt,native_y=if(length(l$y)>1L)l$y else NULL)})
  fn<-switch(family,Lines=vi_line,Bars=vi_bar,Areas=vi_area,Points=vi_scatter)
  args<-list(data=data,x=x,y=y,y_axis=as.integer(axes),layers=encoded)
- if(!is.null(values$group)&&is.null(values$display)&&any(vapply(layers,function(l)length(l$y)>1L,logical(1))))stop('Native-dimensional layers require independent supplied series; use group with an explicit display',call.=FALSE)
  if(!is.null(values$group))args$group<-values$group
  if(!is.null(values$selection_group))args$controls<-vi_controls(group=values$selection_group,connect=FALSE)
  if(!is.null(values$display)) {

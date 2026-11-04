@@ -171,7 +171,15 @@ assert all(row[0]+'.'+row[1] in retired_by_id for row in missing),'Unaccounted o
 original_ids={row['constructor']+'.'+row['formal_R'] for row in baseline['properties']}
 original_summary=dict(collections.Counter(active_by_id[row_id]['status'] if row_id in active_by_id else retired_by_id[row_id]['status'] for row_id in original_ids))
 
-report={'mode':'source' if a.source else 'installed','package_path':pe.__file__,'schema_sha256':hashlib.sha256((Path(pe.__file__).parent/'assets/echarts-option-6.1.0.json').read_bytes()).hexdigest(),'mapping_count':len(results),'baseline_mapping_count':10360,'additional_mappings':len(results)-10360,'summary':summary,'original_mapping_summary':original_summary,'baseline_commit':baseline_commit,'original_mapping_identities_preserved':not missing,'original_mappings_all_accounted':all(row_id in active_by_id or row_id in retired_by_id for row_id in original_ids),'checkpoint_commit':checkpoint_commit,'checkpoint_mapping_count':len(checkpoint_by_id),'checkpoint_mapping_summary':checkpoint_summary,'checkpoint_mappings_all_accounted':len(checkpoint_by_id)==len([i for i in checkpoint_by_id if i in active_by_id])+len(superseded),'superseded_rows':superseded,'root_cause_summary':dict(collections.Counter(row['root_cause'] for row in results)),'scope':{'R':'actual exported formals and help; focused runtime cases separately','Python':'actual signatures, resolved annotations, per-row native serialization roundtrip','browser':'not performed by this audit'},'rows':results,'complete':False}
+original_closure=[]
+for row_id,old in checkpoint_by_id.items():
+    prior=old.get('audit',{})
+    if row_id not in original_ids or prior.get('status')!='unresolved':continue
+    current_row=active_by_id.get(row_id,retired_by_id.get(row_id))
+    original_closure.append({'id':row_id,'checkpoint_status':prior['status'],'checkpoint_unresolved':prior.get('unresolved',[]),'checkpoint_failure':prior.get('failure'),'root_cause':root_cause(old['accepted_schema'],prior.get('unresolved',[]),prior.get('failure')),'current_status':current_row['status'],'current_native_runtime':current_row.get('native_execution',current_row.get('native_runtime'))})
+assert len(original_closure)==1137,'Original unresolved denominator changed'
+
+report={'mode':'source' if a.source else 'installed','package_path':pe.__file__,'schema_sha256':hashlib.sha256((Path(pe.__file__).parent/'assets/echarts-option-6.1.0.json').read_bytes()).hexdigest(),'mapping_count':len(results),'baseline_mapping_count':10360,'additional_mappings':len(results)-10360,'summary':summary,'original_mapping_summary':original_summary,'baseline_commit':baseline_commit,'original_mapping_identities_preserved':not missing,'original_mappings_all_accounted':all(row_id in active_by_id or row_id in retired_by_id for row_id in original_ids),'checkpoint_commit':checkpoint_commit,'checkpoint_mapping_count':len(checkpoint_by_id),'checkpoint_mapping_summary':checkpoint_summary,'checkpoint_mappings_all_accounted':len(checkpoint_by_id)==len([i for i in checkpoint_by_id if i in active_by_id])+len(superseded),'superseded_rows':superseded,'original_unresolved_closure':{'count':len(original_closure),'root_causes':dict(collections.Counter(row['root_cause'] for row in original_closure)),'dispositions':dict(collections.Counter(row['current_status'] for row in original_closure)),'rows':original_closure},'root_cause_summary':dict(collections.Counter(row['root_cause'] for row in results)),'scope':{'R':'actual exported formals and help; focused runtime cases separately','Python':'actual signatures, resolved annotations, per-row native serialization roundtrip','browser':'not performed by this audit'},'rows':results,'complete':False}
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2),encoding='utf-8')
 if a.write_inventory:
     for row,result in zip(inventory['properties'],results):row['audit']=result
@@ -180,4 +188,4 @@ if a.write_inventory:
     inventory['superseded_mappings']=superseded
     inventory['complete']=False
     inventory_path.write_text(json.dumps(inventory,indent=2),encoding='utf-8')
-print(json.dumps({k:v for k,v in report.items() if k!='rows'},indent=2))
+print(json.dumps({k:v for k,v in report.items() if k not in ('rows','original_unresolved_closure','superseded_rows')},indent=2))

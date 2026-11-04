@@ -274,12 +274,13 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     groups=d.partition_by(group,maintain_order=True) if group else [d]
     for gi,sub in enumerate(groups):
         g=sub[group][0] if group and sub.height else None
+        group_token=identity(sub.head(1),[group],kind='group')[0] if group and sub.height else None
         src,sch=transport(sub,cols,text={XVar} if axis_type=='category' and (sub[XVar].dtype.is_integer() or isinstance(sub[XVar].dtype,pl.Decimal)) else set())
         if key_cols:
             src[key_dimension]=sub[key_dimension].to_list()
         sources.append(dict(id=f'vi:data:{gi}',dimensions=list(src),source=src))
         for j,l in enumerate(ls):
-            s=dict(id=f'vi:{gi}:{j}:{l["y"]}',name=l.get('name') or (str(g)+' / ' if group else '')+l['y'],type='line' if l['type']=='area' else l['type'],
+            s=dict(id=f'vi:{group_token if group else gi}:{j}:{l["y"]}',name=(str(g)+' / ' if group else '')+(l.get('name') or l['y']),type='line' if l['type']=='area' else l['type'],
                    datasetIndex=gi,encode=dict(x=l['y'] if horizontal else XVar,y=XVar if horizontal else l['y']),
                    yAxisIndex=l.get('axis',0),showSymbol=l['type']=='scatter')
             if tooltip_fields is not None:s['encode']['tooltip']=list(tooltip_fields)
@@ -312,7 +313,17 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                 s.setdefault('itemStyle',{})['color']=selected['colors'][(gi*len(ls)+j)%len(selected['colors'])]
             if l.get('color'):s['itemStyle']=dict(color=l['color'])
             if key_cols:s.update(viKeyDimension=key_dimension,selectedMode=False if selection=='none' else selection)
-            series.append(merge(s,l.get('native',{})))
+            entry=merge(s,l.get('native',{}))
+            if group and l.get('native',{}).get('id') is not None:
+                # One authored layer expands into independent group instances.
+                # Use the existing typed identity encoder, never an ordinal or
+                # one duplicate native id for every group.
+                scoped=sub.select(group).head(1)
+                field='__pe_layer_id'
+                while field==group:field+='_'
+                scoped=scoped.with_columns(pl.lit(str(l['native']['id'])).alias(field))
+                entry['id']=identity(scoped,[field,group],kind='series')[0]
+            series.append(entry)
     semantic=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else {}
     if semantic and semantic.get('labels','auto')!='auto':
         for entry in series:entry['label']=dict(show=semantic['labels']=='all')

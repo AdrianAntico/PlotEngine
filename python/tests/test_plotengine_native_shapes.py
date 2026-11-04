@@ -173,7 +173,7 @@ def test_native_methods_use_canonical_names_not_parameter_artifacts():
     for name in ('project','unproject','stream'):assert name in inspect.signature(pe.GeoProjectionStyle).parameters
     assert 'point' not in inspect.signature(pe.GeoProjectionStyle).parameters
     assert 'outStream' not in inspect.signature(pe.GeoProjectionStyle).parameters
-    assert not hasattr(pe,'ZRTextStyle') and not hasattr(pe,'PathStyle')
+    assert not any(hasattr(pe,name) for name in ('ZRTextStyle','PathStyle','CallbackDataParamsStyle','TooltipPositionCallbackParamsStyle'))
     with pe.Trust(True):
         cb=pe.JS('function(v){return v;}')
         assert pe.AxisPointerLinkStyle(mapper=cb).native()['mapper'] is cb

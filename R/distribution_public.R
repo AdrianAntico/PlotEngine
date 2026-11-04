@@ -9,7 +9,7 @@ Distribution <- function(dt=NULL,x=NULL,y=NULL,kind=c("density","histogram","qq"
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
  settings<-Filter(Negate(is.null),mget(.vi_public_settings,envir=environment(),inherits=FALSE))
  args<-c(list(dt=dt,XVar=x,YVar=y,title=title,group=group,display=display),settings)
- fn<-switch(kind,density=Lines,qq=Points,histogram=Bars)
+ fn<-.pe_family_engines[[switch(kind,density="Lines",qq="Points",histogram="Bars")]]
  if(kind=="density")args$smooth<-FALSE
  out<-do.call(fn,args)
  if(kind=="density"&&inherits(out,"vi_visualization")&&length(vi_plot_option(out)$series)==1L)out<-.vi_density_presentation(out,native)

@@ -168,7 +168,7 @@ test_that("native callback methods keep canonical property names", {
  expect_false("targetAxisInfo"%in%names(formals(AxisPointerLinkStyle)))
  expect_true(all(c("project","unproject","stream")%in%names(formals(GeoProjectionStyle))))
  expect_false(any(c("point","outStream")%in%names(formals(GeoProjectionStyle))))
- expect_false(any(c("ZRTextStyle","PathStyle")%in%getNamespaceExports("PlotEngine")))
+ expect_false(any(c("ZRTextStyle","PathStyle","CallbackDataParamsStyle","TooltipPositionCallbackParamsStyle")%in%getNamespaceExports("PlotEngine")))
  cb<-htmlwidgets::JS("function(v){return v;}")
  expect_identical(.pe_native(AxisPointerLinkStyle(mapper=cb))$mapper,cb)
  expect_identical(.pe_native(GeoProjectionStyle(project=cb,unproject=cb))$project,cb)
