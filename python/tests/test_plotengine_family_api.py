@@ -110,7 +110,9 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
     assert option['grid']['right']>=width+40
     fallback=next(m['option'] for m in option['media'] if not m.get('query'))
     assert fallback['grid']['right']==option['grid']['right'] and fallback['graphic']=={'elements':option['graphic']}
-    assert any((m.get('option',{}).get('graphic')==[]) for m in option['media'])
+    assert option['graphic'][0]['id']=='pe:forest-supplied-rows'
+    assert option['graphic'][0]['ignore'] is False
+    assert any(m.get('option',{}).get('graphic')=={'elements':[{'id':'pe:forest-supplied-rows','ignore':True}]} for m in option['media'])
     changed=pe.Update(c,TitleStyle=pe.TitleStyle(text='Supplied bounds'))
     assert pe.PlotOption(changed)['grid']['right']>=width+40
     assert pe.PlotOption(changed)['series']==option['series']

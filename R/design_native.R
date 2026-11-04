@@ -382,7 +382,9 @@
   rows[[i]]<-c(name, .vi_bound_text(item$viEstimate), .vi_bound_text(item$viLower), .vi_bound_text(item$viUpper))
   inks[[i]]<-.vi_palette_ink(colors, i)
  }
- .vi_inspector_card("Supplied rows", c("id","estimate","lower","upper"), rows, inks, fg, quiet, accent, dark, right=20, top=96)
+ card<-.vi_inspector_card("Supplied rows", c("id","estimate","lower","upper"), rows, inks, fg, quiet, accent, dark, right=20, top=96)
+ card$id<-"pe:forest-supplied-rows";card$ignore<-FALSE
+ card
 }
 .vi_ternary_plate <- function(series, colors, fg, quiet, accent, dark, left) {
  # Without an identity column the constructor keeps a numeric matrix. Row numbers name those supplied points.
@@ -938,7 +940,7 @@
   ref_text<-.vi_reference_text(s$markLine$data[[1]]$xAxis)
   sub<-if(is.list(option$title)) option$title$subtext else NULL
   if(!is.null(ref_text)&&is.character(sub)&&length(sub)==1L&&!is.na(sub)&&!grepl("Reference", sub, fixed=TRUE)) {
-   out$title$subtext<-paste0(sub, " Â· Reference ", ref_text)
+   out$title$subtext<-paste0(sub, " Ã‚Â· Reference ", ref_text)
    out$title$subtextStyle<-list(fontSize=13, fontWeight="500", color=geo_quiet, width=560, overflow="break")
   }
  }
@@ -1104,6 +1106,10 @@
   })
   if(isTRUE(plate)&&!.vi_media_width(out$media, 980)) out$media<-c(list(list(query=list(maxWidth=980), option=list(grid=list(right=28, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"), graphic=list()))), if(is.list(out$media)) out$media else list())
   if(isTRUE(plate)) {
+   out$media<-lapply(out$media,function(m) {
+    if(is.list(m$option)&&is.list(m$option$graphic)&&!length(m$option$graphic))m$option$graphic<-list(elements=list(list(id="pe:forest-supplied-rows",ignore=TRUE)))
+    m
+   })
    defaults<-which(vapply(out$media,function(m)is.null(m$query)||!length(m$query),logical(1)))
    # Queryless native media defaults need the canonical graphic component.
    # Element shorthand is not expanded on this native default-media path.

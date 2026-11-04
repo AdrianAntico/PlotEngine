@@ -521,6 +521,11 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         if not any(isinstance(item, dict) and (item.get('query') or {}).get('maxWidth')==980 for item in existing):
             drop=dict(query=dict(maxWidth=980), option=dict(grid=dict(right=28, containLabel=True), graphic=[]))
             out['media']=[drop]+existing
+        # Empty graphic element arrays are native merge no-ops, not retirement.
+        # Hide the same generated group by id; the default restores ignore=False.
+        for branch in out['media']:
+            if isinstance(branch,dict) and isinstance(branch.get('option'),dict) and branch['option'].get('graphic')==[]:
+                branch['option']['graphic']=dict(elements=[dict(id='pe:forest-supplied-rows',ignore=True)])
         defaults=[i for i,item in enumerate(out['media']) if isinstance(item,dict) and not item.get('query')]
         # Queryless native media defaults do not expand graphic-element shorthand.
         # Supply an explicit component so its elements survive native merging.
@@ -581,7 +586,7 @@ def _interval_inspector(rows, colors, accent, paper='#ffffff'):
         children.append(dict(type='circle', silent=True, z=3, left=12, top=y, shape=dict(cx=5, cy=8, r=4.5), style=dict(fill=color)))
         for text, x in ((str(value[1]), 34), (shown(value[0]), 168), (shown(value[2]), 268), (shown(value[3]), 348)):
             children.append(dict(type='text', silent=True, z=3, left=x, top=y, style=dict(text=text, fill=ink if x==34 else quiet, fontSize=13, fontWeight='650' if x==34 else '560')))
-    return [dict(type='group', right=20, top=96, silent=True, z=2, children=children)]
+    return [dict(id='pe:forest-supplied-rows',type='group',right=20,top=96,silent=True,z=2,ignore=False,children=children)]
 
 
 def _spatial_light(paper: str, dark: bool) -> dict:
