@@ -8,7 +8,7 @@
 \item{inside}{Controls the native inside setting of AxisTickOption. Native path: inside. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{length}{Controls the native length setting of AxisTickOption. Native path: length. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{lineStyle}{Controls the native line style setting of AxisTickOption. Native path: lineStyle. Native declaration: LineStyleOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{show}{Controls the native show setting of AxisTickOption. Native path: show. Native declaration: boolean | 'auto'. Literal alternatives: \{"string": ["auto"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{show}{Controls the native show setting of AxisTickOption. Native path: show. Native declaration: (boolean) | ('auto'). Literal alternatives: \{"string": ["auto"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

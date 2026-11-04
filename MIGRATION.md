@@ -4,7 +4,7 @@ The dedicated `codex/public-api-replacement` branch preserves the complete Visua
 
 ## Implemented surface
 
-The generated authority contains 33 supplied-data families, seven typed Cartesian layers, 565 configuration constructors and 10,360 configuration formal mappings. These are declaration counts, not complete executed coverage. Canonical ECharts names remain exact; only genuine Python keywords append `_`, including `global_`.
+At the preceding published checkpoint, the generated authority contained 33 supplied-data families, seven typed Cartesian layers, 565 configuration constructors and 10,360 configuration formal mappings. These are declaration counts, not complete executed coverage. Canonical ECharts names remain exact; only genuine Python keywords append `_`, including `global_`.
 
 Constructors create charts. `Update()` edits retained/live charts, supplied data and existing composition placement. Multiple Y columns and axes need no extra layers. Typed layers and exact SeriesStyle targeting preserve supplied identities. Root components support ordered typed values, explicit NULL/None clearing, and canonical `replaceMerge` retirement. Native replacement carries existing responsive overrides through native media processing; no reset or synthetic paint is used.
 
@@ -22,10 +22,35 @@ Initial sizing CSS override, R empty-list JSON admission, native media replaceme
 
 ## Remaining implementation and qualification
 
-`inst/config/plotengine-coverage-1.0.0.json` remains `complete: false`. Every one of its 10,360 generated mappings still needs the final source/signature/type/help/native-path audit. Remaining work includes exhaustive accepted unions and native array elements; full ECharts GL camera/material/light/geometry semantics; all family-specific supplied roles and host parity; framed component retirement/scale paths; discovery/examples/help synchronization and remaining legacy object conveniences; callback/export/security cases; and complete regression migration. R custom Scene and Python graph Scene remain distinct source engines. Direct R grouped native-dimensional layers still need independent series or explicit partitioning. Live aspect-wrapper changes still require remounting. Mixed live layout and leaf-presentation edits are separate acknowledged operations.
+`inst/config/plotengine-coverage-1.0.0.json` remains `complete: false`. The following historical qualification list is superseded, for source/signature/type/help/native-path auditing only, by the Issue #1 continuation below. Remaining work includes exhaustive accepted unions and native array elements; full ECharts GL camera/material/light/geometry semantics; all family-specific supplied roles and host parity; framed component retirement/scale paths; discovery/examples/help synchronization and remaining legacy object conveniences; callback/export/security cases; and complete regression migration. R custom Scene and Python graph Scene remain distinct source engines. Direct R grouped native-dimensional layers still need independent series or explicit partitioning. Live aspect-wrapper changes still require remounting. Mixed live layout and leaf-presentation edits are separate acknowledged operations.
 
 Do not claim the full API complete, 100% coverage or release readiness. Finish implementation, then run one comprehensive installed R/Python coverage, browser, scientific-fidelity, persistence, security and performance qualification against the exact candidate.
 
 ## Publication
 
 Full history through `5a162ec23dca72ddecf28b82b8dfaee02106afff` is published privately. HTTPS works through the existing Git Credential Manager account selected with `git -c credential.username=AdrianAntico`. Subsequent checkpoints remain non-force development-branch publications. Canonical main publication waits for the complete verified candidate.
+
+
+## Issue #1 implementation continuation: native shapes and source audit
+
+The current generated surface has 852 typed configuration constructors and 12,669 mappings. All original 10,360 mapping identities (constructor, R formal, Python formal and native path) from `31e592123be046d2198919ee592ad7d37b3edc16` are retained. The additional 2,309 mappings recover native generic states and omitted axis/component fields; they do not replace the original denominator.
+
+The versioned inventory now includes a per-row source audit. Actual exported R formals/help and Python signatures/annotations are checked; native serialization roundtrips are executed in Python. Of the original mappings, 9,223 pass these checks and 1,137 remain unresolved. Across the expanded inventory, 11,443 pass and 1,226 remain unresolved. These statuses do not establish per-property native execution, R constructor execution, installed-package completeness or browser acceptance. `complete` remains false.
+
+Implemented native shapes include typed records, source-declared array/tuple unions, inherited generic family states, callback-containing objects and object arrays. Line emphasis accepts the exact native `bolder` width while ordinary widths, invented strings, booleans and nonfinite values remain guarded. The existing shared validation catalog was corrected only for that native emphasis-width union. GL camera projection/direction/buttons, center/sensitivity tuples and material tiling/offset types are bound to pinned runtime source consumers. Stroke cap/join enums additionally cite the hash-bound TypeScript 5.9.3 browser declaration source. No new renderer, engine, registry or scientific calculation was introduced.
+
+Focused source-development verification: 22 Python cases and 44 R expectations pass. The exhaustive source ledger has no constructor exceptions for resolved mappings. No new package install, full regression suite, browser campaign or performance benchmark was performed at this implementation step. Earlier witnesses remain source-specific.
+
+Remaining blockers include unresolved native/generic/browser-object and GL array shapes; source-specific family applicability and R/Python runtime parity; framed lifecycle paths; complete public discovery/help/default semantics; final installed, browser, security, scientific and performance qualification. README modernization follows API finalization. No Product-Ready score or completion is claimed.
+
+Reproduction uses existing development tools, with externally retained pinned input files:
+
+```text
+python tools/enrich_plotengine_types.py /path/to/echarts-6.1.0-shared.d.ts /path/to/typescript-5.9.3-lib.dom.d.ts
+python tools/build_plotengine_api.py
+python tools/build_plotengine_charts.py
+Rscript tools/audit_plotengine_formals.R source /absolute/repository /absolute/r-formals.json
+python tools/audit_plotengine_mappings.py --root /absolute/repository --r-formals /absolute/r-formals.json --output /absolute/mapping-audit.json --source --write-inventory
+```
+
+The native source hashes and provenance are in the schema. Audit scripts distinguish static/source checks from installed or native paint evidence. Development continues on `codex/public-api-replacement`; main publication requires the latest explicit user approval.

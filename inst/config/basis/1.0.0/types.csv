@@ -22214,3 +22214,4 @@ vi:y_axis.name_gap,number
 vi:y_axis.rotate,number
 vi:zoom,boolean
 vi:zoom,string
+common:series.emphasis.lineStyle.width,string

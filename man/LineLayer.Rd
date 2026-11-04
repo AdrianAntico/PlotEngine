@@ -7,6 +7,9 @@
   `axis`=0L,
   `id`=.pe_missing,
   `name`=.pe_missing,
+  `LineSeriesVariant1AreaStyle`=.pe_missing,
+  `LineSeriesVariant1BlurStyle`=.pe_missing,
+  `LineSeriesVariant1EmphasisStyle`=.pe_missing,
   `LineEndLabelStyle`=.pe_missing,
   `ItemStyle`=.pe_missing,
   `SeriesLabelStyle`=.pe_missing,
@@ -15,6 +18,7 @@
   `MarkAreaStyle`=.pe_missing,
   `MarkLineStyle`=.pe_missing,
   `MarkPointStyle`=.pe_missing,
+  `LineSeriesVariant1SelectStyle`=.pe_missing,
   `AnimationVariant1Style`=.pe_missing,
   `SeriesTooltipStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
@@ -26,9 +30,7 @@
   `animationEasing`=.pe_missing,
   `animationEasingUpdate`=.pe_missing,
   `animationThreshold`=.pe_missing,
-  `areaStyle`=.pe_missing,
   `blendMode`=.pe_missing,
-  `blur`=.pe_missing,
   `clip`=.pe_missing,
   `color`=.pe_missing,
   `colorBy`=.pe_missing,
@@ -39,7 +41,6 @@
   `coordinateSystemUsage`=.pe_missing,
   `cursor`=.pe_missing,
   `dataGroupId`=.pe_missing,
-  `emphasis`=.pe_missing,
   `hoverLayerThreshold`=.pe_missing,
   `labelLayout`=.pe_missing,
   `legendHoverLink`=.pe_missing,
@@ -50,7 +51,6 @@
   `progressiveChunkMode`=.pe_missing,
   `progressiveThreshold`=.pe_missing,
   `sampling`=.pe_missing,
-  `select`=.pe_missing,
   `selectedMap`=.pe_missing,
   `selectedMode`=.pe_missing,
   `seriesLayoutBy`=.pe_missing,
@@ -81,6 +81,9 @@
 \item{axis}{Native zero-based value-axis index for this additional series.}
 \item{id}{Optional authored stable component identifier.}
 \item{name}{Literal name or stable target identity according to this constructor.}
+\item{LineSeriesVariant1AreaStyle}{Typed LineSeriesVariant1AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1BlurStyle}{Typed LineSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1EmphasisStyle}{Typed LineSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineEndLabelStyle}{Typed LineEndLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -89,6 +92,7 @@
 \item{MarkAreaStyle}{Typed MarkAreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1SelectStyle}{Typed LineSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AnimationVariant1Style}{Typed AnimationVariant1Style configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -100,9 +104,7 @@
 \item{animationEasing}{Canonical native animationEasing property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{areaStyle}{Canonical native areaStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{color}{Canonical native color property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{colorBy}{Canonical native colorBy property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -113,7 +115,6 @@
 \item{coordinateSystemUsage}{Canonical native coordinateSystemUsage property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{cursor}{Canonical native cursor property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{dataGroupId}{Canonical native dataGroupId property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{hoverLayerThreshold}{Canonical native hoverLayerThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{labelLayout}{Canonical native labelLayout property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legendHoverLink}{Canonical native legendHoverLink property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -124,7 +125,6 @@
 \item{progressiveChunkMode}{Canonical native progressiveChunkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{progressiveThreshold}{Canonical native progressiveThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{sampling}{Canonical native sampling property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}

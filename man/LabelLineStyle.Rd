@@ -10,7 +10,7 @@
 \item{minTurnAngle}{Controls the native min turn angle setting of LabelLineOption. Native path: minTurnAngle. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{show}{Controls the native show setting of LabelLineOption. Native path: show. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{showAbove}{If displayed above other elements Native path: showAbove. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{smooth}{Controls the native smooth setting of LabelLineOption. Native path: smooth. Native declaration: boolean | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{smooth}{Controls the native smooth setting of LabelLineOption. Native path: smooth. Native declaration: (boolean) | (number). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

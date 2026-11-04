@@ -19,7 +19,7 @@
 \item{pixelRatio}{Controls the native pixel ratio setting of ToolboxSaveAsImageFeatureOption. Native path: pixelRatio. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{show}{Controls the native show setting of ToolboxSaveAsImageFeatureOption. Native path: show. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{title}{Controls the native title setting of ToolboxSaveAsImageFeatureOption. Native path: title. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{type}{Controls the native type setting of ToolboxSaveAsImageFeatureOption. Native path: type. Native declaration: 'png' | 'jpeg'. Literal alternatives: \{"string": ["png", "jpeg"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{type}{Controls the native type setting of ToolboxSaveAsImageFeatureOption. Native path: type. Native declaration: ('png') | ('jpeg'). Literal alternatives: \{"string": ["png", "jpeg"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

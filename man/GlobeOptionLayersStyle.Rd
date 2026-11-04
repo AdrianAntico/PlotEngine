@@ -9,7 +9,7 @@
 Optional：
 
 *   `albedo` is mixed to albedo, affected by lighting.
-    
+
 *   `emission` is mixed to self-illuminating, unaffected by light. Native path: blendTo. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{distance}{The distance from the overlay to the surface of the globe.
 

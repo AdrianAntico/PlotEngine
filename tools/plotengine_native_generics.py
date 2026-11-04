@@ -1,0 +1,69 @@
+"""Resolve pinned TypeScript generic option projections; no runtime authority."""
+import re
+import extract_echarts_option_schema as parser
+
+class NativeGenerics:
+    def __init__(self,declarations):self.declarations=declarations;self.cache={}
+    def substitute(self,text,bindings):
+        for key,value in bindings.items():text=re.sub(r'\b'+re.escape(key)+r'\b','('+value+')',text)
+        return text
+    def expand(self,text,seen=()):
+        text=parser.unwrap_parens(text.strip())
+        if text in seen:return text
+        conditional=re.fullmatch(r"['\"]([^'\"]+)['\"]\s+extends\s+keyof\s+(.+?)\s*\?\s*(.+)\s*:\s*(.+)",text,re.S)
+        if conditional:
+            key,target,yes,no=conditional.groups();props=self.properties(target,seen+(text,))
+            target=parser.unwrap_parens(target.strip())
+            declared=self.declarations.get(target,{})
+            known=bool(props) or target.startswith('{') or declared.get('rhs','').strip()=='{}'
+            if known:return self.expand(yes if key in props else no,seen+(text,))
+        parts=parser.split_top(text,'|')
+        if len(parts)>1:return ' | '.join('('+self.expand(p,seen+(text,))+')' for p in parts)
+        parts=parser.split_top(text,'&')
+        if len(parts)>1:return ' & '.join('('+self.expand(p,seen+(text,))+')' for p in parts)
+        indexed=re.fullmatch(r"(.*)\[['\"]([^'\"]+)['\"]\]",text,re.S)
+        if indexed:
+            prop=self.properties(indexed.group(1),seen).get(indexed.group(2))
+            if prop:return self.expand(prop,seen+(text,))
+        return text
+    def combine(self,groups,operator):
+        keys={}
+        for group in groups:
+            for key,value in group.items():
+                if key in keys and keys[key]!=value:keys[key]='('+keys[key]+') '+operator+' ('+value+')'
+                else:keys[key]=value
+        return keys
+    def properties(self,text,seen=()):
+        text=parser.unwrap_parens(text.strip())
+        if text in seen or len(seen)>30:return {}
+        if text in self.cache:return self.cache[text]
+        parts=parser.split_top(text,'|')
+        if len(parts)>1:return self.combine([self.properties(p,seen+(text,)) for p in parts],'|')
+        parts=parser.split_top(text,'&')
+        if len(parts)>1:return self.combine([self.properties(p,seen+(text,)) for p in parts],'&')
+        expanded=self.expand(text,seen)
+        if expanded!=text:return self.properties(expanded,seen+(text,))
+        if text.startswith('{') and text.endswith('}'):
+            node=parser.parse_object_body(text[1:-1],{},'__generic__')
+            return {k:s['native_type'] for k,s in node['keys'].items() if s.get('native_type')}
+        generic=re.fullmatch(r'([A-Za-z_$][A-Za-z0-9_$]*)\s*<(.*)>',text,re.S)
+        name=generic.group(1) if generic else text
+        arguments=parser.split_top(generic.group(2),',') if generic else []
+        if name in ('Omit','Pick') and len(arguments)==2:
+            props=self.properties(arguments[0],seen+(text,));keys=re.findall(r"['\"]([^'\"]+)['\"]",arguments[1])
+            return {k:v for k,v in props.items() if (k in keys)==(name=='Pick')}
+        if name in ('Partial','Required','Readonly') and len(arguments)==1:return self.properties(arguments[0],seen+(text,))
+        declaration=self.declarations.get(name)
+        if not declaration:return {}
+        bindings={}
+        for i,param in enumerate(declaration.get('type_parameters',[])):
+            key=re.match(r'[A-Za-z_$][A-Za-z0-9_$]*',param).group(0)
+            default=parser.split_top(param,'=')
+            bindings[key]=arguments[i].strip() if i<len(arguments) else default[-1].strip() if len(default)>1 else key
+        own={k:self.expand(self.substitute(v['native_type'],bindings),seen+(text,)) for k,v in declaration.get('keys',{}).items() if v.get('native_type')}
+        parents=declaration.get('extends_expressions') or declaration.get('extends',[])
+        groups=[self.properties(self.substitute(p,bindings),seen+(text,)) for p in parents]
+        if declaration.get('rhs'):
+            rhs=self.substitute(declaration['rhs'],bindings)
+            if rhs!=text:groups.append(self.properties(rhs,seen+(text,)))
+        out=self.combine(groups,'&');out.update(own);self.cache[text]=out;return out

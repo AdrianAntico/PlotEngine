@@ -1,0 +1,10 @@
+\name{SankeySeriesOptionEdgeLabelBackgroundColorStyle}
+\alias{SankeySeriesOptionEdgeLabelBackgroundColorStyle}
+\title{SankeySeriesOptionEdgeLabelBackgroundColorStyle native ECharts configuration}
+\description{Typed configuration for SankeySeriesOption.edgeLabel.backgroundColor. Omission inherits existing values; explicit NULL clears a value.}
+\usage{SankeySeriesOptionEdgeLabelBackgroundColorStyle(`image` = .pe_missing)}
+\arguments{
+\item{image}{Controls the native image setting of SankeySeriesOption.edgeLabel.backgroundColor. Native path: image. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+}
+\value{An immutable typed PlotEngine configuration value.}
+\seealso{\code{Update}, \code{Lines}}

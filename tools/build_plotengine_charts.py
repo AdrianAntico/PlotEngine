@@ -1,6 +1,6 @@
 """Generate chart/layer/Update signatures from the same pinned authority."""
 from pathlib import Path
-import json,keyword
+import json,keyword,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 p=ROOT/'inst/schema/echarts-option-6.1.0.json';s=json.loads(p.read_text());pub=s['public_api']['constructors'];nodes=s['nodes']
 by_node={v['node']:k for k,v in pub.items()}
@@ -75,6 +75,8 @@ layerfamilies={'LineLayer':'line','BarLayer':'bar','AreaLayer':'line','ScatterLa
 for name,kind in layerfamilies.items():surfaces[name]={'native':kind,'components':surface(kind,False)[0],'properties':surface(kind,False)[1]}
 s['public_api']['family_roles']={k:v[1] for k,v in families.items()};s['public_api']['charts']=surfaces;s['public_api']['root_components']=root_components
 p.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n');(ROOT/'python/src/plotengine/assets'/p.name).write_bytes(p.read_bytes())
+inventory=ROOT/'inst/config/plotengine-coverage-1.0.0.json'
+coverage=json.loads(inventory.read_text(encoding='utf-8'));coverage['source_schema_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();inventory.write_text(json.dumps(coverage,indent=2),encoding='utf-8',newline='\n')
 py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','from .styles import *','from .core import JS','from ._configuration import UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update, _native_chart, _theme','']
 r=['# Generated public chart, layer and update signatures.']
 r_formals={}
@@ -116,7 +118,8 @@ for family,rec in surfaces.items():
  exports.append(family)
 params=['chart: object','data: object = UNSET','replacement: object = UNSET','theme: str | object = UNSET','view: str | int | Sequence[int] | None = None','timeout: float = 10.0','replaceMerge: str | Sequence[str] | None = UNSET']
 layout_fields=['columns','widths','breakpoints','gap','min_column','row_height','aspects']
-params.extend(k+': object = UNSET' for k in layout_fields)
+layout_annotations={'columns':'int | None','widths':'Sequence[float] | None','breakpoints':'Mapping[str | int, Sequence[str]] | None','gap':'float','min_column':'int','row_height':'int','aspects':'Mapping[str, float] | None'}
+params.extend(k+': '+layout_annotations[k]+' = UNSET' for k in layout_fields)
 for k in all_components:params.append(k+': '+component_annotation(k)+' = UNSET')
 for k in all_props:
  if k not in all_components and k not in layout_fields:params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')

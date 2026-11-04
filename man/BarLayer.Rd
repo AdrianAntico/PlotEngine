@@ -7,12 +7,16 @@
   `axis`=0L,
   `id`=.pe_missing,
   `name`=.pe_missing,
+  `BarSeriesVariant1BackgroundStyle`=.pe_missing,
+  `BarSeriesVariant1BlurStyle`=.pe_missing,
+  `BarSeriesVariant1EmphasisStyle`=.pe_missing,
   `ItemStyle`=.pe_missing,
   `BarSeriesLabelStyle`=.pe_missing,
   `LabelLineStyle`=.pe_missing,
   `MarkAreaStyle`=.pe_missing,
   `MarkLineStyle`=.pe_missing,
   `MarkPointStyle`=.pe_missing,
+  `BarSeriesVariant1SelectStyle`=.pe_missing,
   `AnimationVariant1Style`=.pe_missing,
   `SeriesTooltipStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
@@ -24,7 +28,6 @@
   `animationEasing`=.pe_missing,
   `animationEasingUpdate`=.pe_missing,
   `animationThreshold`=.pe_missing,
-  `backgroundStyle`=.pe_missing,
   `barCategoryGap`=.pe_missing,
   `barGap`=.pe_missing,
   `barMaxWidth`=.pe_missing,
@@ -33,7 +36,6 @@
   `barMinWidth`=.pe_missing,
   `barWidth`=.pe_missing,
   `blendMode`=.pe_missing,
-  `blur`=.pe_missing,
   `clip`=.pe_missing,
   `color`=.pe_missing,
   `colorBy`=.pe_missing,
@@ -44,7 +46,6 @@
   `cursor`=.pe_missing,
   `dataGroupId`=.pe_missing,
   `defaultBarGap`=.pe_missing,
-  `emphasis`=.pe_missing,
   `hoverLayerThreshold`=.pe_missing,
   `labelLayout`=.pe_missing,
   `large`=.pe_missing,
@@ -59,7 +60,6 @@
   `realtimeSort`=.pe_missing,
   `roundCap`=.pe_missing,
   `sampling`=.pe_missing,
-  `select`=.pe_missing,
   `selectedMap`=.pe_missing,
   `selectedMode`=.pe_missing,
   `seriesLayoutBy`=.pe_missing,
@@ -79,12 +79,16 @@
 \item{axis}{Native zero-based value-axis index for this additional series.}
 \item{id}{Optional authored stable component identifier.}
 \item{name}{Literal name or stable target identity according to this constructor.}
+\item{BarSeriesVariant1BackgroundStyle}{Typed BarSeriesVariant1BackgroundStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1BlurStyle}{Typed BarSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1EmphasisStyle}{Typed BarSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{BarSeriesLabelStyle}{Typed BarSeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LabelLineStyle}{Typed LabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkAreaStyle}{Typed MarkAreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1SelectStyle}{Typed BarSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AnimationVariant1Style}{Typed AnimationVariant1Style configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -96,7 +100,6 @@
 \item{animationEasing}{Canonical native animationEasing property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{backgroundStyle}{Canonical native backgroundStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barCategoryGap}{Canonical native barCategoryGap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barGap}{Canonical native barGap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barMaxWidth}{Canonical native barMaxWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -105,7 +108,6 @@
 \item{barMinWidth}{Canonical native barMinWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barWidth}{Canonical native barWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{color}{Canonical native color property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{colorBy}{Canonical native colorBy property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -116,7 +118,6 @@
 \item{cursor}{Canonical native cursor property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{dataGroupId}{Canonical native dataGroupId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{defaultBarGap}{Canonical native defaultBarGap property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{hoverLayerThreshold}{Canonical native hoverLayerThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{labelLayout}{Canonical native labelLayout property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{large}{Canonical native large property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -131,7 +132,6 @@
 \item{realtimeSort}{Canonical native realtimeSort property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{roundCap}{Canonical native roundCap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{sampling}{Canonical native sampling property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}

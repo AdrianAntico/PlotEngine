@@ -51,12 +51,62 @@ for rec in records:
     if kind and kind not in kinds:kinds.append(kind)
    spec['kinds']=list(dict.fromkeys(spec.get('kinds',[])+[x for x in kinds if x not in ('array','object')]))
    if 'array' in kinds:spec['array']=True
+   shapes=[]
+   # The manual's declared type complements pinned defaults; it is never
+   # substituted for the pinned engine or reported as runtime qualification.
+   for token in native_type.split('|'):
+    token=token.strip()
+    kind={'number':'number','Number':'number','boolean':'boolean','Boolean':'boolean','string':'string','String':'string','Color':'string','Function':'function'}.get(token)
+    if kind:shapes.append({'kind':kind})
+    elif token=='Array':shapes.append({'array':[{'unresolved':'GL manual array element declaration'}]})
+    elif token=='Object':
+     child=spec.get('node') or next((r for r in spec.get('refs',[]) if r in nodes and nodes[r].get('keys')),None)
+     shapes.append({'node':child} if child else {'unresolved':'GL manual open object'})
+    else:shapes.append({'unresolved':token})
+   if shapes:
+    spec['accepted_shapes']=shapes
+    spec['any']=False
+    spec['type_status']='official manual type plus pinned model path; native execution tracked separately'
+
    if 'object' in kinds and not spec.get('node') and not spec.get('refs'):
     child=parent+'.'+leaf;nodes.setdefault(child,{'keys':{},'open':True,'extension_source':nodes[node].get('extension_source')});spec['node']=child
   prose=re.sub(r'^- \*\*.*?\*\*:.*$','',body,flags=re.M).strip()
   if prose:spec['description']=prose
   nodes[parent]['keys'][leaf]=spec;count+=1
  read.append(rec)
+# Resolve important manual unions from exact pinned runtime consumers.
+with tarfile.open(evidence/'echarts-gl-2.1.0.tgz') as archive:
+ orbit_path='package/src/util/OrbitControl.js';orbit=archive.extractfile(orbit_path).read()
+ material_path='package/src/util/graphicGL.js';material=archive.extractfile(material_path).read()
+ camera_source={'path':orbit_path,'sha256':hashlib.sha256(orbit).hexdigest()}
+ material_source={'path':material_path,'sha256':hashlib.sha256(material).hexdigest()}
+ orbit_text=orbit.decode('utf-8');material_text=material.decode('utf-8')
+ projection=re.findall(r"projection !== '([^']+)'",orbit_text)
+ assert projection==['perspective','orthographic','isometric']
+ assert "this.autoRotateDirection !== 'cw' && this.autoRotateDirection !== 'ccw'" in orbit_text
+ assert "typeof uvRepeat === 'number'" in material_text
+ number={'kind':'number'}
+ pair={'tuple':[{'shapes':[number],'optional':False,'rest':False} for _ in range(2)]}
+ center={'tuple':[{'shapes':[number],'optional':False,'rest':False} for _ in range(3)]}
+ for name,node in nodes.items():
+  keys=node.get('keys',{})
+  if name.endswith('.viewControl'):
+   corrections={'projection':[{'literal':v} for v in projection],
+    'autoRotateDirection':[{'literal':'cw'},{'literal':'ccw'}],
+    'panMouseButton':[{'literal':v} for v in ['left','middle','right']],
+    'rotateMouseButton':[{'literal':v} for v in ['left','middle','right']],
+    'rotateSensitivity':[number,pair],'panSensitivity':[number,pair],'center':[center]}
+   for key,shapes in corrections.items():
+    if key not in keys:continue
+    keys[key]['accepted_shapes']=shapes;keys[key]['any']=False
+    keys[key]['semantic_source']=camera_source
+    keys[key]['type_status']='pinned OrbitControl consumer and official manual; native execution tracked separately'
+  if name.endswith(('Material','MaterialStyle')):
+   for key in ['textureTiling','textureOffset']:
+    if key in keys:
+     keys[key]['accepted_shapes']=[number,pair];keys[key]['any']=False
+     keys[key]['semantic_source']=material_source
+     keys[key]['type_status']='pinned graphicGL scalar-or-vector consumer; native execution tracked separately'
 s['extensions']['echarts-gl']['manual_enrichment']={'sources':read,'property_declarations':count,'axis_source':{'path':axis_source,'sha256':axis_hash},'limitations':['Official manual is not a pinned 2.1.0 declaration file; source defaults remain pinned.','Open/default-only properties are not falsely marked exhaustively typed.','Native-path execution and chart-specific qualification remain separately tracked.']}
 schema.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n')
 print('Official GL declarations',count,'documents',len(read))

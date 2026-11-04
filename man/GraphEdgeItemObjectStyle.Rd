@@ -9,9 +9,9 @@
 \item{id}{Controls the native id setting of GraphEdgeItemObject. Native path: id. Native declaration: OptionId. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{name}{Controls the native name setting of GraphEdgeItemObject. Native path: name. Native declaration: OptionName. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{selected}{Controls the native selected setting of GraphEdgeItemObject. Native path: selected. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{source}{Name or index of source node. Native path: source. Native declaration: string | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{target}{Name or index of target node. Native path: target. Native declaration: string | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{value}{Controls the native value setting of GraphEdgeItemObject. Native path: value. Native declaration: T[] | T. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{source}{Name or index of source node. Native path: source. Native declaration: (string) | (number). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{target}{Name or index of target node. Native path: target. Native declaration: (string) | (number). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{value}{Controls the native value setting of GraphEdgeItemObject. Native path: value. Native declaration: (((VAL))[]) | (VAL). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

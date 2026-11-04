@@ -4,7 +4,7 @@
 \description{Typed configuration for SankeyBothStateOption. Omission inherits existing values; explicit NULL clears a value.}
 \usage{SankeyBothStateStyle(`itemStyle` = .pe_missing, `label` = .pe_missing, `lineStyle` = .pe_missing)}
 \arguments{
-\item{itemStyle}{Controls the native item style setting of SankeyBothStateOption. Native path: itemStyle. Native declaration: ItemStyleOption<TCbParams>. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{itemStyle}{Controls the native item style setting of SankeyBothStateOption. Native path: itemStyle. Native declaration: ItemStyleOption<((TCbParams))>. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{label}{Controls the native label setting of SankeyBothStateOption. Native path: label. Native declaration: SeriesLabelOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{lineStyle}{Controls the native line style setting of SankeyBothStateOption. Native path: lineStyle. Native declaration: SankeyEdgeStyleOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }

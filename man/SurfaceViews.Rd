@@ -50,16 +50,23 @@
   `XAxis3DStyle`=.pe_missing,
   `YAxis3DStyle`=.pe_missing,
   `ZAxis3DStyle`=.pe_missing,
+  `HeatmapSeriesVariant1BlurStyle`=.pe_missing,
+  `HeatmapSeriesVariant1EmphasisStyle`=.pe_missing,
+  `ItemStyle`=.pe_missing,
   `SeriesLabelStyle`=.pe_missing,
   `LabelLineStyle`=.pe_missing,
   `MarkAreaStyle`=.pe_missing,
   `MarkLineStyle`=.pe_missing,
   `MarkPointStyle`=.pe_missing,
+  `HeatmapSeriesVariant1SelectStyle`=.pe_missing,
   `SeriesTooltipStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
+  `LineSeriesVariant1AreaStyle`=.pe_missing,
+  `LineSeriesVariant1BlurStyle`=.pe_missing,
+  `LineSeriesVariant1EmphasisStyle`=.pe_missing,
   `LineEndLabelStyle`=.pe_missing,
-  `ItemStyle`=.pe_missing,
   `LineStyle`=.pe_missing,
+  `LineSeriesVariant1SelectStyle`=.pe_missing,
   `AxisStyle`=.pe_missing,
   `SeriesStyle`=.pe_missing,
   `animation`=.pe_missing,
@@ -71,7 +78,6 @@
   `animationEasingUpdate`=.pe_missing,
   `animationThreshold`=.pe_missing,
   `blendMode`=.pe_missing,
-  `blur`=.pe_missing,
   `blurSize`=.pe_missing,
   `calendarId`=.pe_missing,
   `calendarIndex`=.pe_missing,
@@ -83,11 +89,9 @@
   `coordinateSystemUsage`=.pe_missing,
   `cursor`=.pe_missing,
   `dataGroupId`=.pe_missing,
-  `emphasis`=.pe_missing,
   `geoId`=.pe_missing,
   `geoIndex`=.pe_missing,
   `hoverLayerThreshold`=.pe_missing,
-  `itemStyle`=.pe_missing,
   `labelLayout`=.pe_missing,
   `legendHoverLink`=.pe_missing,
   `mainType`=.pe_missing,
@@ -99,7 +103,6 @@
   `progressive`=.pe_missing,
   `progressiveChunkMode`=.pe_missing,
   `progressiveThreshold`=.pe_missing,
-  `select`=.pe_missing,
   `selectedMap`=.pe_missing,
   `selectedMode`=.pe_missing,
   `seriesLayoutBy`=.pe_missing,
@@ -115,7 +118,6 @@
   `legacyViewCoordSysCenterBase`=.pe_missing,
   `options`=.pe_missing,
   `useUTC`=.pe_missing,
-  `areaStyle`=.pe_missing,
   `clip`=.pe_missing,
   `connectNulls`=.pe_missing,
   `polarId`=.pe_missing,
@@ -185,16 +187,23 @@
 \item{XAxis3DStyle}{Typed XAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{YAxis3DStyle}{Typed YAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ZAxis3DStyle}{Typed ZAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{HeatmapSeriesVariant1BlurStyle}{Typed HeatmapSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{HeatmapSeriesVariant1EmphasisStyle}{Typed HeatmapSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LabelLineStyle}{Typed LabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkAreaStyle}{Typed MarkAreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{HeatmapSeriesVariant1SelectStyle}{Typed HeatmapSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1AreaStyle}{Typed LineSeriesVariant1AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1BlurStyle}{Typed LineSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1EmphasisStyle}{Typed LineSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineEndLabelStyle}{Typed LineEndLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineStyle}{Typed LineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1SelectStyle}{Typed LineSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AxisStyle}{Typed AxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesStyle}{Typed SeriesStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{animation}{Canonical native animation property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -206,7 +215,6 @@
 \item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blurSize}{Canonical native blurSize property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{calendarId}{Canonical native calendarId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{calendarIndex}{Canonical native calendarIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -218,11 +226,9 @@
 \item{coordinateSystemUsage}{Canonical native coordinateSystemUsage property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{cursor}{Canonical native cursor property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{dataGroupId}{Canonical native dataGroupId property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{geoId}{Canonical native geoId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{geoIndex}{Canonical native geoIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{hoverLayerThreshold}{Canonical native hoverLayerThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{itemStyle}{Canonical native itemStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{labelLayout}{Canonical native labelLayout property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legendHoverLink}{Canonical native legendHoverLink property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{mainType}{Canonical native mainType property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -234,7 +240,6 @@
 \item{progressive}{Canonical native progressive property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{progressiveChunkMode}{Canonical native progressiveChunkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{progressiveThreshold}{Canonical native progressiveThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -250,7 +255,6 @@
 \item{legacyViewCoordSysCenterBase}{Canonical native legacyViewCoordSysCenterBase property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{options}{Canonical native options property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{useUTC}{Canonical native useUTC property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{areaStyle}{Canonical native areaStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{connectNulls}{Canonical native connectNulls property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{polarId}{Canonical native polarId property; accepted declaration and applicability come from the pinned ECharts authority.}

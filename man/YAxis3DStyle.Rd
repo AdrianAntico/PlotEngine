@@ -79,11 +79,11 @@ This is unavailable for the category axis. Native path: splitNumber. Native decl
 Optional:
 
 *   `'value'` The value axis. Suitable for continuous data.
-    
+
 *   `'category'` The category axis. Suitable for the discrete category data. For this type, the category data must be set through [data](option-gl.yAxis3D.md#data).
-    
+
 *   `'time'` The timeline. Suitable for the continuous timing data. The time axis has a time format compared to the value axis, and the scale calculation is also different. For example, the scale of the month, week, day, and hour ranges can be determined according to the range of the span.
-    
+
 *   `'log'` Logarithmic axis. Suitable for the logarithmic data. Native path: type. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}

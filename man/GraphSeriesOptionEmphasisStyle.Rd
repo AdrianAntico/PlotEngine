@@ -9,7 +9,7 @@
 \item{itemStyle}{Controls the native item style setting of GraphSeriesOption.emphasis. Native path: itemStyle. Native declaration: ItemStyleOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{label}{Controls the native label setting of GraphSeriesOption.emphasis. Native path: label. Native declaration: SeriesLabelOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{lineStyle}{Controls the native line style setting of GraphSeriesOption.emphasis. Native path: lineStyle. Native declaration: LineStyleOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{scale}{Controls the native scale setting of GraphSeriesOption.emphasis. Native path: scale. Native declaration: boolean | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{scale}{Controls the native scale setting of GraphSeriesOption.emphasis. Native path: scale. Native declaration: (boolean) | (number). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

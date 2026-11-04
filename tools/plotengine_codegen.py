@@ -1,5 +1,26 @@
 """Code generation helpers over the single native schema; no runtime registry."""
+def shape_annotation(shapes,names,depth=0):
+    if depth>15:return 'object'
+    types=[];literals=[]
+    for shape in shapes:
+        if 'literal' in shape:literals.append(shape['literal']);continue
+        kind=shape.get('kind')
+        if kind in ('number','string','boolean','function','null'):
+            types.append({'number':'float','string':'str','boolean':'bool','function':'JS','null':'None'}[kind])
+        elif 'record' in shape:types.append('Mapping[str, '+shape_annotation(shape['record'],names,depth+1)+']')
+        elif 'array' in shape:types.append('Sequence['+shape_annotation(shape['array'],names,depth+1)+']')
+        elif 'tuple' in shape:
+            fields=shape['tuple'];elements=[shape_annotation(f['shapes'],names,depth+1) for f in fields]
+            if fields and not any(f['rest'] or f['optional'] for f in fields):types.append('tuple['+', '.join(elements)+']')
+            types.append('Sequence['+' | '.join(dict.fromkeys(elements or ['object']))+']')
+        elif shape.get('node') in names:types.append(names[shape['node']])
+        else:types.append('object')
+    if literals:types.insert(0,'Literal['+', '.join(repr(v) for v in literals)+']')
+    return ' | '.join(dict.fromkeys(types)) or 'object'
+
 def python_annotation(spec,nodes,names):
+    if spec.get('object_values_ref') in names:return 'Mapping[str, '+names[spec['object_values_ref']]+'] | None'
+    if spec.get('accepted_shapes'):return shape_annotation(spec['accepted_shapes'],names)+' | None'
     kinds=set(spec.get('kinds',[]));refs=spec.get('refs',[])
     for ref in refs:kinds.update(nodes.get(ref,{}).get('primitives',[]))
     domains=spec.get('value_domains',{})

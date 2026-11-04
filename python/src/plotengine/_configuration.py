@@ -36,6 +36,11 @@ def _native(value):
 
 def _kinds(spec):
     kinds=set(spec.get('kinds',[]))
+    for shape in spec.get('accepted_shapes',[]):
+        if shape.get('kind') in ('number','string','boolean','function'):kinds.add(shape['kind'])
+        if 'literal' in shape:kinds.add('boolean' if type(shape['literal']) is bool else 'string' if isinstance(shape['literal'],str) else 'number')
+        if 'array' in shape or 'tuple' in shape:kinds.add('array')
+        if 'node' in shape or 'record' in shape:kinds.add('object')
     if spec.get('array') or spec.get('nested'):kinds.add('array')
     for ref in spec.get('refs',[]):
         node=SCHEMA['nodes'].get(ref,{})
@@ -62,6 +67,46 @@ def _nested_compatible(value,spec,*,element=False):
     return any(node.get('open') or node.get('native_index_signature') or set(actual)<=set(node['keys']) for node in candidates)
 
 
+def _shape_matches(value,shapes,*,missing=False,depth=0):
+    from .core import JS
+    if depth>40:return False
+    def match(shape):
+        if 'unresolved' in shape:return True
+        if value is None:return missing or shape.get('kind')=='null'
+        if 'literal' in shape:
+            literal=shape['literal']
+            return type(value) is type(literal) and value==literal or type(value) in (int,float) and type(literal) in (int,float) and value==literal
+        kind=shape.get('kind')
+        if kind=='number':return type(value) in (int,float) and math.isfinite(value)
+        if kind=='boolean':return type(value) is bool
+        if kind=='string':return isinstance(value,str)
+        if kind=='function':return isinstance(value,JS)
+        if 'record' in shape:return isinstance(value,Mapping) and all(isinstance(k,str) and _shape_matches(v,shape['record'],missing=missing,depth=depth+1) for k,v in value.items())
+        if 'array' in shape:
+            return isinstance(value,(list,tuple)) and all(_shape_matches(v,shape['array'],missing=missing,depth=depth+1) for v in value)
+        if 'tuple' in shape:
+            if not isinstance(value,(list,tuple)):return False
+            fields=shape['tuple'];minimum=sum(not f['optional'] and not f['rest'] for f in fields)
+            if len(value)<minimum or len(value)>len(fields) and not any(f['rest'] for f in fields):return False
+            for i,field in enumerate(fields):
+                if field['rest']:return _shape_matches(list(value[i:]),field['shapes'],missing=missing,depth=depth+1)
+                if i>=len(value):return field['optional']
+                if not _shape_matches(value[i],field['shapes'],missing=missing,depth=depth+1):return False
+            return True
+        if 'node' in shape:
+            node=SCHEMA['nodes'].get(shape['node'],{})
+            actual=value.native() if isinstance(value,Configuration) else value
+            if not isinstance(actual,Mapping):return False
+            if not node.get('open') and not node.get('native_index_signature') and set(actual)-set(node.get('keys',{})):return False
+            for key,v in actual.items():
+                expected=node.get('keys',{}).get(key,{})
+                nested=expected.get('accepted_shapes')
+                if v is not None and nested and not _shape_matches(v,nested,missing=missing or key in ('data','source','coord'),depth=depth+1):return False
+            return True
+        return False
+    return any(match(shape) for shape in shapes)
+
+
 def _configuration(name,values):
     from .core import JS
     rec=PUBLIC[name];out={}
@@ -82,7 +127,7 @@ def _configuration(name,values):
                 if any(not _nested_compatible(v,nested_spec,element=isinstance(value,(list,tuple))) for v in nested):raise TypeError(name+'.'+key+' requires a structurally compatible native configuration')
                 actual='boolean' if type(value) is bool else 'number' if isinstance(value,(int,float)) else 'string' if isinstance(value,str) else 'object' if isinstance(value,Configuration) else 'array' if isinstance(value,(list,tuple)) else 'function' if isinstance(value,JS) else 'other'
                 if isinstance(value,Mapping):
-                    if not all(isinstance(v,Configuration) for v in value.values()):raise TypeError(name+'.'+key+' requires typed nested values, not an opaque dictionary')
+                    if not any('record' in x for x in spec.get('accepted_shapes',[])) and not all(isinstance(v,Configuration) for v in value.values()):raise TypeError(name+'.'+key+' requires typed nested values, not an opaque dictionary')
                     actual='object'
                 domains=spec.get('value_domains',{})
                 if domains and not spec.get('any') and actual not in domains:raise TypeError(name+'.'+key+' native declared types: '+', '.join(sorted(domains)))
@@ -90,9 +135,9 @@ def _configuration(name,values):
                 if not spec.get('any') and kinds and actual not in kinds:raise TypeError(name+'.'+key+' expects '+', '.join(sorted(kinds)))
                 domain=spec.get('value_domains',{}).get(actual)
                 if domain is not None and value not in domain:raise ValueError(name+'.'+key+' native accepted values: '+repr(domain))
+                if spec.get('accepted_shapes') and not _shape_matches(value,spec['accepted_shapes'],missing=key in ('data','source','coord')):raise ValueError(name+'.'+key+' violates native union/array/tuple element types')
                 if actual=='number' and not math.isfinite(value):raise ValueError(name+'.'+key+' must be finite')
                 if key=='opacity' and actual=='number' and not 0<=value<=1:raise ValueError(name+'.opacity must be in [0,1]')
-                if name.endswith('LineStyle') and key=='type' and isinstance(value,str) and value not in ('solid','dashed','dotted'):raise ValueError(name+'.type requires solid, dashed, dotted or numeric dash lengths')
         out[key]=_freeze(value)
     if name=='SeriesStyle' and 'series' not in out:raise ValueError('SeriesStyle requires an exact id or unambiguous name')
     return out

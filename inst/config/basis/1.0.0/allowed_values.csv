@@ -27,3 +27,4 @@ vi:zoom,x
 vi:zoom,y
 vi:zoom,both
 vi:zoom,none
+common:series.emphasis.lineStyle.width,bolder

@@ -108,11 +108,11 @@ Adaptive by default. Native path: right. Native declaration: string|number. Omis
 \item{shading}{The coloring effect of 3D graphics in globe. The following three coloring methods are supported in echarts-gl:
 
 *   `'color'` Only display colors, not affected by other factors such as lighting.
-    
+
 *   `'lambert'` Through the classic \eqn{\backslash}[lambert\eqn{\backslash}] coloring, can express the light and dark that the light shows.
-    
+
 *   `'realistic'` Realistic rendering, combined with [light.ambientCubemap](option-gl.globe.md#light.ambientCubemap) and [postEffect](option-gl.globe.md#postEffect), can improve the quality and texture of the display. \eqn{\backslash}[Physical Based Rendering (PBR)\eqn{\backslash}] ([https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/](https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/)) is used in ECharts GL to represent realistic materials.
-    
+
 
 Here are the differences between different coloring effects.
 

@@ -45,6 +45,8 @@
   `XAxis3DStyle`=.pe_missing,
   `YAxis3DStyle`=.pe_missing,
   `ZAxis3DStyle`=.pe_missing,
+  `TreeSeriesVariant1BlurStyle`=.pe_missing,
+  `TreeSeriesVariant1EmphasisStyle`=.pe_missing,
   `ItemStyle`=.pe_missing,
   `SeriesLabelStyle`=.pe_missing,
   `LabelLineStyle`=.pe_missing,
@@ -54,6 +56,7 @@
   `MarkLineStyle`=.pe_missing,
   `MarkPointStyle`=.pe_missing,
   `RoamOptionMixinScaleLimitStyle`=.pe_missing,
+  `TreeSeriesVariant1SelectStyle`=.pe_missing,
   `SeriesTooltipStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
   `AxisStyle`=.pe_missing,
@@ -67,7 +70,6 @@
   `animationEasingUpdate`=.pe_missing,
   `animationThreshold`=.pe_missing,
   `blendMode`=.pe_missing,
-  `blur`=.pe_missing,
   `bottom`=.pe_missing,
   `calendarId`=.pe_missing,
   `calendarIndex`=.pe_missing,
@@ -82,7 +84,6 @@
   `dataGroupId`=.pe_missing,
   `edgeForkPosition`=.pe_missing,
   `edgeShape`=.pe_missing,
-  `emphasis`=.pe_missing,
   `expandAndCollapse`=.pe_missing,
   `hoverLayerThreshold`=.pe_missing,
   `initialTreeDepth`=.pe_missing,
@@ -101,7 +102,6 @@
   `right`=.pe_missing,
   `roam`=.pe_missing,
   `roamTrigger`=.pe_missing,
-  `select`=.pe_missing,
   `selectedMap`=.pe_missing,
   `selectedMode`=.pe_missing,
   `seriesLayoutBy`=.pe_missing,
@@ -166,6 +166,8 @@
 \item{XAxis3DStyle}{Typed XAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{YAxis3DStyle}{Typed YAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ZAxis3DStyle}{Typed ZAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreeSeriesVariant1BlurStyle}{Typed TreeSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreeSeriesVariant1EmphasisStyle}{Typed TreeSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LabelLineStyle}{Typed LabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -175,6 +177,7 @@
 \item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{RoamOptionMixinScaleLimitStyle}{Typed RoamOptionMixinScaleLimitStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreeSeriesVariant1SelectStyle}{Typed TreeSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AxisStyle}{Typed AxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -188,7 +191,6 @@
 \item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{bottom}{Canonical native bottom property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{calendarId}{Canonical native calendarId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{calendarIndex}{Canonical native calendarIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -203,7 +205,6 @@
 \item{dataGroupId}{Canonical native dataGroupId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{edgeForkPosition}{Canonical native edgeForkPosition property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{edgeShape}{Canonical native edgeShape property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{expandAndCollapse}{Canonical native expandAndCollapse property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{hoverLayerThreshold}{Canonical native hoverLayerThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{initialTreeDepth}{Canonical native initialTreeDepth property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -222,7 +223,6 @@
 \item{right}{Canonical native right property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{roam}{Canonical native roam property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{roamTrigger}{Canonical native roamTrigger property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}

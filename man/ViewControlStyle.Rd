@@ -14,7 +14,7 @@ As shown below：
 \item{animationEasingUpdate}{The easing effect for update transition animation. Native path: animationEasingUpdate. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{autoRotate}{Whether to enable the angle of view to automatically rotate around the object. Native path: autoRotate. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{autoRotateAfterStill}{The time interval for automatic rotation to resume after the mouse is still. Valid after opening [autoRotate](option-gl.series-map3D.md#viewControl.autoRotate). Native path: autoRotateAfterStill. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{autoRotateDirection}{The direction in which the object auto rotates. The default is `'cw'` means clockwise from top to bottom, and can also use `'ccw'` means counterclockwise from top to bottom. Native path: autoRotateDirection. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{autoRotateDirection}{The direction in which the object auto rotates. The default is `'cw'` means clockwise from top to bottom, and can also use `'ccw'` means counterclockwise from top to bottom. Native path: autoRotateDirection. Native declaration: string. Literal alternatives: \{"string": ["cw", "ccw"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{autoRotateSpeed}{The speed at which the object auto rotates. The unit is `angle/second`, the default is `10`, which is a turn of `36` seconds. Native path: autoRotateSpeed. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{beta}{The angle of view is around the y-axis, which is the angle of rotation from left to right. Native path: beta. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{center}{At the center of the angle of view, the rotation will also rotate around this center point. The default is `[0,0,0]`. Native path: center. Native declaration: Array. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
@@ -32,29 +32,29 @@ As shown below：
 \item{panMouseButton}{The mouse button used for panning operation supports:
 
 *   `'left'` left mouse button (default)
-    
-*   `'middle'` middle mouse button
-    
-*   `'right'` right mouse button
-    
 
-Note: If set to the right mouse button, the default context menu will be blocked. Native path: panMouseButton. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+*   `'middle'` middle mouse button
+
+*   `'right'` right mouse button
+
+
+Note: If set to the right mouse button, the default context menu will be blocked. Native path: panMouseButton. Native declaration: string. Literal alternatives: \{"string": ["left", "middle", "right"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{panSensitivity}{The sensitivity of the panning operation, the greater the value, the more sensitive. Supports the use of arrays to set the horizontal and vertical translation sensitivity.
 
 The default is `1`.
 
 Cannot pan after setting to `0`. Native path: panSensitivity. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{projection}{The way of projection, the default is `'perspective'` projection, also supports setting to `'orthogonal'` projection. Native path: projection. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{projection}{The way of projection, the default is `'perspective'` projection, also supports setting to `'orthogonal'` projection. Native path: projection. Native declaration: string. Literal alternatives: \{"string": ["perspective", "orthographic", "isometric"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{rotateMouseButton}{The mouse button used for the rotation operation supports:
 
 *   `'left'` left mouse button
-    
-*   `'middle'` middle mouse button (default)
-    
-*   `'right'` right mouse button
-    
 
-Note: If set to the right mouse button, the default context menu will be blocked. Native path: rotateMouseButton. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+*   `'middle'` middle mouse button (default)
+
+*   `'right'` right mouse button
+
+
+Note: If set to the right mouse button, the default context menu will be blocked. Native path: rotateMouseButton. Native declaration: string. Literal alternatives: \{"string": ["left", "middle", "right"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{rotateSensitivity}{The sensitivity of the rotation operation. The greater the value, the more sensitive. Supports the use of arrays to set the horizontal and vertical rotation sensitivity separately.
 
 The default is `1`.

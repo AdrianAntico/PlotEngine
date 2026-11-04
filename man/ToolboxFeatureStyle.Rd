@@ -7,12 +7,12 @@
 \item{emphasis}{Controls the native emphasis setting of ToolboxFeatureOption. Native path: emphasis. Native declaration: \{
         iconStyle?: IconStyle;
     \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{icon}{Controls the native icon setting of ToolboxFeatureOption. Native path: icon. Native declaration: string | Partial<Dictionary<string>>. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{icon}{Controls the native icon setting of ToolboxFeatureOption. Native path: icon. Native declaration: (string) | (Partial<Dictionary<string>>). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{iconStatus}{Controls the native icon status setting of ToolboxFeatureOption. Native path: iconStatus. Native declaration: Partial<Dictionary<DisplayState>>. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{iconStyle}{Controls the native icon style setting of ToolboxFeatureOption. Native path: iconStyle. Native declaration: IconStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{onclick}{Controls the native onclick setting of ToolboxFeatureOption. Native path: onclick. Native declaration: () => void. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{show}{Controls the native show setting of ToolboxFeatureOption. Native path: show. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{title}{Controls the native title setting of ToolboxFeatureOption. Native path: title. Native declaration: string | Partial<Dictionary<string>>. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{title}{Controls the native title setting of ToolboxFeatureOption. Native path: title. Native declaration: (string) | (Partial<Dictionary<string>>). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

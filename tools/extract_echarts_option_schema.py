@@ -504,10 +504,12 @@ def parse_declarations(text):
         parser = Parser(text)
         parser.pos = match.end()
         parser.skip_ws()
+        type_parameters=[]
         if parser.startswith("<"):
-            parser.read_balanced("<", ">")
+            type_parameters=[p.strip() for p in split_top(parser.read_balanced("<", ">")[1:-1],",")]
             parser.skip_ws()
         extends = []
+        extends_expressions=[]
         if kind == "interface" and parser.startswith("extends"):
             parser.pos += len("extends")
             start = parser.pos
@@ -533,6 +535,7 @@ def parse_declarations(text):
                 parser.pos += 1
             clause = text[start:parser.pos]
             for part in split_top(clause, ","):
+                extends_expressions.append(part.strip())
                 ref = base_name(part)
                 if ref:
                     extends.append(ref)
@@ -541,6 +544,8 @@ def parse_declarations(text):
             body = parser.read_balanced("{", "}")
             parsed = parse_object_body(body[1:-1], nodes, name)
             parsed["extends"] = extends
+            parsed["extends_expressions"] = extends_expressions
+            parsed["type_parameters"] = type_parameters
             if name in nodes and nodes[name].get("keys"):
                 nodes[name]["keys"].update(parsed["keys"])
                 nodes[name]["extends"].extend(extends)
@@ -582,7 +587,7 @@ def parse_declarations(text):
                     break
                 parser.pos += 1
             rhs = text[start:parser.pos].strip()
-            node = {"open": False, "keys": {}, "extends": [], "union": [], "alias": None, "rhs": rhs}
+            node = {"open": False, "keys": {}, "extends": [], "union": [], "alias": None, "rhs": rhs, "type_parameters": type_parameters}
             if "&" in rhs or rhs.startswith("{"):
                 members = split_top(rhs, "&")
                 for member in members:

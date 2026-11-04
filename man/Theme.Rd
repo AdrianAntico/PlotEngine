@@ -37,6 +37,9 @@
   `XAxis3DStyle`=.pe_missing,
   `YAxis3DStyle`=.pe_missing,
   `ZAxis3DStyle`=.pe_missing,
+  `LineSeriesVariant1AreaStyle`=.pe_missing,
+  `LineSeriesVariant1BlurStyle`=.pe_missing,
+  `LineSeriesVariant1EmphasisStyle`=.pe_missing,
   `LineEndLabelStyle`=.pe_missing,
   `ItemStyle`=.pe_missing,
   `SeriesLabelStyle`=.pe_missing,
@@ -45,9 +48,17 @@
   `MarkAreaStyle`=.pe_missing,
   `MarkLineStyle`=.pe_missing,
   `MarkPointStyle`=.pe_missing,
+  `LineSeriesVariant1SelectStyle`=.pe_missing,
   `SeriesTooltipStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
+  `BarSeriesVariant1BackgroundStyle`=.pe_missing,
+  `BarSeriesVariant1BlurStyle`=.pe_missing,
+  `BarSeriesVariant1EmphasisStyle`=.pe_missing,
   `BarSeriesLabelStyle`=.pe_missing,
+  `BarSeriesVariant1SelectStyle`=.pe_missing,
+  `ScatterSeriesVariant1BlurStyle`=.pe_missing,
+  `ScatterSeriesVariant1EmphasisStyle`=.pe_missing,
+  `ScatterSeriesVariant1SelectStyle`=.pe_missing,
   `GraphSeriesOptionBlurStyle`=.pe_missing,
   `GraphCategoryItemStyle`=.pe_missing,
   `GraphSeriesOptionCircularStyle`=.pe_missing,
@@ -59,28 +70,68 @@
   `GraphSeriesOptionSelectStyle`=.pe_missing,
   `CustomSeriesOptionEmphasisStyle`=.pe_missing,
   `LabelStyle`=.pe_missing,
+  `CustomSeriesVariant1SelectStyle`=.pe_missing,
+  `HeatmapSeriesVariant1BlurStyle`=.pe_missing,
+  `HeatmapSeriesVariant1EmphasisStyle`=.pe_missing,
+  `HeatmapSeriesVariant1SelectStyle`=.pe_missing,
+  `CandlestickSeriesVariant1BlurStyle`=.pe_missing,
+  `CandlestickSeriesVariant1EmphasisStyle`=.pe_missing,
+  `CandlestickSeriesVariant1SelectStyle`=.pe_missing,
+  `PieSeriesVariant1BlurStyle`=.pe_missing,
+  `PieSeriesVariant1EmphasisStyle`=.pe_missing,
   `PieItemStyle`=.pe_missing,
   `PieLabelStyle`=.pe_missing,
   `PieLabelLineStyle`=.pe_missing,
+  `PieSeriesVariant1SelectStyle`=.pe_missing,
+  `SankeySeriesVariant1BlurStyle`=.pe_missing,
+  `SankeySeriesVariant1EdgeLabelStyle`=.pe_missing,
   `SankeyEdgeItemStyle`=.pe_missing,
+  `SankeySeriesVariant1EmphasisStyle`=.pe_missing,
   `SankeyLevelStyle`=.pe_missing,
   `SankeyNodeItemStyle`=.pe_missing,
+  `SankeySeriesVariant1SelectStyle`=.pe_missing,
+  `TreeSeriesVariant1BlurStyle`=.pe_missing,
+  `TreeSeriesVariant1EmphasisStyle`=.pe_missing,
   `TreeSeriesLeavesStyle`=.pe_missing,
+  `TreeSeriesVariant1SelectStyle`=.pe_missing,
+  `TreemapSeriesVariant1BlurStyle`=.pe_missing,
+  `TreemapSeriesVariant1BreadcrumbStyle`=.pe_missing,
+  `TreemapSeriesVariant1EmphasisStyle`=.pe_missing,
   `TreemapSeriesLabelStyle`=.pe_missing,
   `TreemapSeriesLevelStyle`=.pe_missing,
+  `TreemapSeriesVariant1SelectStyle`=.pe_missing,
+  `SunburstSeriesVariant1BlurStyle`=.pe_missing,
+  `SunburstSeriesVariant1EmphasisStyle`=.pe_missing,
   `SunburstLabelStyle`=.pe_missing,
   `SunburstSeriesLevelStyle`=.pe_missing,
+  `SunburstSeriesVariant1SelectStyle`=.pe_missing,
+  `ParallelSeriesVariant1BlurStyle`=.pe_missing,
+  `ParallelSeriesVariant1EmphasisStyle`=.pe_missing,
   `ParallelAxisStyle`=.pe_missing,
+  `ParallelSeriesVariant1SelectStyle`=.pe_missing,
+  `FunnelSeriesVariant1BlurStyle`=.pe_missing,
+  `FunnelSeriesVariant1EmphasisStyle`=.pe_missing,
   `FunnelLabelStyle`=.pe_missing,
+  `FunnelSeriesVariant1SelectStyle`=.pe_missing,
   `AnchorStyle`=.pe_missing,
+  `GaugeSeriesVariant1AxisLabelStyle`=.pe_missing,
   `GaugeSeriesOptionAxisLineStyle`=.pe_missing,
   `GaugeSeriesOptionAxisTickStyle`=.pe_missing,
+  `GaugeSeriesVariant1BlurStyle`=.pe_missing,
   `DetailStyle`=.pe_missing,
+  `GaugeSeriesVariant1EmphasisStyle`=.pe_missing,
   `PointerStyle`=.pe_missing,
   `ProgressStyle`=.pe_missing,
+  `GaugeSeriesVariant1SelectStyle`=.pe_missing,
   `GaugeSeriesOptionSplitLineStyle`=.pe_missing,
   `TitleVariant1Style`=.pe_missing,
+  `BoxplotSeriesVariant1BlurStyle`=.pe_missing,
+  `BoxplotSeriesVariant1EmphasisStyle`=.pe_missing,
+  `BoxplotSeriesVariant1SelectStyle`=.pe_missing,
   `AreaStyle`=.pe_missing,
+  `RadarSeriesVariant1BlurStyle`=.pe_missing,
+  `RadarSeriesVariant1EmphasisStyle`=.pe_missing,
+  `RadarSeriesVariant1SelectStyle`=.pe_missing,
   `ComponentShadingMixinOptionColorMaterialStyle`=.pe_missing,
   `SurfaceSeriesOptionEquationStyle`=.pe_missing,
   `ComponentShadingMixinOptionHatchingMaterialStyle`=.pe_missing,
@@ -93,6 +144,9 @@
   `Bar3DSeriesOptionEmphasisStyle`=.pe_missing,
   `Bar3DSeriesOptionLabelStyle`=.pe_missing,
   `Lines3DSeriesOptionEffectStyle`=.pe_missing,
+  `EffectScatterSeriesVariant1BlurStyle`=.pe_missing,
+  `EffectScatterSeriesVariant1EmphasisStyle`=.pe_missing,
+  `EffectScatterSeriesVariant1SelectStyle`=.pe_missing,
   `animation`=.pe_missing,
   `animationDelay`=.pe_missing,
   `animationDelayUpdate`=.pe_missing,
@@ -101,9 +155,7 @@
   `animationEasing`=.pe_missing,
   `animationEasingUpdate`=.pe_missing,
   `animationThreshold`=.pe_missing,
-  `areaStyle`=.pe_missing,
   `blendMode`=.pe_missing,
-  `blur`=.pe_missing,
   `clip`=.pe_missing,
   `color`=.pe_missing,
   `colorBy`=.pe_missing,
@@ -114,7 +166,6 @@
   `coordinateSystemUsage`=.pe_missing,
   `cursor`=.pe_missing,
   `dataGroupId`=.pe_missing,
-  `emphasis`=.pe_missing,
   `hoverLayerThreshold`=.pe_missing,
   `labelLayout`=.pe_missing,
   `legendHoverLink`=.pe_missing,
@@ -125,7 +176,6 @@
   `progressiveChunkMode`=.pe_missing,
   `progressiveThreshold`=.pe_missing,
   `sampling`=.pe_missing,
-  `select`=.pe_missing,
   `selectedMap`=.pe_missing,
   `selectedMode`=.pe_missing,
   `seriesLayoutBy`=.pe_missing,
@@ -157,7 +207,6 @@
   `legacyViewCoordSysCenterBase`=.pe_missing,
   `options`=.pe_missing,
   `useUTC`=.pe_missing,
-  `backgroundStyle`=.pe_missing,
   `barCategoryGap`=.pe_missing,
   `barGap`=.pe_missing,
   `barMaxWidth`=.pe_missing,
@@ -200,10 +249,10 @@
   `top`=.pe_missing,
   `width`=.pe_missing,
   `zoom`=.pe_missing,
+  `blur`=.pe_missing,
   `itemPayload`=.pe_missing,
   `renderItem`=.pe_missing,
   `blurSize`=.pe_missing,
-  `itemStyle`=.pe_missing,
   `maxOpacity`=.pe_missing,
   `minOpacity`=.pe_missing,
   `pointSize`=.pe_missing,
@@ -222,7 +271,6 @@
   `showEmptyCircle`=.pe_missing,
   `startAngle`=.pe_missing,
   `stillShowZeroSum`=.pe_missing,
-  `edgeLabel`=.pe_missing,
   `layoutIterations`=.pe_missing,
   `nodeAlign`=.pe_missing,
   `nodeGap`=.pe_missing,
@@ -232,7 +280,6 @@
   `edgeShape`=.pe_missing,
   `expandAndCollapse`=.pe_missing,
   `initialTreeDepth`=.pe_missing,
-  `breadcrumb`=.pe_missing,
   `childrenVisibleMin`=.pe_missing,
   `clipWindow`=.pe_missing,
   `colorAlpha`=.pe_missing,
@@ -261,14 +308,15 @@
   `maxSize`=.pe_missing,
   `min`=.pe_missing,
   `minSize`=.pe_missing,
-  `axisLabel`=.pe_missing,
   `splitNumber`=.pe_missing,
   `boxWidth`=.pe_missing,
   `radarId`=.pe_missing,
   `radarIndex`=.pe_missing,
   `dataShape`=.pe_missing,
+  `emphasis`=.pe_missing,
   `grid3DIndex`=.pe_missing,
   `parametric`=.pe_missing,
+  `select`=.pe_missing,
   `shading`=.pe_missing,
   `geo3DIndex`=.pe_missing,
   `globeIndex`=.pe_missing,
@@ -316,6 +364,9 @@
 \item{XAxis3DStyle}{Typed XAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{YAxis3DStyle}{Typed YAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ZAxis3DStyle}{Typed ZAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1AreaStyle}{Typed LineSeriesVariant1AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1BlurStyle}{Typed LineSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1EmphasisStyle}{Typed LineSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineEndLabelStyle}{Typed LineEndLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -324,9 +375,17 @@
 \item{MarkAreaStyle}{Typed MarkAreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LineSeriesVariant1SelectStyle}{Typed LineSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1BackgroundStyle}{Typed BarSeriesVariant1BackgroundStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1BlurStyle}{Typed BarSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1EmphasisStyle}{Typed BarSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{BarSeriesLabelStyle}{Typed BarSeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BarSeriesVariant1SelectStyle}{Typed BarSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ScatterSeriesVariant1BlurStyle}{Typed ScatterSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ScatterSeriesVariant1EmphasisStyle}{Typed ScatterSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ScatterSeriesVariant1SelectStyle}{Typed ScatterSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{GraphSeriesOptionBlurStyle}{Typed GraphSeriesOptionBlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{GraphCategoryItemStyle}{Typed GraphCategoryItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{GraphSeriesOptionCircularStyle}{Typed GraphSeriesOptionCircularStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -338,28 +397,68 @@
 \item{GraphSeriesOptionSelectStyle}{Typed GraphSeriesOptionSelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{CustomSeriesOptionEmphasisStyle}{Typed CustomSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LabelStyle}{Typed LabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{CustomSeriesVariant1SelectStyle}{Typed CustomSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{HeatmapSeriesVariant1BlurStyle}{Typed HeatmapSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{HeatmapSeriesVariant1EmphasisStyle}{Typed HeatmapSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{HeatmapSeriesVariant1SelectStyle}{Typed HeatmapSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{CandlestickSeriesVariant1BlurStyle}{Typed CandlestickSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{CandlestickSeriesVariant1EmphasisStyle}{Typed CandlestickSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{CandlestickSeriesVariant1SelectStyle}{Typed CandlestickSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{PieSeriesVariant1BlurStyle}{Typed PieSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{PieSeriesVariant1EmphasisStyle}{Typed PieSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PieItemStyle}{Typed PieItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PieLabelStyle}{Typed PieLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PieLabelLineStyle}{Typed PieLabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{PieSeriesVariant1SelectStyle}{Typed PieSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SankeySeriesVariant1BlurStyle}{Typed SankeySeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SankeySeriesVariant1EdgeLabelStyle}{Typed SankeySeriesVariant1EdgeLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SankeyEdgeItemStyle}{Typed SankeyEdgeItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SankeySeriesVariant1EmphasisStyle}{Typed SankeySeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SankeyLevelStyle}{Typed SankeyLevelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SankeyNodeItemStyle}{Typed SankeyNodeItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SankeySeriesVariant1SelectStyle}{Typed SankeySeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreeSeriesVariant1BlurStyle}{Typed TreeSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreeSeriesVariant1EmphasisStyle}{Typed TreeSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{TreeSeriesLeavesStyle}{Typed TreeSeriesLeavesStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreeSeriesVariant1SelectStyle}{Typed TreeSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreemapSeriesVariant1BlurStyle}{Typed TreemapSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreemapSeriesVariant1BreadcrumbStyle}{Typed TreemapSeriesVariant1BreadcrumbStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreemapSeriesVariant1EmphasisStyle}{Typed TreemapSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{TreemapSeriesLabelStyle}{Typed TreemapSeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{TreemapSeriesLevelStyle}{Typed TreemapSeriesLevelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TreemapSeriesVariant1SelectStyle}{Typed TreemapSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SunburstSeriesVariant1BlurStyle}{Typed SunburstSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SunburstSeriesVariant1EmphasisStyle}{Typed SunburstSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SunburstLabelStyle}{Typed SunburstLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SunburstSeriesLevelStyle}{Typed SunburstSeriesLevelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SunburstSeriesVariant1SelectStyle}{Typed SunburstSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ParallelSeriesVariant1BlurStyle}{Typed ParallelSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ParallelSeriesVariant1EmphasisStyle}{Typed ParallelSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ParallelAxisStyle}{Typed ParallelAxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ParallelSeriesVariant1SelectStyle}{Typed ParallelSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{FunnelSeriesVariant1BlurStyle}{Typed FunnelSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{FunnelSeriesVariant1EmphasisStyle}{Typed FunnelSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{FunnelLabelStyle}{Typed FunnelLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{FunnelSeriesVariant1SelectStyle}{Typed FunnelSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AnchorStyle}{Typed AnchorStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GaugeSeriesVariant1AxisLabelStyle}{Typed GaugeSeriesVariant1AxisLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{GaugeSeriesOptionAxisLineStyle}{Typed GaugeSeriesOptionAxisLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{GaugeSeriesOptionAxisTickStyle}{Typed GaugeSeriesOptionAxisTickStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GaugeSeriesVariant1BlurStyle}{Typed GaugeSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{DetailStyle}{Typed DetailStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GaugeSeriesVariant1EmphasisStyle}{Typed GaugeSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{PointerStyle}{Typed PointerStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ProgressStyle}{Typed ProgressStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{GaugeSeriesVariant1SelectStyle}{Typed GaugeSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{GaugeSeriesOptionSplitLineStyle}{Typed GaugeSeriesOptionSplitLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{TitleVariant1Style}{Typed TitleVariant1Style configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BoxplotSeriesVariant1BlurStyle}{Typed BoxplotSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BoxplotSeriesVariant1EmphasisStyle}{Typed BoxplotSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{BoxplotSeriesVariant1SelectStyle}{Typed BoxplotSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AreaStyle}{Typed AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{RadarSeriesVariant1BlurStyle}{Typed RadarSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{RadarSeriesVariant1EmphasisStyle}{Typed RadarSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{RadarSeriesVariant1SelectStyle}{Typed RadarSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ComponentShadingMixinOptionColorMaterialStyle}{Typed ComponentShadingMixinOptionColorMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SurfaceSeriesOptionEquationStyle}{Typed SurfaceSeriesOptionEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ComponentShadingMixinOptionHatchingMaterialStyle}{Typed ComponentShadingMixinOptionHatchingMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -372,6 +471,9 @@
 \item{Bar3DSeriesOptionEmphasisStyle}{Typed Bar3DSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Bar3DSeriesOptionLabelStyle}{Typed Bar3DSeriesOptionLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Lines3DSeriesOptionEffectStyle}{Typed Lines3DSeriesOptionEffectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{EffectScatterSeriesVariant1BlurStyle}{Typed EffectScatterSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{EffectScatterSeriesVariant1EmphasisStyle}{Typed EffectScatterSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{EffectScatterSeriesVariant1SelectStyle}{Typed EffectScatterSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{animation}{Canonical native animation property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationDelay}{Canonical native animationDelay property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationDelayUpdate}{Canonical native animationDelayUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -380,9 +482,7 @@
 \item{animationEasing}{Canonical native animationEasing property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{areaStyle}{Canonical native areaStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{color}{Canonical native color property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{colorBy}{Canonical native colorBy property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -393,7 +493,6 @@
 \item{coordinateSystemUsage}{Canonical native coordinateSystemUsage property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{cursor}{Canonical native cursor property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{dataGroupId}{Canonical native dataGroupId property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{hoverLayerThreshold}{Canonical native hoverLayerThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{labelLayout}{Canonical native labelLayout property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legendHoverLink}{Canonical native legendHoverLink property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -404,7 +503,6 @@
 \item{progressiveChunkMode}{Canonical native progressiveChunkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{progressiveThreshold}{Canonical native progressiveThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{sampling}{Canonical native sampling property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -436,7 +534,6 @@
 \item{legacyViewCoordSysCenterBase}{Canonical native legacyViewCoordSysCenterBase property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{options}{Canonical native options property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{useUTC}{Canonical native useUTC property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{backgroundStyle}{Canonical native backgroundStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barCategoryGap}{Canonical native barCategoryGap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barGap}{Canonical native barGap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{barMaxWidth}{Canonical native barMaxWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -479,10 +576,10 @@
 \item{top}{Canonical native top property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{width}{Existing host width, in pixels or a supported CSS measure.}
 \item{zoom}{Canonical native zoom property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{itemPayload}{Canonical native itemPayload property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{renderItem}{Canonical native renderItem property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blurSize}{Canonical native blurSize property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{itemStyle}{Canonical native itemStyle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{maxOpacity}{Canonical native maxOpacity property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{minOpacity}{Canonical native minOpacity property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{pointSize}{Canonical native pointSize property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -501,7 +598,6 @@
 \item{showEmptyCircle}{Canonical native showEmptyCircle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{startAngle}{Canonical native startAngle property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{stillShowZeroSum}{Canonical native stillShowZeroSum property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{edgeLabel}{Canonical native edgeLabel property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{layoutIterations}{Canonical native layoutIterations property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{nodeAlign}{Canonical native nodeAlign property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{nodeGap}{Canonical native nodeGap property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -511,7 +607,6 @@
 \item{edgeShape}{Canonical native edgeShape property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{expandAndCollapse}{Canonical native expandAndCollapse property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{initialTreeDepth}{Canonical native initialTreeDepth property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{breadcrumb}{Canonical native breadcrumb property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{childrenVisibleMin}{Canonical native childrenVisibleMin property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clipWindow}{Canonical native clipWindow property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{colorAlpha}{Canonical native colorAlpha property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -540,14 +635,15 @@
 \item{maxSize}{Canonical native maxSize property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{min}{Canonical native min property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{minSize}{Canonical native minSize property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{axisLabel}{Canonical native axisLabel property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{splitNumber}{Canonical native splitNumber property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{boxWidth}{Canonical native boxWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{radarId}{Canonical native radarId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{radarIndex}{Canonical native radarIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{dataShape}{Canonical native dataShape property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{grid3DIndex}{Canonical native grid3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{parametric}{Canonical native parametric property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{shading}{Canonical native shading property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{geo3DIndex}{Canonical native geo3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{globeIndex}{Canonical native globeIndex property; accepted declaration and applicability come from the pinned ECharts authority.}

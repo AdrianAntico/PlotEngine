@@ -8,7 +8,7 @@
 \item{emphasis}{Controls the native emphasis setting of ToolboxDataZoomFeatureOption. Native path: emphasis. Native declaration: \{
         iconStyle?: IconStyle;
     \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{filterMode}{Controls the native filter mode setting of ToolboxDataZoomFeatureOption. Native path: filterMode. Native declaration: 'filter' | 'weakFilter' | 'empty' | 'none'. Literal alternatives: \{"string": ["filter", "weakFilter", "empty", "none"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{filterMode}{Controls the native filter mode setting of ToolboxDataZoomFeatureOption. Native path: filterMode. Native declaration: ('filter') | ('weakFilter') | ('empty') | ('none'). Literal alternatives: \{"string": ["filter", "weakFilter", "empty", "none"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{icon}{Controls the native icon setting of ToolboxDataZoomFeatureOption. Native path: icon. Native declaration: \{
         [key in IconType$1]?: string;
     \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}

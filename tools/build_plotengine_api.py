@@ -15,15 +15,22 @@ def union_properties(node_names):
   for k,spec in nodes[n].get('keys',{}).items():
    if k not in result:result[k]=dict(spec);continue
    old=result[k];merged=dict(old)
-   for field in ('kinds','refs','nested_kinds','nested_refs'):merged[field]=list(dict.fromkeys(old.get(field,[])+spec.get(field,[])))
+   for field in ('kinds','refs','array_kinds','array_refs','nested_kinds','nested_refs'):merged[field]=list(dict.fromkeys(old.get(field,[])+spec.get(field,[])))
    for field in ('any','array','nested'):merged[field]=bool(old.get(field) or spec.get(field))
    domains={}
    for kind in sorted(set(old.get('value_domains',{}))|set(spec.get('value_domains',{}))):
     a=old.get('value_domains',{}).get(kind);b=spec.get('value_domains',{}).get(kind)
     domains[kind]=None if (kind in old.get('value_domains',{}) and a is None) or (kind in spec.get('value_domains',{}) and b is None) else list(dict.fromkeys((a or [])+(b or [])))
-   merged['value_domains']=domains;result[k]=merged
+   merged['value_domains']=domains
+   child_nodes=list(dict.fromkeys([v for v in [old.get('node'),spec.get('node')] if v]))
+   merged['refs']=list(dict.fromkeys(merged.get('refs',[])+child_nodes))
+   if len([n for n in merged['refs'] if nodes.get(n,{}).get('keys')])>1:merged.pop('node',None)
+   if old.get('accepted_shapes') or spec.get('accepted_shapes'):
+    combined=old.get('accepted_shapes',[])+spec.get('accepted_shapes',[])
+    merged['accepted_shapes']=list({json.dumps(x,sort_keys=True):x for x in combined}.values())
+   result[k]=merged
  return result
-axis_names=[x for x in ['XAxisOption','YAxisOption','RadiusAxisOption','AngleAxisOption','SingleAxisOption','ParallelAxisOption','XAxis3DOption','YAxis3DOption','ZAxis3DOption'] if x in nodes]
+axis_names=[x for x in ['XAXisOption','YAXisOption','RadiusAxisOption','AngleAxisOption','SingleAxisOption','ParallelAxisOption','XAxis3DOption','YAxis3DOption','ZAxis3DOption'] if x in nodes]
 nodes['PlotEngineAxisOption']={'keys':union_properties(axis_names),'open':False,'public_projection_of':axis_names}
 preferred['PlotEngineAxisOption']='AxisStyle'
 used={v:k for k,v in preferred.items()};names=dict(preferred)
@@ -89,5 +96,5 @@ for name,rec in public.items():
   detail+=' Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.'
   rd.append('\\item{'+rd_escape(k)+'}{'+rd_escape(detail)+'}')
  rd+=['}','\\value{An immutable typed PlotEngine configuration value.}','\\seealso{\\code{Update}, \\code{Lines}}']
- (helpdir/(name+'.Rd')).write_text('\n'.join(rd)+'\n',encoding='utf-8',newline='\n')
+ (helpdir/(name+'.Rd')).write_text('\n'.join(line.rstrip() for line in '\n'.join(rd).splitlines())+'\n',encoding='utf-8',newline='\n')
 print('Generated',len(exports),'configuration constructors and',len(audit),'explicit formal mappings')

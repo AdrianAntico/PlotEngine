@@ -9,7 +9,7 @@
 \item{id}{Controls the native id setting of OptionDataItem. Native path: id. Native declaration: OptionId. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{name}{Controls the native name setting of OptionDataItem. Native path: name. Native declaration: OptionName. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{selected}{Controls the native selected setting of OptionDataItem. Native path: selected. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{value}{Controls the native value setting of OptionDataItem. Native path: value. Native declaration: T[] | T. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{value}{Controls the native value setting of OptionDataItem. Native path: value. Native declaration: ((OptionDataValue)[]) | (OptionDataValue). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}
