@@ -938,7 +938,7 @@
   ref_text<-.vi_reference_text(s$markLine$data[[1]]$xAxis)
   sub<-if(is.list(option$title)) option$title$subtext else NULL
   if(!is.null(ref_text)&&is.character(sub)&&length(sub)==1L&&!is.na(sub)&&!grepl("Reference", sub, fixed=TRUE)) {
-   out$title$subtext<-paste0(sub, " · Reference ", ref_text)
+   out$title$subtext<-paste0(sub, " Â· Reference ", ref_text)
    out$title$subtextStyle<-list(fontSize=13, fontWeight="500", color=geo_quiet, width=560, overflow="break")
   }
  }
@@ -1105,7 +1105,9 @@
   if(isTRUE(plate)&&!.vi_media_width(out$media, 980)) out$media<-c(list(list(query=list(maxWidth=980), option=list(grid=list(right=28, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"), graphic=list()))), if(is.list(out$media)) out$media else list())
   if(isTRUE(plate)) {
    defaults<-which(vapply(out$media,function(m)is.null(m$query)||!length(m$query),logical(1)))
-   fallback<-list(option=list(grid=data.table::copy(out$grid),graphic=data.table::copy(out$graphic)))
+   # Queryless native media defaults need the canonical graphic component.
+   # Element shorthand is not expanded on this native default-media path.
+   fallback<-list(option=list(grid=data.table::copy(out$grid),graphic=list(elements=data.table::copy(out$graphic))))
    if(!length(defaults))out$media<-c(out$media,list(fallback)) else for(i in defaults)
     if(setequal(names(out$media[[i]]$option),c('grid','graphic')))out$media[[i]]<-fallback
   }

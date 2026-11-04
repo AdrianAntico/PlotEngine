@@ -61,7 +61,7 @@ test_that('generated Forest media restores its inspector space and keeps native 
   c<-Forest(d,label='term',estimate='estimate',lower='lower',upper='upper',theme=theme)
   o<-PlotOption(c);fallback<-Filter(function(m)is.null(m$query)||!length(m$query),o$media)
   expect_length(fallback,1L);expect_identical(fallback[[1]]$option$grid$right,o$grid$right)
-  expect_identical(fallback[[1]]$option$graphic,o$graphic)
+  expect_identical(fallback[[1]]$option$graphic$elements,o$graphic)
   edited<-Update(c,GridStyle=GridStyle(right=72));eo<-PlotOption(edited)
   expect_identical(eo$grid$right,72)
   expect_true(all(vapply(eo$media,function(m)identical(m$option$grid$right,72),logical(1))))

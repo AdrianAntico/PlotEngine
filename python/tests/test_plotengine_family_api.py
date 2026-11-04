@@ -109,7 +109,7 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
     width=option['graphic'][0]['children'][0]['shape']['width']
     assert option['grid']['right']>=width+40
     fallback=next(m['option'] for m in option['media'] if not m.get('query'))
-    assert fallback['grid']['right']==option['grid']['right'] and fallback['graphic']==option['graphic']
+    assert fallback['grid']['right']==option['grid']['right'] and fallback['graphic']=={'elements':option['graphic']}
     assert any((m.get('option',{}).get('graphic')==[]) for m in option['media'])
     changed=pe.Update(c,TitleStyle=pe.TitleStyle(text='Supplied bounds'))
     assert pe.PlotOption(changed)['grid']['right']>=width+40
@@ -121,4 +121,4 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
     assert pe.PlotOption(pe.Open(path))==pe.PlotOption(changed)
     assert changed.data().equals(d)
     switched=pe.Update(c,theme='copper');o=pe.PlotOption(switched)
-    assert next(m['option'] for m in o['media'] if not m.get('query'))['graphic']==o['graphic']
+    assert next(m['option'] for m in o['media'] if not m.get('query'))['graphic']=={'elements':o['graphic']}

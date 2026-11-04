@@ -522,7 +522,9 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             drop=dict(query=dict(maxWidth=980), option=dict(grid=dict(right=28, containLabel=True), graphic=[]))
             out['media']=[drop]+existing
         defaults=[i for i,item in enumerate(out['media']) if isinstance(item,dict) and not item.get('query')]
-        fallback=dict(option=dict(grid=deepcopy(out['grid']),graphic=deepcopy(out['graphic'])))
+        # Queryless native media defaults do not expand graphic-element shorthand.
+        # Supply an explicit component so its elements survive native merging.
+        fallback=dict(option=dict(grid=deepcopy(out['grid']),graphic=dict(elements=deepcopy(out['graphic']))))
         if not defaults:
             # Native media does not restore every unmatched field implicitly.
             out['media'].append(fallback)
