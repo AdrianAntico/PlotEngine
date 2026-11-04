@@ -1,7 +1,8 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("named legend navigation resets generated opposing anchors", {
  d<-data.frame(x=1:120,observed=as.numeric((1:120)%%17),supplied=as.numeric((1:120)%%11))
  for(theme in c("nocturne","studio")) {
-  c<-Lines(data=d,x="x",y=c("observed","supplied"),theme=theme);original<-vi_plot_option(c)
+  c<-.pe_family_engines$Lines(data=d,x="x",y=c("observed","supplied"),theme=theme);original<-vi_plot_option(c)
   for(position in c("bottom","left","right","top","bottom")) {
    c<-vi_customize(c,legend=position);o<-vi_plot_option(c);l<-o$legend
    expect_true(l$show)
@@ -23,7 +24,7 @@ test_that("named legend navigation resets generated opposing anchors", {
 
 test_that("bottom legends and dense native navigation have separate lanes", {
  d<-data.frame(x=1:300,y=as.numeric((1:300)%%19),z=as.numeric((1:300)%%13))
- q<-Lines(data=d,x="x",y=c("y","z"),theme="nocturne",legend="bottom",zoom=TRUE)
+ q<-.pe_family_engines$Lines(data=d,x="x",y=c("y","z"),theme="nocturne",legend="bottom",zoom=TRUE)
  o<-vi_plot_option(q);expect_identical(o$legend$top,"auto");expect_identical(o$legend$bottom,50)
  z<-vi_customize(q,native=list(legend=list(bottom=7,top="auto")))
  expect_identical(vi_plot_option(z)$legend$bottom,7)

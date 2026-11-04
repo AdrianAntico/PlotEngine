@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("representation policy and data-check ownership are public", {
   policy <- vi_representation_policy()
   expect_true(all(c("authoritative", "transmitted", "display") %in% policy$layer))
@@ -16,7 +17,7 @@ test_that("representation policy and data-check ownership are public", {
 test_that("prepared values stay put and non-finite transmission is refused", {
   dt <- data.table::data.table(x = 1:3, y = c(1, NA_real_, -0))
   before <- data.table::copy(dt)
-  chart <- Lines(dt, x = "x", y = "y", title = "Gap policy")
+  chart <- .pe_family_engines$Lines(dt, x = "x", y = "y", title = "Gap policy")
   expect_identical(dt, before)
   expect_true(anyNA(chart$prepared$data$y))
   expect_identical(sprintf("%a", chart$prepared$data$y[[3L]]), sprintf("%a", -0))
@@ -25,7 +26,7 @@ test_that("prepared values stay put and non-finite transmission is refused", {
   expect_match(wire, "null", fixed = TRUE)
   bad <- data.table::data.table(x = 1:2, y = c(1, Inf))
   snapshot <- data.table::copy(bad)
-  held <- Lines(bad, x = "x", y = "y", title = "Inf policy")
+  held <- .pe_family_engines$Lines(bad, x = "x", y = "y", title = "Inf policy")
   expect_identical(bad, snapshot)
   expect_identical(held$prepared$data$y, c(1, Inf))
   expect_error(vi_render(held), "cannot be JSON numbers")

@@ -1,9 +1,10 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("named bento spans and responsive placement preserve scientific children", {
  d<-data.table::data.table(id=letters[1:4],x=c(-0,1+2^-52,2,3),y=c(2,NA,4,3),facet=c("A","A","B","B"))
- a<-Lines(data=d,x="x",y="y",title="Signal")
- b<-Points(data=d,x="x",y="y",title="Relation")
- inner<-Display(first=a,second=b,columns=2)
- w<-Display(main=a,support=inner,detail=b,layout=c("main main support","main main detail"),
+ a<-.pe_family_engines$Lines(data=d,x="x",y="y",title="Signal")
+ b<-.pe_family_engines$Points(data=d,x="x",y="y",title="Relation")
+ inner<-.pe_display_engine(first=a,second=b,columns=2)
+ w<-.pe_display_engine(main=a,support=inner,detail=b,layout=c("main main support","main main detail"),
   widths=c(1,1,1),breakpoints=list("900"=c("main support","main detail")))
  expect_identical(vi_layout_inspect(w)$layout$ids,c("main","support","detail"))
  positions<-PlotEngine:::.vi_layout_diagram(w$layout_options$layout,w$layout_options$ids)$positions
@@ -29,18 +30,18 @@ test_that("named bento spans and responsive placement preserve scientific childr
  expect_identical(shared$panels[[1]]$chart$prepared$data,a$prepared$data)
 })
 test_that("malformed placements refuse without blank successful panels",{
- d<-data.table::data.table(x=1:3,y=3:1);a<-Lines(data=d,x="x",y="y")
+ d<-data.table::data.table(x=1:3,y=3:1);a<-.pe_family_engines$Lines(data=d,x="x",y="y")
  bad<-list(list(layout=c("main side","main main")),list(layout="main main"),
   list(layout="main unknown"),list(layout=c("main side","main")),
   list(widths=c(1,2)),list(layout="main side",widths=1),
   list(layout="main side",widths=c(1,Inf)),list(ids=c("x","x")),
   list(gap=NaN),list(row_height=10),list(breakpoints=list("900"="main main")))
- for(args in bad)expect_error(do.call(Display,c(list(main=a,side=a),args)),"VI_LAYOUT|CSS length")
- expect_error(vi_edit_view(Display(main=a),view="absent",title="no"),"VI_LAYOUT")
+ for(args in bad)expect_error(do.call(.pe_display_engine,c(list(main=a,side=a),args)),"VI_LAYOUT|CSS length")
+ expect_error(vi_edit_view(.pe_display_engine(main=a),view="absent",title="no"),"VI_LAYOUT")
 })
 test_that("grouped display reuses observed partitions and layout ids",{
  d<-data.table::data.table(x=c(-0,1+2^-52,2,3),y=c(2,3,4,NA),g=c("A","A","B","B"))
- f<-Lines(data=d,x="x",y="y",group="g",display=list(type="grid",columns=2))
+ f<-.pe_family_engines$Lines(data=d,x="x",y="y",group="g",display=list(type="grid",columns=2))
  expect_length(f$panels,2)
  expect_equal(vi_layout_inspect(f)$layout$ids,c("A","B"))
  expect_equal(sum(vapply(f$panels,function(p)nrow(p$chart$prepared$data),1L)),4)
@@ -53,9 +54,9 @@ test_that("grouped display reuses observed partitions and layout ids",{
 
 test_that("legacy numeric leaf selectors traverse nested tabs inside named boards",{
  d<-data.table::data.table(x=1:3,y=3:1)
- a<-Lines(data=d,x="x",y="y",title="A")
- b<-Points(data=d,x="x",y="y",title="B")
- w<-Display(main=a,detail=vi_tabs(list(a,b)))
+ a<-.pe_family_engines$Lines(data=d,x="x",y="y",title="A")
+ b<-.pe_family_engines$Points(data=d,x="x",y="y",title="B")
+ w<-.pe_display_engine(main=a,detail=vi_tabs(list(a,b)))
  e<-vi_edit_view(w,3,title="Last")
  expect_identical(e$panels[[1]],w$panels[[1]])
  expect_identical(e$panels[[2]]$chart$widgets[[1]],w$panels[[2]]$chart$widgets[[1]])
@@ -63,16 +64,16 @@ test_that("legacy numeric leaf selectors traverse nested tabs inside named board
 })
 
 test_that("explicit aspect viewports preserve chart-owned axes",{
- d<-data.table::data.table(x=1:3,y=3:1);a<-Lines(data=d,x="x",y="y")
- w<-Display(main=a,aspects=list(main=1))
+ d<-data.table::data.table(x=1:3,y=3:1);a<-.pe_family_engines$Lines(data=d,x="x",y="y")
+ w<-.pe_display_engine(main=a,aspects=list(main=1))
  expect_identical(w$panels[[1]]$chart,a)
  expect_match(as.character(htmltools::as.tags(vi_board_html(w))),"aspect-ratio:1")
- expect_error(Display(main=a,aspects=list(absent=1)),"VI_LAYOUT")
+ expect_error(.pe_display_engine(main=a,aspects=list(absent=1)),"VI_LAYOUT")
 })
 
 test_that("live placement sends no scientific payload and retains native identities", {
  d<-data.table::data.table(x=1:3,y=c(-0,1+2^-52,2))
- w<-Display(main=Lines(data=d,x="x",y="y"),side=Points(data=d,x="x",y="y"))
+ w<-.pe_display_engine(main=.pe_family_engines$Lines(data=d,x="x",y="y"),side=.pe_family_engines$Points(data=d,x="x",y="y"))
  messages<-list();session<-list(sendCustomMessage=function(type,message)messages[[length(messages)+1]]<<-list(type=type,message=message),input=list())
  out<-vi_relayout(w,layout="main main side",session=session)
  expect_identical(out$layout_id,w$layout_id)
@@ -91,8 +92,8 @@ test_that("live placement sends no scientific payload and retains native identit
 
 test_that("nested live placement uses stable public paths", {
  d<-data.table::data.table(x=1:3,y=2:4)
- a<-Lines(data=d,x="x",y="y")
- w<-Display(main=a,support=Display(first=a,second=a,columns=2))
+ a<-.pe_family_engines$Lines(data=d,x="x",y="y")
+ w<-.pe_display_engine(main=a,support=.pe_display_engine(first=a,second=a,columns=2))
  messages<-list();session<-list(sendCustomMessage=function(type,message)messages[[length(messages)+1]]<<-message)
  out<-vi_relayout(w,view="support",columns=1,gap=12,session=session)
  expect_identical(out$panels[[1]],w$panels[[1]])

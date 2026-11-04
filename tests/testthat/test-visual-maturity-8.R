@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 axis_of <- function(z) if (is.null(names(z))) z[[1L]] else z
 media_at <- function(option, width) {
   option$media[[which(vapply(option$media, function(m) identical(m$query$maxWidth, width), logical(1)))]]
@@ -7,7 +8,7 @@ test_that("dark canvases lift shared ink and keep explicit colors and encodings"
   rows <- data.frame(region = c("North", "South"), orders = c(42, 68))
   nocturne <- vi_design_inspect(vi_designs(),"nocturne")$native
   contrast <- function(ink,paper){a<-PlotEngine:::.vi_hex_luminance(ink);b<-PlotEngine:::.vi_hex_luminance(paper);(max(a,b)+.05)/(min(a,b)+.05)}
-  dark <- vi_plot_option(Bars(rows, "region", "orders", title = "Orders", y_label = "orders", background = "#0f172a"))
+  dark <- vi_plot_option(.pe_family_engines$Bars(rows, "region", "orders", title = "Orders", y_label = "orders", background = "#0f172a"))
   expect_identical(axis_of(dark$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
   expect_identical(axis_of(dark$yAxis)$nameTextStyle$color, nocturne$yAxis$nameTextStyle$color)
   expect_identical(dark$title$textStyle$color, nocturne$textStyle$color)
@@ -20,32 +21,32 @@ test_that("dark canvases lift shared ink and keep explicit colors and encodings"
   expect_gte(contrast(dark$tooltip$textStyle$color,dark$tooltip$backgroundColor),4.5)
   expect_true("axisLabel" %in% names(dark$yAxis) || "axisLabel" %in% names(dark$yAxis[[1L]]))
 
-  light <- vi_plot_option(Bars(rows, "region", "orders", title = "Orders", y_label = "orders"))
+  light <- vi_plot_option(.pe_family_engines$Bars(rows, "region", "orders", title = "Orders", y_label = "orders"))
   expect_identical(axis_of(light$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
   expect_identical(light$series[[1]]$select$itemStyle,nocturne$bar$select$itemStyle)
 
-  held <- vi_plot_option(Bars(rows, "region", "orders", background = "#0f172a", foreground = "#18263b"))
+  held <- vi_plot_option(.pe_family_engines$Bars(rows, "region", "orders", background = "#0f172a", foreground = "#18263b"))
   expect_identical(axis_of(held$yAxis)$axisLabel$color, "#18263b")
 
-  native <- vi_plot_option(Bars(
+  native <- vi_plot_option(.pe_family_engines$Bars(
     rows, "region", "orders", background = "#0f172a",
     native = list(yAxis = list(axisLabel = list(color = "#22c55e")))
   ))
   expect_identical(axis_of(native$yAxis)$axisLabel$color, "#22c55e")
 
-  encoded <- vi_plot_option(Bars(rows, "region", "orders", background = "#0f172a", palette = c("#38bdf8", "#e07a2f")))
+  encoded <- vi_plot_option(.pe_family_engines$Bars(rows, "region", "orders", background = "#0f172a", palette = c("#38bdf8", "#e07a2f")))
   expect_true("#38bdf8" %in% unlist(encoded$color))
 
-  themed <- vi_plot_option(Bars(rows, "region", "orders", y_label = "orders", native = vi_theme_options("dark")))
+  themed <- vi_plot_option(.pe_family_engines$Bars(rows, "region", "orders", y_label = "orders", native = vi_theme_options("dark")))
   expect_identical(axis_of(themed$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
   expect_identical(themed$backgroundColor,vi_theme_options("dark")$backgroundColor)
   expect_identical(themed$textStyle$color,vi_theme_options("dark")$textStyle$color)
   expect_false(identical(themed$tooltip$backgroundColor, "rgba(255,255,255,0.98)"))
 
-  midnight <- vi_plot_option(Bars(rows, "region", "orders", y_label = "orders", theme = "midnight"))
+  midnight <- vi_plot_option(.pe_family_engines$Bars(rows, "region", "orders", y_label = "orders", theme = "midnight"))
   expect_identical(axis_of(midnight$yAxis)$nameTextStyle$color, "#d6dee8")
 
-  designed <- vi_plot_option(vi_design_apply(Bars(rows, "region", "orders", y_label = "orders"), vi_design(mode = "dark")))
+  designed <- vi_plot_option(vi_design_apply(.pe_family_engines$Bars(rows, "region", "orders", y_label = "orders"), vi_design(mode = "dark")))
   expect_identical(axis_of(designed$yAxis)$axisLabel$color, "#f1f5f9")
   expect_identical(axis_of(designed$yAxis)$axisLine$lineStyle$color, "#94a3b8")
   expect_identical(axis_of(designed$yAxis)$splitLine$lineStyle$color, "#4b6078")
@@ -53,8 +54,8 @@ test_that("dark canvases lift shared ink and keep explicit colors and encodings"
 
 test_that("background-only restyle lifts ink through presentation ops", {
   rows <- data.frame(id = c("a", "b"), y = c(1, 2))
-  before <- vi_plot_option(Bars(rows, "id", "y"))
-  after <- vi_plot_option(Bars(rows, "id", "y", background = "#0f172a"))
+  before <- vi_plot_option(.pe_family_engines$Bars(rows, "id", "y"))
+  after <- vi_plot_option(.pe_family_engines$Bars(rows, "id", "y", background = "#0f172a"))
   ops <- PlotEngine:::.vi_style_delta(before, after)
   expect_false(is.null(ops))
   painted <- PlotEngine:::.vi_style_apply_r(before, ops)
@@ -112,18 +113,18 @@ test_that("narrow color bars, dark boards, and focus targets reflow without shri
   expect_null(media_at(list(media = PlotEngine:::.vi_responsive_media()), 420)$option$visualMap)
 
   rows <- data.frame(region = c("North", "South"), orders = c(42, 68))
-  dark_board <- vi_board_html(vi_board(list(vi_panel(Bars(rows, "region", "orders", background = "#0f172a")))))
+  dark_board <- vi_board_html(vi_board(list(vi_panel(.pe_family_engines$Bars(rows, "region", "orders", background = "#0f172a")))))
   css <- paste(as.character(dark_board), collapse = " ")
   expect_match(css, "vi-board-dark", fixed = TRUE)
   expect_match(css, "max-width:720px", fixed = TRUE)
   expect_match(css, "max-width:420px", fixed = TRUE)
   expect_match(css, "#38bdf8", fixed = TRUE)
 
-  tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(Bars(rows, "region", "orders", background = "#0f172a"))))), collapse = " ")
+  tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(.pe_family_engines$Bars(rows, "region", "orders", background = "#0f172a"))))), collapse = " ")
   expect_match(tabs, "vi-composition-dark", fixed = TRUE)
   expect_match(tabs, "min-height:40px", fixed = TRUE)
   expect_match(tabs, "min-height:44px", fixed = TRUE)
-  light_tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(Bars(rows, "region", "orders",theme="studio"))))), collapse = " ")
+  light_tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(.pe_family_engines$Bars(rows, "region", "orders",theme="studio"))))), collapse = " ")
   expect_false(grepl("vi-composition-dark", light_tabs, fixed = TRUE))
 
   js <- paste(readLines(system.file("htmlwidgets/plotengine.js", package = "PlotEngine")), collapse = "\n")

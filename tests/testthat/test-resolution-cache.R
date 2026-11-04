@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 # Derived options may be reused. They must not outlive the inputs that produced them.
 
 readings <- function(n = 4L) {
@@ -16,7 +17,7 @@ candle_open <- function(chart) vi_plot_option(chart)$series[[1]]$data[[1]][[2]]
 
 test_that("a resolved chart does not keep a stale option after customization", {
   dt <- readings()
-  chart <- Candles(dt, "day", title = "Before")
+  chart <- .pe_family_engines$Candles(dt, "day", title = "Before")
   before <- vi_plot_option(chart)
   edited <- vi_customize(chart, title = "After")
   after <- vi_plot_option(edited)
@@ -29,7 +30,7 @@ test_that("a resolved chart does not keep a stale option after customization", {
 
 test_that("a theme change does not alter supplied candle values", {
   dt <- readings()
-  chart <- Candles(dt, "day")
+  chart <- .pe_family_engines$Candles(dt, "day")
   themed <- vi_customize(chart, theme = "midnight")
   expect_identical(themed$prepared$data$open, dt$open)
   expect_identical(themed$prepared$data$high, dt$high)
@@ -38,7 +39,7 @@ test_that("a theme change does not alter supplied candle values", {
 
 test_that("a native series color stays authoritative and does not reset the window", {
   dt <- readings(30L)
-  chart <- vi_navigate(Candles(dt, "day", zoom = TRUE), x = c(15, 55))
+  chart <- vi_navigate(.pe_family_engines$Candles(dt, "day", zoom = TRUE), x = c(15, 55))
   colored <- vi_customize(chart, native = list(series = list(list(itemStyle = list(color = "#112233")))))
   option <- vi_plot_option(colored)
   expect_identical(option$series[[1]]$itemStyle$color, "#112233")
@@ -50,7 +51,7 @@ test_that("a native series color stays authoritative and does not reset the wind
 
 test_that("navigation does not change analytical rows", {
   dt <- readings()
-  chart <- Candles(dt, "day", zoom = TRUE)
+  chart <- .pe_family_engines$Candles(dt, "day", zoom = TRUE)
   moved <- vi_navigate(chart, x = c(10, 40))
   expect_identical(moved$prepared$data$open, dt$open)
   expect_identical(moved$prepared$data$close, dt$close)
@@ -62,7 +63,7 @@ test_that("clearing an authored native background removes that override", {
   # The studio paper is stored in the authored native layer. Clearing that
   # layer removes the paper and the override together; the lower default remains.
   dt <- readings()
-  chart <- Candles(dt, "day")
+  chart <- .pe_family_engines$Candles(dt, "day")
   painted <- vi_customize(chart, native = list(backgroundColor = "#123456"))
   expect_identical(vi_plot_option(painted)$backgroundColor, "#123456")
   cleared <- vi_customize(painted, native = list(backgroundColor = vi_clear()))
@@ -72,7 +73,7 @@ test_that("clearing an authored native background removes that override", {
 })
 
 test_that("an edited returned option cannot poison the next read", {
-  chart <- Candles(readings(), "day")
+  chart <- .pe_family_engines$Candles(readings(), "day")
   option <- vi_plot_option(chart)
   option$series[[1]]$data[[1]][[2]] <- -999
   option$title$text <- "poison"
@@ -84,7 +85,7 @@ test_that("an edited returned option cannot poison the next read", {
 
 test_that("in-place prepared data is visible on the next option read", {
   dt <- readings()
-  chart <- Candles(dt, "day")
+  chart <- .pe_family_engines$Candles(dt, "day")
   before <- candle_open(chart)
   legal <- chart$prepared$data$low[[1]] + 0.05
   data.table::set(chart$prepared$data, 1L, "open", legal)
@@ -95,7 +96,7 @@ test_that("in-place prepared data is visible on the next option read", {
 
 test_that("a saved chart reopens from the authored specification, not a derived option", {
   chart <- vi_customize(
-    Candles(readings(), "day", title = "Kept"),
+    .pe_family_engines$Candles(readings(), "day", title = "Kept"),
     native = list(title = list(textStyle = list(fontSize = 18)))
   )
   file <- tempfile(fileext = ".rds")
@@ -114,7 +115,7 @@ test_that("a saved chart reopens from the authored specification, not a derived 
 })
 
 test_that("the returned chart option is still schema-checked", {
-  chart <- Candles(readings(), "day", title = "Before")
+  chart <- .pe_family_engines$Candles(readings(), "day", title = "Before")
   before <- vi_plot_option(chart)$title$text
   expect_error(
     vi_customize(chart, native = list(title = list(text = c("a", "b")))),
@@ -125,8 +126,8 @@ test_that("the returned chart option is still schema-checked", {
 
 test_that("a repeated constructor reuses the option without sharing the data table", {
   dt <- readings(30L)
-  first <- Candles(dt, "day", zoom = TRUE)
-  second <- Candles(dt, "day", zoom = TRUE)
+  first <- .pe_family_engines$Candles(dt, "day", zoom = TRUE)
+  second <- .pe_family_engines$Candles(dt, "day", zoom = TRUE)
   expect_identical(vi_plot_option(first), vi_plot_option(second))
   expect_false(identical(data.table::address(first$prepared$data), data.table::address(second$prepared$data)))
   data.table::set(first$prepared$data, 1L, "open", first$prepared$data$low[[1]] + 0.05)
@@ -136,7 +137,7 @@ test_that("a repeated constructor reuses the option without sharing the data tab
 test_that("one-branch edits match a full schema resolve", {
   env <- getFromNamespace(".vi_cfg_env", "PlotEngine")
   dt <- readings(30L)
-  chart <- Candles(dt, "day", zoom = TRUE)
+  chart <- .pe_family_engines$Candles(dt, "day", zoom = TRUE)
   full <- function(expr) {
     env$force_resolve <- TRUE
     on.exit(env$force_resolve <- NULL)
@@ -158,7 +159,7 @@ test_that("one-branch edits match a full schema resolve", {
     vi_plot_option(vi_navigate(chart, x = c(10, 70))),
     vi_plot_option(full(vi_navigate(chart, x = c(10, 70))))
   )
-  expect_identical(vi_plot_option(full(Candles(dt, "day", zoom = TRUE))), vi_plot_option(chart))
+  expect_identical(vi_plot_option(full(.pe_family_engines$Candles(dt, "day", zoom = TRUE))), vi_plot_option(chart))
 })
 
 test_that("repeated line, bar, and point charts reuse the option without sharing rows", {
@@ -186,9 +187,9 @@ test_that("repeated line, bar, and point charts reuse the option without sharing
     expect_false(identical(second$prepared$data[[column]][[1]], legal))
     expect_identical(vi_plot_option(full(build())), vi_plot_option(second))
   }
-  check(function(title = "Line") Lines(line_dt, x = "x", y = "y", title = title), "y")
-  check(function(title = "Bar") Bars(bar_dt, x = "x", y = "y", title = title), "y")
-  check(function(title = "Point") Points(point_dt, x = "x", y = "y", title = title), "y")
+  check(function(title = "Line") .pe_family_engines$Lines(line_dt, x = "x", y = "y", title = title), "y")
+  check(function(title = "Bar") .pe_family_engines$Bars(bar_dt, x = "x", y = "y", title = title), "y")
+  check(function(title = "Point") .pe_family_engines$Points(point_dt, x = "x", y = "y", title = title), "y")
 })
 
 test_that("a repeated forest reuses the option and does not share that option", {
@@ -203,10 +204,10 @@ test_that("a repeated forest reuses the option and does not share that option", 
   env$design_slots <- NULL
   env$force_resolve <- TRUE
   on.exit(env$force_resolve <- NULL, add = TRUE)
-  forced <- Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
+  forced <- .pe_family_engines$Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
   env$force_resolve <- NULL
-  first <- Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
-  second <- Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
+  first <- .pe_family_engines$Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
+  second <- .pe_family_engines$Forest(dt, label = "label", estimate = "estimate", lower = "lower", upper = "upper")
   expect_identical(first$option, second$option)
   expect_identical(first$option, forced$option)
   first$option$title$text <- "poison"
@@ -221,12 +222,12 @@ test_that("several distinct charts stay cached together", {
   env$force_resolve <- NULL
   lines <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
   bars <- data.table::data.table(x = c("a", "b", "c"), y = c(1, 2, 3))
-  first <- Lines(lines, x = "x", y = "y", title = "Held line")
+  first <- .pe_family_engines$Lines(lines, x = "x", y = "y", title = "Held line")
   expect_true(length(env$design_slots) >= 1L)
   env$design_slots[[1L]]$chart$cache_mark <- "from-cache"
-  Bars(bars, x = "x", y = "y", title = "Held bar")
+  .pe_family_engines$Bars(bars, x = "x", y = "y", title = "Held bar")
   expect_length(env$design_slots, 2L)
-  second <- Lines(lines, x = "x", y = "y", title = "Held line")
+  second <- .pe_family_engines$Lines(lines, x = "x", y = "y", title = "Held line")
   expect_identical(second$cache_mark, "from-cache")
   expect_null(first$cache_mark)
   expect_false(identical(data.table::address(first$prepared$data), data.table::address(second$prepared$data)))

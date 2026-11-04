@@ -34,3 +34,15 @@ test_that('empty typed native configurations are objects and explicit arrays rem
  expect_identical(as.character(jsonlite::toJSON(.pe_native(LineSeriesStyle(data=list())),auto_unbox=TRUE)),"{\"data\":[]}")
  expect_error(TitleStyle(textStyle=GridStyle(left=1)),'compatible|union')
 })
+
+
+test_that('native runtime accepts recovered data unions and preserves rejection boundaries', {
+ raw<-list(xAxis=list(type='category',data=c('a','b')),yAxis=list(type='value'),series=list(list(type='line',data=c(-0,1.0000000000000002))))
+ vi_config_validate(raw);c<-vi_chart(raw);expect_identical(c$option$series[[1L]]$data,raw$series[[1L]]$data)
+ typed<-NativeChart(series=LineSeriesStyle(data=c(-0,1.0000000000000002)),AxisStyle=list(AxisStyle(axis='x',type='category'),AxisStyle(axis='y',type='value')))
+ expect_identical(PlotOption(typed)$series[[1L]]$data,raw$series[[1L]]$data)
+ bad<-raw;bad$series[[1L]]$data<-list(list(value=Inf));expect_error(vi_config_validate(bad),'non-finite|schema')
+ bad<-raw;bad$series[[1L]]$data<-list(list(value=new.env()));expect_error(vi_config_validate(bad),'R value|schema')
+ gradient<-LinearGradientObjectStyle(x=0,y=0,x2=0,y2=1,colorStops=list(GradientColorStopStyle(offset=0,color='red'),GradientColorStopStyle(offset=1,color='blue')))
+ expect_identical(.pe_native(gradient)$colorStops[[1L]]$offset,0)
+})

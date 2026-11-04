@@ -226,3 +226,37 @@ def test_nested_series_applicability_does_not_silently_ignore_foreign_states():
     assert after['series'][1]==before['series'][1]
     assert after['dataset']==before['dataset']
     assert pe.PlotOption(c)==before
+
+
+def test_generated_typing_imports_preserve_the_declared_python310_floor():
+ import ast,builtins,typing
+ from importlib.resources import files
+ for filename in ('styles.py','api.py'):
+  text=files('plotengine').joinpath(filename).read_text(encoding='utf-8')
+  tree=ast.parse(text,feature_version=(3,10))
+  imports=[]
+  for node in tree.body:
+   if isinstance(node,ast.ImportFrom) and node.module in ('__future__','typing'):imports.append(node)
+   elif isinstance(node,ast.Try) and any(isinstance(n,ast.ImportFrom) and n.module=='typing' for n in node.body):imports.append(node)
+  actual=builtins.__import__
+  def python310(name,globals=None,locals=None,fromlist=(),level=0):
+   if name=='typing' and 'Never' in fromlist:raise ImportError('simulated Python 3.10 typing')
+   return actual(name,globals,locals,fromlist,level)
+  scope={'__builtins__':dict(vars(builtins),__import__=python310)}
+  exec(compile(ast.Module(body=imports,type_ignores=[]),'<python310-typing-probe>','exec'),scope)
+  assert scope['Never'] is typing.NoReturn
+
+
+def test_grouped_multiple_measures_keep_independent_axes_and_exact_data(tmp_path):
+    import plotengine as pe
+    import polars as pl
+    d=pl.DataFrame({'x':['a','b','a','b'],'y':[-0.,1.+2**-52,3.,4.],'z':[10.,20.,30.,40.],'g':['A','A','B','B']})
+    for display in (None,'single'):
+        chart=pe.Lines(d,x='x',y=['y','z'],y_axis=[0,1],group='g',display=display)
+        option=pe.PlotOption(chart)
+        assert len(option['series'])==4 and len(option['yAxis'])==2
+        assert [s['yAxisIndex'] for s in option['series']]==[0,1,0,1]
+        assert chart.data().equals(d)
+        path=tmp_path/('group-'+str(display)+'.json')
+        pe.Save(chart,path)
+        assert pe.PlotOption(pe.Open(path))==option

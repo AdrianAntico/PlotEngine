@@ -1,16 +1,17 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 themes <- c("studio", "nocturne", "editorial", "aurora", "copper", "ink")
 
 test_that("supplied histogram widths and counts survive theme paint", {
   bins <- data.frame(lo=c(0, 1, 4), hi=c(1, 4, 10), n=c(2, 5, 3), closure=c("[)", "[)", "[]"))
   for (theme in themes) {
-    chart <- Histogram(bins, "lo", "hi", "n", ClosureVar="closure", design=theme, title="Supplied bins")
+    chart <- .pe_family_engines$Histogram(bins, "lo", "hi", "n", ClosureVar="closure", design=theme, title="Supplied bins")
     option <- chart$option
     expect_identical(option$series[[1]]$data, list(list(0, 1, 2, "[)"), list(1, 4, 5, "[)"), list(4, 10, 3, "[]")))
     expect_identical(option$yAxis$min, 0)
     expect_identical(option$series[[1]]$itemStyle$borderColor, option$backgroundColor)
     expect_s3_class(option$series[[1]]$renderItem, "JS_EVAL")
   }
-  painted <- Histogram(bins, "lo", "hi", "n", native=list(series=list(list(itemStyle=list(color="#123456", borderColor="#abcdef")))))
+  painted <- .pe_family_engines$Histogram(bins, "lo", "hi", "n", native=list(series=list(list(itemStyle=list(color="#123456", borderColor="#abcdef")))))
   expect_identical(painted$option$series[[1]]$itemStyle$color, "#123456")
   expect_identical(painted$option$series[[1]]$itemStyle$borderColor, "#abcdef")
   expect_identical(painted$option$series[[1]]$data[[3]], list(4, 10, 3, "unspecified"))
@@ -42,7 +43,7 @@ test_that("box summaries stay ordered and the quartile fill follows the theme", 
   boxes <- data.frame(label=c("East", "West"), lo=c(0, 1), q1=c(1, 2), median=c(2, 3.5), q3=c(4, 5), hi=c(6, 7))
   outliers <- data.frame(label="West", value=9)
   for (theme in themes) {
-    chart <- Boxes(boxes, "label", "lo", "q1", "median", "q3", "hi", outliers=outliers, design=theme)
+    chart <- .pe_family_engines$Boxes(boxes, "label", "lo", "q1", "median", "q3", "hi", outliers=outliers, design=theme)
     option <- chart$option
     expect_identical(option$series[[1]]$name, "Supplied summary")
     expect_equal(unlist(option$series[[1]]$data[[1]]), c(0, 1, 2, 4, 6))
@@ -54,15 +55,15 @@ test_that("box summaries stay ordered and the quartile fill follows the theme", 
     expect_identical(option$series[[2]]$itemStyle$borderColor, option$backgroundColor)
     expect_equal(option$series[[2]]$data[[1]][[2]], 9)
   }
-  plain <- Boxes(boxes, "label", "lo", "q1", "median", "q3", "hi", design="studio")
-  Histogram(data.frame(lo=0, hi=1, n=2), "lo", "hi", "n", design="ink")
+  plain <- .pe_family_engines$Boxes(boxes, "label", "lo", "q1", "median", "q3", "hi", design="studio")
+  .pe_family_engines$Histogram(data.frame(lo=0, hi=1, n=2), "lo", "hi", "n", design="ink")
   expect_equal(unlist(plain$option$series[[1]]$data[[1]]), c(0, 1, 2, 4, 6))
   expect_false(identical(plain$option$backgroundColor, "#FFFFFF"))
 })
 
 test_that("diagnostic presentation keeps supplied coordinates and does not invent a fit", {
   residuals <- data.frame(fitted=c(1, 2, 3), residual=c(-0.4, NA, 0.2))
-  chart <- Diagnostics(residuals, "fitted", "residual", kind="residuals", design="nocturne")
+  chart <- .pe_family_engines$Diagnostics(residuals, "fitted", "residual", kind="residuals", design="nocturne")
   option <- vi_plot_option(chart)
   expect_identical(option$series[[1]]$type, "scatter")
   expect_equal(option$series[[1]]$markLine$data[[1]]$yAxis, 0)
@@ -70,18 +71,18 @@ test_that("diagnostic presentation keeps supplied coordinates and does not inven
   expect_lt(option$yAxis$min, 0)
   expect_gt(option$yAxis$max, 0)
   short <- data.frame(fitted=c(1, 2, 3), residual=c(-0.42, 0.1, 0.55))
-  bounds <- vi_plot_option(Diagnostics(short, "fitted", "residual"))
+  bounds <- vi_plot_option(.pe_family_engines$Diagnostics(short, "fitted", "residual"))
   expect_equal(bounds$yAxis$min, -0.48)
   expect_equal(bounds$yAxis$max, 0.61)
   expect_true(bounds$yAxis$min <= -0.42)
   expect_true(bounds$yAxis$max >= 0.55)
-  owned_axis <- vi_plot_option(Diagnostics(short, "fitted", "residual", native=list(yAxis=list(min=-1.23456789, max=2))))
+  owned_axis <- vi_plot_option(.pe_family_engines$Diagnostics(short, "fitted", "residual", native=list(yAxis=list(min=-1.23456789, max=2))))
   expect_equal(owned_axis$yAxis$min, -1.23456789)
   expect_equal(owned_axis$yAxis$max, 2)
-  owned <- Diagnostics(residuals, "fitted", "residual", native=list(series=list(list(markLine=list(data=list(list(yAxis=4)))))))
+  owned <- .pe_family_engines$Diagnostics(residuals, "fitted", "residual", native=list(series=list(list(markLine=list(data=list(list(yAxis=4)))))))
   expect_equal(vi_plot_option(owned)$series[[1]]$markLine$data[[1]]$yAxis, 4)
   inside <- data.frame(predicted=c(0, 0.5, 1), observed=c(0.1, 0.4, 0.9))
-  calibration <- Diagnostics(inside, "predicted", "observed", kind="calibration", design="studio")
+  calibration <- .pe_family_engines$Diagnostics(inside, "predicted", "observed", kind="calibration", design="studio")
   calibrated <- vi_plot_option(calibration)
   expect_identical(calibrated$series[[1]]$type, "line")
   expect_null(calibrated$series[[1]]$areaStyle)
@@ -90,11 +91,11 @@ test_that("diagnostic presentation keeps supplied coordinates and does not inven
   expect_equal(calibrated$yAxis$min, 0)
   expect_equal(calibrated$yAxis$max, 1)
   outside <- data.frame(predicted=c(0, 1.2), observed=c(0.2, 0.8))
-  raw <- vi_plot_option(Diagnostics(outside, "predicted", "observed", kind="roc"))
+  raw <- vi_plot_option(.pe_family_engines$Diagnostics(outside, "predicted", "observed", kind="roc"))
   expect_identical(raw$series[[1]]$type, "line")
   expect_null(raw$xAxis$min)
   expect_null(raw$yAxis$min)
-  limited <- vi_plot_option(Diagnostics(inside, "predicted", "observed", kind="roc", native=list(xAxis=list(min=-0.2, max=1.2))))
+  limited <- vi_plot_option(.pe_family_engines$Diagnostics(inside, "predicted", "observed", kind="roc", native=list(xAxis=list(min=-0.2, max=1.2))))
   expect_equal(limited$xAxis$min, -0.2)
   expect_equal(limited$yAxis$min, 0)
   expect_equal(limited$yAxis$max, 1)
@@ -102,7 +103,7 @@ test_that("diagnostic presentation keeps supplied coordinates and does not inven
 
 test_that("saving a histogram reopens the same supplied bins", {
   bins <- data.frame(lo=c(0, 1), hi=c(1, 3), n=c(2, 7))
-  chart <- Histogram(bins, "lo", "hi", "n", design="copper", height=240, title="Compact supplied bins")
+  chart <- .pe_family_engines$Histogram(bins, "lo", "hi", "n", design="copper", height=240, title="Compact supplied bins")
   path <- tempfile(fileext=".rds")
   on.exit(unlink(path), add=TRUE)
   vi_save(chart, path)

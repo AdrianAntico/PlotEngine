@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("public transitions keep supplied cells and follow the theme", {
   s <- data.table::data.table(id = c(10L, 20L), label = c("Same", "Same"))
   t <- data.table::data.table(from = c(10L, 10L, 20L), to = c(10L, 20L, 20L), value = c(6, 0, 1 + 2^-52))
@@ -6,7 +7,7 @@ test_that("public transitions keep supplied cells and follow the theme", {
   expect_identical(raw$network$option$series[[1]]$data[[2]]$symbolSize, 26)
   expect_null(raw$network$option$series[[1]]$selectedMode)
   expect_null(raw$network$option$series[[1]]$links[[1]]$name)
-  board <- Transitions(s, t, focus = 10L, design = "studio", height = 560, columns = 1)
+  board <- .pe_family_engines$Transitions(s, t, focus = 10L, design = "studio", height = 560, columns = 1)
   mat <- board$panels[[1]]$widget$x$option
   net <- board$panels[[2]]$widget$x$option
   expect_identical(mat$series[[1]]$data[[2]]$value, list(1L, 0L, 0))
@@ -41,7 +42,7 @@ test_that("public transitions keep supplied cells and follow the theme", {
 test_that("long state names keep the supplied zero and widen the matrix", {
   s <- data.table::data.table(id = c("a", "b"), label = c("North Atlantic winter station", "Coastal archive notebook"))
   t <- data.table::data.table(from = "a", to = "b", value = 0)
-  board <- Transitions(s, t, design = "studio", height = 560, columns = 1)
+  board <- .pe_family_engines$Transitions(s, t, design = "studio", height = 560, columns = 1)
   mat <- board$panels[[1]]$widget$x$option
   net <- board$panels[[2]]$widget$x$option
   expect_identical(mat$grid$left, 168)
@@ -52,11 +53,11 @@ test_that("long state names keep the supplied zero and widen the matrix", {
 
 test_that("scene design keeps an explicit relationship color and retints the default", {
   nodes <- data.frame(id = c("A", "B"), label = c("Input", "Output"), stringsAsFactors = FALSE)
-  plain <- Scene(nodes, data.frame(id = "e", source = "A", target = "B", stringsAsFactors = FALSE), design = vi_design(mode = "dark", colors = "#38bdf8"))
+  plain <- .pe_family_engines$Scene(nodes, data.frame(id = "e", source = "A", target = "B", stringsAsFactors = FALSE), design = vi_design(mode = "dark", colors = "#38bdf8"))
   edge <- plain$option$series[[which(vapply(plain$option$series, function(s) identical(s$id, "vi-scene-edges"), logical(1)))]]
   expect_false(identical(tolower(edge$data[[1]]$itemStyle$color), "#5b6d82"))
   expect_identical(plain$option$series[[which(vapply(plain$option$series, function(s) identical(s$id, "vi-scene-nodes"), logical(1)))]]$itemPayload$fill, "#38bdf8")
-  held <- Scene(nodes, data.frame(id = "e", source = "A", target = "B", color = "#aa3377", stringsAsFactors = FALSE), design = "studio")
+  held <- .pe_family_engines$Scene(nodes, data.frame(id = "e", source = "A", target = "B", color = "#aa3377", stringsAsFactors = FALSE), design = "studio")
   held_edge <- held$option$series[[which(vapply(held$option$series, function(s) identical(s$id, "vi-scene-edges"), logical(1)))]]
   expect_identical(held_edge$data[[1]]$itemStyle$color, "#aa3377")
   expect_identical(held_edge$data[[1]]$label, NULL)

@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 # First-call 3D presentation. Coordinates, order, and magnitudes stay supplied.
 themes <- c("studio", "nocturne", "editorial", "aurora", "copper", "ink")
 
@@ -79,7 +80,7 @@ test_that("point, path, and vector defaults follow the theme without moving coor
 
 test_that("a surface theme and an explicit camera leave the supplied grid alone", {
   d <- data.table::data.table(x = c(0, 1, 0, 1), y = c(0, 0, 1, 1), z = c(0, 0.25, 0.5, 1))
-  plain <- Surface3D(d, "x", "y", "z")
+  plain <- .pe_family_engines$Surface3D(d, "x", "y", "z")
   expect_equal(plain$option$grid3D$viewControl$distance, 180)
   expect_equal(plain$option$grid3D$viewControl$alpha, 24)
   expect_false(plain$option$animation)
@@ -88,10 +89,10 @@ test_that("a surface theme and an explicit camera leave the supplied grid alone"
   expect_equal(plain$option$series[[1]]$realisticMaterial$metalness, 0)
   expect_true(isTRUE(plain$option$viSpatialPlate))
   expect_identical(plain$display$height, 720)
-  held_layout <- Surface3D(d, "x", "y", "z", native = list(grid3D = list(left = 40)))
+  held_layout <- .pe_family_engines$Surface3D(d, "x", "y", "z", native = list(grid3D = list(left = 40)))
   expect_false(isTRUE(held_layout$option$viSpatialPlate))
   expect_equal(held_layout$option$grid3D$left, 40)
-  held_size <- Surface3D(d, "x", "y", "z", native = list(grid3D = list(width = 640, height = 480)))
+  held_size <- .pe_family_engines$Surface3D(d, "x", "y", "z", native = list(grid3D = list(width = 640, height = 480)))
   expect_false(isTRUE(held_size$option$viSpatialPlate))
   expect_equal(held_size$option$grid3D$width, 640)
   expect_equal(held_size$option$grid3D$height, 480)
@@ -102,7 +103,7 @@ test_that("a surface theme and an explicit camera leave the supplied grid alone"
   expect_equal(base_scale$max, 1)
   expect_false(is.null(plain$option$grid3D$environment))
   for(theme in themes) {
-    themed <- Surface3D(d, "x", "y", "z", design = theme)
+    themed <- .pe_family_engines$Surface3D(d, "x", "y", "z", design = theme)
     expect_identical(themed$option$series[[1]]$data, plain$option$series[[1]]$data)
     expect_equal(themed$option$grid3D$viewControl$distance, 180)
     expect_equal(themed$option$grid3D$viewControl$alpha, 24)
@@ -110,17 +111,17 @@ test_that("a surface theme and an explicit camera leave the supplied grid alone"
     expect_equal(themed_scale$min, base_scale$min)
     expect_equal(themed_scale$max, base_scale$max)
   }
-  night <- Surface3D(d, "x", "y", "z", design = "nocturne")
+  night <- .pe_family_engines$Surface3D(d, "x", "y", "z", design = "nocturne")
   expect_identical(night$option$grid3D$environment, plain$option$grid3D$environment)
-  expect_false(identical(night$option$grid3D$environment, Surface3D(d,"x","y","z",design="studio")$option$grid3D$environment))
-  custom <- Surface3D(d, "x", "y", "z", camera_distance = 280, native = list(grid3D = list(viewControl = list(alpha = 12, beta = 18, distance = 300))))
+  expect_false(identical(night$option$grid3D$environment, .pe_family_engines$Surface3D(d,"x","y","z",design="studio")$option$grid3D$environment))
+  custom <- .pe_family_engines$Surface3D(d, "x", "y", "z", camera_distance = 280, native = list(grid3D = list(viewControl = list(alpha = 12, beta = 18, distance = 300))))
   expect_equal(custom$option$grid3D$viewControl$alpha, 12)
   expect_equal(custom$option$grid3D$viewControl$beta, 18)
   expect_equal(custom$option$grid3D$viewControl$distance, 300)
   expect_identical(custom$option$series[[1]]$data, plain$option$series[[1]]$data)
 
   saddle <- data.table::data.table(x = c(0, 1, 0, 1), y = c(0, 0, 1, 1), z = c(-1, 0.5, 0.25, 1))
-  signed <- Surface3D(saddle, "x", "y", "z")
+  signed <- .pe_family_engines$Surface3D(saddle, "x", "y", "z")
   signed_scale <- scale_of(signed$option)
   expect_equal(signed_scale$min, -1)
   expect_equal(signed_scale$max, 1)
@@ -129,7 +130,7 @@ test_that("a surface theme and an explicit camera leave the supplied grid alone"
   expect_false("#e7e1d6" %in% tolower(base_scale$inRange$color))
   expect_identical(signed$option$viScaleName, "z")
   expect_false(isTRUE(signed$option$grid3D$light$main$shadow))
-  ink <- Surface3D(saddle, "x", "y", "z", design = "ink")
+  ink <- .pe_family_engines$Surface3D(saddle, "x", "y", "z", design = "ink")
   expect_true("#fbfbfb" %in% tolower(scale_of(ink$option)$inRange$color))
   expect_false(identical(tolower(scale_of(ink$option)$inRange$color), tolower(signed_scale$inRange$color)))
   expect_equal(scale_of(ink$option)$min, signed_scale$min)

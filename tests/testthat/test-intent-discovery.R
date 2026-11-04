@@ -13,7 +13,7 @@ test_that("catalog templates use the shared compiler and real public arguments",
   for(r in catalog$capabilities) for(con in r$discovery$constructors) {
     expect_true(exists(con$name,asNamespace("PlotEngine"),inherits=FALSE))
     expect_true(vi_spec_validate(con$minimal_spec))
-    expect_true(all(names(con$minimal_spec$mapping)%in%names(formals(get(con$name)))))
+    expect_true(all(names(con$minimal_spec$mapping)%in%names(formals(.vi_spec_constructor(con$name)))))
   }
   expect_identical(vi_discover("joint posterior")[[1]]$id,"analytical.joint_geometry")
 })

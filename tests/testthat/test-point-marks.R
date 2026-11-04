@@ -1,7 +1,8 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that('point marks keep supplied rows and follow the six themes', {
  d <- data.table::data.table(x = 1:6, y = c(-0, 1, NA_real_, 3, 4, 1 + 2^-52))
  for (theme in c('studio', 'nocturne', 'editorial', 'aurora', 'copper', 'ink')) {
-  p <- Points(data = d, x = 'x', y = 'y', theme = theme, title = 'Supplied points')
+  p <- .pe_family_engines$Points(data = d, x = 'x', y = 'y', theme = theme, title = 'Supplied points')
   o <- vi_plot_option(p)
   expect_identical(o$series[[1]]$symbolSize, 12)
   expect_identical(o$series[[1]]$itemStyle$borderWidth, vi_design_inspect(vi_designs(),theme)$native$scatter$itemStyle$borderWidth)
@@ -14,7 +15,7 @@ test_that('point marks keep supplied rows and follow the six themes', {
   expect_identical(p$prepared$data$y, d$y)
  }
  path <- tempfile(fileext = '.rds')
- p <- Points(data = d, x = 'x', y = 'y', theme = 'aurora')
+ p <- .pe_family_engines$Points(data = d, x = 'x', y = 'y', theme = 'aurora')
  vi_save(p, path)
  q <- vi_open(path)
  expect_identical(q$prepared$data$y[[1]], -0)
@@ -24,7 +25,7 @@ test_that('point marks keep supplied rows and follow the six themes', {
 test_that('supplied color and size stay display scales and native bounds win', {
  d <- data.table::data.table(id = c('a', 'b', 'c'), x = 1:3, y = c(1 + 2^-52, -0, 4), mass = c(1, 4, 9), cohort = c('East', 'West', 'East'), score = c(2, 5, 8))
  before <- lapply(d, serialize, NULL)
- p <- Points(data = d, x = 'x', y = 'y', color_by = 'score', size_by = 'mass', label_by = 'id',
+ p <- .pe_family_engines$Points(data = d, x = 'x', y = 'y', color_by = 'score', size_by = 'mass', label_by = 'id',
              color_limits = c(0, 10), size_limits = c(0, 20), size_range = c(5, 25),
              color_scale = c('#112233', '#abcdef'), theme = 'aurora')
  o <- vi_plot_option(p)
@@ -40,21 +41,21 @@ test_that('supplied color and size stay display scales and native bounds win', {
  expect_true(isTRUE(o$series[[1]]$label$show))
  expect_true(o$grid$bottom >= 112)
  expect_identical(lapply(p$prepared$data, serialize, NULL), before)
- native <- Points(data = d, x = 'x', y = 'y', color_by = 'score', native = list(visualMap = list(id = 'vi-color', min = -50, max = 500)), theme = 'studio')
+ native <- .pe_family_engines$Points(data = d, x = 'x', y = 'y', color_by = 'score', native = list(visualMap = list(id = 'vi-color', min = -50, max = 500)), theme = 'studio')
  vm <- PlotEngine:::.vi_config_components(vi_plot_option(native)$visualMap)[[1]]
  expect_identical(vm$id, 'vi-color')
  expect_equal(vm$min, -50)
  expect_equal(vm$max, 500)
- cats <- Points(data = d, x = 'x', y = 'y', color_by = 'cohort', theme = 'editorial')
+ cats <- .pe_family_engines$Points(data = d, x = 'x', y = 'y', color_by = 'cohort', theme = 'editorial')
  expect_identical(vi_plot_option(cats)$visualMap[[1]]$categories, list('East', 'West'))
  labeled <- data.table::data.table(x = 1:12, y = as.numeric(1:12), id = paste0('n', 1:12))
- wide <- Points(data = labeled, x = 'x', y = 'y', label_by = 'id', theme = 'studio')
+ wide <- .pe_family_engines$Points(data = labeled, x = 'x', y = 'y', label_by = 'id', theme = 'studio')
  o <- vi_plot_option(wide)
  expect_true(any(vapply(o$media, function(m) identical(m$query$maxWidth, 420) && isFALSE(m$option$series[[1]]$label$show), logical(1))))
- bars <- Bars(data = d, x = 'id', y = 'y', layers = list(vi_layer('mass', type = 'scatter', symbol_size = 9)))
+ bars <- .pe_family_engines$Bars(data = d, x = 'id', y = 'y', layers = list(vi_layer('mass', type = 'scatter', symbol_size = 9)))
  bo <- vi_plot_option(bars)
  expect_identical(bo$series[[2]]$symbolSize, 9)
  expect_null(bo$yAxis$scale)
- expect_error(Points(data = d, x = 'x', y = 'y', size_by = 'cohort'), 'numeric')
- expect_error(Points(data = d, x = 'x', y = 'y', size_by = 'mass', size_range = c(10, 2)), 'size_range')
+ expect_error(.pe_family_engines$Points(data = d, x = 'x', y = 'y', size_by = 'cohort'), 'numeric')
+ expect_error(.pe_family_engines$Points(data = d, x = 'x', y = 'y', size_by = 'mass', size_range = c(10, 2)), 'size_range')
 })

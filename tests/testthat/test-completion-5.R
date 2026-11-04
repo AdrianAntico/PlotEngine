@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("named font removal reaches retained native and restored presentations", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
- for(c in list(Bars(d,"x","y"),vi_chart(vi_plot_option(Bars(d,"x","y"))))) {
+ for(c in list(.pe_family_engines$Bars(d,"x","y"),vi_chart(vi_plot_option(.pe_family_engines$Bars(d,"x","y"))))) {
   styled<-vi_customize(c,font_family="Georgia")
   out<-vi_customize(styled,font_family=NULL)
   option<-if(inherits(out,"vi_chart"))out$option else vi_plot_option(out)
@@ -19,7 +20,7 @@ test_that("native tooltip precision and scene typography can be cleared", {
  expect_s3_class(styled$option$tooltip$valueFormatter,"JS_EVAL")
  out<-vi_customize(styled,tooltip_digits=NULL)
  expect_null(out$option$tooltip$valueFormatter)
- scene<-Scene(data.frame(id="a"))
+ scene<-.pe_family_engines$Scene(data.frame(id="a"))
  scene<-vi_customize(scene,font_family="Georgia",font_size=19)
  out<-vi_customize(scene,font_family=NULL,font_size=NULL)
  for(s in out$option$series)if(!is.null(s$itemPayload$font)) {
@@ -50,7 +51,7 @@ test_that("style materialization can add object paths absent in a future frame",
 
 test_that("native 2D and 3D named typography and paint support explicit removal", {
  d<-data.frame(x=c(1,2),y=c(2,3),z=c(3,4))
- for(c in list(vi_chart(vi_plot_option(Bars(d,"x","y"))),vi_points_3d(d,"x","y","z"))) {
+ for(c in list(vi_chart(vi_plot_option(.pe_family_engines$Bars(d,"x","y"))),vi_points_3d(d,"x","y","z"))) {
   styled<-vi_customize(c,font_size=23,background="#123456",foreground="#abcdef")
   out<-vi_customize(styled,font_size=NULL,background=NULL,foreground=NULL)
   p<-out$option

@@ -232,9 +232,12 @@
  encoded<-lapply(layers,function(l){type<-switch(l$family,LineLayer='line',BarLayer='bar',AreaLayer='area',ScatterLayer='scatter',EffectScatterLayer='effectScatter',CandlestickLayer='candlestick',BoxplotLayer='boxplot');opt<-l$option;if(!is.null(l$id))opt$id<-l$id;vi_series(l$y[[1L]],type=type,axis=l$axis,name=if(is.null(l$name)&&length(l$y)>1L)paste(l$y,collapse=' / ') else l$name,options=opt,native_y=if(length(l$y)>1L)l$y else NULL)})
  fn<-switch(family,Lines=vi_line,Bars=vi_bar,Areas=vi_area,Points=vi_scatter)
  args<-list(data=data,x=x,y=y,y_axis=as.integer(axes),layers=encoded)
+ # The grouped engine owns its common axis; a redundant zero must not
+ # become a conflicting explicit axis argument on the single-display route.
+ if(!is.null(values$group)&&length(y)==1L&&all(axes==0L))args$y_axis<-NULL
  if(!is.null(values$group))args$group<-values$group
  if(!is.null(values$selection_group))args$controls<-vi_controls(group=values$selection_group,connect=FALSE)
- if(!is.null(values$display)) {
+ if(!is.null(values$display)&&!identical(.vi_display_spec(values$display)$mode,'single')) {
   args$display<-values$display;args$theme<-values$theme
   builder<-.pe_family_engines[[family]]
   attr(builder,'plotengine_group_builder')<-function(subset,label) {
@@ -249,9 +252,11 @@
   type<-switch(family,Lines='line',Bars='bar',Areas='area',Points='scatter')
   controls<-args$controls
   if(!is.null(values$group)) {
-   if(length(y)!=1L||any(axes!=0L))stop('Grouped base requires one supplied measure on native axis zero',call.=FALSE)
-   chart<-vi_create(data,x,y,type=type,group=values$group,controls=controls,stack=values$stack)
-   if(length(encoded)){chart$specification$layers<-encoded;chart$resolution<-NULL;chart<-.vi_resolution_store(chart)}
+   if(axes[[1L]]!=0L)stop('The first grouped measure requires native axis zero; additional measures may use independently configured axes',call.=FALSE)
+   chart<-vi_create(data,x,y[[1L]],type=type,group=values$group,controls=controls,stack=values$stack)
+   additional<-if(length(y)>1L)lapply(seq.int(2L,length(y)),function(i)vi_series(y[[i]],type=type,axis=as.integer(axes[[i]]))) else list()
+   components<-c(additional,encoded)
+   if(length(components)){chart$specification$layers<-components;chart$resolution<-NULL;chart<-.vi_resolution_store(chart)}
   } else {
    base<-lapply(seq_along(y),function(i)vi_series(y[[i]],type=type,axis=as.integer(axes[[i]])))
    chart<-vi_create(data,x,components=c(base,encoded),controls=controls)

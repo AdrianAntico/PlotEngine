@@ -59,7 +59,8 @@
  group_set <- is.character(group) && length(group) == 1L && !is.na(group) && nzchar(group)
  if (is.null(display) || identical(display, "single")) {
   if (!series && group_set) {
-   called <- as.character(sys.call(-1L)[[1L]])
+   head <- sys.call(-1L)[[1L]]
+   called <- if(is.function(head)) "This chart" else as.character(head)
    stop("VI_DISPLAY: ", called[[length(called)]], " keeps each group in its own chart. Use display \"grid\", \"tabs\", or \"sections\".", call. = FALSE)
   }
   return(NULL)
@@ -67,7 +68,8 @@
  spec <- .vi_display_spec(display)
  if (identical(spec$mode, "single")) {
   if (!series && group_set) {
-   called <- as.character(sys.call(-1L)[[1L]])
+   head <- sys.call(-1L)[[1L]]
+   called <- if(is.function(head)) "This chart" else as.character(head)
    stop("VI_DISPLAY: ", called[[length(called)]], " keeps each group in its own chart. Use display \"grid\", \"tabs\", or \"sections\".", call. = FALSE)
   }
   return(NULL)

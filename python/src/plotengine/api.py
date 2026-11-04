@@ -1,6 +1,10 @@
 """Generated explicit PlotEngine chart, layer and Update signatures."""
 from __future__ import annotations
-from typing import Callable, Literal, Mapping, Sequence, Never
+from typing import Callable, Literal, Mapping, Sequence
+try:
+    from typing import Never
+except ImportError:  # Python 3.10: the same uninhabited type.
+    from typing import NoReturn as Never
 from datetime import date, datetime
 from .styles import *
 from .core import JS

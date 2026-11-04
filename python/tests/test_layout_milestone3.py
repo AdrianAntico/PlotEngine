@@ -112,7 +112,10 @@ def test_live_relayout_uses_css_only_and_retains_on_ack(tmp_path):
   assert snapshot.charts[1].columns==1
   assert snapshot.charts[0] is a and snapshot.charts[1].charts[1] is b
   assert _engine_open_chart(snapshot.save(tmp_path/'relayout.vi')).to_spec()==snapshot.to_spec()
-  with pytest.raises(_engine_VIError,match='VI_LAYOUT'):live._relayout(aspects={'main':1})
+  request=pool.submit(live._relayout,aspects={'main':1})
+  packet=command(live);assert packet['op']=='layout'
+  ack(live,packet);request.result(timeout=3)
+  assert live.snapshot()._placement_args['aspects']=={'main':1}
   with pytest.raises(_engine_VIError,match='VI_LAYOUT'):live._relayout(view='main',columns=2)
 
 def test_live_relayout_late_receipt_retains_and_failed_receipt_refuses_capture():

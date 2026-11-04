@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that('3D theme reading preserves native axis object and array shapes', {
  axis<-list(id='depth',type='value',name='Depth',min=-1,max=3,axisLabel=list(formatter='{value} m'))
  for(array in c(FALSE,TRUE)) {
@@ -17,7 +18,7 @@ test_that('3D theme reading preserves native axis object and array shapes', {
 
 test_that('Surface3D theme-customize chains retain supplied scales and can reopen', {
  d<-data.table::data.table(x=c(0,1,0,1),y=c(0,0,1,1),z=c(0,1,2,3))
- a<-Surface3D(d,'x','y','z',zlim=c(-1,3),z_formatter='{value} m')
+ a<-.pe_family_engines$Surface3D(d,'x','y','z',zlim=c(-1,3),z_formatter='{value} m')
  for(theme in list(vi_design(mode='dark'),'nocturne','studio','editorial')) {
   b<-vi_design_apply(a,theme)
   b<-vi_customize(b,z_label='Supplied',font_family='Georgia')
@@ -36,11 +37,11 @@ test_that('Surface3D theme-customize chains retain supplied scales and can reope
 test_that('multiline calendar dates keep their family gap below explicit native intent', {
  d<-data.table::data.table(date=as.Date('2026-01-01')+0:3,value=1:4)
  for(theme in c('nocturne','studio','editorial')) {
-  chart<-Lines(d,'date','value',theme=theme)
+  chart<-.pe_family_engines$Lines(d,'date','value',theme=theme)
   expect_equal(vi_plot_option(chart)$xAxis$nameGap,60)
   chart<-vi_customize(chart,theme='journal')
   expect_equal(vi_plot_option(chart)$xAxis$nameGap,60)
-  authored<-Lines(d,'date','value',theme=theme,native=list(xAxis=list(nameGap=79)))
+  authored<-.pe_family_engines$Lines(d,'date','value',theme=theme,native=list(xAxis=list(nameGap=79)))
   expect_equal(vi_plot_option(authored)$xAxis$nameGap,79)
  }
 })

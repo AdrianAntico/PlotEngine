@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("named retained padding survives generated responsive branches", {
  d<-data.frame(x=1:120,y=as.numeric((1:120)%%17))
- c<-Lines(data=d,x="x",y="y",theme="nocturne");before<-vi_plot_option(c)
+ c<-.pe_family_engines$Lines(data=d,x="x",y="y",theme="nocturne");before<-vi_plot_option(c)
  q<-vi_customize(c,padding=c(210,65,70,80));o<-vi_plot_option(q)
  expect_identical(q$prepared,c$prepared)
  expect_identical(vi_plot_option(c),before)

@@ -95,9 +95,9 @@ def test_data_only_option_is_listed_by_the_public_catalog():
     rows = _engine_capabilities("data_only_option")
     hit = next(row for row in rows if row["id"] == "scientific.data_only_option")
     assert hit["python_available"] is True
-    assert hit["python_constructors"] == ["data_only_option"]
+    assert hit["python_constructors"] == ["DataOnlyOption"]
     assert hit["python_bindings"][0]["route"] == "direct_call"
-    assert hit["python_bindings"][0]["python"] == "data_only_option"
+    assert hit["python_bindings"][0]["python"] == "DataOnlyOption"
     assert "kind" in hit["python_bindings"][0]["signature"]
     supplied = pl.DataFrame({"label": ["Yield index"], "estimate": [1.25], "lower": [1.21], "upper": [1.29]})
     option = _engine_data_only_option(supplied, label="label", estimate="estimate", lower="lower", upper="upper")

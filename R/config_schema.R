@@ -636,6 +636,26 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     .vi_cfg_validate_alternatives(value, alts, path, report)
     return(invisible(NULL))
   }
+  # Reuse the replacement API's resolved native shape authority. The old
+  # flat flags cannot represent recovered scalar/object/tuple array unions.
+  # Existing hostile/nonfinite and series-family guards remain above this.
+  shapes<-spec$accepted_shapes
+  arrays<-length(shapes)&&any(vapply(shapes,function(a)'array'%in%names(a)||'tuple'%in%names(a),logical(1)))
+  if(arrays&&!isTRUE(spec$component_array)) {
+    candidate<-value
+    only_array<-all(vapply(shapes,function(a)'array'%in%names(a)||'tuple'%in%names(a),logical(1)))
+    if(only_array&&is.atomic(candidate)&&length(candidate)==1L&&!inherits(candidate,'JS_EVAL'))candidate<-as.list(candidate)
+    if(!.pe_shape_matches(candidate,shapes,missing=key%in%c('data','source','coord','value'),allow_unknown=allow_unknown)) {
+      # Report field names, never observation values, for rejected nested input.
+      fields<-names(candidate)
+      if(is.list(candidate))for(item in head(candidate,8L))if(is.list(item))fields<-union(fields,names(item))
+      detail<-if(length(fields))paste0('; fields: ',paste(head(fields,12L),collapse=', ')) else ''
+      reason<-.vi_cfg_nonfinite(value)
+      if(is.null(reason))reason<-paste0('value does not match the option schema (native array/tuple/union',detail,')')
+      .vi_cfg_push(report,'invalid',list(path=path,reason=reason))
+    }
+    return(invisible(NULL))
+  }
   kinds <- .vi_cfg_kinds_of(schema, spec)
   if (is.atomic(value) || inherits(value, c("JS_EVAL", "Date", "POSIXt", "difftime"))) {
     if (.vi_cfg_nested_only(schema, spec)) {

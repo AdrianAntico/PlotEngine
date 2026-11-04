@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 # The configuration basis is the ordinary validation path.
 # vi_resolve_config() remains the on-demand schema diagnostic.
 
@@ -93,7 +94,7 @@ test_that("flat primitive array members match the accepted kinds", {
   expect_false(any(nzchar(data$reason)))
   expect_false(any(grepl("^series\\[0\\]\\.data\\[", data$path)))
   dt <- data.table::data.table(x = 1:2, y = c(1, 2))
-  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  chart <- .pe_family_engines$Lines(dt, x = "x", y = "y", title = "Line")
   before <- vi_plot_option(chart)
   expect_error(
     vi_customize(chart, native = list(toolbox = list(feature = list(magicType = list(type = list("line", 1)))))),
@@ -108,8 +109,8 @@ test_that("flat primitive array members match the accepted kinds", {
 
 test_that("unknown native options pass through and known mistakes still refuse", {
   dt <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
-  chart <- Lines(dt, x = "x", y = "y", title = "Line")
-  expect_error(Lines(dt, x = "x", y = "y", not_a_parameter = 1), "unused argument")
+  chart <- .pe_family_engines$Lines(dt, x = "x", y = "y", title = "Line")
+  expect_error(.pe_family_engines$Lines(dt, x = "x", y = "y", not_a_parameter = 1), "unused argument")
   chart <- vi_customize(chart, native = list(
     customFutureOption = list(enabled = TRUE),
     title = list(textStyle = list(fontSize = 18, futureFlag = 1)),
@@ -139,7 +140,7 @@ test_that("unknown native options pass through and known mistakes still refuse",
 
 test_that("an invalid native edit is refused and the chart stays unchanged", {
   dt <- data.table::data.table(x = 1:4, y = c(1, 2, 3, 4))
-  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  chart <- .pe_family_engines$Lines(dt, x = "x", y = "y", title = "Line")
   before <- vi_plot_option(chart)
   expect_error(
     vi_customize(chart, native = list(title = list(text = c("a", "b")))),
@@ -150,7 +151,7 @@ test_that("an invalid native edit is refused and the chart stays unchanged", {
 
 test_that("inspection reports resolved fields without copying observations", {
   dt <- data.table::data.table(x = 1:6, y = 1:6)
-  chart <- Lines(dt, x = "x", y = "y", title = "Line")
+  chart <- .pe_family_engines$Lines(dt, x = "x", y = "y", title = "Line")
   fields <- vi_config_inspect(chart)
   expect_true("title" %in% fields$path)
   expect_identical(vi_config_inspect(chart, "title.text")$resolved, "Line")
@@ -162,7 +163,7 @@ test_that("inspection reports resolved fields without copying observations", {
     low = c(9, 10, 10, 12, 12, 14),
     high = c(12, 13, 13, 15, 15, 17)
   )
-  candles <- Candles(cand, "day", title = "Candle")
+  candles <- .pe_family_engines$Candles(cand, "day", title = "Candle")
   one <- vi_config_inspect(candles, "series[0].data")
   expect_match(one$resolved, "^array\\(")
   expect_false(grepl("10", one$resolved))
@@ -177,10 +178,10 @@ test_that("ordinary charts match the schema resolver and clear a heatmap label s
     env$basis_oracle_stop <- NULL
   }, add = TRUE)
   dt <- data.table::data.table(x = 1:6, y = seq(2, 4, length.out = 6), g = rep(c("a", "b"), 3))
-  expect_s3_class(Lines(dt, x = "x", y = "y", title = "Line"), "vi_visualization")
-  expect_s3_class(Bars(dt, x = "g", y = "y", title = "Bar"), "vi_visualization")
+  expect_s3_class(.pe_family_engines$Lines(dt, x = "x", y = "y", title = "Line"), "vi_visualization")
+  expect_s3_class(.pe_family_engines$Bars(dt, x = "g", y = "y", title = "Bar"), "vi_visualization")
   heat <- data.table::data.table(x = rep(letters[1:4], each = 4), y = rep(letters[1:4], 4), z = 1:16)
-  option <- vi_plot_option(Heatmap(heat, XVar = "x", YVar = "y", ZVar = "z", title = "Heat"))
+  option <- vi_plot_option(.pe_family_engines$Heatmap(heat, XVar = "x", YVar = "y", ZVar = "z", title = "Heat"))
   expect_null(option$series[[1L]]$label$color)
   expect_false(inherits(option$series[[1L]]$label$color, "vi_null"))
 })

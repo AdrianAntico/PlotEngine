@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("saved mapped players edit supplied data with current styling and identities", {
  d<-data.frame(t=rep(c(0,2,7),each=2),id=rep(c("A","B"),3),x=rep(c(-0,1.0000000000000002),3),y=1:6)
- template<-Points(d[1:2,],"x","y",native=list(animation=FALSE))
+ template<-.pe_family_engines$Points(d[1:2,],"x","y",native=list(animation=FALSE))
  p<-vi_evolution(template,d,time="t",keys="id",interval=700,loop=TRUE)
  path<-tempfile(fileext=".rds");vi_save(p,path);opened<-vi_open(path)
  styled<-vi_customize(opened,title="Revised",palette=c("#123456","#abcdef"))
@@ -18,7 +19,7 @@ test_that("saved mapped players edit supplied data with current styling and iden
 
 test_that("timing and authored position edits preserve the existing frame wire", {
  d<-data.frame(t=1:3,id="A",x=1,y=1:3)
- p<-vi_evolution(Points(d[1,],"x","y"),d,time="t",keys="id")
+ p<-vi_evolution(.pe_family_engines$Points(d[1,],"x","y"),d,time="t",keys="id")
  edited<-vi_evolution(p,interval=200,show_controls=FALSE,index=3)
  hook<-getFromNamespace(".vi_evolution_hook","PlotEngine")(edited)
  spec<-getFromNamespace(".vi_wire_read","PlotEngine")(edited$jsHooks$render[[hook]]$data$wire)$spec
@@ -36,11 +37,11 @@ test_that("timing and authored position edits preserve the existing frame wire",
 
 test_that("compositions edit only players without copying a full collection", {
  d<-data.frame(t=rep(1:50,each=2),id=rep(c("A","B"),50),x=rep(1:2,50),y=seq_len(100))
- p<-vi_evolution(Points(d[1:2,],"x","y"),d,time="t",keys="id")
+ p<-vi_evolution(.pe_family_engines$Points(d[1:2,],"x","y"),d,time="t",keys="id")
  recipe<-attr(p,"vi_evolution_recipe")
  expect_identical(nrow(recipe$chart$prepared$data),2L)
  expect_false(any(c("frames","data","prepared")%in%names(recipe)))
- static<-vi_widget(Points(d[1:2,],"x","y"))
+ static<-vi_widget(.pe_family_engines$Points(d[1:2,],"x","y"))
  board<-vi_board(list(static,p))
  edited<-vi_evolution(board,interval=250)
  expect_identical(edited$panels[[1]]$widget,board$panels[[1]]$widget)

@@ -82,5 +82,5 @@ def test_named_group_target_survives_changed_input_group_order(tmp_path):
 def test_public_theme_discovery_is_callable_guidance():
  row=next(r for r in _engine_capabilities('config.theme') if r['id']=='config.theme')
  names={b['python_qualified'] for b in row['python_bindings']}
- assert {'theme','Theme.inspect','Theme.save','Chart.customize','layer'} <= names
+ assert {'Theme','Theme.inspect','Theme.save','Update','layer'} <= names
  assert 'Create:' in _engine_discover()[0]['workflow']

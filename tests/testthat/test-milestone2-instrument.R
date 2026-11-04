@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 # Milestone 2 contracts: supplied holdings, display-only change marks,
 # upright sunburst names, a drawn gauge domain, and a centered funnel.
 evolution_wire <- function(widget) {
@@ -70,7 +71,7 @@ test_that("disagreeing or short holdings are refused and repeated keys are refus
 })
 
 test_that("the gauge domain is a color stop and sunburst names stay upright", {
-  gauge <- Gauge(data.frame(name = "Temperature", value = -12), "value", -40, 60, "name")
+  gauge <- .pe_family_engines$Gauge(data.frame(name = "Temperature", value = -12), "value", -40, 60, "name")
   track <- vi_plot_option(gauge)$series[[1]]$axisLine$lineStyle$color
   expect_equal(track[[1]][[1]], 1)
   expect_match(track[[1]][[2]], "^#")
@@ -81,11 +82,11 @@ test_that("the gauge domain is a color stop and sunburst names stay upright", {
     name = c("All", "Alpha", "Beta"),
     stringsAsFactors = FALSE
   )
-  sun <- vi_plot_option(Sunburst(nodes, "all", label = "name"))
+  sun <- vi_plot_option(.pe_family_engines$Sunburst(nodes, "all", label = "name"))
   expect_equal(sun$series[[1]]$levels[[2]]$label$rotate, 0)
   expect_identical(sun$series[[1]]$data[[1]]$children[[1]]$name, "Alpha")
   stages <- data.frame(stage = c("Inquire", "Qualify"), value = c(120, 74), stringsAsFactors = FALSE)
-  funnel <- vi_plot_option(Funnel(stages, "stage", "value"))
+  funnel <- vi_plot_option(.pe_family_engines$Funnel(stages, "stage", "value"))
   expect_identical(funnel$series[[1]]$left, "18%")
   expect_identical(funnel$series[[1]]$width, "64%")
   expect_identical(funnel$series[[1]]$maxSize, "76%")

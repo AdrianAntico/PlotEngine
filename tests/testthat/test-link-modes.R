@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 link_charts<-function(){d<-data.frame(id=c("A","B"),x=1:2,y=c(2,4));list(vi_selection(vi_scatter(d,"x","y"),"id"),vi_selection(vi_scatter(d[2:1,],"x","y"),"id"))}
 test_that("named composition link modes share one identity-only control path", {
  charts<-link_charts();before<-serialize(charts,NULL)
@@ -12,7 +13,7 @@ test_that("named composition link modes share one identity-only control path", {
 test_that("a display of independent selections keeps selection linking off native connect", {
  d<-data.frame(panel=c("first","second"),id=c("A","A"),x=1:2,y=c(2,4))
  charts<-list(vi_selection(vi_scatter(d[d$panel=="first",],"x","y"),"id"),vi_selection(vi_scatter(d[d$panel=="second",],"x","y"),"id"))
- f<-Display(charts,link="same-id",link_mode="selection")
+ f<-.pe_display_engine(charts,link="same-id",link_mode="selection")
  for(i in 1:2){
   expect_false(f$panels[[i]]$widget$x$controls$connect)
   expect_identical(f$panels[[i]]$widget$x$controls$group,"same-id")

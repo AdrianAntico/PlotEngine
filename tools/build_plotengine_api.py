@@ -67,7 +67,7 @@ PATH.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding=
 assets=ROOT/'python/src/plotengine/assets';assets.mkdir(parents=True,exist_ok=True);(assets/PATH.name).write_bytes(PATH.read_bytes())
 from plotengine_codegen import python_annotation
 def ann(sp):return python_annotation(sp,nodes,names)
-py=['"""Generated explicit PlotEngine ECharts configuration constructors."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence, Never','from datetime import date, datetime','from ._configuration import Configuration, NativeValue, UNSET, _configuration','from .core import JS','']
+py=['"""Generated explicit PlotEngine ECharts configuration constructors."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','try:','    from typing import Never','except ImportError:  # Python 3.10: the same uninhabited type.','    from typing import NoReturn as Never','from datetime import date, datetime','from ._configuration import Configuration, NativeValue, UNSET, _configuration','from .core import JS','']
 r=['# Generated from inst/schema/echarts-option-6.1.0.json. Do not hand-edit.']
 exports=[];audit=[]
 for name,rec in public.items():

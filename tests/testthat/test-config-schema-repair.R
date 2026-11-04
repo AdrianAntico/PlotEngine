@@ -676,11 +676,11 @@ test_that("toolbox icon unions admit native strings and refuse numbers and objec
     option$toolbox$feature[[features[[i]]]] <- admitted[[i]]
     expect_silent(vi_config_validate(option, allow_unknown = FALSE))
   }
-  # The same string contract as 'png' | 'jpeg': an unrecognized icon name is still a string.
-  expect_silent(vi_config_validate(
+  # The resolved pinned schema declares a literal union, not an open string.
+  expect_error(vi_config_validate(
     list(toolbox = list(feature = list(magicType = list(type = "future")))),
     allow_unknown = FALSE
-  ))
+  ), "native array/tuple/union")
   expect_error(
     vi_config_validate(list(toolbox = list(feature = list(magicType = list(type = list(1))))), allow_unknown = FALSE),
     "expected an option object|value does not match the option schema"

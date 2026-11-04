@@ -44,7 +44,7 @@ def test_world_supplied_intervals_and_scenarios(tmp_path):
  assert c._frames['frames'][1]['widget']['option']['series'][0]['data'][1]['value'][0::2]==[4.,3.] and c._frames['frames'][1]['widget']['option']['series'][0]['data'][1]['value'][3]==5.
  assert _engine_open_chart(w.save(tmp_path/'bounds.vi')).to_spec()==w.to_spec()
 
-@pytest.mark.parametrize('call',[lambda d:_public_World(d,time='t',keys='id'),lambda d:_public_World(d,_engine_Chart({}),time='t',keys='id'),lambda d:_public_World(d,_engine_Points(d,'x','y'),time='t',keys='id',columns=True),lambda d:_public_World(d,_engine_Points(d,'x','y'),time='t',keys='id',linked_selection=1)])
+@pytest.mark.parametrize('call',[lambda d:_public_World(d,[],time='t',keys='id'),lambda d:_public_World(d,_engine_Chart({}),time='t',keys='id'),lambda d:_public_World(d,_engine_Points(d,'x','y'),time='t',keys='id',columns=True),lambda d:_public_World(d,_engine_Points(d,'x','y'),time='t',keys='id',linked_selection=1)])
 def test_world_structural_refusals(call):
  with pytest.raises(_engine_VIError,match='VI_WORLD:'):call(supplied())
 

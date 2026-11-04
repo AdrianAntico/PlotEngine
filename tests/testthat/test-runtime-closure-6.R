@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("full live payload remains authoritative without duplicate admission", {
  prior<-PlotEngine:::.vi_trust_enabled()
  on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=TRUE)
@@ -14,7 +15,7 @@ test_that("full live payload remains authoritative without duplicate admission",
  }
  for(n in 1:3) {
   d<-data.frame(id=c("A","B","C"),x=c("a","b","c"),y=c(-0,1+.Machine$double.eps,n/3))
-  c<-vi_selection(Bars(d,"x","y",on_click=htmlwidgets::JS("function(p){return p.value;}")),"id")
+  c<-vi_selection(.pe_family_engines$Bars(d,"x","y",on_click=htmlwidgets::JS("function(p){return p.value;}")),"id")
   for(t in c("auto","rows","columns")) {
    now<-PlotEngine:::.vi_chart_message_payload(c,transport=t)
    expect_identical(PlotEngine:::.vi_live_wire(list(widget=now)),PlotEngine:::.vi_live_wire(list(widget=old(c,t))))
@@ -23,7 +24,7 @@ test_that("full live payload remains authoritative without duplicate admission",
  vi_config(trust=FALSE)
  session<-new.env();session$input<-list();session$ns<-identity;sent<-0L
  session$sendCustomMessage<-function(type,message){sent<<-sent+1L}
- good<-Bars(data.frame(x="a",y=1),"x","y");p<-vi_proxy("plot",session,good)
+ good<-.pe_family_engines$Bars(data.frame(x="a",y=1),"x","y");p<-vi_proxy("plot",session,good)
  bad<-good;bad$specification$controls$on$click<-htmlwidgets::JS("function(){return 847;} ")
  expect_error(vi_update(p,chart=bad),"VI_CALLBACK")
  expect_identical(sent,0L);expect_equal(p$sequence,0)

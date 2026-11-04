@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("native interval lines include supplied bounds without curvature", {
  d<-data.frame(label=c("reversed","bound only","outside"), estimate=c(1,NA,-4),lo=c(3,-20,5),hi=c(-2,20,9))
  before<-d;o<-data_only_option(d,label="label",estimate="estimate",lower="lo",upper="hi",reference=-30)
@@ -15,7 +16,7 @@ test_that("editable and supplied-frame discovery reports existing public lifecyc
 
 test_that("the discoverable editable route reopens and accepts named edits", {
  path<-tempfile(fileext=".rds");on.exit(unlink(path))
- chart<-Lines(data.frame(x=1:3,y=c(-0,1.2345678901234567,2)),"x","y")
+ chart<-.pe_family_engines$Lines(data.frame(x=1:3,y=c(-0,1.2345678901234567,2)),"x","y")
  vi_save(chart,path,format="rds");restored<-vi_open(path)
  expect_identical(restored,chart);edited<-vi_customize(restored,title="Restored")
  expect_identical(vi_plot_option(edited)$title$text,"Restored")

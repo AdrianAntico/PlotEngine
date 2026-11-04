@@ -22,7 +22,7 @@ def test_vectors_are_found_by_public_name_and_existing_family(tmp_path):
     data=pl.DataFrame({'id':['left','right'],'x':[-0.,1.+2**-52], 'y':[1e-9,2.], 'z':[3.,4.],
                        'xe':[1.,2.], 'ye':[2.,3.], 'ze':[4.,5.]})
     before=data.clone()
-    chart=getattr(vi,binding['python'])(data,'x','y','z','xe','ye','ze',id='id')
+    chart=getattr(vi,binding['python'])(data,x='x',y='y',z='z',xend='xe',yend='ye',zend='ze',id='id')
     chart.save(tmp_path/'vectors.vi')
     opened=_engine_open_chart(tmp_path/'vectors.vi')
     compiled=_engine_from_spec(opened.to_spec(),{'data':data})
@@ -43,11 +43,11 @@ def test_discovery_is_read_only_and_does_not_advertise_missing_exports():
     assert 'Vectors3D' in again['python_constructors']
     all_rows=_engine_capabilities()
     for row in all_rows:
-        for binding in row['python_bindings']:
+        for binding in row['python_public_bindings']:
             target=vi
             # Existing catalog routes include Chart.save, an instance method,
             # as well as root exports. Resolve the advertised qualified path.
-            for component in binding['python_qualified'].split('.'):
+            for component in binding['python'].split('.'):
                 target=getattr(target,component)
             assert callable(target)
         assert len({b['shared_constructor'] for b in row['python_bindings']})==len(row['python_bindings'])

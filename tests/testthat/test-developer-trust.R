@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("trust is one session flag and is not stored on vi_config", {
   s1 <- new.env(parent = emptyenv())
   s2 <- new.env(parent = emptyenv())
@@ -39,7 +40,7 @@ test_that("untrusted and trusted sessions enforce the same callback policy", {
       "custom executable renderers"
     )
     expect_s3_class(vi_render(plain), "htmlwidget")
-    expect_s3_class(vi_render(Forest(effects, label = "term", estimate = "effect", lower = "lower", upper = "upper")), "htmlwidget")
+    expect_s3_class(vi_render(.pe_family_engines$Forest(effects, label = "term", estimate = "effect", lower = "lower", upper = "upper")), "htmlwidget")
     forged <- vi_spec("native", native = list(tooltip = list(formatter = list(javascript = "function(p){return p.value;}", trust = TRUE))))
     expect_error(vi_spec_render(forged), "SPEC_CALLBACK")
     expect_error(vi_spec_render(vi_spec("Bars", "d", list(XVar = "x", YVar = "y"), args = list(on_click = "function(p){return p.value;}")), list(d = d)), "SPEC_CALLBACK")

@@ -1,7 +1,8 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that('named themes paint secondary axes without replacing their identities or mappings', {
  d<-data.table::data.table(id=1:3,x=c(0,1,2),temperature=c(-0,1.0000000000000002,3),volume=c(1200,1800,2400))
  for(theme in names(vi_designs()$entries))for(mark in c('line','bar','area')) {
-  z<-Lines(d,'x','temperature',layers=list(vi_layer('volume',mark,axis='right',name='Volume')),secondary_label='Volume (L)',theme=theme)
+  z<-.pe_family_engines$Lines(d,'x','temperature',layers=list(vi_layer('volume',mark,axis='right',name='Volume')),secondary_label='Volume (L)',theme=theme)
   o<-vi_plot_option(z)
   expect_length(o$yAxis,2)
   expect_identical(o$series[[2]]$yAxisIndex,1L)
@@ -15,7 +16,7 @@ test_that('named themes paint secondary axes without replacing their identities 
 test_that('secondary axis native formatting survives theme refresh and archive', {
  d<-data.table::data.table(x=1:3,y=c(2,4,3),z=c(1200,1800,2400))
  native<-list(yAxis=list(list(axisLabel=list(color='#234567')),list(min=0,max=3000,axisLabel=list(formatter='{value} L',color='#765432'))))
- z<-Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right',name='Volume')),secondary_label='Volume (L)',native=native)
+ z<-.pe_family_engines$Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right',name='Volume')),secondary_label='Volume (L)',native=native)
  for(theme in c('journal','blueprint','nocturne')) {
   z<-vi_customize(z,theme=theme);o<-vi_plot_option(z)
   expect_length(o$yAxis,2);expect_identical(o$yAxis[[2]]$position,'right')
@@ -29,14 +30,14 @@ test_that('secondary axis native formatting survives theme refresh and archive',
 
 test_that('dual-axis responsive legend spacing retains authored placement', {
  d<-data.table::data.table(x=1:3,y=c(2,4,3),z=c(200,400,300))
- z<-Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right')),theme='journal')
+ z<-.pe_family_engines$Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right')),theme='journal')
  media<-vi_plot_option(z)$media
  expect_true(any(vapply(media,function(m)identical(m$option$legend$top,'auto')&&identical(m$option$legend$bottom,56),logical(1))))
  direct<-vi_design_apply(z,'journal',native=list(title=list(textStyle=list(fontSize=28,lineHeight=35))))
  for(m in vi_plot_option(direct)$media)if(!is.null(m$option$title$textStyle)) {
   expect_equal(m$option$title$textStyle$fontSize,28);expect_equal(m$option$title$textStyle$lineHeight,35)
  }
- own<-Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right')),theme='journal',native=list(legend=list(top=80,bottom='auto'),grid=list(bottom=140)))
+ own<-.pe_family_engines$Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right')),theme='journal',native=list(legend=list(top=80,bottom='auto'),grid=list(bottom=140)))
  for(m in vi_plot_option(own)$media)if(!is.null(m$query$maxWidth)&&m$query$maxWidth<=700) {
   expect_equal(m$option$legend$top,80);expect_equal(m$option$legend$bottom,'auto');expect_equal(m$option$grid$bottom,140)
  }

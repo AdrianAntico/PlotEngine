@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("horizontal mixed bars retain sources and physical axis controls",{
  d<-data.table::data.table(id=c("A","B"),region=c("A","B"),actual=c(1,1+.Machine$double.eps),planned=c(3,4))
- a<-Bars(d,"region","actual",orientation="horizontal",x_label="Revenue",y_label="Region",x_min=0,layers=list(vi_layer("planned",type="line",axis="right")))
+ a<-.pe_family_engines$Bars(d,"region","actual",orientation="horizontal",x_label="Revenue",y_label="Region",x_min=0,layers=list(vi_layer("planned",type="line",axis="right")))
  o<-vi_plot_option(a)
  expect_identical(o$xAxis[[1]]$name,"Revenue");expect_identical(o$yAxis[[1]]$name,"Region")
  expect_equal(o$xAxis[[1]]$min,0);expect_equal(length(o$xAxis),2)
@@ -14,7 +15,7 @@ test_that("horizontal mixed bars retain sources and physical axis controls",{
 })
 test_that("native scientific customization uses common named settings",{
  d<-data.table::data.table(label=c("A","B"),est=c(1,2),lo=c(.5,1.5),hi=c(1.5,2.5))
- c<-Forest(d,"label","est","lo","hi",font_family="Georgia",font_size=18,labels=FALSE,legend="bottom",zoom=TRUE,tooltip_digits=3,padding=30,on_click=htmlwidgets::JS("function(p){window.clicked=p.value;}"))
+ c<-.pe_family_engines$Forest(d,"label","est","lo","hi",font_family="Georgia",font_size=18,labels=FALSE,legend="bottom",zoom=TRUE,tooltip_digits=3,padding=30,on_click=htmlwidgets::JS("function(p){window.clicked=p.value;}"))
  expect_s3_class(c,"vi_display_chart")
  expect_equal(c$option$xAxis$axisLabel$fontSize,18)
  expect_identical(c$option$textStyle$fontFamily,"Georgia")
@@ -25,18 +26,18 @@ test_that("native scientific customization uses common named settings",{
 })
 test_that("new one-call families reuse existing chart lifecycle",{
  d<-data.table::data.table(x=c("A","B"),y=c("One","One"),v=c(1,2))
- expect_s3_class(Heatmap(d,"x","y","v"),"vi_visualization")
- expect_s3_class(Funnel(d,"x","v"),"vi_visualization")
- expect_s3_class(Gauge(d,"v",min=0,max=10),"vi_board")
+ expect_s3_class(.pe_family_engines$Heatmap(d,"x","y","v"),"vi_visualization")
+ expect_s3_class(.pe_family_engines$Funnel(d,"x","v"),"vi_visualization")
+ expect_s3_class(.pe_family_engines$Gauge(d,"v",min=0,max=10),"vi_board")
  b<-data.table::data.table(label=c("A","B"),lo=c(0,1),q1=c(.2,1.2),m=c(.5,1.5),q3=c(.8,1.8),hi=c(1,2))
  p<-data.table::data.table(label=c("B","A"),value=c(4,-1))
- box<-Boxes(b,"label","lo","q1","m","q3","hi",outliers=p)
+ box<-.pe_family_engines$Boxes(b,"label","lo","q1","m","q3","hi",outliers=p)
  expect_s3_class(box,"vi_display_chart")
  expect_equal(box$option$series[[1]]$data[[1]],list(0,.2,.5,.8,1))
  expect_equal(box$option$series[[2]]$data[[1]],list(1L,4))
- expect_s3_class(Diagnostics(data.frame(x=1:3,y=c(-1,0,1)),"x","y"),"vi_visualization")
+ expect_s3_class(.pe_family_engines$Diagnostics(data.frame(x=1:3,y=c(-1,0,1)),"x","y"),"vi_visualization")
  nodes<-data.frame(id=c("A","B"),label=c("Input","Output"))
- expect_s3_class(Scene(nodes,data.frame(source="A",target="B")),"vi_display_chart")
+ expect_s3_class(.pe_family_engines$Scene(nodes,data.frame(source="A",target="B")),"vi_display_chart")
 })
 test_that("design derivation is immutable portable and registry-friendly",{
  r<-vi_design_register(vi_design_registry(),"team",list(mode="dark",colors="#123456"))
@@ -48,11 +49,11 @@ test_that("design derivation is immutable portable and registry-friendly",{
  combined<-vi_design_combine(r,c("team","user"))
  expect_equal(combined$font_size,19);expect_identical(combined$mode,"dark")
  expect_identical(vi_design_export(vi_design_import(vi_design_export(r))),vi_design_export(r))
- expect_s3_class(Bars(data.frame(x=1:2,y=2:3),"x","y",design="team",registry=r),"vi_visualization")
+ expect_s3_class(.pe_family_engines$Bars(data.frame(x=1:2,y=2:3),"x","y",design="team",registry=r),"vi_visualization")
 })
 test_that("native design changes actual scientific paint without altering coordinates",{
  d<-data.table::data.table(label="A",est=1,lo=.5,hi=1.5)
- a<-Forest(d,"label","est","lo","hi")
+ a<-.pe_family_engines$Forest(d,"label","est","lo","hi")
  b<-vi_design_apply(a,vi_design(mode="dark",colors="#38bdf8",labels="none"))
  expect_identical(b$option$backgroundColor,"#0f172a")
  geometry<-function(rows)lapply(rows,function(row){row$lineStyle<-NULL;row})
@@ -61,7 +62,7 @@ test_that("native design changes actual scientific paint without altering coordi
  expect_identical(b$option$series[[2]]$itemStyle$color,"#38bdf8")
  expect_false(b$option$series[[2]]$label$show)
  nodes<-data.frame(id=c("A","B"),label=c("Input","Output"))
- scene<-Scene(nodes,data.frame(source="A",target="B"),design=vi_design(mode="dark",colors="#38bdf8"))
+ scene<-.pe_family_engines$Scene(nodes,data.frame(source="A",target="B"),design=vi_design(mode="dark",colors="#38bdf8"))
  expect_identical(scene$option$series[[2]]$itemPayload$fill,"#38bdf8")
 })
 test_that("one-call evolution and new shared specs use prepared results directly",{
@@ -73,17 +74,17 @@ test_that("one-call evolution and new shared specs use prepared results directly
 
 test_that("direct dimensions events and supplied histograms need no widgets or preparation",{
  d<-data.table::data.table(x=c("A","B"),y=c(1,1+.Machine$double.eps))
- a<-Bars(d,"x","y",width=700,height=500,on_click=htmlwidgets::JS("function(p){window.clicked=p.value;}"))
+ a<-.pe_family_engines$Bars(d,"x","y",width=700,height=500,on_click=htmlwidgets::JS("function(p){window.clicked=p.value;}"))
  expect_equal(vi_render(a)$width,700);expect_equal(vi_render(a)$height,500)
  expect_length(a$specification$controls$on,1)
- pie<-Pie(d,"x","y",hole=50,height=450)
+ pie<-.pe_family_engines$Pie(d,"x","y",hole=50,height=450)
  expect_s3_class(pie,"vi_display_chart");expect_identical(pie$option$series[[1]]$data[[2]]$value,1+.Machine$double.eps)
  expect_identical(pie$option$series[[1]]$radius,c("50%","72%"))
  bins<-data.table::data.table(lo=c(0,1),hi=c(1,3),n=c(2,7))
- hist<-Histogram(bins,"lo","hi","n")
+ hist<-.pe_family_engines$Histogram(bins,"lo","hi","n")
  expect_s3_class(hist,"vi_display_chart")
  expect_equal(hist$option$series[[1]]$data[[2]],list(1,3,7,"unspecified"))
- expect_s3_class(Display(a,pie,columns=2),"vi_board")
+ expect_s3_class(.pe_display_engine(a,pie,columns=2),"vi_board")
  expect_identical(vi_customize(a,font_family="Georgia")$specification$configuration$native$xAxis[[1]]$axisLabel$fontFamily,"Georgia")
 })
 
@@ -96,15 +97,15 @@ test_that("spec patching preserves unrelated required constructor choices",{
 })
 test_that("horizontal zoom and supplied sections retain geometry",{
  d<-data.frame(x=c("A","B"),y=c(1,2))
- o<-vi_plot_option(Bars(d,"x","y",orientation="horizontal",zoom=TRUE))
+ o<-vi_plot_option(.pe_family_engines$Bars(d,"x","y",orientation="horizontal",zoom=TRUE))
  expect_equal(unlist(o$dataZoom[[1]]$yAxisIndex),0)
  field<-data.frame(x=c(0,1,0,1),y=c(0,0,1,1),v=c(0,.25,.5,1))
- expect_s3_class(SurfaceViews(field,"x","y","v"),"vi_board")
+ expect_s3_class(.pe_family_engines$SurfaceViews(field,"x","y","v"),"vi_board")
 })
 
 test_that("reapplying a modified design replaces semantic defaults but retains explicit overrides",{
  d<-data.frame(x=c("A","B"),y=c(1,2))
- a<-vi_design_apply(Bars(d,"x","y"),vi_design(mode="light",colors="#123456",interaction="quiet"))
+ a<-vi_design_apply(.pe_family_engines$Bars(d,"x","y"),vi_design(mode="light",colors="#123456",interaction="quiet"))
  b<-vi_design_apply(a,vi_design(mode="dark",colors="#38bdf8",interaction="interactive"))
  expect_identical(vi_plot_option(b)$backgroundColor,"#0f172a")
  expect_true(vi_plot_option(b)$tooltip$show)
@@ -117,7 +118,7 @@ test_that("reapplying a modified design replaces semantic defaults but retains e
 })
 
 test_that("native named styling keeps data out of future scene recipes",{
- a<-Forest(data.frame(label="A",est=1,lo=.5,hi=1.5),"label","est","lo","hi")
+ a<-.pe_family_engines$Forest(data.frame(label="A",est=1,lo=.5,hi=1.5),"label","est","lo","hi")
  before<-a$option$series[[1]]$data
  b<-vi_customize(a,labels=FALSE,native=list(backgroundColor="pink"))
  expect_identical(lapply(b$option$series[[1]]$data,function(row){row$lineStyle<-NULL;row}),lapply(before,function(row){row$lineStyle<-NULL;row}))
@@ -128,7 +129,7 @@ test_that("native named styling keeps data out of future scene recipes",{
 })
 
 test_that("named native palettes paint scientific marks and mapped domains",{
- a<-Forest(data.frame(label="A",est=1,lo=.5,hi=1.5),"label","est","lo","hi",palette=c("#00aabb","#cc3300"))
+ a<-.pe_family_engines$Forest(data.frame(label="A",est=1,lo=.5,hi=1.5),"label","est","lo","hi",palette=c("#00aabb","#cc3300"))
  expect_identical(a$option$series[[2]]$itemStyle$color,"#cc3300")
  b<-vi_design_apply(a,vi_design(mode="dark",colors="#123456"))
  expect_identical(b$option$series[[2]]$itemStyle$color,"#cc3300")
@@ -137,20 +138,20 @@ test_that("named native palettes paint scientific marks and mapped domains",{
 
 test_that("styled 3D surfaces preserve native matrix geometry and domains",{
  d<-data.frame(x=c(0,1,0,1),y=c(0,0,1,1),z=c(0,.25,.5,1))
- plain<-Surface3D(d,"x","y","z")
- styled<-Surface3D(d,"x","y","z",design=vi_design(mode="dark",colors=c("#38bdf8","#fbbf24")),font_size=15)
+ plain<-.pe_family_engines$Surface3D(d,"x","y","z")
+ styled<-.pe_family_engines$Surface3D(d,"x","y","z",design=vi_design(mode="dark",colors=c("#38bdf8","#fbbf24")),font_size=15)
  expect_identical(styled$option$series[[1]]$data,plain$option$series[[1]]$data)
  expect_identical(PlotEngine:::.vi_config_components(styled$option$visualMap)[[1]]$min,PlotEngine:::.vi_config_components(plain$option$visualMap)[[1]]$min)
  expect_identical(PlotEngine:::.vi_config_components(styled$option$visualMap)[[1]]$max,PlotEngine:::.vi_config_components(plain$option$visualMap)[[1]]$max)
  expect_s3_class(vi_render(styled),"htmlwidget")
  expect_equal(styled$option$grid3D$viewControl$distance,180)
- explicit<-Surface3D(d,"x","y","z",camera_distance=280,native=list(grid3D=list(viewControl=list(distance=300))))
+ explicit<-.pe_family_engines$Surface3D(d,"x","y","z",camera_distance=280,native=list(grid3D=list(viewControl=list(distance=300))))
  expect_equal(explicit$option$grid3D$viewControl$distance,300)
 })
 
 test_that("scene label visibility uses painter payloads without blanking supplied labels",{
  nodes<-data.frame(id=c("A","B"),label=c("Input","Output"))
- a<-Scene(nodes,data.frame(source="A",target="B"))
+ a<-.pe_family_engines$Scene(nodes,data.frame(source="A",target="B"))
  b<-vi_customize(a,labels=FALSE,font_size=18,font_family="Georgia")
  for(s in b$option$series)expect_false(s$itemPayload$labelShow)
  i<-which(vapply(b$option$series,function(s)s$id=="vi-scene-nodes",logical(1)))
@@ -160,7 +161,7 @@ test_that("scene label visibility uses painter payloads without blanking supplie
 
 test_that("common named live settings produce supported messages without remount controls",{
  d<-data.frame(id=c("A","B"),x=c("A","B"),y=c(1,2))
- chart<-Bars(d,"x","y",orientation="horizontal")
+ chart<-.pe_family_engines$Bars(d,"x","y",orientation="horizontal")
  session<-new.env();session$input<-list();session$ns<-identity;session$wire<-NULL;session$sendCustomMessage<-function(type,message)session$wire<-message
  proxy<-vi_proxy("plot",session,chart)
  vi_update(proxy,font_family="Georgia",padding=32,on_click=htmlwidgets::JS("function(p){return p.value;}"))
@@ -173,7 +174,7 @@ test_that("common named live settings produce supported messages without remount
 test_that("scene presentation themes remain compatible across repeated frame updates",{
  nodes<-data.table::data.table(t=c(0,0,1,1),id=c("A","B","B","C"),x=c(0,100,100,200),y=0,label=c("A","B","B","C"))
  frames<-vi_prepare_frames(nodes,"t","id")
- chart<-Scene(frames)
+ chart<-.pe_family_engines$Scene(frames)
  controls<-chart$controls
  session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)NULL
  proxy<-vi_proxy("scene",session,chart)
@@ -181,7 +182,7 @@ test_that("scene presentation themes remain compatible across repeated frame upd
  expect_false(proxy$chart$option$series[[1]]$itemPayload$labelShow)
 })
 test_that("four-sided padding stays scalar on every axis",{
- a<-vi_plot_option(Bars(data.frame(x="A",y=1),"x","y",padding=c(10,20,30,40),legend="bottom"))
+ a<-vi_plot_option(.pe_family_engines$Bars(data.frame(x="A",y=1),"x","y",padding=c(10,20,30,40),legend="bottom"))
  expect_equal(a$grid$top,30);expect_equal(a$grid$right,20);expect_equal(a$grid$bottom,70);expect_equal(a$grid$left,80)
- expect_error(Bars(data.frame(x="A",y=1),"x","y",padding=c(1,2)),"one or four")
+ expect_error(.pe_family_engines$Bars(data.frame(x="A",y=1),"x","y",padding=c(1,2)),"one or four")
 })

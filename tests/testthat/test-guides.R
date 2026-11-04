@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 guide_fixture<-function(){data.frame(t=c(0,2),id="A",x=c(.1,.2),y=c(1,2),heading=c("First","Then"),text=c("Observe the state.","Reverse to compare."),lo=c(-1,-2),hi=c(1,2))}
 guide_option<-function(w)w$x$option
 test_that("supplied explanation and viewport rewind without changing scientific values",{
@@ -67,7 +68,7 @@ test_that("point cue native styles and scientific signs are retained",{
 
 test_that("edge cues use declared viewports without overriding native placement", {
  d<-data.table::data.table(t=0:2,id="a",x=c(-1,1,0),y=c(0,0,1),note=c("left","right","upper"),lo=-1.2,hi=1.2)
- c<-vi_evolution(Points(d,"x","y"),frames=d,time="t",keys="id",guide=list(point=c("x","y","note"),xlim=c("lo","hi"),ylim=c("lo","hi")))
+ c<-vi_evolution(.pe_family_engines$Points(d,"x","y"),frames=d,time="t",keys="id",guide=list(point=c("x","y","note"),xlim=c("lo","hi"),ylim=c("lo","hi")))
  positions<-vapply(1:3,function(i)vi_evolution(c,index=i)$x$option$series[[1]]$markPoint$data[[1]]$label$position,character(1))
  expect_equal(positions,c("right","left","bottom"))
 })

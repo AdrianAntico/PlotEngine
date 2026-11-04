@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 axis_of <- function(z) if (is.null(names(z))) z[[1L]] else z
 
 test_that("readings use the visible gap and keep stored values exact", {
@@ -62,7 +63,7 @@ test_that("placement moves labels, wraps long names, and leaves explicit formatt
   expect_match(as.character(axis_of(long_option$xAxis)$axisLabel$formatter), "viWrap", fixed = TRUE)
   short <- vi_plot_option(vi_bar(data.frame(stage = c("Need", "Claim"), count = c(4, 7)), "stage", "count"))
   expect_false(grepl("viWrap", paste(as.character(axis_of(short$xAxis)$axisLabel$formatter), collapse = ""), fixed = TRUE))
-  kept <- vi_plot_option(Bars(
+  kept <- vi_plot_option(.pe_family_engines$Bars(
     long, "stage", "count",
     x_formatter = "{value} kg", labels = TRUE, label_overlap = TRUE, label_width = 70
   ))
@@ -180,7 +181,7 @@ test_that("narrow frames keep long names, quiet surfaces, and exact hover readin
   ))
   expect_identical(media_at(designed_names, 420)$option$xAxis$axisLabel$rotate, 90)
   expect_gt(media_at(designed_names, 420)$option$xAxis$nameGap, 60)
-  horizontal <- vi_plot_option(Bars(stages, "stage", "value", orientation = "horizontal", legend = "none"))
+  horizontal <- vi_plot_option(.pe_family_engines$Bars(stages, "stage", "value", orientation = "horizontal", legend = "none"))
   phone_h <- media_at(horizontal, 420)
   expect_null(phone_h$option$xAxis$axisLabel$rotate)
   expect_identical(phone_h$option$yAxis$axisLabel$overflow, "break")

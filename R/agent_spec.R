@@ -14,12 +14,19 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  "vi_vector_field","vi_contour_geometry","vi_surface_views","vi_interval_fan","vi_event_time_views",
  "vi_rectangle_regions","vi_distribution","vi_diagnostic","vi_parallel","vi_transition_views","vi_process_scene","vi_scene","vi_sankey",
  "vi_network","vi_treemap","vi_sunburst","vi_candlestick","vi_funnel","vi_gauge","vi_heatmap")
- if(family%in%allowed)return(get(family,envir=asNamespace("PlotEngine")))
+ # Shared-spec 1.0 retains its scientific role vocabulary. Compile through
+ # the existing captured engine, not the replacement public constructor's
+ # configuration formals. The whitelist remains the execution boundary.
+ engine<-function(name) {
+  captured<-get0('.pe_family_engines',envir=asNamespace('PlotEngine'))
+  if(is.list(captured)&&is.function(captured[[name]]))captured[[name]] else get(name,envir=asNamespace('PlotEngine'))
+ }
+ if(family%in%allowed)return(engine(family))
  records<-vi_capabilities();r<-Filter(function(x)identical(x$id,family),records)
  if(length(r)==1L) {
   names<-unique(vapply(r[[1L]]$discovery$constructors,function(x)x$name,""))
   names<-intersect(names,allowed)
-  if(length(names)==1L)return(get(names,envir=asNamespace("PlotEngine")))
+  if(length(names)==1L)return(engine(names))
  }
  stop("SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor",call.=FALSE)
 }

@@ -21,7 +21,7 @@ def _direct_exports():
     from .lifecycle import Live, Save, Open, State, World as PublicWorld, Seek, Play, Pause, Step, Rewind, Snapshot, DataOnlyOption
     return {
         'vi_theme': PublicTheme, 'theme': PublicTheme, 'Theme.inspect': Theme.inspect, 'Theme.save': Theme.save,
-        'Chart._customize': Chart._customize, 'layer': layer,
+        'Chart.customize': Update, 'layer': layer,
         'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution, 'vi_network':Network, 'vi_transition_system':Transitions,
         'vi_surface_views': SurfaceViews, 'data_only_option': DataOnlyOption, 'vi_save': Save, 'vi_open': Open,
         'vi_proxy': Live, 'vi_update': Update,
@@ -31,8 +31,8 @@ def _direct_exports():
         'vi_seek': Seek, 'vi_play': Play, 'vi_pause': Pause,
         'vi_step': Step, 'vi_rewind': Rewind, 'vi_snapshot': Snapshot,
         'vi_world': PublicWorld, 'World': PublicWorld,
-        'Composition._edit_view': Composition._edit_view,
-        'Chart._evolve': Chart._evolve,
+        'Composition.edit_view': Update,
+        'Chart.evolve': Evolution,
         'LiveSession.update': LiveSession._replace_chart, 'LiveSession.seek': LiveSession.seek,
         'LiveSession.step': LiveSession.step, 'LiveSession.rewind': LiveSession.rewind, 'LiveSession.snapshot': LiveSession.snapshot,
         'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,

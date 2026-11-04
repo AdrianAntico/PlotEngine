@@ -1,7 +1,8 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that('Heatmap continuous color cells use untextured native contrast defaults', {
  d<-data.table::data.table(x=c('A','B','A','B'),y=c('P','P','Q','Q'),v=c(-0,1.0000000000000002,NA,-1))
  for(theme in c('nocturne','editorial','copper')) {
-  p<-Heatmap(data=d,x='x',y='y',value='v',domain=c(-1,1),theme=theme)
+  p<-.pe_family_engines$Heatmap(data=d,x='x',y='y',value='v',domain=c(-1,1),theme=theme)
   o<-vi_plot_option(p)
   expect_true(o$aria$enabled)
   expect_false(o$aria$decal$show)
@@ -23,13 +24,13 @@ test_that('native Heatmap theme styling keeps per-cell ink and authored override
 })
 test_that('explicit Heatmap texture and label treatments retain priority', {
  d<-data.table::data.table(x=c('A','B'),y=c('P','P'),v=c(-1,1))
- p<-Heatmap(data=d,x='x',y='y',value='v',theme='nocturne',native=list(aria=list(decal=list(show=TRUE)),series=list(list(label=list(color='#ff00ff',textBorderWidth=2,textBorderColor='#000000')))))
+ p<-.pe_family_engines$Heatmap(data=d,x='x',y='y',value='v',theme='nocturne',native=list(aria=list(decal=list(show=TRUE)),series=list(list(label=list(color='#ff00ff',textBorderWidth=2,textBorderColor='#000000')))))
  for(q in list(p,vi_customize(p,theme='editorial'))) {
   o<-vi_plot_option(q);expect_true(o$aria$decal$show)
   expect_equal(o$series[[1]]$label$color,'#ff00ff')
   expect_equal(o$series[[1]]$label$textBorderWidth,2)
  }
- b<-Bars(data=d,x='x',y='v');expect_false(vi_plot_option(b)$aria$decal$show)
- q<-Heatmap(data=d,x='x',y='y',value='v',native=list(yAxis=list(nameGap=90)))
+ b<-.pe_family_engines$Bars(data=d,x='x',y='v');expect_false(vi_plot_option(b)$aria$decal$show)
+ q<-.pe_family_engines$Heatmap(data=d,x='x',y='y',value='v',native=list(yAxis=list(nameGap=90)))
  expect_equal(vi_plot_option(q)$yAxis$nameGap,90)
 })

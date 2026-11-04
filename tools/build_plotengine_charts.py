@@ -88,7 +88,7 @@ s['public_api']['family_roles']={k:v[1] for k,v in families.items()};s['public_a
 p.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n');(ROOT/'python/src/plotengine/assets'/p.name).write_bytes(p.read_bytes())
 inventory=ROOT/'inst/config/plotengine-coverage-1.0.0.json'
 coverage=json.loads(inventory.read_text(encoding='utf-8'));coverage['source_schema_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();inventory.write_text(json.dumps(coverage,indent=2),encoding='utf-8',newline='\n')
-py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence, Never','from datetime import date, datetime','from .styles import *','from .core import JS','from ._configuration import NativeValue, UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update, _native_chart, _theme','']
+py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','try:','    from typing import Never','except ImportError:  # Python 3.10: the same uninhabited type.','    from typing import NoReturn as Never','from datetime import date, datetime','from .styles import *','from .core import JS','from ._configuration import NativeValue, UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update, _native_chart, _theme','']
 r=['# Generated public chart, layer and update signatures.']
 r_formals={}
 exports=[];all_components={'AxisStyle':'axis','SeriesStyle':'series'};all_props={}

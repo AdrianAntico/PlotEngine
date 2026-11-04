@@ -71,8 +71,8 @@ def test_start_guide_right_sizes_experiences_without_inferring_science():
 
 def test_evolution_discovery_resolves_actual_public_methods():
     rows=_engine_capabilities('Frames and timeline')
-    names={b['python_qualified'] for row in rows for b in row['python_bindings']}
-    assert {'Chart.evolve','LiveSession.seek','LiveSession.play','LiveSession.pause'}<=names
+    names={b['python'] for row in rows for b in row['python_public_bindings']}
+    assert {'World','Seek','Play','Pause'}<=names
     cards=_engine_discover('timeline',limit=5)
     routes={r['callable'] for c in cards for r in c['routes']}
-    assert {'Chart.evolve','LiveSession.seek','LiveSession.play','LiveSession.pause'}<=routes
+    assert {'World','Seek','Play','Pause'}<=routes

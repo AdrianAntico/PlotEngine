@@ -21,12 +21,12 @@
  if(is.list(value))return(all(vapply(value,.pe_portable_native_value,logical(1),depth=depth+1L)))
  FALSE
 }
-.pe_shape_matches <- function(value,shapes,missing=FALSE,depth=0L) {
+.pe_shape_matches <- function(value,shapes,missing=FALSE,depth=0L,allow_unknown=FALSE) {
  if(depth>40L)return(FALSE)
  matches<-function(shape) {
   if(!is.null(shape$unresolved))return(TRUE)
   if(isTRUE(shape$never))return(FALSE)
-  if(!is.null(shape$intersection))return(all(vapply(shape$intersection,function(g).pe_shape_matches(value,g,missing,depth+1L),logical(1))))
+  if(!is.null(shape$intersection))return(all(vapply(shape$intersection,function(g).pe_shape_matches(value,g,missing,depth+1L,allow_unknown),logical(1))))
   if(identical(shape$kind,'native_value'))return(.pe_portable_native_value(value))
   if(is.null(value))return(missing||identical(shape$kind,'null'))
   if(missing&&is.atomic(value)&&length(value)==1L&&is.na(value)&&!is.nan(value))return(TRUE)
@@ -44,8 +44,22 @@
   if(identical(kind,'string'))return(is.character(value)&&length(value)==1L&&!is.na(value)&&!inherits(value,'JS_EVAL'))
   if(identical(kind,'function'))return(inherits(value,'JS_EVAL'))
   array<-is.list(value)&&!inherits(value,'pe_configuration')&&is.null(names(value))||is.atomic(value)&&length(value)!=1L
-  if('record'%in%names(shape))return(is.list(value)&&!is.null(names(value))&&(is.null(shape$keys)||all(names(value)%in%unlist(shape$keys)))&&all(vapply(value,.pe_shape_matches,logical(1),shapes=shape$record,missing=missing,depth=depth+1L)))
-  if('array'%in%names(shape))return(array&&all(vapply(as.list(value),.pe_shape_matches,logical(1),shapes=shape$array,missing=missing,depth=depth+1L)))
+  if('record'%in%names(shape))return(is.list(value)&&!is.null(names(value))&&(is.null(shape$keys)||all(names(value)%in%unlist(shape$keys)))&&all(vapply(value,.pe_shape_matches,logical(1),shapes=shape$record,missing=missing,depth=depth+1L,allow_unknown=allow_unknown)))
+  if('array'%in%names(shape)) {
+   if(!array)return(FALSE)
+   # Atomic vectors use one vectorized type/finite check, not an R call per
+   # observation. Supplied values themselves are never converted or rewritten.
+   if(is.atomic(value)&&!inherits(value,'JS_EVAL')) {
+    kinds<-vapply(shape$array,function(e)if(is.null(e$kind))'' else e$kind,'')
+    kind<-if(inherits(value,c('Date','POSIXt')))'date' else if(is.numeric(value))'number' else if(is.character(value))'string' else if(is.logical(value))'boolean' else ''
+    if(nzchar(kind)&&kind%in%kinds) {
+     ok<-if(kind=='number')is.finite(value) else !is.na(value)
+     if(missing||'null'%in%kinds)ok<-ok|(is.na(value)&!is.nan(value))
+     if(all(ok))return(TRUE)
+    }
+   }
+   return(all(vapply(as.list(value),.pe_shape_matches,logical(1),shapes=shape$array,missing=missing,depth=depth+1L,allow_unknown=allow_unknown)))
+  }
   if('tuple'%in%names(shape)) {
    if(!array)return(FALSE)
    fields<-shape$tuple
@@ -53,19 +67,19 @@
    if(length(value)<minimum||length(value)>length(fields)&&!any(vapply(fields,function(f)isTRUE(f$rest),logical(1))))return(FALSE)
    for(i in seq_along(fields)) {
     field<-fields[[i]]
-    if(isTRUE(field$rest))return(.pe_shape_matches(if(i>length(value))list() else as.list(value)[seq.int(i,length(value))],field$shapes,missing,depth+1L))
+    if(isTRUE(field$rest))return(.pe_shape_matches(if(i>length(value))list() else as.list(value)[seq.int(i,length(value))],field$shapes,missing,depth+1L,allow_unknown))
     if(i>length(value))return(isTRUE(field$optional))
-    if(!.pe_shape_matches(value[[i]],field$shapes,missing,depth+1L))return(FALSE)
+    if(!.pe_shape_matches(value[[i]],field$shapes,missing,depth+1L,allow_unknown))return(FALSE)
    }
    return(TRUE)
   }
   if(!is.null(shape$node)) {
    node<-.pe_authority()$nodes[[shape$node]];actual<-if(inherits(value,'pe_configuration')).pe_native(value) else value
    if(!is.list(actual)||is.null(names(actual)))return(FALSE)
-   if(!isTRUE(node$open)&&is.null(node$native_index_signature)&&length(setdiff(names(actual),names(node$keys))))return(FALSE)
+   if(!allow_unknown&&!isTRUE(node$open)&&is.null(node$native_index_signature)&&length(setdiff(names(actual),names(node$keys))))return(FALSE)
    for(key in names(actual)) {
     expected<-node$keys[[key]];nested<-expected$accepted_shapes
-    if(!is.null(actual[[key]])&&length(nested)&&!.pe_shape_matches(actual[[key]],nested,missing||key%in%c('data','source','coord'),depth+1L))return(FALSE)
+    if(!is.null(actual[[key]])&&length(nested)&&!.pe_shape_matches(actual[[key]],nested,missing||key%in%c('data','source','coord'),depth+1L,allow_unknown))return(FALSE)
    }
    return(TRUE)
   }

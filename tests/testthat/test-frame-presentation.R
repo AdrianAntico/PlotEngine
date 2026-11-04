@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("presentation edits retain the original frame wire and bound memory", {
  d<-data.frame(t=rep(1:4,each=3),id=rep(letters[1:3],4),y=seq_len(12))
  w<-Evolution(d,"id","y",time="t",keys="id")
@@ -28,7 +29,7 @@ test_that("style overlays refuse analytical and structural edits", {
 })
 test_that("acknowledged live collection style messages contain no frame observations", {
  d<-data.frame(t=rep(1:3,each=2),id=rep(c("a","b"),3),y=1:6)
- f<-vi_prepare_frames(d,"t","id");c<-Bars(vi_frame_data(f,1),"id","y")
+ f<-vi_prepare_frames(d,"t","id");c<-.pe_family_engines$Bars(vi_frame_data(f,1),"id","y")
  s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
  p<-vi_proxy("plot",s,c);vi_bind_frames(p,f)
  PlotEngine:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))
@@ -46,7 +47,7 @@ test_that("acknowledged live collection style messages contain no frame observat
 
 test_that("ordinary one-call constructors accept accessible supplied descriptions", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
- for(fn in list(Bars,Lines,Areas,Points)) {
+ for(fn in list(.pe_family_engines$Bars,.pe_family_engines$Lines,.pe_family_engines$Areas,.pe_family_engines$Points)) {
   c<-fn(d,"x","y",AriaStyle=AriaStyle(enabled=TRUE,label=AriaLabelStyle(description="Caller supplied analytical description")))
   expect_identical(vi_plot_option(c)$aria$label$description,"Caller supplied analytical description")
   c<-Update(c,AriaStyle=AriaStyle(label=AriaLabelStyle(description="Revised description")))
@@ -58,11 +59,11 @@ test_that("tabular optional scene fields admit omission without weakening identi
  nodes<-data.frame(id=c("a","b"),group=c("child",NA),label=c("Input",NA))
  groups<-data.frame(id=c("root","child"),parent=c(NA,"root"))
  before<-serialize(list(nodes,groups),NULL)
- c<-Scene(nodes,data.frame(source="a",target="b"),groups=groups)
+ c<-.pe_family_engines$Scene(nodes,data.frame(source="a",target="b"),groups=groups)
  expect_s3_class(c,"vi_chart");expect_identical(serialize(list(nodes,groups),NULL),before)
- bad<-nodes;bad$id[1]<-NA;expect_error(Scene(bad,groups=groups),"id")
- groups$parent[2]<-"missing";expect_error(Scene(nodes,groups=groups),"parent")
- groups$parent<-c("child","root");expect_error(Scene(nodes,groups=groups),"cycle")
+ bad<-nodes;bad$id[1]<-NA;expect_error(.pe_family_engines$Scene(bad,groups=groups),"id")
+ groups$parent[2]<-"missing";expect_error(.pe_family_engines$Scene(nodes,groups=groups),"parent")
+ groups$parent<-c("child","root");expect_error(.pe_family_engines$Scene(nodes,groups=groups),"cycle")
 })
 
 test_that("widget hooks keep compact design edits when later events require full binding", {
@@ -82,14 +83,14 @@ test_that("widget hooks keep compact design edits when later events require full
 
 test_that("responsive defaults contain axis names and retain explicit native layouts", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
- c<-vi_plot_option(Bars(d,"x","y",AxisStyle=AxisStyle(axis="y",axisLabel=AxisLabelStyle(formatter="{value} very long units"))))
+ c<-vi_plot_option(.pe_family_engines$Bars(d,"x","y",AxisStyle=AxisStyle(axis="y",axisLabel=AxisLabelStyle(formatter="{value} very long units"))))
  expect_false(c$grid$containLabel);expect_identical(c$grid$outerBoundsContain,"all")
  expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$outerBoundsContain,"all")&&!g$containLabel},logical(1))))
  explicit<-list(grid=list(left=91,containLabel=TRUE,outerBoundsMode="none"))
- c<-vi_plot_option(Bars(d,"x","y",GridStyle=GridStyle(left=91,containLabel=TRUE,outerBoundsMode="none")))
+ c<-vi_plot_option(.pe_family_engines$Bars(d,"x","y",GridStyle=GridStyle(left=91,containLabel=TRUE,outerBoundsMode="none")))
  expect_true(c$grid$containLabel);expect_identical(c$grid$outerBoundsMode,"none")
  expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$left,91)&&isTRUE(g$containLabel)&&identical(g$outerBoundsMode,"none")},logical(1))))
- designed<-vi_plot_option(vi_design_apply(Bars(d,"x","y"),vi_design(mode="dark")))
+ designed<-vi_plot_option(vi_design_apply(.pe_family_engines$Bars(d,"x","y"),vi_design(mode="dark")))
  expect_identical(designed$grid$outerBoundsContain,"all");expect_false(designed$grid$containLabel)
  expect_equal(designed$media[[2]]$option$grid$left,4)
 })
@@ -126,11 +127,11 @@ test_that("live replacement data refreshes generated group styles through the sa
 
 test_that("merged title wrapping distinguishes semantic defaults from authored native overrides", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
- c<-PlotOption(Bars(d,"x","y"))
+ c<-PlotOption(.pe_family_engines$Bars(d,"x","y"))
  # Generated responsive wrapping remains a default; no historical fixed pixel
  # measure is part of the replacement public API.
  expect_true(any(vapply(c$media,function(m)identical(m$option$title$textStyle$overflow,"break"),logical(1))))
- c<-PlotOption(Bars(d,"x","y",TitleStyle=TitleStyle(textStyle=TitleTextStyle(width=144,overflow="truncate"))))
+ c<-PlotOption(.pe_family_engines$Bars(d,"x","y",TitleStyle=TitleStyle(textStyle=TitleTextStyle(width=144,overflow="truncate"))))
  root<-.vi_config_components(c$title)[[1L]]
  expect_equal(root$textStyle$width,144)
  for(m in c$media) {
@@ -148,7 +149,7 @@ test_that("responsive presentation changes remain compact without admitting medi
  b<-a;b$media[[1]]$query$maxWidth<-500;expect_null(delta(a,b))
  b<-a;b$media[[1]]$option$dataset<-list(source=list(y=1));expect_null(delta(a,b))
  d<-data.frame(t=rep(1:2,each=2),id=rep(c("a","b"),2),y=1:4)
- f<-vi_prepare_frames(d,"t","id");chart<-Bars(vi_frame_data(f,1),"id","y")
+ f<-vi_prepare_frames(d,"t","id");chart<-.pe_family_engines$Bars(vi_frame_data(f,1),"id","y")
  s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
  p<-vi_proxy("plot",s,chart);vi_bind_frames(p,f)
  PlotEngine:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))

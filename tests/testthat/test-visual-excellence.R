@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that('source-grounded line paint preserves observations and explicit intent', {
  d<-data.table::data.table(x=1:4,y=c(2,9,2,NA_real_))
- c<-Lines(d,'x','y');o<-vi_plot_option(c)
+ c<-.pe_family_engines$Lines(d,'x','y');o<-vi_plot_option(c)
  expect_identical(o$backgroundColor,'#100C2A')
  expect_true(o$series[[1]]$smooth);expect_false(o$series[[1]]$showSymbol)
  expect_equal(o$visualMap$dimension,1)
@@ -11,18 +12,18 @@ test_that('source-grounded line paint preserves observations and explicit intent
  themed<-vi_design_apply(c,'editorial',vi_designs())
  expect_equal(themed$prepared$data,d)
  expect_equal(vi_plot_option(themed)$visualMap$min,2)
- expect_s3_class(Display(Display(c),design='editorial'),'vi_board')
- own<-Lines(d,'x','y',smooth=FALSE,zoom=FALSE,native=list(toolbox=list(show=FALSE),series=list(lineStyle=list(color='red',width=7))))
+ expect_s3_class(.pe_display_engine(.pe_display_engine(c),design='editorial'),'vi_board')
+ own<-.pe_family_engines$Lines(d,'x','y',smooth=FALSE,zoom=FALSE,native=list(toolbox=list(show=FALSE),series=list(lineStyle=list(color='red',width=7))))
  oo<-vi_plot_option(own);expect_false(oo$series[[1]]$smooth)
  expect_identical(oo$series[[1]]$lineStyle$color,'red');expect_equal(oo$series[[1]]$lineStyle$width,7)
 })
 
 test_that('faceted first-call reading formatters retain exact admitted provenance', {
  d<-data.table::data.table(x=rep(1:3,2),y=c(2,8,3,4,9,5),g=rep(c('A','B'),each=3))
- expect_s3_class(Lines(d,'x','y',group='g',display='grid'),'vi_board')
+ expect_s3_class(.pe_family_engines$Lines(d,'x','y',group='g',display='grid'),'vi_board')
 })
 test_that('theme value channel refreshes with supplied updates and reopens exactly', {
- d<-data.table::data.table(x=1:3,y=c(2,8,3));c<-Lines(d,'x','y')
+ d<-data.table::data.table(x=1:3,y=c(2,8,3));c<-.pe_family_engines$Lines(d,'x','y')
  session<-new.env(parent=emptyenv());session$input<-list();session$ns<-identity
  session$sendCustomMessage<-function(type,message)invisible(NULL)
  proxy<-vi_proxy('plot',session,c)

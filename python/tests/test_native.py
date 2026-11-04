@@ -120,7 +120,10 @@ def test_shared_spec_refs_callbacks_and_modify(df,tmp_path):
     s=_engine_spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},args={'title':'Prepared'},layers=[{'y':'planned','type':'line','axis':1,'options':{}}])
     c=_engine_from_spec(s,{'results':df})
     assert 'source' not in json.dumps(c.to_spec());out=_engine_from_spec(_engine_modify_spec(s,args={'title':'Changed'}),{'results':df});assert out.option['title']['text']=='Changed'
-    c.save(tmp_path/'s.vi');assert _engine_open_chart(tmp_path/'s.vi').to_spec()==s
+    c.save(tmp_path/'s.vi');restored=_engine_open_chart(tmp_path/'s.vi')
+    assert restored.to_spec()==c.to_spec()
+    assert {k:v for k,v in c.to_spec().items() if k!='args'}=={k:v for k,v in s.items() if k!='args'}
+    assert c.to_spec()['args']==dict(s['args'],width='100%',height=460)
     evil='function(p){window.clicked=p.name;}'
     attacked=_engine_spec('Bars','results',mapping={'XVar':'quarter','YVar':'actual'},interactions={'on':[{'event':'click','handler':{'javascript':evil}}]})
     with pytest.raises(_engine_VIError,match='SPEC_CALLBACK'):_engine_from_spec(attacked,{'results':df})
@@ -249,7 +252,7 @@ def test_points3d_and_playback_are_discoverable():
     assert chart.option['series'][0]['type']=='scatter3D'
     assert chart.option['series'][0]['data']==[[0.0,0.0,1.0],[1.0,1.0,2.0]]
     playback=next(r for r in _engine_capabilities('playback') if r['id']=='interaction.frame_controls')
-    assert playback['python_constructors']==['Evolution','pause','play','rewind','seek','snapshot','step']
+    assert {b['python'] for b in playback['python_public_bindings']}=={'Pause','Play','Rewind','Seek','Snapshot','Step'}
     assert playback['python_bindings'][0]['python']=='Evolution'
     assert playback['python_bindings'][0]['route']=='direct_call'
     layout=next(r for r in _engine_capabilities() if r['id']=='config.layout')

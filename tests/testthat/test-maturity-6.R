@@ -1,7 +1,8 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("queued feedback cannot conceal an intermediate applied model", {
  s<-new.env(parent=emptyenv());s$input<-list();s$ns<-identity
  s$sendCustomMessage<-function(type,message)invisible(NULL)
- c<-Bars(data.frame(x=1:3,y=1:3),"x","y");p<-vi_proxy("plot",s,c)
+ c<-.pe_family_engines$Bars(data.frame(x=1:3,y=1:3),"x","y");p<-vi_proxy("plot",s,c)
  vi_update(p,data=data.frame(x=1:3,y=20:22))
  vi_update(p,data=data.frame(x=1:3,y=30:32))
  ack<-function(status,sequence,revision)PlotEngine:::.vi_accept_ack(p,list(status=status,revision=revision,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=sequence)))
@@ -20,7 +21,7 @@ test_that("queued feedback cannot conceal an intermediate applied model", {
 test_that("nested editable and portable layout output requires no directory preparation", {
  skip_if_not_installed("digest")
  root<-tempfile("vi-maturity6-");on.exit(unlink(root,recursive=TRUE))
- c<-Bars(data.frame(x=1:3,y=c(1,1+.Machine$double.eps,3)),"x","y")
+ c<-.pe_family_engines$Bars(data.frame(x=1:3,y=c(1,1+.Machine$double.eps,3)),"x","y")
  file<-file.path(root,"reports with spaces","editable.rds")
  vi_save(c,file)
  out<-vi_open(file);expect_identical(vi_plot_option(out),vi_plot_option(c))
@@ -38,7 +39,7 @@ test_that("nested editable and portable layout output requires no directory prep
 
 test_that("event-only editing retains supplied data and option configuration", {
  d<-data.table::data.table(x=1:3,y=c(1,1+.Machine$double.eps,3))
- c<-Bars(d,"x","y");before<-serialize(c$prepared,NULL)
+ c<-.pe_family_engines$Bars(d,"x","y");before<-serialize(c$prepared,NULL)
  out<-vi_customize(c,on_click=htmlwidgets::JS("function(p){window.received=p.value;}"))
  expect_identical(serialize(out$prepared,NULL),before)
  expect_identical(out$specification$configuration,c$specification$configuration)
@@ -52,7 +53,7 @@ test_that("event-only editing retains supplied data and option configuration", {
 
 test_that("readiness and late queue receipts follow actual model application", {
  s<-new.env(parent=emptyenv());s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)NULL
- c<-Bars(data.frame(x=1:3,y=1:3),"x","y");p<-vi_proxy("plot",s,c)
+ c<-.pe_family_engines$Bars(data.frame(x=1:3,y=1:3),"x","y");p<-vi_proxy("plot",s,c)
  accept<-function(status,seq,rev,token=p$token,id="one"){
   value<-list(status=status,revision=rev,chart_id=id,metadata_status="current",request=list(token=token,sequence=seq))
   s$input[[p$input_id]]<-jsonlite::toJSON(value,auto_unbox=TRUE,null="null")

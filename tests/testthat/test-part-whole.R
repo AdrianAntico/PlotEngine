@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 themes <- c("studio", "nocturne", "editorial", "aurora", "copper", "ink")
 
 slices <- function(n = 4L, zero = FALSE) {
@@ -8,7 +9,7 @@ slices <- function(n = 4L, zero = FALSE) {
 
 test_that("a pie keeps supplied names and values and separates slices with the paper", {
   for (theme in themes) {
-    chart <- Pie(slices(zero = TRUE), "name", "value", design = theme, title = "Supplied shares")
+    chart <- .pe_family_engines$Pie(slices(zero = TRUE), "name", "value", design = theme, title = "Supplied shares")
     option <- chart$option
     expect_identical(vapply(option$series[[1]]$data, `[[`, "", "name"), paste("Stage", 1:4))
     expect_identical(vapply(option$series[[1]]$data, `[[`, 0, "value"), c(10, 20, 30, 0))
@@ -21,26 +22,26 @@ test_that("a pie keeps supplied names and values and separates slices with the p
     expect_false(is.list(option$color[[1]]))
     expect_identical(option$series[[1]]$itemStyle$borderColor, option$backgroundColor)
   }
-  hole <- Pie(slices(), "name", "value", hole = 50, design = "studio")
+  hole <- .pe_family_engines$Pie(slices(), "name", "value", hole = 50, design = "studio")
   expect_identical(hole$option$series[[1]]$radius, c("50%", "72%"))
   expect_identical(hole$option$series[[1]]$data[[2]]$value, 20)
 })
 
 test_that("donut, rose, many slices, and native presentation keep the supplied values", {
-  donut <- Pie(slices(), "name", "value", hole = 58, design = "nocturne")
+  donut <- .pe_family_engines$Pie(slices(), "name", "value", hole = 58, design = "nocturne")
   expect_identical(donut$option$series[[1]]$radius, c("58%", "72%"))
   expect_identical(donut$option$series[[1]]$itemStyle$borderWidth, 3)
   expect_null(donut$option$series[[1]]$roseType)
-  rose <- Pie(slices(), "name", "value", rose = "radius", design = "copper")
+  rose <- .pe_family_engines$Pie(slices(), "name", "value", rose = "radius", design = "copper")
   expect_identical(rose$option$series[[1]]$roseType, "radius")
   expect_identical(rose$option$series[[1]]$radius, c("0%", "72%"))
   expect_identical(rose$option$media[[1]]$option$series[[1]]$label$formatter, "{b}\n{c}")
   expect_identical(rose$option$media[[1]]$option$series[[1]]$label$position, "outside")
-  many <- Pie(slices(8), "name", "value", design = "editorial")
+  many <- .pe_family_engines$Pie(slices(8), "name", "value", design = "editorial")
   expect_true(isTRUE(many$option$legend$show))
   expect_true(isTRUE(many$option$series[[1]]$labelLayout$hideOverlap))
   expect_length(many$option$series[[1]]$data, 8)
-  native <- Pie(slices(), "name", "value", design = "ink", native = list(
+  native <- .pe_family_engines$Pie(slices(), "name", "value", design = "ink", native = list(
     color = c("#111111", "#222222", "#333333", "#444444"),
     aria = list(decal = list(show = TRUE)),
     series = list(list(itemStyle = list(borderColor = "#abcdef")))
@@ -52,7 +53,7 @@ test_that("donut, rose, many slices, and native presentation keep the supplied v
   edited <- vi_customize(native, theme = "aurora")
   expect_identical(edited$option$series[[1]]$itemStyle$borderColor, "#abcdef")
   expect_identical(edited$option$series[[1]]$data[[1]]$value, 10)
-  plain <- Pie(slices(), "name", "value", design = "studio")
+  plain <- .pe_family_engines$Pie(slices(), "name", "value", design = "studio")
   moved <- vi_customize(plain, theme = "nocturne")
   moved_option <- moved$option
   expect_identical(moved_option$series[[1]]$itemStyle$borderColor, moved_option$backgroundColor)
@@ -61,14 +62,14 @@ test_that("donut, rose, many slices, and native presentation keep the supplied v
 })
 
 test_that("narrow pie media is a default and an explicit legend still shows the slices", {
-  chart <- Pie(slices(), "name", "value")
+  chart <- .pe_family_engines$Pie(slices(), "name", "value")
   narrow <- Filter(function(m) identical(m$query$maxWidth, 420), chart$option$media)
   expect_length(narrow, 1)
   expect_identical(narrow[[1]]$option$series[[1]]$label$formatter, "{c}")
   expect_identical(narrow[[1]]$option$title$subtextStyle$width, 240)
   mid <- Filter(function(m) identical(m$query$maxWidth, 640), chart$option$media)
   expect_identical(mid[[1]]$option$series[[1]]$radius, c("0%", "54%"))
-  quiet <- Pie(slices(), "name", "value", labels = FALSE, legend = "none")
+  quiet <- .pe_family_engines$Pie(slices(), "name", "value", labels = FALSE, legend = "none")
   expect_true(is.null(quiet$option$media) || !identical(quiet$option$media[[1]]$option$series[[1]]$label$formatter, "{c}"))
   shown <- vi_customize(chart, legend = "bottom")
   expect_true(isTRUE(shown$option$legend$show))
@@ -77,7 +78,7 @@ test_that("narrow pie media is a default and an explicit legend still shows the 
 
 test_that("funnel order and gauge domain stay supplied while the paper and decal follow the chart", {
   stages <- data.frame(stage = c("Inquire", "Qualify", "Propose", "Commit"), value = c(40, 70, 25, 0))
-  funnel <- Funnel(stages, "stage", "value", design = "aurora")
+  funnel <- .pe_family_engines$Funnel(stages, "stage", "value", design = "aurora")
   option <- vi_plot_option(funnel)
   expect_identical(option$series[[1]]$sort, "none")
   expect_identical(vapply(option$series[[1]]$data, `[[`, "", "name"), c("Inquire", "Qualify", "Propose", "Commit"))
@@ -92,14 +93,14 @@ test_that("funnel order and gauge domain stay supplied while the paper and decal
   expect_identical(option$series[[1]]$label$position, "right")
   expect_identical(option$series[[1]]$itemStyle$borderColor, option$backgroundColor)
   expect_true(is.character(option$color[[1]]))
-  ordered <- Funnel(stages, "stage", "value", sort = "descending", design = "ink")
+  ordered <- .pe_family_engines$Funnel(stages, "stage", "value", sort = "descending", design = "ink")
   ordered_option <- vi_plot_option(ordered)
   expect_identical(ordered_option$series[[1]]$sort, "descending")
   expect_identical(vapply(ordered_option$series[[1]]$data, `[[`, "", "name"), stages$stage)
-  bordered <- Funnel(stages, "stage", "value", native = list(series = list(list(itemStyle = list(borderColor = "#abcdef")))))
+  bordered <- .pe_family_engines$Funnel(stages, "stage", "value", native = list(series = list(list(itemStyle = list(borderColor = "#abcdef")))))
   expect_identical(vi_plot_option(bordered)$series[[1]]$itemStyle$borderColor, "#abcdef")
   expect_identical(vi_plot_option(bordered)$series[[1]]$data[[2]]$value, 70)
-  gauge <- Gauge(data.frame(v = -12), "v", -40, 60, design = "editorial", title = "Supplied temperature")
+  gauge <- .pe_family_engines$Gauge(data.frame(v = -12), "v", -40, 60, design = "editorial", title = "Supplied temperature")
   g <- vi_plot_option(gauge)
   expect_identical(g$series[[1]]$data[[1]]$value, -12)
   expect_identical(g$series[[1]]$min, -40)
@@ -113,9 +114,9 @@ test_that("funnel order and gauge domain stay supplied while the paper and decal
   expect_null(g$xAxis)
   expect_null(g$yAxis)
   expect_true(is.character(g$series[[1]]$progress$itemStyle$color))
-  red <- Gauge(data.frame(v = 42), "v", 0, 100, native = list(series = list(list(detail = list(color = "red")))))
+  red <- .pe_family_engines$Gauge(data.frame(v = 42), "v", 0, 100, native = list(series = list(list(detail = list(color = "red")))))
   expect_identical(vi_plot_option(red)$series[[1]]$detail$color, "red")
   expect_identical(vi_plot_option(red)$series[[1]]$data[[1]]$value, 42)
-  expect_error(Gauge(data.frame(v = 61), "v", -40, 60), "contain")
-  expect_s3_class(Gauge(data.frame(v = c(1, 2)), "v", 0, 10), "vi_board")
+  expect_error(.pe_family_engines$Gauge(data.frame(v = 61), "v", -40, 60), "contain")
+  expect_s3_class(.pe_family_engines$Gauge(data.frame(v = c(1, 2)), "v", 0, 10), "vi_board")
 })

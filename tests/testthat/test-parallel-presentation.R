@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("raw parallel axes stay replaceable and unthemed", {
  d <- data.frame(a = c(1, 0), b = c(2, 4))
  raw <- vi_parallel(d, c("a", "b"), title = "Raw")
@@ -16,7 +17,7 @@ test_that("raw parallel axes stay replaceable and unthemed", {
 test_that("public parallel keeps supplied coordinates and adapts display weight", {
  d <- data.table::data.table(draw = c(3L, 1L, 2L, 4L), a = c(0, 1 + 2^-52, 4, 2), b = c(10, 0, 30, 5))
  before <- data.table::copy(d)
- chart <- Parallel(d, c("b", "a"), id = "draw", title = "Supplied", design = "studio", height = 560)
+ chart <- .pe_family_engines$Parallel(d, c("b", "a"), id = "draw", title = "Supplied", design = "studio", height = 560)
  expect_identical(chart$option$dataset[[1]]$source$b, d$b)
  expect_identical(sprintf("%a", chart$option$dataset[[1]]$source$a), sprintf("%a", d$a))
  expect_identical(chart$option$parallelAxis[[1]]$name, "b")
@@ -42,23 +43,23 @@ test_that("public parallel keeps supplied coordinates and adapts display weight"
 })
 
 test_that("explicit parallel weight, cohorts, long names, and missingness stay put", {
- fixed <- Parallel(data.frame(a = c(1, 2), b = c(3, 4)), c("a", "b"), line_width = 4, opacity = 0.2, design = "ink")
+ fixed <- .pe_family_engines$Parallel(data.frame(a = c(1, 2), b = c(3, 4)), c("a", "b"), line_width = 4, opacity = 0.2, design = "ink")
  expect_identical(fixed$option$series[[1]]$lineStyle$width, 4)
  expect_identical(fixed$option$series[[1]]$lineStyle$opacity, 0.2)
- bounded <- Parallel(data.frame(a = 1, b = 2), c("a", "b"), native = list(parallelAxis = list(list(min = 0, max = 10), list(min = -5, max = 5))), design = "studio")
+ bounded <- .pe_family_engines$Parallel(data.frame(a = 1, b = 2), c("a", "b"), native = list(parallelAxis = list(list(min = 0, max = 10), list(min = -5, max = 5))), design = "studio")
  expect_identical(bounded$option$parallelAxis[[1]]$min, 0)
  expect_identical(bounded$option$parallelAxis[[1]]$max, 10)
  expect_identical(bounded$option$parallelAxis[[2]]$min, -5)
  expect_identical(bounded$option$parallelAxis[[1]]$name, "a")
- held <- Parallel(data.frame(a = c(8, 40), b = c(1, 2)), c("a", "b"), native = list(parallelAxis = list(list(scale = FALSE), list(scale = FALSE))), design = "studio")
+ held <- .pe_family_engines$Parallel(data.frame(a = c(8, 40), b = c(1, 2)), c("a", "b"), native = list(parallelAxis = list(list(scale = FALSE), list(scale = FALSE))), design = "studio")
  expect_identical(held$option$parallelAxis[[1]]$scale, FALSE)
  expect_identical(held$option$dataset[[1]]$source$a, c(8, 40))
  expect_false(is.null(bounded$option$parallelAxis[[1]]$nameTextStyle$color))
- inked <- Parallel(data.frame(a = c(0, 1), b = c(2, 3)), c("a", "b"), design = "studio", foreground = "#112233")
+ inked <- .pe_family_engines$Parallel(data.frame(a = c(0, 1), b = c(2, 3)), c("a", "b"), design = "studio", foreground = "#112233")
  expect_identical(inked$option$parallelAxis[[1]]$axisLabel$color, "#112233")
  expect_identical(inked$option$parallelAxis[[1]]$nameTextStyle$color, "#112233")
  g <- data.frame(id = 1:3, cohort = c("North", "North", "South"), a = c(1, 0, 3), b = c(4, 5, 6))
- grouped <- Parallel(g, c("a", "b"), id = "id", group = "cohort", design = "copper")
+ grouped <- .pe_family_engines$Parallel(g, c("a", "b"), id = "id", group = "cohort", design = "copper")
  expect_identical(vapply(grouped$option$series, function(s) s$name, ""), c("North", "South"))
  expect_identical(grouped$option$dataset[[1]]$source$a, g$a)
  expect_identical(grouped$option$legend$show, TRUE)
@@ -66,13 +67,13 @@ test_that("explicit parallel weight, cohorts, long names, and missingness stay p
  expect_equal(vapply(grouped$option$series, function(s) s$lineStyle$width, numeric(1)), c(2.25, 2.25))
  north <- data.frame(cohort = "North", a = 1:2, b = 3:4)
  south <- data.frame(cohort = "South", a = 1:30, b = 1:30)
- dense_groups <- Parallel(rbind(north, south), c("a", "b"), group = "cohort", design = "studio")
+ dense_groups <- .pe_family_engines$Parallel(rbind(north, south), c("a", "b"), group = "cohort", design = "studio")
  expect_equal(vapply(dense_groups$option$series, function(s) s$lineStyle$width, numeric(1)), c(2.25, 1.2))
  expect_equal(vapply(dense_groups$option$series, function(s) s$lineStyle$opacity, numeric(1)), c(0.9, 0.4))
  expect_identical(dense_groups$option$dataset[[1]]$source$a, c(1:2, 1:30))
- expect_error(Parallel(data.frame(a = c(1, NA), b = c(2, 3)), c("a", "b")), class = "vi_data_error")
- expect_error(Parallel(data.frame(a = 1, b = 2), "a"), class = "vi_data_error")
- long <- Parallel(data.frame(a = c(0, 1), b = c(2, 3), c = c(4, 5)), c("a", "b", "c"),
+ expect_error(.pe_family_engines$Parallel(data.frame(a = c(1, NA), b = c(2, 3)), c("a", "b")), class = "vi_data_error")
+ expect_error(.pe_family_engines$Parallel(data.frame(a = 1, b = 2), "a"), class = "vi_data_error")
+ long <- .pe_family_engines$Parallel(data.frame(a = c(0, 1), b = c(2, 3), c = c(4, 5)), c("a", "b", "c"),
   labels = c("North Atlantic winter station", "Coastal archive notebook", "Quarterly holding desk"),
   title = "Long names", design = "editorial")
  expect_identical(long$option$parallelAxis[[1]]$name, "North Atlantic winter station")
@@ -84,7 +85,7 @@ test_that("explicit parallel weight, cohorts, long names, and missingness stay p
  expect_identical(gsub("\n", " ", long$option$media[[1]]$option$parallelAxis[[1]]$name, fixed = TRUE), "North Atlantic winter station")
  expect_true(grepl("\n", long$option$media[[1]]$option$parallelAxis[[1]]$name, fixed = TRUE))
  expect_true(long$option$media[[1]]$option$parallel$left >= 48)
- renamed <- Parallel(data.frame(a = c(0, 1), b = c(2, 3), c = c(4, 5)), c("a", "b", "c"),
+ renamed <- .pe_family_engines$Parallel(data.frame(a = c(0, 1), b = c(2, 3), c = c(4, 5)), c("a", "b", "c"),
   labels = c("North Atlantic winter station", "Coastal archive notebook", "Quarterly holding desk"),
   native = list(parallelAxis = list(list(name = "User supplied station label"), list(name = "Coastal archive notebook"), list(name = "Quarterly holding desk"))),
   design = "editorial")
@@ -92,10 +93,10 @@ test_that("explicit parallel weight, cohorts, long names, and missingness stay p
  expect_identical(renamed$option$parallelAxis[[1]]$scale, TRUE)
  expect_identical(gsub("\n", " ", renamed$option$media[[1]]$option$parallelAxis[[1]]$name, fixed = TRUE), "User supplied station label")
  expect_identical(long$option$dataset[[1]]$source$a, c(0, 1))
- empty <- Parallel(data.frame(a = numeric(), b = numeric()), c("a", "b"), design = "studio")
+ empty <- .pe_family_engines$Parallel(data.frame(a = numeric(), b = numeric()), c("a", "b"), design = "studio")
  expect_length(empty$option$dataset[[1]]$source$a, 0)
  n <- 30L
- dense <- Parallel(data.frame(a = seq_len(n), b = seq_len(n)), c("a", "b"), design = "nocturne")
+ dense <- .pe_family_engines$Parallel(data.frame(a = seq_len(n), b = seq_len(n)), c("a", "b"), design = "nocturne")
  expect_equal(dense$option$series[[1]]$lineStyle$opacity, 0.4)
  expect_equal(dense$option$series[[1]]$lineStyle$width, 1.2)
  expect_identical(dense$option$dataset[[1]]$source$a, seq_len(n))
@@ -116,7 +117,7 @@ test_that("parallel save and reopen keeps coordinates across a second theme", {
  d <- data.frame(draw = c("A", "B"), alpha = c(0, 1), beta = c(8, 2))
  path <- tempfile(fileext = ".rds")
  on.exit(unlink(path), add = TRUE)
- chart <- Parallel(d, c("alpha", "beta"), id = "draw", title = "Kept", design = "studio")
+ chart <- .pe_family_engines$Parallel(d, c("alpha", "beta"), id = "draw", title = "Kept", design = "studio")
  vi_save(chart, path)
  opened <- vi_open(path)
  expect_identical(opened$option$dataset[[1]]$source$alpha, d$alpha)
@@ -134,11 +135,11 @@ test_that("parallel save and reopen keeps coordinates across a second theme", {
 test_that("parallel axis scaffolding survives quiet Cartesian themes", {
  d <- data.frame(a=c(1,2),b=c(3,4))
  for(design in c("nocturne","journal","aurora")) {
-  p <- Parallel(d,c("a","b"),title="Reading",design=design)
+  p <- .pe_family_engines$Parallel(d,c("a","b"),title="Reading",design=design)
   expect_true(p$option$parallelAxis[[1]]$axisLine$show)
   expect_gte(p$option$parallel$top,144)
   expect_identical(p$option$dataset[[1]]$source$a,d$a)
  }
- p <- Parallel(d,c("a","b"),native=list(parallelAxis=list(list(axisLine=list(show=FALSE)),list(axisLine=list(show=FALSE)))))
+ p <- .pe_family_engines$Parallel(d,c("a","b"),native=list(parallelAxis=list(list(axisLine=list(show=FALSE)),list(axisLine=list(show=FALSE)))))
  expect_false(p$option$parallelAxis[[1]]$axisLine$show)
 })

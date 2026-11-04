@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("later native layout intent refreshes existing generated width branches",{
  d<-data.frame(x=1:120,y=as.numeric((1:120)%%17))
- c<-Lines(d,"x","y",theme="nocturne");before<-vi_plot_option(c)
+ c<-.pe_family_engines$Lines(d,"x","y",theme="nocturne");before<-vi_plot_option(c)
  native<-list(title=list(textStyle=list(width=260,overflow="break",lineHeight=20)),grid=list(top=210,right=65))
  q<-vi_customize(c,native=native);o<-vi_plot_option(q)
  expect_equal(o$title$textStyle$width,260)

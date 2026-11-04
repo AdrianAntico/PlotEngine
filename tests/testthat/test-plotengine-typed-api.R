@@ -120,3 +120,17 @@ test_that('Update uses typed themes and sends no supplied table for live theme a
  f<-tempfile(fileext='.rds');Save(b,f)
  expect_equal(PlotOption(Open(f)),PlotOption(b))
 })
+
+
+test_that('grouped multiple supplied measures reuse independent existing axes and layers', {
+ d<-data.table::data.table(x=rep(c('a','b'),2L),y=c(-0,1.0000000000000002,3,4),z=c(10,20,30,40),g=rep(c('A','B'),each=2L))
+ for(display in list(NULL,'single')) {
+  c<-Lines(d,x='x',y=c('y','z'),y_axis=c(0L,1L),group='g',display=display)
+  o<-PlotOption(c)
+  expect_length(o$series,4L);expect_length(o$yAxis,2L)
+  expect_identical(vapply(o$series,function(s)as.integer(if(is.null(s$yAxisIndex))0L else s$yAxisIndex),0L),c(0L,0L,1L,1L))
+  expect_identical(c$prepared$data,d)
+  f<-tempfile(fileext='.rds');Save(c,f);expect_equal(PlotOption(Open(f)),o)
+ }
+ expect_error(Lines(d,x='x',y=c('y','z'),y_axis=c(1L,0L),group='g'),'first grouped measure')
+})

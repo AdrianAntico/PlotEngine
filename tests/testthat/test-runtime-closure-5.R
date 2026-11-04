@@ -1,3 +1,4 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("derived live fragments equal the complete authoritative serializer", {
  old_wire <- function(x) {
   x <- PlotEngine:::.vi_publish_javascript(PlotEngine:::.vi_admit_javascript(x))
@@ -9,7 +10,7 @@ test_that("derived live fragments equal the complete authoritative serializer", 
  on.exit(vi_config(trust=prior),add=TRUE); vi_config(trust=TRUE)
  for(i in 1:5) {
   d <- data.frame(id=c("A","B","C"),x=c("a","b","c"),y=c(-0,1+.Machine$double.eps,i/3))
-  chart <- vi_selection(Bars(d,"x","y",title=paste("revision",i),on_click=htmlwidgets::JS("function(p){return p.name;}")),"id")
+  chart <- vi_selection(.pe_family_engines$Bars(d,"x","y",title=paste("revision",i),on_click=htmlwidgets::JS("function(p){return p.name;}")),"id")
   for(transport in c("auto","rows","columns")) {
    x <- PlotEngine:::.vi_chart_message(chart,FALSE,TRUE,transport)
    expect_identical(PlotEngine:::.vi_live_wire(x),old_wire(x))
@@ -30,7 +31,7 @@ test_that("derived live fragments equal the complete authoritative serializer", 
  expect_error(PlotEngine:::.vi_live_wire(list(widget=list(option=list(tooltip=list(formatter=htmlwidgets::JS("function(){return 4;}")))))),"VI_CALLBACK")
  bad <- list(widget=list(option=list(series=list(list(data=c(1,Inf))))))
  expect_error(PlotEngine:::.vi_live_wire(bad),"cannot be JSON")
- expect_error(vi_customize(Bars(data.frame(x="a",y=1),"x","y"),padding=c(1,2)),"INVALID_CHART_SPEC")
+ expect_error(vi_customize(.pe_family_engines$Bars(data.frame(x="a",y=1),"x","y"),padding=c(1,2)),"INVALID_CHART_SPEC")
 })
 
 test_that("spec validation reuses required public alias roles", {
@@ -49,7 +50,7 @@ test_that("spec validation reuses required public alias roles", {
 
 test_that("scene data updates retain engine initialization and admitted events", {
  d <- data.table::data.table(t=c(0,0,1,1),id=c("A","B","B","C"),x=c(0,100,100,200),y=0)
- f <- vi_prepare_frames(d,"t","id"); c <- Scene(f)
+ f <- vi_prepare_frames(d,"t","id"); c <- .pe_family_engines$Scene(f)
  session <- new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)NULL
  p <- vi_proxy("scene",session,c);before<-c$controls
  for(i in 1:3) {

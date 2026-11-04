@@ -1,6 +1,7 @@
+# Retained-engine regression: explicit captured compiler calls; replacement public API tests are test-plotengine-*.R.
 test_that("width branches preserve scientific data and native override priority",{
  d<-data.frame(x=1:120,y=as.numeric((1:120)%%17),other=as.numeric((1:120)%%13))
- c<-Lines(d,"x",c("y","other"));o<-vi_plot_option(c)
+ c<-.pe_family_engines$Lines(d,"x",c("y","other"));o<-vi_plot_option(c)
  expect_true(length(o$media)>0L)
  sliders<-Filter(function(z)identical(z$type,"slider")&&!is.null(z$xAxisIndex),o$dataZoom)
  expect_true(length(sliders)>=1L)
@@ -12,13 +13,13 @@ test_that("width branches preserve scientific data and native override priority"
  q<-vi_customize(c,zoom=FALSE,show_symbol=TRUE);oq<-vi_plot_option(q)
  expect_true(all(vapply(oq$media,function(m)is.null(m$option$dataZoom)||!length(m$option$dataZoom),logical(1))))
  expect_equal(vi_plot_option(c),o,tolerance=0)
- explicit<-Lines(d,"x","y",zoom=FALSE,show_symbol=FALSE)
+ explicit<-.pe_family_engines$Lines(d,"x","y",zoom=FALSE,show_symbol=FALSE)
  expect_false(isTRUE(vi_plot_option(explicit)$series[[1]]$showSymbol))
 })
 
 test_that("semantic export preserves native and quiet choices",{
  d<-data.frame(x=c("A","B"),y=c("C","D"),z=c(1,2))
- expect_true(!is.null(vi_plot_option(Heatmap(d,"x","y","z"))$toolbox$feature$saveAsImage))
+ expect_true(!is.null(vi_plot_option(.pe_family_engines$Heatmap(d,"x","y","z"))$toolbox$feature$saveAsImage))
  raw<-vi_chart(list(series=list(list(type="pie",data=list(1,2))),toolbox=list(show=FALSE)))
  expect_false(vi_design_apply(raw,"nocturne")$option$toolbox$show)
  expect_false(vi_design_apply(raw,vi_design(interaction="quiet"))$option$toolbox$show)
@@ -26,7 +27,7 @@ test_that("semantic export preserves native and quiet choices",{
 
 test_that("different supplied cardinalities do not reuse stale width queries",{
  d<-rbind(data.frame(t=0,id=as.character(1:60),x=1:60,y=as.numeric((1:60)%%17)),data.frame(t=1,id=as.character(1:120),x=1:120,y=as.numeric((1:120)%%17)))
- chart<-Lines(d,"x","y");f<-vi_prepare_frames(d,"t","id");build<-PlotEngine:::.vi_evolution_spec
+ chart<-.pe_family_engines$Lines(d,"x","y");f<-vi_prepare_frames(d,"t","id");build<-PlotEngine:::.vi_evolution_spec
  args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
  a<-do.call(build,c(args,list(reuse=TRUE)));b<-do.call(build,c(args,list(reuse=FALSE)))
  expect_identical(a$frames,b$frames);expect_identical(a$compilation,"per-frame")
@@ -34,7 +35,7 @@ test_that("different supplied cardinalities do not reuse stale width queries",{
 
 test_that("responsive layout and navigation remain independent native queries",{
  d<-data.frame(x=1:60,y=as.numeric((1:60)%%17))
- o<-vi_plot_option(Lines(d,"x","y"))
+ o<-vi_plot_option(.pe_family_engines$Lines(d,"x","y"))
  expect_true(any(vapply(o$media,function(m)identical(m$query$maxWidth,700),logical(1))))
  expect_true(any(vapply(o$media,function(m)identical(m$query$maxWidth,420),logical(1))))
  expect_true(any(vapply(o$dataZoom,function(z)identical(z$type,"slider")&&!identical(z$show,FALSE)&&!is.null(z$xAxisIndex),logical(1))))
@@ -42,9 +43,9 @@ test_that("responsive layout and navigation remain independent native queries",{
  expect_true(all(vapply(o$media,function(m)is.null(m$query$minWidth)||is.null(m$query$maxWidth)||m$query$minWidth<=m$query$maxWidth,logical(1))))
  expect_length(Filter(function(m)length(m$option$dataZoom)>0L,o$media),0L)
  explicit<-list(list(query=list(maxWidth=500),option=list(title=list(text="Caller rule"))))
- expect_identical(vi_plot_option(Lines(d,"x","y",native=list(media=explicit)))$media,explicit)
- expect_identical(vi_plot_option(Lines(d,"x","y",native=list(media=vi_replace(explicit))))$media,explicit)
- expect_false(any(vapply(vi_plot_option(Lines(d,"x","y",native=list(media=vi_clear())))$media,function(m)length(m$option$dataZoom)>0L,logical(1))))
- q<-vi_plot_option(vi_customize(Lines(d,"x","y"),zoom=FALSE))
+ expect_identical(vi_plot_option(.pe_family_engines$Lines(d,"x","y",native=list(media=explicit)))$media,explicit)
+ expect_identical(vi_plot_option(.pe_family_engines$Lines(d,"x","y",native=list(media=vi_replace(explicit))))$media,explicit)
+ expect_false(any(vapply(vi_plot_option(.pe_family_engines$Lines(d,"x","y",native=list(media=vi_clear())))$media,function(m)length(m$option$dataZoom)>0L,logical(1))))
+ q<-vi_plot_option(vi_customize(.pe_family_engines$Lines(d,"x","y"),zoom=FALSE))
  expect_true(all(vapply(q$media,function(m)is.null(m$option$dataZoom)||!length(m$option$dataZoom),logical(1))))
 })

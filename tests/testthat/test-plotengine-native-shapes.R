@@ -81,7 +81,7 @@ test_that("source conditionals, intersections, dates and explicit clears preserv
  expect_identical(.pe_native(TitleStyle(coord=as.Date("2020-01-02")))$coord,"2020-01-02")
  expect_identical(.pe_native(TitleStyle(coord=list(as.Date("2020-01-02"),NULL)))$coord,list("2020-01-02",NULL))
  expect_identical(.pe_native(TitleStyle(text=NULL)),list(text=NULL))
- expect_identical(.pe_native(TitleStyle()),list())
+ expect_identical(.pe_native(TitleStyle()),stats::setNames(list(),character()))
  expect_identical(.pe_native(SeriesAnyStyle(animation=FALSE)),list(animation=FALSE))
  expect_error(SeriesAnyStyle(animation="no"))
  expect_identical(.pe_native(Bar3DSeriesStyle(animationThreshold=42))$animationThreshold,42)

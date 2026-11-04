@@ -192,7 +192,11 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 mapped=recipe.get('mapping',{}).get('YVar',[])
                 base_count=1 if isinstance(mapped,str) else len(mapped)
                 sid=(node.get('id') or '').split(':')
-                layer_index=int(sid[2])-base_count if len(sid)>2 and sid[0]=='vi' and sid[2].isdigit() else None
+                # Group identities are typed tokens and may themselves contain colons.
+                # Reuse the compiler's existing repeated component order rather
+                # than parsing a scientific identity as a positional delimiter.
+                span=base_count+len(recipe.get('layers') or [])
+                layer_index=(i%span)-base_count if span and recipe.get('family') in ('Lines','Bars','Areas','Points') else None
                 for j,layer in enumerate(recipe.get('layers') or []):
                     if layer_index==j or node.get('name') in (layer.get('name'),layer.get('y')):
                         if layer.get('line_width') is not None:paint.setdefault('lineStyle',{})['width']=layer['line_width']
