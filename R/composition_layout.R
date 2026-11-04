@@ -105,6 +105,11 @@
  if(!length(path)) .vi_layout_error("empty view path")
  ids<-if(is.null(display$layout_options))paste0("view_",seq_along(display$panels)) else display$layout_options$ids
  at<-if(is.character(path[[1L]]))match(path[[1L]],ids) else path[[1L]]
+ if(is.character(path[[1L]])&&is.na(at)&&is.null(display$layout_options)) {
+  titles<-vapply(display$panels,function(p){text<-p$widget$x$option$title$text;if(is.character(text)&&length(text)==1L&&!is.na(text))text else ""},"")
+  hits<-which(titles==path[[1L]])
+  if(length(hits)==1L)at<-hits
+ }
  if(!is.numeric(at)||length(at)!=1||is.na(at)||at!=floor(at)||at<1||at>length(ids)) .vi_layout_error("unknown panel id/index")
  p<-display$panels[[at]]
  if(is.null(p$chart))p$chart<-p$widget

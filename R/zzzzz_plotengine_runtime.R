@@ -36,7 +36,7 @@
 }
 .pe_typed_merge <- function(base,patch,replace_merge=character(),intent=FALSE) {
  markers<-names(Filter(function(v)inherits(v,'vi_replace'),base))
- for(k in markers)base[k]<-list(base[[k]]$value)
+ for(k in markers)base[k]<-list(.vi_basis_materialize(base[[k]]))
  expanded<-.pe_replacement_intent(base,patch,replace_merge)
  for(k in replace_merge)expanded[k]<-list(vi_replace(expanded[[k]]))
  schema<-.pe_authority()$nodes$EChartsOption$keys
@@ -58,8 +58,8 @@
  }
  out<-.vi_presentation_merge(base,expanded)
  if(intent) {
-  for(k in setdiff(markers,names(patch)))out[k]<-list(vi_replace(base[[k]]))
-  for(k in replace_merge)out[k]<-list(vi_replace(out[[k]]))
+  for(k in setdiff(markers,names(patch)))out[k]<-list(vi_replace(.vi_basis_materialize(base[[k]])))
+  for(k in replace_merge)out[k]<-list(vi_replace(.vi_basis_materialize(out[[k]])))
  }
  out
 }
@@ -314,7 +314,7 @@
    if(inherits(edited,'vi_visualization'))edited$specification$controls<-node$specification$controls else edited$controls<-node$controls
    edited
   }
-  if(!is.null(chart$frame_source)) {
+  if(!is.null(chart$frame_source)||!is.null(chart$frame_widget)) {
    if(!isTRUE(chart$frame_uniform_shape)||is.null(chart$frame_collection)||!is.null(chart$frame_pending_sequence)||!is.null(chart$frame_style_pending_sequence))stop('UPDATE_FRAME_CONTEXT: await a uniform acknowledged collection before a sparse frame style update',call.=FALSE)
    return(.vi_proxy_restyle(chart,transform_override=transform,host_size=sizes))
   }

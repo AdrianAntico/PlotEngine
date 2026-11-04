@@ -18,7 +18,7 @@ test_that("targeted display edits preserve every untouched widget",{
  edited<-vi_edit_view(w,1L,title="Only first")
  expect_identical(edited$panels[[2]],w$panels[[2]])
  expect_false(identical(edited$panels[[1]],w$panels[[1]]))
- expect_error(vi_edit_view(w,3L,title="outside"),"VI_VIEW")
+ expect_error(vi_edit_view(w,3L,title="outside"),"VI_LAYOUT: unknown leaf index")
  path<-tempfile(fileext=".rds");vi_save(edited,path);expect_equal(vi_open(path),edited,tolerance=0)
 })
 
@@ -52,5 +52,6 @@ test_that("world height survives saved data replacement and targeted edits",{
  vi_save(edited,path,overwrite=TRUE);restored<-vi_open(path)
  expect_identical(restored$panels[[1]]$widget$sizingPolicy$defaultHeight,660)
  expect_identical(attr(restored$panels[[1]]$widget,"vi_evolution_recipe")$settings$height,660)
- expect_identical(restored$panels[[1]]$widget$height,660)
+ expect_identical(restored$panels[[1]]$widget$height,"100%")
+ expect_identical(restored$panels[[1]]$height,"660px")
 })

@@ -192,6 +192,19 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         canonical._selection_keys=result._selection_keys
         canonical._fixed_size=getattr(result,'_fixed_size',())
         result=canonical
+    if chart._frames and component_shape and result._recipe and result._recipe.get('design'):
+        # Reintroduced components inherit the same canonical appearance as
+        # reopening. Reuse design/appearance resolution, not retired authored
+        # component fields or a recompilation of supplied observations.
+        from .design import design_option
+        from .theme_application import apply_theme_appearance
+        definition=result._designs.inspect(result._recipe['design'])
+        defaults=design_option(definition.get('settings') or definition)
+        for key in ('title','legend','tooltip','toolbox','dataZoom','visualMap'):
+            current=result._option.get(key)
+            if key not in patch or count(chart._option.get(key)) or not count(current):continue
+            inherited=apply_theme_appearance({key:defaults.get(key,{})},definition.get('native') or {},result._recipe.get('args') or {},result._recipe)
+            result._option=dict(result._option,**native_overlay(inherited,{key:current},copy_on_write=True))
     if chart._frames:
         structural={'data','encode','datasetIndex','datasetId','id','type','nodes','links','edges','dimensions'}
         if 'dataset' in patch or any(set(x)-{'id'} & structural for x in patch.get('series',[])):

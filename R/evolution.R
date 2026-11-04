@@ -303,6 +303,23 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
   if(!is.function(transform_override))stop('Presentation transform must be a function',call.=FALSE)
   transform<-transform_override
  }
+ if(is.null(proxy$frame_source)&&!is.null(proxy$frame_widget)) {
+  # The existing player wire is the sole collection authority. A materialized
+  # player does not need a second copy of every supplied frame in the proxy.
+  if(!isTRUE(proxy$frame_uniform_shape)||is.null(proxy$frame_collection)||!is.null(proxy$frame_pending_sequence)||!is.null(proxy$frame_style_pending_sequence))
+   stop("UPDATE_FRAME_CONTEXT: await the existing uniform supplied collection",call.=FALSE)
+  prior_widget<-proxy$frame_widget
+  next_widget<-.vi_widget_transform(prior_widget,transform)
+  ops<-.vi_style_delta(prior_widget$x$option,next_widget$x$option)
+  if(is.null(ops)||!identical(prior_widget$x$controls,next_widget$x$controls))
+   stop("UPDATE_FRAME_STRUCTURE: rebind an explicitly supplied collection for structural changes",call.=FALSE)
+  next_chart<-transform(proxy$chart)
+  prior_template<-proxy$frame_template
+  proxy$chart<-next_chart
+  .vi_send(proxy,"frame_style",ops=ops,collection=proxy$frame_collection,size=host_size)
+  proxy$frame_widget<-next_widget;proxy$frame_style_prior_widget<-prior_widget;proxy$frame_style_prior_template<-prior_template;proxy$frame_style_pending_sequence<-proxy$sequence
+  return(invisible(proxy))
+ }
  if(is.null(proxy$frame_source))return(vi_update(proxy,chart=transform(proxy$chart)))
  if(!is.null(transform_override)&&is.function(proxy$frame_template)) {
   template<-local({builder<-proxy$frame_template;apply<-transform_override;function(frame)apply(builder(frame))})

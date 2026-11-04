@@ -50,7 +50,7 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
 #' @param frames Optional replacement supplied states for the target player.
 #' @return The same existing display class with only the targeted member edited.
 vi_edit_view <- function(display,view,...,frames=NULL,.transform=NULL) {
- if(inherits(display,"vi_board")&&!is.null(display$layout_options))
+ if(inherits(display,"vi_board"))
   return(.vi_layout_edit_view(display,view,...,frames=frames,.transform=.transform))
  if(!inherits(display,c("vi_board","vi_tabs","vi_sections","vi_chart_layout")))
   stop("VI_VIEW: use an existing display",call.=FALSE)
@@ -69,7 +69,7 @@ vi_edit_view <- function(display,view,...,frames=NULL,.transform=NULL) {
   follow<-function(node,path) {
    if(inherits(node,"vi_tabs")){kids<-node$widgets;titles<-node$titles;kind<-"tabs"}
    else if(inherits(node,"vi_sections")){kids<-node$boards;titles<-node$titles;kind<-"sections"}
-   else if(inherits(node,"vi_board")){kids<-lapply(node$panels,`[[`,"widget");titles<-vapply(kids,label,"");kind<-"board"}
+   else if(inherits(node,"vi_board")){kids<-lapply(node$panels,function(p)if(is.null(p$chart))p$widget else p$chart);titles<-vapply(kids,label,"");kind<-"board"}
    else if(inherits(node,"vi_chart_layout")){kids<-node$plots;titles<-vapply(kids,label,"");kind<-"layout"}
    else stop("VI_VIEW_PATH: path continues beyond a chart",call.=FALSE)
    key<-path[[1L]]
@@ -81,7 +81,7 @@ vi_edit_view <- function(display,view,...,frames=NULL,.transform=NULL) {
     at<-as.integer(key)
    }
    child<-if(length(path)>1L)follow(kids[[at]],path[-1L]) else apply_target(kids[[at]])
-   if(kind=="tabs")node$widgets[[at]]<-child else if(kind=="sections")node$boards[[at]]<-child else if(kind=="board")node$panels[[at]]$widget<-child else node$plots[[at]]<-child
+   if(kind=="tabs")node$widgets[[at]]<-child else if(kind=="sections")node$boards[[at]]<-child else if(kind=="board")return(.vi_layout_edit_view(node,list(at),.transform=function(old)child)) else node$plots[[at]]<-child
    node
   }
   return(follow(display,view))
@@ -89,7 +89,15 @@ vi_edit_view <- function(display,view,...,frames=NULL,.transform=NULL) {
  .vi_parameter_number(view,"view",1,integer=TRUE);count<-0L;found<-FALSE
  visit<-function(node) {
   if(inherits(node,"vi_tabs")){node$widgets<-lapply(node$widgets,visit);return(node)}
-  if(inherits(node,c("vi_board","vi_sections")))return(.vi_display_map(node,visit))
+  if(inherits(node,"vi_board")) {
+   for(i in seq_along(node$panels)) {
+    child<-if(is.null(node$panels[[i]]$chart))node$panels[[i]]$widget else node$panels[[i]]$chart
+    edited<-visit(child)
+    if(!identical(child,edited))node<-.vi_layout_edit_view(node,list(i),.transform=function(old)edited)
+   }
+   return(node)
+  }
+  if(inherits(node,"vi_sections")){node$boards<-lapply(node$boards,visit);return(node)}
   if(inherits(node,"vi_chart_layout")){node$plots<-lapply(node$plots,visit);return(node)}
   count<<-count+1L
   if(count!=view)return(node)

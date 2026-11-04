@@ -24,3 +24,20 @@ def test_clear_replace_and_reintroduce_components_keep_science(tmp_path):
  optional=pe.Update(c,TitleStyle=None)
  assert pe.PlotOption(optional)['title']==[]
  assert pe.PlotOption(optional)['dataset']==before['dataset']
+
+
+def test_world_component_retirement_domains_and_saved_frames(tmp_path):
+ d=pl.DataFrame({'t':[0.,0.,1.,1.],'id':['a','b','a','b'],'x':['A','B','A','B'],'y':[-0.,1.0000000000000002,2.,3.]})
+ first=d.filter(pl.col('t')==0)
+ w=pe.World(d,[pe.Lines(first,x='x',y='y'),pe.Points(first,x='x',y='y')],time='t',keys='id')
+ changed=pe.Update(w,view=0,LegendStyle=None,AxisStyle=pe.AxisStyle(axis='y',min=-1,max=4))
+ assert changed.charts[1] is w.charts[1] and changed.charts[0]._frames is w.charts[0]._frames
+ assert changed.charts[0]._option['legend']==[]
+ axis=changed.charts[0]._option['yAxis'];axis=axis[0] if isinstance(axis,list) else axis
+ assert axis['min']==-1 and axis['max']==4
+ restored=pe.Update(changed,view=0,LegendStyle=pe.LegendStyle(show=True))
+ assert pe.PlotOption(restored)[0]['legend'][0]['show'] is True
+ p=tmp_path/'world-components.json';pe.Save(restored,p);opened=pe.Open(p)
+ assert pe.PlotOption(opened)==pe.PlotOption(restored)
+ assert opened.charts[0]._frames['keys']==w.charts[0]._frames['keys']
+ assert opened.charts[0].data()['y'].to_list()==d['y'].to_list()
