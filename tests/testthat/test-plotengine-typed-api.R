@@ -132,5 +132,7 @@ test_that('grouped multiple supplied measures reuse independent existing axes an
   expect_identical(c$prepared$data,d)
   f<-tempfile(fileext='.rds');Save(c,f);expect_equal(PlotOption(Open(f)),o)
  }
- expect_error(Lines(d,x='x',y=c('y','z'),y_axis=c(1L,0L),group='g'),'first grouped measure')
+ reversed<-Lines(d,x='x',y=c('y','z'),y_axis=c(1L,0L),group='g')
+ expect_identical(vapply(PlotOption(reversed)$series,function(s)as.integer(if(is.null(s$yAxisIndex))0L else s$yAxisIndex),0L),c(1L,1L,0L,0L))
+ expect_identical(reversed$prepared$data,d)
 })

@@ -335,6 +335,10 @@
    edited<-.pe_update(chart$chart,modifyList(values,list(view=NULL)))
    return(vi_update(chart,chart=edited))
   }
+  # ECharts OptionManager ignores empty media/timeline-option collections.
+  # Keep an explicit full replacement distinct from a lightweight style patch.
+  for(key in c('MediaUnitStyle','options'))if(key%in%names(values)&&!identical(values[[key]],.pe_missing)&&!length(values[[key]]))
+   stop('UPDATE_OPTION_COLLECTION: clearing native collections requires explicit Update(replacement=...)',call.=FALSE)
   transform<-function(node) {
    edited<-.pe_update(node,values)
    if(inherits(edited,'vi_visualization'))edited$specification$controls<-node$specification$controls else edited$controls<-node$controls

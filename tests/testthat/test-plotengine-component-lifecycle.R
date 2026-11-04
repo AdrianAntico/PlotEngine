@@ -54,3 +54,16 @@ test_that('Live on a materialized World uses sparse frame style without duplicat
  expect_null(proxy$frame_source)
  expect_error(Update(proxy,LegendStyle=LegendStyle(show=TRUE)),'UPDATE_FRAME_CONTEXT')
 })
+
+test_that('live empty OptionManager collections refuse before transport', {
+ c<-Lines(data.table::data.table(x=c('A','B'),y=c(1,2)),x='x',y='y')
+ session<-new.env();session$input<-list();session$ns<-identity
+ session$sendCustomMessage<-function(...)stop('must refuse before transport')
+ proxy<-Live('chart',session,chart=c);before<-proxy$sequence
+ expect_error(Update(proxy,MediaUnitStyle=NULL),'UPDATE_OPTION_COLLECTION')
+ expect_error(Update(proxy,MediaUnitStyle=list()),'UPDATE_OPTION_COLLECTION')
+ expect_error(Update(proxy,options=NULL),'UPDATE_OPTION_COLLECTION')
+ expect_error(Update(proxy,options=list()),'UPDATE_OPTION_COLLECTION')
+ expect_identical(proxy$sequence,before)
+ expect_length(PlotOption(Update(c,MediaUnitStyle=list()))$media,0L)
+})

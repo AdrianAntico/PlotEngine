@@ -41,3 +41,12 @@ def test_world_component_retirement_domains_and_saved_frames(tmp_path):
  assert pe.PlotOption(opened)==pe.PlotOption(restored)
  assert opened.charts[0]._frames['keys']==w.charts[0]._frames['keys']
  assert opened.charts[0].data()['y'].to_list()==d['y'].to_list()
+
+def test_live_empty_option_manager_collections_refuse_before_send():
+ c=pe.Lines(source(),x='x',y='a')
+ with pe.Live(c) as live:
+  def unexpected(*args,**kwargs):raise AssertionError('must refuse before transport')
+  live._send=unexpected
+  for kwargs in ({'MediaUnitStyle':None},{'MediaUnitStyle':[]},{'options':None},{'options':[]}):
+   with pytest.raises(ValueError,match='UPDATE_OPTION_COLLECTION'):pe.Update(live,**kwargs)
+ assert pe.PlotOption(pe.Update(c,MediaUnitStyle=[])).get('media')==[]

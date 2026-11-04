@@ -2191,8 +2191,8 @@ function viDesignPatch(option, spec) {
     var titles = components(next.title).map(function(title) {
       var painted = Object.assign({}, title);
       painted.width = title && title.width != null ? title.width : "92%";
-      painted.textStyle = Object.assign({}, title && title.textStyle, {color: fg, fontFamily: font, overflow: "break", lineHeight: 20});
-      painted.subtextStyle = Object.assign({}, title && title.subtextStyle, {color: sub, fontFamily: font, overflow: "break", lineHeight: 16});
+      painted.textStyle = Object.assign({overflow: "break", lineHeight: 20}, title && title.textStyle, {color: fg, fontFamily: font});
+      painted.subtextStyle = Object.assign({overflow: "break", lineHeight: 16}, title && title.subtextStyle, {color: sub, fontFamily: font});
       return painted;
     });
     next.title = restore(next.title, titles);

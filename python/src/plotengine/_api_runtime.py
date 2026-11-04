@@ -345,6 +345,11 @@ def _update(chart,values):
             edited=_updated_chart(template,patch,replace_merge=replaced)
             if edited._option.get('media') is not template._option.get('media') and 'media' not in patch:
                 patch=dict(patch,media=edited._option.get('media',[]))
+        # Native OptionManager ignores empty media/timeline-option collections.
+        # Refuse before sending rather than acknowledge a clear that never occurs.
+        for key in ('media','options'):
+            if key in patch and (patch[key] is None or patch[key]==[]):
+                raise ValueError('UPDATE_OPTION_COLLECTION: clearing native '+key+' requires explicit Update(replacement=...)')
         patch,replaced=_component_replacement(patch,values.get('replaceMerge',UNSET))
         for key in replaced:patch[key]=edited._option.get(key,[])
         if sizes:
