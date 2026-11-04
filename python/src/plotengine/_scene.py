@@ -33,6 +33,7 @@ def _number(row,key,default=None,required=False):
 
 def scene(nodes,relationships,groups,annotations,*,id='id',label='label',source='source',target='target',x=None,y=None,value=None,layout=None,title=None,selection_group=None,relationship_id=None,**settings):
     from .advanced import _chart
+    if (x is None)!=(y is None):raise VIError('VI_SCENE_COORDINATE: supply x and y together')
     if layout not in (None,'none','supplied','layered'):
         raise VIError('VI_SCENE_LAYOUT: group boxes and annotations require supplied or layered layout')
     tables={'nodes':frame(nodes)}

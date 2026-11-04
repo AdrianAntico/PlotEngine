@@ -1,3 +1,6 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.core import Chart as _engine_Chart
 import json
 import threading
 import time
@@ -5,7 +8,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 import pytest
-import plotengine as vi
+
 
 
 def post(live, payload):
@@ -34,7 +37,7 @@ def test_event_callbacks_have_bounded_workers_backpressure_and_recovery():
         with lock:
             active -= 1
             finished.append(event["number"])
-    with vi.Chart({"series": []}).serve() as live:
+    with _engine_Chart({"series": []}).serve() as live:
         live.on("click", callback)
         try:
             codes = [post(live, {"event": "click", "number": n}) for n in range(80)]
@@ -65,7 +68,7 @@ def test_callback_errors_do_not_kill_delivery_and_close_drops_queued_work():
         entered.set()
         release.wait(5)
         finished.append(data["number"])
-    live = vi.Chart({"series": []}).serve()
+    live = _engine_Chart({"series": []}).serve()
     live.on("click", fail).on("click", blocked)
     try:
         assert post(live, {"event": "click", "number": 1}) == 200
@@ -89,6 +92,6 @@ def test_callback_errors_do_not_kill_delivery_and_close_drops_queued_work():
 
 
 def test_event_payload_limit_does_not_affect_normal_event():
-    with vi.Chart({"series": []}).serve() as live:
+    with _engine_Chart({"series": []}).serve() as live:
         assert post(live, {"event": "click", "data": "x" * (1024 * 1024)}) == 413
         assert post(live, {"event": "click", "data": "small"}) == 200

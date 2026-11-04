@@ -8,3 +8,6 @@
 ^\.Rproj\.user$
 ^python$
 ^CONTRIBUTING\.md$
+
+# Repository acceptance galleries are not R runtime/package inputs.
+^validation$

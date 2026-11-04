@@ -426,7 +426,7 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
             title={}
         sub=title.get('subtext')
         if not isinstance(sub, str) or 'Reference' not in sub:
-            title['subtext']=(sub+' Ã‚Â· '+ref_words) if isinstance(sub, str) and sub else 'supplied interval; level unspecified Ã‚Â· '+ref_words
+            title['subtext']=(sub+' \u00b7 '+ref_words) if isinstance(sub, str) and sub else 'supplied interval; level unspecified \u00b7 '+ref_words
             style=dict(title.get('subtextStyle') or {})
             style.setdefault('fontSize', 13)
             style.setdefault('width', 560)

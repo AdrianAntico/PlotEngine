@@ -1,17 +1,21 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.advanced import Network as _engine_Network
+from plotengine.advanced import Sankey as _engine_Sankey
 import polars as pl
-import plotengine as vi
+
 
 
 def test_sankey_keeps_supplied_weights_and_distinguishes_nodes():
     flows = pl.DataFrame({"source": ["Alpha", "Alpha", "Beta"], "target": ["Beta", "Gamma", "Gamma"], "weight": [7.25, 0.0, 4.0]})
-    chart = vi.Sankey(flows, "source", "target", "weight", title="Supplied flows")
+    chart = _engine_Sankey(flows, "source", "target", "weight", title="Supplied flows")
     series = chart.option["series"][0]
     assert [link["value"] for link in series["links"]] == [7.25, 0.0, 4.0]
     assert series["nodeAlign"] == "left"
     assert series["lineStyle"]["color"] == "source"
     assert series["data"][0]["itemStyle"]["color"] != series["data"][1]["itemStyle"]["color"]
     assert chart.option["aria"]["decal"]["show"] is False
-    native = vi.Sankey(flows, "source", "target", "weight", native={"series": [{"itemStyle": {"color": "#112233"}, "nodeAlign": "right"}]})
+    native = _engine_Sankey(flows, "source", "target", "weight", native={"series": [{"itemStyle": {"color": "#112233"}, "nodeAlign": "right"}]})
     held = native.option["series"][0]
     assert held["itemStyle"]["color"] == "#112233"
     assert held["nodeAlign"] == "right"
@@ -22,7 +26,7 @@ def test_sankey_keeps_supplied_weights_and_distinguishes_nodes():
 def test_network_keeps_coordinates_direction_and_supplied_weight():
     nodes = pl.DataFrame({"id": ["a", "b"], "label": ["Alpha", "Beta"], "x": [0.0, 1.0], "y": [1.0, 2.0]})
     edges = pl.DataFrame({"source": ["a"], "target": ["b"], "value": [0.0]})
-    chart = vi.Network(nodes, edges, x="x", y="y", value="value")
+    chart = _engine_Network(nodes, edges, x="x", y="y", value="value")
     series = chart.option["series"][0]
     assert series["layout"] == "none"
     assert series["data"][1]["x"] == 1.0
@@ -42,13 +46,13 @@ def test_network_keeps_coordinates_direction_and_supplied_weight():
         "y": [20.0, 80.0],
     })
     long_edges = pl.DataFrame({"source": ["a"], "target": ["b"], "value": [6.0]})
-    long = vi.Network(long_nodes, long_edges, x="x", y="y", value="value")
+    long = _engine_Network(long_nodes, long_edges, x="x", y="y", value="value")
     long_series = long.option["series"][0]
     assert long_series["data"][0]["x"] == 10.0
     assert long_series["data"][1]["label"]["position"] == "left"
     assert long_series["label"]["width"] == 168
     assert long_series["links"][0]["value"] == 6.0
-    held = vi.Network(long_nodes, long_edges, x="x", y="y", native={"series": [{"label": {"position": "bottom"}}]})
+    held = _engine_Network(long_nodes, long_edges, x="x", y="y", native={"series": [{"label": {"position": "bottom"}}]})
     assert "label" not in held.option["series"][0]["data"][1]
     assert held.option["series"][0]["label"]["position"] == "bottom"
 
@@ -56,7 +60,7 @@ def test_network_keeps_coordinates_direction_and_supplied_weight():
 def test_circular_network_rotates_labels_without_inventing_weights():
     nodes = pl.DataFrame({"id": ["a", "b", "c"], "label": ["Alpha", "Beta", "Gamma"]})
     edges = pl.DataFrame({"source": ["a", "b"], "target": ["b", "c"]})
-    chart = vi.Network(nodes, edges, layout="circular")
+    chart = _engine_Network(nodes, edges, layout="circular")
     series = chart.option["series"][0]
     assert series["circular"]["rotateLabel"] is True
     assert "value" not in series["links"][0]

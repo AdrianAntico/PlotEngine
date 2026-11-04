@@ -1,3 +1,6 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.core import Chart as _engine_Chart
 import json
 import math
 import shutil
@@ -9,7 +12,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 import pytest
-import plotengine as vi
+
 
 
 def encoded(payload):
@@ -31,7 +34,7 @@ def post(live, kind, body):
 
 
 def test_browser_json_preserves_signed_zero_in_actual_python_state_reply():
-    with vi.Chart({"series": []}).serve() as live, ThreadPoolExecutor(max_workers=1) as pool:
+    with _engine_Chart({"series": []}).serve() as live, ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(live.state, include_option=True)
         with urlopen(live.url + "events", timeout=3) as response:
             command = json.load(response)[0]
@@ -50,7 +53,7 @@ def test_browser_json_preserves_signed_zero_in_actual_python_state_reply():
 
 def test_signed_zero_reaches_python_callbacks_without_changing_strings():
     delivered, ready = [], threading.Event()
-    with vi.Chart({"series": []}).serve() as live:
+    with _engine_Chart({"series": []}).serve() as live:
         live.on("click", lambda value: (delivered.append(value), ready.set()))
         body = encoded({"event": "click", "value": ["-0.0", -0.0, 0]})
         assert post(live, "event", body) == 200

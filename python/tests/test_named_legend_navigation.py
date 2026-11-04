@@ -1,4 +1,8 @@
-import plotengine as vi
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.charts import Lines as _engine_Lines
+from plotengine.core import open_chart as _engine_open_chart
+
 import polars as pl
 import pytest
 
@@ -8,8 +12,8 @@ def data():
 @pytest.mark.parametrize('position',['bottom','left','right','top'])
 @pytest.mark.parametrize('creation',[False,True])
 def test_named_navigation_survives_reopen(tmp_path,position,creation):
- d=data();base=vi.Lines(data=d,x='x',y=['a','b'],theme='nocturne')
- c=vi.Lines(data=d,x='x',y=['a','b'],theme='nocturne',legend=position) if creation else base.customize(legend=position)
+ d=data();base=_engine_Lines(data=d,x='x',y=['a','b'],theme='nocturne')
+ c=_engine_Lines(data=d,x='x',y=['a','b'],theme='nocturne',legend=position) if creation else base._customize(legend=position)
  if position=='bottom':
   assert c.option['legend']['bottom']==50
  else:
@@ -24,7 +28,7 @@ def test_named_navigation_survives_reopen(tmp_path,position,creation):
     if position in ('left','right'):assert l['top']=='middle' and l['bottom'] is None
     elif position=='top':assert l['bottom'] is None
     else:assert l['top'] in (None,'auto')
- c.save(tmp_path/'chart.vi');r=vi.open_chart(tmp_path/'chart.vi')
+ c.save(tmp_path/'chart.vi');r=_engine_open_chart(tmp_path/'chart.vi')
  assert r.data().equals(d) and base.data().equals(d)
  for branch in r.option['media']:
   zs=branch['option'].get('dataZoom',[])
@@ -36,7 +40,7 @@ def test_named_navigation_survives_reopen(tmp_path,position,creation):
 
 def test_authored_media_and_legend_keep_priority():
  d=data();media=[{'query':{'maxWidth':500},'option':{'legend':{'bottom':7,'top':'auto'}}}]
- c=vi.Lines(data=d,x='x',y=['a','b'],native={'media':media})
- assert c.customize(legend='left').option['media']==media
- c=vi.Lines(data=d,x='x',y=['a','b'],native={'legend':{'bottom':7,'top':'auto'}})
- assert c.customize(legend='bottom').option['legend']['bottom']==7
+ c=_engine_Lines(data=d,x='x',y=['a','b'],native={'media':media})
+ assert c._customize(legend='left').option['media']==media
+ c=_engine_Lines(data=d,x='x',y=['a','b'],native={'legend':{'bottom':7,'top':'auto'}})
+ assert c._customize(legend='bottom').option['legend']['bottom']==7

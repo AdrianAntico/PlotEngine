@@ -1,13 +1,18 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.core import JS as _engine_JS
+from plotengine._data import VIError as _engine_VIError
+from plotengine.core import configure as _engine_configure
 import math
 import pytest
-import plotengine as vi
+
 from test_live_ordering import chart,command,ack
 
 
 def test_post_admission_option_and_settings_mutation_cannot_rewrite_command():
     option={'title':{'text':'admitted'}};settings={'notMerge':False}
     with chart(9).serve() as live:
-        with pytest.raises(TimeoutError):live.patch(option,settings=settings,timeout=0)
+        with pytest.raises(TimeoutError):live._patch_native(option,settings=settings,timeout=0)
         option['title']['text']='mutated';option['series']=[];settings['notMerge']=True
         cmd=command(live)
         assert cmd['option']=={'title':{'text':'admitted'}}
@@ -18,10 +23,10 @@ def test_post_admission_option_and_settings_mutation_cannot_rewrite_command():
 
 
 def test_queued_scientific_values_and_callback_paths_stay_owned():
-    with vi.configure(trust=True):callback=vi.JS('function(){return "owned";}')
+    with _engine_configure(trust=True):callback=_engine_JS('function(){return "owned";}')
     option={'series':[{'type':'scatter','data':[[0,-0.0],[1,1+2**-52]]}],'tooltip':{'formatter':callback}}
     with chart(9).serve() as live:
-        with pytest.raises(TimeoutError):live.patch(option,timeout=0)
+        with pytest.raises(TimeoutError):live._patch_native(option,timeout=0)
         option['series'][0]['data'][0][1]=99
         option['tooltip']['formatter']='replaced after admission'
         cmd=command(live)
@@ -36,15 +41,15 @@ def test_queued_scientific_values_and_callback_paths_stay_owned():
 def test_serialization_refusal_has_no_pending_or_admitted_command(bad,field):
     with chart(9).serve() as live:
         with pytest.raises((TypeError,ValueError)):
-            live.patch({field:{'text':bad}},timeout=0)
+            live._patch_native({field:{'text':bad}},timeout=0)
         assert live._sequence==0
         assert live._commands.empty() and not live._inflight and not live._waiters and not live._template_pending
-        with pytest.raises(TimeoutError):live.patch({'title':{'text':'valid recovery'}},timeout=0)
+        with pytest.raises(TimeoutError):live._patch_native({'title':{'text':'valid recovery'}},timeout=0)
         cmd=command(live);ack(live,cmd)
         assert cmd['sequence']==1 and live._templates[0] is not None
 
 
 def test_unsafe_integer_refusal_does_not_consume_admission():
     with chart(9).serve() as live:
-        with pytest.raises(vi.VIError,match='VI_INTEGER'):live.patch({'series':[{'data':[2**60]}]},timeout=0)
+        with pytest.raises(_engine_VIError,match='VI_INTEGER'):live._patch_native({'series':[{'data':[2**60]}]},timeout=0)
         assert live._sequence==0 and live._commands.empty() and not live._template_pending

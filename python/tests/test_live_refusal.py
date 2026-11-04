@@ -1,15 +1,18 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.core import Chart as _engine_Chart
 import http.client
 import socket
 import time
 from urllib.parse import urlsplit
 
-import plotengine as vi
+
 
 
 def test_early_size_refusal_allows_upload_to_finish_without_socket_reset():
     # A client may finish transmitting an ordinary oversize event after it
     # receives the early 413. Closing on unread bytes races its upload on Windows.
-    with vi.Chart({"series": []}).serve() as live:
+    with _engine_Chart({"series": []}).serve() as live:
         url = urlsplit(live.url)
         body = b"x" * (1024 * 1024 + 32)
         with socket.create_connection((url.hostname, url.port), timeout=3) as connection:
@@ -31,7 +34,7 @@ def test_early_size_refusal_allows_upload_to_finish_without_socket_reset():
 
 
 def test_size_refusal_does_not_wait_indefinitely_for_missing_body():
-    with vi.Chart({"series": []}).serve() as live:
+    with _engine_Chart({"series": []}).serve() as live:
         url = urlsplit(live.url)
         with socket.create_connection((url.hostname, url.port), timeout=3) as connection:
             started = time.monotonic()

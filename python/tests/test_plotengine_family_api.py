@@ -89,3 +89,13 @@ def test_inapplicable_common_configuration_refuses_but_mixed_shared_style_works(
     assert edited.charts[0]._option['series'][0]['lineStyle']['width']==8
     assert edited.charts[1]._option['series']==points._option['series']
     with pytest.raises(ValueError,match='not applicable'):pe.Update(board,roam=True)
+
+
+def test_network_default_relationships_mean_no_invented_edges(tmp_path):
+    nodes=pl.DataFrame({'id':['A','B'],'label':['Alpha','Beta']})
+    c=pe.Network(nodes)
+    series=pe.PlotOption(c)['series'][0]
+    assert series['type']=='graph' and series['links']==[]
+    assert [row['id'] for row in series['data']]==['A','B']
+    f=tmp_path/'isolated-nodes.json';pe.Save(c,f)
+    assert pe.PlotOption(pe.Open(f))==pe.PlotOption(c)

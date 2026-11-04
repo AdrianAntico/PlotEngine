@@ -1,12 +1,17 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.charts import Lines
+from plotengine._data import VIError
+from plotengine.basis import data_checks
+from plotengine.data_only import data_only_option
+from plotengine.basis import representation_policy
 import math
 from decimal import Decimal
 
 import polars as pl
 import pytest
 
-from plotengine import (
-    Lines, VIError, data_checks, data_only_option, representation_policy,
-)
+
 from plotengine._data import scalar
 from plotengine.core import dumps
 
@@ -38,7 +43,7 @@ def test_prepared_values_stay_and_nonfinite_transmission_is_refused():
         held.to_html()
     with pytest.raises(VIError, match="VI_NONFINITE"):
         dumps({"series": [{"data": [1, math.inf]}]})
-    edited = chart.customize(native={"series": [{"data": [1, math.inf]}]})
+    edited = chart._customize(native={"series": [{"data": [1, math.inf]}]})
     with pytest.raises(VIError, match="VI_NONFINITE"):
         dumps(edited.option)
     assert chart.option["title"]["text"] == "Gap policy"

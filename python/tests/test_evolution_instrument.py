@@ -1,6 +1,11 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.experience import Evolution as _engine_Evolution
+from plotengine._data import VIError as _engine_VIError
+from plotengine.core import open_chart as _engine_open_chart
 from pathlib import Path
 import polars as pl
-import plotengine as vi
+
 
 
 def states():
@@ -19,23 +24,23 @@ def test_repeated_entity_is_refused_in_every_state():
     dup = pl.concat([states(), extra], how="vertical")
     for kwargs in ({}, {"emphasize": "change"}):
         try:
-            vi.Evolution(dup, "x", "y", time="t", keys="id", **kwargs)
-        except vi.VIError as error:
+            _engine_Evolution(dup, "x", "y", time="t", keys="id", **kwargs)
+        except _engine_VIError as error:
             assert "at most one row" in str(error)
         else:
             raise AssertionError("a repeated entity inside a state should be refused")
 
 
 def test_scatter_frames_show_the_supplied_identity():
-    named = vi.Evolution(states(), "x", "y", time="t", keys="id", type="scatter")
+    named = _engine_Evolution(states(), "x", "y", time="t", keys="id", type="scatter")
     assert named.option["series"][0]["encode"]["label"] == "id"
     assert named.option["series"][0]["label"]["show"] is True
-    quiet = vi.Evolution(states(), "x", "y", time="t", keys="id", type="scatter", labels=False)
+    quiet = _engine_Evolution(states(), "x", "y", time="t", keys="id", type="scatter", labels=False)
     assert quiet.option["series"][0].get("encode", {}).get("label") != "id"
 
 
 def test_holding_is_per_state_and_emphasis_is_display_only():
-    player = vi.Evolution(states(), "x", "y", time="t", keys="id", scenario="scenario", holding="hold", emphasize="change")
+    player = _engine_Evolution(states(), "x", "y", time="t", keys="id", scenario="scenario", holding="hold", emphasize="change")
     assert player._frames["holdings"] == [200.0, 80.0]
     first = player._frames["frames"][0]["metadata"]["display_change"]
     second = player._frames["frames"][1]["metadata"]["display_change"]
@@ -54,27 +59,27 @@ def test_holding_is_per_state_and_emphasis_is_display_only():
 def test_holding_disagreement_and_short_dwell_are_refused():
     broken = states().with_columns(pl.Series("hold", [200, 180, 80, 80, 80]))
     try:
-        vi.Evolution(broken, "x", "y", time="t", keys="id", holding="hold")
-    except vi.VIError as error:
+        _engine_Evolution(broken, "x", "y", time="t", keys="id", holding="hold")
+    except _engine_VIError as error:
         assert "holding" in str(error).lower()
     else:
         raise AssertionError("disagreeing holdings should be refused")
     short = states().with_columns(pl.lit(10).alias("hold"))
     try:
-        vi.Evolution(short, "x", "y", time="t", keys="id", holding="hold")
-    except vi.VIError as error:
+        _engine_Evolution(short, "x", "y", time="t", keys="id", holding="hold")
+    except _engine_VIError as error:
         assert "16" in str(error)
     else:
         raise AssertionError("a holding below 16 ms should be refused")
 
 
 def test_reopen_keeps_holding_and_a_timing_edit_keeps_the_dwell(tmp_path: Path):
-    player = vi.Evolution(states(), "x", "y", time="t", keys="id", holding="hold", emphasize="change", interval=500)
-    opened = vi.open_chart(player.save(tmp_path / "player.vi"))
+    player = _engine_Evolution(states(), "x", "y", time="t", keys="id", holding="hold", emphasize="change", interval=500)
+    opened = _engine_open_chart(player.save(tmp_path / "player.vi"))
     assert opened._frames["holdings"] == [200.0, 80.0]
     assert opened._frames["frames"][1]["metadata"]["display_change"]["changed"] == ["A"]
-    edited = opened.evolve(interval=250)
+    edited = opened._evolve(interval=250)
     assert edited._frames["holdings"] == [200.0, 80.0]
     assert edited._frames["interval"] == 250
-    plain = vi.Evolution(states(), "x", "y", time="t", keys="id")
+    plain = _engine_Evolution(states(), "x", "y", time="t", keys="id")
     assert "holdings" not in plain._frames

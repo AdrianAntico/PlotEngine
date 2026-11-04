@@ -435,7 +435,8 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
    out
   }
   args$nodes<-copy_roles(.vi_raw_read(data),c(id=values$id))
-  args$relationships<-copy_roles(.vi_raw_read(values$relationships),c(source=values$source,target=values$target))
+  relationships<-if(is.null(values$relationships))data.table::as.data.table(stats::setNames(list(character(),character()),c(values$source,values$target))) else .vi_raw_read(values$relationships)
+  args$relationships<-copy_roles(relationships,c(source=values$source,target=values$target))
   args$weight<-values$value;args$id<-NULL;args$source<-NULL;args$target<-NULL;args$value<-NULL
   if(!is.null(values$layout))args$layout<-values$layout
  }

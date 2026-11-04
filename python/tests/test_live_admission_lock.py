@@ -17,9 +17,9 @@ def gate_serializer(monkeypatch):
 
 def test_unrelated_http_ack_completes_while_admission_is_encoding(monkeypatch):
     with chart(0).serve() as live,ThreadPoolExecutor(max_workers=2) as pool:
-        with pytest.raises(TimeoutError):live.patch({'title':{'text':'first'}},timeout=0)
+        with pytest.raises(TimeoutError):live._patch_native({'title':{'text':'first'}},timeout=0)
         first=command(live);entered,release=gate_serializer(monkeypatch)
-        pending=pool.submit(live.patch,{'title':{'text':'gated admission'}},timeout=0)
+        pending=pool.submit(live._patch_native,{'title':{'text':'gated admission'}},timeout=0)
         assert entered.wait(2)
         received=pool.submit(ack,live,first)
         try:received.result(timeout=.5)
@@ -33,9 +33,9 @@ def test_unrelated_http_ack_completes_while_admission_is_encoding(monkeypatch):
 def test_following_admission_cannot_overtake_encoding_command(monkeypatch):
     with chart(0).serve() as live,ThreadPoolExecutor(max_workers=2) as pool:
         entered,release=gate_serializer(monkeypatch)
-        first=pool.submit(live.patch,{'title':{'text':'gated admission'}},timeout=0)
+        first=pool.submit(live._patch_native,{'title':{'text':'gated admission'}},timeout=0)
         assert entered.wait(2)
-        second=pool.submit(live.patch,{'title':{'text':'second'}},timeout=1)
+        second=pool.submit(live._patch_native,{'title':{'text':'second'}},timeout=1)
         try:assert not second.done()
         finally:release.set()
         for f in (first,second):
@@ -48,7 +48,7 @@ def test_following_admission_cannot_overtake_encoding_command(monkeypatch):
 def test_close_during_encoding_does_not_admit_command(monkeypatch):
     with chart(0).serve() as live,ThreadPoolExecutor(max_workers=2) as pool:
         entered,release=gate_serializer(monkeypatch)
-        pending=pool.submit(live.patch,{'title':{'text':'gated admission'}},timeout=0)
+        pending=pool.submit(live._patch_native,{'title':{'text':'gated admission'}},timeout=0)
         assert entered.wait(2)
         closed=pool.submit(live.close)
         try:closed.result(timeout=1)

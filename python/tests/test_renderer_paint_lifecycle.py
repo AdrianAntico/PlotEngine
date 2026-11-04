@@ -9,9 +9,9 @@ PROGRAM = r"""
 const vm=require('node:vm'),fs=require('node:fs'),input=JSON.parse(fs.readFileSync(0,'utf8'));
 const charts=[],els=[],widgets=[],pending=[];
 for(let i=0;i<2;i++){
- const el={id:'c'+i,nodeType:1,getAttribute:k=>k==='data-vi-render'?'ready':null,addEventListener(){}};
+ const el={id:'c'+i,nodeType:1,style:{width:'800px',height:'600px'},getAttribute:k=>k==='data-vi-render'?'ready':null,addEventListener(){}};
  const handlers=new Set();
- const c={id:'engine'+i,getDom:()=>el,isDisposed:()=>false,on:(n,f)=>handlers.add(f),off:(n,f)=>handlers.delete(f),finish:()=>[...handlers].forEach(f=>f()),getOption:()=>({}),getModel:()=>({getSeries:()=>[]})};
+ const c={id:'engine'+i,getDom:()=>el,getWidth:()=>800,getHeight:()=>600,isDisposed:()=>false,on:(n,f)=>handlers.add(f),off:(n,f)=>handlers.delete(f),finish:()=>[...handlers].forEach(f=>f()),getOption:()=>({}),getModel:()=>({getSeries:()=>[]})};
  const widget={getChart:()=>c,takeInitialPaint:()=>({chart:c,finished:input.mode!=='pending'})};el.__viInstance=widget;els.push(el);charts.push(c);widgets.push(widget);
 }
 const root={VIPlayer:{state:()=>({playing:false}),pause(){},play(){},has:()=>false},VISelection:{read:()=>({keys:[],active:[],latent:[]}),targets:()=>charts,select(){charts.forEach((c,i)=>{if(input.mode==='failure'&&i===1)throw Error('native action failed');if(input.mode==='delayed')pending.push(c);else c.finish();});}},setTimeout(){},clearTimeout(){}};

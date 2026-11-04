@@ -15,3 +15,12 @@ test_that('replacement Scene exposes the existing nested group and note engines'
  expect_error(Scene(nodes,edges,groups=data.frame(id='root',parent='missing')),'parent')
  expect_error(Scene(nodes,edges,groups=data.frame(id=c('root','child'),parent=c('child','root'))),'cycle')
 })
+
+
+test_that('Network default relationships retain isolated supplied nodes', {
+ nodes<-data.table::data.table(id=c('A','B'),label=c('Alpha','Beta'))
+ c<-Network(nodes);s<-PlotOption(c)$series[[1L]]
+ expect_identical(s$type,'graph');expect_length(s$links,0L)
+ expect_equal(vapply(s$data,`[[`,'','id'),c('A','B'))
+ f<-tempfile(fileext='.rds');Save(c,f);expect_equal(PlotOption(Open(f)),PlotOption(c))
+})

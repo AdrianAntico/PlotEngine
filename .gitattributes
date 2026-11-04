@@ -8,5 +8,5 @@ inst/ar4/** -text
 python/evidence/native-1/** -text
 
 # Hashed browser assets are byte artifacts, not checkout-normalized text.
-python/src/visualization_intelligence/assets/* -text
+python/src/plotengine/assets/* -text
 inst/htmlwidgets/lib/vi-live/vi-live.js -text

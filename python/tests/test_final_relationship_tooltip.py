@@ -1,7 +1,10 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+import plotengine as vi
 import json
 import subprocess
 from pathlib import Path
-import plotengine as vi
+
 
 
 def test_shared_relationship_tooltip_preserves_direction_values_and_literal_text():

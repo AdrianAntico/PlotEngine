@@ -1,5 +1,9 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.experience import Display as _engine_Display
+from plotengine._data import VIError as _engine_VIError
 import pytest
-import plotengine as vi
+
 from test_live_ordering import chart
 
 
@@ -8,7 +12,7 @@ def finished(index, revision=1):
 
 
 def test_nonzero_receipt_selects_its_output(monkeypatch):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         calls=[]
         def state(**kw):
             calls.append(kw['index']);return finished(kw['index'])
@@ -18,7 +22,7 @@ def test_nonzero_receipt_selects_its_output(monkeypatch):
 
 
 def test_batch_receipt_waits_all_in_requested_order(monkeypatch):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         calls=[]
         def state(**kw):
             calls.append(kw['index']);return finished(kw['index'])
@@ -30,7 +34,7 @@ def test_batch_receipt_waits_all_in_requested_order(monkeypatch):
 
 
 def test_explicit_batch_index_selects_corresponding_receipt(monkeypatch):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         monkeypatch.setattr(live,'state',lambda **kw:finished(kw['index']))
         receipt=dict(finished(1),outputs=[dict(index=i,state=finished(i)) for i in (1,0)])
         assert live.wait_painted(receipt,index=0)==finished(0)
@@ -38,7 +42,7 @@ def test_explicit_batch_index_selects_corresponding_receipt(monkeypatch):
 
 def test_batch_uses_shared_deadline_and_visits_unpainted_targets(monkeypatch):
     import time
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         calls=[]
         def state(**kw):
             calls.append(kw)
@@ -56,7 +60,7 @@ def test_batch_uses_shared_deadline_and_visits_unpainted_targets(monkeypatch):
 
 @pytest.mark.parametrize('changed', ['revision','failure'])
 def test_batch_later_output_failure_is_not_hidden(monkeypatch,changed):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         def state(**kw):
             s=finished(kw['index'])
             if kw['index']==0:
@@ -64,13 +68,13 @@ def test_batch_later_output_failure_is_not_hidden(monkeypatch,changed):
             return s
         monkeypatch.setattr(live,'state',state)
         receipt=dict(finished(1),outputs=[dict(index=i,state=finished(i)) for i in (1,0)])
-        with pytest.raises(vi.VIError,match='VI_SUPERSEDED' if changed=='revision' else 'VI_BROWSER: paint failed'):
+        with pytest.raises(_engine_VIError,match='VI_SUPERSEDED' if changed=='revision' else 'VI_BROWSER: paint failed'):
             live.wait_painted(receipt)
 
 
 @pytest.mark.parametrize('explicit', [None,1])
 def test_legacy_single_receipt_and_explicit_override(monkeypatch,explicit):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         target=0 if explicit is None else explicit
         receipt=finished(target);receipt.pop('index')
         monkeypatch.setattr(live,'state',lambda **kw:finished(kw['index']))
@@ -78,7 +82,7 @@ def test_legacy_single_receipt_and_explicit_override(monkeypatch,explicit):
 
 
 def test_finished_batch_output_not_repolled_while_other_paints(monkeypatch):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         calls=[]
         def state(**kw):
             i=kw['index'];calls.append(i)
@@ -92,7 +96,7 @@ def test_finished_batch_output_not_repolled_while_other_paints(monkeypatch):
 
 @pytest.mark.parametrize('index', [True,'1',2])
 def test_explicit_invalid_batch_target_refused_without_state(monkeypatch,index):
-    with vi.Display(chart(0),chart(0)).serve() as live:
+    with _engine_Display(chart(0),chart(0)).serve() as live:
         monkeypatch.setattr(live,'state',lambda **kw:pytest.fail('invalid target enqueued'))
         receipt=dict(finished(1),outputs=[dict(index=1,state=finished(1))])
-        with pytest.raises(vi.VIError,match='VI_INDEX'):live.wait_painted(receipt,index=index)
+        with pytest.raises(_engine_VIError,match='VI_INDEX'):live.wait_painted(receipt,index=index)

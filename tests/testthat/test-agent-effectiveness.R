@@ -10,7 +10,11 @@ test_that("no-argument discovery guides an actual first-use request", {
 test_that("declared intents recover observed natural tasks without data inference", {
  a<-vi_discover("compare quarterly actual planned amounts",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
  expect_identical(a$id,"echarts.bar")
- expect_true("title"%in%unlist(a$constructors[[1]]$argument_names))
+ # The preserved catalog can name a historical spec compiler route. It is
+ # deliberately not advertised as a callable public function after migration.
+ if(!a$constructors[[1]]$name%in%getNamespaceExports("PlotEngine"))expect_length(a$constructors[[1]]$argument_names,0L)
+ expect_true("TitleStyle"%in%unlist(.vi_discovery_arguments("Bars")))
+ expect_false("title"%in%unlist(.vi_discovery_arguments("Bars")))
  expect_false("height"%in%unlist(a$constructors[[1]]$argument_names))
  s<-vi_discover("supplied state vectors and positions",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
  expect_identical(s$id,"analytical.phase_space")
@@ -26,8 +30,14 @@ test_that("declared intents recover observed natural tasks without data inferenc
 test_that("argument guidance is the actual public signature and caller-owned", {
  c<-vi_capability_catalog()
  for(r in c$capabilities)for(route in r$discovery$constructors){
-  expected<-as.list(setdiff(names(formals(getExportedValue("PlotEngine",route$name))),"..."))
-  expect_identical(PlotEngine:::.vi_discovery_arguments(route$name),expected)
+  # Historical catalog routes remain preserved metadata, not public exports.
+  # Removed vi_* routes must not be reintroduced to satisfy this assertion.
+  if(!route$name%in%getNamespaceExports("PlotEngine")) {
+   expect_length(PlotEngine:::.vi_discovery_arguments(route$name),0L)
+  } else {
+   expected<-as.list(setdiff(names(formals(getExportedValue("PlotEngine",route$name))),"..."))
+   expect_identical(PlotEngine:::.vi_discovery_arguments(route$name),expected)
+  }
  }
  a<-vi_discover();a$examples[[1]]<-"changed"
  expect_false(identical(vi_discover()$examples[[1]],"changed"))

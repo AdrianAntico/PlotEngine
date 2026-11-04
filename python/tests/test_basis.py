@@ -1,11 +1,18 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.charts import Lines
+from plotengine._data import VIError
+from plotengine.basis import config_diagnose
+from plotengine.basis import config_inspect
+from plotengine.basis import config_parameter
+from plotengine.basis import config_parameters
+from plotengine.core import open_chart
 import math
 
 import polars as pl
 import pytest
 
-from plotengine import (
-    Lines, VIError, config_diagnose, config_inspect, config_parameter, config_parameters,
-)
+
 
 
 def test_family_catalog_is_atomic():
@@ -37,7 +44,7 @@ def test_diagnose_matches_the_chart_contract():
     assert source.filter(pl.col("reason") != "").height == 0
     zoom = config_diagnose({"dataZoom": [{"xAxisIndex": [0, math.inf]}]})
     assert zoom.filter(pl.col("path") == "dataZoom[0].xAxisIndex").get_column("reason").to_list() == ["non-finite numbers are refused"]
-    from plotengine import config_parameter
+
     assert "representation boundary" in config_parameter("common:series.data")["diagnostic"]
     kept = config_diagnose({"customFutureOption": 1}, allow_unknown=True)
     row = kept.filter(pl.col("path") == "customFutureOption")
@@ -115,11 +122,11 @@ def test_flat_primitive_array_members_match_accepted_types():
     chart = Lines(frame, x="x", y="y", title="Line")
     before = chart.option
     with pytest.raises(VIError, match="toolbox.feature.magicType.type value does not match the option schema"):
-        chart.customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", 1]}}}})
+        chart._customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", 1]}}}})
     assert chart.option == before
-    kept = chart.customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", "bar"]}}}})
+    kept = chart._customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", "bar"]}}}})
     assert kept.option["toolbox"]["feature"]["magicType"]["type"] == ["line", "bar"]
-    padded = chart.customize(native={"title": {"padding": [8, 12, 8, 12]}})
+    padded = chart._customize(native={"title": {"padding": [8, 12, 8, 12]}})
     assert padded.option["title"]["padding"] == [8, 12, 8, 12]
 
 
@@ -128,7 +135,7 @@ def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
     with pytest.raises(TypeError):
         Lines(frame, x="x", y="y", not_a_parameter=1)
     chart = Lines(frame, x="x", y="y", title="Line")
-    chart = chart.customize(native={
+    chart = chart._customize(native={
         "customFutureOption": {"enabled": True},
         "title": {"textStyle": {"fontSize": 18, "futureFlag": 1}},
         "series": [{"itemStyle": {"color": "#112233", "futureGlow": 2}}],
@@ -142,11 +149,11 @@ def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
     assert option["title"]["text"] == "Line"
     before = chart.option
     with pytest.raises(VIError, match="CONFIG_INVALID"):
-        chart.customize(native={"title": {"text": ["a", "b"]}})
+        chart._customize(native={"title": {"text": ["a", "b"]}})
     assert chart.option["title"]["text"] == before["title"]["text"]
     path = tmp_path / "chart.vi"
     chart.save(path)
-    from plotengine import open_chart
+
     restored = open_chart(path)
     assert restored.option["customFutureOption"]["enabled"] is True
     assert restored.option["title"]["textStyle"]["futureFlag"] == 1
@@ -158,7 +165,7 @@ def test_invalid_native_is_refused_and_the_chart_stays():
     chart = Lines(frame, x="x", y="y", title="Line")
     before = chart.option
     with pytest.raises(VIError, match="CONFIG_INVALID"):
-        chart.customize(native={"title": {"text": ["a", "b"]}})
+        chart._customize(native={"title": {"text": ["a", "b"]}})
     assert chart.option["title"]["text"] == before["title"]["text"]
 
 

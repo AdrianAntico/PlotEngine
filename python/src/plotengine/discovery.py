@@ -8,7 +8,7 @@ import re
 from ._data import VIError
 
 def _direct_exports():
-    """Public Python callables named by the catalog but absent from discovery constructors."""
+    """Retained shared-spec bindings. These keys do not imply package exports."""
     from .data_only import data_only_option
     from .experience import Display, Tabs, Sections, Evolution, World, Composition
     from .advanced import Network, Transitions
@@ -17,21 +17,23 @@ def _direct_exports():
     from .design import theme, Theme
     from .charts import layer
     from .live import LiveSession
+    from .api import Update, Theme as PublicTheme
+    from .lifecycle import Live, Save, Open, State, World as PublicWorld, Seek, Play, Pause, Step, Rewind, Snapshot, DataOnlyOption
     return {
-        'vi_theme': theme, 'theme': theme, 'Theme.inspect': Theme.inspect, 'Theme.save': Theme.save,
+        'vi_theme': PublicTheme, 'theme': PublicTheme, 'Theme.inspect': Theme.inspect, 'Theme.save': Theme.save,
         'Chart._customize': Chart._customize, 'layer': layer,
         'vi_board': Display, 'vi_tabs': Tabs, 'vi_sections': Sections, 'vi_evolution': Evolution, 'vi_network':Network, 'vi_transition_system':Transitions,
-        'vi_surface_views': SurfaceViews, 'data_only_option': data_only_option, 'vi_save': Chart.save, 'vi_open': open_chart,
-        'vi_proxy': Chart.serve, 'vi_update': LiveSession.update,
-        'vi_update_many': LiveSession._replace_many, 'vi_state': LiveSession.state,
-        'vi_patch': LiveSession.patch, 'vi_append': LiveSession.append_data,
+        'vi_surface_views': SurfaceViews, 'data_only_option': DataOnlyOption, 'vi_save': Save, 'vi_open': Open,
+        'vi_proxy': Live, 'vi_update': Update,
+        'vi_update_many': LiveSession._replace_many, 'vi_state': State,
+        'vi_patch': Update, 'vi_append': LiveSession.append_data,
         'vi_action': LiveSession.dispatch_action, 'vi_select': LiveSession.select,
-        'vi_seek': LiveSession.seek, 'vi_play': LiveSession.play, 'vi_pause': LiveSession.pause,
-        'vi_step': LiveSession.step, 'vi_rewind': LiveSession.rewind, 'vi_snapshot': LiveSession.snapshot,
-        'vi_world': World, 'World': World,
+        'vi_seek': Seek, 'vi_play': Play, 'vi_pause': Pause,
+        'vi_step': Step, 'vi_rewind': Rewind, 'vi_snapshot': Snapshot,
+        'vi_world': PublicWorld, 'World': PublicWorld,
         'Composition._edit_view': Composition._edit_view,
         'Chart._evolve': Chart._evolve,
-        'LiveSession.update': LiveSession.update, 'LiveSession.seek': LiveSession.seek,
+        'LiveSession.update': LiveSession._replace_chart, 'LiveSession.seek': LiveSession.seek,
         'LiveSession.step': LiveSession.step, 'LiveSession.rewind': LiveSession.rewind, 'LiveSession.snapshot': LiveSession.snapshot,
         'LiveSession.play': LiveSession.play, 'LiveSession.pause': LiveSession.pause,
     }
@@ -64,7 +66,14 @@ def capabilities(query: str | None = None) -> list[dict]:
         row=deepcopy(item)
         row['python_bindings']=[dict(shared_constructor=name,python=fn.__name__,python_qualified=fn.__qualname__,signature=str(inspect.signature(fn)),route=route) for name,fn,route in routes]
         row['python_constructors']=sorted({b['python'] for b in row['python_bindings']})
-        row['python_available']=bool(row['python_constructors']);row['python_scope']='Public callable availability, not shared-spec construction, independent acceptance or full R capability parity';out.append(row)
+        row['python_available']=bool(row['python_constructors']);row['python_scope']='Retained implementation bindings, not package exports or independent acceptance'
+        # The generated package exports are the only current public API authority.
+        # Resolve their actual signatures rather than presenting old engine kwargs.
+        import sys
+        public=sys.modules[__package__];exported=set(public.__all__)
+        names=sorted({fn.__name__ for _,fn,_ in routes}&exported)
+        row['python_public_bindings']=[dict(python=name,python_qualified=getattr(public,name).__qualname__,signature=str(inspect.signature(getattr(public,name)))) for name in names if callable(getattr(public,name,None))]
+        out.append(row)
     return out
 
 def shared_assets() -> dict:

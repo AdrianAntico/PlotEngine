@@ -1,12 +1,18 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.charts import Bars as _engine_Bars
+from plotengine.charts import Points as _engine_Points
+from plotengine import World as _public_World
+import plotengine as vi
 from copy import deepcopy
 import polars as pl
 import pytest
-import plotengine as vi
+
 from plotengine._data import VIError
 
 def make():
  d=pl.DataFrame(dict(t=[0,0,7,7],id=['A','B']*2,x=[1.,2.,1.,2.],y=[1.,2.,3.,4.]))
- return vi.World(d,[vi.Points(d.head(2),'x','y'),vi.Bars(d.head(2),'id','y')],time='t',keys='id')
+ return _public_World(d,[_engine_Points(d.head(2),'x','y'),_engine_Bars(d.head(2),'id','y')],time='t',keys='id')
 
 def receipt(chart,index=2):
  return dict(chart_id='chart',revision=7,status='applied',stage='render_finished',metadata_status='current',metadata=deepcopy(chart._frames['frames'][index-1]['metadata']),playback=dict(index=index,key=chart._frames['keys'][index-1],playing=False,in_sync=True,error=None),selection=dict(keys=[],active=[],latent=[]),error=None,recovery_required=False)
@@ -58,8 +64,8 @@ def test_capture_deadline_and_flags_are_structural(monkeypatch):
 
 def test_overlaid_position_selection_keeps_styles_and_controls():
  world=vi.Update(make(),TitleStyle=vi.TitleStyle(text='Revised presentation'))
- changed=world.charts[0].evolve(index=2)
+ changed=world.charts[0]._evolve(index=2)
  assert changed._option['title']['text']=='Revised presentation'
  assert changed._option['dataset'][0]['source']['y']==[3.,4.]
  assert changed._controls==world.charts[0]._controls
- with pytest.raises(VIError,match='VI_FRAME_INDEX:'):world.charts[0].evolve(index=99)
+ with pytest.raises(VIError,match='VI_FRAME_INDEX:'):world.charts[0]._evolve(index=99)

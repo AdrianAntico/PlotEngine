@@ -1,10 +1,14 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.core import Chart as _engine_Chart
+from plotengine._data import VIError as _engine_VIError
 import gc
 import threading
 import time
 import weakref
 
 import pytest
-import plotengine as vi
+
 from test_live_events import post
 
 
@@ -15,7 +19,7 @@ def test_off_removes_specific_handler_by_identity_and_is_idempotent():
         def __eq__(self,other):raise AssertionError("must not execute callback equality")
         def __call__(self,data):seen.append(self.name);done.set()
     first,second=Handler("first"),Handler("second")
-    with vi.Chart({"series":[]}).serve() as live:
+    with _engine_Chart({"series":[]}).serve() as live:
         live.on("click",first).on("click",first).on("click",second)
         assert live.off("click",first) is live
         assert live.off("click",first) is live
@@ -32,7 +36,7 @@ def test_off_affects_future_admissions_and_preserves_already_accepted_work():
         with cv:started.append(data["number"]);cv.notify_all()
         assert release.wait(5)
         with cv:finished.append(data["number"]);cv.notify_all()
-    with vi.Chart({"series":[]}).serve() as live:
+    with _engine_Chart({"series":[]}).serve() as live:
         live.on("click",blocked)
         try:
             for n in (1,2):assert post(live,dict(event="click",number=n))==200
@@ -48,7 +52,7 @@ def test_off_affects_future_admissions_and_preserves_already_accepted_work():
 
 def test_callback_can_remove_itself_without_deadlock():
     done=threading.Event();seen=[]
-    with vi.Chart({"series":[]}).serve() as live:
+    with _engine_Chart({"series":[]}).serve() as live:
         def callback(data):
             seen.append(data);live.off("click",callback);done.set()
         live.on("click",callback)
@@ -61,7 +65,7 @@ def test_callback_can_remove_itself_without_deadlock():
 
 def test_repeated_on_off_releases_unqueued_callbacks_without_closing_chart():
     references=[]
-    with vi.Chart({"series":[]}).serve() as live:
+    with _engine_Chart({"series":[]}).serve() as live:
         for _ in range(100):
             callback=lambda data:None
             references.append(weakref.ref(callback))
@@ -74,8 +78,8 @@ def test_repeated_on_off_releases_unqueued_callbacks_without_closing_chart():
 
 
 def test_off_validates_event_and_refuses_closed_session():
-    with vi.Chart({"series":[]}).serve() as live:
-        with pytest.raises(vi.VIError,match="VI_EVENT"):
+    with _engine_Chart({"series":[]}).serve() as live:
+        with pytest.raises(_engine_VIError,match="VI_EVENT"):
             live.off("unsupported")
         live.close()
         with pytest.raises(RuntimeError,match="VI_CLOSED"):
@@ -88,7 +92,7 @@ def test_off_recognizes_new_access_to_same_bound_method(builtin):
     class Controller:
         def handler(self,data):seen.append(data)
     controller=Controller()
-    with vi.Chart({"series":[]}).serve() as live:
+    with _engine_Chart({"series":[]}).serve() as live:
         if builtin:
             live.on("click",seen.append)
             live.off("click",seen.append)
@@ -99,7 +103,7 @@ def test_off_recognizes_new_access_to_same_bound_method(builtin):
 
 
 def test_completed_delivery_releases_detached_callback_before_another_event():
-    with vi.Chart({"series":[]}).serve() as live:
+    with _engine_Chart({"series":[]}).serve() as live:
         def register_and_deliver():
             done=threading.Event()
             def callback(data):done.set()

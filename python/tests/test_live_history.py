@@ -1,8 +1,11 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine._data import VIError as _engine_VIError
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
-import plotengine as vi
+
 from test_live_ordering import chart, command, ack
 
 
@@ -27,7 +30,7 @@ def test_history_eviction_cannot_erase_active_call_completion(ok):
         live._cv.wait = wait
         def victim():
             victim_thread.append(threading.get_ident())
-            return live.update(chart(1), timeout=4)
+            return live._replace_chart(chart(1), timeout=4)
         first = pool.submit(victim)
         cmd = command(live)
         ack(live, cmd, ok=ok)
@@ -45,7 +48,7 @@ def test_history_eviction_cannot_erase_active_call_completion(ok):
         if ok:
             assert first.result(timeout=2)["revision"] == cmd["sequence"]
         else:
-            with pytest.raises(vi.VIError, match="VI_BROWSER: deliberate refusal"):
+            with pytest.raises(_engine_VIError, match="VI_BROWSER: deliberate refusal"):
                 first.result(timeout=2)
         assert not live._inflight
         assert not live._template_pending

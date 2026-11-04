@@ -708,7 +708,7 @@ def _graph_scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str=
     return c
 
 
-def Network(nodes: Any,relationships: Any,**settings) -> Chart:
+def Network(nodes: Any,relationships: Any=None,**settings) -> Chart:
     chart=_graph_scene(nodes,relationships,**settings)
     chart._recipe=dict(chart._recipe,family='Network')
     return chart

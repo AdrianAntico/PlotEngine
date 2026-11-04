@@ -1,9 +1,12 @@
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine._data import VIError as _engine_VIError
 import json
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 
 import pytest
-import plotengine as vi
+
 from test_live_ordering import chart, command
 
 
@@ -20,7 +23,7 @@ def test_paint_wait_reports_known_failure_not_timeout_or_stale_success(status,st
         waiting = pool.submit(live.wait_painted, receipt, timeout=.1)
         cmd = command(live)
         deliver(live,cmd,state)
-        with pytest.raises(vi.VIError,match="VI_BROWSER: original renderer failure"):
+        with pytest.raises(_engine_VIError,match="VI_BROWSER: original renderer failure"):
             waiting.result(timeout=2)
         assert live._sequence == 1  # Do not poll a known terminal failure.
 
@@ -30,7 +33,7 @@ def test_paint_wait_keeps_supersession_distinct_from_current_failure():
         waiting=pool.submit(live.wait_painted,dict(chart_id="old-engine",revision=1))
         cmd=command(live)
         deliver(live,cmd,dict(chart_id="new-engine",revision=2,status="failed",stage="not_applied",recovery_required=True))
-        with pytest.raises(vi.VIError,match="VI_SUPERSEDED"):
+        with pytest.raises(_engine_VIError,match="VI_SUPERSEDED"):
             waiting.result(timeout=2)
 
 

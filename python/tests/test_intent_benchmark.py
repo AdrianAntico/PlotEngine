@@ -1,6 +1,9 @@
 """Original 15-intent first-choice benchmark from the 130d3d3 discovery CSV."""
+# Retained-engine regression: explicit implementation imports; no retired public exports.
+# The replacement public contract is covered separately by test_plotengine_*.py.
+from plotengine.discovery import discover as _engine_discover
 
-import plotengine as vi
+
 
 PROMPTS = (
     ("bar chart of revenue by month", "echarts.bar"),
@@ -22,25 +25,25 @@ PROMPTS = (
 
 
 def test_original_fifteen_intents_rank_the_declared_card_first():
-    ids = [vi.discover(prompt, limit=1)[0]["id"] for prompt, _expected in PROMPTS]
+    ids = [_engine_discover(prompt, limit=1)[0]["id"] for prompt, _expected in PROMPTS]
     assert ids == [expected for _prompt, expected in PROMPTS]
 
 
 def test_corrected_cards_name_the_callable_and_the_link_contract():
-    mixed = vi.discover("line and bar on two axes", limit=1)[0]
+    mixed = _engine_discover("line and bar on two axes", limit=1)[0]
     assert mixed["call"] == 'Bars(data, x, y, layers=[layer(other, type="line", axis=1)])'
 
-    linked = vi.discover("linked charts that highlight together", limit=1)[0]
+    linked = _engine_discover("linked charts that highlight together", limit=1)[0]
     assert linked["call"] == "Display(chart_a, chart_b). Python Display has no link argument; charts that accept selection_group share that group id."
     assert "link=TRUE is refused" in linked["contract"]
 
-    graph = vi.discover("transition matrix between states", limit=1)[0]
+    graph = _engine_discover("transition matrix between states", limit=1)[0]
     assert graph["call"] == "Transitions(states, transitions); TransitionGraph(states, transitions)"
 
-    boxes = vi.discover("box plot by group", limit=1)[0]
+    boxes = _engine_discover("box plot by group", limit=1)[0]
     assert boxes["call"] == "Boxes(data, label, lower, q1, median, q3, upper, group=group)"
 
-    world = vi.discover("world board of supplied charts", limit=1)[0]
+    world = _engine_discover("world board of supplied charts", limit=1)[0]
     assert world["id"] == "compose.timeline"
     assert any(route["callable"] == "World" for route in world["routes"])
     assert all(route["callable"] != "vi_world" for route in world["routes"])
@@ -66,10 +69,10 @@ NOVEL = (
 
 
 def test_novel_intents_rank_the_public_card_first():
-    ids = [vi.discover(prompt, limit=1)[0]["id"] for prompt, _expected in NOVEL]
+    ids = [_engine_discover(prompt, limit=1)[0]["id"] for prompt, _expected in NOVEL]
     assert ids == [expected for _prompt, expected in NOVEL]
 
 
 def test_unimplemented_map_and_word_cloud_stay_empty():
-    assert vi.discover("word cloud", limit=1) == []
-    assert vi.discover("map", limit=1) == []
+    assert _engine_discover("word cloud", limit=1) == []
+    assert _engine_discover("map", limit=1) == []
