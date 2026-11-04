@@ -1103,6 +1103,12 @@
    media
   })
   if(isTRUE(plate)&&!.vi_media_width(out$media, 980)) out$media<-c(list(list(query=list(maxWidth=980), option=list(grid=list(right=28, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"), graphic=list()))), if(is.list(out$media)) out$media else list())
+  if(isTRUE(plate)) {
+   defaults<-which(vapply(out$media,function(m)is.null(m$query)||!length(m$query),logical(1)))
+   fallback<-list(option=list(grid=data.table::copy(out$grid),graphic=data.table::copy(out$graphic)))
+   if(!length(defaults))out$media<-c(out$media,list(fallback)) else for(i in defaults)
+    if(setequal(names(out$media[[i]]$option),c('grid','graphic')))out$media[[i]]<-fallback
+  }
  }
  if(ternary_n>0L || any(vapply(ss,function(s) is.list(s)&&identical(s$id,"ternary-boundary"), logical(1)))) {
   ratio<-1.24/(sqrt(3)/2+0.18)

@@ -99,3 +99,26 @@ def test_network_default_relationships_mean_no_invented_edges(tmp_path):
     assert [row['id'] for row in series['data']]==['A','B']
     f=tmp_path/'isolated-nodes.json';pe.Save(c,f)
     assert pe.PlotOption(pe.Open(f))==pe.PlotOption(c)
+
+
+@pytest.mark.parametrize('theme',['nocturne','editorial'])
+def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(theme,tmp_path):
+    d=pl.DataFrame({'term':['A','B','C','D'],'estimate':[1.2,.75,1.6,.95],'lower':[.8,.4,1.1,.65],'upper':[1.7,1.2,2.,1.3]})
+    c=pe.Forest(d,label='term',estimate='estimate',lower='lower',upper='upper',theme=theme)
+    option=pe.PlotOption(c)
+    width=option['graphic'][0]['children'][0]['shape']['width']
+    assert option['grid']['right']>=width+40
+    fallback=next(m['option'] for m in option['media'] if not m.get('query'))
+    assert fallback['grid']['right']==option['grid']['right'] and fallback['graphic']==option['graphic']
+    assert any((m.get('option',{}).get('graphic')==[]) for m in option['media'])
+    changed=pe.Update(c,TitleStyle=pe.TitleStyle(text='Supplied bounds'))
+    assert pe.PlotOption(changed)['grid']['right']>=width+40
+    assert pe.PlotOption(changed)['series']==option['series']
+    explicit=pe.Update(c,GridStyle=pe.GridStyle(right=72))
+    assert pe.PlotOption(explicit)['grid']['right']==72
+    assert next(m['option']['grid']['right'] for m in pe.PlotOption(explicit)['media'] if not m.get('query'))==72
+    path=tmp_path/(theme+'.json');pe.Save(changed,path)
+    assert pe.PlotOption(pe.Open(path))==pe.PlotOption(changed)
+    assert changed.data().equals(d)
+    switched=pe.Update(c,theme='copper');o=pe.PlotOption(switched)
+    assert next(m['option'] for m in o['media'] if not m.get('query'))['graphic']==o['graphic']

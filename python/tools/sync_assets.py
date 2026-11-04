@@ -24,13 +24,17 @@ manifest={'source_sha':source,'echarts':'6.1.0','echarts_gl':'2.1.0','files':{}}
 for name,path in files.items():
  canonical=subprocess.check_output(['git','show',source+':'+path],cwd=root)
  target=dest/name
- existing=target.read_bytes() if target.exists() else None
- # Preserve already published package bytes (including legal text) when only
- # CRLF differs. Never bind dirty checkout bytes to an immutable Git identity.
+ try:
+  existing=subprocess.check_output(['git','show',source+':'+target.relative_to(root).as_posix()],cwd=root,stderr=subprocess.DEVNULL)
+ except subprocess.CalledProcessError:
+  existing=None
+ # Bind the canonical committed package blob, not a CRLF checkout copy.
+ # Existing committed legal-file bytes remain unchanged.
  normalized=lambda data:data.replace(b'\r\n',b'\n')
- if existing is None or normalized(existing)!=normalized(canonical):
-  target.write_bytes(canonical)
- packaged=target.read_bytes()
+ packaged=existing if existing is not None and normalized(existing)==normalized(canonical) else canonical
+ if target.exists() and existing is not None and normalized(target.read_bytes()) not in (normalized(existing),normalized(canonical)):
+  raise RuntimeError('Refusing to overwrite an independently modified shared asset: '+name)
+ target.write_bytes(packaged)
  manifest['files'][name]={'source':path,'sha256':hashlib.sha256(packaged).hexdigest(),
   'source_sha256':hashlib.sha256(canonical).hexdigest(),
   'source_normalization':'none' if packaged==canonical else 'CRLF-to-LF'}

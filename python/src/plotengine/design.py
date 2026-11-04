@@ -373,6 +373,17 @@ def _mix_hex(paper: str, color: str, amount: float) -> str:
     return '#'+''.join(f'{round(channel(paper, i)*(1-amount)+channel(color, i)*amount):02x}' for i in (1, 3, 5))
 
 
+def _interval_native_media(option: dict, native: dict | None=None) -> dict:
+    """Resolve existing generated interval media beneath explicit native geometry."""
+    native=native or {}
+    grid=native.get('grid')
+    if 'media' in native or not isinstance(grid,dict) or not isinstance(option.get('media'),list):
+        return option
+    out=dict(option)
+    out['media']=[dict(branch,option=merge(branch.get('option') or {},dict(grid=grid))) for branch in option['media']]
+    return out
+
+
 def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
     """Theme the supplied-interval painter. Estimates and endpoints stay on the rows."""
     series=option.get('series') if isinstance(option, dict) else None
@@ -486,8 +497,13 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         grid['top']=108 if ref_words else 88
     if 'bottom' not in grid_native and grid.get('bottom') in (None, 60):
         grid['bottom']=48
-    if show_table and 'right' not in grid_native and grid.get('right') in (None, 40):
-        grid['right']=360
+    if show_table and 'right' not in grid_native:
+        # The existing generated inspector owns real horizontal space. Generic
+        # theme margins are not an authored chart rectangle and must not let
+        # the table cover supplied intervals. Explicit native geometry wins.
+        inspector=out['graphic'][0]['children'][0]['shape']['width']
+        current=grid.get('right')
+        grid['right']=max(current,inspector+40) if isinstance(current,(int,float)) and not isinstance(current,bool) else inspector+40
     out['grid']=grid
     if not out.get('media') and 'media' not in native:
         narrow=dict(
@@ -505,7 +521,16 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         if not any(isinstance(item, dict) and (item.get('query') or {}).get('maxWidth')==980 for item in existing):
             drop=dict(query=dict(maxWidth=980), option=dict(grid=dict(right=28, containLabel=True), graphic=[]))
             out['media']=[drop]+existing
-    return out
+        defaults=[i for i,item in enumerate(out['media']) if isinstance(item,dict) and not item.get('query')]
+        fallback=dict(option=dict(grid=deepcopy(out['grid']),graphic=deepcopy(out['graphic'])))
+        if not defaults:
+            # Native media does not restore every unmatched field implicitly.
+            out['media'].append(fallback)
+        else:
+            for i in defaults:
+                if set(out['media'][i].get('option') or {})=={'grid','graphic'}:
+                    out['media'][i]=fallback
+    return _interval_native_media(out,native)
 
 
 def _paper_dark(paper: str) -> bool:

@@ -1,5 +1,5 @@
 {
-  "source_sha": "8e13b4935c65209d864744e369498c5767edddd4",
+  "source_sha": "0c8a13431a308f8eb12d46824a74344dbde26d74",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -29,9 +29,9 @@
     },
     "vi-layout.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-layout.js",
-      "sha256": "c485dfc4051e2f45b7a06f89e7f03171e8eb3c3fa300153bc6219af5bf516aa3",
+      "sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
       "source_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
-      "source_normalization": "CRLF-to-LF"
+      "source_normalization": "none"
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",

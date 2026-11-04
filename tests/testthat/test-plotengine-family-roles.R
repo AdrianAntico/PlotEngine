@@ -53,3 +53,19 @@ test_that('inapplicable common configuration refuses while mixed shared styles w
  expect_equal(opts[[2]]$series,PlotOption(points)$series)
  expect_error(Update(board,roam=TRUE),'not applicable')
 })
+
+
+test_that('generated Forest media restores its inspector space and keeps native overrides', {
+ d<-data.table::data.table(term=c('A','B'),estimate=c(1,2),lower=c(.5,1.5),upper=c(1.5,2.5))
+ for(theme in c('nocturne','editorial')) {
+  c<-Forest(d,label='term',estimate='estimate',lower='lower',upper='upper',theme=theme)
+  o<-PlotOption(c);fallback<-Filter(function(m)is.null(m$query)||!length(m$query),o$media)
+  expect_length(fallback,1L);expect_identical(fallback[[1]]$option$grid$right,o$grid$right)
+  expect_identical(fallback[[1]]$option$graphic,o$graphic)
+  expect_identical(PlotOption(Update(c,GridStyle=GridStyle(right=72)))$grid$right,72)
+  estimates<-Filter(function(s)identical(s$id,'supplied-effect-estimates'),o$series)[[1]]$data
+  expect_identical(vapply(estimates,`[[`,0,'viEstimate'),d$estimate)
+  expect_identical(vapply(estimates,`[[`,0,'viLower'),d$lower)
+  expect_identical(vapply(estimates,`[[`,0,'viUpper'),d$upper)
+ }
+})

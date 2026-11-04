@@ -168,6 +168,10 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     _refuse_native(patch)
     result=copy(chart)
     result._option=_replacement_overlay(chart._option,patch,replace_merge)
+    if chart._recipe and chart._recipe.get('family')=='Forest' and 'grid' in patch and 'media' not in patch:
+        from .design import _interval_native_media
+        authored=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)
+        result._option=_interval_native_media(result._option,authored)
     from .core import presentation_patch
     before=chart._option
     if constructing:
@@ -339,6 +343,8 @@ def _update(chart,values):
             patch=_patch(template._option,values,components)
             patch,replaced=_component_replacement(patch,values.get('replaceMerge',UNSET))
             edited=_updated_chart(template,patch,replace_merge=replaced)
+            if edited._option.get('media') is not template._option.get('media') and 'media' not in patch:
+                patch=dict(patch,media=edited._option.get('media',[]))
         patch,replaced=_component_replacement(patch,values.get('replaceMerge',UNSET))
         for key in replaced:patch[key]=edited._option.get(key,[])
         if sizes:
