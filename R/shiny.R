@@ -6,7 +6,6 @@
 #' @param outputId Output id.
 #' @param width,height CSS size of the output container.
 #' @return An htmlwidgets Shiny output container.
-#' @export
 plotengineOutput <- function(outputId, width = "100%", height = "400px") {
   htmlwidgets::shinyWidgetOutput(
     outputId,
@@ -23,7 +22,6 @@ plotengineOutput <- function(outputId, width = "100%", height = "400px") {
 #' @param env Environment in which to evaluate \code{expr}.
 #' @param quoted Whether \code{expr} is already a quoted expression.
 #' @return A Shiny render function.
-#' @export
 renderVisualizationintelligence <- function(expr, env = parent.frame(), quoted = FALSE) {
   if (!quoted) {
     expr <- substitute(expr)

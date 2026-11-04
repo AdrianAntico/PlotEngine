@@ -81,7 +81,6 @@
 #' transmitted to the renderer, and display text. The table is the shared
 #' basis file \code{representation.csv}.
 #' @return A data frame with topic, layer, language, and policy.
-#' @export
 vi_representation_policy <- function() {
   path <- system.file("config", "basis", "1.0.0", "representation.csv", package = "PlotEngine")
   if (!nzchar(path)) stop("CONFIG_BASIS: the representation policy is not installed.", call. = FALSE)
@@ -93,7 +92,6 @@ vi_representation_policy <- function() {
 #' Upstream estimation is not in this table. Removed checks are listed so a
 #' caller can see that VI no longer owns them.
 #' @return A data frame with check_id, class, action, where, and note.
-#' @export
 vi_data_checks <- function() {
   path <- system.file("config", "basis", "1.0.0", "data_checks.csv", package = "PlotEngine")
   if (!nzchar(path)) stop("CONFIG_BASIS: the data-check table is not installed.", call. = FALSE)
@@ -107,7 +105,6 @@ vi_data_checks <- function() {
 #' explicitly applicable to the family.
 #' @param family Optional chart family such as \code{"candles"} or \code{"lines"}.
 #' @return A data frame. Cells are atomic. Scientific observations are not rows.
-#' @export
 vi_config_parameters <- function(family = NULL) {
   if (!is.null(family) && (!is.character(family) || length(family) != 1L || is.na(family) || !nzchar(family))) {
     stop("CONFIG_BASIS: family must be one chart family name.", call. = FALSE)
@@ -130,7 +127,6 @@ vi_config_parameters <- function(family = NULL) {
 #' @param id Parameter id such as \code{"common:title.text"} or \code{"vi:zoom"}.
 #' @return A list with the parameter, accepted types, allowed values, constraints,
 #'   description, example, and diagnostic guidance.
-#' @export
 vi_config_parameter <- function(id) {
   if (!is.character(id) || length(id) != 1L || is.na(id) || !nzchar(id)) {
     stop("CONFIG_BASIS: id must be one parameter id.", call. = FALSE)
@@ -191,7 +187,6 @@ vi_config_parameter <- function(id) {
 #' @param path Optional ECharts path such as \code{"title.text"} or \code{"yAxis.min"}.
 #'   NULL lists the resolved root fields.
 #' @return A data frame of resolved fields, or one row when \code{path} is set.
-#' @export
 vi_config_inspect <- function(chart, path = NULL) {
   option <- .vi_basis_option_of(chart)
   basis <- .vi_basis_load()
@@ -395,7 +390,6 @@ vi_config_inspect <- function(chart, path = NULL) {
 #' @return A data frame. Invalid rows have a reason. Unverified rows name the
 #'   path and leave the reason empty. An empty frame means every supplied path
 #'   is a known valid value.
-#' @export
 vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (!is.logical(allow_unknown) || length(allow_unknown) != 1L || is.na(allow_unknown)) {
     stop("CONFIG_BASIS: allow_unknown must be TRUE or FALSE.", call. = FALSE)

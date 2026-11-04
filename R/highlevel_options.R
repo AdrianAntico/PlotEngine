@@ -61,7 +61,6 @@
 #' @param x_axis,y_axis Scalar native 0-based Cartesian axis indexes.
 #' @param options Additional distinct native series fields.
 #' @return A native series list, not a widget or scientific qualification.
-#' @export
 vi_series_spec <- function(type, data = NULL, name = NULL, encode = NULL,
                            x_axis = 0L, y_axis = 0L, options = list()) {
   .vi_hl_text(type, "type", FALSE); .vi_hl_text(name, "name")
@@ -91,7 +90,6 @@ vi_series_spec <- function(type, data = NULL, name = NULL, encode = NULL,
 #' @param position Optional native axis position.
 #' @param options Distinct native axis fields such as axisLabel, min or max.
 #' @return A native axis list.
-#' @export
 vi_axis_spec <- function(type = c("value", "category", "time", "log"),
                          name = NULL, data = NULL, position = NULL, options = list()) {
   type <- match.arg(type); .vi_hl_text(name, "name"); .vi_hl_text(position, "position")
@@ -126,7 +124,6 @@ vi_axis_spec <- function(type = c("value", "category", "time", "log"),
 #' @param tooltip Native trigger axis, item or none.
 #' @param options Distinct native root fields; arrays are never deep-merged.
 #' @return A native ECharts option list. No source/authority receipt is created.
-#' @export
 vi_cartesian_option <- function(series, x_axis = vi_axis_spec("category"),
                                 y_axis = vi_axis_spec("value"), title = NULL,
                                 legend = TRUE, tooltip = c("axis", "item", "none"),
@@ -169,7 +166,6 @@ vi_cartesian_option <- function(series, x_axis = vi_axis_spec("category"),
 #' @param theme light or dark baseline. Does not register an engine theme.
 #' @param palette Optional explicit nonempty categorical color vector.
 #' @return Distinct root option fields: backgroundColor,color,textStyle.
-#' @export
 vi_theme_options <- function(theme = c("light", "dark"), palette = NULL) {
   theme <- match.arg(theme)
   if (is.null(palette)) palette <- if (theme == "light") {
@@ -192,7 +188,6 @@ vi_theme_options <- function(theme = c("light", "dark"), palette = NULL) {
 #' @param start,end Percent window bounds from0 through100.
 #' @param inside,slider Whether to include each native zoom component.
 #' @return A root dataZoom option fragment, or an empty no-op when both false.
-#' @export
 vi_zoom_options <- function(axes = 0L, axis = c("x", "y"), start = 0, end = 100,
                             inside = TRUE, slider = TRUE) {
   .vi_hl_index(axes, "axes"); axis <- match.arg(axis)
@@ -214,7 +209,6 @@ vi_zoom_options <- function(axes = 0L, axis = c("x", "y"), start = 0, end = 100,
 #' Native named toolbox features
 #' @param save_image,restore,data_zoom Include native PNG,restore and selection zoom.
 #' @return A native toolbox fragment. Accessible extra DOM controls remain roadmap.
-#' @export
 vi_toolbox_options <- function(save_image = TRUE, restore = TRUE, data_zoom = TRUE) {
   for (flag in list(save_image, restore, data_zoom)) if (!is.logical(flag) || length(flag) != 1L || is.na(flag))
     stop("Toolbox flags must be TRUE or FALSE.", call. = FALSE)
@@ -231,7 +225,6 @@ vi_toolbox_options <- function(save_image = TRUE, restore = TRUE, data_zoom = TR
 #' @param labels Optional same-length literal names.
 #' @param options Distinct native markLine fields; cannot replace generated data.
 #' @return A series markLine fragment.
-#' @export
 vi_mark_line_options <- function(values, axis = c("y", "x"), labels = NULL, options = list()) {
   axis <- match.arg(axis)
   if (!is.numeric(values) || !length(values) || anyNA(values) || any(!is.finite(values)))
@@ -252,7 +245,6 @@ vi_mark_line_options <- function(values, axis = c("y", "x"), labels = NULL, opti
 #' @param name default,okabe_ito or sequential. No accessibility acceptance inferred.
 #' @param n Optional positive number of colors, no greater than palette capacity.
 #' @return Unnamed native color vector; no interpolation or color recycling.
-#' @export
 vi_palette <- function(name=c("default","okabe_ito","sequential"),n=NULL) {
  name <- match.arg(name)
  colors <- switch(name,

@@ -50,7 +50,6 @@
 #' @param columns Column count for a captured multi-view board.
 #' @param linked_selection Add a shared selection link, reusing an existing group. FALSE preserves existing independent links without adding one.
 #' @return An ordinary editable player or vi_board; save with vi_save().
-#' @export
 vi_snapshot <- function(x,columns=2L,linked_selection=TRUE) {
  if(inherits(x,"vi_proxy"))return(.vi_snapshot_proxy(x))
  if(!is.list(x)||!length(x)||any(!vapply(x,inherits,logical(1),"vi_proxy")))

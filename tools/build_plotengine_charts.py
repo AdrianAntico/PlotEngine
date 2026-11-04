@@ -63,26 +63,20 @@ layerfamilies={'LineLayer':'line','BarLayer':'bar','AreaLayer':'line','ScatterLa
 for name,kind in layerfamilies.items():surfaces[name]={'native':kind,'components':surface(kind,False)[0],'properties':surface(kind,False)[1]}
 s['public_api']['family_roles']={k:v[1] for k,v in families.items()};s['public_api']['charts']=surfaces;s['public_api']['root_components']=root_components
 p.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n');(ROOT/'python/src/plotengine/assets'/p.name).write_bytes(p.read_bytes())
-py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Sequence','from .styles import *','from ._configuration import UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update','']
+py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','from .styles import *','from .core import JS','from ._configuration import UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update','']
 r=['# Generated public chart, layer and update signatures.']
+r_formals={}
 exports=[];all_components={'AxisStyle':'axis','SeriesStyle':'series'};all_props={}
-def annotation(sp):
- kinds=set(sp.get('kinds',[]));refs=sp.get('refs',[])
- for ref in refs:kinds.update(nodes.get(ref,{}).get('primitives',[]))
- types=[{'number':'float','string':'str','boolean':'bool','function':'Callable[..., object]'}[k] for k in sorted(kinds) if k in {'number','string','boolean','function'}]
- types.extend(by_node[r] for r in refs if r in by_node)
- if sp.get('node') in by_node:types.append(by_node[sp['node']])
- if sp.get('array') or sp.get('nested'):types.append('Sequence[object]')
- if sp.get('any') or not types:types.append('object')
- return ' | '.join(dict.fromkeys(types))+' | None'
+from plotengine_codegen import python_annotation
+def annotation(sp):return python_annotation(sp,nodes,by_node)
 for family,rec in surfaces.items():
  layer=family.endswith('Layer');components=rec['components'];props=rec['properties']
  all_components.update(components);all_props.update(props)
- base=['y','axis','id','name'] if layer else ['data']+list(rec['roles'])+['group','keys','selection_group','theme','width','height'] if 'roles' in rec else ['data','x','y','y_axis','group','keys','selection_group','layers','theme','width','height']
+ base=['y','axis','id','name'] if layer else ['data']+list(rec['roles'])+['group','display','keys','selection_group','theme','width','height'] if 'roles' in rec else ['data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height']
  params=[];rp=[]
  for k in base:
   default='UNSET';ann='object'
-  if k=='data':default='None'
+  if k in ('data','display'):default='None'
   elif k in ['x','y','id','name','group','keys','selection_group']:ann='str | Sequence[str] | None'
   elif k in ['axis','y_axis']:ann='int | Sequence[int]';default='0'
   elif k=='layers':ann='Sequence[object]';default='()'
@@ -101,12 +95,56 @@ for family,rec in surfaces.items():
    pk=k+'_' if keyword.iskeyword(k) else k;params.append(pk+': '+annotation(props[k])+' = UNSET');rp.append('`'+k+'`=.pe_missing')
  py.append('def '+family+'(\n    '+',\n    '.join(params[:3])+',\n    *,\n    '+',\n    '.join(params[3:])+'\n):\n    """'+('Construct an additional typed '+rec['native']+' series.' if layer else 'Construct a new '+family+' chart from supplied observations. Configuration is typed; Update edits existing charts.')+'"""\n    return '+('_layer' if layer else '_construct_family' if 'roles' in rec else '_construct')+'('+repr(family)+', locals())\n')
  r.append(family+' <- function('+','.join(rp)+') '+('.pe_layer' if layer else '.pe_construct_family' if 'roles' in rec else '.pe_construct')+'('+json.dumps(family)+',as.list(environment()))')
+ r_formals[family]=rp
  exports.append(family)
-params=['chart: object','view: str | int | Sequence[int] | None = None','timeout: float = 10.0']
+params=['chart: object','data: object = UNSET','replacement: object = UNSET','view: str | int | Sequence[int] | None = None','timeout: float = 10.0']
 for k in all_components:params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET')
 for k in all_props:
  if k not in all_components:params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')
 py.append('def Update(\n    '+params[0]+',\n    *,\n    '+',\n    '.join(params[1:])+'\n):\n    """Incrementally update an existing chart with the construction vocabulary. Omitted values are unchanged; None clears. No unchanged datasets are sent."""\n    return _update(chart, locals())\n')
-r.append('Update <- function(chart,view=NULL,timeout=10,'+','.join('`'+k+'`=.pe_missing' for k in list(all_components)+[x for x in all_props if x not in all_components])+') .pe_update(chart,as.list(environment()))')
+r.append('Update <- function(chart,data=.pe_missing,replacement=.pe_missing,view=NULL,timeout=10,'+','.join('`'+k+'`=.pe_missing' for k in list(all_components)+[x for x in all_props if x not in all_components])+') .pe_update(chart,as.list(environment()))')
+native_components=dict(all_components)
+if 'DatasetStyle' in pub:native_components['DatasetStyle']='dataset'
+native_params=['series: Sequence[object]',"theme: str | object = 'nocturne'","width: str | int = '100%'",'height: str | int = 460','metadata: object = None',"renderer: str = 'canvas'"]
+for k in native_components:native_params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET')
+for k in all_props:
+ if k not in native_components and k not in ('series','theme','width','height','metadata','renderer'):native_params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')
+py.append('def NativeChart(\n    '+native_params[0]+',\n    *,\n    '+',\n    '.join(native_params[1:])+'\n):\n    """Create an expert native chart from typed native series and explicit typed options, never an opaque option dictionary."""\n    from ._api_runtime import _native_chart\n    return _native_chart(locals())\n')
+native_r=['series','theme="nocturne"','width="100%"','height=460','metadata=list()','renderer="canvas"']+['`'+k+'`=.pe_missing' for k in native_components]+['`'+k+'`=.pe_missing' for k in all_props if k not in native_components and k not in ('series','theme','width','height','metadata','renderer')]
+r.append('NativeChart <- function('+','.join(native_r)+') .pe_native_chart(as.list(environment()))')
+r_formals['NativeChart']=native_r
+exports.append('NativeChart')
+theme_params=["name: str = 'nocturne'",'extends: object = None']
+for k in all_components:theme_params.append(k+': '+k+' | Sequence['+k+'] | None = UNSET')
+for k in all_props:
+ if k not in all_components and k not in ('name','extends'):theme_params.append((k+'_' if keyword.iskeyword(k) else k)+': '+annotation(all_props[k])+' = UNSET')
+py.append('def Theme(\n    '+theme_params[0]+',\n    *,\n    '+',\n    '.join(theme_params[1:])+'\n):\n    """Inspect or derive a portable immutable theme with canonical typed native configuration. No global registration."""\n    from ._api_runtime import _theme\n    return _theme(locals())\n')
+r.append('Theme <- function(name="nocturne",extends=NULL,'+','.join('`'+k+'`=.pe_missing' for k in list(all_components)+[x for x in all_props if x not in all_components and x not in ('name','extends')])+') .pe_theme(as.list(environment()))')
+exports.append('Theme')
 exports.append('Update');(ROOT/'python/src/plotengine/api.py').write_text('\n'.join(py)+'\n__all__='+repr(exports)+'\n',encoding='utf-8',newline='\n');(ROOT/'R/zzzzz_plotengine_api.R').write_text('\n'.join(r)+'\n',encoding='utf-8',newline='\n')
-print('Generated',len(core),'chart constructors,',len(layerfamilies),'typed layers, and one explicit Update')
+print('Generated',len(core)+len(families),'chart constructors,',len(layerfamilies),'typed layers, and one explicit Update')
+
+# Public exports are derived from actual generated signatures, preserving imports/S3 registrations.
+namespace=ROOT/'NAMESPACE'
+lines=[line for line in namespace.read_text(encoding='utf-8').splitlines() if not line.startswith('export(')]
+public_names=list(pub)+exports+['Save','Open','Export','PlotOption','Live','State','Output','Render','Display','Panel','JS','Trust','World','Play','Pause','Step','Rewind','Seek','Snapshot','DataOnlyOption']
+namespace.write_text('\n'.join(lines+[f'export({name})' for name in dict.fromkeys(public_names)])+'\n',encoding='utf-8',newline='\n')
+coverage=ROOT/'inst/config/plotengine-coverage-1.0.0.json'
+import hashlib
+inventory=json.loads(coverage.read_text(encoding='utf-8'));inventory['source_schema_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();inventory['chart_constructors']=len(surfaces)-len(layerfamilies)
+inventory['uncovered_extension']='GL source-backed defaults added; accepted unions, axes, inherited semantics and complete native get-path audit pending'
+coverage.write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf-8',newline='\n')
+
+# Installed help follows actual function formals rather than predecessor signatures.
+role_help={'data':'Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.','x':'Supplied X column.','y':'One or more supplied Y columns, or the family-specific supplied Y role.','y_axis':'Native zero-based axis indexes, one per Y column.','axis':'Native zero-based value-axis index for this additional series.','group':'One supplied group column.','display':'single, grid, tabs or sections. Partitioning requires an explicit group column.','keys':'Supplied persistent identity columns.','selection_group':'Explicit linked-selection group; unrelated identities are never inferred.','layers':'Ordered list of typed layer constructors.','theme':'Built-in theme name or immutable value from Theme.','width':'Existing host width, in pixels or a supported CSS measure.','height':'Existing host height, in pixels or a supported CSS measure.','chart':'Existing retained chart, composition or live handle. Constructors never update existing charts.','view':'Stable panel selector or nested selector path. R uses one-based indices. Omit for shared retained composition styling.','timeout':'Python live deadline; R sends are asynchronous and State reports browser completion.','replacement':'Explicit newly constructed retained replacement. Uses the existing structural update lifecycle; never an automatic styling fallback.','name':'Literal name or stable target identity according to this constructor.','id':'Optional authored stable component identifier.','extends':'Existing theme name or immutable Theme value. No global registration is performed.'}
+r_formals['Update']=['chart','data=.pe_missing','replacement=.pe_missing','view=NULL','timeout=10']+['`'+k+'`=.pe_missing' for k in list(all_components)+[x for x in all_props if x not in all_components]]
+r_formals['Theme']=['name="nocturne"','extends=NULL']+['`'+k+'`=.pe_missing' for k in list(all_components)+[x for x in all_props if x not in all_components and x not in ('name','extends')]]
+for name,formals in r_formals.items():
+ description=('Create a new '+name+' representation from exact supplied observations.' if name not in ('Update','Theme') else 'Modify existing retained/live configuration without silently replacing supplied observations.' if name=='Update' else 'Inspect or derive a portable immutable theme using the same typed native configuration vocabulary.')
+ rd=['\\name{'+name+'}','\\alias{'+name+'}','\\title{'+name+'}','\\description{'+description+'}','\\usage{'+name+'(\n  '+',\n  '.join(formals).replace('%',r'\%')+'\n)}','\\arguments{']
+ for formal in formals:
+  key=formal.split('=')[0].strip('`')
+  desc=role_help.get(key,'Typed '+key+' configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.' if key in all_components else 'Canonical native '+key+' property; accepted declaration and applicability come from the pinned ECharts authority.' if key in all_props else 'Explicit supplied-data role for this chart family; values are retained, never estimated.')
+  rd.append('\\item{'+key.replace('_','\\_')+'}{'+desc+'}')
+ rd+=['}','\\value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}','\\details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}','\\seealso{\\code{TitleStyle}, \\code{LineStyle}, \\code{AxisStyle}, \\code{SeriesStyle}}']
+ (ROOT/'man'/(name+'.Rd')).write_text('\n'.join(rd)+'\n',encoding='utf-8',newline='\n')

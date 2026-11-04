@@ -177,7 +177,6 @@
 #' @param link A group id shared by every chart, or \code{NULL}.
 #' @param link_mode all shares native positional actions and supplied-identity selection; selection shares only supplied identities.
 #' @return A \code{vi_tabs} list of version \code{"0.3.0"}.
-#' @export
 vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
                     link = NULL, link_mode = c("all","selection"), label = "Visualization views") {
   link_mode <- match.arg(link_mode)
@@ -213,7 +212,6 @@ vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
 #'
 #' @param x A \code{vi_tabs} value.
 #' @return A browsable HTML tag list.
-#' @export
 vi_tabs_html <- function(x) {
   if (!inherits(x, "vi_tabs")) {
     stop("`x` must be a vi_tabs().", call. = FALSE)
@@ -265,7 +263,6 @@ vi_tabs_html <- function(x) {
 #' @param x A \code{vi_tabs} value.
 #' @param ... Passed to \code{htmltools::as.tags()}.
 #' @return HTML tags for the tab strip.
-#' @export
 as.tags.vi_tabs <- function(x, ...) {
   htmltools::as.tags(vi_tabs_html(x), ...)
 }
@@ -273,7 +270,6 @@ as.tags.vi_tabs <- function(x, ...) {
 #' @param x A \code{vi_tabs} value.
 #' @param ... Passed to knitr.
 #' @return The knitr result for the tab HTML.
-#' @export
 knit_print.vi_tabs <- function(x, ...) {
   knitr::knit_print(vi_tabs_html(x), ...)
 }
@@ -281,7 +277,6 @@ knit_print.vi_tabs <- function(x, ...) {
 #' @param x A \code{vi_tabs} value.
 #' @param ... Passed to HTML printing.
 #' @return \code{x}, invisibly.
-#' @export
 print.vi_tabs <- function(x, ...) {
   print(vi_tabs_html(x), ...)
   invisible(x)
@@ -333,7 +328,6 @@ print.vi_tabs <- function(x, ...) {
 #' @param gap CSS gap inside each board.
 #' @param section_gap CSS gap between sections.
 #' @return A \code{vi_sections} list of version \code{"0.3.0"}.
-#' @export
 vi_sections <- function(sections, titles = NULL, columns = NULL, height = "400px",
                         collapsible = TRUE, open = TRUE, link = NULL,
                         gap = "16px", section_gap = "16px", link_mode = c("all","selection")) {
@@ -382,7 +376,6 @@ vi_sections <- function(sections, titles = NULL, columns = NULL, height = "400px
 #'
 #' @param x A \code{vi_sections} value.
 #' @return A browsable HTML tag list.
-#' @export
 vi_sections_html <- function(x) {
   if (!inherits(x, "vi_sections")) {
     stop("`x` must be a vi_sections().", call. = FALSE)
@@ -423,7 +416,6 @@ vi_sections_html <- function(x) {
 #' @param x A \code{vi_sections} value.
 #' @param ... Passed to \code{htmltools::as.tags()}.
 #' @return HTML tags for the sections.
-#' @export
 as.tags.vi_sections <- function(x, ...) {
   htmltools::as.tags(vi_sections_html(x), ...)
 }
@@ -431,7 +423,6 @@ as.tags.vi_sections <- function(x, ...) {
 #' @param x A \code{vi_sections} value.
 #' @param ... Passed to knitr.
 #' @return The knitr result for the section HTML.
-#' @export
 knit_print.vi_sections <- function(x, ...) {
   knitr::knit_print(vi_sections_html(x), ...)
 }
@@ -439,7 +430,6 @@ knit_print.vi_sections <- function(x, ...) {
 #' @param x A \code{vi_sections} value.
 #' @param ... Passed to HTML printing.
 #' @return \code{x}, invisibly.
-#' @export
 print.vi_sections <- function(x, ...) {
   print(vi_sections_html(x), ...)
   invisible(x)

@@ -26,7 +26,6 @@
 #' @param controls Optional vi_controls(), including callbacks. Scene painters are retained.
 #' @return A vi_chart accepted by vi_render(), vi_tabs(), vi_sections() and
 #'   vi_proxy(). Only the selected frame and a small presentation recipe are retained.
-#' @export
 #' @param node_width,node_height Optional display size defaults; supplied size columns take precedence.
 vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,height=NULL,
  title=NULL,node_fill=NULL,edge_color=NULL,label_color=NULL,background=NULL,
@@ -267,7 +266,6 @@ vi_process_scene <- function(data,index=1L,x=NULL,y=NULL,label=NULL,width=NULL,h
 #' @param x A vi_process_scene.
 #' @param ... Passed to htmlwidgets print.
 #' @return x invisibly after printing.
-#' @export
 print.vi_process_scene <- function(x,...) {
   print(vi_widget(x),...)
   invisible(x)

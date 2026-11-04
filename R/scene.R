@@ -550,7 +550,6 @@
 #'   \code{NULL} uses supplied centers when every node has them, and layers
 #'   otherwise.
 #' @return A \code{vi_chart} of contract version \code{"0.1.1"}.
-#' @export
 vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
                      x_range = NULL, y_range = NULL, style = NULL, title = NULL,
                      transition = TRUE, layout = NULL,selection=c("multiple","single","none")) {

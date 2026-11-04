@@ -86,8 +86,7 @@
 #' @param display Existing Display/vi_board.
 #' @param view Stable panel id, one-based index or list path.
 #' @param ... Existing vi_customize settings.
-#' @export
-.vi_layout_edit_view <- function(display,view,...,frames=NULL) {
+.vi_layout_edit_view <- function(display,view,...,frames=NULL,.transform=NULL) {
  if(!inherits(display,"vi_board")) .vi_layout_error("select a retained board")
  if(is.numeric(view)&&!is.list(view)) {
   count<-0L;found<-NULL
@@ -109,10 +108,10 @@
  if(!is.numeric(at)||length(at)!=1||is.na(at)||at!=floor(at)||at<1||at>length(ids)) .vi_layout_error("unknown panel id/index")
  p<-display$panels[[at]]
  if(is.null(p$chart))p$chart<-p$widget
- if(length(path)>1)p$chart<-vi_edit_view(p$chart,path[-1],...,frames=frames)
+ if(length(path)>1)p$chart<-vi_edit_view(p$chart,path[-1],...,frames=frames,.transform=.transform)
  else {
   if(!is.null(frames))p$chart<-vi_evolution(p$chart,frames)
-  p$chart<-vi_customize(p$chart,...)
+  p$chart<-if(is.null(.transform))vi_customize(p$chart,...) else .transform(p$chart)
  }
  prior<-p$widget$elementId
  p$widget<-if(inherits(p$chart,c("vi_board","vi_tabs","vi_sections")))p$chart else .vi_board_link_widget(.vi_board_materialize(p$chart),display$link,display$link_mode)
@@ -121,7 +120,6 @@
 }
 #' Inspect retained composition layout metadata
 #' @param display Existing Display/vi_board.
-#' @export
 vi_layout_inspect <- function(display,session=NULL) {
  if(!inherits(display,"vi_board")) .vi_layout_error("requires an existing board")
  if(!is.null(session))return(session$input[[paste0(display$layout_id,"_layout")]])
@@ -132,7 +130,6 @@ vi_layout_inspect <- function(display,session=NULL) {
 #' Revise placement without recompiling scientific children
 #' @param display Existing named Display/board.
 #' @param layout,widths,breakpoints,columns Existing placement settings; omission preserves.
-#' @export
 vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns=NULL,aspects=NULL,session=NULL,view=NULL,gap=NULL,min_column=NULL,row_height=NULL) {
  if(!inherits(display,"vi_board")||is.null(display$layout_options)) .vi_layout_error("requires named Display")
  if(!is.null(view)){

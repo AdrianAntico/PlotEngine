@@ -116,7 +116,6 @@
 #' @param height CSS height of the cell. A length such as \code{"400px"}.
 #' @return A \code{vi_panel} list. The chart is stored and rendered when the
 #'   board is built.
-#' @export
 vi_panel <- function(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L,
                      height = "400px") {
   if (is.data.frame(chart)) {
@@ -167,7 +166,6 @@ vi_panel <- function(chart, row = NULL, col = NULL, rowspan = 1L, colspan = 1L,
 #' @param gap CSS gap between cells.
 #' @param frame \code{NULL} keeps separate cells. \code{"instrument"} draws one shared frame with no gap.
 #' @return A \code{vi_board} of version \code{"0.2.0"}.
-#' @export
 vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
                      gap = "16px", link_mode = c("all","selection"), frame = NULL,
                      layout=NULL,widths=NULL,breakpoints=list(),ids=NULL,row_height=220,adaptive=FALSE,aspects=list()) {
@@ -274,7 +272,6 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
 #'
 #' @param x A \code{vi_board}.
 #' @return A browsable HTML tag list.
-#' @export
 vi_board_html <- function(x) {
   if (!inherits(x, "vi_board")) {
     stop("`x` must be a vi_board().", call. = FALSE)
@@ -352,7 +349,6 @@ vi_board_html <- function(x) {
 #' @param x A \code{vi_board}.
 #' @param ... Passed to \code{htmltools::as.tags()}.
 #' @return HTML tags for the board.
-#' @export
 as.tags.vi_board <- function(x, ...) {
   htmltools::as.tags(vi_board_html(x), ...)
 }
@@ -362,7 +358,6 @@ as.tags.vi_board <- function(x, ...) {
 #' @param x A \code{vi_board}.
 #' @param ... Passed to knitr.
 #' @return The knitr result for the board HTML.
-#' @export
 knit_print.vi_board <- function(x, ...) {
   knitr::knit_print(vi_board_html(x), ...)
 }
@@ -372,7 +367,6 @@ knit_print.vi_board <- function(x, ...) {
 #' @param x A \code{vi_board}.
 #' @param ... Passed to HTML printing.
 #' @return \code{x}, invisibly.
-#' @export
 print.vi_board <- function(x, ...) {
   print(vi_board_html(x), ...)
   invisible(x)

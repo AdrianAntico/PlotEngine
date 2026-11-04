@@ -1,9 +1,5 @@
 .pe_missing <- new.env(parent=emptyenv())
-.pe_api_state <- new.env(parent=emptyenv())
-.pe_authority <- function() {
- if(is.null(.pe_api_state$schema)) .pe_api_state$schema <- jsonlite::fromJSON(system.file('schema','echarts-option-6.1.0.json',package='PlotEngine'),simplifyVector=FALSE)
- .pe_api_state$schema
-}
+.pe_authority <- function() .vi_cfg_schema()
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
  for(k in names(values)) {
@@ -29,7 +25,11 @@
      if(!all(vapply(v,inherits,logical(1),'pe_configuration')))stop(name,'.',k,' requires typed nested constructors',call.=FALSE)
      actual<-'object'
     }
+    if(length(spec$value_domains)&&!isTRUE(spec$any)&&!actual%in%names(spec$value_domains))stop(name,'.',k,' native declared types: ',paste(names(spec$value_domains),collapse=', '),call.=FALSE)
+    if(actual=='array'&&is.list(v)&&!k%in%c('data','source','encode','dimensions')&&any(vapply(v,function(x)is.list(x)&&!inherits(x,'pe_configuration')&&!is.null(names(x)),logical(1))))stop(name,'.',k,' requires typed nested constructors',call.=FALSE)
     if(!isTRUE(spec$any)&&length(kinds)&&!actual%in%kinds)stop(name,'.',k,' expects ',paste(kinds,collapse=', '),call.=FALSE)
+    domain<-spec$value_domains[[actual]]
+    if(!is.null(domain)&&!v%in%unlist(domain,use.names=FALSE))stop(name,'.',k,' native accepted values: ',paste(unlist(domain),collapse=', '),call.=FALSE)
     if(actual=='number'&&!is.finite(v))stop(name,'.',k,' must be finite',call.=FALSE)
     if(k=='opacity'&&actual=='number'&&(v<0||v>1))stop(name,'.opacity must be in [0,1]',call.=FALSE)
    }
@@ -65,3 +65,5 @@
 .pe_family_engines$Vectors3D<-vi_vectors_3d
 
 .pe_family_engines<-c(.pe_family_engines,mget(c("Network","Scene","Chord","Transitions","SurfaceViews"),inherits=TRUE))
+
+.pe_family_engines<-c(.pe_family_engines,mget(c("Lines","Bars","Areas","Points"),inherits=TRUE))

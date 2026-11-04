@@ -7,7 +7,8 @@ import json,math,keyword
 class _Unset:
     def __repr__(self):return 'UNSET'
 UNSET=_Unset()
-SCHEMA=json.loads(files('plotengine.assets').joinpath('echarts-option-6.1.0.json').read_text(encoding='utf-8'))
+from .design import _option_schema
+SCHEMA=_option_schema()
 PUBLIC=SCHEMA['public_api']['constructors']
 class Configuration:
     __slots__=('_name','_values')
@@ -44,7 +45,14 @@ def _kinds(spec):
     if spec.get('node'):kinds.add('object')
     return kinds
 
+def _freeze(value):
+    if isinstance(value,Configuration):return value
+    if isinstance(value,Mapping):return MappingProxyType({k:_freeze(v) for k,v in value.items()})
+    if isinstance(value,(list,tuple)):return tuple(_freeze(v) for v in value)
+    return value
+
 def _configuration(name,values):
+    from .core import JS
     rec=PUBLIC[name];out={}
     for public_key,value in values.items():
         if value is UNSET:continue
@@ -58,14 +66,19 @@ def _configuration(name,values):
             if key not in rec['properties']:raise TypeError('Unknown '+name+' property '+key)
             if value is not None:
                 spec=rec['properties'][key];kinds=_kinds(spec)
-                actual='boolean' if type(value) is bool else 'number' if isinstance(value,(int,float)) else 'string' if isinstance(value,str) else 'object' if isinstance(value,Configuration) else 'array' if isinstance(value,(list,tuple)) else 'function' if callable(value) else 'other'
+                actual='boolean' if type(value) is bool else 'number' if isinstance(value,(int,float)) else 'string' if isinstance(value,str) else 'object' if isinstance(value,Configuration) else 'array' if isinstance(value,(list,tuple)) else 'function' if isinstance(value,JS) else 'other'
                 if isinstance(value,Mapping):
                     if not all(isinstance(v,Configuration) for v in value.values()):raise TypeError(name+'.'+key+' requires typed nested values, not an opaque dictionary')
                     actual='object'
+                domains=spec.get('value_domains',{})
+                if domains and not spec.get('any') and actual not in domains:raise TypeError(name+'.'+key+' native declared types: '+', '.join(sorted(domains)))
+                if actual=='array' and key not in ('data','source','encode','dimensions') and any(isinstance(x,Mapping) and not isinstance(x,Configuration) for x in value):raise TypeError(name+'.'+key+' requires typed nested object constructors')
                 if not spec.get('any') and kinds and actual not in kinds:raise TypeError(name+'.'+key+' expects '+', '.join(sorted(kinds)))
+                domain=spec.get('value_domains',{}).get(actual)
+                if domain is not None and value not in domain:raise ValueError(name+'.'+key+' native accepted values: '+repr(domain))
                 if actual=='number' and not math.isfinite(value):raise ValueError(name+'.'+key+' must be finite')
                 if key=='opacity' and actual=='number' and not 0<=value<=1:raise ValueError(name+'.opacity must be in [0,1]')
                 if name.endswith('LineStyle') and key=='type' and isinstance(value,str) and value not in ('solid','dashed','dotted'):raise ValueError(name+'.type requires solid, dashed, dotted or numeric dash lengths')
-        out[key]=value
+        out[key]=_freeze(value)
     if name=='SeriesStyle' and 'series' not in out:raise ValueError('SeriesStyle requires an exact id or unambiguous name')
     return out

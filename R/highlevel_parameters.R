@@ -46,7 +46,6 @@
 #' @param min,max Optional explicit display bounds. Values are not transformed.
 #' @param name_gap Optional nonnegative axis-title spacing in pixels.
 #' @return Reusable validated vi_axis settings, consumed by vi_config().
-#' @export
 vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL,name_gap=NULL) {
   .vi_parameter_text(label,"axis label");.vi_parameter_number(rotate,"axis rotation",-90,90)
   .vi_parameter_flag(grid,"axis grid",TRUE)
@@ -59,7 +58,6 @@ vi_axis <- function(label=NULL,rotate=NULL,grid=NULL,min=NULL,max=NULL,name_gap=
 #' @param position auto, top, bottom, left, right or none. auto hides redundant
 #'   one-series legends. Native options remain available for deeper configuration.
 #' @return Reusable vi_legend settings.
-#' @export
 vi_legend <- function(position="auto") {
   if(identical(position,FALSE))position<-"none"
   .vi_parameter_choice(position,c("auto","top","bottom","left","right","none"),"legend position")
@@ -70,7 +68,6 @@ vi_legend <- function(position="auto") {
 #' @param digits Optional integer 0..12, used only for numeric display.
 #' @param trigger auto, axis or item.
 #' @return Reusable vi_tooltip settings; values and payload precision are unchanged.
-#' @export
 vi_tooltip <- function(show=TRUE,digits=NULL,trigger="auto") {
   .vi_parameter_flag(show,"tooltip show");.vi_parameter_number(digits,"tooltip digits",0,12,integer=TRUE)
   .vi_parameter_choice(trigger,c("auto","axis","item"),"tooltip trigger")
@@ -82,7 +79,6 @@ vi_tooltip <- function(show=TRUE,digits=NULL,trigger="auto") {
 #' @param color Optional explicit display color.
 #' @param size Optional numeric font size, 8..72.
 #' @return Reusable vi_labels settings.
-#' @export
 vi_labels <- function(show=NULL,position=NULL,color=NULL,size=NULL) {
   .vi_parameter_flag(show,"labels show",TRUE);.vi_parameter_text(position,"label position")
   .vi_parameter_text(color,"label color");.vi_parameter_number(size,"label size",8,72)
@@ -97,7 +93,6 @@ vi_labels <- function(show=NULL,position=NULL,color=NULL,size=NULL) {
 #' @param opacity Optional value from 0 to 1.
 #' @param labels Optional vi_labels() override for this series.
 #' @return Reusable vi_series_style settings, named by rendered series in vi_config().
-#' @export
 vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
                             symbol_size=NULL,opacity=NULL,labels=NULL) {
   .vi_parameter_text(color,"series color");.vi_parameter_number(width,"series width",0,100)
@@ -206,7 +201,6 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
 #'   A script with no session uses one script value. One session does not change another.
 #' @return A vi_config object. Saved nested fields are revalidated when consumed.
 #'   Trust is a session authorization and is not one of the saved fields.
-#' @export
 vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
                       background=NULL,foreground=NULL,x_axis=vi_axis(),y_axis=vi_axis(),
                       secondary_axis=vi_axis(),legend=vi_legend(),tooltip=vi_tooltip(),
@@ -248,7 +242,6 @@ vi_config <- function(title=TRUE,theme="report",palette=NULL,font_size=NULL,
 #' @param ... Distinct named top-level replacements. Nested settings are complete
 #'   typed components, for example x_axis=vi_axis(label='Week',grid=FALSE).
 #' @return A freshly validated vi_config object; explicit NULL remains explicit.
-#' @export
 vi_config_update <- function(config,...) {
   config<-.vi_config_validate(config);changes<-list(...)
   .vi_parameter_fields(changes,names(formals(vi_config)),"configuration update")
@@ -301,7 +294,7 @@ vi_config_update <- function(config,...) {
       "Use explicit constructor/composition/domain arguments; raw vi_chart() remains available for a native specification")
   # Required source/currentness and analytical qualifications may have a local
   # subtitle prepended, but cannot be silently replaced by ordinary styling.
-  required<-before$title$subtext
+  required<-before$title[["subtext"]]
   if(!is.null(required)&&nzchar(required)) {
     titles<-.vi_config_components(after$title)
     # Required analytical context is not an optional decorative subtitle. Native
@@ -331,8 +324,8 @@ vi_config_update <- function(config,...) {
       }
       TRUE
     }
-    retained<-vapply(titles,function(t)is.character(t$subtext)&&length(t$subtext)==1L&&
-      !is.na(t$subtext)&&grepl(required,t$subtext,fixed=TRUE)&&visible(t),logical(1))
+    retained<-vapply(titles,function(t)is.character(t[["subtext"]])&&length(t[["subtext"]])==1L&&
+      !is.na(t[["subtext"]])&&grepl(required,t[["subtext"]],fixed=TRUE)&&visible(t),logical(1))
     if(!any(retained)) .vi_parameter_error("source context","cannot hide the retained source/currentness or analytical qualification",
       "Customize the title or prepend a subtitle while retaining its required context")
   }

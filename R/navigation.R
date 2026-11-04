@@ -380,7 +380,6 @@
 #' not part of the result. Supplied rows are not inspected or rewritten.
 #' @param chart A retained VI chart.
 #' @return Horizontal and vertical window, with the reason each direction is on or off.
-#' @export
 vi_viewport <- function(chart) {
   if (!inherits(chart, "vi_visualization")) stop("VI_VIEWPORT: use a retained VI chart", call. = FALSE)
   option <- vi_plot_option(chart)
@@ -398,7 +397,6 @@ vi_viewport <- function(chart) {
 #' @param chart A retained Cartesian chart.
 #' @param x,y Percent bounds `c(start, end)` with `0 <= start <= end <= 100`.
 #' @return The chart, ready to render or save.
-#' @export
 vi_navigate <- function(chart, x = NULL, y = NULL) {
   if (!inherits(chart, "vi_visualization")) stop("VI_NAVIGATE: use a retained VI chart", call. = FALSE)
   if (is.null(x) && is.null(y)) stop("VI_NAVIGATE: supply an x or y percent window", call. = FALSE)

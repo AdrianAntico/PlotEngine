@@ -12,7 +12,6 @@
 #' @param caption Optional visible scope text in existing chart subtitles; explicit native options win.
 #' @param guide Supplied presentation-column mappings passed to vi_evolution; no calculations.
 #' @return Existing vi_board of ordinary editable supplied-frame players.
-#' @export
 vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
  loop=FALSE,autoplay=FALSE,show_controls=TRUE,index=1L,frame_order="time",
  playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL,guide=NULL) {
@@ -50,16 +49,15 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
 #' @param ... Named vi_customize settings for the target view only.
 #' @param frames Optional replacement supplied states for the target player.
 #' @return The same existing display class with only the targeted member edited.
-#' @export
-vi_edit_view <- function(display,view,...,frames=NULL) {
+vi_edit_view <- function(display,view,...,frames=NULL,.transform=NULL) {
  if(inherits(display,"vi_board")&&!is.null(display$layout_options))
-  return(.vi_layout_edit_view(display,view,...,frames=frames))
+  return(.vi_layout_edit_view(display,view,...,frames=frames,.transform=.transform))
  if(!inherits(display,c("vi_board","vi_tabs","vi_sections","vi_chart_layout")))
   stop("VI_VIEW: use an existing display",call.=FALSE)
  settings<-list(...)
  apply_target<-function(node) {
   if(!is.null(frames))node<-vi_evolution(node,frames)
-  if(length(settings))node<-do.call(vi_customize,c(list(chart=node),settings))
+  if(!is.null(.transform))node<-.transform(node) else if(length(settings))node<-do.call(vi_customize,c(list(chart=node),settings))
   node
  }
  if(is.list(view)&&!is.data.frame(view)) {

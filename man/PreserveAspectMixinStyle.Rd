@@ -4,9 +4,9 @@
 \description{Typed configuration for PreserveAspectMixin. Omission inherits existing values; explicit NULL clears a value.}
 \usage{PreserveAspectMixinStyle(`preserveAspect` = .pe_missing, `preserveAspectAlign` = .pe_missing, `preserveAspectVerticalAlign` = .pe_missing)}
 \arguments{
-\item{preserveAspect}{Native preserveAspect. Schema types: \code{boolean,string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{preserveAspectAlign}{Native preserveAspectAlign. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{preserveAspectVerticalAlign}{Native preserveAspectVerticalAlign. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{preserveAspect}{Controls the native preserve aspect setting of PreserveAspectMixin. Native path: preserveAspect. Native declaration: boolean | 'contain' | 'cover'. Literal alternatives: \{"string": ["contain", "cover"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{preserveAspectAlign}{Controls the native preserve aspect align setting of PreserveAspectMixin. Native path: preserveAspectAlign. Native declaration: 'left' | 'right' | 'center'. Literal alternatives: \{"string": ["left", "right", "center"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{preserveAspectVerticalAlign}{Controls the native preserve aspect vertical align setting of PreserveAspectMixin. Native path: preserveAspectVerticalAlign. Native declaration: 'top' | 'bottom' | 'middle'. Literal alternatives: \{"string": ["top", "bottom", "middle"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

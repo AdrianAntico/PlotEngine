@@ -4,13 +4,13 @@
 \description{Typed configuration for BorderOptionMixin. Omission inherits existing values; explicit NULL clears a value.}
 \usage{BorderOptionMixinStyle(`borderCap` = .pe_missing, `borderColor` = .pe_missing, `borderDashOffset` = .pe_missing, `borderJoin` = .pe_missing, `borderMiterLimit` = .pe_missing, `borderType` = .pe_missing, `borderWidth` = .pe_missing)}
 \arguments{
-\item{borderCap}{Native borderCap. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{borderColor}{Native borderColor. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{borderDashOffset}{Native borderDashOffset. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{borderJoin}{Native borderJoin. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{borderMiterLimit}{Native borderMiterLimit. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{borderType}{Native borderType. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{borderWidth}{Native borderWidth. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{borderCap}{Controls the native border cap setting of BorderOptionMixin. Native path: borderCap. Native declaration: CanvasLineCap. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{borderColor}{Controls the native border color setting of BorderOptionMixin. Native path: borderColor. Native declaration: ZRColor. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{borderDashOffset}{Controls the native border dash offset setting of BorderOptionMixin. Native path: borderDashOffset. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{borderJoin}{Controls the native border join setting of BorderOptionMixin. Native path: borderJoin. Native declaration: CanvasLineJoin. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{borderMiterLimit}{Controls the native border miter limit setting of BorderOptionMixin. Native path: borderMiterLimit. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{borderType}{Controls the native border type setting of BorderOptionMixin. Native path: borderType. Native declaration: ZRLineType. Literal alternatives: \{"string": ["solid", "dotted", "dashed"]\}. Other declared type alternatives remain available. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{borderWidth}{Controls the native border width setting of BorderOptionMixin. Native path: borderWidth. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

@@ -18,7 +18,7 @@ vi_reject_foreign <- function(x) {
 .vi_authorize_handler <- function(handler) {
   if (isTRUE(attr(handler, "vi_library")) || isTRUE(attr(handler, "vi_authorized"))) return(handler)
   if (!isTRUE(.vi_trust_enabled())) {
-    stop("VI_CALLBACK: executable JavaScript requires vi_config(trust = TRUE)", call. = FALSE)
+    stop("VI_CALLBACK: executable JavaScript requires Trust(TRUE)", call. = FALSE)
   }
   attr(handler, "vi_authorized") <- TRUE
   handler
@@ -29,7 +29,7 @@ vi_as_handler <- function(handler) {
   }
   if (is.character(handler) && length(handler) == 1L && !is.na(handler) && nzchar(handler)) {
     if (!isTRUE(.vi_trust_enabled())) {
-      stop("VI_CALLBACK: executable JavaScript requires vi_config(trust = TRUE)", call. = FALSE)
+      stop("VI_CALLBACK: executable JavaScript requires Trust(TRUE)", call. = FALSE)
     }
     handler <- htmlwidgets::JS(handler)
     attr(handler, "vi_authorized") <- TRUE
@@ -76,7 +76,6 @@ vi_as_handler <- function(handler) {
 #' @param x An unnamed vector or list. Data frames and named lists are refused.
 #'   Names on an atomic vector are dropped so the value cannot become a JSON object.
 #' @return An unnamed list, which htmlwidgets transmits as a JSON array.
-#' @export
 vi_array <- function(x) {
   if (is.data.frame(x)) {
     stop("`vi_array()` accepts a vector or a list.", call. = FALSE)
@@ -98,7 +97,6 @@ vi_array <- function(x) {
 #' @param roles Opaque list reserved for analytical roles. The renderer stores
 #'   it on the payload and does not copy it into the ECharts option.
 #' @return A \code{vi_payload} list.
-#' @export
 vi_payload <- function(dataset = NULL, id = NULL, roles = NULL) {
   if (!is.null(id)) {
     if (!is.character(id) || length(id) != 1L || is.na(id) || !nzchar(id)) {
@@ -130,7 +128,6 @@ vi_payload <- function(dataset = NULL, id = NULL, roles = NULL) {
 #' @param query Optional named list passed as the ECharts event query.
 #'   An empty list is stored as \code{NULL}.
 #' @return A handler record for \code{vi_controls(on = )}.
-#' @export
 vi_on <- function(event, handler, query = NULL) {
   if (!is.character(event) || length(event) != 1L || is.na(event) || !nzchar(event)) {
     stop("`event` must be a single non-empty string.", call. = FALSE)
@@ -223,7 +220,6 @@ vi_normalize_on <- function(on) {
 #' @return A \code{vi_controls} list. \code{version} stays \code{"0.1.1"}.
 #'   \code{connect}, \code{update}, \code{replace_merge}, and
 #'   \code{register_series} are additive rendering fields.
-#' @export
 vi_controls <- function(renderer = c("canvas", "svg"),
                         theme = NULL,
                         on = NULL,
@@ -403,7 +399,6 @@ vi_as_controls <- function(controls) {
 #' @param controls A \code{vi_controls()} value, or \code{NULL} for defaults.
 #' @param metadata Optional supplied JSON-compatible metadata, retained separately from native options.
 #' @return A \code{vi_chart} list with \code{option} and \code{controls}.
-#' @export
 vi_chart <- function(option, controls = NULL, metadata = NULL) {
   out<-structure(
     list(
@@ -425,7 +420,6 @@ vi_chart <- function(option, controls = NULL, metadata = NULL) {
 #'
 #' @param x Object to print.
 #' @param ... Ignored.
-#' @export
 print.vi_payload <- function(x, ...) {
   cat("plotengine.payload ", x[["version"]], "\n", sep = "")
   invisible(x)
@@ -435,7 +429,6 @@ print.vi_payload <- function(x, ...) {
 #'
 #' @param x Object to print.
 #' @param ... Ignored.
-#' @export
 print.vi_controls <- function(x, ...) {
   cat("plotengine.controls ", x[["version"]], "\n", sep = "")
   invisible(x)
@@ -445,7 +438,6 @@ print.vi_controls <- function(x, ...) {
 #'
 #' @param x Object to print.
 #' @param ... Ignored.
-#' @export
 print.vi_chart <- function(x, ...) {
   cat("plotengine.chart ", x[["version"]], "\n", sep = "")
   invisible(x)

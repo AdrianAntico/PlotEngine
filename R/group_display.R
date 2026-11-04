@@ -113,7 +113,8 @@
   args[[primary]] <- parts[[i]]$data
   for (role in roles) if (role %in% formals_names) args[[role]] <- parent[[role]]
   for (n in forward) args[[n]] <- parent[[n]]
-  do.call(fn, args)
+  builder<-attr(fn,"plotengine_group_builder")
+  if(is.function(builder))builder(parts[[i]]$data,level) else do.call(fn,args)
  })
  extra <- spec$extra
  height <- extra$height
@@ -131,5 +132,5 @@
  placement <- list(ids = ids, height = if (is.null(extra$height)) "auto" else extra$height)
  for (n in c("columns", "layout", "widths", "breakpoints", "gap", "min_column", "row_height", "aspects"))
   if (!is.null(extra[[n]])) placement[[n]] <- extra[[n]]
- do.call(Display, c(unname(charts), placement))
+ do.call(.pe_display_engine, c(unname(charts), placement))
 }

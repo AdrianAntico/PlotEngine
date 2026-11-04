@@ -4,7 +4,6 @@
 #' Read the versioned visualization capability catalog
 #' @param version Catalog version; default 0.3.0 retains explicit 0.2.0/0.1.1/0.1.0 access.
 #' @return Catalog metadata, capability records and source crosswalks.
-#' @export
 vi_capability_catalog <- function(version=c("0.3.0","0.2.0","0.1.1","0.1.0")) {
   version <- match.arg(version)
   path <- system.file("catalog", paste0("visualization-capabilities-",version,".rds"),
@@ -26,7 +25,6 @@ vi_capability_catalog <- function(version=c("0.3.0","0.2.0","0.1.1","0.1.0")) {
 #' @param kind,family,status,priority Optional character filters; vectors select a union.
 #' @param search Optional literal case-insensitive search of id, label, public API names, supplied roles, implementation scope and AutoPlots names.
 #' @return A list of full capability records with catalog version, suitable for discovery.
-#' @export
 vi_capabilities <- function(kind = NULL, family = NULL, status = NULL,
                             priority = NULL, search = NULL) {
   catalog <- vi_capability_catalog(); records <- catalog$capabilities
@@ -62,7 +60,6 @@ vi_capabilities <- function(kind = NULL, family = NULL, status = NULL,
 #' @param n Maximum records to print; the complete list is unchanged.
 #' @param ... Reserved for generic compatibility.
 #' @return x invisibly.
-#' @export
 print.vi_capability_records <- function(x, n = 20L, ...) {
   if (!is.numeric(n) || length(n) != 1L || is.na(n) || !is.finite(n) || n < 0 || n != floor(n))
     stop("n must be a nonnegative integer.", call. = FALSE)

@@ -10,7 +10,7 @@ from typing import Any
 from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 import polars as pl
 from ._data import VIError, encode_frame, decode_frame
-from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay, _theme_design
+from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay, _theme_design, _option_schema
 from .basis import refuse as _refuse_native
 
 # Session authorization. A copied context or a closed scope keeps its own value.
@@ -80,7 +80,7 @@ class JS:
         if _trust.get():
             object.__setattr__(self, '_origin', 'authorized')
             return
-        raise VIError('VI_CALLBACK: executable JavaScript requires configure(trust=True)')
+        raise VIError('VI_CALLBACK: executable JavaScript requires Trust(True)')
 
 
 def _without_forged_trust(value: Any) -> Any:
@@ -150,7 +150,7 @@ def presentation_patch(before: dict,after: dict) -> dict:
             for a,b in zip(old,v):
                 item={'id':a['id']} if a.get('id') is not None else {}
                 for field,value in b.items():
-                    if field in ('data','encode','datasetIndex','id','type','coordinateSystem'):
+                    if field in set(_option_schema()['representation_policy']['scientific_series_fields']) | set(_option_schema()['representation_policy']['persistent_component_fields']):
                         if a.get(field) is not value and a.get(field)!=value:raise VIError('VI_LIVE_STYLE: mapping/data changed; use update()')
                     elif a.get(field) is not value and a.get(field)!=value:item[field]=value;modified=True
                 changes.append(item)

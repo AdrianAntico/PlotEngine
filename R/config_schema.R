@@ -39,7 +39,6 @@
 #' Describe the installed ECharts option schema.
 #'
 #' @return ECharts version, schema source, root keys, and series type names.
-#' @export
 vi_config_schema <- function() {
   schema <- .vi_cfg_schema()
   list(
@@ -66,7 +65,6 @@ vi_config_schema <- function() {
 #'   \code{component} is NULL or \code{"series"}.
 #' @return A sorted character vector of schema keys. This is metadata, not an
 #'   argument list.
-#' @export
 vi_config_keys <- function(component = NULL, series_type = NULL) {
   schema <- .vi_cfg_schema()
   if (!is.null(series_type)) {
@@ -807,7 +805,6 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 #'   their declared type under either policy.
 #' @param on_invalid \code{"refuse"} stops. \code{"report"} returns the findings.
 #' @return A \code{vi_config_report}. The option is not modified.
-#' @export
 vi_config_validate <- function(option, allow_unknown = FALSE, on_invalid = c("refuse", "report")) {
   on_invalid <- match.arg(on_invalid)
   if (!is.logical(allow_unknown) || length(allow_unknown) != 1L || is.na(allow_unknown)) {

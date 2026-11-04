@@ -8,7 +8,6 @@
 #'   the recipient may receive. No R source, RDS, answer keys or live server state
 #'   is copied. Saved evolution widgets start at their authored frame. Export is
 #'   not authentication or a sandbox; use the consumer's access controls.
-#' @export
 vi_export <- function(x,path,title="PlotEngine display") {
  .vi_parameter_text(path,"path",FALSE);.vi_parameter_text(title,"title",FALSE)
  if(!requireNamespace("digest",quietly=TRUE))stop("VI_EXPORT: install the suggested digest package for SHA-256 receipts",call.=FALSE)

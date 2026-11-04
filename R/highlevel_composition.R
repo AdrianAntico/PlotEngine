@@ -1,5 +1,5 @@
 # Codex-owned prepared Cartesian composition; transformations/statistics stay with Dots.
-.vi_structural_series_fields <- function() c("type","data","nodes","links","edges","encode","name","dimensions","seriesLayoutBy","coordinateSystem","datasetIndex","datasetId","xAxisIndex","xAxisId","yAxisIndex","yAxisId","polarIndex","polarId","geoIndex","geoId","singleAxisIndex","singleAxisId","calendarIndex","calendarId","stack","stackStrategy")
+.vi_structural_series_fields <- function() unlist(.vi_cfg_schema()$representation_policy$scientific_series_fields,use.names=FALSE)
 .vi_axis_indices <- function(axis,field="axis") {
   if(is.character(axis)) {
     if(!length(axis)||anyNA(axis)||!is.null(names(axis))||!is.null(dim(axis))||!is.null(attr(axis,"class"))||any(!axis%in%c("left","right")))
@@ -17,8 +17,7 @@
 #'   Analytical unit compatibility is supplied by the upstream consumer.
 #' @param options Distinct native series fields; data/encode/type/axis are reserved.
 #' @return Reusable vi_series_component consumed by vi_compose().
-#' @export
-vi_series <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,stack=NULL,options=list()) .vi_chart_try({
+vi_series <- function(y,type=c("line","bar","area","scatter","effectScatter"),axis=0L,name=NULL,stack=NULL,options=list()) .vi_chart_try({
   .vi_hl_text(y,"y",FALSE);.vi_hl_text(name,"name");.vi_hl_text(stack,"stack")
   axis<-.vi_axis_indices(axis)
   .vi_hl_index(axis,"axis");if(length(axis)!=1L) .vi_chart_stop("AXIS_MAPPING","axis","one native index required")
@@ -31,7 +30,6 @@ vi_series <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,
 #' @param interval Existing validated uncertainty ID targeting y.
 #' @param connect Explicit straight adjacent-row band; FALSE draws endpoints only.
 #' @return vi_interval_component; no estimation or containment assumption.
-#' @export
 vi_interval <- function(y,interval,connect=FALSE) .vi_chart_try({
   .vi_hl_text(y,"y",FALSE);.vi_hl_text(interval,"interval",FALSE)
   if(!is.logical(connect)||length(connect)!=1L||is.na(connect)) .vi_chart_stop("INTERVAL_CONNECTION","connect","use TRUE or FALSE")
@@ -78,7 +76,6 @@ vi_interval <- function(y,interval,connect=FALSE) .vi_chart_try({
 #' @param options Distinct native root fields accepted by vi_plot().
 #' @param controls Owned renderer controls.
 #' @return A retained, structurally checked vi_visualization.
-#' @export
 vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value","time"),title=NULL,theme=vi_theme(),options=list(),controls=NULL) .vi_chart_try({
   if(!is.list(series)||!length(series)||!all(vapply(series,inherits,logical(1),"vi_series_component"))) .vi_chart_stop("INVALID_COMPONENT","series","supply list(vi_series(...),...)")
   if(!is.list(intervals)) .vi_chart_stop("INVALID_INTERVAL_COMPONENT","intervals","supply list(vi_interval(...),...)")
@@ -123,7 +120,6 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
 #' @param labels Optional reference names.
 #' @param options Native markLine or markPoint presentation fields.
 #' @return A retained visualization; no reference statistic is computed.
-#' @export
 vi_reference <- function(chart,values,axis=c("y","x"),series=NULL,labels=NULL,options=list()) .vi_chart_try({
   note <- list(kind="reference",values=values,axis=match.arg(axis),series=series,labels=labels,options=options)
   out<-chart;out$prepared<-.vi_chart_snapshot(chart$prepared)
@@ -133,7 +129,6 @@ vi_reference <- function(chart,values,axis=c("y","x"),series=NULL,labels=NULL,op
 #' @rdname vi_reference
 #' @param x,y One explicit coordinate, matching the chart's declared axis meaning.
 #' @param label Literal annotation text.
-#' @export
 vi_annotation <- function(chart,x,y,label,series=NULL,options=list()) .vi_chart_try({
   .vi_hl_text(label,"label",FALSE)
   if(length(x)!=1L||is.na(x)||(!is.character(x)&&!is.numeric(x)&&!inherits(x,c("Date","POSIXct")))) .vi_chart_stop("ANNOTATION_COORDINATE","x","requires one explicit axis coordinate")
@@ -193,7 +188,6 @@ vi_annotation <- function(chart,x,y,label,series=NULL,options=list()) .vi_chart_
 #' @param controls Owned renderer controls.
 #' @return Retained grouped visualization. Categorical positions with no observation
 #' render as NA gaps; original long data/metadata remain intact and no zero is invented.
-#' @export
 vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter"),stack=FALSE,
                        x_type=c("category","value","time"),title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_chart_structure(data)

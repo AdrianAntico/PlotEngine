@@ -3,6 +3,7 @@ from .styles import *
 from .styles import __all__ as _styles
 from .api import *
 from .api import __all__ as _api
-from .lifecycle import Save, Open, Export, PlotOption, Live, State, Display
+from .lifecycle import Save, Open, Export, PlotOption, Live, State, Display, Trust, World, Play, Pause, Step, Rewind, Seek, Snapshot, DataOnlyOption
+from .core import JS
 __version__ = '0.1.0'
-__all__ = _styles + _api + ['Save','Open','Export','PlotOption','Live','State','Display']
+__all__ = _styles + _api + ['Save','Open','Export','PlotOption','Live','State','Display','JS','Trust','World','Play','Pause','Step','Rewind','Seek','Snapshot','DataOnlyOption']

@@ -108,7 +108,6 @@ vi_as_chart <- function(chart) {
 #'   holds renderer, theme, handlers, group, connect, update, replaceMerge,
 #'   and registerSeries.
 #' @importFrom htmlwidgets JS createWidget shinyRenderWidget shinyWidgetOutput sizingPolicy
-#' @export
 vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL) {
   if(is.null(width)&&!is.null(chart$display$width))width<-chart$display$width
   if(is.null(height)&&!is.null(chart$display$height))height<-chart$display$height

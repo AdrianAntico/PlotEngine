@@ -165,7 +165,6 @@
 #' @param holding Optional column of one supplied dwell, in milliseconds, identical on every row of a state. It is not derived from timestamps.
 #' @param emphasize none, or change. Change draws a display ring where a supplied entity differs from the previous state in the same scenario.
 #' @return A normal VI htmlwidget, standalone, Shiny and composition compatible.
-#' @export
 # Replacing a retained player's frames without index preserves its existing typed
 # frame key; an absent key requires explicit caller selection. Declared empty
 # registry states remain supplied states, not estimated observations.
@@ -210,7 +209,6 @@ vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,lo
 #' replacement registry. Await all pending sends; an absent state refuses before
 #' admission. This uses observed readback, not an atomic browser capture.
 #' @return Proxy invisibly; vi_state reports actual browser application and playback state.
-#' @export
 vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),guide=NULL,holding=NULL,emphasize=c("none","change")) {
  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
  attr(frames,"vi_guide")<-guide
@@ -252,7 +250,6 @@ vi_bind_frames <- function(proxy,frames,chart=NULL,index=1L,labels=NULL,interval
 #' @param time One exact supplied time value, retaining its R storage/class.
 #' @param scenario One value for a single scenario role, or a named list of supplied scenario values. Omitted roles use the acknowledged current browser frame.
 #' @return Proxy invisibly; no intermediate analytical state is estimated.
-#' @export
 vi_seek <- function(proxy,index=NULL,frame_key=NULL,time=NULL,scenario=NULL) {
  .vi_proxy_check(proxy)
  if(!is.null(time)||!is.null(scenario)){
@@ -281,16 +278,14 @@ vi_seek <- function(proxy,index=NULL,frame_key=NULL,time=NULL,scenario=NULL) {
 #' @param interval Optional new interval in milliseconds, at least16.
 #' @param loop Optional wrap setting; NULL keeps the registered setting.
 #' @return Proxy invisibly; playback advances supplied states only.
-#' @export
 vi_play <- function(proxy,interval=NULL,loop=NULL){.vi_parameter_number(interval,"interval",16);.vi_parameter_flag(loop,"loop",TRUE);.vi_send(proxy,"playback",command="play",interval=interval,loop=loop)}
 #' Pause supplied frame playback in Shiny
 #' @param proxy A bound vi_proxy.
 #' @return Proxy invisibly; current supplied frame stays visible.
-#' @export
 vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
 
 # Presentation edits reuse the supplied collection and its exact key navigation.
-.vi_proxy_restyle <- function(proxy,values=list(),design=NULL,registry=NULL,native=list()) {
+.vi_proxy_restyle <- function(proxy,values=list(),design=NULL,registry=NULL,native=list(),transform_override=NULL) {
  .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
  transform<-function(x) {
   before<-if(inherits(x,"vi_visualization"))x$specification$controls else x$controls
@@ -304,7 +299,14 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
   if(length(values))x<-do.call(vi_customize,c(list(chart=x),values))
   x
  }
+ if(!is.null(transform_override)) {
+  if(!is.function(transform_override))stop('Presentation transform must be a function',call.=FALSE)
+  transform<-transform_override
+ }
  if(is.null(proxy$frame_source))return(vi_update(proxy,chart=transform(proxy$chart)))
+ if(!is.null(transform_override)&&is.function(proxy$frame_template)) {
+  template<-local({builder<-proxy$frame_template;apply<-transform_override;function(frame)apply(builder(frame))})
+ } else if(!is.null(transform_override)) template<-transform_override(proxy$frame_template) else {
  template<-proxy$frame_template
  if(!is.function(template))template<-transform(template) else {
   # Flatten repeated edits into one bounded recipe; no chain of old closures.
@@ -326,6 +328,7 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
    }
   })
   attr(template,"vi_style_base")<-base;attr(template,"vi_style_args")<-prior
+ }
  }
  if(any(c("on_click","on_hover")%in%names(values))) {
   sample<-.vi_frame_chart(template,proxy$frame_source,if(is.null(proxy$frame_position))1L else proxy$frame_position)
@@ -371,7 +374,6 @@ vi_pause <- function(proxy).vi_send(proxy,"playback",command="pause")
 #' @param proxy A vi_proxy with a paused browser acknowledgement.
 #' @param delta Nonzero integer number of supplied states. No wrapping or interpolation.
 #' @return Proxy invisibly; observe vi_state for actual application. Pause and await its acknowledgement first when playing.
-#' @export
 vi_step <- function(proxy,delta=1L) {
  .vi_parameter_number(delta,"delta",integer=TRUE)
  if(is.null(delta)||delta==0)stop("VI_STEP: nonzero integer delta required",call.=FALSE)
@@ -382,7 +384,6 @@ vi_step <- function(proxy,delta=1L) {
 #' Rewind to the first supplied frame in the current scenario
 #' @param proxy A vi_proxy with a paused browser acknowledgement.
 #' @return Proxy invisibly; no renderer reinitialization. Observe vi_state for actual application.
-#' @export
 vi_rewind <- function(proxy) {
  current<-.vi_navigation_sequence(proxy)
  vi_seek(proxy,index=current$positions[[1L]])

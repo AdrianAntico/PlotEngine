@@ -110,7 +110,6 @@ out<-lapply(components,function(p) {
 #' @param color_scale Optional native color scale/palette.
 #' @return A vi_visualization, compatible with vi_widget(), vi_layout(), annotations,
 #'   saved HTML and RDS readback. Keep its prepared metadata for analytical use.
-#' @export
 vi_create <- function(data,x,y=NULL,type="bar",group=NULL,y_axis=NULL,components=NULL,
                       intervals=list(),mode="retain",method=NULL,missing=NULL,
                       data_settings=NULL,metadata=list(),x_type=NULL,title=TRUE,

@@ -5,7 +5,6 @@
 #' A named NULL inside an option list is the same intent. \code{vi_null()}
 #' remains distinguishable in helpers that drop bare NULL.
 #' @return A sentinel kept through resolution and stored as NULL.
-#' @export
 vi_null <- function() {
   structure(list(), class = c("vi_null", "list"))
 }
@@ -17,7 +16,6 @@ vi_null <- function() {
 #' \code{vi_resolve_config(clear = )} is the same intent and outranks a user
 #' value on that path.
 #' @return A clear sentinel.
-#' @export
 vi_clear <- function() {
   structure(list(), class = c("vi_clear", "list"))
 }
@@ -28,7 +26,6 @@ vi_clear <- function() {
 #' keeps the supplied value as written.
 #' @param value The replacement option node.
 #' @return A replace sentinel.
-#' @export
 vi_replace <- function(value) {
   if (missing(value)) {
     stop("CONFIG_LAYER: vi_replace() requires the replacement value.", call. = FALSE)
@@ -43,7 +40,6 @@ vi_replace <- function(value) {
 #' aria does not assert a contrast or accessibility audit.
 #' @return A \code{vi_config_defaults} list with \code{option}, \code{axis},
 #'   and \code{series} role patches.
-#' @export
 vi_presentation_defaults <- function() {
   ink <- "#18263b"
   muted <- "#5c6b80"
@@ -105,7 +101,6 @@ vi_presentation_defaults <- function() {
 #' @param name Optional theme name used to report inheritance cycles.
 #' @param axis,series Role patches merged under axis components and series.
 #' @return A \code{vi_config_theme} object.
-#' @export
 vi_config_theme <- function(option = list(), extends = NULL, name = NULL, axis = NULL, series = NULL) {
   .vi_cfg_check_object(option, "theme option")
   if (!is.null(axis)) .vi_cfg_check_object(axis, "theme axis")
@@ -146,7 +141,6 @@ vi_config_theme <- function(option = list(), extends = NULL, name = NULL, axis =
 #' @param option Native option fields added to the preset.
 #' @param extends Another family object.
 #' @return A \code{vi_config_family} object.
-#' @export
 vi_config_family <- function(name = NULL, option = NULL, extends = NULL) {
   if (!is.null(name)) .vi_cfg_text(name, "family name")
   if (!is.null(option)) .vi_cfg_check_object(option, "family option")
@@ -165,7 +159,6 @@ vi_config_family <- function(name = NULL, option = NULL, extends = NULL) {
 #' @param id Non-empty fragment id.
 #' @param option Native option fragment.
 #' @return A \code{vi_config_reuse} object.
-#' @export
 vi_config_reuse <- function(id, option) {
   .vi_cfg_text(id, "reusable id")
   .vi_cfg_check_object(option, "reusable option")
@@ -181,7 +174,6 @@ vi_config_reuse <- function(id, option) {
 #' @param option Native fields merged onto the matched series.
 #' @param by \code{auto}, \code{index}, \code{name}, or \code{id}.
 #' @return A \code{vi_series_override} object.
-#' @export
 vi_series_override <- function(target, option, by = c("auto", "index", "name", "id")) {
   by <- match.arg(by)
   if (is.numeric(target)) {

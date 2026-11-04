@@ -1,0 +1,162 @@
+[
+  {
+    "workflow": 1,
+    "title": "Create an ordinary chart",
+    "language": "r",
+    "path": "01.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 1,
+    "title": "Create an ordinary chart",
+    "language": "python",
+    "path": "01.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 2,
+    "title": "Plot multiple Y columns",
+    "language": "r",
+    "path": "02.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 2,
+    "title": "Plot multiple Y columns",
+    "language": "python",
+    "path": "02.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 3,
+    "title": "Assign series to different axes",
+    "language": "r",
+    "path": "03.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 3,
+    "title": "Assign series to different axes",
+    "language": "python",
+    "path": "03.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 4,
+    "title": "Style all applicable series",
+    "language": "r",
+    "path": "04.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 4,
+    "title": "Style all applicable series",
+    "language": "python",
+    "path": "04.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 5,
+    "title": "Style one specific series",
+    "language": "r",
+    "path": "05.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 5,
+    "title": "Style one specific series",
+    "language": "python",
+    "path": "05.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 6,
+    "title": "Add layers of different types",
+    "language": "r",
+    "path": "06.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 6,
+    "title": "Add layers of different types",
+    "language": "python",
+    "path": "06.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 7,
+    "title": "Discover available Style parameters",
+    "language": "r",
+    "path": "07.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 7,
+    "title": "Discover available Style parameters",
+    "language": "python",
+    "path": "07.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 8,
+    "title": "Change configuration in an application with Update",
+    "language": "r",
+    "path": "08.R",
+    "interactive": true,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 8,
+    "title": "Change configuration in an application with Update",
+    "language": "python",
+    "path": "08.py",
+    "interactive": true,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 9,
+    "title": "Compose multiple charts",
+    "language": "r",
+    "path": "09.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 9,
+    "title": "Compose multiple charts",
+    "language": "python",
+    "path": "09.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 10,
+    "title": "Save and export results",
+    "language": "r",
+    "path": "10.R",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  },
+  {
+    "workflow": 10,
+    "title": "Save and export results",
+    "language": "python",
+    "path": "10.py",
+    "interactive": false,
+    "verification": "pending current installed replay"
+  }
+]

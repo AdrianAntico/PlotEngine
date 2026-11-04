@@ -16,7 +16,6 @@
 #' @param input_kind Explicit primary input representation, such as table or prepared_network.
 #' @param data_refs Optional names of external supplied datasets available to the caller. Filters templates by exact reference names, without inspecting data.
 #' @return Compact records with explicit inputs, shared specifications, examples and limitations.
-#' @export
 vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
                         compact=FALSE, roles=NULL, interactions=NULL,
                         executable=FALSE, input_kind=NULL, data_refs=NULL) {
@@ -175,7 +174,6 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
   out
 }
 
-#' @export
 print.vi_discovery <- function(x,...) {
   cat("VI intent discovery: ",length(x)," result(s) for ",attr(x,"intent"),"\n",sep="")
   for(r in x) cat(r$id," | ",r$construction_status," | ",r$label,"\n",sep="")

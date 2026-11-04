@@ -9,7 +9,7 @@
   .vi_plot_columns(d, s$x); .vi_plot_columns(d, s$y)
   if (length(s$x) != 1L) stop("x must name one column.", call. = FALSE)
   if (!is.character(s$type) || length(s$type) != length(s$y) || anyNA(s$type) ||
-      any(!s$type %in% c("line", "bar", "scatter")))
+      any(!s$type %in% c("line", "bar", "scatter", "effectScatter")))
     stop("Specification needs one supported type per y column.", call. = FALSE)
   .vi_hl_index(s$y_axis, "y_axis")
   retained<-s$retained_axis_count
@@ -67,7 +67,6 @@
 #' @param controls Renderer controls, passed to vi_chart().
 #' @return A vi_visualization with prepared and specification fields. Printing
 #'   renders it; vi_widget() returns a widget. Neither confers scientific authority.
-#' @export
 vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
                     x_type = c("category", "value", "time"), title = NULL,
                     options = list(), controls = NULL) .vi_chart_try({
@@ -75,7 +74,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   .vi_plot_columns(retained, x); .vi_plot_columns(retained, y)
   if (length(x) != 1L) stop("x must name one column.", call. = FALSE)
   if (!is.character(type) || !length(type) || anyNA(type) ||
-      any(!type %in% c("line", "bar", "scatter")) || !length(type) %in% c(1L, length(y)))
+      any(!type %in% c("line", "bar", "scatter", "effectScatter")) || !length(type) %in% c(1L, length(y)))
     stop("type must be line/bar/scatter, one value or one per y column.", call. = FALSE)
   if (length(type) == 1L) type <- rep(type, length(y))
   if (is.null(y_axis)) y_axis <- rep(0L, length(y))
@@ -156,7 +155,6 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
 #'   selects native array-valued callback data; rows requests legacy object rows.
 #' @return A native htmlwidget. Keep x for its full scientific metadata; the
 #'   exported widget/HTML alone is not the retained scientific result.
-#' @export
 vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","columns","rows"),elementId=NULL) {
   if(inherits(x,"vi_chart"))return(vi_render(x,width=width,height=height,elementId=elementId))
   .vi_widget_option(x,vi_plot_option(x),width,height,transport,elementId)
@@ -198,7 +196,6 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
 #' @param x A vi_visualization.
 #' @param ... Passed to the htmlwidget print method.
 #' @return x invisibly, after printing its native widget.
-#' @export
 print.vi_visualization <- function(x, ...) {
   print(vi_widget(x), ...)
   invisible(x)

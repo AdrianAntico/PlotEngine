@@ -95,7 +95,6 @@
 #' @param time,keys,scenario,frame_registry,metadata Raw-table frame roles and metadata passed to the existing vi_prepare_frames helper. Omit for existing containers.
 #' @param chart Optional retained chart template, authored mapped player, or a deterministic frame builder when frames is supplied.
 #' @return A proxy environment. Sending a command queues work; vi_state() reports actual browser acknowledgement.
-#' @export
 vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list()) {
   frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
   .vi_parameter_text(output_id,"output_id",FALSE)
@@ -290,7 +289,6 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
 #' Read the latest actual browser acknowledgement
 #' @param proxy A vi_proxy.
 #' @return NULL before browser acknowledgement, otherwise revision/status/metadata readback. In Shiny this input is reactive. An R send alone is not a successful live update.
-#' @export
 vi_state <- function(proxy) {
   .vi_proxy_check(proxy);value<-proxy$session$input[[proxy$input_id]]
   if(is.null(value))return(NULL)
@@ -300,14 +298,12 @@ vi_state <- function(proxy) {
 #' Request current browser option and metadata readback
 #' @param proxy A vi_proxy.
 #' @return Proxy invisibly. Observe vi_state(); functions in readback are text descriptors, never executable replacements.
-#' @export
 vi_readback <- function(proxy) .vi_send(proxy,"readback")
 
 #' Attach metadata/readback support to a native widget
 #' @param widget A VI htmlwidget (native vi_render result).
 #' @param metadata Optional upstream metadata; NULL records unknown metadata.
 #' @return Widget with an onRender registration hook; no duplicate dataset is retained.
-#' @export
 vi_live <- function(widget,metadata=NULL) {
   if(!inherits(widget,"htmlwidget")||!inherits(widget,"plotengine"))stop("VI_LIVE: requires a VI widget",call.=FALSE)
   hook<-"function(el,x,data){PlotEngine.attach(el,x.controls,data);}"
@@ -351,7 +347,6 @@ vi_live <- function(widget,metadata=NULL) {
 #' @param description Caller-authored accessible chart description; NULL restores native generation.
 #' @param native Advanced native option override, including JavaScript callbacks.
 #' @return Proxy invisibly after enqueue. vi_state() reports actual browser success/failure.
-#' @export
 #' @param padding Display margins in pixels: one value or top, right, bottom, left.
 #' @param font_family Display font family.
 #' @param on_click,on_hover JavaScript event handlers; explicit NULL removes the named handler.
@@ -403,7 +398,6 @@ vi_update <- function(proxy,chart=NULL,data=NULL,metadata=NULL,reset=FALSE,prese
 #' @param replace_merge Native component names to replace (for example series).
 #' @param metadata Optional replacement scientific metadata. Data-changing patches without it invalidate metadata readback.
 #' @return Proxy invisibly; observe vi_state().
-#' @export
 vi_patch <- function(proxy,option,replace_merge=NULL,metadata=NULL) {
   .vi_hl_named(option,"option");vi_as_option(option)
   if(!is.null(replace_merge)&&(!is.character(replace_merge)||anyNA(replace_merge)))stop("VI_PATCH: replace_merge requires component names",call.=FALSE)
@@ -415,7 +409,6 @@ vi_patch <- function(proxy,option,replace_merge=NULL,metadata=NULL) {
 #' @param selection Optional coherent supplied-identity selection handler; emitted after selection/restoration.
 #' @param click,mouseover,mouseout,zoom,legend Convenient JavaScript handlers for ordinary events; no nested list is required. Each call replaces the VI event set.
 #' @return Proxy invisibly; vi_state() reports the applied handler count.
-#' @export
 vi_events <- function(proxy,on=list(),click=NULL,mouseover=NULL,mouseout=NULL,zoom=NULL,legend=NULL,selection=NULL) {
   controls<-vi_controls(on=on)
   named<-list(click=click,mouseover=mouseover,mouseout=mouseout,datazoom=zoom,legendselectchanged=legend,viselectionchanged=selection)
@@ -436,7 +429,6 @@ vi_events <- function(proxy,on=list(),click=NULL,mouseover=NULL,mouseout=NULL,zo
 #' @param type Native action name, such as dataZoom or legendToggleSelect.
 #' @param ... Named native action parameters.
 #' @return Proxy invisibly; observe vi_state().
-#' @export
 vi_action <- function(proxy,type,...) {
   .vi_parameter_text(type,"type",FALSE);args<-list(...);.vi_hl_named(args,"action parameters")
   if("type"%in%names(args))stop("VI_ACTION: type must be supplied once",call.=FALSE)
@@ -448,7 +440,6 @@ vi_action <- function(proxy,type,...) {
 #' @param series Zero-based native series index.
 #' @param metadata Optional replacement metadata; omitted metadata becomes unknown after data append.
 #' @return Proxy invisibly; actual append acknowledgement is available through vi_state().
-#' @export
 vi_append <- function(proxy,data,series=0L,metadata=NULL) {
   .vi_parameter_number(series,"series",0,integer=TRUE)
   if(is.matrix(data))data<-lapply(seq_len(nrow(data)),function(i)vi_array(data[i,]))
@@ -477,7 +468,6 @@ vi_append <- function(proxy,data,series=0L,metadata=NULL) {
 #' @param stack Optional stack name.
 #' @param options Native series styling.
 #' @return Proxy invisibly; series identity is stable by name.
-#' @export
 vi_add_series <- function(proxy,y,type="line",axis=0L,name=NULL,stack=NULL,options=list()) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);c<-proxy$chart
   if(is.null(c$specification$composition$series))stop("VI_ADD_SERIES: requires a retained layered Cartesian template",call.=FALSE)
@@ -489,7 +479,6 @@ vi_add_series <- function(proxy,y,type="line",axis=0L,name=NULL,stack=NULL,optio
 #' @param proxy A vi_proxy with a retained Cartesian template.
 #' @param series Character display names (defaults are mapped variable names).
 #' @return Proxy invisibly. Removing all clears the queued R template; supply a complete chart to resume.
-#' @export
 vi_remove_series <- function(proxy,series) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy);c<-proxy$chart;layers<-c$specification$composition$series
   if(is.null(layers)||!is.character(series)||!length(series)||anyNA(series))stop("VI_REMOVE_SERIES: select existing series names",call.=FALSE)
@@ -510,7 +499,6 @@ vi_remove_series <- function(proxy,series) {
 #'   retain their position mappings, native overrides and registered callbacks.
 #' @param index One-based supplied frame selection.
 #' @return Proxy invisibly. No prediction or interpolation occurs.
-#' @export
 vi_update_frame <- function(proxy,frames,index) {
   .vi_proxy_check(proxy);.vi_frame_proxy_sync(proxy)
   vi_update(proxy,chart=.vi_proxy_frame_chart(proxy,frames,index))
@@ -529,7 +517,6 @@ vi_update_frame <- function(proxy,frames,index) {
 #' @param reset Explicitly clear interactive state.
 #' @param transport auto, columns or rows.
 #' @return Proxies invisibly; each vi_state includes the common batch status.
-#' @export
 vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRUE,reset=FALSE,transport="auto") {
   if(!is.list(proxies)||!length(proxies))stop("VI_UPDATE_MANY: nonempty proxy list required",call.=FALSE)
   lapply(proxies,.vi_proxy_check);lapply(proxies,.vi_frame_proxy_sync);.vi_parameter_flag(preserve,"preserve");.vi_parameter_flag(reset,"reset")
@@ -559,7 +546,6 @@ vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRU
 #' @param proxy A vi_proxy. In Shiny this reads the reactive vi_state() receipt.
 #' @return FALSE while queued/refused/failed, TRUE after actual model/binding acknowledgement.
 #' @details This does not claim animation completion or analytical correctness.
-#' @export
 vi_ready <- function(proxy) {
  .vi_proxy_check(proxy);s<-vi_state(proxy)
  if(is.null(s)||!isTRUE(s$status%in%c("mounted","applied"))||is.null(s$chart_id)||isTRUE(s$recovery_required))return(FALSE)

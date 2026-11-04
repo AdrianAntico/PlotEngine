@@ -104,42 +104,35 @@
 #' @param options Distinct native root fields; mappings/domains/title are reserved.
 #' @param controls Owned renderer controls.
 #' @return A retained vi_visualization. No scientific authority or full family parity.
-#' @export
 vi_network <- function(data,label=NULL,weight=NULL,layout=c("force","circular","none"),x=NULL,y=NULL,node_size=32,
                        title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL,focus=NULL,relationship_id=NULL) .vi_chart_try({
   .vi_family_chart(data,"graph",list(label=label,weight=weight,x=x,y=y,relationship_id=relationship_id),list(layout=match.arg(layout),node_size=node_size,series_options=series_options,focus=focus),title,theme,options,controls)
 })
 #' @rdname vi_network
-#' @export
 vi_sankey <- function(data,weight="value",label=NULL,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"sankey",list(label=label,weight=weight),list(series_options=series_options),title,theme,options,controls)
 })
 #' @rdname vi_network
-#' @export
 vi_treemap <- function(data,label=NULL,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"treemap",list(label=label),list(series_options=series_options),title,theme,options,controls)
 })
 #' @rdname vi_network
-#' @export
 vi_sunburst <- function(data,label=NULL,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"sunburst",list(label=label),list(series_options=series_options),title,theme,options,controls)
 })
 #' @rdname vi_network
 #' @param open,close,low,high Supplied OHLC columns, with low<=open/close<=high.
-#' @export
 vi_candlestick <- function(data,x,open="open",close="close",low="low",high="high",title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"candlestick",list(x=x,open=open,close=close,low=low,high=high),list(series_options=series_options),title,theme,options,controls)
 })
 #' @rdname vi_network
 #' @param value Supplied numeric value column.
 #' @param sort none preserves supplied funnel stage order; or explicit ascending/descending.
-#' @export
 vi_funnel <- function(data,label,value,sort=c("none","descending","ascending"),title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"funnel",list(label=label,value=value),list(sort=match.arg(sort),series_options=series_options),title,theme,options,controls)
 })
 #' @rdname vi_network
 #' @param min,max Explicit finite gauge bounds; no default percentage interpretation.
-#' @export
 vi_gauge <- function(data,value,min,max,label=NULL,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"gauge",list(value=value,label=label),list(min=min,max=max,series_options=series_options),title,theme,options,controls)
 })
@@ -147,7 +140,6 @@ vi_gauge <- function(data,value,min,max,label=NULL,title=NULL,theme=vi_theme(),s
 #' @param domain Optional finite two-value color domain covering observed values.
 #' @param colors Explicit sequential/diverging color vector.
 #' @param labels Display supplied cell values.
-#' @export
 vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),labels=TRUE,title=NULL,theme=vi_theme(),series_options=list(),options=list(),controls=NULL) .vi_chart_try({
   .vi_family_chart(data,"heatmap",list(x=x,y=y,value=value),list(domain=domain,colors=colors,labels=labels,series_options=series_options),title,theme,options,controls)
 })

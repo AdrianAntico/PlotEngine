@@ -6,6 +6,11 @@ def Save(chart, path: str | Path, overwrite: bool=False):
 
 def Open(path: str | Path):
     from .core import open_chart
+    import re
+    with Path(path).open('rb') as stream:header=stream.read(512)
+    if re.search(rb'"contract"\s*:\s*"plotengine.designs"',header):
+        from .design import theme
+        return theme(str(path))
     return open_chart(path)
 
 def Export(chart, path: str | Path, overwrite: bool=False):
@@ -29,3 +34,30 @@ def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints
         ids=list(charts);charts=list(charts.values())
     if not isinstance(charts,(list,tuple)):charts=[charts]
     return _display(*charts,columns=columns,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width)
+
+
+def Trust(enabled: bool=True):
+    """Explicit context-local permission for caller-authored native JS; never archived."""
+    from .core import configure
+    return configure(trust=enabled)
+
+
+def World(data, views, *, time: str, keys: str | list[str], scenario=None, columns: int=2, titles=None, interval: int=1000, loop: bool=False, autoplay: bool=False, show_controls: bool=True, index: int=1, frame_order: str='time', playback_group=None, selection_group=None, linked_selection: bool=True, guide=None, holding=None, emphasize: str='none', description=None, caption=None, height: int=460, width='100%'):
+    from .experience import World as _world
+    if not isinstance(views,(list,tuple)):views=[views]
+    return _world(data,*views,time=time,keys=keys,scenario=scenario,columns=columns,titles=titles,interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,index=index,frame_order=frame_order,playback_group=playback_group,selection_group=selection_group,linked_selection=linked_selection,guide=guide,holding=holding,emphasize=emphasize,description=description,caption=caption,height=height,width=width)
+
+def Play(handle, *, index: int=0, interval=None, loop=None, timeout: float=10):return handle.play(index=index,interval=interval,loop=loop,timeout=timeout)
+def Pause(handle, *, index: int=0, timeout: float=10):return handle.pause(index=index,timeout=timeout)
+def Step(handle, delta: int=1, *, index: int=0, timeout: float=10):return handle.step(delta,index=index,timeout=timeout)
+def Rewind(handle, *, index: int=0, timeout: float=10):return handle.rewind(index=index,timeout=timeout)
+def Seek(handle, frame=None, *, time=None, scenario=None, index: int=0, timeout: float=10):
+    from .core import _UNSET
+    return handle.seek(frame,time=_UNSET if time is None else time,scenario=_UNSET if scenario is None else scenario,index=index,timeout=timeout)
+def Snapshot(handle, *, timeout: float=10):return handle.capture_position(timeout=timeout)
+
+
+def DataOnlyOption(data, *, kind: str='interval', label=None, estimate=None, lower=None, upper=None, x=None, y=None, reference=None, title=None):
+    """Existing callback-free native representation of supplied interval/diagnostic values."""
+    from .data_only import data_only_option
+    return data_only_option(data,kind=kind,label=label,estimate=estimate,lower=lower,upper=upper,x=x,y=y,reference=reference,title=title)

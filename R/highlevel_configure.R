@@ -680,7 +680,6 @@
 #'   A stored resolution is reused only when its revision still matches the
 #'   prepared data and authored specification. The copy does not share list spines
 #'   with that stored option.
-#' @export
 vi_plot_option <- function(x) .vi_chart_try({
   if (!inherits(x, "vi_visualization")) stop("Requires vi_visualization.", call. = FALSE)
   # An unconfigured chart has no stored resolution. Skip the fingerprint.
@@ -709,7 +708,6 @@ vi_plot_option <- function(x) .vi_chart_try({
 #' @param theme,palette Common replacements; NULL means inherit/default.
 #' @param labels Logical visibility, NULL for family default, or vi_labels().
 #' @return A retained vi_visualization, freshly validated before inspection/save.
-#' @export
 vi_configure <- function(chart,config=NULL,title=TRUE,theme=NULL,palette=NULL,labels=NULL) {
   provided<-names(match.call())
   .vi_chart_try({
@@ -730,7 +728,6 @@ vi_configure <- function(chart,config=NULL,title=TRUE,theme=NULL,palette=NULL,la
 #' @param chart A retained chart with vi_config() configuration.
 #' @return The owner vi_config_report, freshly resolved. Unknown native keys are
 #'   retained and reported; this report is not scientific metadata or authority.
-#' @export
 vi_configuration_report <- function(chart) {
   if(!inherits(chart,"vi_visualization")||is.null(chart$specification$configuration))
     .vi_parameter_error("chart","has no typed configuration","Adopt one with vi_configure(chart)")

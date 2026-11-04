@@ -32,7 +32,6 @@
 #' @param description Caller-authored accessible chart description. NULL restores native generation; this is not a full accessibility audit.
 #' @param native Optional advanced native root override, merged with existing native intent.
 #' @return A new retained chart. This alone does not update a live browser.
-#' @export
 #' @param padding Display margins in pixels: one value or top, right, bottom, left.
 #' @param font_family Display font family.
 #' @param on_click,on_hover JavaScript event handlers; explicit NULL removes the named handler.

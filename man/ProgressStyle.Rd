@@ -4,12 +4,12 @@
 \description{Typed configuration for ProgressOption. Omission inherits existing values; explicit NULL clears a value.}
 \usage{ProgressStyle(`clip` = .pe_missing, `itemStyle` = .pe_missing, `overlap` = .pe_missing, `roundCap` = .pe_missing, `show` = .pe_missing, `width` = .pe_missing)}
 \arguments{
-\item{clip}{Native clip. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{itemStyle}{Native itemStyle. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{overlap}{Native overlap. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{roundCap}{Native roundCap. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{show}{Native show. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{width}{Native width. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{clip}{Controls the native clip setting of ProgressOption. Native path: clip. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{itemStyle}{Controls the native item style setting of ProgressOption. Native path: itemStyle. Native declaration: ItemStyleOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{overlap}{Controls the native overlap setting of ProgressOption. Native path: overlap. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{roundCap}{Controls the native round cap setting of ProgressOption. Native path: roundCap. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{show}{Controls the native show setting of ProgressOption. Native path: show. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{width}{Controls the native width setting of ProgressOption. Native path: width. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

@@ -4,19 +4,36 @@
 \description{Typed configuration for ChordEdgeItemOption. Omission inherits existing values; explicit NULL clears a value.}
 \usage{ChordEdgeItemStyle(`blur` = .pe_missing, `childGroupId` = .pe_missing, `emphasis` = .pe_missing, `groupId` = .pe_missing, `id` = .pe_missing, `label` = .pe_missing, `lineStyle` = .pe_missing, `name` = .pe_missing, `select` = .pe_missing, `selected` = .pe_missing, `source` = .pe_missing, `target` = .pe_missing, `value` = .pe_missing)}
 \arguments{
-\item{blur}{Native blur. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{childGroupId}{Native childGroupId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{emphasis}{Native emphasis. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{groupId}{Native groupId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{id}{Native id. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{label}{Native label. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{lineStyle}{Native lineStyle. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{name}{Native name. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{select}{Native select. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{selected}{Native selected. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{source}{Native source. Schema types: \code{string,number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{target}{Native target. Schema types: \code{string,number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{value}{Native value. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{blur}{Blur states. Native path: blur. Native declaration: StateOption & StatesMixin['blur']. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{childGroupId}{Controls the native child group id setting of ChordEdgeItemOption. Native path: childGroupId. Native declaration: OptionId. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{emphasis}{Emphasis states Native path: emphasis. Native declaration: StateOption & StatesMixin['emphasis'] & \{
+           
+                                               
+          
+                                                                     
+                                                 
+                                  
+          
+                                           
+           
+        blurScope?: BlurScope;
+           
+                                         
+           
+        disabled?: boolean;
+    \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{groupId}{Controls the native group id setting of ChordEdgeItemOption. Native path: groupId. Native declaration: OptionId. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{id}{Controls the native id setting of ChordEdgeItemOption. Native path: id. Native declaration: OptionId. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{label}{Controls the native label setting of ChordEdgeItemOption. Native path: label. Native declaration: SeriesLineLabelOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{lineStyle}{Controls the native line style setting of ChordEdgeItemOption. Native path: lineStyle. Native declaration: ChordEdgeLineStyleOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{name}{Controls the native name setting of ChordEdgeItemOption. Native path: name. Native declaration: OptionName. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{select}{Select states Native path: select. Native declaration: StateOption & StatesMixin['select'] & \{
+        disabled?: boolean;
+    \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{selected}{Controls the native selected setting of ChordEdgeItemOption. Native path: selected. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{source}{Name or index of source node. Native path: source. Native declaration: string | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{target}{Name or index of target node. Native path: target. Native declaration: string | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{value}{Controls the native value setting of ChordEdgeItemOption. Native path: value. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

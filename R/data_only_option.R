@@ -36,7 +36,6 @@
 #' @param kind interval, residuals, calibration, or roc.
 #' @param reference A supplied interval reference, or NULL.
 #' @return A native ECharts option list.
-#' @export
 data_only_option <- function(data, kind = "interval", label = NULL, estimate = NULL,
                              lower = NULL, upper = NULL, x = NULL, y = NULL,
                              reference = NULL, title = NULL) {

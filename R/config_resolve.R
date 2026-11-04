@@ -972,7 +972,6 @@
 #' @param allow_unknown Keep keys the schema does not list and report them.
 #'   Known fields still use their declared type.
 #' @return A \code{vi_resolved_config} list with \code{option} and \code{report}.
-#' @export
 vi_resolve_config <- function(user = list(),
                               series = NULL,
                               family = NULL,
@@ -1043,7 +1042,6 @@ vi_resolve_config <- function(user = list(),
   ), class = c("vi_resolved_config", "list"))
 }
 
-#' @export
 print.vi_resolved_config <- function(x, ...) {
   cat(
     "vi_resolved_config 0.3.0\n",
@@ -1057,7 +1055,6 @@ print.vi_resolved_config <- function(x, ...) {
   invisible(x)
 }
 
-#' @export
 print.vi_config_report <- function(x, ...) {
   cat(
     "vi_config_report\n",

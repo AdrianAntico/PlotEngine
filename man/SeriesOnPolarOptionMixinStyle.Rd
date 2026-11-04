@@ -4,8 +4,8 @@
 \description{Typed configuration for SeriesOnPolarOptionMixin. Omission inherits existing values; explicit NULL clears a value.}
 \usage{SeriesOnPolarOptionMixinStyle(`polarId` = .pe_missing, `polarIndex` = .pe_missing)}
 \arguments{
-\item{polarId}{Native polarId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{polarIndex}{Native polarIndex. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{polarId}{Controls the native polar id setting of SeriesOnPolarOptionMixin. Native path: polarId. Native declaration: OptionId. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{polarIndex}{Controls the native polar index setting of SeriesOnPolarOptionMixin. Native path: polarIndex. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

@@ -4,13 +4,13 @@
 \description{Typed configuration for OptionEncode. Omission inherits existing values; explicit NULL clears a value.}
 \usage{OptionEncodeStyle(`childGroupdId` = .pe_missing, `itemGroupId` = .pe_missing, `itemId` = .pe_missing, `itemName` = .pe_missing, `label` = .pe_missing, `seriesName` = .pe_missing, `tooltip` = .pe_missing)}
 \arguments{
-\item{childGroupdId}{Native childGroupdId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{itemGroupId}{Native itemGroupId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{itemId}{Native itemId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{itemName}{Native itemName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{label}{Native label. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{seriesName}{Native seriesName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{tooltip}{Native tooltip. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{childGroupdId}{Controls the native child groupd id setting of OptionEncode. Native path: childGroupdId. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{itemGroupId}{Controls the native item group id setting of OptionEncode. Native path: itemGroupId. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{itemId}{Controls the native item id setting of OptionEncode. Native path: itemId. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{itemName}{Controls the native item name setting of OptionEncode. Native path: itemName. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{label}{Controls the native label setting of OptionEncode. Native path: label. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{seriesName}{Controls the native series name setting of OptionEncode. Native path: seriesName. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{tooltip}{Controls the native tooltip setting of OptionEncode. Native path: tooltip. Native declaration: OptionEncodeValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

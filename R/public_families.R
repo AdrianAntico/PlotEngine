@@ -63,7 +63,6 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
 #' @param native Explicit ECharts presentation overrides retain priority.
 #' @param title,palette,legend,zoom,font_size,font_family,padding,background,foreground,tooltip_digits,tooltip_formatter,description,on_click,on_hover,x_formatter,y_formatter,secondary_formatter,label_overlap,label_width,width,height Existing shared presentation options; see vi_customize.
 #' @return An editable retained VI chart; save with vi_save and reopen with vi_open.
-#' @export
 Heatmap <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,title=NULL,domain=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,value=NULL,theme=NULL,cell_border_width=.5,cell_border_color=NULL,group=NULL,display=NULL) {
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  if(!is.null(value)){if(!is.null(ZVar))stop("VI_ARGUMENT: supply ZVar or value, not both",call.=FALSE);ZVar<-value}
@@ -254,7 +253,6 @@ Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NU
 #' @param line_width,opacity Line presentation. Defaults adapt to how many lines share the axes. An explicit value stays.
 #' @param native Explicit ECharts fields merge after the theme. `vi_parallel()` still replaces an unnamed axis array.
 #' @return An editable chart. Save with vi_save and reopen with vi_open.
-#' @export
 Parallel <- function(data=NULL,variables=NULL,id=NULL,group=NULL,title=NULL,labels=NULL,line_width=1.5,opacity=0.45,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),dt=NULL,display=NULL,theme=NULL) {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
@@ -368,7 +366,6 @@ Pie <- function(dt=NULL,LabelVar=NULL,ValueVar=NULL,hole=0,rose=FALSE,title=NULL
 #' @param roots Explicit parentless ids. Required unless `nodes` is already prepared.
 #' @param label Optional display-name column. The id remains the identity.
 #' @return An editable chart. Save with vi_save and reopen with vi_open.
-#' @export
 Treemap <- function(nodes=NULL,roots=NULL,label=NULL,title=NULL,additive=TRUE,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,theme=NULL) {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
@@ -381,7 +378,6 @@ Treemap <- function(nodes=NULL,roots=NULL,label=NULL,title=NULL,additive=TRUE,de
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 #' @rdname Treemap
-#' @export
 Sunburst <- function(nodes=NULL,roots=NULL,label=NULL,title=NULL,additive=TRUE,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,theme=NULL) {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 

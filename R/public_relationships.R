@@ -5,7 +5,6 @@
 #' @param title Optional title.
 #' @param design,registry,palette,legend,labels,font_size,font_family,padding,background,foreground,width,height,native Existing shared presentation controls.
 #' @return An ordinary retained chart, compatible with save/open, customization and rendering.
-#' @export
 Sankey <- function(dt=NULL,source="source",target="target",value="value",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,
  font_family=NULL,padding=NULL,background=NULL,foreground=NULL,width=NULL,height=NULL,native=list(),data=NULL,theme=NULL,from=NULL,to=NULL) {
@@ -30,7 +29,6 @@ Sankey <- function(dt=NULL,source="source",target="target",value="value",title=N
 #' @param weight Optional links-table numeric column. NULL draws topology only.
 #' @param layout Native graph layout. Supplied x/y default to none.
 #' @rdname Sankey
-#' @export
 Network <- function(nodes,relationships,label="label",x=NULL,y=NULL,weight=NULL,
  layout=if(is.null(x)&&is.null(y))"force" else "none",title=NULL,
  design=NULL,registry=NULL,palette=NULL,legend=NULL,labels=NULL,font_size=NULL,

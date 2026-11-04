@@ -4,19 +4,36 @@
 \description{Typed configuration for LinesDataItemOption. Omission inherits existing values; explicit NULL clears a value.}
 \usage{LinesDataItemStyle(`blur` = .pe_missing, `coords` = .pe_missing, `effect` = .pe_missing, `emphasis` = .pe_missing, `fromName` = .pe_missing, `label` = .pe_missing, `lineStyle` = .pe_missing, `name` = .pe_missing, `select` = .pe_missing, `symbol` = .pe_missing, `symbolSize` = .pe_missing, `toName` = .pe_missing, `value` = .pe_missing)}
 \arguments{
-\item{blur}{Native blur. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{coords}{Native coords. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{effect}{Native effect. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{emphasis}{Native emphasis. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{fromName}{Native fromName. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{label}{Native label. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{lineStyle}{Native lineStyle. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{name}{Native name. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{select}{Native select. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{symbol}{Native symbol. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{symbolSize}{Native symbolSize. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{toName}{Native toName. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
-\item{value}{Native value. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{blur}{Blur states. Native path: blur. Native declaration: StateOption & StatesMixin['blur']. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{coords}{Controls the native coords setting of LinesDataItemOption. Native path: coords. Native declaration: LinesCoords. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{effect}{Controls the native effect setting of LinesDataItemOption. Native path: effect. Native declaration: LineDrawModelOption['effect']. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{emphasis}{Emphasis states Native path: emphasis. Native declaration: StateOption & StatesMixin['emphasis'] & \{
+           
+                                               
+          
+                                                                     
+                                                 
+                                  
+          
+                                           
+           
+        blurScope?: BlurScope;
+           
+                                         
+           
+        disabled?: boolean;
+    \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{fromName}{Controls the native from name setting of LinesDataItemOption. Native path: fromName. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{label}{Controls the native label setting of LinesDataItemOption. Native path: label. Native declaration: SeriesLineLabelOption. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{lineStyle}{Controls the native line style setting of LinesDataItemOption. Native path: lineStyle. Native declaration: LinesLineStyleOption<(TCbParams extends never ? never : (params: TCbParams) => ZRColor) | ZRColor>. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{name}{Controls the native name setting of LinesDataItemOption. Native path: name. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{select}{Select states Native path: select. Native declaration: StateOption & StatesMixin['select'] & \{
+        disabled?: boolean;
+    \}. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{symbol}{Controls the native symbol setting of LinesDataItemOption. Native path: symbol. Native declaration: string[] | string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{symbolSize}{Controls the native symbol size setting of LinesDataItemOption. Native path: symbolSize. Native declaration: number[] | number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{toName}{Controls the native to name setting of LinesDataItemOption. Native path: toName. Native declaration: string. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{value}{Controls the native value setting of LinesDataItemOption. Native path: value. Native declaration: LinesValue. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

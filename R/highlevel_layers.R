@@ -20,7 +20,6 @@
 #' @param label_position Optional native label position.
 #' @param options Native series options, overriding named style values.
 #' @return A reusable vi_series_component consumed by layers or components.
-#' @export
 vi_layer <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,
  stack=NULL,smooth=NULL,show_symbol=NULL,line_width=NULL,opacity=NULL,symbol_size=NULL,options=list(),color=NULL,line_type=NULL,bar_width=NULL,symbol=NULL,labels=NULL,label_position=NULL) {
   type<-match.arg(type)
@@ -66,7 +65,6 @@ vi_layer <- function(y,type=c("line","bar","area","scatter"),axis=0L,name=NULL,
 #' @param metadata Supplied metadata retained unchanged.
 #' @param controls Existing renderer controls/events.
 #' @return A retained vi_visualization. This changes an R specification, not a live instance.
-#' @export
 vi_chart_layers <- function(data,x,layers,title=TRUE,theme="report",palette=NULL,labels=NULL,
  legend="auto",zoom=NULL,x_label=NULL,y_label=NULL,secondary_label=NULL,native=list(),metadata=list(),controls=NULL,
  x_rotate=NULL,x_min=NULL,x_max=NULL,y_min=NULL,y_max=NULL,font_size=NULL,background=NULL,foreground=NULL,
@@ -86,7 +84,6 @@ vi_chart_layers <- function(data,x,layers,title=TRUE,theme="report",palette=NULL
 #' @param type bar, line, area or scatter (one per y).
 #' @param ... Passed to vi_create(), including components/config/controls.
 #' @return A retained chart with exact supplied frame metadata. Not a live browser update.
-#' @export
 vi_frame_chart <- function(frames,index,x,y=NULL,type="line",...) {
   if(is.null(y)&&missing(type))return(vi_create(vi_frame_data(frames,index),x,...))
   vi_create(vi_frame_data(frames,index),x,y,type=type,...)

@@ -71,7 +71,6 @@
 #'   by that experience. `vi_discover()` lists the required objects.
 #' @return A named list of data.tables. Attributes record the experience id and
 #'   the limits of the projection. Rendering still goes through `vi_spec_render()`.
-#' @export
 vi_experience_tables <- function(experience, results) {
   if (!is.character(experience) || length(experience) != 1L || is.na(experience) ||
       !experience %in% .vi_experience_ids)
@@ -96,7 +95,6 @@ vi_experience_tables <- function(experience, results) {
             limitations = .vi_experience_limits(experience))
 }
 
-#' @export
 print.vi_experience_tables <- function(x, ...) {
   cat("VI experience tables: ", attr(x, "experience"), "\n", sep = "")
   cat("Tables: ", paste(names(x), collapse = ", "), "\n", sep = "")

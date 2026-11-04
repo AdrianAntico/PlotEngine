@@ -101,7 +101,6 @@
 #' @param options Distinct native root options.
 #' @param controls Native renderer controls.
 #' @return A retained vi_visualization.
-#' @export
 vi_bars <- function(data,x,y,stack=FALSE,title=NULL,options=list(),controls=NULL) .vi_chart_try({
   if(!is.logical(stack)||length(stack)!=1L||is.na(stack)) .vi_chart_stop("INVALID_STACK","stack","use TRUE or FALSE")
   out <- vi_plot(data,x,y,type="bar",title=title,options=options,controls=controls)
@@ -131,7 +130,6 @@ vi_bars <- function(data,x,y,stack=FALSE,title=NULL,options=list(),controls=NULL
 #' @return A retained visualization. Histograms use true numeric bin widths and
 #'   supplied count heights, not density normalization. Density/QQ coordinates
 #'   and method/reference metadata are supplied, never calculated here.
-#' @export
 vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,title=NULL,
                             options=list(),controls=NULL) .vi_chart_try({
   kind <- match.arg(kind);.vi_chart_structure(data);.vi_known_shape(data,kind)
@@ -204,7 +202,6 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
 #' @param options Distinct native root options.
 #' @param controls Native renderer controls.
 #' @return Retained vi_visualization; no interval, variance or estimator is computed.
-#' @export
 vi_uncertainty <- function(data,x,y,interval,x_type=c("value","time"),connect=FALSE,
                            group=NULL,title=NULL,options=list(),controls=NULL) .vi_chart_try({
   .vi_extended_chart(data,list(kind="uncertainty",x=x,y=y,interval=interval,
@@ -256,7 +253,6 @@ vi_uncertainty <- function(data,x,y,interval,x_type=c("value","time"),connect=FA
 #' @param options Distinct native root options.
 #' @param controls Renderer controls.
 #' @return Retained visualization.
-#' @export
 vi_diagnostic <- function(data,x,y,kind=c("residuals","calibration","roc"),title=NULL,
                           options=list(),controls=NULL) .vi_chart_try({
   kind <- match.arg(kind)

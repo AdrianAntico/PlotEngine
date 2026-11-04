@@ -1,0 +1,24 @@
+\name{Display}
+\alias{Display}
+\title{Compose independent retained charts with stable identities, responsive placement and nesting.}
+\description{Compose independent retained charts with stable identities, responsive placement and nesting.}
+\usage{Display(charts, columns = NULL, layout = NULL, widths = NULL, breakpoints = list(), 
+    ids = NULL, gap = 18, min_column = 280, row_height = 220, aspects = list(), theme = NULL, 
+    height = "auto") }
+\arguments{
+\item{charts}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{columns}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{layout}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{widths}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{breakpoints}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{ids}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{gap}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{min_column}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{row_height}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{aspects}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{theme}{Built-in theme name or immutable Theme value.}
+\item{height}{Existing native panel/host size. Scientific geometry is not distorted to fill space.}
+}
+\value{An existing retained representation, file receipt or host-specific live result. Only actual native rendering establishes browser completion.}
+\details{PlotEngine preserves supplied scientific values, identities, explicit native intent and callback admission. R live operations are asynchronous. Save/reopen does not grant execution permission.}
+\seealso{\code{Lines}, \code{Update}, \code{TitleStyle}}

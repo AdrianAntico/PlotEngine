@@ -47,7 +47,6 @@
 #' @param axis,legend,tooltip,label,text,title Named native presentation fields.
 #' @return vi_theme() returns a reusable vi_theme_spec; vi_style() returns a
 #' retained visualization, revalidated before each inspection/draw.
-#' @export
 vi_theme <- function(preset=c("report","midnight","paper","presentation"),palette=NULL,
                      font_family=NULL,font_size=NULL,background=NULL,foreground=NULL,
                      grid=TRUE,axis=list(),legend=list(),tooltip=list(),label=list(),
@@ -125,7 +124,6 @@ vi_theme <- function(preset=c("report","midnight","paper","presentation"),palett
 #' @param theme A vi_theme_spec.
 #' @param series Shared native series presentation fields; never data/encode/type.
 #' @param options Native root presentation options, such as grid or dataZoom.
-#' @export
 vi_style <- function(chart,theme=vi_theme(),series=list(),options=list()) .vi_chart_try({
   if(!inherits(chart,"vi_visualization")) .vi_chart_stop("INVALID_CHART","chart","requires a retained visualization")
   .vi_theme_check(theme)

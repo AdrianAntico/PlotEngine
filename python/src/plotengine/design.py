@@ -1149,7 +1149,7 @@ def native_overlay(option: dict, patch: dict, *, copy_on_write: bool=False) -> d
         for i,part in enumerate(incoming):
             at=None
             if isinstance(part,dict):
-                for identity in ('id','name'):
+                for identity in (('id',) if 'id' in part else ('name',)):
                     if identity in part:
                         hits=[j for j,x in enumerate(existing) if isinstance(x,dict) and x.get(identity)==part[identity]]
                         if len(hits)==1:at=hits[0];break

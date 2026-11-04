@@ -12,7 +12,6 @@
 #' @param height Per-chart pixel height.
 #' @return vi_chart_layout retaining complete copied child envelopes. No grouping,
 #'   scale sharing, dataset merging or facet estimation is performed.
-#' @export
 vi_layout <- function(plots,ncol=2L,height=420) .vi_chart_try({
   if(!is.list(plots)||!length(plots)||!all(vapply(plots,inherits,logical(1),"vi_visualization")))
     .vi_chart_stop("INVALID_LAYOUT","plots","supply a nonempty list of retained visualizations")
@@ -24,7 +23,6 @@ vi_layout <- function(plots,ncol=2L,height=420) .vi_chart_try({
 #' @param x A vi_chart_layout.
 #' @return Browsable HTML tags with native child widgets. Any child refusal stops
 #'   the entire layout; failed charts are not replaced with empty success output.
-#' @export
 vi_layout_widget <- function(x) .vi_chart_try({
   .vi_layout_validate(x)
   # Retained scientific envelopes stay on x; Grok owns placement and lifecycle.
@@ -40,7 +38,6 @@ vi_layout_widget <- function(x) .vi_chart_try({
 #' @param x A vi_chart_layout.
 #' @param ... Passed to HTML printing.
 #' @return x invisibly.
-#' @export
 print.vi_chart_layout <- function(x,...) {print(vi_layout_widget(x),...);invisible(x)}
 #' Save a chart or layout with local assets
 #' @param x A VI chart, player, layout, board, tabs or sections.
@@ -49,7 +46,6 @@ print.vi_chart_layout <- function(x,...) {print(vi_layout_widget(x),...);invisib
 #' @param overwrite Explicitly replace an existing file.
 #' @return file invisibly. Dependencies are saved alongside the HTML; keep them
 #'   together for HTML reopening. RDS retains the editable object for vi_open().
-#' @export
 vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_chart_try({
   if(inherits(x,"vi_theme_ref")) {
    .vi_hl_text(file,"file",FALSE);.vi_parameter_flag(overwrite,"overwrite")
@@ -81,7 +77,6 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
 #' Reopen a saved editable VI visualization
 #' @param file An RDS file produced by vi_save(format="rds").
 #' @return The same retained chart, player or display, ready for ordinary modification.
-#' @export
 vi_open <- function(file) {
  .vi_hl_text(file,"file",FALSE)
  if(!file.exists(file)||dir.exists(file))stop("VI_OPEN: saved file not found; supply an editable RDS created with vi_save()",call.=FALSE)
