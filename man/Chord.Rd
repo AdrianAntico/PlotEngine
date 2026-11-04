@@ -123,9 +123,9 @@
 )}
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
-\item{relationships}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{id}{Optional authored stable component identifier.}
-\item{label}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{relationships}{Supplied directed relationship table; source and target identify existing supplied nodes. Scene also accepts stable relationship id, literal label, width, color and straight/orthogonal/feedback route columns.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
+\item{label}{Supplied human-readable label column. Labels do not replace persistent identities.}
 \item{source}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{target}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{value}{Explicit supplied-data role for this chart family; values are retained, never estimated.}

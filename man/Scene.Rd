@@ -5,6 +5,10 @@
 \usage{Scene(
   `data`=NULL,
   `relationships`=NULL,
+  `groups`=NULL,
+  `annotations`=NULL,
+  `relationship_id`=NULL,
+  `layout`=NULL,
   `group`=.pe_missing,
   `display`=NULL,
   `keys`=.pe_missing,
@@ -133,7 +137,6 @@
   `edgeSymbol`=.pe_missing,
   `edgeSymbolSize`=.pe_missing,
   `focusNodeAdjacency`=.pe_missing,
-  `layout`=.pe_missing,
   `left`=.pe_missing,
   `nodeScaleRatio`=.pe_missing,
   `nodes`=.pe_missing,
@@ -153,7 +156,11 @@
 )}
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
-\item{relationships}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{relationships}{Supplied directed relationship table; source and target identify existing supplied nodes. Scene also accepts stable relationship id, literal label, width, color and straight/orthogonal/feedback route columns.}
+\item{groups}{Supplied Scene group table or records: id, optional label/parent/pad/fill/stroke, and an optional complete x/y/width/height box. Parents must exist and be acyclic. Absent boxes enclose members; this is display geometry only.}
+\item{annotations}{Supplied Scene annotation table or records: distinct id, literal text, finite x/y, and optional color. No scientific values are estimated.}
+\item{relationship\_id}{Optional supplied persistent relationship identity column. Missing or duplicate identities refuse; no analytical relationship is inferred.}
+\item{layout}{Scene: omitted chooses supplied Cartesian centers when complete, otherwise deterministic layered display placement; supplied/none preserve every center; layered uses supplied edges only for display. Explicit force/circular use native graph placement and refuse Scene group boxes and annotations. Display uses its existing named layout specification.}
 \item{group}{One supplied group column.}
 \item{display}{single, grid, tabs or sections. Partitioning requires an explicit group column.}
 \item{keys}{Supplied persistent identity columns.}
@@ -282,7 +289,6 @@
 \item{edgeSymbol}{Canonical native edgeSymbol property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{edgeSymbolSize}{Canonical native edgeSymbolSize property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{focusNodeAdjacency}{Canonical native focusNodeAdjacency property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{layout}{Canonical native layout property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{left}{Canonical native left property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{nodeScaleRatio}{Canonical native nodeScaleRatio property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{nodes}{Canonical native nodes property; accepted declaration and applicability come from the pinned ECharts authority.}

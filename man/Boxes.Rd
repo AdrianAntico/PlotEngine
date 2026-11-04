@@ -117,13 +117,13 @@
 )}
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
-\item{label}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{label}{Supplied human-readable label column. Labels do not replace persistent identities.}
 \item{lower}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{q1}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{median}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{q3}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{upper}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{id}{Optional authored stable component identifier.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
 \item{outliers}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{outlier\_id}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{outlier\_value}{Explicit supplied-data role for this chart family; values are retained, never estimated.}

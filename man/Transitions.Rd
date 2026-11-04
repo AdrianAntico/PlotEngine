@@ -158,8 +158,8 @@
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
 \item{transitions}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{id}{Optional authored stable component identifier.}
-\item{label}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
+\item{label}{Supplied human-readable label column. Labels do not replace persistent identities.}
 \item{source}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{target}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{value}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
@@ -169,7 +169,7 @@
 \item{holding}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{populations}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{columns}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{relationship\_id}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{relationship\_id}{Optional supplied persistent relationship identity column. Missing or duplicate identities refuse; no analytical relationship is inferred.}
 \item{group}{One supplied group column.}
 \item{display}{single, grid, tabs or sections. Partitioning requires an explicit group column.}
 \item{keys}{Supplied persistent identity columns.}

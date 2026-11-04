@@ -53,7 +53,7 @@
    while(length(old)<at)old[[length(old)+1L]]<-list()
    old[[at]]<-.vi_presentation_merge(old[[at]],part)
   }
-  as_array<-is.null(names(base[[key]]))||is.null(names(patch[[key]]))||length(old)>1L
+  as_array<-(is.list(base[[key]])&&length(base[[key]])>0L&&is.null(names(base[[key]])))||is.null(names(patch[[key]]))||length(old)>1L
   expanded[key]<-list(if(as_array)unname(old) else old[[1L]])
  }
  out<-.vi_presentation_merge(base,expanded)
@@ -116,6 +116,13 @@
  roots<-setdiff(names(Filter(function(sp)isTRUE(sp$component_array),schema)),c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D'))
  multiple<-any(vapply(roots,function(key)length(.vi_config_components(chart$specification$configuration$native[[key]]))>1L,logical(1)))
  changed_shape<-any(vapply(intersect(names(patch),roots),function(key)length(.vi_config_components(before[[key]]))!=length(.vi_config_components(option[[key]])),logical(1)))
+ # Typed native layout intent uses the same retained design refresh as the
+ # existing customization path. A cached generated media branch must not win
+ # over a later explicit title measure or grid constraint.
+ title_node<-patch$title
+ title_layout<-is.list(title_node)&&any(c('top','bottom','left','right','width','height','overflow','padding','itemGap')%in%names(title_node))
+ style_layout<-is.list(title_node$textStyle)&&any(c('width','height','overflow')%in%names(title_node$textStyle))
+ if((title_layout||style_layout||'grid'%in%names(patch))&&!is.null(chart$specification$design_recipe))return(.vi_design_refresh(chart))
  if(multiple||changed_shape||length(replace_merge)).vi_resolution_store(chart) else .vi_resolution_store(chart,option=option)
 }
 .pe_layer <- function(family,values) {
@@ -462,6 +469,8 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  if(family%in%c('Points3D','Path3D','Vectors3D'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)
  remaining<-values[setdiff(names(values),c(roles,'data'))]
+ # Scene consumes layout as supplied display placement, not a custom-series property.
+ if(family=='Scene')remaining$layout<-NULL
  if(inherits(chart,c('vi_board','vi_tabs','vi_sections'))) {
   return(.pe_update(chart,remaining))
  }

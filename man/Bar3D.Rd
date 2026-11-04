@@ -118,7 +118,7 @@
 \item{x}{Supplied X column.}
 \item{y}{One or more supplied Y columns, or the family-specific supplied Y role.}
 \item{z}{Canonical native z property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{id}{Optional authored stable component identifier.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
 \item{group}{One supplied group column.}
 \item{display}{single, grid, tabs or sections. Partitioning requires an explicit group column.}
 \item{keys}{Supplied persistent identity columns.}

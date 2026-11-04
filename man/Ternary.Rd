@@ -134,7 +134,7 @@
 \item{a}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{b}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{c}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{id}{Optional authored stable component identifier.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
 \item{labels}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{metadata}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{group}{One supplied group column.}

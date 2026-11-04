@@ -126,7 +126,7 @@
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
 \item{value}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{label}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{label}{Supplied human-readable label column. Labels do not replace persistent identities.}
 \item{min}{Canonical native min property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{max}{Canonical native max property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{columns}{Explicit supplied-data role for this chart family; values are retained, never estimated.}

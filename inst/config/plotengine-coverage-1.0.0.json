@@ -1,5 +1,5 @@
 {
-  "source_schema_sha256": "983b5e1f273ad032b05256104ebd115e71a19933cbbf8bebe24ecea92825ac38",
+  "source_schema_sha256": "41b8e9fe43e494646f16c43c08566134b3a564961800d6cf7deb2076052add6c",
   "native_nodes": 1074,
   "native_property_declarations": 13769,
   "configuration_constructors": 980,
@@ -993364,7 +993364,7 @@
   },
   "audit": {
     "mode": "source",
-    "schema_sha256": "983b5e1f273ad032b05256104ebd115e71a19933cbbf8bebe24ecea92825ac38",
+    "schema_sha256": "41b8e9fe43e494646f16c43c08566134b3a564961800d6cf7deb2076052add6c",
     "mapping_count": 14226,
     "baseline_mapping_count": 10360,
     "additional_mappings": 3866,
@@ -993374,10 +993374,10 @@
     },
     "original_mapping_summary": {
       "supported_static_and_constructor_roundtrip": 10342,
-      "unsupported_inert_native_default": 2,
-      "corrected_method_parameter_artifact": 5,
+      "native_declaration_clear_only": 1,
       "engine_type_not_configuration_constructor": 10,
-      "native_declaration_clear_only": 1
+      "corrected_method_parameter_artifact": 5,
+      "unsupported_inert_native_default": 2
     },
     "baseline_commit": "31e592123be046d2198919ee592ad7d37b3edc16",
     "original_mapping_identities_preserved": false,

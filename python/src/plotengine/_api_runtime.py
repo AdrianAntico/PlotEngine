@@ -430,6 +430,9 @@ def _construct_family(family,values):
         record=chart._designs.inspect(chart._recipe['design'])
         chart._option=apply_theme_appearance(chart._option,record.get('native') or {},chart._recipe.get('args') or {},chart._recipe)
     config_values={k:v for k,v in values.items() if k not in roles}
+    # Scene placement has already been consumed by its supplied-geometry engine.
+    # It is not a native custom-series option.
+    if family=='Scene':config_values.pop('layout',None)
     patch=_patch(chart._option,config_values,SCHEMA['public_api']['charts'][family]['components'])
     if patch:chart=_updated_chart(chart,patch,constructing=True)
     return chart

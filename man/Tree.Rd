@@ -132,9 +132,9 @@
 )}
 \arguments{
 \item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
-\item{id}{Optional authored stable component identifier.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
 \item{parent}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{label}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{label}{Supplied human-readable label column. Labels do not replace persistent identities.}
 \item{value}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{group}{One supplied group column.}
 \item{display}{single, grid, tabs or sections. Partitioning requires an explicit group column.}

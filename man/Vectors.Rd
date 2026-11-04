@@ -126,7 +126,7 @@
 \item{y}{One or more supplied Y columns, or the family-specific supplied Y role.}
 \item{xend}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{yend}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
-\item{id}{Optional authored stable component identifier.}
+\item{id}{Supplied persistent observation/node identity column; values remain source-owned and are never generated from analytical results.}
 \item{group}{One supplied group column.}
 \item{display}{single, grid, tabs or sections. Partitioning requires an explicit group column.}
 \item{keys}{Supplied persistent identity columns.}

@@ -634,7 +634,17 @@ def _graph_placement(nodes,links,d,x,y,layout,default,layered=False):
 
 
 def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
-          x: str | None = None,y: str | None = None,value: str | None = None,layout: str | None = None,title=None,selection_group: str | None = None,relationship_id: str | None=None,**settings) -> Chart:
+          x: str | None=None,y: str | None=None,value: str | None=None,layout: str | None=None,title=None,selection_group: str | None=None,relationship_id: str | None=None,groups: Any=None,annotations: Any=None,**settings) -> Chart:
+    if layout in ('force','circular'):
+        if groups is not None or annotations is not None:
+            raise VIError('VI_SCENE_LAYOUT: native force/circular layout does not support scene group boxes or annotations')
+        return _graph_scene(nodes,relationships,id=id,label=label,source=source,target=target,x=x,y=y,value=value,layout=layout,title=title,selection_group=selection_group,relationship_id=relationship_id,**settings)
+    from ._scene import scene
+    return scene(nodes,relationships,groups,annotations,id=id,label=label,source=source,target=target,x=x,y=y,value=value,layout=layout,title=title,selection_group=selection_group,relationship_id=relationship_id,**settings)
+
+
+def _graph_scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label',source: str='source',target: str='target',
+                 x: str | None=None,y: str | None=None,value: str | None=None,layout: str | None=None,title=None,selection_group: str | None=None,relationship_id: str | None=None,**settings) -> Chart:
     d=frame(nodes);columns(d,[id]);key=identity(d,[id]);s,_=transport(d,[id]+([label] if label in d.columns else [])+([x,y] if x and y else []))
     supplied_ids=s[id]
     if any(v is None for v in supplied_ids) or len(set(supplied_ids))!=len(supplied_ids):raise VIError('VI_IDENTITY: process nodes require distinct non-null supplied IDs')
@@ -699,7 +709,9 @@ def Scene(nodes: Any,relationships: Any = None,*,id: str='id',label: str='label'
 
 
 def Network(nodes: Any,relationships: Any,**settings) -> Chart:
-    return Scene(nodes,relationships,**settings)
+    chart=_graph_scene(nodes,relationships,**settings)
+    chart._recipe=dict(chart._recipe,family='Network')
+    return chart
 
 
 def _state_size(n_nodes: int) -> list[int]:
