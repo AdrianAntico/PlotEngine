@@ -1,5 +1,5 @@
 {
-  "source_sha": "603f3d07bf693e8759f2edcf0002864f6913b9e2",
+  "source_sha": "3a1683a22ca42c8e25637cbac750c75e31c524bd",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -17,7 +17,7 @@
     },
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
-      "sha256": "07779be39f2355a1458154d9a75bd69598333175d43e6ccaf869a57394f4c805"
+      "sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c"
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
@@ -25,7 +25,7 @@
     },
     "plotengine.js": {
       "source": "inst/htmlwidgets/plotengine.js",
-      "sha256": "fd76575fb898fe3747ae59e1fe788aba76a8cff443a12c247d8fec99e64beaee"
+      "sha256": "49d54e5daae76cdaeac2f827867aa90063512256d06a26ac6197ae9f9169af89"
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
