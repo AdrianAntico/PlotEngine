@@ -6,6 +6,7 @@
   chart,
   data=.pe_missing,
   replacement=.pe_missing,
+  theme=.pe_missing,
   view=NULL,
   timeout=10,
   `AxisStyle`=.pe_missing,
@@ -286,8 +287,9 @@
 )}
 \arguments{
 \item{chart}{Existing retained chart, composition or live handle. Constructors never update existing charts.}
-\item{data}{Supplied data.table/data.frame observations. No analytical fitting or implicit aggregation.}
-\item{replacement}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
+\item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
+\item{replacement}{Explicit newly constructed retained replacement. Uses the existing structural update lifecycle; never an automatic styling fallback.}
+\item{theme}{Built-in theme name or immutable value from Theme.}
 \item{view}{Stable panel selector or nested selector path. R uses one-based indices. Omit for shared retained composition styling.}
 \item{timeout}{Python live deadline; R sends are asynchronous and State reports browser completion.}
 \item{AxisStyle}{Typed AxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}

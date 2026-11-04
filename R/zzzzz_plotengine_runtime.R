@@ -152,8 +152,9 @@
    return(vi_update(chart,chart=edited))
   }
   transform<-function(node) {
-   patch<-.pe_patch(PlotOption(node),values,components)
-   if(length(patch)).pe_retained_patch(node,patch) else node
+   edited<-.pe_update(node,values)
+   if(inherits(edited,'vi_visualization'))edited$specification$controls<-node$specification$controls else edited$controls<-node$controls
+   edited
   }
   if(!is.null(chart$frame_source)) {
    if(!isTRUE(chart$frame_uniform_shape)||is.null(chart$frame_collection)||!is.null(chart$frame_pending_sequence)||!is.null(chart$frame_style_pending_sequence))stop('UPDATE_FRAME_CONTEXT: await a uniform acknowledged collection before a sparse frame style update',call.=FALSE)
@@ -161,6 +162,7 @@
   }
   patch<-.pe_patch(PlotOption(chart$chart),values,components)
   edited<-transform(chart$chart)
+  if('theme'%in%names(values)&&!identical(values$theme,.pe_missing))patch<-.pe_theme_presentation(PlotOption(chart$chart),PlotOption(edited))
   metadata<-if(inherits(edited,'vi_visualization'))edited$prepared$metadata else edited$metadata
   .vi_send(chart,'patch',option=patch,metadata=metadata,metadata_known=!is.null(metadata))
   chart$chart<-edited;.vi_record_template(chart)
@@ -177,6 +179,10 @@
   metadata<-chart$prepared$metadata
   chart$prepared<-.vi_chart_snapshot(values$data,metadata)
   chart<-.vi_design_refresh(chart)
+ }
+ if('theme'%in%names(values)&&!identical(values$theme,.pe_missing)) {
+  if(is.null(values$theme))stop('Choose an explicit theme value or built-in name',call.=FALSE)
+  chart<-vi_design_apply(chart,values$theme)
  }
  patch<-.pe_patch(PlotOption(chart),values,components)
  if(length(patch)).pe_retained_patch(chart,patch) else chart
@@ -304,4 +310,19 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  chart<-vi_chart(option,metadata=values$metadata)
  chart$display<-list(width=values$width,height=values$height,renderer=values$renderer)
  vi_design_apply(chart,values$theme)
+}
+
+# Reuse the existing mapping contract; omit every supplied table and scientific series field.
+.pe_theme_presentation <- function(before,after) {
+ .vi_config_mapping_check(before,after)
+ patch<-after;patch$dataset<-NULL
+ ss<-.vi_config_components(patch$series)
+ for(i in seq_along(ss))ss[[i]][setdiff(.vi_structural_series_fields(),'type')]<-NULL
+ patch$series<-ss
+ for(key in .vi_cfg_chr(.pe_authority()$axis_components))if(!is.null(patch[[key]])) {
+  aa<-.vi_config_components(patch[[key]])
+  for(i in seq_along(aa))aa[[i]]$data<-NULL
+  patch[[key]]<-aa
+ }
+ patch
 }

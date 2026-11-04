@@ -103,3 +103,20 @@ test_that('canonical constructor stack and native 3D axis formals remain usable'
  f<-tempfile(fileext='.rds');Save(c,f)
  expect_equal(PlotOption(Open(f)),PlotOption(c))
 })
+
+
+test_that('Update uses typed themes and sends no supplied table for live theme appearance', {
+ d<-data.table::data.table(x=c('A','B'),a=c(1,2),b=c(3,4))
+ a<-Lines(d,x='x',y=c('a','b'),LineStyle=LineStyle(width=4))
+ theme<-Theme('publication',extends='studio',TitleStyle=TitleStyle(fontSize=23))
+ b<-Update(a,theme=theme,SeriesStyle=SeriesStyle(series='b',LineStyle=LineStyle(width=6)))
+ expect_identical(b$prepared$data,a$prepared$data)
+ expect_false(identical(PlotOption(a)$backgroundColor,PlotOption(b)$backgroundColor))
+ expect_equal(PlotOption(b)$series[[1L]]$lineStyle$width,4)
+ expect_equal(PlotOption(b)$series[[2L]]$lineStyle$width,6)
+ patch<-PlotEngine:::.pe_theme_presentation(PlotOption(a),PlotOption(b))
+ expect_null(patch$dataset)
+ expect_true(all(vapply(patch$series,function(s)is.null(s$data)&&is.null(s$encode),logical(1))))
+ f<-tempfile(fileext='.rds');Save(b,f)
+ expect_equal(PlotOption(Open(f)),PlotOption(b))
+})

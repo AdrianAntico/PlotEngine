@@ -173,6 +173,15 @@ def _construct(family,values):
     if config:chart=_updated_chart(chart,config,constructing=True)
     return chart
 
+def _keep_mounted_initialization(edited,template):
+    # Same initialization contract as the existing LiveSession presentation path.
+    edited._controls=dict(edited._controls)
+    for field in ('theme','renderer','registerTheme','init'):
+        if field in template._controls:edited._controls[field]=template._controls[field]
+        else:edited._controls.pop(field,None)
+    return edited
+
+
 def _update(chart,values):
     from .core import Chart
     from .live import LiveSession
@@ -182,11 +191,16 @@ def _update(chart,values):
         index=0 if values.get('view') is None else chart._view_index(values['view'],0);template=chart._templates.get(index)
         if template is None:raise ValueError('Update requires acknowledged retained live context')
         if values.get('data',UNSET) is not UNSET or values.get('replacement',UNSET) is not UNSET:
-            edited=_update(template,dict(values,view=None))
+            edited=_keep_mounted_initialization(_update(template,dict(values,view=None)),template)
             return chart.update(edited,index=index,timeout=values.get('timeout',10.0))
 
-        patch=_patch(template._option,values,components)
-        edited=_updated_chart(template,patch)
+        if values.get('theme',UNSET) is not UNSET:
+            from .core import presentation_patch
+            edited=_keep_mounted_initialization(_update(template,dict(values,view=None)),template)
+            patch=presentation_patch(template._option,edited._option)
+        else:
+            patch=_patch(template._option,values,components)
+            edited=_updated_chart(template,patch)
         if template._frames:return chart._send('frame_style',index=index,timeout=values.get('timeout',10.0),ops=edited._frame_ops,_retain={index:edited},_expected={index:template})
         return chart._send('style',index=index,timeout=values.get('timeout',10.0),option=patch,metadata=edited._metadata,_retain={index:edited},_expected={index:template})
     from .experience import Composition
@@ -210,6 +224,19 @@ def _update(chart,values):
         if values['data'] is None:raise ValueError('Update.data requires explicitly supplied observations')
         chart=chart.update(values['data'])
 
+    if values.get('theme',UNSET) is not UNSET:
+        if values['theme'] is None:raise ValueError('Choose an explicit theme value or built-in name')
+        previous=chart
+        chart=chart.customize(theme=values['theme'])
+        if chart._recipe and not chart._frames:
+            # Theme replacement affects the whole target's appearance. Resolve it
+            # through the canonical shared-spec compiler, not a second theme model.
+            from .spec import from_spec
+            canonical=from_spec(chart.to_spec(),chart._datasets,designs=chart._designs,trust_javascript=True)
+            if 'dataset' in previous._option:canonical._option['dataset']=previous._option['dataset']
+            canonical.width=chart.width;canonical.height=chart.height
+            canonical._selection_keys=chart._selection_keys
+            chart=canonical
     patch=_patch(chart._option,values,components)
     return _updated_chart(chart,patch) if patch else chart
 

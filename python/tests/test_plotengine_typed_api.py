@@ -195,3 +195,19 @@ def test_multi_axis_identity_survives_same_caption_recompile_and_reopen(tmp_path
         assert [s['yAxisIndex'] for s in pe.PlotOption(current)['series']]==[0,1,1]
     pe.Save(changed,tmp_path/'axes.json')
     assert pe.PlotOption(pe.Open(tmp_path/'axes.json'))==pe.PlotOption(changed)
+
+
+def test_update_uses_same_typed_theme_vocabulary_without_data_replacement(tmp_path):
+    a=pe.Lines(supplied(),x='Month',y=['Revenue','Forecast'],LineStyle=pe.LineStyle(width=4))
+    theme=pe.Theme('publication',extends='studio',TitleStyle=pe.TitleStyle(fontSize=23))
+    b=pe.Update(a,theme=theme,SeriesStyle=pe.SeriesStyle(series='Forecast',LineStyle=pe.LineStyle(width=6)))
+    assert b.data().equals(a.data())
+    assert pe.PlotOption(a)['backgroundColor']!=pe.PlotOption(b)['backgroundColor']
+    assert pe.PlotOption(b)['series'][0]['lineStyle']['width']==4
+    assert pe.PlotOption(b)['series'][1]['lineStyle']['width']==6
+    from plotengine.core import presentation_patch
+    patch=presentation_patch(a._option,b._option)
+    assert 'dataset' not in patch
+    assert all('data' not in s and 'encode' not in s for s in patch.get('series',[]))
+    pe.Save(b,tmp_path/'theme-update.json')
+    assert pe.PlotOption(pe.Open(tmp_path/'theme-update.json'))==pe.PlotOption(b)

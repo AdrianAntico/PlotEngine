@@ -429017,6 +429017,11 @@
     }
   ],
   "uncovered_extension": "GL source-backed defaults added; accepted unions, axes, inherited semantics and complete native get-path audit pending",
+  "declaration_dispositions": {
+    "CallbackDataParams": "Engine-supplied callback input with non-authorable $vars; not a configuration constructor",
+    "TooltipPositionCallbackParams": "Engine-supplied callback input with non-authorable $vars; not a configuration constructor",
+    "SeriesOption": "Common base properties inherited into native series constructors and SeriesStyle target union"
+  },
   "complete": false,
   "chart_constructors": 33
 }

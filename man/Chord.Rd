@@ -115,7 +115,7 @@
   `useUTC`=.pe_missing
 )}
 \arguments{
-\item{data}{Supplied data.table/data.frame observations. No analytical fitting or implicit aggregation.}
+\item{data}{Supplied data.table/data.frame observations. In Update this explicitly replaces the retained primary table through its existing compiler; omission leaves observations unchanged. No analytical fitting or implicit aggregation.}
 \item{relationships}{Explicit supplied-data role for this chart family; values are retained, never estimated.}
 \item{id}{Optional authored stable component identifier.}
 \item{label}{Explicit supplied-data role for this chart family; values are retained, never estimated.}

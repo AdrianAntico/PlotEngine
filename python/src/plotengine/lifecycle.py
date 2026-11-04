@@ -54,7 +54,7 @@ def Rewind(handle, *, index: int=0, timeout: float=10):return handle.rewind(inde
 def Seek(handle, frame=None, *, time=None, scenario=None, index: int=0, timeout: float=10):
     from .core import _UNSET
     return handle.seek(frame,time=_UNSET if time is None else time,scenario=_UNSET if scenario is None else scenario,index=index,timeout=timeout)
-def Snapshot(handle, *, timeout: float=10):return handle.capture_position(timeout=timeout)
+def Snapshot(handle, *, timeout: float=10):return handle.snapshot(capture_position=True,timeout=timeout)
 
 
 def DataOnlyOption(data, *, kind: str='interval', label=None, estimate=None, lower=None, upper=None, x=None, y=None, reference=None, title=None):

@@ -4183,6 +4183,7 @@ def Update(
     *,
     data: object = UNSET,
     replacement: object = UNSET,
+    theme: str | object = UNSET,
     view: str | int | Sequence[int] | None = None,
     timeout: float = 10.0,
     AxisStyle: AxisStyle | Sequence[AxisStyle] | None = UNSET,
