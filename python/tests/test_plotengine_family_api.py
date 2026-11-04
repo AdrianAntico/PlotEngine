@@ -122,3 +122,17 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
     assert changed.data().equals(d)
     switched=pe.Update(c,theme='copper');o=pe.PlotOption(switched)
     assert next(m['option'] for m in o['media'] if not m.get('query'))['graphic']=={'elements':o['graphic']}
+
+
+def test_caller_media_is_a_complete_collection_not_component_index_merging(tmp_path):
+    d=pl.DataFrame({'term':['A','B'],'estimate':[1.,2.],'lower':[.5,1.5],'upper':[1.5,2.5]})
+    c=pe.Forest(d,label='term',estimate='estimate',lower='lower',upper='upper')
+    units=[pe.MediaUnitStyle(query=pe.MediaQueryStyle(maxWidth=600),option=pe.EChartsStyle(grid=pe.GridStyle(right=18))),pe.MediaUnitStyle(option=pe.EChartsStyle(grid=pe.GridStyle(right=500)))]
+    edited=pe.Update(c,MediaUnitStyle=units)
+    assert pe.PlotOption(edited)['media']==[u.native() for u in units]
+    assert pe.PlotOption(edited)['series']==pe.PlotOption(c)['series']
+    path=tmp_path/'media.json';pe.Save(edited,path)
+    assert pe.PlotOption(pe.Open(path))['media']==pe.PlotOption(edited)['media']
+    assert pe.Open(path).data().equals(d)
+    with pytest.raises(ValueError,match='native component'):
+        pe.Update(c,replaceMerge='media')

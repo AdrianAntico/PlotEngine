@@ -107,3 +107,16 @@ test_that('live Forest grid style sends derived media without observations', {
  expect_true(all(vapply(wire$option$media,function(m)identical(m$option$grid$right,72L),logical(1))))
  expect_identical(PlotOption(proxy$chart)$series,PlotOption(c)$series)
 })
+
+
+test_that('caller media replaces the generated option collection and survives reopening', {
+ d<-data.table::data.table(term=c('A','B'),estimate=c(1,2),lower=c(.5,1.5),upper=c(1.5,2.5))
+ c<-Forest(d,label='term',estimate='estimate',lower='lower',upper='upper')
+ units<-list(MediaUnitStyle(query=MediaQueryStyle(maxWidth=600),option=EChartsStyle(grid=GridStyle(right=18))),MediaUnitStyle(option=EChartsStyle(grid=GridStyle(right=500))))
+ edited<-Update(c,MediaUnitStyle=units);o<-PlotOption(edited)
+ expect_identical(o$media,lapply(units,.pe_native))
+ expect_identical(o$series,PlotOption(c)$series)
+ file<-tempfile(fileext='.rds');Save(edited,file)
+ expect_identical(PlotOption(Open(file))$media,o$media)
+ expect_error(Update(c,replaceMerge='media'),'native component')
+})

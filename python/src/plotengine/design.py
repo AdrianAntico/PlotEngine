@@ -1165,6 +1165,9 @@ def native_overlay(option: dict, patch: dict, *, copy_on_write: bool=False) -> d
     schema=_option_schema();root=schema['nodes'][schema['root']]['keys']
     components={k for k,v in root.items() if v.get('component_array')}
     components.update(('series','xAxis3D','yAxis3D','zAxis3D','grid3D'))
+    # Media/timeline option arrays are complete option collections, not native
+    # component instances; native OptionManager replaces their queried list.
+    components.difference_update(('media','options'))
     out=dict(option)
     for key,value in patch.items():
         if key not in components or not isinstance(value,(dict,list)):

@@ -136,7 +136,7 @@ def _host_dimensions(values):
 
 
 def _component_replacement(patch, requested=UNSET):
-    components={k for k,v in SCHEMA['nodes']['EChartsOption']['keys'].items() if v.get('component_array')}|{'timeline'}
+    components={k for k,v in SCHEMA['nodes']['EChartsOption']['keys'].items() if v.get('component_array') and k not in ('media','options')}|{'timeline'}
     if requested is UNSET or requested is None:requested=[]
     if isinstance(requested,str):requested=[requested]
     if not isinstance(requested,(list,tuple)) or any(not isinstance(k,str) or k not in components for k in requested):raise ValueError('replaceMerge requires canonical native component names')
@@ -184,7 +184,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         result._recipe=dict(chart._recipe)
         result._recipe['native']=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)
     count=lambda value:len(value) if isinstance(value,list) else 1 if isinstance(value,dict) else 0
-    component_shape=any(spec.get('component_array') and key in patch and count(chart._option.get(key))!=count(result._option.get(key)) for key,spec in SCHEMA['nodes']['EChartsOption']['keys'].items())
+    component_shape=any(key not in ('media','options') and spec.get('component_array') and key in patch and count(chart._option.get(key))!=count(result._option.get(key)) for key,spec in SCHEMA['nodes']['EChartsOption']['keys'].items())
     if (replace_merge or component_shape) and result._recipe is not None and not chart._frames:
         # Component shape changes resolve through the same canonical compiler
         # used after reopening, locally. The live patch still contains no data.

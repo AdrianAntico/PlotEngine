@@ -13,7 +13,7 @@
 }
 .pe_component_replacement <- function(patch,requested=.pe_missing) {
  schema<-.pe_authority()$nodes$EChartsOption$keys
- components<-union(names(Filter(function(sp)isTRUE(sp$component_array),schema)),'timeline')
+ components<-setdiff(union(names(Filter(function(sp)isTRUE(sp$component_array),schema)),'timeline'),c('media','options'))
  if(identical(requested,.pe_missing)||is.null(requested))requested<-character()
  if(is.list(requested))requested<-unlist(requested,use.names=FALSE)
  if(!is.character(requested)||anyNA(requested)||any(!requested%in%components))stop('replaceMerge requires canonical native component names',call.=FALSE)
@@ -39,6 +39,8 @@
  for(k in markers)base[k]<-list(.vi_basis_materialize(base[[k]]))
  expanded<-.pe_replacement_intent(base,patch,replace_merge)
  for(k in replace_merge)expanded[k]<-list(vi_replace(expanded[[k]]))
+ collections<-intersect(names(patch),c('media','options'))
+ for(k in collections)expanded[k]<-list(vi_replace(patch[[k]]))
  schema<-.pe_authority()$nodes$EChartsOption$keys
  skip<-c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','options','media')
  for(key in setdiff(intersect(names(patch),names(schema)),c(skip,replace_merge))) {
@@ -59,7 +61,7 @@
  out<-.vi_presentation_merge(base,expanded)
  if(intent) {
   for(k in setdiff(markers,names(patch)))out[k]<-list(vi_replace(.vi_basis_materialize(base[[k]])))
-  for(k in replace_merge)out[k]<-list(vi_replace(.vi_basis_materialize(out[[k]])))
+  for(k in union(replace_merge,collections))out[k]<-list(vi_replace(.vi_basis_materialize(out[[k]])))
  }
  out
 }
