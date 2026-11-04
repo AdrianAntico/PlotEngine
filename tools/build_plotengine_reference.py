@@ -5,7 +5,7 @@ s=json.loads((root/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='
 charts=[n for n in s['public_api']['charts'] if not n.endswith('Layer')]
 api=f'''# PlotEngine API reference
 
-The public model is **construct Ã¢â€ â€™ configure with typed values Ã¢â€ â€™ Update existing objects**. Constructors never inspect an existing chart and silently turn into updates.
+The public model is **construct -> configure with typed values -> Update existing objects**. Constructors never inspect an existing chart and silently turn into updates.
 
 ## Constructors
 

@@ -1,6 +1,6 @@
 # PlotEngine API reference
 
-The public model is **construct Ã¢â€ â€™ configure with typed values Ã¢â€ â€™ Update existing objects**. Constructors never inspect an existing chart and silently turn into updates.
+The public model is **construct -> configure with typed values -> Update existing objects**. Constructors never inspect an existing chart and silently turn into updates.
 
 ## Constructors
 
@@ -10,7 +10,7 @@ Each constructor exposes its applicable Style objects as actual named arguments.
 
 ## Typed native configuration
 
-There are 565 generated configuration constructors. `TitleStyle`, `LineStyle`, `AxisStyle`, `LegendStyle`, `TooltipStyle`, `ItemStyle` and `SeriesStyle` are ordinary callable objects with real formals. Native property spelling remains exact. Python keywords alone gain `_`; `global_` maps exactly to native `global`. R retains `global`.
+There are 980 generated configuration constructors. `TitleStyle`, `LineStyle`, `AxisStyle`, `LegendStyle`, `TooltipStyle`, `ItemStyle` and `SeriesStyle` are ordinary callable objects with real formals. Native property spelling remains exact. Python keywords alone gain `_`; `global_` maps exactly to native `global`. R retains `global`.
 
 Use R `names(formals(LineStyle))` / `?LineStyle`, or Python `inspect.signature(pe.LineStyle)` / `help(pe.LineStyle)`. Native declaration types and literal alternatives come from the pinned ECharts source. Nested objects are typed constructors, not arbitrary configuration dictionaries. Omission inherits existing values; explicit NULL/None clears.
 

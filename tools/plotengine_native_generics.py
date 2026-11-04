@@ -3,7 +3,27 @@ import re
 import extract_echarts_option_schema as parser
 
 class NativeGenerics:
-    def __init__(self,declarations):self.declarations=declarations;self.cache={}
+    def __init__(self,declarations):
+        self.declarations=declarations;self.cache={}
+        self.property_lookup=None;self.constant_type=None
+    def literal_keys(self,text,seen=()):
+        text=parser.unwrap_parens(text.strip())
+        if text in seen:return []
+        parts=parser.split_top(text,'|')
+        if len(parts)>1:return list(dict.fromkeys(k for p in parts for k in self.literal_keys(p,seen+(text,))))
+        literal=re.fullmatch(r"['\"]([^'\"]+)['\"]",text)
+        if literal:return [literal.group(1)]
+        indexed=re.fullmatch(r'\(?typeof\s+([A-Za-z_$][A-Za-z0-9_$]*)\)?\s*\[number\]',text)
+        if indexed and self.constant_type:
+            rhs=self.constant_type(indexed.group(1))
+            if rhs:
+                rhs=re.sub(r'^readonly\s+','',rhs.strip())
+                if rhs.startswith('[') and rhs.endswith(']'):
+                    return [k for part in parser.split_top(rhs[1:-1],',') for k in self.literal_keys(part,seen+(text,))]
+        alias=self.alias(text)
+        if alias!=text:return self.literal_keys(alias,seen+(text,))
+        if text.startswith('keyof '):return list(self.properties(text[6:],seen+(text,)))
+        return []
     def bindings(self,expr):
         generic=re.fullmatch(r'([A-Za-z_$][A-Za-z0-9_$]*)\s*<(.*)>',expr,re.S)
         name=generic.group(1) if generic else expr
@@ -71,7 +91,12 @@ class NativeGenerics:
         name=generic.group(1) if generic else text
         arguments=parser.split_top(generic.group(2),',') if generic else []
         if name in ('Omit','Pick') and len(arguments)==2:
-            props=self.properties(arguments[0],seen+(text,));keys=re.findall(r"['\"]([^'\"]+)['\"]",arguments[1])
+            props=self.properties(arguments[0],seen+(text,));keys=self.literal_keys(arguments[1])
+            if name=='Pick' and self.property_lookup:
+                for key in keys:
+                    if key not in props:
+                        value=self.property_lookup(parser.base_name(arguments[0]),key)
+                        if value:props[key]=value
             return {k:v for k,v in props.items() if (k in keys)==(name=='Pick')}
         if name=='ExtendPropertyType' and len(arguments)==3:
             base=self.properties(arguments[0],seen+(text,));special=self.properties(arguments[2],seen+(text,))

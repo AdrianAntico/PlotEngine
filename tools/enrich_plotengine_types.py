@@ -85,6 +85,14 @@ def native_property_types(name,key,seen=()):
  return list(dict.fromkeys(t for parent in parents for t in native_property_types(parent,key,seen+(name,))))
 
 
+# Resolve only explicitly selected fields of pinned native classes. Whole engine
+# instances and methods are not promoted to configuration constructors.
+generics.property_lookup=lambda name,key:' | '.join(native_property_types(name,key)) if name in native_instances else None
+def native_constant_type(name):
+ match=re.search(r'\b(?:declare\s+)?const\s+'+re.escape(name)+r'\s*:\s*([^;]+);',masked)
+ return match.group(1).strip() if match else None
+generics.constant_type=native_constant_type
+
 def domains(expr,seen=()):
  result={}
  def add(kind,values):
