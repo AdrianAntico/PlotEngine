@@ -110,7 +110,7 @@
  base <- if ("title" %in% call_names) parent$title else NULL
  charts <- lapply(seq_along(parts), function(i) {
   level <- keys[[i]]
-  title <- if (is.character(base) && length(base) == 1L && !is.na(base) && nzchar(base) && !identical(base, level)) paste0(base, " — ", level) else level
+  title <- if (is.character(base) && length(base) == 1L && !is.na(base) && nzchar(base) && !identical(base, level)) paste0(base, " \u2014 ", level) else level
   args <- list(title = title)
   args[[primary]] <- parts[[i]]$data
   for (role in roles) if (role %in% formals_names) args[[role]] <- parent[[role]]

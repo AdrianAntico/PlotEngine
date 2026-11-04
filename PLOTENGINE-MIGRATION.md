@@ -146,3 +146,10 @@ Forest retained R grid patches previously left generated responsive branches sta
 The grouped typed-layer regression now binds to the replacement public constructor rather than a captured legacy constructor that cannot accept typed layers. The superseded contiguous-only axis refusal is replaced by explicit sparse-axis and exact supplied-data checks. Other assertions remain. The approved discovery correction also exposes actual exported operations/signatures and replaces obsolete workflow prose; it adds no public aliases.
 
 Evidence: qualification-api-candidate4/R-FAMILY-ROLES-FINAL.log (90 passing expectations), R-GROUP-REBIND.log (25), prior affected scientific-group (14) and sizing (13). New installed/native browser checks and final full suites remain pending. README/gallery work remains a separate unfinished working draft and is not included in this checkpoint.
+
+
+### Installed R group-display serialization portability
+
+The Q4 and Q5 serialized `.vi_present_groups` records are byte-identical except for the five-byte native encoding declaration (`UTF-8` versus `ASCII`). Q5 installation inherited invalid Windows `C.UTF-8` locale settings and serialized under ASCII; the function contained an unmarked mojibake separator literal. Fetching it in the UTF-8 consumer produced `embedded nul in string`. The identical no-bytecompile installation reproduced, excluding byte compilation as the fix. External diagnostic copies changing only the encoding header load successfully; installed databases were never patched.
+
+A minimal source reproduction serializes the original and corrected function under `LC_ALL=C`, then reads both in a fresh UTF-8 R process. Original fails identically; the explicit `\u2014` separator succeeds. The source now uses that canonical Unicode escape, preserving intended group-title behavior and avoiding native-encoding ambiguity. Three focused encoding and25 grouped expectations pass. Full fresh installed cross-locale validation remains required before closure. Evidence is in `closure-blockers/` outside the repository; all failing installations remain preserved.
