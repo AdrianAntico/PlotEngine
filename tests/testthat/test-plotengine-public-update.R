@@ -8,3 +8,20 @@ test_that('Update owns retained layout while canonical native gap remains valid'
  funnel<-Funnel(data.table::data.table(label=c('A','B'),value=c(2,1)),label='label',value='value')
  expect_equal(PlotOption(Update(funnel,gap=7))$series[[1]]$gap,7)
 })
+
+
+test_that('live aspect payload reuses retained scientific children', {
+ d<-data.table::data.table(x=c('A','B'),y=c(-0,1.0000000000000002))
+ a<-Lines(d,x='x',y='y');board<-Display(list(main=a,side=a),columns=2)
+ wire<-list();session<-list(sendCustomMessage=function(type,message){wire[[length(wire)+1L]]<<-list(type=type,message=message)})
+ edited<-Update(board,aspects=list(main=1),session=session)
+ expect_identical(wire[[1L]]$type,'vi-layout')
+ expect_identical(wire[[1L]]$message$aspects,list(main=1))
+ expect_identical(edited$panels[[1L]]$chart,board$panels[[1L]]$chart)
+ expect_false(any(c('dataset','series')%in%names(wire[[1L]]$message)))
+ cleared<-Update(edited,aspects=list(),session=session)
+ expect_length(wire[[2L]]$message$aspects,0L)
+ expect_identical(PlotOption(cleared),PlotOption(board))
+ nested<-Display(list(nest=board))
+ expect_error(Update(nested,aspects=list(nest=1),session=session),'leaf')
+})

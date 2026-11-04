@@ -156,13 +156,18 @@ vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns
  if(!missing(columns))display$columns<-.vi_board_positive(columns,"columns")
  display$layout_options<-do.call(.vi_layout_options,c(list(n=length(display$panels)),o))
  if(!is.null(session)){
-  if(!missing(aspects)) .vi_layout_error("live aspect-wrapper changes require an explicit remount")
+  for(panel in names(display$layout_options$aspects)) {
+   at<-match(panel,display$layout_options$ids)
+   if(inherits(display$panels[[at]]$widget,c("vi_board","vi_tabs","vi_sections"))) .vi_layout_error("apply aspect to a leaf chart")
+  }
   if(is.null(display$layout_id)||!is.function(session$sendCustomMessage)) .vi_layout_error("live relayout requires a current board and Shiny session")
   heights<-vapply(display$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))400 else h},1)
   key<-display$layout_id;container<-gsub("-","",key)
-  session$sendCustomMessage("vi-layout",list(id=key,panels=unname(o$ids),
+  message<-list(id=key,panels=unname(o$ids),
    css=.vi_layout_rules(paste0("#",key),container,display$layout_options,display$columns,heights),
-   timeout_ms=10000,request=.vi_composition_id("layout-request-")))
+   timeout_ms=10000,request=.vi_composition_id("layout-request-"))
+  if(!missing(aspects))message$aspects<-display$layout_options$aspects
+  session$sendCustomMessage("vi-layout",message)
  }
  display
 }

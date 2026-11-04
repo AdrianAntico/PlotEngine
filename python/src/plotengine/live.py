@@ -325,12 +325,12 @@ class LiveSession:
         """Change one mounted board's placement without replacing any chart.
 
         view is a stable nested path to a board. Leaves, panel order, aspect
-        wrappers and scientific state remain unchanged. Receipts distinguish
+        scientific state remain unchanged; aspect edits move existing DOM hosts. Receipts distinguish
         genuine native finished from unchanged geometry and hidden views.
         """
         from .experience import Composition
         from ._layout import board_css,height_hint
-        if set(placement)&{'aspects','ids'}:raise VIError('VI_LAYOUT: live aspect-wrapper or panel identity changes require an explicit remount')
+        if 'ids' in placement:raise VIError('VI_LAYOUT: mounted panel identities cannot change')
         with self._cv:
             if self._inflight:raise VIError('VI_LAYOUT_PENDING: complete admitted operations first')
             source=self.chart
@@ -359,8 +359,9 @@ class LiveSession:
         key='vi-layout-'+str(target);container='viContainer'+str(target)
         heights=[edited.height if type(edited.height) in (int,float) else height_hint(x) for x in edited.charts]
         css=board_css('#'+key,container,edited._placement_args,edited.columns,heights)
-        return self._send('layout',timeout=timeout,_layout_update=(source,updated),
-                          placement=dict(id=key,panels=edited.ids,css=css,timeout_ms=max(1,int(timeout*900))))
+        payload=dict(id=key,panels=edited.ids,css=css,timeout_ms=max(1,int(timeout*900)))
+        if 'aspects' in placement:payload['aspects']=edited._placement_args['aspects']
+        return self._send('layout',timeout=timeout,_layout_update=(source,updated),placement=payload)
 
     def _replace_chart(self,chart: Chart,*,index: int=0,view: Any=_UNSET,timeout: float=10) -> dict:
         """Update one chart, or all leaves of the same mounted display layout.

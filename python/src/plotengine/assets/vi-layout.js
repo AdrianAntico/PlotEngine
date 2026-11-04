@@ -10,11 +10,30 @@
   const nodes=[...board.querySelectorAll('.plotengine')];
   const before=nodes.map(el=>{const r=el.getBoundingClientRect();return {el,chart:vi.getChart(el.id),width:r.width,height:r.height};});
   if(before.some(x=>!x.chart||x.chart.isDisposed()))throw Error('VI_LAYOUT_CONTEXT: chart instance unavailable');
+  const aspectPlans=[];
+  if(Object.prototype.hasOwnProperty.call(message,'aspects')){
+   const ratios=Array.isArray(message.aspects)&&message.aspects.length===0?{}:message.aspects;
+   if(!ratios||typeof ratios!=='object'||Array.isArray(ratios)||Object.keys(ratios).some(key=>!panels.includes(key)||typeof ratios[key]!=='number'||!Number.isFinite(ratios[key])||ratios[key]<=0))throw Error('VI_LAYOUT_ASPECT: positive ratios for existing leaf panels required');
+   [...board.children].filter(e=>e.hasAttribute('data-vi-panel')).forEach(cell=>{
+    const ratio=ratios[cell.getAttribute('data-vi-panel')],viewport=[...cell.children].find(e=>e.classList.contains('vi-layout-viewport'));
+    if(ratio!==undefined&&cell.querySelectorAll('.plotengine').length!==1)throw Error('VI_LAYOUT_ASPECT: apply aspect to a leaf chart');
+    aspectPlans.push({cell,viewport,ratio});
+   });
+  }
   busy.add(board);
   try{
    let style=document.getElementById(message.id+'-placement');
    if(!style){style=document.createElement('style');style.id=message.id+'-placement';document.body.appendChild(style);}
    style.textContent=message.css;
+   aspectPlans.forEach(plan=>{
+    let viewport=plan.viewport;
+    if(plan.ratio===undefined){
+     if(viewport){while(viewport.firstChild)plan.cell.insertBefore(viewport.firstChild,viewport);viewport.remove();}
+    }else{
+     if(!viewport){viewport=document.createElement('div');viewport.className='vi-layout-viewport';while(plan.cell.firstChild)viewport.appendChild(plan.cell.firstChild);plan.cell.appendChild(viewport);}
+     viewport.style.aspectRatio=String(plan.ratio);
+    }
+   });
    const outputs=await Promise.all(before.map(x=>{
     const r=x.el.getBoundingClientRect(),changed=x.el.clientWidth!==x.chart.getWidth()||x.el.clientHeight!==x.chart.getHeight();
     if(!changed)return {id:x.el.id,changed:false,paint:'not-required'};
